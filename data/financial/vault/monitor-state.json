@@ -1385,11 +1385,11 @@
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-27T08:13:39.461Z",
+      "lastAttemptAt": "2026-11-28T17:03:08.755Z",
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-27T08:43:39.461Z",
-      "retryCount": 1,
-      "lastError": "ShareSansar returned no parseable fiscal periods for HIDCLP",
+      "nextRetryAt": "2026-11-28T17:33:08.755Z",
+      "retryCount": 2,
+      "lastError": "No parseable fiscal periods found for HIDCLP",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -1474,8 +1474,8 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q3",
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
-      "lastSuccessAt": "2026-11-27T08:30:55.325Z",
+      "lastAttemptAt": "2026-11-28T17:03:10.023Z",
+      "lastSuccessAt": "2026-11-28T17:03:10.023Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
@@ -3935,8 +3935,8 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-27T08:45:11.169Z",
-      "lastSuccessAt": "2026-11-27T08:29:44.919Z",
+      "lastAttemptAt": "2026-11-28T17:03:08.130Z",
+      "lastSuccessAt": "2026-11-28T17:03:08.130Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
@@ -4555,15 +4555,15 @@
       "companyName": "SY Panel Nepal Limited",
       "sector": "Trading & Others",
       "sectorGroup": "Other",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-11-28T17:03:09.397Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-11-28T17:33:09.397Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for SYPNL",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -5040,6 +5040,42 @@
     }
   },
   "logs": [
+    {
+      "id": "1795885390023-b6p2h",
+      "timestamp": "2026-11-28T17:03:10.023Z",
+      "trigger": "manual-batch",
+      "symbol": "HRL",
+      "status": "success",
+      "message": "Collected 1 period(s) for HRL (Q3 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 625
+    },
+    {
+      "id": "1795885389397-3bh2g",
+      "timestamp": "2026-11-28T17:03:09.397Z",
+      "trigger": "manual-batch",
+      "symbol": "SYPNL",
+      "status": "error",
+      "message": "SYPNL fetch failed (attempt 1): No parseable fiscal periods found for SYPNL",
+      "durationMs": 640
+    },
+    {
+      "id": "1795885388755-3pbku",
+      "timestamp": "2026-11-28T17:03:08.755Z",
+      "trigger": "manual-batch",
+      "symbol": "HIDCLP",
+      "status": "error",
+      "message": "HIDCLP fetch failed (attempt 2): No parseable fiscal periods found for HIDCLP",
+      "durationMs": 623
+    },
+    {
+      "id": "1795885388131-497ak",
+      "timestamp": "2026-11-28T17:03:08.131Z",
+      "trigger": "manual-batch",
+      "symbol": "SHPC",
+      "status": "success",
+      "message": "Collected 1 period(s) for SHPC (Q4 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 687
+    },
     {
       "id": "1795769111169-jdhbt",
       "timestamp": "2026-11-27T08:45:11.169Z",

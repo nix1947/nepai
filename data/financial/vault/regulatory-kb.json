@@ -1,14 +1,14 @@
 {
   "notices": [
     {
-      "id": "nepse_2b284cf409c18f",
+      "id": "nepse_a3acfb660d7775",
       "agency": "NEPSE",
-      "title": "NABIL FY 2081/82 Annual Report Ingested (ShareSansar Permanent Snapshot)",
+      "title": "SANIMA FY 2081/82 Annual Report Ingested (ShareSansar Permanent Snapshot)",
       "publishedDate": "2026-11-28",
       "summary": "Calculator SIP Calculator Bonus Adj. Calculator Right Adj. 100.00 Total Paid Up Value Rs.",
-      "url": "https://www.sharesansar.com/company/nabil",
+      "url": "https://www.sharesansar.com/company/sanima",
       "symbols": [
-        "NABIL"
+        "SANIMA"
       ],
       "sectorGroups": [
         "Banking"
@@ -16,7 +16,7 @@
       "impact": "Positive",
       "ratingGrade": null,
       "ratingOutlook": "Not Rated",
-      "retrievedAt": "2026-11-28T16:38:31.963Z",
+      "retrievedAt": "2026-11-28T16:50:53.595Z",
       "method": "Direct Scrape"
     },
     {
@@ -432,12 +432,12 @@
         }
       ]
     },
-    "NABIL": {
-      "symbol": "NABIL",
-      "companyName": "Nabil Bank Limited",
+    "SANIMA": {
+      "symbol": "SANIMA",
+      "companyName": "Sanima Bank Limited",
       "sector": "Commercial Banks",
       "sectorGroup": "Banking",
-      "updatedAt": "2026-11-28T16:38:31.963Z",
+      "updatedAt": "2026-11-28T16:50:53.595Z",
       "dataStatus": "Live",
       "creditRating": {
         "agency": null,
@@ -462,8 +462,8 @@
       ],
       "citations": [
         {
-          "title": "NABIL FY 2081/82 Annual Report (ShareSansar Permanent Snapshot)",
-          "uri": "https://www.sharesansar.com/company/nabil",
+          "title": "SANIMA FY 2081/82 Annual Report (ShareSansar Permanent Snapshot)",
+          "uri": "https://www.sharesansar.com/company/sanima",
           "agency": "NEPSE"
         }
       ]
@@ -474,7 +474,7 @@
   "agencyLastFetch": {
     "CDSC": "2026-11-28T11:20:47.277Z"
   },
-  "lastHarvestAt": "2026-11-28T16:38:31.963Z",
+  "lastHarvestAt": "2026-11-28T16:50:53.595Z",
   "lastDailyCrawlDate": null,
   "dailySearchDates": {}
 }

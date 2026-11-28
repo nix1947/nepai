@@ -1,6 +1,25 @@
 {
   "notices": [
     {
+      "id": "nepse_2b284cf409c18f",
+      "agency": "NEPSE",
+      "title": "NABIL FY 2081/82 Annual Report Ingested (ShareSansar Permanent Snapshot)",
+      "publishedDate": "2026-11-28",
+      "summary": "Calculator SIP Calculator Bonus Adj. Calculator Right Adj. 100.00 Total Paid Up Value Rs.",
+      "url": "https://www.sharesansar.com/company/nabil",
+      "symbols": [
+        "NABIL"
+      ],
+      "sectorGroups": [
+        "Banking"
+      ],
+      "impact": "Positive",
+      "ratingGrade": null,
+      "ratingOutlook": "Not Rated",
+      "retrievedAt": "2026-11-28T16:37:58.511Z",
+      "method": "Direct Scrape"
+    },
+    {
       "id": "cdsc_e494d0ddc62d7a",
       "agency": "CDSC",
       "title": "circular regarding death transfer and bo-bo transfer(2076-09-01)",
@@ -412,10 +431,50 @@
           "agency": "CDSC"
         }
       ]
+    },
+    "NABIL": {
+      "symbol": "NABIL",
+      "companyName": "Nabil Bank Limited",
+      "sector": "Commercial Banks",
+      "sectorGroup": "Banking",
+      "updatedAt": "2026-11-28T16:37:58.511Z",
+      "dataStatus": "Live",
+      "creditRating": {
+        "agency": null,
+        "ratingGrade": null,
+        "outlook": "Not Rated",
+        "ratingAction": null,
+        "rationale": null,
+        "lastRatedDate": null
+      },
+      "regulatoryStanding": "Clean",
+      "nrbAssessment": null,
+      "niaAssessment": null,
+      "sebonStatus": null,
+      "nepseDisclosures": "FY 2081/82 Annual Report (ShareSansar Permanent Snapshot): Calculator SIP Calculator Bonus Adj. Calculator Right Adj. 100.00 Total Paid Up Value Rs.",
+      "cdscStatus": null,
+      "lockInOverhangFlag": false,
+      "tailwinds": [
+        "Financial performance metrics archived locally for FY 2081/82."
+      ],
+      "riskFlags": [
+        "Monitor credit, margin, and regulatory notes inside the locally archived FY 2081/82 report."
+      ],
+      "citations": [
+        {
+          "title": "NABIL FY 2081/82 Annual Report (ShareSansar Permanent Snapshot)",
+          "uri": "https://www.sharesansar.com/company/nabil",
+          "agency": "NEPSE"
+        }
+      ]
     }
   },
+  "corporateActions": [],
+  "lockInEvents": [],
   "agencyLastFetch": {
     "CDSC": "2026-11-28T11:20:47.277Z"
   },
-  "lastHarvestAt": "2026-11-28T11:20:47.277Z"
+  "lastHarvestAt": "2026-11-28T16:37:58.511Z",
+  "lastDailyCrawlDate": null,
+  "dailySearchDates": {}
 }

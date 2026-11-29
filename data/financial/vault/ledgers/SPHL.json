@@ -3,7 +3,7 @@
   "companyName": "Sayapatri Hydropower Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-11-27T08:56:37.907Z",
+  "updatedAt": "2026-11-29T10:30:29.031Z",
   "records": [
     {
       "id": "SPHL:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:35.737Z",
+      "collectionDate": "2026-11-29T10:30:29.031Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/sphl",
       "validationStatus": "Verified",
@@ -186,9 +186,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": null,
+          "value": 574.11,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 6.26,

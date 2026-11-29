@@ -3,7 +3,7 @@
   "companyName": "Shrijanshil Laghubitta Bittiya Sanstha Limited",
   "sector": "Finance",
   "sectorGroup": "Banking",
-  "updatedAt": "2026-11-29T10:16:00.547Z",
+  "updatedAt": "2026-11-29T10:30:32.603Z",
   "records": [
     {
       "id": "SHLB:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:34.509Z",
+      "collectionDate": "2026-11-29T10:30:32.602Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/shlb",
       "validationStatus": "Verified",
@@ -1135,5 +1135,11 @@
       "lineItemsCount": 0
     }
   ],
-  "officialSources": []
+  "officialSources": [
+    {
+      "title": "SHLB Financial Reports",
+      "uri": "https://www.sharesansar.com/company/shlb",
+      "category": "NEPSE Portal"
+    }
+  ]
 }

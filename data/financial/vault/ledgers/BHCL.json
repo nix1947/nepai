@@ -3,7 +3,7 @@
   "companyName": "Bikash Hydropower Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-11-28T19:00:58.131Z",
+  "updatedAt": "2026-11-29T10:16:00.382Z",
   "records": [
     {
       "id": "BHCL:2083/84:Q1",
@@ -186,9 +186,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": null,
+          "value": 112.62,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 4.62,

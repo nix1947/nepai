@@ -3,7 +3,7 @@
   "companyName": "Citizen Life Insurance Company Limited",
   "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-11-28T19:00:58.135Z",
+  "updatedAt": "2026-11-29T10:16:00.392Z",
   "records": [
     {
       "id": "CLI:2083/84:Q1",
@@ -19,20 +19,19 @@
       "collectionDate": "2026-11-27T08:31:20.185Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/cli",
-      "validationStatus": "Incomplete",
+      "validationStatus": "Verified",
       "validationNotes": [
         "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
-        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "incomplete"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": null,
+          "value": 8.01,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netProfit": {
           "value": null,
@@ -82,9 +81,11 @@
           "note": "Industrial ROIC is inapplicable to BFIs/Insurers; ROE & ROA are used instead."
         },
         "bvps": {
-          "value": null,
+          "value": 133.5,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Worth / Outstanding Shares",
+          "period": "Q1 FY 2083/84"
         },
         "netWorth": {
           "value": 6674918200,
@@ -198,9 +199,11 @@
           "source": "ShareSansar"
         },
         "reportedPe": {
-          "value": null,
+          "value": 55.69,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 3.34,

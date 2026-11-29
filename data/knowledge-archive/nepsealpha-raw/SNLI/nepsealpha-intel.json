@@ -1,0 +1,19 @@
+{
+  "symbol": "SNLI",
+  "searchUrl": "https://nepsealpha.com/search?q=SNLI",
+  "fetchedAt": "2026-11-29T10:16:18.890Z",
+  "sourceMode": "cloudflare_blocked",
+  "summary": null,
+  "quarterlySignals": [],
+  "valuationAndTechnicalNotes": [],
+  "dividendAndCorporateNotes": [],
+  "extractedMetrics": null,
+  "rawTextExcerpt": null,
+  "citations": [
+    {
+      "title": "NepseAlpha SNLI",
+      "uri": "https://nepsealpha.com/search?q=SNLI"
+    }
+  ],
+  "warning": "NepseAlpha Gemini extraction fallback failed: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]}]}}"
+}

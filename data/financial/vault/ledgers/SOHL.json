@@ -3,7 +3,7 @@
   "companyName": "Solu Hydropower Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-11-28T19:00:58.166Z",
+  "updatedAt": "2026-11-29T10:16:00.496Z",
   "records": [
     {
       "id": "SOHL:2083/84:Q1",
@@ -186,9 +186,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": null,
+          "value": 20.78,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 4.24,

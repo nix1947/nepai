@@ -3,7 +3,7 @@
   "companyName": "Makar Jitumaya Suri Hydropower Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-11-28T19:00:58.159Z",
+  "updatedAt": "2026-11-29T10:16:00.458Z",
   "records": [
     {
       "id": "MAKAR:2083/84:Q1",
@@ -186,9 +186,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": null,
+          "value": 12.19,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 3.35,

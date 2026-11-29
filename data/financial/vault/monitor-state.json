@@ -142,10 +142,8 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "ANLB": {
       "symbol": "ANLB",
@@ -254,15 +252,15 @@
       "companyName": "Bishal Bazar Company Limited",
       "sector": "Trading & Others",
       "sectorGroup": "Other",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:56.395Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:56.395Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for BBC",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -290,15 +288,15 @@
       "companyName": "Beni Hydropower Project Limited",
       "sector": "Hydropower",
       "sectorGroup": "Hydropower",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:54.514Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:54.514Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for BENH",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -415,8 +413,8 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:55.486Z",
-      "lastSuccessAt": "2026-11-28T19:00:55.486Z",
+      "lastAttemptAt": null,
+      "lastSuccessAt": "2026-11-27T08:31:22.169Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
@@ -660,10 +658,8 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "CORBL": {
       "symbol": "CORBL",
@@ -687,15 +683,15 @@
       "companyName": "Crest Micro Life Insurance Limited",
       "sector": "Life Insurance",
       "sectorGroup": "Insurance",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:54.967Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:54.967Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for CREST",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -859,15 +855,15 @@
       "companyName": "Everest Colour Limited",
       "sector": "Trading & Others",
       "sectorGroup": "Other",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:54.874Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:54.874Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for ECL",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -1150,15 +1146,15 @@
       "companyName": "Guardian Micro Life Insurance Limited",
       "sector": "Life Insurance",
       "sectorGroup": "Insurance",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:56.720Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:56.720Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for GMLI",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -1301,10 +1297,8 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "HEIP": {
       "symbol": "HEIP",
@@ -1385,11 +1379,11 @@
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:53.817Z",
+      "lastAttemptAt": "2026-11-27T08:13:39.461Z",
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:53.817Z",
-      "retryCount": 3,
-      "lastError": "No parseable fiscal periods found for HIDCLP",
+      "nextRetryAt": "2026-11-27T08:43:39.461Z",
+      "retryCount": 1,
+      "lastError": "ShareSansar returned no parseable fiscal periods for HIDCLP",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -1443,10 +1437,8 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "HPPL": {
       "symbol": "HPPL",
@@ -1474,15 +1466,13 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q3",
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:54.173Z",
-      "lastSuccessAt": "2026-11-28T19:00:54.173Z",
+      "lastAttemptAt": null,
+      "lastSuccessAt": "2026-11-27T08:30:55.325Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "HURJA": {
       "symbol": "HURJA",
@@ -1532,10 +1522,8 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "IHL": {
       "symbol": "IHL",
@@ -1585,10 +1573,8 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "JBBL": {
       "symbol": "JBBL",
@@ -1655,10 +1641,8 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "JOSHI": {
       "symbol": "JOSHI",
@@ -1669,8 +1653,8 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:56.165Z",
-      "lastSuccessAt": "2026-11-28T19:00:56.165Z",
+      "lastAttemptAt": null,
+      "lastSuccessAt": "2026-11-27T08:31:30.268Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
@@ -1895,10 +1879,8 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "LLBS": {
       "symbol": "LLBS",
@@ -2045,8 +2027,8 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:56.782Z",
-      "lastSuccessAt": "2026-11-28T19:00:56.782Z",
+      "lastAttemptAt": null,
+      "lastSuccessAt": "2026-11-27T08:31:38.281Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
@@ -2674,15 +2656,15 @@
       "companyName": "6% Nifra Harit Urja Debenture 2088/89",
       "sector": "Hydropower",
       "sectorGroup": "Hydropower",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:57.110Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:57.110Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for NIFRAGED",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -2729,15 +2711,15 @@
       "companyName": "Nepal Investment Mega Bank Ltd. Promoter Share",
       "sector": "Commercial Banks",
       "sectorGroup": "Banking",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:56.523Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:56.523Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for NIMBPO",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -2856,15 +2838,15 @@
       "companyName": "Nepal Micro Insurance Company Limited",
       "sector": "Non-Life Insurance",
       "sectorGroup": "Insurance",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:55.979Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:55.979Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for NMIC",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -2896,15 +2878,13 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q3",
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:54.648Z",
-      "lastSuccessAt": "2026-11-28T19:00:54.648Z",
+      "lastAttemptAt": null,
+      "lastSuccessAt": "2026-11-27T10:30:12.463Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "NRM": {
       "symbol": "NRM",
@@ -3070,15 +3050,15 @@
       "companyName": "Palpa Cements Industries Limited",
       "sector": "Manufacturing & Processing",
       "sectorGroup": "Manufacturing",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:54.562Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:54.562Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for PCIL",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -3318,15 +3298,15 @@
       "companyName": "Rastriya Beema Company Limited Promoter Share",
       "sector": "Trading & Others",
       "sectorGroup": "Other",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:56.008Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:56.008Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for RBCLPO",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -3543,15 +3523,15 @@
       "companyName": "Sagar Distillery Limited",
       "sector": "Manufacturing & Processing",
       "sectorGroup": "Manufacturing",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:55.696Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:55.696Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for SAGAR",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -3579,15 +3559,15 @@
       "companyName": "Shreenagar Agritech Industries Limited",
       "sector": "Manufacturing & Processing",
       "sectorGroup": "Manufacturing",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:55.182Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:55.182Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for SAIL",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -3668,15 +3648,15 @@
       "companyName": "Sarvottam Paints Industries Limited",
       "sector": "Manufacturing & Processing",
       "sectorGroup": "Manufacturing",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:55.236Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:55.236Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for SAPIL",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -3755,15 +3735,15 @@
       "companyName": "10.30% Standard Chartered Bank Nepal Limited Debenture",
       "sector": "Commercial Banks",
       "sectorGroup": "Banking",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:57.025Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:57.025Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for SCBD",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -3847,14 +3827,16 @@
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
-      "latestPublicationDate": "2081-07-29",
+      "latestPublicationDate": "2026-11-01",
       "lastAttemptAt": null,
-      "lastSuccessAt": "2026-11-27T08:31:00.076Z",
+      "lastSuccessAt": "2024-10-23T06:00:00.000Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
       "validationStatus": "Verified",
-      "dataQualityFlags": []
+      "dataQualityFlags": [
+        "outdated"
+      ]
     },
     "SHINED": {
       "symbol": "SHINED",
@@ -3917,9 +3899,9 @@
       "status": "Published",
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
-      "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:56.858Z",
-      "lastSuccessAt": "2026-11-28T19:00:56.858Z",
+      "latestPublicationDate": "2081-08-01 (approx. NEPSE disclosure cycle)",
+      "lastAttemptAt": null,
+      "lastSuccessAt": "2026-11-27T08:31:34.509Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
@@ -3935,8 +3917,8 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:53.910Z",
-      "lastSuccessAt": "2026-11-28T19:00:53.910Z",
+      "lastAttemptAt": "2026-11-27T08:45:11.169Z",
+      "lastSuccessAt": "2026-11-27T08:29:44.919Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
@@ -4280,14 +4262,12 @@
       "latestQuarter": "Q1",
       "latestPublicationDate": null,
       "lastAttemptAt": null,
-      "lastSuccessAt": "2026-11-27T08:31:17.897Z",
+      "lastSuccessAt": "2026-11-29T10:16:18.883Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "SNORL": {
       "symbol": "SNORL",
@@ -4345,15 +4325,15 @@
       "companyName": "Sopan Pharmaceuticals Limited",
       "sector": "Trading & Others",
       "sectorGroup": "Other",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:54.200Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:54.200Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for SOPL",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -4402,8 +4382,8 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:56.460Z",
-      "lastSuccessAt": "2026-11-28T19:00:56.460Z",
+      "lastAttemptAt": null,
+      "lastSuccessAt": "2026-11-27T08:31:35.737Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
@@ -4491,8 +4471,8 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:55.649Z",
-      "lastSuccessAt": "2026-11-28T19:00:55.649Z",
+      "lastAttemptAt": null,
+      "lastSuccessAt": "2026-11-27T10:30:11.575Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
@@ -4555,15 +4535,15 @@
       "companyName": "SY Panel Nepal Limited",
       "sector": "Trading & Others",
       "sectorGroup": "Other",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:53.861Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:53.861Z",
-      "retryCount": 2,
-      "lastError": "No parseable fiscal periods found for SYPNL",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -4659,15 +4639,15 @@
       "companyName": "Trade Tower Limited",
       "sector": "Trading & Others",
       "sectorGroup": "Other",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:55.316Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:55.316Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for TTL",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -4986,15 +4966,15 @@
       "companyName": "First Microfinance Laghubitta Bittiya Sanstha Limited Promoter Share",
       "sector": "Microfinance",
       "sectorGroup": "Microfinance",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:54.844Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:54.844Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for FMDBLP",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -5005,15 +4985,15 @@
       "companyName": "Infinity Laghubitta Bittiya Sanstha Limited Promoter Share",
       "sector": "Microfinance",
       "sectorGroup": "Microfinance",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:55.806Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:55.806Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for ILBSP",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -5024,15 +5004,15 @@
       "companyName": "Laxmi Sunrise Bank Limited Promoter Share",
       "sector": "Commercial Banks",
       "sectorGroup": "Banking",
-      "status": "Retrying",
+      "status": "Pending",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-28T19:00:54.257Z",
+      "lastAttemptAt": null,
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-28T19:30:54.257Z",
-      "retryCount": 1,
-      "lastError": "No parseable fiscal periods found for LSLPO",
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -5040,312 +5020,6 @@
     }
   },
   "logs": [
-    {
-      "id": "1795892457110-z1ahw",
-      "timestamp": "2026-11-28T19:00:57.110Z",
-      "trigger": "cli",
-      "symbol": "NIFRAGED",
-      "status": "error",
-      "message": "NIFRAGED fetch failed (attempt 1): No parseable fiscal periods found for NIFRAGED",
-      "durationMs": 147
-    },
-    {
-      "id": "1795892457025-hl46l",
-      "timestamp": "2026-11-28T19:00:57.025Z",
-      "trigger": "cli",
-      "symbol": "SCBD",
-      "status": "error",
-      "message": "SCBD fetch failed (attempt 1): No parseable fiscal periods found for SCBD",
-      "durationMs": 124
-    },
-    {
-      "id": "1795892456858-npo4m",
-      "timestamp": "2026-11-28T19:00:56.858Z",
-      "trigger": "cli",
-      "symbol": "SHLB",
-      "status": "success",
-      "message": "Collected 1 period(s) for SHLB (Q4 FY 2082/83) via Quarterly Filing.",
-      "durationMs": 154
-    },
-    {
-      "id": "1795892456782-4df2w",
-      "timestamp": "2026-11-28T19:00:56.782Z",
-      "trigger": "cli",
-      "symbol": "MCHL",
-      "status": "success",
-      "message": "Collected 1 period(s) for MCHL (Q4 FY 2082/83) via Quarterly Filing.",
-      "durationMs": 141
-    },
-    {
-      "id": "1795892456720-cmkfr",
-      "timestamp": "2026-11-28T19:00:56.720Z",
-      "trigger": "cli",
-      "symbol": "GMLI",
-      "status": "error",
-      "message": "GMLI fetch failed (attempt 1): No parseable fiscal periods found for GMLI",
-      "durationMs": 144
-    },
-    {
-      "id": "1795892456523-adoaz",
-      "timestamp": "2026-11-28T19:00:56.523Z",
-      "trigger": "cli",
-      "symbol": "NIMBPO",
-      "status": "error",
-      "message": "NIMBPO fetch failed (attempt 1): No parseable fiscal periods found for NIMBPO",
-      "durationMs": 178
-    },
-    {
-      "id": "1795892456460-fe3wb",
-      "timestamp": "2026-11-28T19:00:56.460Z",
-      "trigger": "cli",
-      "symbol": "SPHL",
-      "status": "success",
-      "message": "Collected 1 period(s) for SPHL (Q4 FY 2082/83) via Quarterly Filing.",
-      "durationMs": 271
-    },
-    {
-      "id": "1795892456395-r3xax",
-      "timestamp": "2026-11-28T19:00:56.395Z",
-      "trigger": "cli",
-      "symbol": "BBC",
-      "status": "error",
-      "message": "BBC fetch failed (attempt 1): No parseable fiscal periods found for BBC",
-      "durationMs": 235
-    },
-    {
-      "id": "1795892456165-esw9k",
-      "timestamp": "2026-11-28T19:00:56.165Z",
-      "trigger": "cli",
-      "symbol": "JOSHI",
-      "status": "success",
-      "message": "Collected 1 period(s) for JOSHI (Q4 FY 2082/83) via Quarterly Filing.",
-      "durationMs": 178
-    },
-    {
-      "id": "1795892456008-cwiuu",
-      "timestamp": "2026-11-28T19:00:56.008Z",
-      "trigger": "cli",
-      "symbol": "RBCLPO",
-      "status": "error",
-      "message": "RBCLPO fetch failed (attempt 1): No parseable fiscal periods found for RBCLPO",
-      "durationMs": 131
-    },
-    {
-      "id": "1795892455979-3pe3l",
-      "timestamp": "2026-11-28T19:00:55.979Z",
-      "trigger": "cli",
-      "symbol": "NMIC",
-      "status": "error",
-      "message": "NMIC fetch failed (attempt 1): No parseable fiscal periods found for NMIC",
-      "durationMs": 149
-    },
-    {
-      "id": "1795892455806-hypd0",
-      "timestamp": "2026-11-28T19:00:55.806Z",
-      "trigger": "cli",
-      "symbol": "ILBSP",
-      "status": "error",
-      "message": "ILBSP fetch failed (attempt 1): No parseable fiscal periods found for ILBSP",
-      "durationMs": 139
-    },
-    {
-      "id": "1795892455696-h6vh4",
-      "timestamp": "2026-11-28T19:00:55.696Z",
-      "trigger": "cli",
-      "symbol": "SAGAR",
-      "status": "error",
-      "message": "SAGAR fetch failed (attempt 1): No parseable fiscal periods found for SAGAR",
-      "durationMs": 199
-    },
-    {
-      "id": "1795892455649-jhz86",
-      "timestamp": "2026-11-28T19:00:55.649Z",
-      "trigger": "cli",
-      "symbol": "STC",
-      "status": "success",
-      "message": "Collected 1 period(s) for STC (Q4 FY 2082/83) via Quarterly Filing.",
-      "durationMs": 232
-    },
-    {
-      "id": "1795892455486-fwlnq",
-      "timestamp": "2026-11-28T19:00:55.486Z",
-      "trigger": "cli",
-      "symbol": "BJHL",
-      "status": "success",
-      "message": "Collected 1 period(s) for BJHL (Q4 FY 2082/83) via Quarterly Filing.",
-      "durationMs": 123
-    },
-    {
-      "id": "1795892455316-je54l",
-      "timestamp": "2026-11-28T19:00:55.316Z",
-      "trigger": "cli",
-      "symbol": "TTL",
-      "status": "error",
-      "message": "TTL fetch failed (attempt 1): No parseable fiscal periods found for TTL",
-      "durationMs": 165
-    },
-    {
-      "id": "1795892455236-b17s1",
-      "timestamp": "2026-11-28T19:00:55.236Z",
-      "trigger": "cli",
-      "symbol": "SAPIL",
-      "status": "error",
-      "message": "SAPIL fetch failed (attempt 1): No parseable fiscal periods found for SAPIL",
-      "durationMs": 181
-    },
-    {
-      "id": "1795892455182-9zrb6",
-      "timestamp": "2026-11-28T19:00:55.182Z",
-      "trigger": "cli",
-      "symbol": "SAIL",
-      "status": "error",
-      "message": "SAIL fetch failed (attempt 1): No parseable fiscal periods found for SAIL",
-      "durationMs": 156
-    },
-    {
-      "id": "1795892454967-080z0",
-      "timestamp": "2026-11-28T19:00:54.967Z",
-      "trigger": "cli",
-      "symbol": "CREST",
-      "status": "error",
-      "message": "CREST fetch failed (attempt 1): No parseable fiscal periods found for CREST",
-      "durationMs": 125
-    },
-    {
-      "id": "1795892454874-u87ka",
-      "timestamp": "2026-11-28T19:00:54.874Z",
-      "trigger": "cli",
-      "symbol": "ECL",
-      "status": "error",
-      "message": "ECL fetch failed (attempt 1): No parseable fiscal periods found for ECL",
-      "durationMs": 131
-    },
-    {
-      "id": "1795892454844-qyhly",
-      "timestamp": "2026-11-28T19:00:54.844Z",
-      "trigger": "cli",
-      "symbol": "FMDBLP",
-      "status": "error",
-      "message": "FMDBLP fetch failed (attempt 1): No parseable fiscal periods found for FMDBLP",
-      "durationMs": 150
-    },
-    {
-      "id": "1795892454648-b7o2h",
-      "timestamp": "2026-11-28T19:00:54.648Z",
-      "trigger": "cli",
-      "symbol": "NRIC",
-      "status": "success",
-      "message": "Collected 1 period(s) for NRIC (Q3 FY 2082/83) via Quarterly Filing.",
-      "durationMs": 267
-    },
-    {
-      "id": "1795892454562-7uhvt",
-      "timestamp": "2026-11-28T19:00:54.562Z",
-      "trigger": "cli",
-      "symbol": "PCIL",
-      "status": "error",
-      "message": "PCIL fetch failed (attempt 1): No parseable fiscal periods found for PCIL",
-      "durationMs": 120
-    },
-    {
-      "id": "1795892454514-bll0h",
-      "timestamp": "2026-11-28T19:00:54.514Z",
-      "trigger": "cli",
-      "symbol": "BENH",
-      "status": "error",
-      "message": "BENH fetch failed (attempt 1): No parseable fiscal periods found for BENH",
-      "durationMs": 160
-    },
-    {
-      "id": "1795892454257-28bmf",
-      "timestamp": "2026-11-28T19:00:54.257Z",
-      "trigger": "cli",
-      "symbol": "LSLPO",
-      "status": "error",
-      "message": "LSLPO fetch failed (attempt 1): No parseable fiscal periods found for LSLPO",
-      "durationMs": 153
-    },
-    {
-      "id": "1795892454200-udpec",
-      "timestamp": "2026-11-28T19:00:54.200Z",
-      "trigger": "cli",
-      "symbol": "SOPL",
-      "status": "error",
-      "message": "SOPL fetch failed (attempt 1): No parseable fiscal periods found for SOPL",
-      "durationMs": 158
-    },
-    {
-      "id": "1795892454173-urxou",
-      "timestamp": "2026-11-28T19:00:54.173Z",
-      "trigger": "cli",
-      "symbol": "HRL",
-      "status": "success",
-      "message": "Collected 1 period(s) for HRL (Q3 FY 2082/83) via Quarterly Filing.",
-      "durationMs": 175
-    },
-    {
-      "id": "1795892453910-95ruf",
-      "timestamp": "2026-11-28T19:00:53.910Z",
-      "trigger": "cli",
-      "symbol": "SHPC",
-      "status": "success",
-      "message": "Collected 1 period(s) for SHPC (Q4 FY 2082/83) via Quarterly Filing.",
-      "durationMs": 353
-    },
-    {
-      "id": "1795892453861-7fxn9",
-      "timestamp": "2026-11-28T19:00:53.861Z",
-      "trigger": "cli",
-      "symbol": "SYPNL",
-      "status": "error",
-      "message": "SYPNL fetch failed (attempt 2): No parseable fiscal periods found for SYPNL",
-      "durationMs": 293
-    },
-    {
-      "id": "1795892453817-khos4",
-      "timestamp": "2026-11-28T19:00:53.817Z",
-      "trigger": "cli",
-      "symbol": "HIDCLP",
-      "status": "error",
-      "message": "HIDCLP fetch failed (attempt 3): No parseable fiscal periods found for HIDCLP",
-      "durationMs": 250
-    },
-    {
-      "id": "1795885390023-b6p2h",
-      "timestamp": "2026-11-28T17:03:10.023Z",
-      "trigger": "manual-batch",
-      "symbol": "HRL",
-      "status": "success",
-      "message": "Collected 1 period(s) for HRL (Q3 FY 2082/83) via Quarterly Filing.",
-      "durationMs": 625
-    },
-    {
-      "id": "1795885389397-3bh2g",
-      "timestamp": "2026-11-28T17:03:09.397Z",
-      "trigger": "manual-batch",
-      "symbol": "SYPNL",
-      "status": "error",
-      "message": "SYPNL fetch failed (attempt 1): No parseable fiscal periods found for SYPNL",
-      "durationMs": 640
-    },
-    {
-      "id": "1795885388755-3pbku",
-      "timestamp": "2026-11-28T17:03:08.755Z",
-      "trigger": "manual-batch",
-      "symbol": "HIDCLP",
-      "status": "error",
-      "message": "HIDCLP fetch failed (attempt 2): No parseable fiscal periods found for HIDCLP",
-      "durationMs": 623
-    },
-    {
-      "id": "1795885388131-497ak",
-      "timestamp": "2026-11-28T17:03:08.131Z",
-      "trigger": "manual-batch",
-      "symbol": "SHPC",
-      "status": "success",
-      "message": "Collected 1 period(s) for SHPC (Q4 FY 2082/83) via Quarterly Filing.",
-      "durationMs": 687
-    },
     {
       "id": "1795769111169-jdhbt",
       "timestamp": "2026-11-27T08:45:11.169Z",

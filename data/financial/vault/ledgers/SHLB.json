@@ -3,7 +3,7 @@
   "companyName": "Shrijanshil Laghubitta Bittiya Sanstha Limited",
   "sector": "Finance",
   "sectorGroup": "Banking",
-  "updatedAt": "2026-11-29T10:30:32.603Z",
+  "updatedAt": "2026-11-29T19:27:43.416Z",
   "records": [
     {
       "id": "SHLB:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-11-29T10:30:32.602Z",
+      "collectionDate": "2026-11-29T19:27:41.805Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/shlb",
       "validationStatus": "Verified",
@@ -295,7 +295,7 @@
           "provenance": "Unavailable"
         }
       },
-      "lineItemsCount": 84,
+      "lineItemsCount": 82,
       "rawLineItems": [
         {
           "tab": "BALANCE SHEET",
@@ -427,13 +427,6 @@
           "tab": "BALANCE SHEET",
           "section": "General",
           "particulars": "Due to Nepal Rastra Bank",
-          "rawValue": "0.00",
-          "numericValue": 0
-        },
-        {
-          "tab": "BALANCE SHEET",
-          "section": "General",
-          "particulars": "Derivative financial instruments",
           "rawValue": "0.00",
           "numericValue": 0
         },
@@ -748,13 +741,6 @@
         {
           "tab": "PROFIT & LOSS ACCOUNT",
           "section": "General",
-          "particulars": "Income tax relating to above items",
-          "rawValue": "0.00",
-          "numericValue": 0
-        },
-        {
-          "tab": "PROFIT & LOSS ACCOUNT",
-          "section": "General",
           "particulars": "Net other comprehsive income that are or may be reclassified to profit or loss",
           "rawValue": "0.00",
           "numericValue": 0
@@ -907,7 +893,8 @@
         "Specific operating cash flow figures not explicitly isolated in Q1 summaries",
         "Full audited annual report for FY 2080/81 pending detailed cross-verification of reserve components in some databases",
         "Exact current Government Bond yield curves for 2081/82 are dynamic; using generalized recent market benchmarks",
-        "Only 0/5 core financial indicators reported.",
+        "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
+        "Only 1/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
       "dataQualityFlags": [
@@ -921,9 +908,11 @@
           "provenance": "Unavailable"
         },
         "netProfit": {
-          "value": null,
+          "value": 1,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2081/82",
+          "source": "Cached Audit"
         },
         "revenue": {
           "value": null,
@@ -951,9 +940,11 @@
           "provenance": "Unavailable"
         },
         "roaPct": {
-          "value": null,
+          "value": 400,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Annualized Net Profit / Total Assets",
+          "period": "Q1 FY 2081/82"
         },
         "roicPct": {
           "value": null,
@@ -967,19 +958,25 @@
           "provenance": "Unavailable"
         },
         "netWorth": {
-          "value": null,
+          "value": 0,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Total Assets - Total Liabilities",
+          "period": "Q1 FY 2081/82"
         },
         "totalAssets": {
-          "value": null,
+          "value": 1,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2081/82",
+          "source": "Cached Audit"
         },
         "totalLiabilities": {
-          "value": null,
+          "value": 1,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2081/82",
+          "source": "Cached Audit"
         },
         "reserves": {
           "value": null,
@@ -1080,14 +1077,18 @@
           "provenance": "Unavailable"
         },
         "deposits": {
-          "value": null,
+          "value": 1,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2081/82",
+          "source": "Cached Audit"
         },
         "loans": {
-          "value": null,
+          "value": 1,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2081/82",
+          "source": "Cached Audit"
         },
         "nplPct": {
           "value": null,

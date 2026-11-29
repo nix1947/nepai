@@ -3,7 +3,7 @@
   "companyName": "Himalayan Everest Insurance Limited",
   "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-11-29T10:21:50.610Z",
+  "updatedAt": "2026-11-29T19:27:43.347Z",
   "records": [
     {
       "id": "HEI:2083/84:Q1",
@@ -19,12 +19,15 @@
       "collectionDate": "2026-11-27T08:31:06.313Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/hei",
-      "validationStatus": "Verified",
+      "validationStatus": "Incomplete",
       "validationNotes": [
         "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
+        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [],
+      "dataQualityFlags": [
+        "incomplete"
+      ],
       "metrics": {
         "eps": {
           "value": -16.05,

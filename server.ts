@@ -85,6 +85,16 @@ import type {
   AnalyzerStrategyFilter,
   AnalyzerTimeframe,
 } from './src/types/analyzer.ts';
+import type {
+  AlertMetricType,
+  AlertSeverity,
+  BaselineHorizon,
+} from './src/types/liveMarket.ts';
+import { LiveMarketEngine } from './server/live/liveMarketEngine.ts';
+import {
+  askLiveAiMarketAnalyst,
+  generateLiveDailyMarketReport,
+} from './server/live/liveAiAnalyst.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -150,6 +160,7 @@ async function startServer() {
   const fundamentalMonitor = new FundamentalMonitorService(store, fundamentalVault);
   const regulatoryKb = new RegulatoryKnowledgeBase(DATA_DIR);
   const companyIntel = new CompanyIntelService(DATA_DIR);
+  const liveEngine = new LiveMarketEngine(store);
 
   async function runDailyKbPipeline(opts: {
     agencies?: RegulatoryAgency[];
@@ -2819,6 +2830,275 @@ async function startServer() {
     const deleted = store.deleteDate(date);
     invalidateQuantFeedCache();
     res.json({ deleted, dates: store.getDates() });
+  });
+
+  // ---------------------------------------------------------------- NEPSE Quantum Live Market Intelligence Routes
+  app.get('/api/live/snapshot', async (req, res) => {
+    try {
+      const baseline = typeof req.query.baseline === 'string' ? req.query.baseline : undefined;
+      if (baseline && ['1d', '5d', '20d'].includes(baseline)) {
+        liveEngine.setConfig({ baselineHorizon: baseline as BaselineHorizon });
+      }
+      const force = req.query.force === 'true';
+      const snapshot = await liveEngine.getSnapshot(force);
+      if (!snapshot) {
+        res.status(503).json({ error: 'Live market engine has not collected any session data yet.' });
+        return;
+      }
+      res.json(snapshot);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to retrieve live market snapshot',
+      });
+    }
+  });
+
+  app.get('/api/live/stream', async (req, res) => {
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
+    if (typeof res.flushHeaders === 'function') res.flushHeaders();
+
+    liveEngine.addSubscriber();
+
+    const sendEvent = (event: string, data: unknown) => {
+      try {
+        res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+      } catch {
+        // client disconnected
+      }
+    };
+
+    const initial = await liveEngine.getSnapshot(false).catch(() => null);
+    if (initial) {
+      sendEvent('snapshot', { snapshot: initial, newAlerts: [] });
+    }
+
+    const onSnapshot = (payload: unknown) => {
+      sendEvent('snapshot', payload);
+    };
+    liveEngine.on('snapshot', onSnapshot);
+
+    const heartbeat = setInterval(() => {
+      try {
+        res.write(`: heartbeat ${Date.now()}\n\n`);
+      } catch {
+        // ignore
+      }
+    }, 20_000);
+
+    req.on('close', () => {
+      clearInterval(heartbeat);
+      liveEngine.off('snapshot', onSnapshot);
+      liveEngine.removeSubscriber();
+    });
+  });
+
+  app.post('/api/live/poll', async (_req, res) => {
+    try {
+      const snapshot = await liveEngine.pollOnce();
+      if (!snapshot) {
+        res.status(503).json({ error: 'Live poll produced no market data' });
+        return;
+      }
+      res.json(snapshot);
+    } catch (err) {
+      res.status(502).json({
+        error: err instanceof Error ? err.message : 'Live NEPSE poll failed',
+      });
+    }
+  });
+
+  app.post('/api/live/config', (req, res) => {
+    try {
+      const pollIntervalMs =
+        req.body?.pollIntervalMs !== undefined ? Number(req.body.pollIntervalMs) : undefined;
+      const baselineHorizon =
+        typeof req.body?.baselineHorizon === 'string' &&
+        ['1d', '5d', '20d'].includes(req.body.baselineHorizon)
+          ? (req.body.baselineHorizon as BaselineHorizon)
+          : undefined;
+      const cfg = liveEngine.setConfig({ pollIntervalMs, baselineHorizon });
+      res.json({
+        config: cfg,
+        snapshot: liveEngine.getCachedSnapshot(),
+      });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Invalid live market configuration',
+      });
+    }
+  });
+
+  app.get('/api/live/stock/:symbol', (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      res.json(liveEngine.getStockDeepDive(symbol));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Failed to load live deep dive for ${symbol}`,
+      });
+    }
+  });
+
+  app.post('/api/live/alerts/rules', (req, res) => {
+    try {
+      const validMetrics = new Set<AlertMetricType>([
+        'rvol',
+        'rto',
+        'change_pct',
+        'ltp_above',
+        'ltp_below',
+        'turnover',
+        'volume',
+        'anomaly_score',
+        'opportunity_score',
+      ]);
+      const validSeverities = new Set<AlertSeverity>(['Critical', 'High', 'Medium', 'Info']);
+      const metric = String(req.body?.metric || '') as AlertMetricType;
+      if (!validMetrics.has(metric)) {
+        res.status(400).json({ error: 'Invalid alert metric type' });
+        return;
+      }
+      const severity = validSeverities.has(req.body?.severity)
+        ? (req.body.severity as AlertSeverity)
+        : 'High';
+      const rule = liveEngine.alertEngine.addRule({
+        name: typeof req.body?.name === 'string' ? req.body.name : undefined,
+        symbol: String(req.body?.symbol || 'MARKET'),
+        metric,
+        threshold: Number(req.body?.threshold),
+        severity,
+        cooldownMinutes:
+          req.body?.cooldownMinutes !== undefined ? Number(req.body.cooldownMinutes) : 15,
+      });
+      res.json({ rule, rules: liveEngine.alertEngine.getRules() });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to create alert rule',
+      });
+    }
+  });
+
+  app.patch('/api/live/alerts/rules/:id', (req, res) => {
+    const updated = liveEngine.alertEngine.toggleRule(
+      String(req.params.id || ''),
+      Boolean(req.body?.enabled)
+    );
+    if (!updated) {
+      res.status(404).json({ error: 'Alert rule not found' });
+      return;
+    }
+    res.json({ rule: updated, rules: liveEngine.alertEngine.getRules() });
+  });
+
+  app.delete('/api/live/alerts/rules/:id', (req, res) => {
+    const removed = liveEngine.alertEngine.deleteRule(String(req.params.id || ''));
+    if (!removed) {
+      res.status(404).json({ error: 'Alert rule not found' });
+      return;
+    }
+    res.json({ deleted: true, rules: liveEngine.alertEngine.getRules() });
+  });
+
+  app.post('/api/live/alerts/ack', (_req, res) => {
+    liveEngine.alertEngine.acknowledgeAll();
+    res.json({ alerts: liveEngine.alertEngine.getEvents(60) });
+  });
+
+  app.post('/api/live/ai-analyst', async (req, res) => {
+    try {
+      const question = typeof req.body?.question === 'string' ? req.body.question.trim() : '';
+      if (!question) {
+        res.status(400).json({ error: 'Provide a market analysis question' });
+        return;
+      }
+      const snapshot = await liveEngine.getSnapshot(false);
+      if (!snapshot) {
+        res.status(503).json({ error: 'No live market snapshot loaded yet to analyze' });
+        return;
+      }
+      const reply = await askLiveAiMarketAnalyst(snapshot, question);
+      res.json(reply);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'AI Market Analyst failed';
+      const status =
+        msg.includes('GEMINI_API_KEY') || msg.includes('503') || msg.includes('high demand')
+          ? 503
+          : msg.includes('429')
+            ? 429
+            : 500;
+      res.status(status).json({ error: msg });
+    }
+  });
+
+  app.post('/api/live/ai-daily-report', async (_req, res) => {
+    try {
+      const snapshot = await liveEngine.getSnapshot(false);
+      if (!snapshot) {
+        res.status(503).json({ error: 'No live market snapshot loaded yet for daily report' });
+        return;
+      }
+      const report = await generateLiveDailyMarketReport(snapshot);
+      res.json(report);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'AI Daily Market Report failed';
+      const status =
+        msg.includes('GEMINI_API_KEY') || msg.includes('503') || msg.includes('high demand')
+          ? 503
+          : msg.includes('429')
+            ? 429
+            : 500;
+      res.status(status).json({ error: msg });
+    }
+  });
+
+  app.get('/api/live/replay', (req, res) => {
+    try {
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !/^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
+        res.status(400).json({ error: 'Invalid replay date format (expected YYYY-MM-DD)' });
+        return;
+      }
+      res.json(liveEngine.getReplaySession(dateParam));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load market replay session',
+      });
+    }
+  });
+
+  app.get('/api/live/signal-accuracy', (req, res) => {
+    try {
+      const h = Number(req.query.horizon || 3);
+      const horizonDays = [1, 3, 5].includes(h) ? h : 3;
+      res.json(liveEngine.getSignalAccuracy(horizonDays));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to evaluate signal accuracy',
+      });
+    }
+  });
+
+  app.get('/api/live/compare', (req, res) => {
+    try {
+      const raw = typeof req.query.symbols === 'string' ? req.query.symbols : '';
+      const syms = raw
+        .split(',')
+        .map((s) => s.trim().toUpperCase())
+        .filter((s) => isValidSymbol(s))
+        .slice(0, 5);
+      res.json(liveEngine.getCompareSeries(syms));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build 5-stock live comparison series',
+      });
+    }
   });
 
   // ---------------------------------------------------------------- Vite / Static Serving

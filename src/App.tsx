@@ -27,6 +27,7 @@ import {
   Menu,
   Moon,
   Radar,
+  Radio,
   RefreshCw,
   Scale,
   Search,
@@ -84,6 +85,7 @@ import { SettingsView } from './views/SettingsView';
 import { SignalScorecardView } from './views/SignalScorecardView';
 import { StockExplorerView } from './views/StockExplorerView';
 import { StrategicOutlookView } from './views/StrategicOutlookView';
+import { LiveMarketView } from './views/LiveMarketView';
 import { TodayBriefingView } from './views/TodayBriefingView';
 import { TopTurnoverView } from './views/TopTurnoverView';
 import { TurnoverDirectionView } from './views/TurnoverDirectionView';
@@ -91,6 +93,7 @@ import { ValuationView } from './views/ValuationView';
 
 type NavTab =
   | 'today'
+  | 'live-market'
   | 'master-screener'
   | 'portfolio'
   | 'screener'
@@ -136,6 +139,7 @@ const NAV_GROUPS: NavGroupConfig[] = [
     label: 'Start & Discovery',
     items: [
       { id: 'today', label: 'Today Briefing', icon: Home },
+      { id: 'live-market', label: 'Live Market Intel', icon: Radio },
       { id: 'master-screener', label: 'Master Screener', icon: SlidersHorizontal },
       { id: 'portfolio', label: 'Portfolio & Trade Desk', icon: Briefcase },
     ],
@@ -519,6 +523,7 @@ export default function App() {
   const currentNav = NAV_ITEMS.find((n) => n.id === activeTab)!;
   const needsMarketData =
     activeTab !== 'today' &&
+    activeTab !== 'live-market' &&
     activeTab !== 'algorithms' &&
     activeTab !== 'scheduler' &&
     activeTab !== 'macro' &&
@@ -930,6 +935,15 @@ export default function App() {
                   onOpenWatchlistDrawer={() => setWatchlistOpen(true)}
                   onOpenCompareDrawer={() => setCompareOpen(true)}
                   onOpenGuide={() => openGuide(0)}
+                />
+              )}
+              {activeTab === 'live-market' && (
+                <LiveMarketView
+                  onInspectSymbol={inspectSymbol}
+                  onOpenValuation={inspectInValuation}
+                  onInspectInScreener={inspectInScreener}
+                  onInspectInAnalyzer={inspectInAnalyzer}
+                  onOpenCompareDrawer={() => setCompareOpen(true)}
                 />
               )}
               {activeTab === 'overview' && (

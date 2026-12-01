@@ -929,6 +929,7 @@ export default function App() {
                   onOpenAnnualReports={inspectInAnnualReports}
                   onOpenWatchlistDrawer={() => setWatchlistOpen(true)}
                   onOpenCompareDrawer={() => setCompareOpen(true)}
+                  onOpenGuide={() => openGuide(0)}
                 />
               )}
               {activeTab === 'overview' && (

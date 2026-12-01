@@ -1,0 +1,44 @@
+{
+  "config": {
+    "enabled": true,
+    "time": "15:40",
+    "timezone": "Asia/Kathmandu",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "retryIfNotUpdated": true,
+    "retryDelayMinutes": 20,
+    "sourceMode": "github",
+    "githubRepo": "nix1947/nepai",
+    "githubBranch": "main",
+    "githubDataPath": "data",
+    "pushToGitHub": true,
+    "crawlKbDaily": true,
+    "autoCrawlOnSearch": true,
+    "autoPushOnSearchUpdate": true,
+    "morningIntelEnabled": true,
+    "morningIntelTime": "10:00",
+    "morningIntelBatchSize": 12
+  },
+  "history": [
+    {
+      "id": "1795947511848-ceovz",
+      "timestamp": "2026-11-29T10:18:31.848Z",
+      "trigger": "kb",
+      "status": "success",
+      "tradingDate": "2026-11-29",
+      "rowsSaved": 164,
+      "durationMs": 44248,
+      "message": "Pushed 164 updated file(s) under data/ to nix1947/nepai@main."
+    }
+  ],
+  "lastKbCrawlDate": null,
+  "lastGitHubPushDate": "2026-11-29",
+  "lastGitHubPushAt": "2026-11-29T10:18:31.848Z",
+  "lastMorningIntelDate": null,
+  "lastMorningIntelAt": null
+}

@@ -176,12 +176,15 @@ export interface SchedulerConfig {
   crawlKbDaily: boolean;
   autoCrawlOnSearch: boolean;
   autoPushOnSearchUpdate: boolean;
+  morningIntelEnabled?: boolean;
+  morningIntelTime?: string;
+  morningIntelBatchSize?: number;
 }
 
 export interface SchedulerLogEntry {
   id: string;
   timestamp: string;
-  trigger: 'scheduled' | 'manual' | 'backfill' | 'upload' | 'github' | 'kb' | 'search';
+  trigger: 'scheduled' | 'manual' | 'backfill' | 'upload' | 'github' | 'kb' | 'search' | 'morning-intel';
   status: 'success' | 'skipped' | 'error';
   tradingDate: string | null;
   rowsSaved: number;
@@ -194,10 +197,13 @@ export interface SchedulerStatus {
   isRunning: boolean;
   hasGitHubToken: boolean;
   nextRunIso: string | null;
+  nextMorningIntelIso?: string | null;
   lastRun: SchedulerLogEntry | null;
   history: SchedulerLogEntry[];
   loadedDates: string[];
   lastKbCrawlDate?: string | null;
+  lastMorningIntelDate?: string | null;
+  lastMorningIntelAt?: string | null;
   lastGitHubPushDate?: string | null;
   lastGitHubPushAt?: string | null;
   todaySearchedSymbolsCount?: number;

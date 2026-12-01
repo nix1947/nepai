@@ -56,6 +56,11 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
   const [crawlKbDaily, setCrawlKbDaily] = useState(true);
   const [autoCrawlOnSearch, setAutoCrawlOnSearch] = useState(true);
   const [autoPushOnSearchUpdate, setAutoPushOnSearchUpdate] = useState(true);
+  const [morningIntelEnabled, setMorningIntelEnabled] = useState(true);
+  const [morningIntelTime, setMorningIntelTime] = useState('10:00');
+  const [morningIntelBatchSize, setMorningIntelBatchSize] = useState(12);
+  const [morningTestSymbol, setMorningTestSymbol] = useState('');
+  const [runningMorningIntel, setRunningMorningIntel] = useState(false);
 
   // Backfill states
   const todayIso = new Date().toISOString().slice(0, 10);
@@ -117,6 +122,13 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
         setCrawlKbDaily(Boolean(data.config.crawlKbDaily ?? true));
         setAutoCrawlOnSearch(Boolean(data.config.autoCrawlOnSearch ?? true));
         setAutoPushOnSearchUpdate(Boolean(data.config.autoPushOnSearchUpdate ?? true));
+        setMorningIntelEnabled(Boolean(data.config.morningIntelEnabled ?? true));
+        setMorningIntelTime(data.config.morningIntelTime || '10:00');
+        setMorningIntelBatchSize(
+          typeof data.config.morningIntelBatchSize === 'number'
+            ? data.config.morningIntelBatchSize
+            : 12
+        );
         if (data.config.githubRepo) {
           setPushRepoName(data.config.githubRepo);
         }
@@ -184,11 +196,14 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
           crawlKbDaily,
           autoCrawlOnSearch,
           autoPushOnSearchUpdate,
+          morningIntelEnabled,
+          morningIntelTime,
+          morningIntelBatchSize,
         }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to save schedule');
-      setNotice({ kind: 'success', text: 'Daily scheduler, KB auto-crawl, and GitHub auto-push settings saved.' });
+      setNotice({ kind: 'success', text: 'Daily scheduler, 10 AM Morning Intel, KB auto-crawl, and GitHub auto-push settings saved.' });
       await loadStatus();
     } catch (err) {
       setNotice({ kind: 'error', text: err instanceof Error ? err.message : 'Save failed' });
@@ -368,6 +383,39 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
     }
   };
 
+  const runMorningIntelNow = async () => {
+    setRunningMorningIntel(true);
+    setNotice(null);
+    try {
+      const sym = morningTestSymbol.trim().toUpperCase();
+      const res = await fetch('/api/scheduler/run-morning-intel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          force: true,
+          batchSize: morningIntelBatchSize,
+          symbol: sym || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Morning intel job failed');
+      const entry: SchedulerLogEntry | undefined = data.entry;
+      setNotice({
+        kind: entry?.status === 'error' ? 'error' : 'success',
+        text: entry?.message || 'Morning ShareSansar + NepseAlpha + Quarterly crawl completed.',
+      });
+      await loadStatus();
+      onDataChanged();
+    } catch (err) {
+      setNotice({
+        kind: 'error',
+        text: err instanceof Error ? err.message : 'Morning intel job failed',
+      });
+    } finally {
+      setRunningMorningIntel(false);
+    }
+  };
+
   const startBackfill = async () => {
     setNotice(null);
     try {
@@ -508,15 +556,21 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
       {/* Status summary row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs text-slate-500 dark:text-slate-400">Once-a-Day Pull &amp; KB Crawl</div>
+          <div className="text-xs text-slate-500 dark:text-slate-400">Once-a-Day Pull &amp; Morning Intel</div>
           <div className="mt-1 text-base font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
-            {status?.config.enabled ? `Active · ${status.config.time} (${status.config.timezone})` : 'Paused'}
+            {status?.config.enabled ? `EOD ${status.config.time}` : 'EOD Paused'}
+            {' · '}
+            {status?.config.morningIntelEnabled !== false
+              ? `AM ${status?.config.morningIntelTime || '10:00'}`
+              : 'AM Paused'}
           </div>
           <div className="mt-1 text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400">
-            Next: {status?.nextRunIso ? `${formatDateTimeLocal(status.nextRunIso)} (${formatTimeUntil(status.nextRunIso)})` : '–'}
+            Next EOD: {status?.nextRunIso ? `${formatDateTimeLocal(status.nextRunIso)} (${formatTimeUntil(status.nextRunIso)})` : '–'}
           </div>
           <div className="mt-0.5 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
-            Last KB Crawl: {status?.lastKbCrawlDate || 'Pending today'}
+            Next 10 AM Intel: {status?.nextMorningIntelIso ? `${formatDateTimeLocal(status.nextMorningIntelIso)} (${formatTimeUntil(status.nextMorningIntelIso)})` : 'Paused'}
+            {' · '}
+            Last: {status?.lastMorningIntelDate || status?.lastKbCrawlDate || 'Pending'}
           </div>
         </div>
 
@@ -562,58 +616,82 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
             <div className="flex items-center gap-2">
               <Database className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
               <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                Gemini Regulatory, Annual &amp; Quarterly Knowledge Base Crawler
+                10:00 AM Morning Company Intel &amp; Multi-Agency Knowledge Base Crawler
               </h3>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-              One-click Gemini Search Grounding + direct portal crawl for{' '}
-              <span className="font-mono font-medium">NRB, NIA, SEBON, CDSC, ICRA, CARE, NEPSE</span>,
-              audited Annual Reports, and due Quarterly Financial Statements. Scheduled daily runs crawl once per day and push updates to GitHub automatically; GitHub Actions also runs at{' '}
-              <span className="font-mono">18:08 NPT</span>.
+              Runs daily at <span className="font-mono font-medium">10:00 AM ({timezone})</span> to scrape ShareSansar company tabs (News, Events, Announcements, Dividends, AGM, Right Shares, Auctions), NepseAlpha quarterly metrics, and regulators (
+              <span className="font-mono font-medium">NRB, NIA, SEBON, CDSC, ICRA, CARE, NEPSE</span>
+              ), distill takeaways into the Knowledge Base, and push updated archives to GitHub automatically.
             </p>
           </div>
 
-          <button
-            type="button"
-            disabled={crawlingKb}
-            onClick={() => void runGeminiKbCrawl()}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-md bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {crawlingKb ? (
-              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Sparkles className="w-3.5 h-3.5" />
-            )}
-            <span>
-              {crawlingKb
-                ? 'Crawling NRB, NIA, SEBON, CDSC & Annuals…'
-                : 'Crawl with Gemini & Update Knowledge Base'}
-            </span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <input
+              type="text"
+              value={morningTestSymbol}
+              onChange={(e) => setMorningTestSymbol(e.target.value.toUpperCase())}
+              placeholder="Optional ticker (e.g. SNLI)"
+              aria-label="Optional ticker for morning intel crawl"
+              className="w-40 px-2.5 py-2 text-xs font-mono rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100"
+            />
+            <button
+              type="button"
+              disabled={runningMorningIntel || crawlingKb}
+              onClick={() => void runMorningIntelNow()}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${runningMorningIntel ? 'animate-spin' : ''}`} />
+              <span>
+                {runningMorningIntel
+                  ? 'Running Morning Intel…'
+                  : morningTestSymbol.trim()
+                    ? `Scrape & Distill ${morningTestSymbol.trim().toUpperCase()}`
+                    : 'Run 10 AM Intel Job Now'}
+              </span>
+            </button>
+            <button
+              type="button"
+              disabled={crawlingKb || runningMorningIntel}
+              onClick={() => void runGeminiKbCrawl()}
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-md bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {crawlingKb ? (
+                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Sparkles className="w-3.5 h-3.5" />
+              )}
+              <span>
+                {crawlingKb
+                  ? 'Crawling All Agencies…'
+                  : 'Crawl All Agencies & Update KB'}
+              </span>
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
           <div className="border border-slate-100 dark:border-slate-800 rounded p-3 space-y-1">
             <div className="font-medium text-slate-800 dark:text-slate-200">
-              Daily KB &amp; Agency Crunch (GitHub)
+              Morning Company &amp; Quarterly Feed
             </div>
             <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-              knowledge-base-crawl.yml · Daily 18:08 NPT
+              Daily 10:00 NPT · GitHub Action + In-App Cron
             </div>
             <div className="text-[11px] text-slate-600 dark:text-slate-300">
-              Crawls NRB, NIA, SEBON, CDSC, ICRA, CARE, NEPSE, due quarterly filings &amp; Gemini annual distillations.
+              Scrapes ShareSansar company news/disclosures, NepseAlpha quarterly ratios &amp; archives permanently.
             </div>
           </div>
 
           <div className="border border-slate-100 dark:border-slate-800 rounded p-3 space-y-1">
             <div className="font-medium text-slate-800 dark:text-slate-200">
-              Quarter-End +15d Fundamentals (GitHub)
+              Evening Regulatory &amp; Qtr Audit (GitHub)
             </div>
             <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-              quarterly-fundamentals.yml · Daily 17:12 NPT
+              knowledge-base-crawl.yml · 10:00 &amp; 18:08 NPT
             </div>
             <div className="text-[11px] text-slate-600 dark:text-slate-300">
-              Collects upcoming Q1–Q4/Annual reports once +15d post quarter-end opens &amp; updates ledgers.
+              Collects NRB, NIA, SEBON, CDSC, ICRA, CARE, due quarterly filings &amp; Gemini annual distillations.
             </div>
           </div>
 
@@ -864,6 +942,38 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
                 />
                 <span>Auto-push updated Knowledge Base &amp; data files to GitHub on stock searches</span>
               </label>
+
+              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                <label className="sm:col-span-6 flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={morningIntelEnabled}
+                    onChange={(e) => setMorningIntelEnabled(e.target.checked)}
+                    className="rounded border-slate-300 text-blue-600"
+                  />
+                  <span>Daily Morning ShareSansar + NepseAlpha + Quarterly Job</span>
+                </label>
+                <label className="sm:col-span-3 flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                  <span>AM Time:</span>
+                  <input
+                    type="time"
+                    value={morningIntelTime}
+                    onChange={(e) => setMorningIntelTime(e.target.value)}
+                    className="px-2 py-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 font-mono"
+                  />
+                </label>
+                <label className="sm:col-span-3 flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+                  <span>Batch:</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={35}
+                    value={morningIntelBatchSize}
+                    onChange={(e) => setMorningIntelBatchSize(Number(e.target.value))}
+                    className="w-16 px-2 py-1 rounded border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 font-mono"
+                  />
+                </label>
+              </div>
             </div>
           </div>
 

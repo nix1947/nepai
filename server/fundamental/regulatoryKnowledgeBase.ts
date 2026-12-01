@@ -26,16 +26,19 @@ import { classifySectorGroup } from './nepalCalendar.ts';
 export const ALL_AGENCIES: RegulatoryAgency[] = [
   'ICRA',
   'CARE',
+  'INFOMERICS',
   'NRB',
   'NIA',
   'SEBON',
   'NEPSE',
   'CDSC',
+  'GOVT',
 ];
 
 const AGENCY_DIRECT_URLS: Record<RegulatoryAgency, string[]> = {
   ICRA: ['https://www.icranepal.com/recent-rating/', 'https://www.icranepal.com/'],
   CARE: ['https://www.careratingsnepal.com/', 'https://www.careratingsnepal.com/rating-list/'],
+  INFOMERICS: ['https://www.infomericsnepal.com/', 'https://www.infomericsnepal.com/press-release/'],
   NRB: ['https://www.nrb.org.np/category/notices/', 'https://www.nrb.org.np/category/circulars/'],
   NIA: ['https://nia.gov.np/', 'https://nia.gov.np/category/notice/'],
   SEBON: ['https://www.sebon.gov.np/notices', 'https://www.sebon.gov.np/'],
@@ -45,6 +48,7 @@ const AGENCY_DIRECT_URLS: Record<RegulatoryAgency, string[]> = {
     'https://www.nepalstock.com/news',
   ],
   CDSC: ['https://cdsc.com.np/', 'https://cdsc.com.np/notice'],
+  GOVT: ['https://mof.gov.np/', 'https://www.sharesansar.com/category/latest'],
 };
 
 const AGENCY_SEARCH_SPEC: Record<
@@ -63,11 +67,17 @@ const AGENCY_SEARCH_SPEC: Record<
     focus:
       'Latest CARE Ratings Nepal issuer and bank facility ratings (e.g. CARE-NP A-, BBB+), outlooks, watch statuses, and rating rationales for NEPSE-listed companies.',
   },
+  INFOMERICS: {
+    label: 'Infomerics Credit Rating Nepal',
+    domainHint: 'site:infomericsnepal.com',
+    focus:
+      'Latest Infomerics Nepal issuer and bank loan ratings (e.g. IRN AA-, IRN A+, IRN BBB), outlooks, rating actions, and credit rationales for NEPSE-listed companies.',
+  },
   NRB: {
     label: 'Nepal Rastra Bank (NRB)',
     domainHint: 'site:nrb.org.np',
     focus:
-      'Latest NRB monthly/quarterly BFI financial stability reports, commercial bank/development bank/microfinance directives, NPL/CAR/CD ratio rules, base rate and dividend cap notices affecting BFIs.',
+      'Latest NRB monthly/quarterly BFI financial stability reports, monetary policy updates, NPL/CAR/CD ratio rules, base rate and dividend cap notices affecting BFIs.',
   },
   NIA: {
     label: 'Nepal Insurance Authority (nia.gov.np)',
@@ -92,6 +102,12 @@ const AGENCY_SEARCH_SPEC: Record<
     domainHint: 'site:cdsc.com.np',
     focus:
       'Latest CDSC notices on demat share credit, bonus/right share listing, promoter/public share lock-in expiry disclosures, and MeroShare corporate action settlements.',
+  },
+  GOVT: {
+    label: 'Nepal Government / MoF / Energy Policy',
+    domainHint: 'site:mof.gov.np',
+    focus:
+      'Latest Nepal Government Ministry of Finance federal budget tax policies, hydropower PPA/NEA/Electricity Regulatory Commission decisions, customs duties, and macro fiscal incentives affecting listed sectors.',
   },
 };
 
@@ -204,13 +220,14 @@ function safeHttpUrl(raw: unknown): string | null {
 }
 
 function extractRatingFromText(text: string): {
-  agency: 'ICRA' | 'CARE' | null;
+  agency: 'ICRA' | 'CARE' | 'INFOMERICS' | null;
   grade: string | null;
   outlook: RatingOutlook;
 } {
   const icraMatch = text.match(/\[?ICRANP(?:-IR)?\]?\s*(AAA|AA[+-]?|A[+-]?|BBB[+-]?|BB[+-]?|B[+-]?|C[+-]?|D)\b/i);
   const careMatch = text.match(/CARE-NP\s*(AAA|AA[+-]?|A[+-]?|BBB[+-]?|BB[+-]?|B[+-]?|C[+-]?|D)\b/i);
-  let agency: 'ICRA' | 'CARE' | null = null;
+  const irnMatch = text.match(/(?:\[?IRN\]?|INFOMERICS(?:\s+NEPAL)?)\s*(AAA|AA[+-]?|A[+-]?|BBB[+-]?|BB[+-]?|B[+-]?|C[+-]?|D)\b/i);
+  let agency: 'ICRA' | 'CARE' | 'INFOMERICS' | null = null;
   let grade: string | null = null;
   if (icraMatch) {
     agency = 'ICRA';
@@ -218,6 +235,9 @@ function extractRatingFromText(text: string): {
   } else if (careMatch) {
     agency = 'CARE';
     grade = `CARE-NP ${careMatch[1].toUpperCase()}`;
+  } else if (irnMatch) {
+    agency = 'INFOMERICS';
+    grade = `IRN ${irnMatch[1].toUpperCase()}`;
   }
 
   const lower = text.toLowerCase();
@@ -283,11 +303,13 @@ function extractGroundingCitations(
     let agency: RegulatoryAgency = defaultAgency;
     if (lower.includes('icranepal')) agency = 'ICRA';
     else if (lower.includes('careratingsnepal')) agency = 'CARE';
+    else if (lower.includes('infomericsnepal')) agency = 'INFOMERICS';
     else if (lower.includes('nrb.org')) agency = 'NRB';
     else if (lower.includes('nia.gov') || lower.includes('beema')) agency = 'NIA';
     else if (lower.includes('sebon')) agency = 'SEBON';
     else if (lower.includes('nepalstock')) agency = 'NEPSE';
     else if (lower.includes('cdsc')) agency = 'CDSC';
+    else if (lower.includes('mof.gov') || lower.includes('erc.gov')) agency = 'GOVT';
     out.push({ title, uri, agency });
   }
   return out;
@@ -589,7 +611,7 @@ export class RegulatoryKnowledgeBase {
             ...(item.fundamentalRedFlags || []),
           ].filter(Boolean);
           const citations: RegulatoryKbCitation[] = (item.sources || [])
-            .map((s) => {
+            .map((s): RegulatoryKbCitation | null => {
               const uri = safeHttpUrl(s.uri);
               if (!uri) return null;
               const lower = uri.toLowerCase();
@@ -603,9 +625,13 @@ export class RegulatoryKnowledgeBase {
                       ? 'ICRA'
                       : lower.includes('care')
                         ? 'CARE'
-                        : lower.includes('cdsc')
-                          ? 'CDSC'
-                          : 'NEPSE';
+                        : lower.includes('infomerics')
+                          ? 'INFOMERICS'
+                          : lower.includes('cdsc')
+                            ? 'CDSC'
+                            : lower.includes('mof.gov')
+                              ? 'GOVT'
+                              : 'NEPSE';
               return { title: String(s.title || uri), uri, agency };
             })
             .filter((c): c is RegulatoryKbCitation => Boolean(c));
@@ -791,11 +817,13 @@ export class RegulatoryKnowledgeBase {
     const byAgency: Record<RegulatoryAgency, number> = {
       ICRA: 0,
       CARE: 0,
+      INFOMERICS: 0,
       NRB: 0,
       NIA: 0,
       SEBON: 0,
       NEPSE: 0,
       CDSC: 0,
+      GOVT: 0,
     };
     for (const n of this.state.notices) {
       if (byAgency[n.agency] !== undefined) {
@@ -1052,15 +1080,19 @@ export class RegulatoryKnowledgeBase {
         ? 'ICRA'
         : lower.includes('careratingsnepal')
           ? 'CARE'
-          : lower.includes('nrb.org')
-            ? 'NRB'
-            : lower.includes('nia.gov') || lower.includes('beema')
-              ? 'NIA'
-              : lower.includes('sebon')
-                ? 'SEBON'
-                : lower.includes('cdsc')
-                  ? 'CDSC'
-                  : 'NEPSE';
+          : lower.includes('infomericsnepal')
+            ? 'INFOMERICS'
+            : lower.includes('nrb.org')
+              ? 'NRB'
+              : lower.includes('nia.gov') || lower.includes('beema')
+                ? 'NIA'
+                : lower.includes('sebon')
+                  ? 'SEBON'
+                  : lower.includes('cdsc')
+                    ? 'CDSC'
+                    : lower.includes('mof.gov')
+                      ? 'GOVT'
+                      : 'NEPSE';
       newCitations.push({ title: String(src.title || uri), uri, agency });
     }
 
@@ -1473,7 +1505,7 @@ Return ONLY valid JSON matching this schema:
             citations: [],
           };
 
-          if ((agency === 'ICRA' || agency === 'CARE') && ratingGrade) {
+          if ((agency === 'ICRA' || agency === 'CARE' || agency === 'INFOMERICS') && ratingGrade) {
             existing.creditRating = {
               agency,
               ratingGrade,
@@ -1558,7 +1590,7 @@ Return ONLY valid JSON matching this schema:
         citations: [],
       };
 
-      if ((notice.agency === 'ICRA' || notice.agency === 'CARE') && notice.ratingGrade) {
+      if ((notice.agency === 'ICRA' || notice.agency === 'CARE' || notice.agency === 'INFOMERICS') && notice.ratingGrade) {
         existing.creditRating = {
           agency: notice.agency,
           ratingGrade: notice.ratingGrade,
@@ -1699,6 +1731,184 @@ Return ONLY valid JSON matching this schema:
     this.state.lastHarvestAt = nowIso;
     this.save();
     return existing;
+  }
+
+  public recordCompanyNewsFeedDistillation(params: {
+    symbol: string;
+    companyName: string;
+    sector: string;
+    sectorGroup: SectorGroup;
+    sourceUrl: string | null;
+    executiveDigest: string;
+    keyDisclosuresSummary?: string | null;
+    tailwinds?: string[];
+    riskFlags?: string[];
+    ratingMention?: string | null;
+    regulatoryStanding?: RegulatoryStanding;
+    lockInOverhangFlag?: boolean;
+    corporateActions?: CorporateActionRecord[];
+    lockInEvents?: LockInEventRecord[];
+    notices?: RegulatoryKbNotice[];
+    citations?: RegulatoryKbCitation[];
+  }): {
+    entry: CompanyKnowledgeBaseEntry;
+    corporateActionsSynced: number;
+    noticesAdded: number;
+  } {
+    this.initIfNeeded();
+    const sym = params.symbol.trim().toUpperCase();
+    const nowIso = new Date().toISOString();
+    const existing = this.state.companies[sym] || {
+      symbol: sym,
+      companyName: params.companyName,
+      sector: params.sector,
+      sectorGroup: params.sectorGroup,
+      updatedAt: nowIso,
+      dataStatus: 'Live' as const,
+      creditRating: {
+        agency: null,
+        ratingGrade: null,
+        outlook: 'Not Rated' as RatingOutlook,
+        ratingAction: null,
+        rationale: null,
+        lastRatedDate: null,
+      },
+      regulatoryStanding: 'Clean' as RegulatoryStanding,
+      nrbAssessment: null,
+      niaAssessment: null,
+      sebonStatus: null,
+      nepseDisclosures: null,
+      cdscStatus: null,
+      lockInOverhangFlag: false,
+      tailwinds: [],
+      riskFlags: [],
+      citations: [],
+    };
+
+    if (params.keyDisclosuresSummary || params.executiveDigest) {
+      existing.nepseDisclosures =
+        (params.keyDisclosuresSummary || params.executiveDigest).trim().slice(0, 600);
+    }
+
+    if (params.ratingMention && !existing.creditRating.ratingGrade) {
+      const parsedRating = extractRatingFromText(params.ratingMention);
+      if (parsedRating.grade) {
+        existing.creditRating = {
+          agency:
+            parsedRating.agency ||
+            (/icra/i.test(params.ratingMention)
+              ? 'ICRA'
+              : /care/i.test(params.ratingMention)
+                ? 'CARE'
+                : /irn|infomerics/i.test(params.ratingMention)
+                  ? 'INFOMERICS'
+                  : null),
+          ratingGrade: parsedRating.grade,
+          outlook: parsedRating.outlook,
+          ratingAction: existing.creditRating.ratingAction || 'Observed in Company News',
+          rationale: params.ratingMention.slice(0, 240),
+          lastRatedDate: nowIso.slice(0, 10),
+        };
+      }
+    }
+
+    if (params.regulatoryStanding && params.regulatoryStanding !== 'Unknown') {
+      if (
+        existing.regulatoryStanding === 'Unknown' ||
+        params.regulatoryStanding === 'Alert' ||
+        (params.regulatoryStanding === 'Watch' && existing.regulatoryStanding !== 'Alert') ||
+        (params.regulatoryStanding === 'Positive' && existing.regulatoryStanding === 'Clean')
+      ) {
+        existing.regulatoryStanding = params.regulatoryStanding;
+      }
+    } else if (existing.regulatoryStanding === 'Unknown') {
+      existing.regulatoryStanding = 'Clean';
+    }
+
+    if (params.lockInOverhangFlag) {
+      existing.lockInOverhangFlag = true;
+    }
+
+    for (const t of params.tailwinds || []) {
+      const clean = t.trim();
+      if (clean && !existing.tailwinds.includes(clean)) {
+        existing.tailwinds.unshift(clean);
+      }
+    }
+    for (const r of params.riskFlags || []) {
+      const clean = r.trim();
+      if (clean && !existing.riskFlags.includes(clean)) {
+        existing.riskFlags.unshift(clean);
+      }
+    }
+    existing.tailwinds = existing.tailwinds.slice(0, 10);
+    existing.riskFlags = existing.riskFlags.slice(0, 10);
+
+    const safeUrl = safeHttpUrl(params.sourceUrl);
+    if (safeUrl && !existing.citations.some((c) => c.uri === safeUrl)) {
+      existing.citations.unshift({
+        title: `${sym} ShareSansar Company Disclosures`,
+        uri: safeUrl,
+        agency: 'NEPSE',
+      });
+    }
+    for (const cit of params.citations || []) {
+      const u = safeHttpUrl(cit.uri);
+      if (u && !existing.citations.some((c) => c.uri === u)) {
+        existing.citations.push({ ...cit, uri: u });
+      }
+    }
+    existing.citations = existing.citations.slice(0, 12);
+    existing.updatedAt = nowIso;
+    existing.dataStatus = 'Live';
+    this.state.companies[sym] = existing;
+
+    let corporateActionsSynced = 0;
+    for (const ca of params.corporateActions || []) {
+      this.upsertCorporateAction(ca);
+      corporateActionsSynced++;
+    }
+    for (const li of params.lockInEvents || []) {
+      this.upsertLockInEvent(li);
+    }
+
+    let noticesAdded = 0;
+    for (const n of params.notices || []) {
+      this.upsertNotice(n);
+      noticesAdded++;
+    }
+
+    if (params.executiveDigest.trim()) {
+      this.upsertNotice({
+        id: makeNoticeId('NEPSE', `${sym} Company News & Quarterly Digest`, safeUrl),
+        agency: 'NEPSE',
+        title: `${sym} ShareSansar & Quarterly Feed Digest`,
+        publishedDate: nowIso.slice(0, 10),
+        summary: params.executiveDigest.trim().slice(0, 500),
+        url: safeUrl,
+        symbols: [sym],
+        sectorGroups: [params.sectorGroup],
+        impact:
+          existing.regulatoryStanding === 'Alert'
+            ? 'Negative'
+            : existing.regulatoryStanding === 'Positive'
+              ? 'Positive'
+              : 'Neutral',
+        ratingGrade: existing.creditRating.ratingGrade,
+        ratingOutlook: existing.creditRating.outlook,
+        retrievedAt: nowIso,
+        method: 'Direct Scrape',
+      });
+      noticesAdded++;
+    }
+
+    this.state.lastHarvestAt = nowIso;
+    this.save();
+    return {
+      entry: existing,
+      corporateActionsSynced,
+      noticesAdded,
+    };
   }
 
   private async fetchShareSansarCorporatePortals(
@@ -2252,14 +2462,14 @@ Return ONLY valid JSON:
     });
 
     const prompt = `You are a Nepal regulatory, credit-rating, and capital-markets researcher.
-Use Google Search to retrieve VERIFIED regulatory & credit rating intelligence for these NEPSE-listed companies:
+Use Google Search to retrieve ONLY CURRENT & UPCOMING (present/recent 2025-2026) VERIFIED regulatory, government-policy, and credit-rating actions for these NEPSE-listed companies (do NOT summarize old historical annual reports):
 ${companyList.map((c) => `- ${c.symbol}: ${c.companyName} (Sector: ${c.sector}, Group: ${c.sectorGroup})`).join('\n')}
 
 Check across official Nepali institutions:
-1. Rating Agencies: ICRA Nepal (icranepal.com) & CARE Ratings Nepal (careratingsnepal.com) — issuer/instrument rating grade (e.g., [ICRANP-IR] A-, CARE-NP BBB+), outlook, rating action, and rationale.
-2. BFIs (if Banking/Microfinance): Nepal Rastra Bank (nrb.org.np) supervisory metrics (CAR, NPL, CD ratio, directives/dividend compliance).
-3. Insurance (if Insurance): Nepal Insurance Authority (nia.gov.np) solvency ratio, premium growth, capital compliance.
-4. All Sectors (Prioritize Audited Annual Reports ~70% over Interim Quarterly notes): SEBON (sebon.gov.np) approvals/pipeline/enforcement, NEPSE (nepalstock.com) audited Annual Report / AGM dividend approvals & disclosures, CDSC (cdsc.com.np) demat & promoter lock-in expiry status (flag true ONLY if an upcoming promoter lock-in expiry supply overhang is verified).
+1. Rating Agencies: ICRA Nepal (icranepal.com), CARE Ratings Nepal (careratingsnepal.com), and Infomerics Credit Rating Nepal (infomericsnepal.com) — latest issuer/instrument rating grade (e.g., [ICRANP-IR] A-, CARE-NP BBB+, IRN AA-), outlook, rating action (Upgraded/Downgraded/Reaffirmed), and rationale.
+2. BFIs (if Banking/Microfinance): Nepal Rastra Bank (nrb.org.np) supervisory & monetary policy directives, dividend cap notices.
+3. Insurance (if Insurance): Nepal Insurance Authority (nia.gov.np) solvency ratio & capital compliance directives.
+4. Government & Capital Market Regulators: SEBON (sebon.gov.np) right-share/debenture/IPO approvals or enforcement, NEPSE (nepalstock.com) recent AGM/dividend/price-sensitive notices, CDSC (cdsc.com.np) promoter lock-in expiry alerts, and Nepal Government / MoF budget tax or hydropower PPA decisions affecting the stock.
 
 STRICT ANTI-FABRICATION RULE:
 - Report ONLY facts found via search. If no rating or agency report is found for a company, set those fields to null / "Not Rated" — NEVER fabricate ratings or numbers.
@@ -2269,8 +2479,8 @@ Return ONLY valid JSON:
   "companies": [
     {
       "symbol": "TICKER",
-      "ratingAgency": "ICRA" | "CARE" | null,
-      "ratingGrade": "e.g. [ICRANP-IR] A- or CARE-NP BBB+ or null",
+      "ratingAgency": "ICRA" | "CARE" | "INFOMERICS" | null,
+      "ratingGrade": "e.g. [ICRANP-IR] A-, CARE-NP BBB+, IRN A+ or null",
       "ratingOutlook": "Positive" | "Stable" | "Negative" | "Watch" | "Not Rated",
       "ratingAction": "Reaffirmed / Upgraded / Downgraded / Assigned or null",
       "ratingRationale": "1-2 sentence verified rationale or null",
@@ -2282,8 +2492,8 @@ Return ONLY valid JSON:
       "nepseDisclosures": "Verified NEPSE dividend/AGM/notice note or null",
       "cdscStatus": "Verified CDSC demat/lock-in note or null",
       "lockInOverhangFlag": false,
-      "tailwinds": ["Verified fundamental/regulatory tailwind"],
-      "riskFlags": ["Verified regulatory/rating/lock-in risk flag"]
+      "tailwinds": ["Verified current/upcoming fundamental, regulatory, or govt-policy tailwind"],
+      "riskFlags": ["Verified regulatory/rating/govt/lock-in risk flag"]
     }
   ]
 }`;
@@ -2331,14 +2541,16 @@ Return ONLY valid JSON:
 
       const grade = strOrNull(found.ratingGrade);
       const rawAgency = String(found.ratingAgency || '').toUpperCase();
-      const ratingAgency: 'ICRA' | 'CARE' | null =
-        rawAgency === 'ICRA' || rawAgency === 'CARE'
+      const ratingAgency: 'ICRA' | 'CARE' | 'INFOMERICS' | null =
+        rawAgency === 'ICRA' || rawAgency === 'CARE' || rawAgency === 'INFOMERICS'
           ? rawAgency
-          : grade?.toUpperCase().includes('ICRA')
-            ? 'ICRA'
-            : grade?.toUpperCase().includes('CARE')
-              ? 'CARE'
-              : null;
+          : rawAgency.includes('IRN') || grade?.toUpperCase().includes('IRN') || grade?.toUpperCase().includes('INFOMERICS')
+            ? 'INFOMERICS'
+            : grade?.toUpperCase().includes('ICRA')
+              ? 'ICRA'
+              : grade?.toUpperCase().includes('CARE')
+                ? 'CARE'
+                : null;
 
       const symCitations = allCitations.filter((c) => {
         const lower = `${c.title} ${c.uri}`.toLowerCase();

@@ -3,7 +3,7 @@
   "companyName": "Kalanga Hydro Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-01T08:51:03.092Z",
+  "updatedAt": "2026-12-01T10:28:06.835Z",
   "records": [
     {
       "id": "KAHL:2083/84:Q1",
@@ -186,9 +186,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": null,
+          "value": 25.83,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 4.66,

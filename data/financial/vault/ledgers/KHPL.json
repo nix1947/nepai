@@ -3,7 +3,7 @@
   "companyName": "Kalinchowk Hydropower Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-01T08:51:03.094Z",
+  "updatedAt": "2026-12-01T10:28:06.837Z",
   "records": [
     {
       "id": "KHPL:2083/84:Q1",
@@ -186,9 +186,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": null,
+          "value": 205.41,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 6.53,

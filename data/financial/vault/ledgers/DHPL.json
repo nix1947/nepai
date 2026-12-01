@@ -3,7 +3,7 @@
   "companyName": "Dibyashwari Hydropower Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-01T08:51:03.063Z",
+  "updatedAt": "2026-12-01T10:28:06.794Z",
   "records": [
     {
       "id": "DHPL:2083/84:Q1",
@@ -186,9 +186,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": null,
+          "value": 12.18,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 19.31,

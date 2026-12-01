@@ -3,7 +3,7 @@
   "companyName": "Sonapur Minerals and Oil Limited",
   "sector": "Manufacturing & Processing",
   "sectorGroup": "Manufacturing",
-  "updatedAt": "2026-11-27T08:56:37.906Z",
+  "updatedAt": "2026-12-01T10:28:06.883Z",
   "records": [
     {
       "id": "SONA:2083/84:Q1",
@@ -39,9 +39,11 @@
           "provenance": "Unavailable"
         },
         "revenue": {
-          "value": null,
+          "value": 705382.15,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
           "value": null,
@@ -214,9 +216,11 @@
           "provenance": "Unavailable"
         },
         "loans": {
-          "value": null,
+          "value": 413213500,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "nplPct": {
           "value": null,
@@ -455,7 +459,7 @@
           "section": "General",
           "particulars": "Revenue From Operation",
           "rawValue": "705,382.15",
-          "numericValue": 705382150
+          "numericValue": 705382.15
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",

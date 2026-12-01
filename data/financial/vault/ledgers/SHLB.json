@@ -3,7 +3,7 @@
   "companyName": "Shrijanshil Laghubitta Bittiya Sanstha Limited",
   "sector": "Finance",
   "sectorGroup": "Banking",
-  "updatedAt": "2026-12-01T08:51:03.114Z",
+  "updatedAt": "2026-12-01T10:30:24.233Z",
   "records": [
     {
       "id": "SHLB:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:34.509Z",
+      "collectionDate": "2026-12-01T10:30:24.231Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/shlb",
       "validationStatus": "Verified",
@@ -907,8 +907,7 @@
         "Specific operating cash flow figures not explicitly isolated in Q1 summaries",
         "Full audited annual report for FY 2080/81 pending detailed cross-verification of reserve components in some databases",
         "Exact current Government Bond yield curves for 2081/82 are dynamic; using generalized recent market benchmarks",
-        "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
-        "Only 1/5 core financial indicators reported.",
+        "Only 0/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
       "dataQualityFlags": [
@@ -922,11 +921,9 @@
           "provenance": "Unavailable"
         },
         "netProfit": {
-          "value": 1,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2081/82",
-          "source": "Cached Audit"
+          "provenance": "Unavailable"
         },
         "revenue": {
           "value": null,
@@ -954,11 +951,9 @@
           "provenance": "Unavailable"
         },
         "roaPct": {
-          "value": 400,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Annualized Net Profit / Total Assets",
-          "period": "Q1 FY 2081/82"
+          "provenance": "Unavailable"
         },
         "roicPct": {
           "value": null,
@@ -972,25 +967,19 @@
           "provenance": "Unavailable"
         },
         "netWorth": {
-          "value": 0,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Total Assets - Total Liabilities",
-          "period": "Q1 FY 2081/82"
+          "provenance": "Unavailable"
         },
         "totalAssets": {
-          "value": 1,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2081/82",
-          "source": "Cached Audit"
+          "provenance": "Unavailable"
         },
         "totalLiabilities": {
-          "value": 1,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2081/82",
-          "source": "Cached Audit"
+          "provenance": "Unavailable"
         },
         "reserves": {
           "value": null,
@@ -1091,18 +1080,14 @@
           "provenance": "Unavailable"
         },
         "deposits": {
-          "value": 1,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2081/82",
-          "source": "Cached Audit"
+          "provenance": "Unavailable"
         },
         "loans": {
-          "value": 1,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2081/82",
-          "source": "Cached Audit"
+          "provenance": "Unavailable"
         },
         "nplPct": {
           "value": null,
@@ -1150,5 +1135,11 @@
       "lineItemsCount": 0
     }
   ],
-  "officialSources": []
+  "officialSources": [
+    {
+      "title": "SHLB Financial Reports",
+      "uri": "https://www.sharesansar.com/company/shlb",
+      "category": "NEPSE Portal"
+    }
+  ]
 }

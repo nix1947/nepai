@@ -3,7 +3,7 @@
   "companyName": "Arun Kabeli Power Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-01T08:51:03.044Z",
+  "updatedAt": "2026-12-01T10:28:06.758Z",
   "records": [
     {
       "id": "AKPL:2083/84:Q1",
@@ -186,9 +186,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": null,
+          "value": 122.55,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 2.48,

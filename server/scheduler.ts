@@ -14,6 +14,7 @@ import {
   validateGitHubConfig,
 } from './githubSync.ts';
 import { isValidDateStr, MarketStore } from './marketStore.ts';
+import { NepseLiveClient } from './live/nepseLiveClient.ts';
 import { ShareSansarClient } from './scraper.ts';
 
 export interface DailyKbRunResult {
@@ -40,7 +41,7 @@ const DEFAULT_CONFIG: SchedulerConfig = {
   days: [1, 2, 3, 4, 5], // Monday - Friday
   retryIfNotUpdated: true,
   retryDelayMinutes: 20,
-  sourceMode: 'github',
+  sourceMode: 'nepse',
   githubRepo: 'nix1947/nepai',
   githubBranch: 'main',
   githubDataPath: 'data',
@@ -50,7 +51,7 @@ const DEFAULT_CONFIG: SchedulerConfig = {
   autoPushOnSearchUpdate: true,
 };
 
-const VALID_MODES = new Set<SchedulerSourceMode>(['sharesansar', 'github', 'both']);
+const VALID_MODES = new Set<SchedulerSourceMode>(['nepse', 'sharesansar', 'github', 'both']);
 
 interface PersistedSchedulerState {
   config: SchedulerConfig;
@@ -122,12 +123,14 @@ export class DailyScheduler {
   private readonly statePath: string;
   private readonly store: MarketStore;
   private readonly scraper: ShareSansarClient;
+  private readonly nepseClient: NepseLiveClient;
   private config: SchedulerConfig;
   private history: SchedulerLogEntry[] = [];
   private lastKbCrawlDate: string | null = null;
   private lastGitHubPushDate: string | null = null;
   private lastGitHubPushAt: string | null = null;
   private dailyKbHandler: DailyKbHandler | null = null;
+  private onEodSavedHandler: ((date: string, rowCount: number) => void) | null = null;
   private todaySearchedCounter: (() => number) | null = null;
   private task: ScheduledTask | null = null;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
@@ -148,6 +151,7 @@ export class DailyScheduler {
   constructor(store: MarketStore) {
     this.store = store;
     this.scraper = new ShareSansarClient();
+    this.nepseClient = new NepseLiveClient();
     this.statePath = path.resolve(store.dataDir, 'scheduler.json');
     if (!this.statePath.startsWith(store.dataDir + path.sep)) {
       throw new Error('Invalid scheduler state path');
@@ -165,6 +169,10 @@ export class DailyScheduler {
 
   public setDailyKbHandler(handler: DailyKbHandler): void {
     this.dailyKbHandler = handler;
+  }
+
+  public setOnEodSavedHandler(handler: (date: string, rowCount: number) => void): void {
+    this.onEodSavedHandler = handler;
   }
 
   public setTodaySearchedCounter(counter: () => number): void {
@@ -570,6 +578,104 @@ export class DailyScheduler {
     }
   }
 
+  public async pullOfficialNepseEod(opts?: {
+    date?: string;
+    force?: boolean;
+    trigger?: 'scheduled' | 'manual';
+  }): Promise<SchedulerLogEntry> {
+    const trigger = opts?.trigger ?? 'manual';
+    const reqDate = opts?.date?.trim() || undefined;
+    if (reqDate && !isValidDateStr(reqDate)) {
+      throw new Error('Date must be in YYYY-MM-DD format.');
+    }
+    if (this.running) {
+      return this.appendLog({
+        trigger,
+        status: 'skipped',
+        tradingDate: reqDate ?? null,
+        rowsSaved: 0,
+        durationMs: 0,
+        message: 'Official NEPSE EOD pull skipped because another sync job is already running.',
+      });
+    }
+
+    this.running = true;
+    const started = Date.now();
+    try {
+      const official = await this.nepseClient.fetchOfficialTodayPrice(reqDate, this.store);
+      if (official.status === 'no_data') {
+        return this.appendLog({
+          trigger,
+          status: 'skipped',
+          tradingDate: official.date,
+          rowsSaved: 0,
+          durationMs: Date.now() - started,
+          message: `Official NEPSE /today-price: ${official.reason}`,
+        });
+      }
+
+      const { date, rows, marketStatus } = official;
+      const alreadyLoaded = this.store.hasDate(date);
+      if (alreadyLoaded && opts?.force === false) {
+        return this.appendLog({
+          trigger,
+          status: 'skipped',
+          tradingDate: date,
+          rowsSaved: 0,
+          durationMs: Date.now() - started,
+          message: `Official NEPSE /today-price: ${date}.csv already loaded (${rows.length} rows available).`,
+        });
+      }
+
+      const saved = this.store.saveDayRows(date, rows);
+      this.onEodSavedHandler?.(date, saved);
+
+      let pushNote = '';
+      if (this.config.pushToGitHub && this.config.githubRepo && process.env.GITHUB_TOKEN?.trim()) {
+        try {
+          const pushRes = await pushDataDirectoryToGitHub(
+            this.store.dataDir,
+            {
+              repo: this.config.githubRepo,
+              branch: this.config.githubBranch,
+              dataPath: this.config.githubDataPath,
+            },
+            `chore(data): official NEPSE EOD closing data (${date})`
+          );
+          if (pushRes.committed) {
+            this.lastGitHubPushDate = date;
+            this.lastGitHubPushAt = new Date().toISOString();
+            this.saveState();
+            pushNote = ` · ${pushRes.message}`;
+          }
+        } catch (pushErr) {
+          pushNote = ` · GitHub push warning: ${pushErr instanceof Error ? pushErr.message : String(pushErr)}`;
+        }
+      }
+
+      return this.appendLog({
+        trigger,
+        status: 'success',
+        tradingDate: date,
+        rowsSaved: saved,
+        durationMs: Date.now() - started,
+        message: `Official NEPSE /today-price (${marketStatus}): saved ${saved} closing rows for ${date}${pushNote}.`,
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      return this.appendLog({
+        trigger,
+        status: 'error',
+        tradingDate: reqDate ?? null,
+        rowsSaved: 0,
+        durationMs: Date.now() - started,
+        message: `Official NEPSE /today-price EOD pull failed: ${msg}`,
+      });
+    } finally {
+      this.running = false;
+    }
+  }
+
   public async pullLatest(
     trigger: 'scheduled' | 'manual' = 'manual',
     isRetry = false
@@ -642,47 +748,99 @@ export class DailyScheduler {
         }
       }
 
-      // 2. Direct NEPSE EOD pull (when sourceMode is 'sharesansar' or 'both')
-      if (this.config.sourceMode === 'sharesansar' || this.config.sourceMode === 'both') {
+      // 2. Direct NEPSE Official /today-price EOD pull (with ShareSansar backup when not strictly nepse-only)
+      if (
+        this.config.sourceMode === 'nepse' ||
+        this.config.sourceMode === 'sharesansar' ||
+        this.config.sourceMode === 'both'
+      ) {
         const todayInTz = getDatePartsInTz(new Date(), this.config.timezone).dateStr;
         if (trigger === 'scheduled' && this.store.hasDate(todayInTz)) {
           latestDate = latestDate || todayInTz;
-          notes.push(`Direct feed: ${todayInTz}.csv already loaded today, skipped`);
+          notes.push(`Official EOD: ${todayInTz}.csv already loaded today, skipped`);
         } else {
+          let pulledOfficial = false;
           try {
-            const feed = await this.scraper.fetchLatestOrHoliday();
-
-            if (feed.status === 'no_data') {
-              latestDate = latestDate || feed.date;
-              notes.push(`Holiday / no trading data: ${feed.reason}`);
-            } else {
-              const { date, rows } = feed;
+            const official = await this.nepseClient.fetchOfficialTodayPrice(undefined, this.store);
+            if (official.status === 'ok') {
+              const { date, rows, marketStatus } = official;
               const alreadyLoaded = this.store.hasDate(date);
-
-              if (date < todayInTz && alreadyLoaded) {
+              if (marketStatus === 'OPEN' && trigger === 'scheduled' && this.config.retryIfNotUpdated && !isRetry) {
+                this.retryTimer = setTimeout(() => {
+                  void this.pullLatest('scheduled', true);
+                }, this.config.retryDelayMinutes * 60 * 1000);
+                notes.push(
+                  `Official NEPSE session still OPEN; retrying closing EOD pull in ${this.config.retryDelayMinutes} min`
+                );
+                pulledOfficial = true;
+              } else if (date < todayInTz && alreadyLoaded) {
                 latestDate = latestDate || date;
                 if (trigger === 'scheduled' && this.config.retryIfNotUpdated && !isRetry) {
                   this.retryTimer = setTimeout(() => {
                     void this.pullLatest('scheduled', true);
                   }, this.config.retryDelayMinutes * 60 * 1000);
                   notes.push(
-                    `Market feed still shows ${date}; retrying in ${this.config.retryDelayMinutes} min`
+                    `Official NEPSE /today-price still shows ${date}; retrying in ${this.config.retryDelayMinutes} min`
                   );
                 } else {
-                  notes.push(`Market closed / latest remains ${date}`);
+                  notes.push(`Official NEPSE /today-price closed / latest remains ${date}`);
                 }
+                pulledOfficial = true;
               } else {
                 const saved = this.store.saveDayRows(date, rows);
+                this.onEodSavedHandler?.(date, saved);
                 totalRows += saved;
                 latestDate = date;
                 didWork = true;
-                notes.push(`Direct feed: saved ${saved} rows for ${date}`);
+                pulledOfficial = true;
+                notes.push(`Official NEPSE /today-price (${marketStatus}): saved ${saved} rows for ${date}`);
               }
+            } else {
+              notes.push(`Official NEPSE /today-price: ${official.reason}`);
             }
-          } catch (feedErr) {
+          } catch (nepseErr) {
             notes.push(
-              `Direct feed skipped: ${feedErr instanceof Error ? feedErr.message : String(feedErr)}`
+              `Official NEPSE /today-price error: ${nepseErr instanceof Error ? nepseErr.message : String(nepseErr)}`
             );
+          }
+
+          if (!pulledOfficial && (this.config.sourceMode === 'sharesansar' || this.config.sourceMode === 'both')) {
+            try {
+              const feed = await this.scraper.fetchLatestOrHoliday();
+
+              if (feed.status === 'no_data') {
+                latestDate = latestDate || feed.date;
+                notes.push(`Holiday / no trading data: ${feed.reason}`);
+              } else {
+                const { date, rows } = feed;
+                const alreadyLoaded = this.store.hasDate(date);
+
+                if (date < todayInTz && alreadyLoaded) {
+                  latestDate = latestDate || date;
+                  if (trigger === 'scheduled' && this.config.retryIfNotUpdated && !isRetry) {
+                    this.retryTimer = setTimeout(() => {
+                      void this.pullLatest('scheduled', true);
+                    }, this.config.retryDelayMinutes * 60 * 1000);
+                    notes.push(
+                      `Market feed still shows ${date}; retrying in ${this.config.retryDelayMinutes} min`
+                    );
+                  } else {
+                    notes.push(`Market closed / latest remains ${date}`);
+                  }
+                } else {
+                  const saved = this.store.saveDayRows(date, rows);
+                  this.onEodSavedHandler?.(date, saved);
+                  totalRows += saved;
+                  latestDate = date;
+                  didWork = true;
+                  notes.push(`ShareSansar fallback: saved ${saved} rows for ${date}`);
+                }
+              }
+            } catch (feedErr) {
+              notes.push(
+                `ShareSansar fallback skipped: ${feedErr instanceof Error ? feedErr.message : String(feedErr)}`
+              );
+            }
           }
         }
       }

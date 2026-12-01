@@ -166,6 +166,19 @@ export class LiveMarketEngine extends EventEmitter {
     return this.lastSnapshot;
   }
 
+  public refreshHistoricalBaselines(): void {
+    const dates = this.store.getDates();
+    const latest = dates[dates.length - 1];
+    if (!this.lastRaw || (latest && this.lastRaw.dataMode === 'HISTORICAL_EOD' && latest !== this.lastRaw.tradingDate)) {
+      this.bootstrapInitialSnapshot();
+    } else {
+      this.recomputeSnapshot(false);
+    }
+    if (this.lastSnapshot) {
+      this.emit('snapshot', { snapshot: this.lastSnapshot, newAlerts: [] });
+    }
+  }
+
   public async pollOnce(): Promise<LiveTerminalSnapshot | null> {
     if (this.isPolling || this.stopped) return this.lastSnapshot;
     this.isPolling = true;

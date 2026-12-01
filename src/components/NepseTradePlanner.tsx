@@ -12,6 +12,7 @@ interface NepseTradePlannerProps {
   suggestedEntry?: number | null;
   suggestedStop?: number | null;
   suggestedTarget?: number | null;
+  themeMode?: 'dark' | 'light';
 }
 
 function formatNpr(val: number, decimals = 2): string {
@@ -29,9 +30,22 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
   suggestedEntry,
   suggestedStop,
   suggestedTarget,
+  themeMode,
 }) => {
   // Open by default with predefined valid parameters
   const [open, setOpen] = useState(true);
+  const [domDark, setDomDark] = useState<boolean>(() =>
+    typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false
+  );
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const obs = new MutationObserver(() => {
+      setDomDark(document.documentElement.classList.contains('dark'));
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => obs.disconnect();
+  }, []);
+  const effectiveDark = themeMode ? themeMode === 'dark' : domDark;
 
   const safeEntryBase =
     suggestedEntry && suggestedEntry > 0
@@ -179,16 +193,34 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
     };
   }, [validationErrors, capital, maxRiskNpr, entry, stop, target, cgtRate]);
 
+  const cardShell = effectiveDark
+    ? 'border-slate-800 bg-slate-900 text-slate-100'
+    : 'border-slate-200 bg-white text-slate-900';
+  const headerHover = effectiveDark ? 'hover:bg-slate-800/40' : 'hover:bg-slate-50';
+  const dividerCls = effectiveDark ? 'border-slate-800' : 'border-slate-100';
+  const titleText = effectiveDark ? 'text-slate-100' : 'text-slate-900';
+  const labelText = effectiveDark ? 'text-slate-300' : 'text-slate-700';
+  const mutedText = effectiveDark ? 'text-slate-400' : 'text-slate-500';
+  const inputBase = effectiveDark
+    ? 'bg-slate-950 text-slate-100 border-slate-700 focus:ring-blue-500'
+    : 'bg-white text-slate-900 border-slate-300 focus:ring-blue-600';
+  const presetBtn = effectiveDark
+    ? 'border-slate-700 hover:bg-slate-800 text-slate-300'
+    : 'border-slate-200 hover:bg-slate-50 text-slate-700';
+  const outCard = effectiveDark
+    ? 'bg-slate-950 border-slate-800'
+    : 'bg-slate-50 border-slate-200';
+
   return (
-    <section className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 overflow-hidden">
+    <section className={`border rounded-lg overflow-hidden ${cardShell}`}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+        className={`w-full px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors ${headerHover}`}
       >
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <Calculator className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
-          <span className="font-semibold text-slate-900 dark:text-slate-100">
+          <Calculator className={`w-4 h-4 shrink-0 ${effectiveDark ? 'text-blue-400' : 'text-blue-600'}`} />
+          <span className={`font-semibold ${titleText}`}>
             NEPSE Position Size &amp; Risk-Reward Calculator ({symbol})
           </span>
           <span className="text-slate-400 hidden sm:inline">
@@ -203,11 +235,11 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
       </button>
 
       {open && (
-        <div className="px-4 pb-5 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-5">
+        <div className={`px-4 pb-5 pt-3 border-t space-y-5 ${dividerCls}`}>
           {/* Editable Inputs Section */}
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+              <div className={`inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider ${effectiveDark ? 'text-blue-400' : 'text-blue-700'}`}>
                 <PencilLine className="w-3.5 h-3.5" />
                 <span>Editable Trade Inputs</span>
               </div>
@@ -222,7 +254,7 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
                       setTarget(Number((entry + (entry - stop) * 2).toFixed(2)));
                     }
                   }}
-                  className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono"
+                  className={`px-2 py-0.5 rounded border font-mono ${presetBtn}`}
                 >
                   1:2 R:R
                 </button>
@@ -233,7 +265,7 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
                       setTarget(Number((entry + (entry - stop) * 3).toFixed(2)));
                     }
                   }}
-                  className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono"
+                  className={`px-2 py-0.5 rounded border font-mono ${presetBtn}`}
                 >
                   1:3 R:R
                 </button>
@@ -244,7 +276,11 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
                       setTarget(Number(calc.doubleUpPrice.toFixed(2)));
                     }
                   }}
-                  className="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-emerald-700 dark:text-emerald-400 font-mono"
+                  className={`px-2 py-0.5 rounded border font-mono ${
+                    effectiveDark
+                      ? 'border-slate-700 hover:bg-slate-800 text-emerald-400'
+                      : 'border-slate-200 hover:bg-slate-50 text-emerald-700'
+                  }`}
                 >
                   2x Double-Up
                 </button>
@@ -253,27 +289,21 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3 text-xs">
               <label className="space-y-1">
-                <span className="block font-medium text-slate-700 dark:text-slate-300">
-                  Trading Capital (NPR)
-                </span>
+                <span className={`block font-medium ${labelText}`}>Trading Capital (NPR)</span>
                 <input
                   type="number"
                   min={1}
                   step={10000}
                   value={capital}
                   onChange={(e) => handleCapitalChange(e.target.value)}
-                  className={`w-full px-2.5 py-2 font-mono tabular-nums rounded-md border bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 ${
-                    capital <= 0
-                      ? 'border-red-500 focus:ring-red-500'
-                      : 'border-slate-300 dark:border-slate-700 focus:ring-blue-600'
+                  className={`w-full px-2.5 py-2 font-mono tabular-nums rounded-md border focus:outline-none focus:ring-1 ${
+                    capital <= 0 ? 'border-red-500 focus:ring-red-500' : inputBase
                   }`}
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="block font-medium text-slate-700 dark:text-slate-300">
-                  Risk Percentage (%)
-                </span>
+                <span className={`block font-medium ${labelText}`}>Risk Percentage (%)</span>
                 <input
                   type="number"
                   min={0.1}
@@ -281,94 +311,76 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
                   step={0.25}
                   value={riskPct}
                   onChange={(e) => handleRiskPctChange(e.target.value)}
-                  className={`w-full px-2.5 py-2 font-mono tabular-nums rounded-md border bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 ${
-                    riskPct <= 0
-                      ? 'border-red-500 focus:ring-red-500'
-                      : 'border-slate-300 dark:border-slate-700 focus:ring-blue-600'
+                  className={`w-full px-2.5 py-2 font-mono tabular-nums rounded-md border focus:outline-none focus:ring-1 ${
+                    riskPct <= 0 ? 'border-red-500 focus:ring-red-500' : inputBase
                   }`}
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="block font-medium text-slate-700 dark:text-slate-300">
-                  Maximum Risk (NPR)
-                </span>
+                <span className={`block font-medium ${labelText}`}>Maximum Risk (NPR)</span>
                 <input
                   type="number"
                   min={1}
                   step={250}
                   value={maxRiskNpr}
                   onChange={(e) => handleMaxRiskChange(e.target.value)}
-                  className={`w-full px-2.5 py-2 font-mono tabular-nums rounded-md border bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 ${
+                  className={`w-full px-2.5 py-2 font-mono tabular-nums rounded-md border focus:outline-none focus:ring-1 ${
                     maxRiskNpr <= 0 || maxRiskNpr > capital
                       ? 'border-red-500 focus:ring-red-500'
-                      : 'border-slate-300 dark:border-slate-700 focus:ring-blue-600'
+                      : inputBase
                   }`}
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="block font-medium text-slate-700 dark:text-slate-300">
-                  Entry Price (NPR)
-                </span>
+                <span className={`block font-medium ${labelText}`}>Entry Price (NPR)</span>
                 <input
                   type="number"
                   min={1}
                   step={0.5}
                   value={entry}
                   onChange={(e) => handleSimplePositive(setEntry)(e.target.value)}
-                  className={`w-full px-2.5 py-2 font-mono tabular-nums rounded-md border bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 ${
-                    entry <= 0
-                      ? 'border-red-500 focus:ring-red-500'
-                      : 'border-slate-300 dark:border-slate-700 focus:ring-blue-600'
+                  className={`w-full px-2.5 py-2 font-mono tabular-nums rounded-md border focus:outline-none focus:ring-1 ${
+                    entry <= 0 ? 'border-red-500 focus:ring-red-500' : inputBase
                   }`}
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="block font-medium text-slate-700 dark:text-slate-300">
-                  Stop-Loss Price (NPR)
-                </span>
+                <span className={`block font-medium ${labelText}`}>Stop-Loss Price (NPR)</span>
                 <input
                   type="number"
                   min={0.5}
                   step={0.5}
                   value={stop}
                   onChange={(e) => handleSimplePositive(setStop)(e.target.value)}
-                  className={`w-full px-2.5 py-2 font-mono tabular-nums rounded-md border bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 ${
-                    stop <= 0 || stop >= entry
-                      ? 'border-red-500 focus:ring-red-500'
-                      : 'border-slate-300 dark:border-slate-700 focus:ring-blue-600'
+                  className={`w-full px-2.5 py-2 font-mono tabular-nums rounded-md border focus:outline-none focus:ring-1 ${
+                    stop <= 0 || stop >= entry ? 'border-red-500 focus:ring-red-500' : inputBase
                   }`}
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="block font-medium text-slate-700 dark:text-slate-300">
-                  Target / Exit Price (NPR)
-                </span>
+                <span className={`block font-medium ${labelText}`}>Target / Exit Price (NPR)</span>
                 <input
                   type="number"
                   min={1}
                   step={0.5}
                   value={target}
                   onChange={(e) => handleSimplePositive(setTarget)(e.target.value)}
-                  className={`w-full px-2.5 py-2 font-mono tabular-nums rounded-md border bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 ${
-                    target <= 0 || target <= entry
-                      ? 'border-red-500 focus:ring-red-500'
-                      : 'border-slate-300 dark:border-slate-700 focus:ring-blue-600'
+                  className={`w-full px-2.5 py-2 font-mono tabular-nums rounded-md border focus:outline-none focus:ring-1 ${
+                    target <= 0 || target <= entry ? 'border-red-500 focus:ring-red-500' : inputBase
                   }`}
                 />
               </label>
 
               <label className="space-y-1">
-                <span className="block font-medium text-slate-700 dark:text-slate-300">
-                  CGT Tax Rate
-                </span>
+                <span className={`block font-medium ${labelText}`}>CGT Tax Rate</span>
                 <select
                   value={cgtRate}
                   onChange={(e) => setCgtRate(Number(e.target.value))}
-                  className="w-full px-2.5 py-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-blue-600"
+                  className={`w-full px-2.5 py-2 rounded-md border focus:outline-none focus:ring-1 ${inputBase}`}
                 >
                   <option value={0.075}>7.5% (&lt; 1 Year)</option>
                   <option value={0.05}>5.0% (≥ 1 Year)</option>
@@ -379,7 +391,13 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
 
           {/* Inline Input Validation Alert */}
           {validationErrors.length > 0 && (
-            <div className="rounded-md border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/30 px-3.5 py-2.5 text-xs text-red-700 dark:text-red-300 flex items-start gap-2">
+            <div
+              className={`rounded-md border px-3.5 py-2.5 text-xs flex items-start gap-2 ${
+                effectiveDark
+                  ? 'border-red-900 bg-red-950/30 text-red-300'
+                  : 'border-red-200 bg-red-50 text-red-700'
+              }`}
+            >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <ul className="space-y-0.5">
                 {validationErrors.map((err) => (
@@ -392,23 +410,21 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
           {/* Read-Only Calculated Outputs Section */}
           <div className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <div className={`inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider ${mutedText}`}>
                 <Lock className="w-3.5 h-3.5" />
                 <span>Calculated Position &amp; Net Payoff Outputs (Read-Only)</span>
               </div>
               {calc.isValid && calc.cappedByCapital && (
-                <span className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                <span className={`text-[11px] font-medium ${effectiveDark ? 'text-amber-400' : 'text-amber-600'}`}>
                   Position capped by available trading capital ({formatNpr(capital, 0)})
                 </span>
               )}
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs font-mono tabular-nums">
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
-                  Position Size (Shares)
-                </div>
-                <div className="mt-1 text-base font-semibold text-slate-900 dark:text-slate-100">
+              <div className={`p-3 rounded-md border ${outCard}`}>
+                <div className={`text-[11px] font-sans ${mutedText}`}>Position Size (Shares)</div>
+                <div className={`mt-1 text-base font-semibold ${titleText}`}>
                   {calc.isValid ? `${calc.shares.toLocaleString('en-US')} shares` : '–'}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5">
@@ -418,11 +434,9 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
                 </div>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
-                  Total Investment Amount
-                </div>
-                <div className="mt-1 text-base font-semibold text-slate-900 dark:text-slate-100">
+              <div className={`p-3 rounded-md border ${outCard}`}>
+                <div className={`text-[11px] font-sans ${mutedText}`}>Total Investment Amount</div>
+                <div className={`mt-1 text-base font-semibold ${titleText}`}>
                   {calc.isValid ? formatNpr(calc.buy.total) : '–'}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5">
@@ -430,11 +444,9 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
                 </div>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
-                  Maximum Risk Amount
-                </div>
-                <div className="mt-1 text-base font-semibold text-amber-600 dark:text-amber-400">
+              <div className={`p-3 rounded-md border ${outCard}`}>
+                <div className={`text-[11px] font-sans ${mutedText}`}>Maximum Risk Amount</div>
+                <div className={`mt-1 text-base font-semibold ${effectiveDark ? 'text-amber-400' : 'text-amber-600'}`}>
                   {calc.isValid ? formatNpr(maxRiskNpr) : '–'}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5">
@@ -442,23 +454,19 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
                 </div>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
-                  Entry / Stop-Loss Price
-                </div>
-                <div className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <div className={`p-3 rounded-md border ${outCard}`}>
+                <div className={`text-[11px] font-sans ${mutedText}`}>Entry / Stop-Loss Price</div>
+                <div className={`mt-1 text-sm font-semibold ${titleText}`}>
                   {entry > 0 ? formatNpr(entry) : '–'}
                 </div>
-                <div className="text-[11px] text-red-600 dark:text-red-400 mt-0.5">
+                <div className={`text-[11px] mt-0.5 ${effectiveDark ? 'text-red-400' : 'text-red-600'}`}>
                   SL: {stop > 0 ? formatNpr(stop) : '–'} (BE {calc.isValid ? formatNpr(calc.breakevenPrice) : '–'})
                 </div>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
-                  Stop-Loss Amount (Net)
-                </div>
-                <div className="mt-1 text-base font-semibold text-red-600 dark:text-red-400">
+              <div className={`p-3 rounded-md border ${outCard}`}>
+                <div className={`text-[11px] font-sans ${mutedText}`}>Stop-Loss Amount (Net)</div>
+                <div className={`mt-1 text-base font-semibold ${effectiveDark ? 'text-red-400' : 'text-red-600'}`}>
                   {calc.isValid ? `-${formatNpr(calc.stopLossAmount)}` : '–'}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5">
@@ -468,25 +476,21 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
                 </div>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
-                  Target / Exit Price
-                </div>
-                <div className="mt-1 text-base font-semibold text-slate-900 dark:text-slate-100">
+              <div className={`p-3 rounded-md border ${outCard}`}>
+                <div className={`text-[11px] font-sans ${mutedText}`}>Target / Exit Price</div>
+                <div className={`mt-1 text-base font-semibold ${titleText}`}>
                   {target > 0 ? formatNpr(target) : '–'}
                 </div>
-                <div className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">
+                <div className={`text-[11px] mt-0.5 ${effectiveDark ? 'text-emerald-400' : 'text-emerald-600'}`}>
                   {entry > 0 && target > entry
                     ? `+${(((target - entry) / entry) * 100).toFixed(2)}% gross move`
                     : '–'}
                 </div>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
-                  Expected Profit (Net)
-                </div>
-                <div className="mt-1 text-base font-semibold text-emerald-600 dark:text-emerald-400">
+              <div className={`p-3 rounded-md border ${outCard}`}>
+                <div className={`text-[11px] font-sans ${mutedText}`}>Expected Profit (Net)</div>
+                <div className={`mt-1 text-base font-semibold ${effectiveDark ? 'text-emerald-400' : 'text-emerald-600'}`}>
                   {calc.isValid ? `+${formatNpr(calc.expectedProfit)}` : '–'}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5">
@@ -496,17 +500,21 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
                 </div>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-                <div className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
-                  Risk-to-Reward Ratio
-                </div>
+              <div className={`p-3 rounded-md border ${outCard}`}>
+                <div className={`text-[11px] font-sans ${mutedText}`}>Risk-to-Reward Ratio</div>
                 <div
                   className={`mt-1 text-base font-semibold ${
                     calc.rrRatio >= 2
-                      ? 'text-emerald-600 dark:text-emerald-400'
+                      ? effectiveDark
+                        ? 'text-emerald-400'
+                        : 'text-emerald-600'
                       : calc.rrRatio >= 1
-                        ? 'text-blue-600 dark:text-blue-400'
-                        : 'text-amber-600 dark:text-amber-400'
+                        ? effectiveDark
+                          ? 'text-blue-400'
+                          : 'text-blue-600'
+                        : effectiveDark
+                          ? 'text-amber-400'
+                          : 'text-amber-600'
                   }`}
                 >
                   {calc.isValid && calc.rrRatio > 0 ? `1 : ${calc.rrRatio.toFixed(2)}` : '–'}
@@ -514,11 +522,11 @@ export const NepseTradePlanner: React.FC<NepseTradePlannerProps> = ({
                 <div className="text-[11px] text-slate-400 mt-0.5">Net post-fee &amp; CGT</div>
               </div>
 
-              <div className="p-3 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 sm:col-span-2">
-                <div className="text-[11px] font-sans text-slate-500 dark:text-slate-400">
+              <div className={`p-3 rounded-md border sm:col-span-2 ${outCard}`}>
+                <div className={`text-[11px] font-sans ${mutedText}`}>
                   Double-Up Price (2× Net Investment Return)
                 </div>
-                <div className="mt-1 text-base font-semibold text-blue-600 dark:text-blue-400">
+                <div className={`mt-1 text-base font-semibold ${effectiveDark ? 'text-blue-400' : 'text-blue-600'}`}>
                   {calc.isValid && calc.doubleUpPrice > 0 ? formatNpr(calc.doubleUpPrice) : '–'}
                 </div>
                 <div className="text-[11px] text-slate-400 mt-0.5">

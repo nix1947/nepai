@@ -95,6 +95,7 @@ import {
   askLiveAiMarketAnalyst,
   generateLiveDailyMarketReport,
 } from './server/live/liveAiAnalyst.ts';
+import { buildLiveChartWorkbench } from './server/live/chartWorkbench.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -161,6 +162,10 @@ async function startServer() {
   const regulatoryKb = new RegulatoryKnowledgeBase(DATA_DIR);
   const companyIntel = new CompanyIntelService(DATA_DIR);
   const liveEngine = new LiveMarketEngine(store);
+  scheduler.setOnEodSavedHandler(() => {
+    invalidateQuantFeedCache();
+    liveEngine.refreshHistoricalBaselines();
+  });
 
   async function runDailyKbPipeline(opts: {
     agencies?: RegulatoryAgency[];
@@ -2674,6 +2679,32 @@ async function startServer() {
     });
   });
 
+  app.post('/api/eod/nepse-sync', async (req, res) => {
+    try {
+      const rawDate = typeof req.body?.date === 'string' ? req.body.date.trim() : undefined;
+      if (rawDate && !isValidDateStr(rawDate)) {
+        res.status(400).json({ error: 'Invalid date format (expected YYYY-MM-DD)' });
+        return;
+      }
+      const force = req.body?.force !== false;
+      const entry = await scheduler.pullOfficialNepseEod({
+        date: rawDate || undefined,
+        force,
+        trigger: 'manual',
+      });
+      invalidateQuantFeedCache();
+      res.json({
+        entry,
+        status: scheduler.getStatus(),
+        dates: store.getDates(),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Official NEPSE EOD sync failed',
+      });
+    }
+  });
+
   app.get('/api/github/account', async (_req, res) => {
     try {
       const info = await getGitHubAccount();
@@ -2942,6 +2973,57 @@ async function startServer() {
     } catch (err) {
       res.status(500).json({
         error: err instanceof Error ? err.message : `Failed to load live deep dive for ${symbol}`,
+      });
+    }
+  });
+
+  app.get('/api/live/chart-workbench/:symbol', async (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    const tfRaw = typeof req.query.tf === 'string' && req.query.tf ? req.query.tf : '1D';
+    if (!VALID_ANALYZER_TF.has(tfRaw as AnalyzerTimeframe)) {
+      res.status(400).json({ error: 'Invalid timeframe (expected 1D, 1W, or 1M)' });
+      return;
+    }
+    const stratRaw =
+      typeof req.query.strategy === 'string' && req.query.strategy ? req.query.strategy : 'All';
+    if (!VALID_ANALYZER_STRATEGIES.has(stratRaw as AnalyzerStrategyFilter)) {
+      res.status(400).json({ error: 'Invalid strategy filter' });
+      return;
+    }
+    try {
+      if (!liveEngine.getCachedSnapshot()) {
+        await liveEngine.getSnapshot(false).catch(() => null);
+      }
+      const mergeLive = req.query.mergeLive !== 'false';
+      const equityOnly = req.query.equityOnly !== 'false';
+      const config = parseAnalyzerConfigQuery(req.query);
+      const workbench = buildLiveChartWorkbench({
+        store,
+        vault: fundamentalVault,
+        kb: regulatoryKb,
+        companyIntel,
+        liveEngine,
+        fundamentalMonitor,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+        symbol,
+        tf: tfRaw as AnalyzerTimeframe,
+        strategy: stratRaw as AnalyzerStrategyFilter,
+        mergeLive,
+        equityOnly,
+        config,
+      });
+      if (!workbench) {
+        res.status(404).json({ error: `No historical sessions or live quote found for ${symbol}` });
+        return;
+      }
+      res.json(workbench);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Failed to build live chart workbench for ${symbol}`,
       });
     }
   });

@@ -71,6 +71,7 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
 
   const [saving, setSaving] = useState(false);
   const [pulling, setPulling] = useState(false);
+  const [pullingNepse, setPullingNepse] = useState(false);
   const [syncingGh, setSyncingGh] = useState(false);
   const [pushingData, setPushingData] = useState(false);
   const [pushingProj, setPushingProj] = useState(false);
@@ -229,6 +230,34 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
       setNotice({ kind: 'error', text: err instanceof Error ? err.message : 'Pull failed' });
     } finally {
       setPulling(false);
+    }
+  };
+
+  const pullOfficialNepseNow = async () => {
+    setPullingNepse(true);
+    setNotice(null);
+    try {
+      const res = await fetch('/api/eod/nepse-sync', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ force: true }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Official NEPSE EOD pull failed');
+      const entry: SchedulerLogEntry = data.entry;
+      setNotice({
+        kind: entry.status === 'error' ? 'error' : entry.status === 'success' ? 'success' : 'info',
+        text: entry.message,
+      });
+      await loadStatus();
+      if (entry.status === 'success') onDataChanged();
+    } catch (err) {
+      setNotice({
+        kind: 'error',
+        text: err instanceof Error ? err.message : 'Official NEPSE EOD pull failed',
+      });
+    } finally {
+      setPullingNepse(false);
     }
   };
 
@@ -743,12 +772,13 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
             <span className="block font-medium text-slate-600 dark:text-slate-300">
               Daily Data Source
             </span>
-            <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-lg">
               {(
                 [
-                  { id: 'github', label: 'GitHub Repo (Recommended)' },
-                  { id: 'sharesansar', label: 'Direct Feed' },
-                  { id: 'both', label: 'Both' },
+                  { id: 'nepse', label: 'NEPSE Official' },
+                  { id: 'github', label: 'GitHub Repo' },
+                  { id: 'sharesansar', label: 'Direct + SS' },
+                  { id: 'both', label: 'GH + NEPSE' },
                 ] as const
               ).map((opt) => (
                 <button
@@ -1013,8 +1043,18 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
             </button>
             <button
               type="button"
+              onClick={pullOfficialNepseNow}
+              disabled={pullingNepse || pulling}
+              title="Pull closing EOD table directly from nepalstock.com.np/today-price"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0"
+            >
+              {pullingNepse ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+              <span>{pullingNepse ? 'Pulling NEPSE EOD…' : 'Pull Official NEPSE EOD'}</span>
+            </button>
+            <button
+              type="button"
               onClick={pullNow}
-              disabled={pulling}
+              disabled={pulling || pullingNepse}
               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               {pulling ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}

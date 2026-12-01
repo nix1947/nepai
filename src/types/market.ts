@@ -159,7 +159,7 @@ export interface ScannerResultRow {
   market_median_pct?: number;
 }
 
-export type SchedulerSourceMode = 'sharesansar' | 'github' | 'both';
+export type SchedulerSourceMode = 'nepse' | 'sharesansar' | 'github' | 'both';
 
 export interface SchedulerConfig {
   enabled: boolean;

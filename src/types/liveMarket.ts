@@ -1,3 +1,6 @@
+import type { AnalyzerResponse } from './analyzer';
+import type { ExplorerOverviewResponse } from './fundamental';
+
 export type LiveDataMode =
   | 'LIVE'
   | 'DELAYED'
@@ -597,4 +600,105 @@ export interface CustomLiveStrategy {
   conditions: StrategyCondition[];
   createdAt: string;
 }
+
+export interface TechnicalIndicatorPoint {
+  time: string;
+  value: number;
+}
+
+export interface MacdPoint {
+  time: string;
+  macd: number;
+  signal: number;
+  histogram: number;
+}
+
+export interface FloorPivotLevels {
+  p: number;
+  r1: number;
+  r2: number;
+  s1: number;
+  s2: number;
+  basisDate: string;
+}
+
+export interface TechnicalIndicatorBundle {
+  ema20: TechnicalIndicatorPoint[];
+  ema50: TechnicalIndicatorPoint[];
+  ema200: TechnicalIndicatorPoint[];
+  bbUpper: TechnicalIndicatorPoint[];
+  bbMiddle: TechnicalIndicatorPoint[];
+  bbLower: TechnicalIndicatorPoint[];
+  rsi14: TechnicalIndicatorPoint[];
+  macd: MacdPoint[];
+  pivots: FloorPivotLevels | null;
+  summary: {
+    latestEma20: number | null;
+    latestEma50: number | null;
+    latestEma200: number | null;
+    emaStackLabel:
+      | 'Bullish Stack (20 > 50 > 200)'
+      | 'Bearish Stack (20 < 50 < 200)'
+      | 'Golden Alignment (20 > 50)'
+      | 'Mixed / Transitional';
+    latestRsi14: number | null;
+    rsiRegime:
+      | 'Overbought'
+      | 'Bullish Momentum'
+      | 'Neutral'
+      | 'Weak / Oversold'
+      | 'Unavailable';
+    latestMacd: number | null;
+    latestMacdSignal: number | null;
+    latestMacdHist: number | null;
+    macdRegime:
+      | 'Bullish Cross / Expanding'
+      | 'Positive Momentum'
+      | 'Bearish Cross / Weakening'
+      | 'Negative Momentum'
+      | 'Unavailable';
+    bbWidthPct: number | null;
+    bbPositionLabel: string;
+  };
+}
+
+export interface TechnicalIndicatorToggles {
+  ema20: boolean;
+  ema50: boolean;
+  ema200: boolean;
+  bollinger: boolean;
+  pivots: boolean;
+  rsi: boolean;
+  macd: boolean;
+}
+
+export interface TechFundConfluenceItem {
+  label: string;
+  category: 'Live Flow' | 'Technical' | 'Fundamental' | 'Valuation' | 'Risk & KB';
+  status: 'Pass' | 'Watch' | 'Caution';
+  detail: string;
+}
+
+export interface LiveChartWorkbenchResponse {
+  symbol: string;
+  generatedAt: string;
+  mergedLiveSession: boolean;
+  liveTradingDate: string | null;
+  liveQuote: LiveStockQuantum | null;
+  intradaySeriesCount: number;
+  analyzer: AnalyzerResponse;
+  indicators: TechnicalIndicatorBundle;
+  fundamentalOverview: ExplorerOverviewResponse;
+  techFundConfluence: {
+    score: number;
+    verdict:
+      | 'High-Conviction Confluence'
+      | 'Constructive Dual Setup'
+      | 'Technical Only / Fundamental Caution'
+      | 'Value Wait / Weak Structure'
+      | 'Neutral / Monitor';
+    items: TechFundConfluenceItem[];
+  };
+}
+
 

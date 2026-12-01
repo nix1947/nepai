@@ -651,7 +651,7 @@ export class RegulatoryKnowledgeBase {
     }
   }
 
-  private upsertNotice(notice: RegulatoryKbNotice): void {
+  public upsertNotice(notice: RegulatoryKbNotice): void {
     const idx = this.state.notices.findIndex((n) => n.id === notice.id);
     if (idx >= 0) {
       const existing = this.state.notices[idx];
@@ -766,6 +766,19 @@ export class RegulatoryKnowledgeBase {
   public getCompanyEntry(symbol: string): CompanyKnowledgeBaseEntry | null {
     this.initIfNeeded();
     return this.state.companies[symbol.toUpperCase()] ?? null;
+  }
+
+  public updateCompanyEntryDirect(entry: CompanyKnowledgeBaseEntry): CompanyKnowledgeBaseEntry {
+    this.initIfNeeded();
+    const sym = entry.symbol.trim().toUpperCase();
+    const normalized: CompanyKnowledgeBaseEntry = {
+      ...entry,
+      symbol: sym,
+    };
+    this.state.companies[sym] = normalized;
+    this.state.lastHarvestAt = normalized.updatedAt || new Date().toISOString();
+    this.save();
+    return normalized;
   }
 
   public getAllCompanyEntries(): Map<string, CompanyKnowledgeBaseEntry> {

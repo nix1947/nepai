@@ -3,7 +3,7 @@
   "companyName": "Citizen Life Insurance Company Limited",
   "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-12-01T02:41:54.040Z",
+  "updatedAt": "2026-12-01T08:51:03.059Z",
   "records": [
     {
       "id": "CLI:2083/84:Q1",
@@ -30,11 +30,9 @@
       ],
       "metrics": {
         "eps": {
-          "value": 8.01,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netProfit": {
           "value": null,
@@ -84,11 +82,9 @@
           "note": "Industrial ROIC is inapplicable to BFIs/Insurers; ROE & ROA are used instead."
         },
         "bvps": {
-          "value": 133.5,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "netWorth": {
           "value": 6674918200,
@@ -202,11 +198,9 @@
           "source": "ShareSansar"
         },
         "reportedPe": {
-          "value": 55.69,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 3.34,

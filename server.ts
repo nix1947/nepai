@@ -63,6 +63,7 @@ import {
   getNepalDateStr,
   RegulatoryKnowledgeBase,
 } from './server/fundamental/regulatoryKnowledgeBase.ts';
+import { CompanyIntelService } from './server/fundamental/companyIntelService.ts';
 import { computeSectorRotation } from './server/fundamental/sectorRotationEngine.ts';
 import { computeSignalScorecard } from './server/fundamental/signalScorecardEngine.ts';
 import { buildStrategicOutlookHeatmap } from './server/fundamental/strategicOutlookEngine.ts';
@@ -148,11 +149,13 @@ async function startServer() {
   const fundamentalVault = new FundamentalVault(DATA_DIR);
   const fundamentalMonitor = new FundamentalMonitorService(store, fundamentalVault);
   const regulatoryKb = new RegulatoryKnowledgeBase(DATA_DIR);
+  const companyIntel = new CompanyIntelService(DATA_DIR);
 
   async function runDailyKbPipeline(opts: {
     agencies?: RegulatoryAgency[];
     enrichLimit?: number;
     annualDistillLimit?: number;
+    intelLimit?: number;
     includeQuarterly?: boolean;
     equityOnly?: boolean;
     symbols?: string[];
@@ -163,6 +166,7 @@ async function startServer() {
     agencies: RegulatoryAgency[];
     directResults: Record<string, number>;
     summary: ReturnType<RegulatoryKnowledgeBase['getSummary']>;
+    companyIntelSummary?: ReturnType<CompanyIntelService['getArchivedSummary']>;
     githubPushed?: boolean;
     githubPushMessage?: string;
   }> {
@@ -171,6 +175,7 @@ async function startServer() {
       opts.agencies && opts.agencies.length > 0 ? opts.agencies : ALL_AGENCIES;
     const enrichLimit = opts.enrichLimit ?? 6;
     const annualDistillLimit = opts.annualDistillLimit ?? 2;
+    const intelLimit = opts.intelLimit ?? 6;
     const includeQuarterly = opts.includeQuarterly !== false;
     const equityOnly = opts.equityOnly !== false;
     const explicitSymbols = opts.symbols ?? [];
@@ -188,11 +193,13 @@ async function startServer() {
         enrichedSymbols: [],
         annualDistilledSymbols: [],
         quarterlyRefreshed: [],
+        companyIntelSymbols: [],
         directResults: {},
         warnings: [
           `Knowledge Base already crawled today (${todayNpt} NPT) — skipped duplicate daily crawl.`,
         ],
         summary: regulatoryKb.getSummary(),
+        companyIntelSummary: companyIntel.getArchivedSummary(),
       };
     }
 
@@ -306,6 +313,30 @@ async function startServer() {
       }
     }
 
+    // 4. NepseAlpha (CF bypass) + ShareSansar deep company scrape, archive & deterministic/Gemini distillation
+    const companyIntelSymbols: string[] = [];
+    let companyIntelSummary = companyIntel.getArchivedSummary();
+    if (intelLimit > 0) {
+      try {
+        const intelOut = await companyIntel.crawlDailyBatch({
+          store,
+          vault: fundamentalVault,
+          kb: regulatoryKb,
+          limit: intelLimit,
+          symbols: explicitSymbols.length > 0 ? explicitSymbols : undefined,
+          equityOnly,
+          force,
+        });
+        companyIntelSymbols.push(...intelOut.processedSymbols);
+        companyIntelSummary = intelOut.summary;
+        warnings.push(...intelOut.warnings);
+      } catch (intelErr) {
+        warnings.push(
+          `Company intelligence crawl skipped: ${intelErr instanceof Error ? intelErr.message : 'failed'}`
+        );
+      }
+    }
+
     regulatoryKb.setLastDailyCrawlDate(todayNpt);
     scheduler.markKbCrawledOnDate(todayNpt);
 
@@ -314,7 +345,7 @@ async function startServer() {
     if (opts.trigger === 'manual') {
       const pushRes = await scheduler.triggerAutoGitHubPush(
         'kb',
-        `chore(kb): crawl regulatory, annual & quarterly knowledge base (${todayNpt})`
+        `chore(kb): crawl regulatory, company intel, annual & quarterly knowledge base (${todayNpt})`
       );
       githubPushed = pushRes.committed;
       githubPushMessage = pushRes.message;
@@ -326,13 +357,15 @@ async function startServer() {
       geminiConfigured,
       agencies,
       addedNotices: harvest.addedNotices,
-      companiesUpdated: harvest.companiesUpdated + enrichedSymbols.length,
+      companiesUpdated: harvest.companiesUpdated + enrichedSymbols.length + companyIntelSymbols.length,
       enrichedSymbols,
       annualDistilledSymbols,
       quarterlyRefreshed,
+      companyIntelSymbols,
       directResults: harvest.directResults,
       warnings: Array.from(new Set(warnings)),
       summary: regulatoryKb.getSummary(),
+      companyIntelSummary,
       githubPushed,
       githubPushMessage,
     };
@@ -343,6 +376,7 @@ async function startServer() {
       agencies: ALL_AGENCIES,
       enrichLimit: 6,
       annualDistillLimit: 2,
+      intelLimit: 6,
       includeQuarterly: true,
       equityOnly: true,
       force,
@@ -814,6 +848,7 @@ async function startServer() {
         store,
         vault: fundamentalVault,
         kb: regulatoryKb,
+        companyIntel: companyIntel.getArchivedCompanyIntel(symbol),
         symbol,
         equityOnly,
         monitorStatusMap: fundamentalMonitor.getStatusMap(),
@@ -2278,6 +2313,13 @@ async function startServer() {
             : 2
         )
       );
+      const intelLimit = Math.max(
+        0,
+        Math.min(
+          25,
+          Number.isFinite(Number(req.body?.intelLimit)) ? Number(req.body.intelLimit) : 6
+        )
+      );
       const includeQuarterly = req.body?.includeQuarterly !== false;
       const equityOnly = req.body?.equityOnly !== false;
       const force = Boolean(req.body?.force);
@@ -2292,6 +2334,7 @@ async function startServer() {
         agencies,
         enrichLimit,
         annualDistillLimit,
+        intelLimit,
         includeQuarterly,
         equityOnly,
         symbols: explicitSymbols,
@@ -2306,6 +2349,117 @@ async function startServer() {
           err instanceof Error
             ? err.message
             : 'Failed to crawl regulatory, annual, and quarterly knowledge base',
+      });
+    }
+  });
+
+  // ---------------------------------------------------------------- Company Intelligence Archive (NepseAlpha + ShareSansar)
+  app.get('/api/company-intel', (_req, res) => {
+    try {
+      res.json(companyIntel.getArchivedSummary());
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load company intelligence summary',
+      });
+    }
+  });
+
+  app.get('/api/company-intel/:symbol', (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      res.json(companyIntel.getArchivedCompanyIntel(symbol));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Failed to load archived intel for ${symbol}`,
+      });
+    }
+  });
+
+  app.post('/api/company-intel/crawl-daily', async (req, res) => {
+    try {
+      const limit = Math.max(
+        1,
+        Math.min(25, Number.isFinite(Number(req.body?.limit)) ? Number(req.body.limit) : 8)
+      );
+      const equityOnly = req.body?.equityOnly !== false;
+      const force = Boolean(req.body?.force);
+      const symbols = Array.isArray(req.body?.symbols)
+        ? req.body.symbols.map((s: unknown) => String(s || '').trim().toUpperCase()).filter(isValidSymbol)
+        : undefined;
+      const out = await companyIntel.crawlDailyBatch({
+        store,
+        vault: fundamentalVault,
+        kb: regulatoryKb,
+        limit,
+        symbols: symbols && symbols.length > 0 ? symbols : undefined,
+        equityOnly,
+        force,
+      });
+      const cfg = scheduler.getStatus().config;
+      let githubPushed = false;
+      let githubPushMessage: string | undefined;
+      if (out.processedSymbols.length > 0 && cfg.pushToGitHub) {
+        const pushRes = await scheduler.triggerAutoGitHubPush(
+          'kb',
+          `chore(intel): archive & distill NepseAlpha + ShareSansar for ${out.processedSymbols.slice(0, 5).join(', ')}`
+        );
+        githubPushed = pushRes.committed;
+        githubPushMessage = pushRes.message;
+      }
+      res.json({
+        ...out,
+        githubPushed,
+        githubPushMessage,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Daily company intelligence crawl failed',
+      });
+    }
+  });
+
+  app.post('/api/company-intel/:symbol/scrape', async (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const force = Boolean(req.body?.force);
+      const includeQuarterlyFinancials = req.body?.includeQuarterlyFinancials !== false;
+      const out = await companyIntel.scrapeArchiveAndDistillSymbol({
+        symbol,
+        store,
+        vault: fundamentalVault,
+        kb: regulatoryKb,
+        force,
+        includeQuarterlyFinancials,
+      });
+      const todayNpt = getNepalDateStr();
+      regulatoryKb.markDailySymbolSearched(symbol, todayNpt);
+      const cfg = scheduler.getStatus().config;
+      let githubPushed = false;
+      let githubPushMessage: string | undefined;
+      if (cfg.autoPushOnSearchUpdate && cfg.pushToGitHub) {
+        const pushRes = await scheduler.triggerAutoGitHubPush(
+          'kb',
+          `chore(intel): archive & distill ${symbol} NepseAlpha + ShareSansar (${todayNpt})`
+        );
+        githubPushed = pushRes.committed;
+        githubPushMessage = pushRes.message;
+      }
+      res.json({
+        ...out,
+        githubPushed,
+        githubPushMessage,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Company intel scrape failed for ${symbol}`,
       });
     }
   });

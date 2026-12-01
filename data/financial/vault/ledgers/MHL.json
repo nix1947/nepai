@@ -3,7 +3,7 @@
   "companyName": "Mandakini Hydropower Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-01T02:41:54.076Z",
+  "updatedAt": "2026-12-01T08:51:03.107Z",
   "records": [
     {
       "id": "MHL:2083/84:Q1",
@@ -186,11 +186,9 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": 28.7,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 3.91,

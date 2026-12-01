@@ -6,6 +6,7 @@ import {
   RefreshCw,
   Search,
 } from 'lucide-react';
+import type { CompanyIntelDetailResponse } from '../types/fundamental';
 import { InfoTip } from './InfoTip';
 
 export interface FinancialTableRow {
@@ -62,11 +63,27 @@ export const FinancialsVaultPanel: React.FC<FinancialsVaultPanelProps> = ({
   const [symbolInput, setSymbolInput] = useState<string>(selectedSymbolExternal?.toUpperCase() || 'NABIL');
   const [activeSymbol, setActiveSymbol] = useState<string>(selectedSymbolExternal?.toUpperCase() || 'NABIL');
   const [snapshot, setSnapshot] = useState<CompanyFinancialSnapshot | null>(null);
+  const [intelDetail, setIntelDetail] = useState<CompanyIntelDetailResponse | null>(null);
+  const [scrapingIntel, setScrapingIntel] = useState<boolean>(false);
   const [activeTabKey, setActiveTabKey] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [scraping, setScraping] = useState<boolean>(false);
   const [batchScraping, setBatchScraping] = useState<boolean>(false);
   const [statusMsg, setStatusMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+
+  const loadIntelForSymbol = useCallback(async (sym: string) => {
+    try {
+      const res = await fetch(`/api/company-intel/${encodeURIComponent(sym)}`);
+      if (res.ok) {
+        const json = (await res.json()) as CompanyIntelDetailResponse;
+        setIntelDetail(json);
+      } else {
+        setIntelDetail(null);
+      }
+    } catch {
+      setIntelDetail(null);
+    }
+  }, []);
 
   const loadSavedIndex = useCallback(async () => {
     try {
@@ -87,6 +104,7 @@ export const FinancialsVaultPanel: React.FC<FinancialsVaultPanelProps> = ({
       setSymbolInput(clean);
       setStatusMsg(null);
       onSymbolChange?.(clean);
+      void loadIntelForSymbol(clean);
 
       if (!forceScrape) {
         setLoading(true);
@@ -159,7 +177,37 @@ export const FinancialsVaultPanel: React.FC<FinancialsVaultPanelProps> = ({
         }
       })
       .catch(() => null);
-  }, [selectedSymbolExternal]);
+    void loadIntelForSymbol('NABIL');
+  }, [selectedSymbolExternal, loadIntelForSymbol]);
+
+  const handleScrapeArchiveIntel = async () => {
+    const clean = (symbolInput || activeSymbol).trim().toUpperCase();
+    if (!clean || scrapingIntel) return;
+    setScrapingIntel(true);
+    setStatusMsg(null);
+    try {
+      const res = await fetch(`/api/company-intel/${encodeURIComponent(clean)}/scrape`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ force: true }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json?.error || `HTTP ${res.status}`);
+      if (json.detail) setIntelDetail(json.detail as CompanyIntelDetailResponse);
+      setStatusMsg({
+        kind: 'ok',
+        text: `Archived NepseAlpha (${json.detail?.nepseAlpha?.sourceMode || 'none'}) + ShareSansar feed for ${clean} under data/knowledge-archive/.`,
+      });
+      await loadSavedIndex();
+    } catch (err) {
+      setStatusMsg({
+        kind: 'err',
+        text: err instanceof Error ? err.message : `Failed to archive intel for ${clean}`,
+      });
+    } finally {
+      setScrapingIntel(false);
+    }
+  };
 
   const handleBatchScrapeTop10 = async () => {
     setBatchScraping(true);
@@ -265,6 +313,16 @@ export const FinancialsVaultPanel: React.FC<FinancialsVaultPanelProps> = ({
           >
             <FileSpreadsheet className={`w-3.5 h-3.5 ${batchScraping ? 'animate-spin' : ''}`} />
             <span>{batchScraping ? 'Fetching Top 10…' : 'Fetch Top 10 Leaders'}</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={scrapingIntel}
+            onClick={() => void handleScrapeArchiveIntel()}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 font-medium disabled:opacity-50 cursor-pointer"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${scrapingIntel ? 'animate-spin' : ''}`} />
+            <span>{scrapingIntel ? 'Archiving Intel…' : 'Archive NepseAlpha + SS'}</span>
           </button>
         </div>
       </div>
@@ -413,6 +471,33 @@ export const FinancialsVaultPanel: React.FC<FinancialsVaultPanelProps> = ({
           Enter any NEPSE symbol (e.g. <strong>NABIL</strong>, <strong>NLIC</strong>, <strong>SHIVM</strong>) and click{' '}
           <strong>Fetch Symbol</strong> or click <strong>Fetch Top 10 Leaders</strong> to pull Quarterly Reports into{' '}
           <code className="font-mono">data/financial/</code>.
+        </div>
+      )}
+      {intelDetail?.archived && (
+        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-semibold text-slate-800 dark:text-slate-200">
+              {intelDetail.symbol} Distilled Knowledge Archive (NepseAlpha + ShareSansar)
+            </span>
+            <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              NepseAlpha: {intelDetail.nepseAlpha?.sourceMode || 'none'} · EPS TTM{' '}
+              {intelDetail.nepseAlpha?.epsTtm ?? '—'} · P/E{' '}
+              {intelDetail.nepseAlpha?.peRatioTtm ?? '—'} ·{' '}
+              {intelDetail.nepseAlpha?.generalInfo?.allSharesPublicUnlocked
+                ? 'Public Free-Float 100%'
+                : `Promoter ${
+                    intelDetail.nepseAlpha?.generalInfo?.promoterHoldingPct !== null &&
+                    intelDetail.nepseAlpha?.generalInfo?.promoterHoldingPct !== undefined
+                      ? `${intelDetail.nepseAlpha.generalInfo.promoterHoldingPct.toFixed(1)}%`
+                      : '—'
+                  }`}
+            </span>
+          </div>
+          {intelDetail.distilled?.executiveDigest && (
+            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+              {intelDetail.distilled.executiveDigest}
+            </p>
+          )}
         </div>
       )}
     </div>

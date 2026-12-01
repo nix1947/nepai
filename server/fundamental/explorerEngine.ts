@@ -1,5 +1,6 @@
 import type {
   CompanyFundamentalDetailResponse,
+  CompanyIntelDetailResponse,
   CompanyKnowledgeBaseEntry,
   CorporateActionRecord,
   ExplorerDecisionPillar,
@@ -49,6 +50,7 @@ export function buildExplorerOverview(params: {
   store: MarketStore;
   vault: FundamentalVault;
   kb?: RegulatoryKnowledgeBase | null;
+  companyIntel?: CompanyIntelDetailResponse | null;
   symbol: string;
   equityOnly?: boolean;
   monitorStatusMap?: Map<string, ReportMonitorStatus>;
@@ -58,6 +60,7 @@ export function buildExplorerOverview(params: {
     store,
     vault,
     kb = null,
+    companyIntel = null,
     symbol,
     equityOnly = false,
     monitorStatusMap,
@@ -151,6 +154,7 @@ export function buildExplorerOverview(params: {
     kbEntry,
     corporateActions,
     lockInEvents,
+    companyIntel,
   });
 
   return {
@@ -168,6 +172,7 @@ export function buildExplorerOverview(params: {
     kbEntry,
     corporateActions,
     lockInEvents,
+    companyIntel,
   };
 }
 
@@ -181,6 +186,7 @@ function synthesizeDecisionPlaybook(params: {
   kbEntry: CompanyKnowledgeBaseEntry | null;
   corporateActions: CorporateActionRecord[];
   lockInEvents: LockInEventRecord[];
+  companyIntel: CompanyIntelDetailResponse | null;
 }): ExplorerDecisionPlaybook {
   const {
     symbol,
@@ -192,6 +198,7 @@ function synthesizeDecisionPlaybook(params: {
     kbEntry,
     corporateActions,
     lockInEvents,
+    companyIntel,
   } = params;
 
   const avg = sectorBenchmark?.averages ?? null;
@@ -273,6 +280,24 @@ function synthesizeDecisionPlaybook(params: {
       riskPoints.push(
         `20d average turnover Rs ${(technical.avgTurnover20Npr / 1e5).toFixed(1)}L is below institutional comfort floor.`
       );
+    }
+    if (companyIntel?.nepseAlpha && companyIntel.nepseAlpha.sourceMode !== 'cloudflare_blocked') {
+      const na = companyIntel.nepseAlpha;
+      if (na.generalInfo?.topBrokers1Y?.length) {
+        bullPoints.push(
+          `NepseAlpha 1Y Broker Accumulation: ${na.generalInfo.topBrokers1Y.map((b) => `${b.brokerId} (${b.unitsLabel})`).join(', ')}; Promoter ${na.generalInfo.promoterHoldingPct ?? '—'}% / Public ${na.generalInfo.publicHoldingPct ?? '—'}%.`
+        );
+      }
+      if (na.peRatioTtm !== null && na.peAvg3to5Yr !== null && na.peRatioTtm < na.peAvg3to5Yr) {
+        bullPoints.push(
+          `NepseAlpha P/E TTM (${na.peRatioTtm.toFixed(1)}x) sits below its 3–5Y average (${na.peAvg3to5Yr.toFixed(1)}x).`
+        );
+      }
+    }
+    if (companyIntel?.distilled?.riskFlags?.length) {
+      for (const rf of companyIntel.distilled.riskFlags.slice(0, 2)) {
+        if (!riskPoints.includes(rf)) riskPoints.push(rf);
+      }
     }
     if (activeLockIns.length > 0) {
       const nextUnlock = activeLockIns[0];
@@ -479,6 +504,19 @@ function synthesizeDecisionPlaybook(params: {
       `Chart confirms Grade ${technical.topSetup.grade} ${technical.topSetup.name} with 1:${technical.topSetup.rrT2.toFixed(1)} R:R toward Rs ${technical.topSetup.target2.toFixed(1)}.`
     );
   }
+  if (companyIntel?.nepseAlpha && companyIntel.nepseAlpha.sourceMode !== 'cloudflare_blocked') {
+    const na = companyIntel.nepseAlpha;
+    if (na.peRatioTtm !== null && na.peAvg3to5Yr !== null && na.peRatioTtm < na.peAvg3to5Yr * 0.92 && bullPoints.length < 6) {
+      bullPoints.push(
+        `NepseAlpha P/E (${na.peRatioTtm.toFixed(1)}x) trades at a discount vs 3–5Y historical average (${na.peAvg3to5Yr.toFixed(1)}x).`
+      );
+    }
+    if (na.generalInfo?.topBrokers1Y?.length && bullPoints.length < 6) {
+      bullPoints.push(
+        `Ownership & 1Y Top Brokers: Promoter ${na.generalInfo.promoterHoldingPct ?? '—'}%, Public ${na.generalInfo.publicHoldingPct ?? '—'}%, Top Buyers ${na.generalInfo.topBrokers1Y.map((b) => `${b.brokerId} ${b.unitsLabel}`).join(', ')}.`
+      );
+    }
+  }
   for (const s of summaryRow.recommendation.strengths) {
     if (bullPoints.length >= 6) break;
     if (!bullPoints.some((b) => b.slice(0, 24) === s.slice(0, 24))) {
@@ -522,6 +560,12 @@ function synthesizeDecisionPlaybook(params: {
     riskPoints.push(
       `${technical.bearishWarningsCount} bearish structural exit warning(s) active on daily timeframe.`
     );
+  }
+  if (companyIntel?.distilled?.riskFlags?.length) {
+    for (const rf of companyIntel.distilled.riskFlags) {
+      if (riskPoints.length >= 6) break;
+      if (!riskPoints.includes(rf)) riskPoints.push(rf);
+    }
   }
   for (const r of summaryRow.recommendation.downsideRisks) {
     if (riskPoints.length >= 6) break;

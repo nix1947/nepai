@@ -31,7 +31,15 @@ import {
   getUpcomingNepalFiscalQuarter,
   parseNepalPeriodLabel,
 } from '../server/fundamental/nepalCalendar.ts';
-import { RegulatoryKnowledgeBase } from '../server/fundamental/regulatoryKnowledgeBase.ts';
+import {
+  getNepalDateStr,
+  RegulatoryKnowledgeBase,
+} from '../server/fundamental/regulatoryKnowledgeBase.ts';
+import {
+  CompanyIntelService,
+  isCloudflareChallengeHtml,
+  parseNepseAlphaInfoHtml,
+} from '../server/fundamental/companyIntelService.ts';
 import { computeSectorRotation } from '../server/fundamental/sectorRotationEngine.ts';
 import { computeSectorValuation } from '../server/fundamental/sectorMethodology.ts';
 import { computeSignalScorecard } from '../server/fundamental/signalScorecardEngine.ts';
@@ -1806,7 +1814,7 @@ test('DailyScheduler executes scheduled KB crawl at most once per day and skips 
     let lastDateStr = '';
     scheduler.setDailyKbHandler(async () => {
       kbRunCount += 1;
-      lastDateStr = '2026-11-28';
+      lastDateStr = getNepalDateStr();
       return {
         skipped: false,
         addedNotices: 2,
@@ -2400,6 +2408,223 @@ test('buildExplorerOverview integrates KB entry, corporate actions, and lock-in 
       overview.decisionPlaybook.riskPoints.some((r) => /lock-in\s+(?:expiry|expires|overhang)/i.test(r)),
       'Playbook risk points should highlight imminent lock-in expiry'
     );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('isCloudflareChallengeHtml and parseNepseAlphaInfoHtml extract ownership, brokers, valuation averages, and 8Q performance without CF block', () => {
+  const cfHtml = `<html><head><title>Just a moment...</title></head><body>Checking if the site connection is secure <script>window._cf_chl_opt={};</script></body></html>`;
+  assert.equal(isCloudflareChallengeHtml(cfHtml), true);
+
+  const sampleNepseAlphaHtml = `
+    <html>
+      <head><title>Sun Nepal Life Insurance Company Limited SNLI - NepseAlpha</title></head>
+      <body>
+        <h1>Sun Nepal Life Insurance Company Limited SNLI</h1>
+        <div>
+          Weakly Bearish Sentiment Today 534.0 (-1.11)% Volume: 18,450 Nov 28, 2026
+          Sector: Life Insurance Listed Date Sep 10, 2023
+          Market Capitalization NPR 28,210,000,000
+          Paid Up Capital NPR 5,282,787,824
+          52 Weeks High/Low Book Close Adj. NPR 680.0 / NPR 465.0
+          EPSTTM 14.85 EPSReported 15.10 FY-83-84/Q1
+          PERatioTTM 35.96 (41.20 3-5 Yrs Avg)
+          PBRatio 3.45 (4.10 3-5 Yrs Avg)
+          ROETTM 9.85 % Book Value (Adj) NPR 154.78
+        </div>
+        <table>
+          <tr><td>
+            <table><tr><td>MARQUEE NABIL 510</td></tr></table>
+            <p>Wrapper container table should be ignored in favor of leaf tables</p>
+          </td></tr>
+        </table>
+        <table>
+          <tr><th>Share Registrar</th><td>Nepal SBI Merchant Banking</td></tr>
+          <tr><th>Management Head</th><td>Raj Kumar Bhattarai</td></tr>
+          <tr><th>Promoter Holding</th><td>70.00% / 36,979,514.77 Nos</td></tr>
+          <tr><th>Public Holding Tradable</th><td>30.00% / 15,848,363.47 Nos</td></tr>
+          <tr><th>Locked Holding</th><td>0.00% / 0.00 Nos</td></tr>
+          <tr><th>Broker Holding 1 Year</th><td>B42 247K B16 101K B66 76K</td></tr>
+          <tr><th>Mutual Fund Holding</th><td>666K</td></tr>
+        </table>
+        <table>
+          <tr><th>Metric</th><th>082-083Q4</th><th>083-084Q1</th></tr>
+          <tr><td>PE Ratio</td><td>38.5</td><td>35.96</td></tr>
+          <tr><td>PB Ratio</td><td>3.8</td><td>3.45</td></tr>
+          <tr><td>ROE TTM</td><td>9.1%</td><td>9.85%</td></tr>
+          <tr><td>Net Margin TTM</td><td>11.2%</td><td>12.4%</td></tr>
+          <tr><td>EPS TTM</td><td>13.9 (+8.2%)</td><td>14.85 (+11.4%)</td></tr>
+          <tr><td>Net Profit Till Qtr</td><td>58.2 (+9.0%)</td><td>18.4 (+14.2%)</td></tr>
+        </table>
+      </body>
+    </html>
+  `;
+
+  assert.equal(isCloudflareChallengeHtml(sampleNepseAlphaHtml), false);
+  const parsed = parseNepseAlphaInfoHtml(sampleNepseAlphaHtml, 'SNLI', {
+    sourceMode: 'jina_reader_html',
+    fetchedAt: '2026-11-30T00:00:00Z',
+  });
+
+  assert.equal(parsed.symbol, 'SNLI');
+  assert.equal(parsed.sourceMode, 'jina_reader_html');
+  assert.equal(parsed.epsTtm, 14.85);
+  assert.equal(parsed.peRatioTtm, 35.96);
+  assert.equal(parsed.peAvg3to5Yr, 41.2);
+  assert.equal(parsed.pbRatio, 3.45);
+  assert.equal(parsed.pbAvg3to5Yr, 4.1);
+  assert.equal(parsed.roeTtmPct, 9.85);
+  assert.equal(parsed.generalInfo?.promoterHoldingPct, 70);
+  assert.equal(parsed.generalInfo?.publicHoldingPct, 30);
+  assert.equal(parsed.generalInfo?.topBrokers1Y.length, 3);
+  assert.equal(parsed.generalInfo?.topBrokers1Y[0].brokerId, 'B42');
+  assert.equal(parsed.generalInfo?.mutualFundHoldingLabel, '666K');
+  assert.equal(parsed.quarterlyPerformance.length, 2);
+  assert.equal(parsed.quarterlyPerformance[1].period, '083-084Q1');
+  assert.equal(parsed.quarterlyPerformance[1].epsTtmYoyPct, 11.4);
+
+  // Completed lock-in (e.g. UPPER/SHIVM): promoter_holding null + public_holding '1' + past end_of_lock_period -> 0% Promoter / 100% Public Free-Float
+  const upperDataPage = JSON.stringify({
+    component: 'StockInfo/index',
+    props: {
+      stock_info: { symbol: 'UPPER', full_name: 'Upper Tamakoshi Hydropower Ltd', sector: 'Hydro Power' },
+      stocksGenralInfo: {
+        promoter_holding: null,
+        public_holding: '1',
+        end_of_lock_period: '2021-11-27',
+        listed_date: '2019-01-11',
+      },
+      masterData: { shares_outstnading: 211800000, eps: 4.58, book_value: 52.1, _52_weeks_hi: 250, _52_weeks_lo: 155 },
+      funda_table: { ltp: 189.2, pe_ratio: 41.3, pb_ratio: 3.62, roe: 0.0947 },
+      otherHoldings: { brk_holding: [{ broker: '58', quantity: 540000 }], mutual_fund_hold: 120000 },
+      pe_pb_avg: { pe_avg: 48.2, pb_avg: 3.9 },
+      quartesGrowths: [],
+    },
+  }).replace(/"/g, '&quot;');
+  const upperHtml = `<html><head><title>Upper Tamakoshi</title></head><body><div id="nepse_app_content" data-page="${upperDataPage}"></div><script src="/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1"></script></body></html>`;
+  assert.equal(isCloudflareChallengeHtml(upperHtml), false);
+  const parsedUpper = parseNepseAlphaInfoHtml(upperHtml, 'UPPER', { sourceMode: 'jina_reader_html' });
+  assert.equal(parsedUpper.sourceMode, 'jina_reader_html');
+  assert.equal(parsedUpper.generalInfo?.promoterHoldingPct, 0);
+  assert.equal(parsedUpper.generalInfo?.publicHoldingPct, 100);
+  assert.equal(parsedUpper.generalInfo?.lockedHoldingPct, 0);
+  assert.equal(parsedUpper.generalInfo?.allSharesPublicUnlocked, true);
+  assert.equal(parsedUpper.generalInfo?.lockInEndDate, '2021-11-27');
+});
+
+test('CompanyIntelService archives ShareSansar + NepseAlpha, distills intelligence, syncs KB & enriches buildExplorerOverview', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nepse-company-intel-'));
+  try {
+    fs.writeFileSync(
+      path.join(tmpDir, '2026-11-29.csv'),
+      'symbol,name,open,high,low,close,prev_close,diff,diff_pct,volume,turnover,ltp,w52_high,w52_low\nSNLI,Sun Nepal Life Insurance Company Limited,535,540,530,534,540,-6,-1.11,18450,9852300,534,680,465\n',
+      'utf8'
+    );
+
+    const store = new MarketStore(tmpDir);
+    const vault = new FundamentalVault(tmpDir);
+    vault.initIfNeeded();
+    const kb = new RegulatoryKnowledgeBase(tmpDir);
+    kb.initIfNeeded();
+    const svc = new CompanyIntelService(tmpDir);
+
+    const naSnap = parseNepseAlphaInfoHtml(
+      `<html><body><h1>Sun Nepal Life Insurance Company Limited SNLI</h1>
+      <div>PERatioTTM 35.96 (41.20 3-5 Yrs Avg) PBRatio 3.45 (4.10 3-5 Yrs Avg) ROETTM 9.85 %</div>
+      <table><tr><th>Promoter Holding</th><td>70.00% / 36,979,514 Nos</td></tr><tr><th>Public Holding Tradable</th><td>30.00% / 15,848,363 Nos</td></tr><tr><th>Broker Holding 1 Year</th><td>B42 247K B16 101K B66 76K</td></tr></table></body></html>`,
+      'SNLI',
+      { sourceMode: 'jina_reader_html', fetchedAt: '2026-11-30T00:00:00Z' }
+    );
+
+    const ssSnap = {
+      symbol: 'SNLI',
+      companyName: 'Sun Nepal Life Insurance Company Limited',
+      sector: 'Life Insurance',
+      companyId: '999',
+      sourceUrl: 'https://www.sharesansar.com/company/snli',
+      lastScrapedAt: '2026-11-30T00:00:00Z',
+      counts: { news: 1, events: 1, announcements: 1, dividends: 1, agms: 1, rightShares: 0, auctions: 0, archivedArticleBodies: 1 },
+      news: [
+        {
+          id: 'ss-news-1',
+          category: 'news' as const,
+          slug: 'snli-q1',
+          title: 'SNLI Q1 Net Profit rises 14.2% to Rs 18.4 Crore',
+          url: 'https://www.sharesansar.com/newsdetail/snli-q1',
+          publishedDate: '2026-11-20',
+          bodyText: 'Sun Nepal Life Insurance posted healthy premium growth.',
+        },
+      ],
+      events: [],
+      announcements: [],
+      dividends: [
+        {
+          fiscalYear: '2081/82',
+          bonusSharePct: 12,
+          cashDividendPct: 0.63,
+          totalDividendPct: 12.63,
+          announcementDate: null,
+          bookCloseDate: '2026-12-15',
+          distributionDate: null,
+          bonusListingDate: null,
+        },
+      ],
+      agms: [],
+      rightShares: [],
+      auctions: [],
+    };
+
+    const distilled = svc.distillDeterministic('SNLI', ssSnap, naSnap);
+    assert.ok(distilled.executiveDigest.includes('SNLI'));
+    assert.ok(distilled.tailwinds.length >= 1);
+
+    svc.syncArchiveToKb('SNLI', store, kb, ssSnap, naSnap, distilled);
+    const actions = kb.getCorporateActions('SNLI');
+    assert.equal(actions.length, 1);
+    assert.equal(actions[0].bonusPct, 12);
+
+    const kbEntry = kb.getCompanyEntry('SNLI');
+    assert.ok(kbEntry);
+    assert.match(kbEntry.cdscStatus || '', /B42/);
+
+    // Write archive JSONs cleanly and test getArchivedCompanyIntel + buildExplorerOverview
+    fs.mkdirSync(path.join(tmpDir, 'knowledge-archive', 'nepsealpha-raw', 'SNLI'), { recursive: true });
+    fs.mkdirSync(path.join(tmpDir, 'knowledge-archive', 'sharesansar-raw', 'SNLI'), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpDir, 'knowledge-archive', 'nepsealpha-raw', 'SNLI', 'nepsealpha-intel.json'),
+      JSON.stringify(naSnap),
+      'utf8'
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, 'knowledge-archive', 'sharesansar-raw', 'SNLI', 'company-feed.json'),
+      JSON.stringify(ssSnap),
+      'utf8'
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, 'knowledge-archive', 'sharesansar-raw', 'SNLI', 'company-news.distilled.json'),
+      JSON.stringify(distilled),
+      'utf8'
+    );
+
+    const detail = svc.getArchivedCompanyIntel('SNLI');
+    assert.equal(detail.archived, true);
+    assert.equal(detail.nepseAlpha?.sourceMode, 'jina_reader_html');
+
+    const summary = svc.rebuildCumulativeIndex();
+    assert.equal(summary.totalArchivedCompanies, 1);
+    assert.equal(summary.nepseAlphaBypassedCount, 1);
+
+    const explorer = buildExplorerOverview({
+      store,
+      vault,
+      kb,
+      companyIntel: detail,
+      symbol: 'SNLI',
+      equityOnly: true,
+    });
+    assert.equal(explorer.companyIntel?.symbol, 'SNLI');
+    assert.ok(explorer.decisionPlaybook.bullPoints.some((b) => /B42|P\/E/i.test(b)));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

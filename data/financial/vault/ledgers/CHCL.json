@@ -3,7 +3,7 @@
   "companyName": "Chilime Hydro power Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-01T02:41:54.038Z",
+  "updatedAt": "2026-12-01T08:51:03.057Z",
   "records": [
     {
       "id": "CHCL:2083/84:Q1",
@@ -186,11 +186,9 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": 827.65,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 2.73,

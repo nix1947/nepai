@@ -324,6 +324,7 @@ export async function pushProjectToGitHub(
 
   // Fetch existing remote tree so unchanged files reuse existing blob SHAs
   const existingBlobShas = new Map<string, string>();
+  let parentTreeSha: string | null = null;
   if (parentCommitSha) {
     try {
       const prevTreeRes = await fetch(
@@ -334,9 +335,11 @@ export async function pushProjectToGitHub(
       );
       if (prevTreeRes.ok) {
         const prevTreeData = (await prevTreeRes.json()) as {
+          sha?: string;
           truncated?: boolean;
           tree?: Array<{ path?: string; type?: string; sha?: string }>;
         };
+        parentTreeSha = prevTreeData.sha ?? null;
         if (!prevTreeData.truncated && Array.isArray(prevTreeData.tree)) {
           for (const entry of prevTreeData.tree) {
             if (entry.type === 'blob' && entry.path && entry.sha) {
@@ -352,7 +355,9 @@ export async function pushProjectToGitHub(
 
   const unchangedEntries: Array<{ path: string; mode: '100644'; type: 'blob'; sha: string }> = [];
   const filesToUpload: typeof files = [];
+  const localPathSet = new Set<string>();
   for (const file of files) {
+    localPathSet.add(file.repoPath);
     const existingSha = existingBlobShas.get(file.repoPath);
     if (existingSha && existingSha === file.gitSha) {
       unchangedEntries.push({
@@ -366,35 +371,61 @@ export async function pushProjectToGitHub(
     }
   }
 
-  // Create blobs only for new or changed files in small batches
+  // Preserve GitHub Actions harvested files under data/ that do not exist locally
+  const preservedRemoteDataEntries: Array<{ path: string; mode: '100644'; type: 'blob'; sha: string }> = [];
+  for (const [remotePath, remoteSha] of existingBlobShas.entries()) {
+    if (remotePath.startsWith('data/') && !localPathSet.has(remotePath)) {
+      preservedRemoteDataEntries.push({
+        path: remotePath,
+        mode: '100644',
+        type: 'blob',
+        sha: remoteSha,
+      });
+    }
+  }
+
+  // Create blobs only for new or changed files in small paced batches
   const uploadedEntries: Array<{ path: string; mode: '100644'; type: 'blob'; sha: string }> = [];
-  const batchSize = 4;
+  const batchSize = 2;
   for (let i = 0; i < filesToUpload.length; i += batchSize) {
     const batch = filesToUpload.slice(i, i + batchSize);
     const createdBlobs = await Promise.all(
       batch.map(async (file) => {
         let blobRes: Response | null = null;
-        for (let attempt = 0; attempt < 4; attempt++) {
-          blobRes = await fetch(
-            `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(
-              repoName
-            )}/git/blobs`,
-            {
-              method: 'POST',
-              headers: { ...headers, 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                content: file.contentBase64,
-                encoding: 'base64',
-              }),
-            }
-          );
-          if (blobRes.status !== 409 && blobRes.status !== 403 && blobRes.status !== 429) break;
-          const retryAfter = Number(blobRes.headers.get('retry-after') || '0');
+        let lastErr: unknown = null;
+        for (let attempt = 0; attempt < 5; attempt++) {
+          lastErr = null;
+          try {
+            blobRes = await fetch(
+              `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(
+                repoName
+              )}/git/blobs`,
+              {
+                method: 'POST',
+                signal: AbortSignal.timeout(30_000),
+                headers: { ...headers, 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  content: file.contentBase64,
+                  encoding: 'base64',
+                }),
+              }
+            );
+            if (![403, 409, 429, 500, 502, 503, 504].includes(blobRes.status)) break;
+          } catch (err) {
+            lastErr = err;
+            blobRes = null;
+          }
+          const retryAfter = blobRes ? Number(blobRes.headers.get('retry-after') || '0') : 0;
           const waitMs =
             Number.isFinite(retryAfter) && retryAfter > 0
               ? Math.min(30_000, retryAfter * 1000)
-              : 1500 * Math.pow(2, attempt);
+              : 1000 * Math.pow(2, attempt);
           await new Promise((r) => setTimeout(r, waitMs));
+        }
+        if (lastErr && !blobRes) {
+          throw new Error(
+            `Blob upload network error for ${file.repoPath}: ${lastErr instanceof Error ? lastErr.message : String(lastErr)}`
+          );
         }
         if (!blobRes || !blobRes.ok) {
           const errText = blobRes ? await blobRes.text() : 'no response';
@@ -412,26 +443,64 @@ export async function pushProjectToGitHub(
       })
     );
     uploadedEntries.push(...createdBlobs);
+    if (i + batchSize < filesToUpload.length) {
+      await new Promise((r) => setTimeout(r, 120));
+    }
   }
 
-  const treeEntries = [...unchangedEntries, ...uploadedEntries].sort((a, b) =>
+  const deletedNonDataCount = Array.from(existingBlobShas.keys()).filter(
+    (remotePath) => !remotePath.startsWith('data/') && !localPathSet.has(remotePath)
+  ).length;
+
+  const canUseBaseTree = Boolean(parentTreeSha) && deletedNonDataCount === 0;
+  if (canUseBaseTree && uploadedEntries.length === 0 && parentCommitSha) {
+    return {
+      repoFullName: fullName,
+      branch,
+      htmlUrl,
+      commitSha: parentCommitSha,
+      filesUploaded: files.length,
+      createdRepo,
+    };
+  }
+
+  const treeEntries = [...unchangedEntries, ...uploadedEntries, ...preservedRemoteDataEntries].sort((a, b) =>
     a.path.localeCompare(b.path)
   );
 
-  // Create tree (full snapshot)
-  const treeRes = await fetch(
-    `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(
-      repoName
-    )}/git/trees`,
-    {
-      method: 'POST',
-      headers: { ...headers, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ tree: treeEntries }),
+  // Create tree (incremental base_tree when no non-data files deleted; otherwise full snapshot) with retry
+  let treeRes: Response | null = null;
+  let treeErr: unknown = null;
+  const treePayload = canUseBaseTree
+    ? { base_tree: parentTreeSha, tree: uploadedEntries }
+    : { tree: treeEntries };
+  for (let attempt = 0; attempt < 5; attempt++) {
+    treeErr = null;
+    try {
+      treeRes = await fetch(
+        `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(
+          repoName
+        )}/git/trees`,
+        {
+          method: 'POST',
+          signal: AbortSignal.timeout(30_000),
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify(treePayload),
+        }
+      );
+      if (treeRes.ok || ![403, 409, 429, 500, 502, 503, 504].includes(treeRes.status)) break;
+    } catch (err) {
+      treeErr = err;
+      treeRes = null;
     }
-  );
-  if (!treeRes.ok) {
-    const errText = await treeRes.text();
-    throw new Error(`Tree creation failed (${treeRes.status}): ${errText.slice(0, 180)}`);
+    await new Promise((r) => setTimeout(r, 1500 * Math.pow(2, attempt)));
+  }
+  if (treeErr && !treeRes) {
+    throw new Error(`Tree creation network error: ${treeErr instanceof Error ? treeErr.message : String(treeErr)}`);
+  }
+  if (!treeRes || !treeRes.ok) {
+    const errText = treeRes ? await treeRes.text() : 'no response';
+    throw new Error(`Tree creation failed (${treeRes?.status ?? 0}): ${errText.slice(0, 180)}`);
   }
   const treeData = (await treeRes.json()) as { sha: string };
 

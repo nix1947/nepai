@@ -23,6 +23,7 @@ export interface DailyKbRunResult {
   enrichedSymbols: string[];
   annualDistilledSymbols: string[];
   quarterlyRefreshed: string[];
+  companyIntelSymbols?: string[];
   warnings: string[];
   date: string;
 }

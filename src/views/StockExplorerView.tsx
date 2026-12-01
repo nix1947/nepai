@@ -93,6 +93,7 @@ export const StockExplorerView: React.FC<StockExplorerViewProps> = ({
   const [explorer, setExplorer] = useState<ExplorerOverviewResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [fetchingReports, setFetchingReports] = useState(false);
+  const [scrapingIntel, setScrapingIntel] = useState(false);
   const [actionMsg, setActionMsg] = useState<string | null>(null);
   const { watchlist, hasSymbol, toggleSymbol } = useWatchlist();
   const chartRef = useRef<TradingViewChartHandle | null>(null);
@@ -182,6 +183,32 @@ export const StockExplorerView: React.FC<StockExplorerViewProps> = ({
       setActionMsg(err instanceof Error ? err.message : 'Unable to fetch financial reports');
     } finally {
       setFetchingReports(false);
+    }
+  };
+
+  const handleScrapeIntel = async () => {
+    if (!selectedSymbol || scrapingIntel) return;
+    setScrapingIntel(true);
+    setActionMsg(null);
+    try {
+      const res = await fetch(`/api/company-intel/${encodeURIComponent(selectedSymbol)}/scrape`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ force: true }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      await loadSymbolData(selectedSymbol, equityOnly);
+      const naMode = data.detail?.nepseAlpha?.sourceMode || 'none';
+      setActionMsg(
+        `Archived & distilled ${selectedSymbol} (NepseAlpha: ${naMode}${data.githubPushed ? ', synced to GitHub' : ''}).`
+      );
+    } catch (err) {
+      setActionMsg(err instanceof Error ? err.message : 'Unable to scrape company intelligence');
+    } finally {
+      setScrapingIntel(false);
     }
   };
 
@@ -344,6 +371,15 @@ export const StockExplorerView: React.FC<StockExplorerViewProps> = ({
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${fetchingReports ? 'animate-spin' : ''}`} />
                   <span>{fetchingReports ? 'Fetching…' : 'Fetch Reports'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleScrapeIntel}
+                  disabled={scrapingIntel}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${scrapingIntel ? 'animate-spin' : ''}`} />
+                  <span>{scrapingIntel ? 'Archiving Intel…' : 'Scrape & Distill Intel'}</span>
                 </button>
                 {onInspectInQuant && (
                   <button
@@ -816,6 +852,244 @@ export const StockExplorerView: React.FC<StockExplorerViewProps> = ({
                   })}
                 </tbody>
               </table>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Company Intelligence Archive (NepseAlpha + ShareSansar Deep Scrape) */}
+      {explorer && (
+        <section className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div className="space-y-0.5">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                Company Intelligence Archive (NepseAlpha + ShareSansar)
+              </h3>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">
+                {explorer.companyIntel?.archived
+                  ? `NepseAlpha: ${explorer.companyIntel.nepseAlpha?.sourceMode || 'none'} · ShareSansar: ${
+                      explorer.companyIntel.shareSansar
+                        ? `${explorer.companyIntel.shareSansar.counts.news} news / ${explorer.companyIntel.shareSansar.counts.events} events / ${explorer.companyIntel.shareSansar.counts.dividends} div`
+                        : 'not scraped'
+                    }`
+                  : `No archived deep profile for ${explorer.symbol} yet — click Scrape & Distill Intel to pull full NepseAlpha & ShareSansar history.`}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleScrapeIntel}
+              disabled={scrapingIntel}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-50 whitespace-nowrap"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${scrapingIntel ? 'animate-spin' : ''}`} />
+              <span>{scrapingIntel ? 'Crawling & Distilling…' : 'Refresh Intel Archive'}</span>
+            </button>
+          </div>
+
+          {explorer.companyIntel?.archived && (
+            <div className="space-y-4">
+              {explorer.companyIntel.distilled?.executiveDigest && (
+                <div className="px-3.5 py-2.5 rounded-md bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1">
+                    Distilled Executive Digest ({explorer.companyIntel.distilled.model})
+                  </div>
+                  <p>{explorer.companyIntel.distilled.executiveDigest}</p>
+                </div>
+              )}
+
+              {explorer.companyIntel.nepseAlpha &&
+                explorer.companyIntel.nepseAlpha.sourceMode !== 'cloudflare_blocked' && (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 text-xs">
+                    <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400">Promoter / Public</div>
+                      <div className="mt-0.5 font-mono font-semibold tabular-nums">
+                        {explorer.companyIntel.nepseAlpha.generalInfo?.promoterHoldingPct !== null &&
+                        explorer.companyIntel.nepseAlpha.generalInfo?.promoterHoldingPct !== undefined
+                          ? `${explorer.companyIntel.nepseAlpha.generalInfo.promoterHoldingPct.toFixed(1)}%`
+                          : '—'}{' '}
+                        /{' '}
+                        {explorer.companyIntel.nepseAlpha.generalInfo?.publicHoldingPct !== null &&
+                        explorer.companyIntel.nepseAlpha.generalInfo?.publicHoldingPct !== undefined
+                          ? `${explorer.companyIntel.nepseAlpha.generalInfo.publicHoldingPct.toFixed(1)}%`
+                          : '—'}
+                      </div>
+                      <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                        {explorer.companyIntel.nepseAlpha.generalInfo?.allSharesPublicUnlocked
+                          ? `Unlocked 100% Public${explorer.companyIntel.nepseAlpha.generalInfo.lockInEndDate ? ` (${explorer.companyIntel.nepseAlpha.generalInfo.lockInEndDate})` : ''}`
+                          : `Locked: ${
+                              explorer.companyIntel.nepseAlpha.generalInfo?.lockedHoldingPct !== null &&
+                              explorer.companyIntel.nepseAlpha.generalInfo?.lockedHoldingPct !== undefined
+                                ? `${explorer.companyIntel.nepseAlpha.generalInfo.lockedHoldingPct.toFixed(2)}%`
+                                : '0.00%'
+                            }`}
+                      </div>
+                    </div>
+
+                    <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400">Top 3 Brokers (1Y)</div>
+                      <div className="mt-0.5 font-mono font-semibold text-[11px]">
+                        {explorer.companyIntel.nepseAlpha.generalInfo?.topBrokers1Y?.length
+                          ? explorer.companyIntel.nepseAlpha.generalInfo.topBrokers1Y
+                              .map((b) => `${b.brokerId} ${b.unitsLabel}`)
+                              .join(' · ')
+                          : '—'}
+                      </div>
+                      <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                        MF: {explorer.companyIntel.nepseAlpha.generalInfo?.mutualFundHoldingLabel || '—'}
+                      </div>
+                    </div>
+
+                    <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400">NepseAlpha EPS</div>
+                      <div className="mt-0.5 font-mono font-semibold tabular-nums">
+                        {explorer.companyIntel.nepseAlpha.epsTtm !== null
+                          ? `TTM Rs ${explorer.companyIntel.nepseAlpha.epsTtm.toFixed(2)}`
+                          : '—'}
+                      </div>
+                      <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                        Rep:{' '}
+                        {explorer.companyIntel.nepseAlpha.epsReported !== null
+                          ? `Rs ${explorer.companyIntel.nepseAlpha.epsReported.toFixed(2)}`
+                          : '—'}{' '}
+                        {explorer.companyIntel.nepseAlpha.epsReportedPeriod || ''}
+                      </div>
+                    </div>
+
+                    <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400">P/E vs 3–5Y Avg</div>
+                      <div className="mt-0.5 font-mono font-semibold tabular-nums">
+                        {explorer.companyIntel.nepseAlpha.peRatioTtm !== null
+                          ? `${explorer.companyIntel.nepseAlpha.peRatioTtm.toFixed(2)}x`
+                          : '—'}
+                      </div>
+                      <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                        3–5Y:{' '}
+                        {explorer.companyIntel.nepseAlpha.peAvg3to5Yr !== null
+                          ? `${explorer.companyIntel.nepseAlpha.peAvg3to5Yr.toFixed(2)}x`
+                          : '—'}
+                      </div>
+                    </div>
+
+                    <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400">P/B vs ROE TTM</div>
+                      <div className="mt-0.5 font-mono font-semibold tabular-nums">
+                        {explorer.companyIntel.nepseAlpha.pbRatio !== null
+                          ? `${explorer.companyIntel.nepseAlpha.pbRatio.toFixed(2)}x`
+                          : '—'}{' '}
+                        ·{' '}
+                        {explorer.companyIntel.nepseAlpha.roeTtmPct !== null
+                          ? `${explorer.companyIntel.nepseAlpha.roeTtmPct.toFixed(1)}%`
+                          : '—'}
+                      </div>
+                      <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                        BVPS:{' '}
+                        {explorer.companyIntel.nepseAlpha.bookValueAdj !== null
+                          ? `Rs ${explorer.companyIntel.nepseAlpha.bookValueAdj.toFixed(1)}`
+                          : '—'}
+                      </div>
+                    </div>
+
+                    <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400">Governance / Registrar</div>
+                      <div className="mt-0.5 font-medium truncate">
+                        {explorer.companyIntel.nepseAlpha.generalInfo?.managementHead || '—'}
+                      </div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        {explorer.companyIntel.nepseAlpha.generalInfo?.shareRegistrar || '—'}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+              {explorer.companyIntel.nepseAlpha?.quarterlyPerformance &&
+                explorer.companyIntel.nepseAlpha.quarterlyPerformance.length > 0 && (
+                  <div className="overflow-x-auto">
+                    <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1.5">
+                      NepseAlpha Multi-Quarter Performance Matrix
+                    </div>
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                          <th className="py-1.5 pr-3 font-medium">Quarter</th>
+                          <th className="py-1.5 pr-3 font-medium text-right">P/E</th>
+                          <th className="py-1.5 pr-3 font-medium text-right">P/B</th>
+                          <th className="py-1.5 pr-3 font-medium text-right">ROE TTM %</th>
+                          <th className="py-1.5 pr-3 font-medium text-right">Net Margin %</th>
+                          <th className="py-1.5 pr-3 font-medium text-right">EPS TTM YoY %</th>
+                          <th className="py-1.5 font-medium text-right">Net Profit Cum. YoY %</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono tabular-nums">
+                        {explorer.companyIntel.nepseAlpha.quarterlyPerformance.slice(0, 8).map((q) => (
+                          <tr key={q.period}>
+                            <td className="py-1.5 pr-3 font-semibold">{q.period}</td>
+                            <td className="py-1.5 pr-3 text-right">{q.peRatio !== null ? q.peRatio.toFixed(2) : '—'}</td>
+                            <td className="py-1.5 pr-3 text-right">{q.pbRatio !== null ? q.pbRatio.toFixed(2) : '—'}</td>
+                            <td className="py-1.5 pr-3 text-right">{q.roeTtmPct !== null ? `${q.roeTtmPct.toFixed(1)}%` : '—'}</td>
+                            <td className="py-1.5 pr-3 text-right">{q.netMarginTtmPct !== null ? `${q.netMarginTtmPct.toFixed(1)}%` : '—'}</td>
+                            <td className="py-1.5 pr-3 text-right">{q.epsTtmYoyPct !== null ? `${q.epsTtmYoyPct.toFixed(1)}%` : '—'}</td>
+                            <td className="py-1.5 text-right">{q.netProfitTillQtrYoyPct !== null ? `${q.netProfitTillQtrYoyPct.toFixed(1)}%` : '—'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+              {(explorer.companyIntel.shareSansar?.news?.length ||
+                explorer.companyIntel.nepseAlpha?.announcements?.length) && (
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                    Recent Archived Disclosures &amp; News (ShareSansar + NepseAlpha)
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                    {[
+                      ...(explorer.companyIntel.shareSansar?.news.slice(0, 4).map((n) => ({
+                        key: `ss-${n.url || n.title}`,
+                        source: 'ShareSansar',
+                        date: n.publishedDate,
+                        title: n.title,
+                        url: n.url,
+                      })) || []),
+                      ...(explorer.companyIntel.nepseAlpha?.announcements.slice(0, 4).map((a) => ({
+                        key: `na-${a.url || a.title}`,
+                        source: 'NepseAlpha',
+                        date: a.publishedDate,
+                        title: a.title,
+                        url: a.url,
+                      })) || []),
+                    ].map((item) => {
+                      const href = safeExternalHref(item.url);
+                      return (
+                        <div
+                          key={item.key}
+                          className="px-3 py-2 rounded border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/30 flex items-start justify-between gap-2"
+                        >
+                          <div className="space-y-0.5 min-w-0">
+                            <div className="text-[10px] font-mono text-slate-400">
+                              {item.source} · {item.date || 'Recent'}
+                            </div>
+                            {href ? (
+                              <a
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block truncate font-medium text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:underline"
+                              >
+                                {item.title}
+                              </a>
+                            ) : (
+                              <div className="truncate font-medium text-slate-800 dark:text-slate-200">
+                                {item.title}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </section>

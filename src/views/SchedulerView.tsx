@@ -11,7 +11,10 @@ import {
   Upload,
 } from 'lucide-react';
 import { DataTable, type ColumnDef } from '../components/DataTable';
-import type { KnowledgeBaseSummary } from '../types/fundamental';
+import type {
+  CompanyIntelSummaryResponse,
+  KnowledgeBaseSummary,
+} from '../types/fundamental';
 import type {
   BackfillStatus,
   SchedulerLogEntry,
@@ -76,14 +79,16 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
   const [pushBranchName, setPushBranchName] = useState('main');
   const [pushPrivate, setPushPrivate] = useState(false);
   const [kbSummary, setKbSummary] = useState<KnowledgeBaseSummary | null>(null);
+  const [intelSummary, setIntelSummary] = useState<CompanyIntelSummaryResponse | null>(null);
   const [crawlingKb, setCrawlingKb] = useState(false);
   const [notice, setNotice] = useState<{ kind: 'success' | 'error' | 'info'; text: string } | null>(null);
 
   const loadStatus = async () => {
     try {
-      const [res, kbRes] = await Promise.all([
+      const [res, kbRes, intelRes] = await Promise.all([
         fetch('/api/scheduler/status'),
         fetch('/api/screener/knowledge-base?agency=ALL'),
+        fetch('/api/company-intel'),
       ]);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
@@ -92,6 +97,10 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
       if (kbRes.ok) {
         const kbJson = await kbRes.json();
         if (kbJson?.summary) setKbSummary(kbJson.summary as KnowledgeBaseSummary);
+      }
+      if (intelRes.ok) {
+        const intelJson = (await intelRes.json()) as CompanyIntelSummaryResponse;
+        setIntelSummary(intelJson);
       }
       if (data.config) {
         setEnabled(data.config.enabled);
@@ -309,6 +318,7 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
           agencies: ['ICRA', 'CARE', 'NRB', 'NIA', 'SEBON', 'NEPSE', 'CDSC'],
           enrichLimit: 6,
           annualDistillLimit: 2,
+          intelLimit: 6,
           includeQuarterly: true,
           force: true,
         }),
@@ -316,10 +326,16 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || 'Knowledge Base crawl failed');
       if (json.summary) setKbSummary(json.summary as KnowledgeBaseSummary);
+      if (json.companyIntelSummary) {
+        setIntelSummary(json.companyIntelSummary as CompanyIntelSummaryResponse);
+      }
 
       const parts = [
         `Indexed ${json.addedNotices ?? 0} notice(s) across NRB, NIA, SEBON, CDSC, ICRA, CARE & NEPSE`,
       ];
+      if (json.companyIntelSymbols?.length) {
+        parts.push(`archived NepseAlpha + ShareSansar (${json.companyIntelSymbols.join(', ')})`);
+      }
       if (json.enrichedSymbols?.length) {
         parts.push(`enriched ${json.enrichedSymbols.join(', ')}`);
       }
@@ -603,7 +619,7 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
 
           <div className="border border-slate-100 dark:border-slate-800 rounded p-3 space-y-1">
             <div className="font-medium text-slate-800 dark:text-slate-200">
-              Knowledge Base Index
+              Knowledge Base &amp; Company Intel Index
             </div>
             <div className="font-mono text-[11px] tabular-nums text-slate-700 dark:text-slate-300">
               {kbSummary
@@ -611,9 +627,11 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
                 : 'Loading index…'}
             </div>
             <div className="font-mono text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
-              {kbSummary
-                ? `NRB ${kbSummary.byAgency.NRB} · NIA ${kbSummary.byAgency.NIA} · SEBON ${kbSummary.byAgency.SEBON} · CDSC ${kbSummary.byAgency.CDSC}`
-                : 'NRB · NIA · SEBON · CDSC'}
+              {intelSummary
+                ? `Archive: ${intelSummary.totalArchivedCompanies} co. (${intelSummary.nepseAlphaBypassedCount} NepseAlpha live)`
+                : kbSummary
+                  ? `NRB ${kbSummary.byAgency.NRB} · NIA ${kbSummary.byAgency.NIA} · SEBON ${kbSummary.byAgency.SEBON}`
+                  : 'NRB · NIA · SEBON · CDSC'}
             </div>
           </div>
         </div>

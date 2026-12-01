@@ -3,7 +3,7 @@
   "companyName": "Himalayan Reinsurance Limited",
   "sector": "Non-Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-12-01T02:41:54.061Z",
+  "updatedAt": "2026-12-01T08:51:03.085Z",
   "records": [
     {
       "id": "HRL:2082/83:Q3",
@@ -16,7 +16,7 @@
       "periodLabel": "Q3 FY 2082/83",
       "sortKey": 20823,
       "publicationDate": null,
-      "collectionDate": "2026-12-01T02:41:48.350Z",
+      "collectionDate": "2026-11-27T08:30:55.325Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/hrl",
       "validationStatus": "Incomplete",
@@ -82,11 +82,9 @@
           "note": "Industrial ROIC is inapplicable to BFIs/Insurers; ROE & ROA are used instead."
         },
         "bvps": {
-          "value": 150.18,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q3 FY 2082/83"
+          "provenance": "Unavailable"
         },
         "netWorth": {
           "value": 16321521890,

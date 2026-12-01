@@ -672,6 +672,7 @@ export interface ExplorerOverviewResponse {
   kbEntry: CompanyKnowledgeBaseEntry | null;
   corporateActions: CorporateActionRecord[];
   lockInEvents: LockInEventRecord[];
+  companyIntel?: CompanyIntelDetailResponse | null;
 }
 
 export interface MonitorSymbolEntry {
@@ -1893,6 +1894,274 @@ export interface SignalScorecardResponse {
   baselineByHorizon: Record<'5' | '10' | '20', SignalScorecardHorizonStats>;
   cohorts: SignalScorecardCohort[];
 }
+
+export type NepseAlphaSourceMode =
+  | 'direct'
+  | 'jina_reader_html'
+  | 'jina_reader_markdown'
+  | 'gemini_grounded'
+  | 'hybrid'
+  | 'cloudflare_blocked';
+
+export interface NepseAlphaGeneralInfo {
+  shareRegistrar: string | null;
+  website: string | null;
+  email: string | null;
+  contactNo: string | null;
+  headOffice: string | null;
+  managementHead: string | null;
+  promoterHoldingPct: number | null;
+  promoterShares: number | null;
+  publicHoldingPct: number | null;
+  publicShares: number | null;
+  lockedHoldingPct: number | null;
+  lockedShares: number | null;
+  lockInEndDate?: string | null;
+  allSharesPublicUnlocked?: boolean;
+  topBrokers1Y: Array<{
+    brokerId: string;
+    unitsLabel: string;
+    estimatedUnits: number | null;
+  }>;
+  mutualFundHoldingLabel: string | null;
+  mutualFundUnits: number | null;
+}
+
+export interface NepseAlphaQuarterlyPoint {
+  period: string;
+  peRatio: number | null;
+  pbRatio: number | null;
+  psRatio: number | null;
+  roeTtmPct: number | null;
+  roaTtmPct: number | null;
+  netMarginTtmPct: number | null;
+  assetTurnoverTtmPct: number | null;
+  epsTtm: number | null;
+  epsTtmYoyPct: number | null;
+  bvps: number | null;
+  bvpsYoyPct: number | null;
+  netProfitTillQtrCr: number | null;
+  netProfitTillQtrYoyPct: number | null;
+  revenueTillQtrCr: number | null;
+  revenueTillQtrYoyPct: number | null;
+  netProfitTtmCr: number | null;
+  netProfitTtmYoyPct: number | null;
+  revenueTtmCr: number | null;
+  revenueTtmYoyPct: number | null;
+}
+
+export interface NepseAlphaAnnouncementItem {
+  title: string;
+  url: string;
+  publishedDate: string | null;
+  bodyText: string | null;
+}
+
+export interface NepseAlphaIntelSnapshot {
+  symbol: string;
+  companyName: string | null;
+  searchUrl: string;
+  infoUrl: string;
+  fetchedAt: string;
+  sourceMode: NepseAlphaSourceMode;
+  sector: string | null;
+  listedDate: string | null;
+  sentimentToday: string | null;
+  ltp: number | null;
+  changePct: number | null;
+  volume: number | null;
+  asOfDate: string | null;
+  marketCapNpr: number | null;
+  paidUpCapitalNpr: number | null;
+  week52HighAdj: number | null;
+  week52LowAdj: number | null;
+  epsTtm: number | null;
+  epsReported: number | null;
+  epsReportedPeriod: string | null;
+  peRatioTtm: number | null;
+  peAvg3to5Yr: number | null;
+  pbRatio: number | null;
+  pbAvg3to5Yr: number | null;
+  roeTtmPct: number | null;
+  bookValueAdj: number | null;
+  generalInfo: NepseAlphaGeneralInfo | null;
+  quarterlyPerformance: NepseAlphaQuarterlyPoint[];
+  recentPriceHistory: Array<{
+    date: string;
+    open: number | null;
+    high: number | null;
+    low: number | null;
+    close: number | null;
+    changePct: number | null;
+    volume: number | null;
+    turnover: number | null;
+  }>;
+  announcements: NepseAlphaAnnouncementItem[];
+  summary: string | null;
+  quarterlySignals: string[];
+  valuationAndTechnicalNotes: string[];
+  dividendAndCorporateNotes: string[];
+  extractedMetrics: Record<string, string | number | null> | null;
+  rawTextExcerpt: string | null;
+  citations: Array<{ title: string; uri: string }>;
+  warning: string | null;
+}
+
+export interface ShareSansarFeedArticle {
+  id: string;
+  category: 'news' | 'event' | 'announcement';
+  title: string;
+  slug: string;
+  url: string | null;
+  publishedDate: string | null;
+  bodyText: string | null;
+  attachedFileUrls?: string[];
+}
+
+export interface ShareSansarDividendRecord {
+  fiscalYear: string | null;
+  bonusSharePct: number | null;
+  cashDividendPct: number | null;
+  totalDividendPct: number | null;
+  announcementDate: string | null;
+  distributionDate: string | null;
+  bookCloseDate: string | null;
+  bonusListingDate: string | null;
+}
+
+export interface ShareSansarAgmRecord {
+  agmLabel: string;
+  venueTime: string | null;
+  bookCloseDate: string | null;
+  meetingDate: string | null;
+  agenda: string | null;
+}
+
+export interface ShareSansarRightShareRecord {
+  ratio: string | null;
+  totalUnits: number | null;
+  issuePrice: number | null;
+  openingDate: string | null;
+  closingDate: string | null;
+  finalDate: string | null;
+  listingDate: string | null;
+}
+
+export interface ShareSansarAuctionRecord {
+  shareType: string | null;
+  totalAuction: number | null;
+  totalAllotted: number | null;
+  openingDate: string | null;
+  closingDate: string | null;
+  bidOpeningDate: string | null;
+  cutOffPrice: string | null;
+  issueManager: string | null;
+}
+
+export interface ShareSansarCompanyFeedSnapshot {
+  symbol: string;
+  companyId: string;
+  companyName: string;
+  sector: string;
+  sourceUrl: string;
+  lastScrapedAt: string;
+  counts: {
+    news: number;
+    events: number;
+    announcements: number;
+    dividends: number;
+    agms: number;
+    rightShares: number;
+    auctions: number;
+    archivedArticleBodies: number;
+  };
+  news: ShareSansarFeedArticle[];
+  events: ShareSansarFeedArticle[];
+  announcements: ShareSansarFeedArticle[];
+  dividends: ShareSansarDividendRecord[];
+  agms: ShareSansarAgmRecord[];
+  rightShares: ShareSansarRightShareRecord[];
+  auctions: ShareSansarAuctionRecord[];
+  recentPriceHistory?: Array<{
+    date: string;
+    open: number | null;
+    high: number | null;
+    low: number | null;
+    close: number | null;
+    changePct: number | null;
+    volume: number | null;
+    turnover: number | null;
+  }>;
+}
+
+export interface DistilledCompanyIntelligence {
+  symbol: string;
+  companyName: string;
+  generatedAt: string;
+  model: string;
+  aiDistilled: boolean;
+  contentHash: string;
+  executiveDigest: string;
+  quarterlyTakeaways: string[];
+  valuationAndHoldingsDigest: string[];
+  tailwinds: string[];
+  riskFlags: string[];
+  upcomingCatalysts: string[];
+  regulatoryStanding: RegulatoryStanding;
+  ratingMention: string | null;
+  keyDisclosuresSummary: string;
+  sourceAttribution: Array<{ source: 'NepseAlpha' | 'ShareSansar' | 'Gemini'; url: string; mode: string }>;
+}
+
+export interface CompanyIntelIndexEntry {
+  symbol: string;
+  companyName: string;
+  sector: string;
+  lastScrapedAt: string;
+  nepseAlphaMode: NepseAlphaSourceMode | 'none';
+  nepseAlphaFetchedAt: string | null;
+  shareSansarScrapedAt: string | null;
+  aiDistilled: boolean;
+  regulatoryStanding: RegulatoryStanding;
+  promoterPct: number | null;
+  publicPct: number | null;
+  lockedPct: number | null;
+  topBrokersSummary: string | null;
+  mutualFundHolding: string | null;
+  epsTtm: number | null;
+  epsReported: number | null;
+  peTtm: number | null;
+  peAvg3to5Yr: number | null;
+  pbRatio: number | null;
+  pbAvg3to5Yr: number | null;
+  roeTtmPct: number | null;
+  newsCount: number;
+  eventsCount: number;
+  announcementsCount: number;
+  dividendsCount: number;
+  agmsCount: number;
+  nepseAlphaAnnouncementsCount: number;
+  executiveDigest: string | null;
+}
+
+export interface CompanyIntelDetailResponse {
+  symbol: string;
+  archived: boolean;
+  shareSansar: ShareSansarCompanyFeedSnapshot | null;
+  nepseAlpha: NepseAlphaIntelSnapshot | null;
+  distilled: DistilledCompanyIntelligence | null;
+}
+
+export interface CompanyIntelSummaryResponse {
+  generatedAt: string;
+  lastRunDate: string | null;
+  totalArchivedCompanies: number;
+  nepseAlphaBypassedCount: number;
+  aiDistilledCount: number;
+  manifestCount: number;
+  companies: CompanyIntelIndexEntry[];
+}
+
 
 
 

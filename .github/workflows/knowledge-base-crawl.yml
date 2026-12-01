@@ -21,6 +21,11 @@ on:
         required: false
         default: '4'
         type: string
+      intel_limit:
+        description: 'Max companies to scrape & archive from NepseAlpha + ShareSansar'
+        required: false
+        default: '15'
+        type: string
       symbols:
         description: 'Optional comma-separated ticker symbols (e.g., NABIL,SHIVM)'
         required: false
@@ -74,17 +79,18 @@ jobs:
           echo "Running: $Q_CMD"
           $Q_CMD || true
 
-      - name: Crawl NRB, NIA, SEBON, CDSC, ICRA, CARE, NEPSE & enrich NEPSE Knowledge Base with Gemini
+      - name: Crawl NRB, NIA, SEBON, CDSC, ICRA, CARE, NEPSE & archive NepseAlpha + ShareSansar Intel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           AGENCIES="${{ github.event.inputs.agencies || 'ALL' }}"
           LIMIT="${{ github.event.inputs.enrich_limit || '18' }}"
           DISTILL_ANNUAL="${{ github.event.inputs.distill_annual || '4' }}"
+          INTEL_LIMIT="${{ github.event.inputs.intel_limit || '15' }}"
           SYMBOLS="${{ github.event.inputs.symbols || '' }}"
           FORCE="${{ github.event.inputs.force || 'false' }}"
 
-          CMD="npx tsx scripts/harvest-knowledge-base.ts --agencies=${AGENCIES} --enrich-limit=${LIMIT} --distill-annual=${DISTILL_ANNUAL}"
+          CMD="npx tsx scripts/harvest-knowledge-base.ts --agencies=${AGENCIES} --enrich-limit=${LIMIT} --distill-annual=${DISTILL_ANNUAL} --intel-limit=${INTEL_LIMIT}"
           if [ -n "$SYMBOLS" ]; then
             CMD="${CMD} --symbol=${SYMBOLS}"
           fi
@@ -100,12 +106,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          if git status --porcelain -- 'data/financial/*.json' 'data/financial/*.csv' 'data/financial/vault/ledgers/*.json' 'data/financial/vault/quarterly_metrics.csv' 'data/financial/vault/regulatory-kb.json' 'data/financial/vault/corporate-actions-kb.csv' 'data/financial/vault/annual-report-ai-cache.json' | grep -q .; then
-            git add data/financial
-            git commit -m "chore(kb): daily regulatory, annual & quarterly knowledge base crawl"
+          if git status --porcelain -- 'data/financial/*.json' 'data/financial/*.csv' 'data/financial/vault/ledgers/*.json' 'data/financial/vault/quarterly_metrics.csv' 'data/financial/vault/regulatory-kb.json' 'data/financial/vault/corporate-actions-kb.csv' 'data/financial/vault/annual-report-ai-cache.json' 'data/knowledge-archive/**' | grep -q .; then
+            git add data/financial data/knowledge-archive
+            git commit -m "chore(kb): daily regulatory, company intel, annual & quarterly crawl"
             git pull --rebase origin ${{ github.event.repository.default_branch }} || true
             git push origin HEAD:${{ github.event.repository.default_branch }}
           else
             git checkout -- data/financial/vault/monitor-state.json 2>/dev/null || true
-            echo "No new knowledge base or financial statement updates to commit."
+            echo "No new knowledge base, company intel, or financial statement updates to commit."
           fi

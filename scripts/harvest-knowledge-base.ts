@@ -8,6 +8,7 @@ import {
   ALL_AGENCIES,
   RegulatoryKnowledgeBase,
 } from '../server/fundamental/regulatoryKnowledgeBase.ts';
+import { CompanyIntelService } from '../server/fundamental/companyIntelService.ts';
 import type { RegulatoryAgency } from '../src/types/fundamental.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -18,6 +19,7 @@ interface CliArgs {
   agencies: RegulatoryAgency[];
   enrichLimit: number;
   distillAnnualLimit: number;
+  intelLimit: number;
   symbols: string[];
   force: boolean;
   skipEnrich: boolean;
@@ -30,6 +32,7 @@ Options:
   --agencies=ALL|ICRA,CARE,...   Comma-separated regulatory agencies (default: ALL)
   --enrich-limit=N               Max symbols to enrich with Gemini grounding if GEMINI_API_KEY is set (default: 15)
   --distill-annual=N             Max companies to distill latest Annual Report via Gemini if missing (default: 4)
+  --intel-limit=N                Max companies to deep-scrape & archive from NepseAlpha + ShareSansar (default: 12)
   --symbol=NABIL,NTC             Comma-separated ticker symbols to prioritize for enrichment
   --skip-enrich                  Only run direct agency notice crawl (no per-company enrichment)
   --force                        Re-enrich even if enriched within the last 7 days
@@ -41,6 +44,7 @@ function parseArgs(argv: string[]): CliArgs {
   let agencies: RegulatoryAgency[] = [...ALL_AGENCIES];
   let enrichLimit = 15;
   let distillAnnualLimit = 4;
+  let intelLimit = 12;
   let symbols: string[] = [];
   let force = false;
   let skipEnrich = false;
@@ -65,6 +69,9 @@ function parseArgs(argv: string[]): CliArgs {
     } else if (arg.startsWith('--distill-annual=')) {
       const parsed = Number(arg.slice('--distill-annual='.length));
       if (Number.isFinite(parsed) && parsed >= 0) distillAnnualLimit = Math.min(25, Math.round(parsed));
+    } else if (arg.startsWith('--intel-limit=')) {
+      const parsed = Number(arg.slice('--intel-limit='.length));
+      if (Number.isFinite(parsed) && parsed >= 0) intelLimit = Math.min(40, Math.round(parsed));
     } else if (arg.startsWith('--symbol=')) {
       symbols = arg
         .slice('--symbol='.length)
@@ -78,7 +85,7 @@ function parseArgs(argv: string[]): CliArgs {
     }
   }
 
-  return { agencies, enrichLimit, distillAnnualLimit, symbols, force, skipEnrich };
+  return { agencies, enrichLimit, distillAnnualLimit, intelLimit, symbols, force, skipEnrich };
 }
 
 async function main() {
@@ -182,6 +189,31 @@ async function main() {
     console.log(
       '[kb-crawl] GEMINI_API_KEY not configured — direct regulatory agency HTML crawl completed cleanly (skipping Gemini per-company enrichment & annual distillation).'
     );
+  }
+
+  // Always run NepseAlpha (CF bypass) + ShareSansar deep scrape, archive & deterministic/AI distillation
+  if (args.intelLimit > 0) {
+    const companyIntel = new CompanyIntelService(DATA_DIR);
+    console.log(
+      `[kb-crawl] Starting NepseAlpha (CF bypass) + ShareSansar company archive batch (limit=${args.intelLimit})...`
+    );
+    const intelOut = await companyIntel.crawlDailyBatch({
+      store,
+      vault,
+      kb,
+      limit: args.intelLimit,
+      symbols: args.symbols.length > 0 ? args.symbols : undefined,
+      equityOnly: true,
+      force: args.force,
+    });
+    console.log(
+      `[kb-crawl] Company Intel complete: processed=${intelOut.processedSymbols.join(', ') || 'none'} | nepseAlphaBypassed=${intelOut.nepseAlphaBypassedSymbols.length} | totalArchived=${intelOut.summary.totalArchivedCompanies}`
+    );
+    if (intelOut.warnings.length > 0) {
+      console.warn(
+        `[kb-crawl] Intel warnings (${intelOut.warnings.length}): ${intelOut.warnings.slice(0, 5).join(' | ')}`
+      );
+    }
   }
 
   const finalSummary = kb.getSummary();

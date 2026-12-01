@@ -3,7 +3,7 @@
   "companyName": "Shrijanshil Laghubitta Bittiya Sanstha Limited",
   "sector": "Finance",
   "sectorGroup": "Banking",
-  "updatedAt": "2026-12-01T02:41:54.102Z",
+  "updatedAt": "2026-12-01T08:51:03.114Z",
   "records": [
     {
       "id": "SHLB:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-12-01T02:41:51.938Z",
+      "collectionDate": "2026-11-27T08:31:34.509Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/shlb",
       "validationStatus": "Verified",
@@ -295,7 +295,7 @@
           "provenance": "Unavailable"
         }
       },
-      "lineItemsCount": 82,
+      "lineItemsCount": 84,
       "rawLineItems": [
         {
           "tab": "BALANCE SHEET",
@@ -427,6 +427,13 @@
           "tab": "BALANCE SHEET",
           "section": "General",
           "particulars": "Due to Nepal Rastra Bank",
+          "rawValue": "0.00",
+          "numericValue": 0
+        },
+        {
+          "tab": "BALANCE SHEET",
+          "section": "General",
+          "particulars": "Derivative financial instruments",
           "rawValue": "0.00",
           "numericValue": 0
         },
@@ -735,6 +742,13 @@
           "tab": "PROFIT & LOSS ACCOUNT",
           "section": "General",
           "particulars": "Exchange gains/(losses) (arising from translating financial assets of foreign operation)",
+          "rawValue": "0.00",
+          "numericValue": 0
+        },
+        {
+          "tab": "PROFIT & LOSS ACCOUNT",
+          "section": "General",
+          "particulars": "Income tax relating to above items",
           "rawValue": "0.00",
           "numericValue": 0
         },
@@ -1136,11 +1150,5 @@
       "lineItemsCount": 0
     }
   ],
-  "officialSources": [
-    {
-      "title": "SHLB Financial Reports",
-      "uri": "https://www.sharesansar.com/company/shlb",
-      "category": "NEPSE Portal"
-    }
-  ]
+  "officialSources": []
 }

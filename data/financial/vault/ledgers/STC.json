@@ -3,7 +3,7 @@
   "companyName": "Salt Trading Corporation Limited",
   "sector": "Trading & Others",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-01T02:41:54.095Z",
+  "updatedAt": "2026-11-27T08:56:37.910Z",
   "records": [
     {
       "id": "STC:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-12-01T02:41:50.507Z",
+      "collectionDate": "2026-11-27T08:31:02.787Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/stc",
       "validationStatus": "Verified",
@@ -46,18 +46,14 @@
           "source": "ShareSansar"
         },
         "operatingProfit": {
-          "value": 540555520,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "ebit": {
-          "value": 540555520,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
           "value": 1.12,
@@ -81,11 +77,9 @@
           "period": "Q4 FY 2082/83"
         },
         "roicPct": {
-          "value": 5.55,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
-          "period": "Q4 FY 2082/83"
+          "provenance": "Unavailable"
         },
         "bvps": {
           "value": null,

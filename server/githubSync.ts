@@ -176,7 +176,7 @@ function collectProjectFiles(
 
 export async function pushProjectToGitHub(
   projectRoot: string,
-  opts: { repo: string; branch?: string; isPrivate?: boolean; commitMessage?: string }
+  opts: { repo: string; branch?: string; isPrivate?: boolean; commitMessage?: string; onlyPaths?: string[] }
 ): Promise<GitHubPushProjectResult> {
   const headers = authHeaders(true);
   const account = await getGitHubAccount();
@@ -241,7 +241,11 @@ export async function pushProjectToGitHub(
     if (existing.html_url) htmlUrl = existing.html_url;
   }
 
-  const files = collectProjectFiles(projectRoot);
+  let files = collectProjectFiles(projectRoot);
+  if (Array.isArray(opts.onlyPaths) && opts.onlyPaths.length > 0) {
+    const allow = new Set(opts.onlyPaths.map((p) => String(p).replace(/^\/+/, '')));
+    files = files.filter((f) => allow.has(f.repoPath));
+  }
   if (files.length === 0) {
     throw new Error('No project files found to push.');
   }
@@ -448,11 +452,7 @@ export async function pushProjectToGitHub(
     }
   }
 
-  const deletedNonDataCount = Array.from(existingBlobShas.keys()).filter(
-    (remotePath) => !remotePath.startsWith('data/') && !localPathSet.has(remotePath)
-  ).length;
-
-  const canUseBaseTree = Boolean(parentTreeSha) && deletedNonDataCount === 0;
+  const canUseBaseTree = Boolean(parentTreeSha);
   if (canUseBaseTree && uploadedEntries.length === 0 && parentCommitSha) {
     return {
       repoFullName: fullName,

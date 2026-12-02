@@ -1342,37 +1342,55 @@ export class CompanyIntelService {
       ];
 
       for (const cand of candidateTargets) {
-        try {
-          const resJina = await fetch(cand.target, {
-            signal: AbortSignal.timeout(25_000),
-            headers: cand.headers,
-          });
-          if (resJina.ok) {
-            const htmlJina = await resJina.text();
-            if (!isCloudflareChallengeHtml(htmlJina)) {
-              const parsed = parseNepseAlphaInfoHtml(htmlJina, symbol, {
-                infoUrl,
-                searchUrl,
-                sourceMode: cand.mode,
-              });
-              if (parsed.sourceMode !== 'cloudflare_blocked') {
-                snapshot = parsed;
-                break;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            const resJina = await fetch(cand.target, {
+              signal: AbortSignal.timeout(25_000),
+              headers: cand.headers,
+            });
+            if (resJina.ok) {
+              const htmlJina = await resJina.text();
+              if (!isCloudflareChallengeHtml(htmlJina)) {
+                const parsed = parseNepseAlphaInfoHtml(htmlJina, symbol, {
+                  infoUrl,
+                  searchUrl,
+                  sourceMode: cand.mode,
+                });
+                if (parsed.sourceMode !== 'cloudflare_blocked') {
+                  snapshot = parsed;
+                }
+              }
+              break;
+            }
+            if (resJina.status === 429 || resJina.status === 502 || resJina.status === 503) {
+              const retryAfterSec = Number(resJina.headers.get('retry-after') || '0');
+              const waitMs =
+                Number.isFinite(retryAfterSec) && retryAfterSec > 0
+                  ? Math.min(18_000, retryAfterSec * 1000)
+                  : 4_000 * (attempt + 1);
+              if (attempt < 2) {
+                await new Promise((r) => setTimeout(r, waitMs));
+                continue;
               }
             }
-          } else {
             warnings.push(`Jina HTML bypass HTTP ${resJina.status} for ${cand.target}`);
+            break;
+          } catch (err) {
+            if (attempt < 2) {
+              await new Promise((r) => setTimeout(r, 2_000 * (attempt + 1)));
+              continue;
+            }
+            warnings.push(`Jina HTML bypass failed: ${err instanceof Error ? err.message : 'error'}`);
           }
-        } catch (err) {
-          warnings.push(`Jina HTML bypass failed: ${err instanceof Error ? err.message : 'error'}`);
         }
+        if (snapshot && snapshot.sourceMode !== 'cloudflare_blocked') break;
       }
     }
 
     // Tier 3: NepseAlpha Sitemap symbol announcements via Jina HTML
     if (snapshot && snapshot.sourceMode !== 'cloudflare_blocked') {
       try {
-        const annUrls = await this.fetchNepseAlphaAnnouncementUrls(symbol);
+        const annUrls = (await this.fetchNepseAlphaAnnouncementUrls(symbol)).slice(0, 3);
         const items: NepseAlphaAnnouncementItem[] = [];
         for (const annUrl of annUrls) {
           try {
@@ -1380,6 +1398,9 @@ export class CompanyIntelService {
               signal: AbortSignal.timeout(14_000),
               headers: { 'X-Return-Format': 'html', 'User-Agent': JINA_UA },
             });
+            if (annRes.status === 429) {
+              break; // preserve Jina rate limit for remaining stocks in batch
+            }
             if (!annRes.ok) continue;
             const annHtml = await annRes.text();
             if (isCloudflareChallengeHtml(annHtml)) continue;
@@ -1404,7 +1425,7 @@ export class CompanyIntelService {
             if (items[items.length - 1].url) {
               snapshot.citations.push({ title: items[items.length - 1].title, uri: annUrl });
             }
-            await new Promise((r) => setTimeout(r, 200));
+            await new Promise((r) => setTimeout(r, 500));
           } catch {
             // Skip individual broken announcement link
           }
@@ -2944,7 +2965,7 @@ Return ONLY valid JSON:
         warnings.push(`${sym}: ${err instanceof Error ? err.message : 'crawl failed'}`);
       }
       // Polite pause between companies to avoid Jina / ShareSansar rate limits
-      await new Promise((r) => setTimeout(r, 750));
+      await new Promise((r) => setTimeout(r, 2500));
     }
 
     const summary = this.rebuildCumulativeIndex();

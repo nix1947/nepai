@@ -18,15 +18,8 @@ Full-stack analytics, algorithmic stock scanner, and capital-flow workbench for 
   - Relative Strength Leaders
 - **Stock Explorer & NEPSE Trade Planner**: Candlestick/OHLC history, technical overlays (`MA120`, `MA180`, `VWAP`), watchlist starring, quick `⌘K` ticker jump, CSV export, and SEBON broker/DP/CGT buy-sell break-even calculator.
 - **Algorithm Reference & Interactive Score Lab**: Step-by-step execution pipelines, worked NEPSE numerical examples, a real-time What-If Conviction Score Simulator, and a Live Stock Step-by-Step Formula Tracer.
-- **Automated Daily Sync**: GitHub Actions pulls official NEPSE Today's Price (including live `marketCapitalization`) + Complete Floor Sheet at `15:30 NPT` (`09:45 UTC`, `.github/workflows/eod-floorsheet-pipeline.yml`) with retry-until-published polling, holiday skip, and automatic ShareSansar fallback (`daily-sharesansar.yml`), archiving `data/YYYY-MM-DD.csv`, `data/today-price/YYYY-MM-DD.json.gz`, `data/market-cap-latest.json`, and `data/floorsheet/YYYY-MM-DD.json.gz`.
-- **Floor Sheet & Broker Intelligence**:
-  - **Floor Sheet Dashboard**: Daily turnover, contract completeness, top buying/selling brokers, top accumulated/distributed stocks, unusual activity alerts, and the **Broker Footprint & Early Accumulation Radar**.
-  - **Broker Intelligence**: Broker leaderboard with configurable multi-factor classification (`Strong Accumulation` through `Strong Distribution`, never tx-count alone), net flow charts, and top bought/sold stock drill-downs.
-  - **Stock Floor Sheet Analysis**: Active buyer/seller dispersion, Top 3/5/10 & HHI concentration, context-aware dominance flags, execution size-tier proxies (with non-identity caveats), and all 10 normalized metrics (`BNF`, `NAS`, `BSI`, `BCI`, `SMAP`, `APS`, `VWBF`, `UAS`, `DRS`, `PVBC`).
-  - **Trading Intelligence**: Combined price/VWAP/MA/RSI/support-resistance + broker-flow signals (`BUY`/`SELL`/`WATCHLIST`/`HOLD`), explicit `EOD_DERIVED` vs `LIVE_INTRADAY` provenance, counter-arguments, invalidation rules, and zero-lookahead causal backtesting.
-- **Phase 2 Predictive Floor Sheet Intelligence & Market Memory** ([Formula & Config Docs](docs/PHASE2_INTELLIGENCE.md)):
-  - **Trade Opportunity Radar**: Multi-session accumulation/distribution tracking across trading-session windows (`2, 3, 5, 7, 10, 15, 20`), early breakout scanner, dump/distribution alerts, supply absorption vs. thin-churn filtering, broker rotation fingerprints, sector capital flows, 12 normalized (`0–100`) floor sheet metrics (`CAI`, `CDI`, `BRI`, `AA`, `SEI`, `SAI`, `BCS`, `AccumDiv`, `DistDiv`, `BRS`, `DPS`, `OQS`), 3-target playbook signals (`BUY`/`SELL`/`HOLD`/`WATCH`), and 11 configurable deduplicated alerts (`/api/phase2/*`).
-  - **Market Memory & Pattern DNA**: Strictly causal historical pattern-matching (`1/3/5/10/20`-session forward returns, MFE/MAE, drawdown, train/validation out-of-sample split) paired with persistent forward-outcome resolution, archetype reliability drift (`Strengthening` / `Weakening`), and false-positive audits.
+- **Floor Sheet & Broker Intelligence**: Automated NEPSE official Floor Sheet & EOD collection, Broker Accumulation/Distribution classification (value + imbalance + turnover floor), Stock HHI concentration, 10 documented flow metrics (`BNF`, `NAS`, `BSI`, `BCI`, `SMAP`, `APS`, `VWBF`, `UAS`, `DRS`, `PVBC`), Broker Footprint Early Accumulation Radar, and strictly causal `T+1/3/5/10` backtesting.
+- **Automated Daily Sync (Sun–Thu, 3:25 PM NPT)**: GitHub Actions runs `.github/workflows/daily-nepse-eod-floorsheet.yml` at `09:40 UTC` (`15:25 NPT` Sunday–Thursday, skipping Friday/Saturday holidays) to pull official NEPSE `/today-price` EOD data (`data/YYYY-MM-DD.csv`) and full floor sheet snapshots (`data/floorsheet/YYYY-MM-DD.json`) with ShareSansar fallback and automatic retries.
 
 ---
 
@@ -120,28 +113,16 @@ NODE_ENV=production npx tsx server.ts
 | `npm run dev` | Start Express API + Vite dev server on `http://localhost:3000` |
 | `npm run build` | Build frontend assets into `dist/` |
 | `npm run lint` | Run TypeScript typechecking (`tsc --noEmit`) |
-| `npm run test` | Run all analyzer, fundamental, and floor sheet unit tests |
 | `npx tsx scripts/pull-sharesansar.ts` | Fetch the latest ShareSansar EOD table into `data/` |
-| `npx tsx scripts/pull-eod-floorsheet.ts` | Fetch NEPSE Today's Price + Complete Floor Sheet (`data/floorsheet/YYYY-MM-DD.json.gz`) |
 
 ## Project Structure
 
 ```text
-├── .github/workflows/
-│   ├── eod-floorsheet-pipeline.yml          # 3:30 PM NPT automated NEPSE EOD + Floor Sheet pull
-│   └── daily-sharesansar.yml                # Automated ShareSansar fallback closing pull
-├── data/
-│   ├── YYYY-MM-DD.csv                       # Daily NEPSE EOD OHLCV + VWAP + market_cap CSVs
-│   ├── market-cap-latest.json               # Distilled Market Cap, tier & velocity snapshot
-│   ├── today-price/YYYY-MM-DD.json.gz       # Archived NEPSE Today's Price raw & normalized feed
-│   └── floorsheet/YYYY-MM-DD.json.gz        # Complete gzipped daily floor sheet & audit metadata
-├── scripts/
-│   ├── pull-eod-floorsheet.ts               # Retry-until-published NEPSE EOD & Floor Sheet CLI
-│   └── pull-sharesansar.ts                  # Standalone ShareSansar scraper CLI
-├── server/
-│   └── floorsheet/                          # NEPSE client, gzip store, 10 metrics engine, radar & causal backtester
+├── .github/workflows/daily-sharesansar.yml  # Mon–Fri automated ShareSansar pull
+├── data/                                    # Daily NEPSE CSVs (YYYY-MM-DD.csv)
+├── scripts/pull-sharesansar.ts              # Standalone ShareSansar scraper CLI
+├── server/                                  # Market store, scanners, scheduler, GitHub sync
 ├── src/                                     # React + Tailwind v4 frontend views & charts
-├── tests/                                   # Automated unit tests
 ├── server.ts                                # Express + Vite server entrypoint (port 3000)
 └── package.json
 ```

@@ -3,7 +3,7 @@
   "companyName": "Joshi Hydropower Development Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-03T15:09:34.904Z",
+  "updatedAt": "2026-12-03T23:49:04.264Z",
   "records": [
     {
       "id": "JOSHI:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-12-03T15:09:32.035Z",
+      "collectionDate": "2026-12-01T10:30:19.851Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/joshi",
       "validationStatus": "Verified",
@@ -186,9 +186,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": null,
+          "value": 0,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 3.94,

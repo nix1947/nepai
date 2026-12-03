@@ -10,6 +10,7 @@ import {
   Flame,
   Gem,
   GitCompare,
+  HelpCircle,
   Rocket,
   Scale,
   SlidersHorizontal,
@@ -39,6 +40,7 @@ interface TodayBriefingViewProps {
   onOpenAnnualReports?: (symbol: string) => void;
   onOpenWatchlistDrawer: () => void;
   onOpenCompareDrawer: () => void;
+  onOpenGuide?: () => void;
 }
 
 type WizardGoal = 'value_compounder' | 'player_breakout' | 'future_10x' | 'beats_fd';
@@ -98,6 +100,7 @@ export const TodayBriefingView: React.FC<TodayBriefingViewProps> = ({
   onOpenAnnualReports,
   onOpenWatchlistDrawer,
   onOpenCompareDrawer,
+  onOpenGuide,
 }) => {
   const { watchlist, hasSymbol, toggleSymbol, alertRules } = useWatchlist();
   const { compareSymbols, hasCompare, toggleCompare } = useCompareList();
@@ -324,6 +327,17 @@ export const TodayBriefingView: React.FC<TodayBriefingViewProps> = ({
             >
               <GitCompare className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
               <span>Compare ({compareSymbols.length})</span>
+            </button>
+          )}
+
+          {onOpenGuide && (
+            <button
+              type="button"
+              onClick={onOpenGuide}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+            >
+              <HelpCircle className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+              <span>Quick Guide &amp; Tour</span>
             </button>
           )}
 

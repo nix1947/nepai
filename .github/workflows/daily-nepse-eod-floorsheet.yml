@@ -1,0 +1,74 @@
+name: Daily NEPSE EOD & Floor Sheet Collector (3:25 PM NPT)
+
+on:
+  schedule:
+    # NEPSE trades Sunday-Thursday (0-4). Off days are Friday & Saturday.
+    # 3:25 PM NPT (Asia/Kathmandu, UTC+5:45) = 09:40 UTC
+    - cron: '40 9 * * 0-4'
+    # Secondary post-close retry: 3:55 PM NPT = 10:10 UTC (catches delayed floor sheet settlement)
+    - cron: '10 10 * * 0-4'
+    # Late-settlement verification: 4:35 PM NPT = 10:50 UTC
+    - cron: '50 10 * * 0-4'
+  workflow_dispatch:
+    inputs:
+      business_date:
+        description: 'Optional target trading date (YYYY-MM-DD); leave blank for Kathmandu today'
+        required: false
+        default: ''
+      wait_minutes:
+        description: 'Max retry polling window in minutes if data is not yet published'
+        required: false
+        default: '12'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nepse-eod-floorsheet-daily
+  cancel-in-progress: false
+
+jobs:
+  collect-eod-floorsheet:
+    name: Collect NEPSE EOD Prices & Complete Floor Sheet
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps --no-audit --no-fund || npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Pull Official NEPSE Today Price & Floor Sheet (with retry & ShareSansar fallback)
+        env:
+          WAIT_MIN: ${{ github.event.inputs.wait_minutes || '12' }}
+          TARGET_DATE: ${{ github.event.inputs.business_date || '' }}
+        run: |
+          if [ -n "$TARGET_DATE" ]; then
+            npx tsx scripts/pull-daily-eod-floorsheet.ts --date "$TARGET_DATE" --wait-minutes "$WAIT_MIN" --poll-seconds 90
+          else
+            npx tsx scripts/pull-daily-eod-floorsheet.ts --wait-minutes "$WAIT_MIN" --poll-seconds 90
+          fi
+
+      - name: Commit and push updated EOD CSVs & Floor Sheet snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.csv data/floorsheet/ 2>/dev/null || git add data/
+          if git diff --staged --quiet; then
+            echo "No new EOD or floor sheet changes to commit."
+          else
+            git commit -m "chore(data): daily NEPSE EOD & floor sheet snapshot"
+            git pull --rebase origin ${{ github.event.repository.default_branch }} || true
+            git push origin HEAD:${{ github.event.repository.default_branch }}
+          fi

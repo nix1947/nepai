@@ -86,46 +86,36 @@ import type {
   AnalyzerTimeframe,
 } from './src/types/analyzer.ts';
 import type {
-  BrokerClassificationThresholds,
-  FloorSheetDashboardResponse,
-} from './src/types/floorsheet.ts';
+  AlertMetricType,
+  AlertSeverity,
+  BaselineHorizon,
+} from './src/types/liveMarket.ts';
+import { LiveMarketEngine } from './server/live/liveMarketEngine.ts';
 import {
-  collectDailyMarketAndFloorsheetWithRetry,
+  askLiveAiMarketAnalyst,
+  generateLiveDailyMarketReport,
+} from './server/live/liveAiAnalyst.ts';
+import { buildLiveChartWorkbench } from './server/live/chartWorkbench.ts';
+import {
   FloorSheetStore,
-} from './server/floorsheet/floorsheetStore.ts';
+  parseFloorSheetUploadPayload,
+} from './server/floorSheet/floorSheetStore.ts';
+import { FloorSheetScraper } from './server/floorSheet/floorSheetScraper.ts';
 import {
-  buildBrokerLeaderboardResponse,
-  buildDashboardSummarySkeleton,
-  buildStockDetailResponse,
-  computeAllStocksFloorsheet,
-  computeBrokerSummaries,
-  DEFAULT_BROKER_THRESHOLDS,
-} from './server/floorsheet/metricsEngine.ts';
-import {
-  buildTradingIntelligenceResponse,
-  computeEarlyAccumulationRadar,
-} from './server/floorsheet/radarAndSignals.ts';
+  buildBrokerListResponse,
+  buildBrokerProfileResponse,
+  buildFloorSheetDashboard,
+  buildStockFloorSheetDetail,
+  getFloorSheetMetricFormulas,
+} from './server/floorSheet/floorSheetAnalytics.ts';
+import { buildTradingIntelligence } from './server/floorSheet/tradingIntelligence.ts';
+import { buildEarlyAccumulationRadar } from './server/floorSheet/earlyAccumulationRadar.ts';
+import { runCausalFloorSheetBacktest } from './server/floorSheet/floorSheetBacktest.ts';
 import type {
-  Phase2AlertRuleConfig,
-  Phase2AlertRuleId,
-  Phase2Config,
-  Phase2StockDetailResponse,
-} from './src/types/phase2.ts';
-import {
-  buildBrokerRotationAnalysis,
-  buildPhase2RadarResponse,
-  buildPhase2StockUniverse,
-  clearPhase2SessionCache,
-  DEFAULT_PHASE2_CONFIG,
-  PHASE2_METRIC_FORMULAS,
-} from './server/floorsheet/phase2Engine.ts';
-import {
-  buildMarketWideIntelligence,
-  computeAdvancedRecommendations,
-  computePatternDna,
-  MarketMemoryStore,
-  Phase2AlertStore,
-} from './server/floorsheet/patternMemoryEngine.ts';
+  BrokerClassificationConfig,
+  FloorSheetBacktestHorizon,
+  TradingSignalVerdict,
+} from './src/types/floorSheet.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -186,84 +176,46 @@ async function startServer() {
   app.use(express.json({ limit: '25mb' }));
 
   const store = new MarketStore(DATA_DIR);
-  const floorSheetStore = new FloorSheetStore(DATA_DIR);
-  const scheduler = new DailyScheduler(store, floorSheetStore);
+  const scheduler = new DailyScheduler(store);
   const fundamentalVault = new FundamentalVault(DATA_DIR);
   const fundamentalMonitor = new FundamentalMonitorService(store, fundamentalVault);
   const regulatoryKb = new RegulatoryKnowledgeBase(DATA_DIR);
   const companyIntel = new CompanyIntelService(DATA_DIR);
-  const phase2AlertStore = new Phase2AlertStore(DATA_DIR);
-  const marketMemoryStore = new MarketMemoryStore(DATA_DIR);
-
-  function parsePhase2ConfigQuery(q: express.Request['query']): Partial<Phase2Config> {
-    const num = (k: string, lo: number, hi: number) => {
-      const raw = q[k];
-      if (typeof raw !== 'string' || !raw.trim()) return undefined;
-      const v = Number(raw);
-      return Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : undefined;
-    };
-    const out: Partial<Phase2Config> = {};
-    const accum = num('accumBnfThreshold', 0, 80);
-    const dist = num('distBnfThreshold', -80, 0);
-    const rep = num('repeatBrokerMinSessions', 1, 10);
-    const prox = num('breakoutProximityPct', 1, 20);
-    const minT = num('minTurnoverNpr', 0, 5e8);
-    if (accum !== undefined) out.accumBnfThreshold = accum;
-    if (dist !== undefined) out.distBnfThreshold = dist;
-    if (rep !== undefined) out.repeatBrokerMinSessions = Math.round(rep);
-    if (prox !== undefined) out.breakoutProximityPct = prox;
-    if (minT !== undefined) out.minTurnoverNpr = minT;
-    return out;
-  }
-
-  const floorSheetAnalyticsCache = new Map<string, {
-    stocks: ReturnType<typeof computeAllStocksFloorsheet>['stocks'];
-    unusualAlerts: ReturnType<typeof computeAllStocksFloorsheet>['unusualAlerts'];
-  }>();
-
-  function getCachedStocksAnalysis(date: string, equityOnly: boolean) {
-    const key = `${date}:${equityOnly ? 'eq' : 'all'}`;
-    const hit = floorSheetAnalyticsCache.get(key);
-    if (hit) return hit;
-    const dayData = floorSheetStore.loadDay(date);
-    if (!dayData) return null;
-    const computed = computeAllStocksFloorsheet({
-      date,
-      contracts: dayData.contracts,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      equityOnly,
-    });
-    floorSheetAnalyticsCache.set(key, computed);
-    if (floorSheetAnalyticsCache.size > 10) {
-      const oldest = floorSheetAnalyticsCache.keys().next().value;
-      if (oldest) floorSheetAnalyticsCache.delete(oldest);
-    }
-    return computed;
-  }
-
-  scheduler.setOnDataUpdated(() => {
-    floorSheetAnalyticsCache.clear();
-    clearPhase2SessionCache();
+  const liveEngine = new LiveMarketEngine(store);
+  const floorSheetStore = new FloorSheetStore(DATA_DIR);
+  const floorSheetScraper = new FloorSheetScraper();
+  scheduler.setOnEodSavedHandler(() => {
     invalidateQuantFeedCache();
+    liveEngine.refreshHistoricalBaselines();
   });
 
-  function parseBrokerThresholdsQuery(q: express.Request['query']): BrokerClassificationThresholds {
-    const n = (k: string, fallback: number, lo: number, hi: number) => {
-      const raw = q[k];
-      if (typeof raw !== 'string' || !raw.trim()) return fallback;
-      const v = Number(raw);
-      return Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : fallback;
+  function parseBrokerConfigQuery(q: express.Request['query']): Partial<BrokerClassificationConfig> {
+    const out: Partial<BrokerClassificationConfig> = {};
+    const num = (key: string) => {
+      const raw = q[key];
+      if (typeof raw !== 'string' || !raw.trim()) return undefined;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : undefined;
     };
-    return {
-      ...DEFAULT_BROKER_THRESHOLDS,
-      minTurnoverForStrongNpr: n('minTurnover', DEFAULT_BROKER_THRESHOLDS.minTurnoverForStrongNpr, 0, 1e10),
-      minNetValueForStrongNpr: n('minNet', DEFAULT_BROKER_THRESHOLDS.minNetValueForStrongNpr, 0, 1e10),
-      strongAccumNetPct: n('strongAccumPct', DEFAULT_BROKER_THRESHOLDS.strongAccumNetPct, 5, 95),
-      modAccumNetPct: n('modAccumPct', DEFAULT_BROKER_THRESHOLDS.modAccumNetPct, 1, 50),
-      strongDistNetPct: -Math.abs(n('strongDistPct', Math.abs(DEFAULT_BROKER_THRESHOLDS.strongDistNetPct), 5, 95)),
-      modDistNetPct: -Math.abs(n('modDistPct', Math.abs(DEFAULT_BROKER_THRESHOLDS.modDistNetPct), 1, 50)),
-    };
+    const a = num('minNetValueStrongAccum');
+    const b = num('minNetRatioStrongAccum');
+    const c = num('minNetValueModerateAccum');
+    const d = num('minNetRatioModerateAccum');
+    const e = num('minNetValueModerateDist');
+    const f = num('minNetRatioModerateDist');
+    const g = num('minNetValueStrongDist');
+    const h = num('minNetRatioStrongDist');
+    const i = num('minTotalTurnoverForClassification');
+    if (a !== undefined) out.minNetValueStrongAccum = a;
+    if (b !== undefined) out.minNetRatioStrongAccum = b;
+    if (c !== undefined) out.minNetValueModerateAccum = c;
+    if (d !== undefined) out.minNetRatioModerateAccum = d;
+    if (e !== undefined) out.minNetValueModerateDist = e;
+    if (f !== undefined) out.minNetRatioModerateDist = f;
+    if (g !== undefined) out.minNetValueStrongDist = g;
+    if (h !== undefined) out.minNetRatioStrongDist = h;
+    if (i !== undefined) out.minTotalTurnoverForClassification = i;
+    return out;
   }
 
   async function runDailyKbPipeline(opts: {
@@ -2749,465 +2701,6 @@ async function startServer() {
     }
   });
 
-  // ---------------------------------------------------------------- Floor Sheet & Broker Intelligence Routes
-  app.get('/api/floorsheet/meta', (_req, res) => {
-    const dates = floorSheetStore.getAvailableDates();
-    const latest = dates[dates.length - 1] ?? null;
-    const latestMeta = latest ? floorSheetStore.loadDay(latest)?.metadata ?? null : null;
-    res.json({
-      dates,
-      latestDate: latest,
-      latestMeta,
-      logs: floorSheetStore.getLogs(20),
-    });
-  });
-
-  app.get('/api/floorsheet/dashboard', (req, res) => {
-    const availableDates = floorSheetStore.getAvailableDates();
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const targetDate = requestedDate && availableDates.includes(requestedDate)
-      ? requestedDate
-      : availableDates[availableDates.length - 1];
-    if (!targetDate) {
-      res.status(404).json({ error: 'No floor sheet data collected yet. Use Collect EOD & Floor Sheet to fetch.' });
-      return;
-    }
-    const dayData = floorSheetStore.loadDay(targetDate);
-    const equityOnly = req.query.equityOnly !== 'false';
-    const computed = getCachedStocksAnalysis(targetDate, equityOnly);
-    if (!dayData || !computed) {
-      res.status(404).json({ error: `Unable to load floor sheet for ${targetDate}` });
-      return;
-    }
-
-    const idx = availableDates.indexOf(targetDate);
-    const prevDate = idx > 0 ? availableDates[idx - 1] : null;
-    const prevData = prevDate ? floorSheetStore.loadDay(prevDate) : null;
-    const prevBrokers = prevData
-      ? new Map(computeBrokerSummaries(prevData.contracts).map((b) => [b.brokerId, b]))
-      : undefined;
-    const thresholds = parseBrokerThresholdsQuery(req.query);
-    const brokers = computeBrokerSummaries(dayData.contracts, prevBrokers, thresholds);
-    const totalMarketCapNpr = Array.from(store.getMarketCapLookup(targetDate).values()).reduce(
-      (sum, item) => sum + item.marketCapNpr,
-      0
-    );
-    const skeleton = buildDashboardSummarySkeleton({
-      date: targetDate,
-      availableDates,
-      metadata: dayData.metadata,
-      brokers,
-      stocks: computed.stocks,
-      unusualAlerts: computed.unusualAlerts,
-      thresholds,
-      totalMarketCapNpr,
-    });
-    const radarAlerts = computeEarlyAccumulationRadar({
-      date: targetDate,
-      stocks: computed.stocks,
-      marketStore: store,
-      floorStore: floorSheetStore,
-    });
-    const response: FloorSheetDashboardResponse = {
-      ...skeleton,
-      radarAlerts: radarAlerts.slice(0, 25),
-    };
-    res.json(response);
-  });
-
-  app.get('/api/floorsheet/brokers', (req, res) => {
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const thresholds = parseBrokerThresholdsQuery(req.query);
-    const data = buildBrokerLeaderboardResponse({
-      date: requestedDate,
-      floorStore: floorSheetStore,
-      thresholds,
-    });
-    if (!data) {
-      res.status(404).json({ error: 'No floor sheet data collected yet.' });
-      return;
-    }
-    res.json(data);
-  });
-
-  app.get('/api/floorsheet/stocks', (req, res) => {
-    const availableDates = floorSheetStore.getAvailableDates();
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const targetDate = requestedDate && availableDates.includes(requestedDate)
-      ? requestedDate
-      : availableDates[availableDates.length - 1];
-    if (!targetDate) {
-      res.status(404).json({ error: 'No floor sheet data collected yet.' });
-      return;
-    }
-    const equityOnly = req.query.equityOnly !== 'false';
-    const computed = getCachedStocksAnalysis(targetDate, equityOnly);
-    if (!computed) {
-      res.status(404).json({ error: `Unable to load stocks for ${targetDate}` });
-      return;
-    }
-    res.json({
-      date: targetDate,
-      availableDates,
-      stocks: computed.stocks,
-    });
-  });
-
-  app.get('/api/floorsheet/stock/:symbol', (req, res) => {
-    const symbol = String(req.params.symbol || '').trim().toUpperCase();
-    if (!isValidSymbol(symbol)) {
-      res.status(400).json({ error: 'Invalid stock symbol' });
-      return;
-    }
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const detail = buildStockDetailResponse({
-      symbol,
-      date: requestedDate,
-      marketStore: store,
-      floorStore: floorSheetStore,
-    });
-    if (!detail) {
-      res.status(404).json({ error: `No floor sheet records found for ${symbol}` });
-      return;
-    }
-    const computed = getCachedStocksAnalysis(detail.date, false);
-    if (computed) {
-      const radarMatches = computeEarlyAccumulationRadar({
-        date: detail.date,
-        stocks: computed.stocks.filter((s) => s.symbol === symbol),
-        marketStore: store,
-        floorStore: floorSheetStore,
-      });
-      detail.radarMatches = radarMatches;
-    }
-    res.json(detail);
-  });
-
-  app.get('/api/floorsheet/trading-intelligence', (req, res) => {
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const data = buildTradingIntelligenceResponse({
-      date: requestedDate,
-      marketStore: store,
-      floorStore: floorSheetStore,
-    });
-    if (!data) {
-      res.status(404).json({ error: 'No floor sheet data collected yet.' });
-      return;
-    }
-    res.json(data);
-  });
-
-  app.post('/api/floorsheet/collect', async (req, res) => {
-    try {
-      const force = Boolean(req.body?.force);
-      const entry = await collectDailyMarketAndFloorsheetWithRetry(store, floorSheetStore, {
-        force,
-        maxWaitMs: 0,
-        skipWeekendCheck: true,
-        collectTodayPrice: true,
-      });
-      floorSheetAnalyticsCache.clear();
-      clearPhase2SessionCache();
-      invalidateQuantFeedCache();
-      res.json({
-        entry,
-        dates: floorSheetStore.getAvailableDates(),
-      });
-    } catch (err) {
-      res.status(500).json({
-        error: err instanceof Error ? err.message : 'Floor sheet collection failed',
-      });
-    }
-  });
-
-  // ---------------------------------------------------------------- Phase 2: Trade Discovery, Pattern DNA & Market Memory
-  app.get('/api/phase2/radar', (req, res) => {
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const equityOnly = req.query.equityOnly !== 'false';
-    const cfg = parsePhase2ConfigQuery(req.query);
-    const alertRes = phase2AlertStore.evaluateAndPersist({
-      date: requestedDate,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      equityOnly,
-    });
-    const data = buildPhase2RadarResponse({
-      date: requestedDate,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      equityOnly,
-      config: cfg,
-      alertsCount: alertRes?.todayAlerts.length ?? 0,
-    });
-    if (!data) {
-      res.status(404).json({ error: 'No floor sheet data collected yet for Phase 2 radar.' });
-      return;
-    }
-    res.json(data);
-  });
-
-  app.get('/api/phase2/brokers', (req, res) => {
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const data = buildBrokerRotationAnalysis({
-      date: requestedDate,
-      floorStore: floorSheetStore,
-    });
-    if (!data) {
-      res.status(404).json({ error: 'No floor sheet data collected yet.' });
-      return;
-    }
-    res.json(data);
-  });
-
-  app.get('/api/phase2/stock/:symbol', (req, res) => {
-    const symbol = String(req.params.symbol || '').trim().toUpperCase();
-    if (!isValidSymbol(symbol)) {
-      res.status(400).json({ error: 'Invalid stock symbol' });
-      return;
-    }
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const equityOnly = req.query.equityOnly !== 'false';
-    const universe = buildPhase2StockUniverse({
-      date: requestedDate,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      equityOnly: false,
-    });
-    if (!universe) {
-      res.status(404).json({ error: 'No floor sheet data collected yet.' });
-      return;
-    }
-    const tracking = universe.allStocks.find((s) => s.symbol === symbol);
-    if (!tracking) {
-      res.status(404).json({ error: `No Phase 2 floor sheet tracking found for ${symbol}` });
-      return;
-    }
-    const patternDna = computePatternDna({
-      symbol,
-      asOfDate: universe.date,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      tracking,
-    });
-    const recResp = computeAdvancedRecommendations({
-      date: universe.date,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      equityOnly,
-    });
-    const alertsResp = phase2AlertStore.evaluateAndPersist({
-      date: universe.date,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      equityOnly: false,
-    });
-    const detail: Phase2StockDetailResponse = {
-      date: universe.date,
-      availableDates: universe.availableDates,
-      tracking,
-      patternDna: patternDna ?? {
-        symbol,
-        asOfDate: universe.date,
-        archetypeLabel: 'Insufficient History',
-        currentFeatureSource: 'ohlcv_proxy',
-        avgSimilarityPct: 0,
-        totalComparableMatches: 0,
-        exactFloorsheetMatches: 0,
-        proxyMatches: 0,
-        confidenceLabel: 'Low Sample / Early Stage',
-        limitationsNote: 'Insufficient market price history for Pattern DNA.',
-        nonGuaranteeDisclaimer: 'Historical similarity never guarantees future return probability.',
-        outOfSampleValidation: {
-          trainEndDate: null,
-          validationStartDate: null,
-          trainSamples: 0,
-          validationSamples: 0,
-          trainPositive5dPct: null,
-          validationPositive5dPct: null,
-          validationMedian5dPct: null,
-        },
-        horizons: [],
-        topMatches: [],
-      },
-      recommendation: recResp?.recommendations.find((r) => r.symbol === symbol) ?? null,
-      alerts: (alertsResp?.history ?? []).filter((a) => a.symbol === symbol).slice(0, 12),
-      formulas: PHASE2_METRIC_FORMULAS,
-    };
-    res.json(detail);
-  });
-
-  app.get('/api/phase2/pattern-dna/:symbol', (req, res) => {
-    const symbol = String(req.params.symbol || '').trim().toUpperCase();
-    if (!isValidSymbol(symbol)) {
-      res.status(400).json({ error: 'Invalid stock symbol' });
-      return;
-    }
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const universe = buildPhase2StockUniverse({
-      date: requestedDate,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      equityOnly: false,
-    });
-    const track = universe?.allStocks.find((s) => s.symbol === symbol);
-    const dna = computePatternDna({
-      symbol,
-      asOfDate: requestedDate,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      tracking: track,
-    });
-    if (!dna) {
-      res.status(404).json({ error: `No historical bars available for Pattern DNA on ${symbol}` });
-      return;
-    }
-    res.json(dna);
-  });
-
-  app.get('/api/phase2/recommendations', (req, res) => {
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const equityOnly = req.query.equityOnly !== 'false';
-    const data = computeAdvancedRecommendations({
-      date: requestedDate,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      equityOnly,
-    });
-    if (!data) {
-      res.status(404).json({ error: 'No floor sheet data collected yet.' });
-      return;
-    }
-    res.json(data);
-  });
-
-  app.get('/api/phase2/market-wide', (req, res) => {
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const equityOnly = req.query.equityOnly !== 'false';
-    const data = buildMarketWideIntelligence({
-      date: requestedDate,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      equityOnly,
-    });
-    if (!data) {
-      res.status(404).json({ error: 'No floor sheet data collected yet.' });
-      return;
-    }
-    res.json(data);
-  });
-
-  app.get('/api/phase2/alerts', (req, res) => {
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const equityOnly = req.query.equityOnly !== 'false';
-    const data = phase2AlertStore.evaluateAndPersist({
-      date: requestedDate,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      equityOnly,
-    });
-    if (!data) {
-      res.status(404).json({ error: 'No floor sheet data collected yet.' });
-      return;
-    }
-    res.json(data);
-  });
-
-  app.put('/api/phase2/alerts/config', (req, res) => {
-    const rawRules = req.body?.rules;
-    if (!Array.isArray(rawRules)) {
-      res.status(400).json({ error: 'Expected rules array in body' });
-      return;
-    }
-    const cleanUpdates: Array<Partial<Phase2AlertRuleConfig> & { ruleId: Phase2AlertRuleId }> = [];
-    for (const item of rawRules) {
-      if (item && typeof item.ruleId === 'string') {
-        cleanUpdates.push({
-          ruleId: item.ruleId as Phase2AlertRuleId,
-          enabled: typeof item.enabled === 'boolean' ? item.enabled : undefined,
-          minThreshold: typeof item.minThreshold === 'number' ? item.minThreshold : undefined,
-        });
-      }
-    }
-    const rules = phase2AlertStore.updateRules(cleanUpdates);
-    res.json({ rules });
-  });
-
-  app.post('/api/phase2/alerts/ack', (req, res) => {
-    const id = typeof req.body?.id === 'string' ? req.body.id.trim() : '';
-    if (!id) {
-      res.status(400).json({ error: 'Missing alert id' });
-      return;
-    }
-    const ok = phase2AlertStore.acknowledgeAlert(id);
-    if (!ok) {
-      res.status(404).json({ error: 'Alert id not found' });
-      return;
-    }
-    res.json({ acknowledged: true, id });
-  });
-
-  app.get('/api/phase2/market-memory', (req, res) => {
-    const requestedDate = typeof req.query.date === 'string' && isValidDateStr(req.query.date)
-      ? req.query.date
-      : undefined;
-    const equityOnly = req.query.equityOnly !== 'false';
-    const data = marketMemoryStore.syncDaily({
-      date: requestedDate,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      equityOnly,
-    });
-    if (!data) {
-      res.status(404).json({ error: 'No market data available for Market Memory.' });
-      return;
-    }
-    res.json(data);
-  });
-
-  app.post('/api/phase2/market-memory/sync', (req, res) => {
-    const requestedDate = typeof req.body?.date === 'string' && isValidDateStr(req.body.date)
-      ? req.body.date
-      : undefined;
-    const data = marketMemoryStore.syncDaily({
-      date: requestedDate,
-      marketStore: store,
-      floorStore: floorSheetStore,
-      equityOnly: true,
-    });
-    if (!data) {
-      res.status(404).json({ error: 'No market data available for Market Memory sync.' });
-      return;
-    }
-    res.json(data);
-  });
-
-  // Keep reference to DEFAULT_PHASE2_CONFIG exported for tooling
-  void DEFAULT_PHASE2_CONFIG;
-
   // ---------------------------------------------------------------- ShareSansar & Scheduler Routes
   app.get('/api/scheduler/status', (_req, res) => {
     res.json({
@@ -3230,12 +2723,37 @@ async function startServer() {
 
   app.post('/api/scraper/latest', async (_req, res) => {
     const entry = await scheduler.pullLatest('manual', false);
-    clearPhase2SessionCache();
     invalidateQuantFeedCache();
     res.json({
       entry,
       status: scheduler.getStatus(),
     });
+  });
+
+  app.post('/api/eod/nepse-sync', async (req, res) => {
+    try {
+      const rawDate = typeof req.body?.date === 'string' ? req.body.date.trim() : undefined;
+      if (rawDate && !isValidDateStr(rawDate)) {
+        res.status(400).json({ error: 'Invalid date format (expected YYYY-MM-DD)' });
+        return;
+      }
+      const force = req.body?.force !== false;
+      const entry = await scheduler.pullOfficialNepseEod({
+        date: rawDate || undefined,
+        force,
+        trigger: 'manual',
+      });
+      invalidateQuantFeedCache();
+      res.json({
+        entry,
+        status: scheduler.getStatus(),
+        dates: store.getDates(),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Official NEPSE EOD sync failed',
+      });
+    }
   });
 
   app.get('/api/github/account', async (_req, res) => {
@@ -3250,21 +2768,18 @@ async function startServer() {
   app.post('/api/github/push-project', async (req, res) => {
     const started = Date.now();
     try {
-      const { repo, branch, isPrivate, commitMessage, onlyPaths } = req.body ?? {};
+      const { repo, branch, isPrivate } = req.body ?? {};
       const result = await pushProjectToGitHub(__dirname, {
         repo: String(repo || ''),
         branch: typeof branch === 'string' && branch.trim() ? branch.trim() : 'main',
         isPrivate: Boolean(isPrivate),
-        commitMessage: typeof commitMessage === 'string' && commitMessage.trim() ? commitMessage.trim() : undefined,
-        onlyPaths: Array.isArray(onlyPaths) ? onlyPaths.map(String) : undefined,
       });
-      const currentMode = scheduler.getStatus().config.sourceMode;
       scheduler.updateConfig({
         githubRepo: result.repoFullName,
         githubBranch: result.branch,
         githubDataPath: 'data',
-        sourceMode: currentMode === 'sharesansar' ? 'sharesansar' : 'both',
-        pushToGitHub: Boolean(process.env.GITHUB_TOKEN?.trim()),
+        sourceMode: 'github',
+        pushToGitHub: false,
       });
       scheduler.recordExternalLog({
         trigger: 'github',
@@ -3397,6 +2912,639 @@ async function startServer() {
     const deleted = store.deleteDate(date);
     invalidateQuantFeedCache();
     res.json({ deleted, dates: store.getDates() });
+  });
+
+  // ---------------------------------------------------------------- NEPSE Quantum Live Market Intelligence Routes
+  app.get('/api/live/snapshot', async (req, res) => {
+    try {
+      const baseline = typeof req.query.baseline === 'string' ? req.query.baseline : undefined;
+      if (baseline && ['1d', '5d', '20d'].includes(baseline)) {
+        liveEngine.setConfig({ baselineHorizon: baseline as BaselineHorizon });
+      }
+      const force = req.query.force === 'true';
+      const snapshot = await liveEngine.getSnapshot(force);
+      if (!snapshot) {
+        res.status(503).json({ error: 'Live market engine has not collected any session data yet.' });
+        return;
+      }
+      res.json(snapshot);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to retrieve live market snapshot',
+      });
+    }
+  });
+
+  app.get('/api/live/stream', async (req, res) => {
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.setHeader('X-Accel-Buffering', 'no');
+    if (typeof res.flushHeaders === 'function') res.flushHeaders();
+
+    liveEngine.addSubscriber();
+
+    const sendEvent = (event: string, data: unknown) => {
+      try {
+        res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+      } catch {
+        // client disconnected
+      }
+    };
+
+    const initial = await liveEngine.getSnapshot(false).catch(() => null);
+    if (initial) {
+      sendEvent('snapshot', { snapshot: initial, newAlerts: [] });
+    }
+
+    const onSnapshot = (payload: unknown) => {
+      sendEvent('snapshot', payload);
+    };
+    liveEngine.on('snapshot', onSnapshot);
+
+    const heartbeat = setInterval(() => {
+      try {
+        res.write(`: heartbeat ${Date.now()}\n\n`);
+      } catch {
+        // ignore
+      }
+    }, 20_000);
+
+    req.on('close', () => {
+      clearInterval(heartbeat);
+      liveEngine.off('snapshot', onSnapshot);
+      liveEngine.removeSubscriber();
+    });
+  });
+
+  app.post('/api/live/poll', async (_req, res) => {
+    try {
+      const snapshot = await liveEngine.pollOnce();
+      if (!snapshot) {
+        res.status(503).json({ error: 'Live poll produced no market data' });
+        return;
+      }
+      res.json(snapshot);
+    } catch (err) {
+      res.status(502).json({
+        error: err instanceof Error ? err.message : 'Live NEPSE poll failed',
+      });
+    }
+  });
+
+  app.post('/api/live/config', (req, res) => {
+    try {
+      const pollIntervalMs =
+        req.body?.pollIntervalMs !== undefined ? Number(req.body.pollIntervalMs) : undefined;
+      const baselineHorizon =
+        typeof req.body?.baselineHorizon === 'string' &&
+        ['1d', '5d', '20d'].includes(req.body.baselineHorizon)
+          ? (req.body.baselineHorizon as BaselineHorizon)
+          : undefined;
+      const cfg = liveEngine.setConfig({ pollIntervalMs, baselineHorizon });
+      res.json({
+        config: cfg,
+        snapshot: liveEngine.getCachedSnapshot(),
+      });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Invalid live market configuration',
+      });
+    }
+  });
+
+  app.get('/api/live/stock/:symbol', (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      res.json(liveEngine.getStockDeepDive(symbol));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Failed to load live deep dive for ${symbol}`,
+      });
+    }
+  });
+
+  app.get('/api/live/chart-workbench/:symbol', async (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    const tfRaw = typeof req.query.tf === 'string' && req.query.tf ? req.query.tf : '1D';
+    if (!VALID_ANALYZER_TF.has(tfRaw as AnalyzerTimeframe)) {
+      res.status(400).json({ error: 'Invalid timeframe (expected 1D, 1W, or 1M)' });
+      return;
+    }
+    const stratRaw =
+      typeof req.query.strategy === 'string' && req.query.strategy ? req.query.strategy : 'All';
+    if (!VALID_ANALYZER_STRATEGIES.has(stratRaw as AnalyzerStrategyFilter)) {
+      res.status(400).json({ error: 'Invalid strategy filter' });
+      return;
+    }
+    try {
+      if (!liveEngine.getCachedSnapshot()) {
+        await liveEngine.getSnapshot(false).catch(() => null);
+      }
+      const mergeLive = req.query.mergeLive !== 'false';
+      const equityOnly = req.query.equityOnly !== 'false';
+      const config = parseAnalyzerConfigQuery(req.query);
+      const workbench = buildLiveChartWorkbench({
+        store,
+        vault: fundamentalVault,
+        kb: regulatoryKb,
+        companyIntel,
+        liveEngine,
+        fundamentalMonitor,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+        symbol,
+        tf: tfRaw as AnalyzerTimeframe,
+        strategy: stratRaw as AnalyzerStrategyFilter,
+        mergeLive,
+        equityOnly,
+        config,
+      });
+      if (!workbench) {
+        res.status(404).json({ error: `No historical sessions or live quote found for ${symbol}` });
+        return;
+      }
+      res.json(workbench);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Failed to build live chart workbench for ${symbol}`,
+      });
+    }
+  });
+
+  app.post('/api/live/alerts/rules', (req, res) => {
+    try {
+      const validMetrics = new Set<AlertMetricType>([
+        'rvol',
+        'rto',
+        'change_pct',
+        'ltp_above',
+        'ltp_below',
+        'turnover',
+        'volume',
+        'anomaly_score',
+        'opportunity_score',
+      ]);
+      const validSeverities = new Set<AlertSeverity>(['Critical', 'High', 'Medium', 'Info']);
+      const metric = String(req.body?.metric || '') as AlertMetricType;
+      if (!validMetrics.has(metric)) {
+        res.status(400).json({ error: 'Invalid alert metric type' });
+        return;
+      }
+      const severity = validSeverities.has(req.body?.severity)
+        ? (req.body.severity as AlertSeverity)
+        : 'High';
+      const rule = liveEngine.alertEngine.addRule({
+        name: typeof req.body?.name === 'string' ? req.body.name : undefined,
+        symbol: String(req.body?.symbol || 'MARKET'),
+        metric,
+        threshold: Number(req.body?.threshold),
+        severity,
+        cooldownMinutes:
+          req.body?.cooldownMinutes !== undefined ? Number(req.body.cooldownMinutes) : 15,
+      });
+      res.json({ rule, rules: liveEngine.alertEngine.getRules() });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to create alert rule',
+      });
+    }
+  });
+
+  app.patch('/api/live/alerts/rules/:id', (req, res) => {
+    const updated = liveEngine.alertEngine.toggleRule(
+      String(req.params.id || ''),
+      Boolean(req.body?.enabled)
+    );
+    if (!updated) {
+      res.status(404).json({ error: 'Alert rule not found' });
+      return;
+    }
+    res.json({ rule: updated, rules: liveEngine.alertEngine.getRules() });
+  });
+
+  app.delete('/api/live/alerts/rules/:id', (req, res) => {
+    const removed = liveEngine.alertEngine.deleteRule(String(req.params.id || ''));
+    if (!removed) {
+      res.status(404).json({ error: 'Alert rule not found' });
+      return;
+    }
+    res.json({ deleted: true, rules: liveEngine.alertEngine.getRules() });
+  });
+
+  app.post('/api/live/alerts/ack', (_req, res) => {
+    liveEngine.alertEngine.acknowledgeAll();
+    res.json({ alerts: liveEngine.alertEngine.getEvents(60) });
+  });
+
+  app.post('/api/live/ai-analyst', async (req, res) => {
+    try {
+      const question = typeof req.body?.question === 'string' ? req.body.question.trim() : '';
+      if (!question) {
+        res.status(400).json({ error: 'Provide a market analysis question' });
+        return;
+      }
+      const snapshot = await liveEngine.getSnapshot(false);
+      if (!snapshot) {
+        res.status(503).json({ error: 'No live market snapshot loaded yet to analyze' });
+        return;
+      }
+      const reply = await askLiveAiMarketAnalyst(snapshot, question);
+      res.json(reply);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'AI Market Analyst failed';
+      const status =
+        msg.includes('GEMINI_API_KEY') || msg.includes('503') || msg.includes('high demand')
+          ? 503
+          : msg.includes('429')
+            ? 429
+            : 500;
+      res.status(status).json({ error: msg });
+    }
+  });
+
+  app.post('/api/live/ai-daily-report', async (_req, res) => {
+    try {
+      const snapshot = await liveEngine.getSnapshot(false);
+      if (!snapshot) {
+        res.status(503).json({ error: 'No live market snapshot loaded yet for daily report' });
+        return;
+      }
+      const report = await generateLiveDailyMarketReport(snapshot);
+      res.json(report);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'AI Daily Market Report failed';
+      const status =
+        msg.includes('GEMINI_API_KEY') || msg.includes('503') || msg.includes('high demand')
+          ? 503
+          : msg.includes('429')
+            ? 429
+            : 500;
+      res.status(status).json({ error: msg });
+    }
+  });
+
+  app.get('/api/live/replay', (req, res) => {
+    try {
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !/^\d{4}-\d{2}-\d{2}$/.test(dateParam)) {
+        res.status(400).json({ error: 'Invalid replay date format (expected YYYY-MM-DD)' });
+        return;
+      }
+      res.json(liveEngine.getReplaySession(dateParam));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load market replay session',
+      });
+    }
+  });
+
+  app.get('/api/live/signal-accuracy', (req, res) => {
+    try {
+      const h = Number(req.query.horizon || 3);
+      const horizonDays = [1, 3, 5].includes(h) ? h : 3;
+      res.json(liveEngine.getSignalAccuracy(horizonDays));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to evaluate signal accuracy',
+      });
+    }
+  });
+
+  app.get('/api/live/compare', (req, res) => {
+    try {
+      const raw = typeof req.query.symbols === 'string' ? req.query.symbols : '';
+      const syms = raw
+        .split(',')
+        .map((s) => s.trim().toUpperCase())
+        .filter((s) => isValidSymbol(s))
+        .slice(0, 5);
+      res.json(liveEngine.getCompareSeries(syms));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build 5-stock live comparison series',
+      });
+    }
+  });
+
+  // ---------------------------------------------------------------- Floor Sheet & Broker Intelligence
+  app.get('/api/floorsheet/dates', (_req, res) => {
+    try {
+      res.json({
+        dates: floorSheetStore.getAvailableDates(),
+        summaries: floorSheetStore.getIndexSummaries(),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to list archived floor sheet dates',
+      });
+    }
+  });
+
+  app.get('/api/floorsheet/formulas', (_req, res) => {
+    res.json({ formulas: getFloorSheetMetricFormulas() });
+  });
+
+  app.get('/api/floorsheet/dashboard', (req, res) => {
+    try {
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      const brokerConfig = parseBrokerConfigQuery(req.query);
+      res.json(
+        buildFloorSheetDashboard({
+          floorSheetStore,
+          marketStore: store,
+          date: dateParam,
+          brokerConfig,
+        })
+      );
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to compute Floor Sheet Dashboard',
+      });
+    }
+  });
+
+  app.get('/api/floorsheet/brokers', (req, res) => {
+    try {
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      const brokerConfig = parseBrokerConfigQuery(req.query);
+      res.json(
+        buildBrokerListResponse({
+          floorSheetStore,
+          marketStore: store,
+          date: dateParam,
+          brokerConfig,
+        })
+      );
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build Broker Intelligence rankings',
+      });
+    }
+  });
+
+  app.get('/api/floorsheet/broker/:brokerId', (req, res) => {
+    try {
+      const brokerId = String(req.params.brokerId || '').trim();
+      if (!/^[A-Za-z0-9_-]{1,16}$/.test(brokerId)) {
+        res.status(400).json({ error: 'Invalid broker ID' });
+        return;
+      }
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      const brokerConfig = parseBrokerConfigQuery(req.query);
+      const profile = buildBrokerProfileResponse({
+        floorSheetStore,
+        marketStore: store,
+        brokerId,
+        date: dateParam,
+        brokerConfig,
+      });
+      if (!profile) {
+        res.status(404).json({ error: `Broker #${brokerId} not found in selected floor sheet session` });
+        return;
+      }
+      res.json(profile);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build broker profile',
+      });
+    }
+  });
+
+  app.get('/api/floorsheet/stock/:symbol', (req, res) => {
+    try {
+      const symbol = String(req.params.symbol || '').trim().toUpperCase();
+      if (!isValidSymbol(symbol)) {
+        res.status(400).json({ error: 'Invalid ticker symbol' });
+        return;
+      }
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      const detail = buildStockFloorSheetDetail({
+        floorSheetStore,
+        marketStore: store,
+        symbol,
+        date: dateParam,
+      });
+      if (!detail) {
+        res.status(404).json({ error: `No floor sheet transactions found for ${symbol} in archived session` });
+        return;
+      }
+      res.json(detail);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build stock floor sheet detail',
+      });
+    }
+  });
+
+  app.get('/api/floorsheet/intelligence', (req, res) => {
+    try {
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      const signalFilter = typeof req.query.signal === 'string' ? req.query.signal.trim().toUpperCase() : '';
+      const intel = buildTradingIntelligence({
+        floorSheetStore,
+        marketStore: store,
+        liveEngine,
+        date: dateParam,
+      });
+      if (signalFilter && ['BUY', 'SELL', 'HOLD', 'WATCHLIST'].includes(signalFilter)) {
+        res.json({
+          ...intel,
+          signals: intel.signals.filter((s) => s.signal === (signalFilter as TradingSignalVerdict)),
+        });
+        return;
+      }
+      res.json(intel);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build Trading Intelligence signals',
+      });
+    }
+  });
+
+  app.get('/api/floorsheet/early-radar', (req, res) => {
+    try {
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      res.json(
+        buildEarlyAccumulationRadar({
+          floorSheetStore,
+          marketStore: store,
+          date: dateParam,
+        })
+      );
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to evaluate Broker Footprint Radar',
+      });
+    }
+  });
+
+  app.get('/api/floorsheet/backtest', (req, res) => {
+    try {
+      const rawH = Number(req.query.horizon || 5);
+      const horizonDays: FloorSheetBacktestHorizon =
+        rawH === 1 || rawH === 3 || rawH === 5 || rawH === 10 ? rawH : 5;
+      const brokerConfig = parseBrokerConfigQuery(req.query);
+      res.json(
+        runCausalFloorSheetBacktest({
+          floorSheetStore,
+          marketStore: store,
+          horizonDays,
+          brokerConfig,
+        })
+      );
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to execute causal floor sheet backtest',
+      });
+    }
+  });
+
+  app.post('/api/floorsheet/sync', async (req, res) => {
+    try {
+      const businessDate =
+        typeof req.body?.businessDate === 'string' && req.body.businessDate.trim()
+          ? req.body.businessDate.trim()
+          : undefined;
+      if (businessDate && !isValidDateStr(businessDate)) {
+        res.status(400).json({ error: 'Invalid businessDate format (expected YYYY-MM-DD)' });
+        return;
+      }
+      const force = Boolean(req.body?.force);
+
+      // Sync Official EOD Today Price first (non-fatal if already present or closed)
+      const eodEntry = await scheduler
+        .pullOfficialNepseEod({ date: businessDate, force, trigger: 'manual' })
+        .catch((e) => ({
+          status: 'error' as const,
+          tradingDate: businessDate ?? null,
+          rowsSaved: 0,
+          message: e instanceof Error ? e.message : 'Official EOD sync skipped',
+        }));
+
+      // Sync Floor Sheet (Official NEPSE primary -> ShareSansar fallback)
+      const fsRes = await floorSheetScraper.fetchFloorSheetWithFallback({ businessDate });
+      if (fsRes.status === 'no_data') {
+        res.status(200).json({
+          synced: false,
+          reason: fsRes.reason,
+          marketStatus: fsRes.marketStatus,
+          eodStatus: eodEntry.message,
+          availableDates: floorSheetStore.getAvailableDates(),
+        });
+        return;
+      }
+
+      const saveOut = floorSheetStore.saveSession(fsRes.session, {
+        rawPayload: fsRes.rawRecords,
+        skipIfCompleteWithSameOrMore: !force,
+      });
+
+      scheduler.recordExternalLog({
+        trigger: 'manual',
+        status: saveOut.skippedDuplicate ? 'skipped' : 'success',
+        tradingDate: saveOut.tradingDate,
+        rowsSaved: saveOut.contractsCount,
+        durationMs: 0,
+        message: saveOut.skippedDuplicate
+          ? `Floor sheet ${saveOut.tradingDate} already archived (${saveOut.contractsCount} contracts).`
+          : `Floor sheet ${saveOut.tradingDate}: saved ${saveOut.contractsCount} contracts (${fsRes.session.validation.source}, status=${fsRes.session.validation.status}).`,
+      });
+
+      if (!saveOut.skippedDuplicate) {
+        void scheduler.triggerAutoGitHubPush(
+          'manual',
+          `chore(data): official NEPSE floor sheet & EOD (${saveOut.tradingDate})`
+        );
+      }
+
+      res.json({
+        synced: true,
+        tradingDate: saveOut.tradingDate,
+        contractsCount: saveOut.contractsCount,
+        skippedDuplicate: saveOut.skippedDuplicate,
+        source: fsRes.session.validation.source,
+        validationStatus: fsRes.session.validation.status,
+        eodStatus: eodEntry.message,
+        availableDates: floorSheetStore.getAvailableDates(),
+      });
+    } catch (err) {
+      res.status(502).json({
+        error: err instanceof Error ? err.message : 'Floor sheet sync failed',
+      });
+    }
+  });
+
+  app.post('/api/floorsheet/import', (req, res) => {
+    try {
+      const payload = typeof req.body?.payload === 'string' ? req.body.payload : '';
+      const tradingDate =
+        typeof req.body?.tradingDate === 'string' && req.body.tradingDate.trim()
+          ? req.body.tradingDate.trim()
+          : undefined;
+      if (tradingDate && !isValidDateStr(tradingDate)) {
+        res.status(400).json({ error: 'Invalid tradingDate format (expected YYYY-MM-DD)' });
+        return;
+      }
+      if (!payload.trim()) {
+        res.status(400).json({ error: 'Provide a non-empty NEPSE floor sheet CSV or JSON payload.' });
+        return;
+      }
+      const session = parseFloorSheetUploadPayload(payload, tradingDate ?? getNepalDateStr());
+      if (session.contracts.length === 0) {
+        res.status(400).json({
+          error: `No valid floor sheet contracts parsed (${session.validation.rejectedRowCount} row(s) rejected).`,
+          validation: session.validation,
+        });
+        return;
+      }
+      const saveOut = floorSheetStore.saveSession(session, {
+        rawPayload: payload.length <= 2_000_000 ? payload : { length: payload.length, note: 'Imported payload > 2MB' },
+        skipIfCompleteWithSameOrMore: false,
+      });
+      res.json({
+        imported: true,
+        tradingDate: saveOut.tradingDate,
+        contractsCount: saveOut.contractsCount,
+        validation: session.validation,
+        availableDates: floorSheetStore.getAvailableDates(),
+      });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Invalid floor sheet import payload',
+      });
+    }
   });
 
   // ---------------------------------------------------------------- Vite / Static Serving

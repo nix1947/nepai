@@ -10,7 +10,7 @@ import type {
   CorporateActionRecord,
   KnowledgeArchiveDocument,
   LockInEventRecord,
-  NepseAlphaIntelSnapshot,
+  NepseAlphaFeedSnapshot,
   NepseAlphaQuarterlyMetricSnapshot,
   QuarterCode,
   RegulatoryAgency,
@@ -22,7 +22,7 @@ import type {
   ShareSansarCompanyAuctionItem,
   ShareSansarCompanyDividendItem,
   ShareSansarCompanyFeedDistillation,
-  ShareSansarCompanyFeedSnapshot,
+  ShareSansarCompanyFeedArchiveSnapshot,
   ShareSansarCompanyNewsItem,
   ShareSansarCompanyRightShareItem,
 } from '../../src/types/fundamental.ts';
@@ -265,13 +265,13 @@ function resolveCompanyMeta(
 export function loadSavedCompanyFeedSnapshot(
   dataDir: string,
   symbol: string
-): ShareSansarCompanyFeedSnapshot | null {
+): ShareSansarCompanyFeedArchiveSnapshot | null {
   try {
     const cleanSym = sanitizeSymbol(symbol);
     const root = path.resolve(dataDir, 'knowledge-archive');
     const feedPath = safeResolve(root, 'sharesansar-raw', cleanSym, 'company-feed.json');
     if (!fs.existsSync(feedPath)) return null;
-    return JSON.parse(fs.readFileSync(feedPath, 'utf8')) as ShareSansarCompanyFeedSnapshot;
+    return JSON.parse(fs.readFileSync(feedPath, 'utf8')) as ShareSansarCompanyFeedArchiveSnapshot;
   } catch {
     return null;
   }
@@ -288,7 +288,7 @@ export function listSavedCompanyFeedSummaries(dataDir: string): CompanyFeedArchi
     const feedPath = path.join(rawBase, entry.name, 'company-feed.json');
     if (!fs.existsSync(feedPath)) continue;
     try {
-      const snap = JSON.parse(fs.readFileSync(feedPath, 'utf8')) as ShareSansarCompanyFeedSnapshot;
+      const snap = JSON.parse(fs.readFileSync(feedPath, 'utf8')) as ShareSansarCompanyFeedArchiveSnapshot;
       summaries.push({
         symbol: snap.symbol,
         companyName: snap.companyName,
@@ -391,7 +391,7 @@ function parseNepseAlphaHtmlContent(
   symbol: string,
   searchUrl: string,
   html: string
-): NepseAlphaIntelSnapshot {
+): NepseAlphaFeedSnapshot {
   const $ = cheerio.load(html);
   const nowIso = new Date().toISOString();
 
@@ -537,7 +537,7 @@ export async function extractAndArchiveNepseAlphaIntel(
     aiClientOverride?: GoogleGenAI | null;
   }
 ): Promise<{
-  snapshot: NepseAlphaIntelSnapshot;
+  snapshot: NepseAlphaFeedSnapshot;
   quarterlyUpsertedPeriods: string[];
   rawTextPath: string | null;
 }> {
@@ -552,7 +552,7 @@ export async function extractAndArchiveNepseAlphaIntel(
   const { companyName, sector, sectorGroup } = resolveCompanyMeta(store, vault, symbol);
   const nowIso = new Date().toISOString();
 
-  let snapshot: NepseAlphaIntelSnapshot | null = null;
+  let snapshot: NepseAlphaFeedSnapshot | null = null;
   let rawHtmlSaved: string | null = null;
 
   // 1. User-provided NepseAlpha HTML override (always works even behind Cloudflare!)
@@ -751,7 +751,7 @@ Respond strictly with ONE valid JSON object:
       const prevPath = safeResolve(alphaDir, 'nepsealpha-intel.json');
       if (fs.existsSync(prevPath)) {
         try {
-          const prev = JSON.parse(fs.readFileSync(prevPath, 'utf8')) as NepseAlphaIntelSnapshot;
+          const prev = JSON.parse(fs.readFileSync(prevPath, 'utf8')) as NepseAlphaFeedSnapshot;
           if (prev && prev.sourceMode !== 'cloudflare_blocked' && prev.summary) {
             return {
               snapshot: prev,
@@ -961,7 +961,7 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
     fetchImpl?: typeof fetch;
   }
 ): Promise<{
-  snapshot: ShareSansarCompanyFeedSnapshot;
+  snapshot: ShareSansarCompanyFeedArchiveSnapshot;
   newItemsCount: number;
   articlesFetchedCount: number;
   quarterlyPeriodsUpserted: string[];
@@ -1328,7 +1328,7 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
     Math.max(0, rightShares.length - (existingFeed?.rightShares?.length ?? 0)) +
     Math.max(0, auctions.length - (existingFeed?.auctions?.length ?? 0));
 
-  const snapshot: ShareSansarCompanyFeedSnapshot = {
+  const snapshot: ShareSansarCompanyFeedArchiveSnapshot = {
     symbol,
     companyId,
     companyName,
@@ -1436,7 +1436,7 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
 }
 
 function buildStructuredRecordsFromSnapshot(
-  snapshot: ShareSansarCompanyFeedSnapshot
+  snapshot: ShareSansarCompanyFeedArchiveSnapshot
 ): {
   corporateActions: CorporateActionRecord[];
   lockInEvents: LockInEventRecord[];
@@ -1602,7 +1602,7 @@ function buildStructuredRecordsFromSnapshot(
 }
 
 function buildDeterministicFeedDistillation(
-  snapshot: ShareSansarCompanyFeedSnapshot,
+  snapshot: ShareSansarCompanyFeedArchiveSnapshot,
   contentHash: string
 ): ShareSansarCompanyFeedDistillation {
   const sym = snapshot.symbol;
@@ -1672,7 +1672,7 @@ export async function distillAndSyncCompanyFeedToKb(
   store: MarketStore,
   vault: FundamentalVault,
   kb: RegulatoryKnowledgeBase,
-  snapshot: ShareSansarCompanyFeedSnapshot,
+  snapshot: ShareSansarCompanyFeedArchiveSnapshot,
   options: {
     dataDir: string;
     distillWithAi?: boolean;
@@ -2025,7 +2025,7 @@ export async function runDailyCompanyIntelCrawl(
         fetchImpl: options?.fetchImpl,
       });
 
-      let nepseAlphaStatus: NepseAlphaIntelSnapshot['sourceMode'] =
+      let nepseAlphaStatus: NepseAlphaFeedSnapshot['sourceMode'] =
         feedOut.snapshot.nepseAlpha?.sourceMode ?? 'not_attempted';
       const quarterlyPeriods = [...feedOut.quarterlyPeriodsUpserted];
 

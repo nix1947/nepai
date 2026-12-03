@@ -402,9 +402,6 @@ export interface QuantStockCandidate {
   asOfDate: string;
   dataTimestamp: string;
   dataQuality: SymbolDataQuality;
-  marketCapCr?: number | null;
-  marketCapTier?: 'Large' | 'Mid' | 'Small' | 'Micro' | null;
-  turnoverToMcapPct?: number | null;
   fundamentalStatus: {
     hasAudit: boolean;
     dataStatus: DataFreshnessStatus;

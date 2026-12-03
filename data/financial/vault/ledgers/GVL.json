@@ -3,7 +3,7 @@
   "companyName": "Green Ventures Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-03T15:09:34.888Z",
+  "updatedAt": "2026-11-27T08:56:37.753Z",
   "records": [
     {
       "id": "GVL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-02T09:19:14.278Z",
+      "collectionDate": "2026-11-27T08:13:41.520Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/gvl",
       "validationStatus": "Verified",
@@ -186,11 +186,9 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": 13.99,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 4.09,

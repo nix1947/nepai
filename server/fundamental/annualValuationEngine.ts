@@ -9,7 +9,9 @@ import type {
   AnnualReportDissector,
   AnnualReportForensics,
   CompanyFundamentalDetailResponse,
+  CompanyKnowledgeBaseEntry,
   CompanyValuationDossierResponse,
+  CreditRatingImpact,
   FutureWorthScenario,
   HealthSignalStatus,
   IndustryAverageMetrics,
@@ -140,14 +142,118 @@ function strOrFallback(v: unknown, fallback: string): string {
   return typeof v === 'string' && v.trim() ? v.trim() : fallback;
 }
 
+export function computeCreditRatingImpact(
+  kbEntry: CompanyKnowledgeBaseEntry | null,
+  baseKePct: number
+): CreditRatingImpact {
+  const gradeRaw = kbEntry?.creditRating?.ratingGrade?.trim() || null;
+  const agency = kbEntry?.creditRating?.agency ?? null;
+  const outlook = kbEntry?.creditRating?.outlook ?? 'Not Rated';
+
+  if (!gradeRaw) {
+    return {
+      rated: false,
+      agency,
+      ratingGrade: null,
+      outlook: 'Not Rated',
+      ratingTier: 'Not Rated',
+      baseKePct: round2(baseKePct),
+      keDeltaPct: 0,
+      adjustedKePct: round2(baseKePct),
+      convictionDelta: 0,
+      healthScoreDelta: 0,
+      explanation:
+        'No external ICRA/CARE/Infomerics rating cached yet; valuation uses sector baseline hurdle rate (Ke).',
+    };
+  }
+
+  // Extract core rating symbol (AAA, AA+, AA, A-, BBB+, BB, etc.) ignoring bracket prefixes
+  const cleaned = gradeRaw
+    .toUpperCase()
+    .replace(/\[?ICRANP(?:-IR)?\]?/g, '')
+    .replace(/CARE-NP/g, '')
+    .replace(/INFOMERICS(?:\s+NEPAL)?/g, '')
+    .replace(/\bIRN\b/g, '')
+    .trim();
+  const tokenMatch = cleaned.match(/\b(AAA|AA[+-]?|A[+-]?|BBB[+-]?|BB[+-]?|B[+-]?|C[+-]?|D)\b/);
+  const token = tokenMatch ? tokenMatch[1] : cleaned;
+
+  let ratingTier: CreditRatingImpact['ratingTier'] = 'Investment Grade';
+  let keDelta = 0;
+  let convictionDelta = 0;
+  let healthDelta = 0;
+
+  if (token.startsWith('AAA') || token.startsWith('AA')) {
+    ratingTier = 'Prime Investment Grade';
+    keDelta = -0.6;
+    convictionDelta = 4;
+    healthDelta = 8;
+  } else if (token.startsWith('A')) {
+    ratingTier = 'Upper Investment Grade';
+    keDelta = -0.3;
+    convictionDelta = 2;
+    healthDelta = 5;
+  } else if (token.startsWith('BBB')) {
+    ratingTier = 'Investment Grade';
+    keDelta = 0;
+    convictionDelta = 0.5;
+    healthDelta = 2;
+  } else if (token.startsWith('BB')) {
+    ratingTier = 'Sub-Investment / Speculative';
+    keDelta = 1.0;
+    convictionDelta = -5;
+    healthDelta = -8;
+  } else if (token.startsWith('B') || token.startsWith('C') || token.startsWith('D')) {
+    ratingTier = 'High Credit Distress Risk';
+    keDelta = 2.25;
+    convictionDelta = -12;
+    healthDelta = -16;
+  }
+
+  if (outlook === 'Positive') {
+    keDelta -= 0.2;
+    convictionDelta += 2;
+    healthDelta += 4;
+  } else if (outlook === 'Negative') {
+    keDelta += 0.55;
+    convictionDelta -= 5;
+    healthDelta -= 10;
+  } else if (outlook === 'Watch') {
+    keDelta += 0.45;
+    convictionDelta -= 4;
+    healthDelta -= 8;
+  }
+
+  const adjustedKePct = round2(clip(baseKePct + keDelta, 9.0, 22.0));
+  const actualKeDelta = round2(adjustedKePct - baseKePct);
+  const agencyLabel = agency || 'Rating Agency';
+  const sign = actualKeDelta > 0 ? '+' : '';
+  const explanation = `${agencyLabel} ${gradeRaw} (${outlook}) → ${ratingTier}: applies ${sign}${actualKeDelta.toFixed(2)}% Ke hurdle adjustment (${baseKePct.toFixed(1)}% → ${adjustedKePct.toFixed(1)}%) and ${convictionDelta >= 0 ? '+' : ''}${convictionDelta} conviction impact.`;
+
+  return {
+    rated: true,
+    agency,
+    ratingGrade: gradeRaw,
+    outlook,
+    ratingTier,
+    baseKePct: round2(baseKePct),
+    keDeltaPct: actualKeDelta,
+    adjustedKePct,
+    convictionDelta: round1(convictionDelta),
+    healthScoreDelta: healthDelta,
+    explanation,
+  };
+}
+
 function buildMultiModels(params: {
   summary: ScreenedCompanyRow;
   detail: CompanyFundamentalDetailResponse;
   forensics: AnnualReportForensics;
   peerBenchmark: SectorPeerBenchmark | null;
   benchmarkFdRatePct: number;
+  creditRatingImpact: CreditRatingImpact;
 }): ValuationModelEstimate[] {
-  const { summary, detail, forensics, peerBenchmark, benchmarkFdRatePct } = params;
+  const { summary, detail, forensics, peerBenchmark, benchmarkFdRatePct, creditRatingImpact } = params;
   const km = summary.keyMetrics;
   const cfg = getSectorThresholds(summary.sectorGroup);
   const ltp = summary.market.ltp;
@@ -155,7 +261,8 @@ function buildMultiModels(params: {
   const eps = km.eps;
   const bvps = km.bvps;
   const roe = km.roePct;
-  const costOfEquityPct = Math.max(10.5, benchmarkFdRatePct + 5.5, cfg.defaultCostOfEquityPct);
+  const baseKePct = Math.max(10.5, benchmarkFdRatePct + 5.5, cfg.defaultCostOfEquityPct);
+  const costOfEquityPct = creditRatingImpact.adjustedKePct;
   const keDec = costOfEquityPct / 100;
 
   const rawGrowth =
@@ -169,6 +276,10 @@ function buildMultiModels(params: {
   const calcUpside = (price: number | null): number | null =>
     price !== null && ltp !== null && ltp > 0 ? round1(((price - ltp) / ltp) * 100) : null;
 
+  const ratingSuffix = creditRatingImpact.rated
+    ? ` (includes ${creditRatingImpact.keDeltaPct >= 0 ? '+' : ''}${creditRatingImpact.keDeltaPct.toFixed(2)}% ${creditRatingImpact.agency ?? 'Credit'} rating adjustment)`
+    : '';
+
   // 1. Justified P/B & Residual Income Valuation
   let justifiedPbPrice: number | null = null;
   let justifiedPbNote = 'Requires positive Book Value/Share and ROE.';
@@ -176,7 +287,7 @@ function buildMultiModels(params: {
     const roeDec = roe / 100;
     const jPb = clip((roeDec - gDec) / Math.max(0.025, keDec - gDec), 0.45, 4.5);
     justifiedPbPrice = round1(bvps * jPb);
-    justifiedPbNote = `Fair P/B of ${jPb.toFixed(2)}x implied by ${roe.toFixed(1)}% weighted ROE vs ${costOfEquityPct.toFixed(1)}% hurdle rate.`;
+    justifiedPbNote = `Fair P/B of ${jPb.toFixed(2)}x implied by ${roe.toFixed(1)}% weighted ROE vs ${costOfEquityPct.toFixed(2)}% hurdle rate${ratingSuffix}.`;
   }
 
   // 2. Earnings Power Value (EPV - Zero-Growth Steady State)
@@ -185,22 +296,23 @@ function buildMultiModels(params: {
   if (eps !== null && eps > 0) {
     const capRate = Math.max(0.075, keDec - 0.025);
     epvPrice = round1(eps / capRate);
-    epvNote = `Capitalizes normalized Rs ${eps.toFixed(2)} EPS at ${(capRate * 100).toFixed(1)}% conservative earnings yield.`;
+    epvNote = `Capitalizes normalized Rs ${eps.toFixed(2)} EPS at ${(capRate * 100).toFixed(2)}% conservative earnings yield${ratingSuffix}.`;
   }
 
   // 3. Graham Defensive & Earnings Growth Pricing
   let grahamPrice: number | null = null;
   let grahamNote = 'Requires positive EPS (and BVPS for Graham Number).';
   if (eps !== null && eps > 0) {
-    const rateScale = clip(5.5 / Math.max(4.0, benchmarkFdRatePct), 0.55, 1.05);
+    const keScale = creditRatingImpact.rated ? clip(baseKePct / costOfEquityPct, 0.78, 1.12) : 1.0;
+    const rateScale = clip((5.5 / Math.max(4.0, benchmarkFdRatePct)) * keScale, 0.5, 1.12);
     const growthModel = eps * (8.5 + 1.5 * gSustPct) * rateScale;
     if (bvps !== null && bvps > 0) {
       const grahamNumber = Math.sqrt(22.5 * eps * bvps);
       grahamPrice = round1((growthModel + grahamNumber) / 2);
-      grahamNote = `Blends classic Graham Number (Rs ${grahamNumber.toFixed(0)}) with Nepal-rate-scaled Earnings Growth price (Rs ${growthModel.toFixed(0)}).`;
+      grahamNote = `Blends classic Graham Number (Rs ${grahamNumber.toFixed(0)}) with Nepal-rate & rating-scaled Earnings Growth price (Rs ${growthModel.toFixed(0)})${ratingSuffix}.`;
     } else {
       grahamPrice = round1(growthModel);
-      grahamNote = `Graham formula scaled by ${rateScale.toFixed(2)}x for ${benchmarkFdRatePct.toFixed(1)}% Nepal Bank FD rate.`;
+      grahamNote = `Graham formula scaled by ${rateScale.toFixed(2)}x for ${benchmarkFdRatePct.toFixed(1)}% Nepal Bank FD rate${ratingSuffix}.`;
     }
   }
 
@@ -438,6 +550,8 @@ function buildForensics(params: {
   const creditRatingLabel = kbEntry?.creditRating.ratingGrade
     ? `${kbEntry.creditRating.ratingGrade}${kbEntry.creditRating.outlook !== 'Not Rated' ? ` (${kbEntry.creditRating.outlook})` : ''}`
     : null;
+  const baseKe = Math.max(10.5, 6.5 + 5.5, getSectorThresholds(detail.summary.sectorGroup).defaultCostOfEquityPct);
+  const creditRatingImpact = computeCreditRatingImpact(kbEntry, baseKe);
 
   return {
     annualWeightPct,
@@ -473,6 +587,7 @@ function buildForensics(params: {
       netProfitToOcfPct,
       creditRatingLabel,
       regulatoryStanding: kbEntry?.regulatoryStanding ?? 'Unknown',
+      creditRatingImpact,
     },
     historicalPeriods: [...statements]
       .sort((a, b) => b.sortKey - a.sortKey)
@@ -706,7 +821,21 @@ function buildSwotAndFutureWorth(params: {
     );
   }
   if (cap.creditRatingLabel) {
-    strengths.push(`External agency credit rating: ${cap.creditRatingLabel}.`);
+    const cri = forensics.capitalStructure.creditRatingImpact;
+    if (
+      cri?.ratingTier === 'Sub-Investment / Speculative' ||
+      cri?.ratingTier === 'High Credit Distress Risk' ||
+      cri?.outlook === 'Negative' ||
+      cri?.outlook === 'Watch'
+    ) {
+      weaknesses.push(
+        `Credit Rating Caution: ${cap.creditRatingLabel} (${cri.ratingTier}) adds ${cri.keDeltaPct >= 0 ? '+' : ''}${cri.keDeltaPct.toFixed(2)}% Ke risk premium.`
+      );
+    } else {
+      strengths.push(
+        `External agency credit rating: ${cap.creditRatingLabel}${cri ? ` (${cri.ratingTier}; ${cri.keDeltaPct >= 0 ? '+' : ''}${cri.keDeltaPct.toFixed(2)}% Ke)` : ''}.`
+      );
+    }
   }
   if (km.nplPct !== null && cfg.maxNplPct !== null && km.nplPct <= 2.5) {
     strengths.push(`Clean loan-book asset quality with NPL at ${km.nplPct.toFixed(2)}% (sector ceiling ${cfg.maxNplPct}%).`);
@@ -808,6 +937,8 @@ function buildSwotAndFutureWorth(params: {
   }
 
   // Considerable Investment Score (0-100)
+  const baseKe = Math.max(10.5, benchmarkFdRatePct + 5.5, cfg.defaultCostOfEquityPct);
+  const cri = computeCreditRatingImpact(kbEntry, baseKe);
   let convScore = summary.scores.overallScore * 0.45 + summary.scores.fundamentalQualityScore * 0.25;
   if (marginOfSafetyPct !== null) {
     convScore += clip((marginOfSafetyPct + 20) * 0.45, 0, 22);
@@ -817,9 +948,17 @@ function buildSwotAndFutureWorth(params: {
   if (forensics.hasAnnualReport) convScore += 5;
   if (cap.reserveToCapitalRatio !== null && cap.reserveToCapitalRatio >= 0.8) convScore += 4;
   if (eySpread !== null && eySpread > 1.5) convScore += 4;
+  convScore += cri.convictionDelta;
   if (kbEntry?.regulatoryStanding === 'Alert' || kbEntry?.lockInOverhangFlag) convScore -= 10;
   if (km.earningsQuality?.hasNonOperatingCaution) convScore -= 6;
   convScore = round1(clip(convScore, 0, 100));
+
+  const hasCreditRatingCaution =
+    cri.rated &&
+    (cri.outlook === 'Negative' ||
+      cri.outlook === 'Watch' ||
+      cri.ratingTier === 'Sub-Investment / Speculative' ||
+      cri.ratingTier === 'High Credit Distress Risk');
 
   let convictionTier: SwotAndFutureWorth['futureWorthVerdict']['convictionTier'] =
     'Hold / Wait for Entry Zone';
@@ -828,20 +967,26 @@ function buildSwotAndFutureWorth(params: {
   if (
     convScore >= 68 &&
     (marginOfSafetyPct === null || marginOfSafetyPct >= 5) &&
-    kbEntry?.regulatoryStanding !== 'Alert'
+    kbEntry?.regulatoryStanding !== 'Alert' &&
+    !hasCreditRatingCaution
   ) {
     convictionTier = 'Core Long-Term Allocation';
     headline = 'Worth a considerable long-term core position backed by valuation cushion & compounding quality';
-  } else if (convScore >= 58 && (marginOfSafetyPct ?? -99) >= 12) {
+  } else if (
+    convScore >= 58 &&
+    (marginOfSafetyPct ?? -99) >= 12 &&
+    cri.ratingTier !== 'High Credit Distress Risk'
+  ) {
     convictionTier = 'Opportunistic Value Allocation';
     headline = 'Attractive mispricing vs intrinsic worth; suitable for staggered accumulation';
   } else if (
     convScore < 42 ||
     summary.recommendation.verdict === 'AVOID' ||
-    kbEntry?.regulatoryStanding === 'Alert'
+    kbEntry?.regulatoryStanding === 'Alert' ||
+    cri.ratingTier === 'High Credit Distress Risk'
   ) {
     convictionTier = 'Avoid / Capital Preservation';
-    headline = 'Unfavorable risk-reward or regulatory/asset-quality overhang — protect capital';
+    headline = 'Unfavorable risk-reward or credit/regulatory/asset-quality overhang — protect capital';
   }
 
   const fairValueRangeLabel =
@@ -1033,16 +1178,33 @@ function computeValuationHealthScore(params: {
       : scoreLowerBetter(km.debtToEquity, 0.4, 1.0, cfg.maxDebtToEquity ?? 2.0);
 
   const carVal = km.carPct;
+  const ratingImpactForHealth = computeCreditRatingImpact(
+    kbEntry,
+    Math.max(10.5, benchmarkFdRatePct + 5.5, cfg.defaultCostOfEquityPct)
+  );
   const carOrRatingScore = (() => {
+    let ratingScore: number | null = null;
+    if (ratingImpactForHealth.rated) {
+      if (ratingImpactForHealth.ratingTier === 'Prime Investment Grade') ratingScore = 92;
+      else if (ratingImpactForHealth.ratingTier === 'Upper Investment Grade') ratingScore = 84;
+      else if (ratingImpactForHealth.ratingTier === 'Investment Grade') ratingScore = 70;
+      else if (ratingImpactForHealth.ratingTier === 'Sub-Investment / Speculative') ratingScore = 46;
+      else ratingScore = 26;
+
+      if (ratingImpactForHealth.outlook === 'Positive') ratingScore = Math.min(98, ratingScore + 4);
+      else if (ratingImpactForHealth.outlook === 'Negative') ratingScore = Math.max(15, ratingScore - 14);
+      else if (ratingImpactForHealth.outlook === 'Watch') ratingScore = Math.max(18, ratingScore - 10);
+    }
+
     let base: number | null = null;
     if (isFinancialBfi && carVal !== null) {
-      base = scoreHigherBetter(carVal, 9.5, 11.5, 14.0);
-    } else if (kbEntry?.creditRating.ratingGrade) {
-      const g = kbEntry.creditRating.ratingGrade.toUpperCase();
-      if (g.includes('AAA') || g.includes('AA') || g.includes('A+') || g.includes('A ')) base = 88;
-      else if (g.includes('A-') || g.includes('BBB')) base = 70;
-      else if (g.includes('BB')) base = 48;
-      else base = 35;
+      const carOnly = scoreHigherBetter(carVal, 9.5, 11.5, 14.0);
+      base =
+        carOnly !== null && ratingScore !== null
+          ? round1(carOnly * 0.7 + ratingScore * 0.3)
+          : carOnly;
+    } else if (ratingScore !== null) {
+      base = ratingScore;
     } else if (kbEntry) {
       base =
         kbEntry.regulatoryStanding === 'Positive' || kbEntry.regulatoryStanding === 'Clean'
@@ -1446,12 +1608,19 @@ function buildAnnualReportDissector(params: {
     let compositeFair: number | null = isTarget ? targetCompositeFairValue : detail.valuation.intrinsicValue;
     let mosPct: number | null = isTarget ? targetMosPct : row.keyMetrics.marginOfSafetyPct;
     if (!isTarget) {
+      const peerBaseKe = Math.max(
+        10.5,
+        benchmarkFdRatePct + 5.5,
+        getSectorThresholds(detail.summary.sectorGroup).defaultCostOfEquityPct
+      );
+      const peerRatingImpact = computeCreditRatingImpact(kbEntry, peerBaseKe);
       const models = buildMultiModels({
         summary: row,
         detail,
         forensics,
         peerBenchmark: null,
         benchmarkFdRatePct,
+        creditRatingImpact: peerRatingImpact,
       });
       const avail = models.filter((m) => m.available && m.price !== null && m.price > 0);
       if (avail.length > 0) {
@@ -2000,13 +2169,18 @@ export function buildCompanyValuationDossier(
 
   const kbEntry = kb.getCompanyEntry(sym);
   const peerBenchmark = buildSectorPeerBenchmark(evaluated.rows, sym);
+  const cfg = getSectorThresholds(detail.summary.sectorGroup);
+  const baseKePct = Math.max(10.5, benchmarkFdRatePct + 5.5, cfg.defaultCostOfEquityPct);
+  const creditRatingImpact = computeCreditRatingImpact(kbEntry, baseKePct);
   const forensics = buildForensics({ detail, annualWeightPct, kbEntry });
+  forensics.capitalStructure.creditRatingImpact = creditRatingImpact;
   const models = buildMultiModels({
     summary: detail.summary,
     detail,
     forensics,
     peerBenchmark,
     benchmarkFdRatePct,
+    creditRatingImpact,
   });
 
   const availableModels = models.filter((m) => m.available && m.price !== null && m.price > 0);
@@ -2101,6 +2275,7 @@ export function buildCompanyValuationDossier(
     sensitivityGrid,
     forensics,
     swot,
+    creditRatingImpact,
     kbEntry,
     peerBenchmark,
     aiDeepDive,
@@ -2149,13 +2324,18 @@ export function getValuationUniverseSummary(
     if (!detail) continue;
 
     const kbEntry = kb.getCompanyEntry(row.symbol);
+    const cfg = getSectorThresholds(row.sectorGroup);
+    const baseKePct = Math.max(10.5, benchmarkFdRatePct + 5.5, cfg.defaultCostOfEquityPct);
+    const creditRatingImpact = computeCreditRatingImpact(kbEntry, baseKePct);
     const forensics = buildForensics({ detail, annualWeightPct, kbEntry });
+    forensics.capitalStructure.creditRatingImpact = creditRatingImpact;
     const models = buildMultiModels({
       summary: row,
       detail,
       forensics,
       peerBenchmark: null,
       benchmarkFdRatePct,
+      creditRatingImpact,
     });
 
     const availableModels = models.filter((m) => m.available && m.price !== null && m.price > 0);

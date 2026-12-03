@@ -82,14 +82,16 @@ const ARCHETYPE_SHORT: Record<HiddenGemArchetype, string> = {
 };
 
 const AGENCY_TABS: Array<{ id: 'ALL' | RegulatoryAgency; label: string; desc: string }> = [
-  { id: 'ALL', label: 'All Agencies', desc: 'Combined regulatory & credit rating feed' },
+  { id: 'ALL', label: 'All Agencies', desc: 'Combined regulatory, govt & credit rating feed' },
   { id: 'ICRA', label: 'ICRA Nepal', desc: 'icranepal.com ratings & outlooks' },
   { id: 'CARE', label: 'CARE Ratings', desc: 'careratingsnepal.com ratings' },
+  { id: 'INFOMERICS', label: 'Infomerics', desc: 'infomericsnepal.com ratings' },
   { id: 'NRB', label: 'NRB (BFIs)', desc: 'nrb.org.np directives & BFI reports' },
   { id: 'NIA', label: 'NIA (Insurance)', desc: 'nia.gov.np solvency & premium data' },
   { id: 'SEBON', label: 'SEBON', desc: 'sebon.gov.np approvals & enforcement' },
   { id: 'NEPSE', label: 'NEPSE', desc: 'nepalstock.com corporate disclosures' },
   { id: 'CDSC', label: 'CDSC', desc: 'cdsc.com.np demat & lock-in expiry' },
+  { id: 'GOVT', label: 'Govt / MoF', desc: 'mof.gov.np budget, tax & hydro PPA policy' },
 ];
 
 function fmtOpt(v: number | null | undefined, suffix = '', digits = 1): string {
@@ -140,6 +142,7 @@ export const HiddenGemsKnowledgePanel: React.FC<HiddenGemsKnowledgePanelProps> =
   // Harvest / Enrichment actions
   const [harvesting, setHarvesting] = useState<string | null>(null);
   const [crawlingAll, setCrawlingAll] = useState<boolean>(false);
+  const [scrapingCompanyNews, setScrapingCompanyNews] = useState<boolean>(false);
   const [enrichingSymbol, setEnrichingSymbol] = useState<string | null>(null);
   const [enrichingBatch, setEnrichingBatch] = useState<boolean>(false);
   const [actionBanner, setActionBanner] = useState<{
@@ -309,6 +312,44 @@ export const HiddenGemsKnowledgePanel: React.FC<HiddenGemsKnowledgePanelProps> =
       });
     } finally {
       setCrawlingAll(false);
+    }
+  };
+
+  const handleScrapeCompanyNewsBatch = async () => {
+    setScrapingCompanyNews(true);
+    setActionBanner(null);
+    try {
+      const res = await fetch('/api/knowledge-archive/scrape-company-news', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          batchSize: 8,
+          distillWithAi: true,
+          fetchArticles: true,
+          includeNepseAlpha: true,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'ShareSansar + NepseAlpha scrape failed');
+      const details = [
+        `Processed ${json.symbolsProcessed?.length ?? 0} company (${(json.symbolsProcessed || []).join(', ')})`,
+        `+${json.totalNewItems ?? 0} ShareSansar items`,
+        `${json.totalQuarterlyPeriodsSynced ?? 0} quarterly records synced`,
+        `${json.corporateActionsSynced ?? 0} corporate actions`,
+      ];
+      if (json.githubPushed) details.push('pushed to GitHub');
+      setActionBanner({
+        kind: 'info',
+        text: details.join(' · '),
+      });
+      await loadAll();
+    } catch (err) {
+      setActionBanner({
+        kind: 'error',
+        text: err instanceof Error ? err.message : 'ShareSansar + NepseAlpha batch scrape failed',
+      });
+    } finally {
+      setScrapingCompanyNews(false);
     }
   };
 
@@ -706,7 +747,7 @@ export const HiddenGemsKnowledgePanel: React.FC<HiddenGemsKnowledgePanelProps> =
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
-              disabled={crawlingAll || harvesting !== null}
+              disabled={crawlingAll || harvesting !== null || scrapingCompanyNews}
               onClick={() => void handleCrawlAllWithGemini()}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold rounded bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
             >
@@ -721,10 +762,23 @@ export const HiddenGemsKnowledgePanel: React.FC<HiddenGemsKnowledgePanelProps> =
                   : 'Crawl All with Gemini & Update KB'}
               </span>
             </button>
+            <button
+              type="button"
+              disabled={scrapingCompanyNews || crawlingAll || harvesting !== null}
+              onClick={() => void handleScrapeCompanyNewsBatch()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-50 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            >
+              <RefreshCw className={`w-3 h-3 ${scrapingCompanyNews ? 'animate-spin' : ''}`} />
+              <span>
+                {scrapingCompanyNews
+                  ? 'Scraping Company Feeds…'
+                  : 'Scrape Company News + NepseAlpha'}
+              </span>
+            </button>
             {[
-              { label: 'All Agencies', agencies: ['ICRA', 'CARE', 'NRB', 'NIA', 'SEBON', 'NEPSE', 'CDSC'] as RegulatoryAgency[] },
-              { label: 'ICRA & CARE', agencies: ['ICRA', 'CARE'] as RegulatoryAgency[] },
-              { label: 'NRB (BFIs)', agencies: ['NRB'] as RegulatoryAgency[] },
+              { label: 'All Agencies', agencies: ['ICRA', 'CARE', 'INFOMERICS', 'NRB', 'NIA', 'SEBON', 'NEPSE', 'CDSC', 'GOVT'] as RegulatoryAgency[] },
+              { label: 'Rating Agencies', agencies: ['ICRA', 'CARE', 'INFOMERICS'] as RegulatoryAgency[] },
+              { label: 'NRB · Govt Policy', agencies: ['NRB', 'GOVT'] as RegulatoryAgency[] },
               { label: 'NIA (Insurance)', agencies: ['NIA'] as RegulatoryAgency[] },
               { label: 'SEBON · NEPSE · CDSC', agencies: ['SEBON', 'NEPSE', 'CDSC'] as RegulatoryAgency[] },
             ].map((btn) => (
@@ -748,11 +802,13 @@ export const HiddenGemsKnowledgePanel: React.FC<HiddenGemsKnowledgePanelProps> =
             <span aria-hidden="true">·</span>
             <span>ICRA {kbSummary.byAgency.ICRA}</span>
             <span>CARE {kbSummary.byAgency.CARE}</span>
+            <span>IRN {kbSummary.byAgency.INFOMERICS ?? 0}</span>
             <span>NRB {kbSummary.byAgency.NRB}</span>
             <span>NIA {kbSummary.byAgency.NIA}</span>
             <span>SEBON {kbSummary.byAgency.SEBON}</span>
             <span>NEPSE {kbSummary.byAgency.NEPSE}</span>
             <span>CDSC {kbSummary.byAgency.CDSC}</span>
+            <span>GOVT {kbSummary.byAgency.GOVT ?? 0}</span>
             {kbSummary.lastHarvestAt && (
               <>
                 <span aria-hidden="true">·</span>

@@ -3,7 +3,7 @@
   "companyName": "Peoples Hydropower Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-03T15:09:34.929Z",
+  "updatedAt": "2026-11-27T08:56:37.859Z",
   "records": [
     {
       "id": "PHCL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-02T09:19:43.640Z",
+      "collectionDate": "2026-11-27T08:13:13.850Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/phcl",
       "validationStatus": "Verified",
@@ -186,11 +186,9 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": 11.48,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 3.15,

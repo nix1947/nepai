@@ -3,7 +3,7 @@
   "companyName": "Nepal Reinsurance Company Limited",
   "sector": "Trading & Others",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-03T15:09:34.928Z",
+  "updatedAt": "2026-12-03T23:49:04.286Z",
   "records": [
     {
       "id": "NRIC:2082/83:Q3",
@@ -16,18 +16,15 @@
       "periodLabel": "Q3 FY 2082/83",
       "sortKey": 20823,
       "publicationDate": null,
-      "collectionDate": "2026-12-03T15:09:30.188Z",
+      "collectionDate": "2026-12-01T10:30:12.422Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/nric",
-      "validationStatus": "Incomplete",
+      "validationStatus": "Verified",
       "validationNotes": [
         "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
-        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "incomplete"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
           "value": null,
@@ -81,9 +78,11 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": null,
+          "value": 109.2,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Worth / Outstanding Shares",
+          "period": "Q3 FY 2082/83"
         },
         "netWorth": {
           "value": 14657259080,

@@ -3,7 +3,7 @@
   "companyName": "Khani Khola Hydropower Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-03T15:09:34.908Z",
+  "updatedAt": "2026-12-03T23:49:04.267Z",
   "records": [
     {
       "id": "KKHC:2083/84:Q1",
@@ -186,9 +186,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": null,
+          "value": 17.06,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 2.95,

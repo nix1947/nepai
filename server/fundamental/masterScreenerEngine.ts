@@ -13,7 +13,10 @@ import type {
 } from '../../src/types/fundamental.ts';
 import type { PriceRow } from '../../src/types/market.ts';
 import type { MarketStore } from '../marketStore.ts';
-import { getValuationUniverseSummary } from './annualValuationEngine.ts';
+import {
+  computeCreditRatingImpact,
+  getValuationUniverseSummary,
+} from './annualValuationEngine.ts';
 import { FundamentalVault } from './fundamentalVault.ts';
 import { evaluateHiddenGems } from './hiddenGemsEngine.ts';
 import { evaluateScreenerUniverse } from './investorScoringEngine.ts';
@@ -471,7 +474,6 @@ export function computeMasterScreener(
   const gemMap = new Map(gemsResp.gems.map((g) => [g.symbol, g]));
 
   const marketDate = evaluated.marketDate;
-  const capLookup = marketDate ? store.getMarketCapLookup(marketDate) : new Map();
 
   const turnoverRanked = [...evaluated.rows]
     .filter((r) => (r.market.turnover ?? 0) > 0)
@@ -515,7 +517,7 @@ export function computeMasterScreener(
 
     const marketCapCr = detail?.valuation.marketCap
       ? round1(detail.valuation.marketCap / 1e7)
-      : capLookup.get(row.symbol)?.marketCapCr ?? null;
+      : null;
 
     const tenX = buildTenXSnapshot({
       row,
@@ -554,7 +556,12 @@ export function computeMasterScreener(
     if ((km.eps ?? 0) <= 0) earnScore = 8;
     earnScore = round1(clip(earnScore, 0, 100));
 
-    // Unified Master Confluence Score (0-100)
+    // Unified Master Confluence Score (0-100) + Credit Rating overlay
+    const cfg = getSectorThresholds(row.sectorGroup);
+    const ratingImpact = computeCreditRatingImpact(
+      kbEntry,
+      Math.max(10.5, benchmarkFdRatePct + 5.5, cfg.defaultCostOfEquityPct)
+    );
     const valComponent = valCand?.valuationHealthScore ?? row.scores.valuationAttractivenessScore;
     const fundComponent = row.scores.overallScore;
     const masterScore = round1(
@@ -562,7 +569,8 @@ export function computeMasterScreener(
         valComponent * 0.28 +
           fundComponent * 0.27 +
           technical.technicalScore * 0.23 +
-          liquidity.playerInterestScore * 0.22,
+          liquidity.playerInterestScore * 0.22 +
+          ratingImpact.convictionDelta * 0.35,
         0,
         100
       )
@@ -571,6 +579,18 @@ export function computeMasterScreener(
     const actionTags: string[] = [];
     if (row.comingQuarterOutlook.direction === 'Blow Up') actionTags.push('Next Qtr Blow-Up');
     else if (row.comingQuarterOutlook.direction === 'Blow Down') actionTags.push('Next Qtr Blow-Down');
+    if (ratingImpact.rated) {
+      if (
+        ratingImpact.outlook === 'Negative' ||
+        ratingImpact.outlook === 'Watch' ||
+        ratingImpact.ratingTier === 'Sub-Investment / Speculative' ||
+        ratingImpact.ratingTier === 'High Credit Distress Risk'
+      ) {
+        actionTags.push(`Rating Watch (${ratingImpact.ratingGrade})`);
+      } else {
+        actionTags.push(`${ratingImpact.agency || 'Rated'} ${ratingImpact.ratingGrade}`);
+      }
+    }
     if (liquidity.playerTier === 'Institutional / HNI Flow') actionTags.push('High Player Flow');
     if (inBuyZone) actionTags.push('In Buy Zone');
     if (row.reportWeighting.hasAnnualReport) actionTags.push('Annual Verified');

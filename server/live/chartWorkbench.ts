@@ -72,13 +72,15 @@ function buildLiveSessionPriceRow(
     low: round2(low),
     close: round2(close),
     ltp: round2(close),
+    close_ltp: 0,
+    close_ltp_pct: 0,
     vwap,
     volume: liveQuote.volume,
     prev_close: round2(prevClose),
     turnover: round2(liveQuote.turnover),
     trans: liveQuote.transactions,
     diff,
-    range: priceRange,
+    price_range: priceRange,
     diff_pct: diffPct,
     range_pct: rangePct,
     vwap_pct: vwapPct,
@@ -223,7 +225,7 @@ function synthesizeTechFundConfluence(params: {
         label: 'Fundamental Quality & EPS',
         category: 'Fundamental',
         status: 'Pass',
-        detail: `Quality ${qScore.toFixed(0)}/100 · ROE ${fundSummary.keyMetrics.roePct?.toFixed(1) ?? '—'}% · Ann. EPS Rs ${fundSummary.keyMetrics.epsAnnualized?.toFixed(1) ?? '—'}.`,
+        detail: `Quality ${qScore.toFixed(0)}/100 · ROE ${fundSummary.keyMetrics.roePct?.toFixed(1) ?? '—'}% · EPS Rs ${fundSummary.keyMetrics.eps?.toFixed(1) ?? '—'}.`,
       });
     } else if (eqCaution || qScore < 42) {
       points -= 8;
@@ -294,13 +296,13 @@ function synthesizeTechFundConfluence(params: {
       status: 'Caution',
       detail: `Upcoming lock-in expiry in ${nearLockIns[0].daysRemaining}d (${nearLockIns[0].shareholderCategory})${ratingGrade ? ` · Rating ${ratingGrade}` : ''}.`,
     });
-  } else if (ratingGrade || overview.corporateActions.length > 0 || overview.companyIntel?.hasArchivedData) {
+  } else if (ratingGrade || overview.corporateActions.length > 0 || overview.companyIntel?.archived) {
     points += 4;
     items.push({
       label: 'KB Rating & Disclosures',
       category: 'Risk & KB',
       status: 'Pass',
-      detail: `${ratingGrade ? `Credit Rating: ${ratingGrade} · ` : ''}${overview.corporateActions.length} corp. action(s) · ${overview.companyIntel?.news?.length ?? 0} archived news.`,
+      detail: `${ratingGrade ? `Credit Rating: ${ratingGrade} · ` : ''}${overview.corporateActions.length} corp. action(s) · ${overview.companyIntel?.shareSansar?.news?.length ?? 0} archived news.`,
     });
   }
 

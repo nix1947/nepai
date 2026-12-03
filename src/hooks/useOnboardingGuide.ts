@@ -106,7 +106,7 @@ function writeOnboardingState(next: OnboardingState): void {
 
 export function useOnboardingGuide() {
   const [state, setState] = useState<OnboardingState>(() => readOnboardingState());
-  const [guideOpen, setGuideOpen] = useState<boolean>(() => readOnboardingState().status === 'pending');
+  const [guideOpen, setGuideOpen] = useState<boolean>(false);
   const [pausedAtStep, setPausedAtStep] = useState<number | null>(null);
 
   useEffect(() => {
@@ -167,7 +167,7 @@ export function useOnboardingGuide() {
     persist((prev) => ({
       ...prev,
       status: 'completed',
-      completedSteps: Array.from(new Set([...prev.completedSteps, 0, 1, 2, 3, 4, 5])),
+      completedSteps: Array.from(new Set([...prev.completedSteps, 0, 1, 2, 3, 4, 5, 6])),
       updatedAt: new Date().toISOString(),
     }));
     setPausedAtStep(null);

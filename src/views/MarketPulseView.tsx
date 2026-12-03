@@ -309,29 +309,6 @@ export const MarketPulseView: React.FC<MarketPulseViewProps> = ({
         csvValue: (r) => (r.turnover / 1e7).toFixed(4),
         render: (r) => formatCrore(r.turnover),
       },
-      {
-        key: 'market_cap_cr',
-        label: 'MCap (Cr)',
-        align: 'right',
-        sortValue: (r) => r.market_cap_cr ?? -1,
-        csvValue: (r) => (r.market_cap_cr !== null && r.market_cap_cr !== undefined ? r.market_cap_cr.toFixed(2) : ''),
-        render: (r) =>
-          r.market_cap_cr ? (
-            <div className="leading-tight font-mono tabular-nums">
-              <span className="text-slate-800 dark:text-slate-200">
-                {Math.round(r.market_cap_cr).toLocaleString()}
-              </span>
-              <span className="block text-[10px] text-slate-400">
-                {r.market_cap_tier ?? ''}
-                {r.turnover_to_mcap_pct !== null && r.turnover_to_mcap_pct !== undefined
-                  ? ` · ${r.turnover_to_mcap_pct.toFixed(2)}% TO`
-                  : ''}
-              </span>
-            </div>
-          ) : (
-            <span className="text-slate-400">–</span>
-          ),
-      },
     ],
     [hasSymbol, toggleSymbol, nDays, settings.turnoverSpikeMult]
   );
@@ -515,14 +492,6 @@ export const MarketPulseView: React.FC<MarketPulseViewProps> = ({
             <div className="text-xl font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-100">
               Rs {formatCrore(s.totalTurnover, 1)} cr
             </div>
-            {s.totalMarketCapCr && (
-              <div className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
-                MCap Rs {Math.round(s.totalMarketCapCr).toLocaleString()} Cr
-                {s.marketTurnoverVelocityPct !== null && s.marketTurnoverVelocityPct !== undefined
-                  ? ` · ${s.marketTurnoverVelocityPct.toFixed(2)}% velocity`
-                  : ''}
-              </div>
-            )}
             <div className="grid grid-cols-2 gap-2 text-[11px] font-mono tabular-nums pt-0.5">
               <div className="px-2 py-1 rounded bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800">
                 <span className="text-slate-400 block">Top 5 Share</span>

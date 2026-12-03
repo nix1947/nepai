@@ -11,16 +11,20 @@ import {
   ColorType,
   CrosshairMode,
   HistogramSeries,
+  LineSeries,
+  LineStyle,
   createChart,
   createSeriesMarkers,
   type CandlestickData,
   type HistogramData,
   type IChartApi,
+  type IPriceLine,
   type IPrimitivePaneRenderer,
   type IPrimitivePaneView,
   type ISeriesApi,
   type ISeriesMarkersPluginApi,
   type ISeriesPrimitive,
+  type LineData,
   type SeriesAttachedParameter,
   type SeriesMarker,
   type Time,
@@ -32,6 +36,10 @@ import type {
   AnalyzerSetup,
   OverlayToggleState,
 } from '../../types/analyzer';
+import type {
+  TechnicalIndicatorBundle,
+  TechnicalIndicatorToggles,
+} from '../../types/liveMarket';
 import { composeChartPngSync, triggerPngDownload } from '../../utils/chartExport';
 import { formatNum } from '../../utils/format';
 
@@ -44,6 +52,9 @@ interface AnalyzerChartProps {
   data: AnalyzerResponse;
   overlays: OverlayToggleState;
   selectedSetup: AnalyzerSetup | null;
+  themeMode?: 'dark' | 'light';
+  indicatorToggles?: TechnicalIndicatorToggles;
+  indicatorData?: TechnicalIndicatorBundle | null;
 }
 
 interface PrimitiveState {
@@ -672,17 +683,29 @@ function buildChartMarkers(
 }
 
 export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>(
-  ({ data, overlays, selectedSetup }, ref) => {
+  ({ data, overlays, selectedSetup, themeMode, indicatorToggles, indicatorData }, ref) => {
     const containerRef = useRef<HTMLDivElement | null>(null);
+    const rsiContainerRef = useRef<HTMLDivElement | null>(null);
+    const macdContainerRef = useRef<HTMLDivElement | null>(null);
     const chartRef = useRef<IChartApi | null>(null);
+    const rsiChartRef = useRef<IChartApi | null>(null);
+    const macdChartRef = useRef<IChartApi | null>(null);
     const candleRef = useRef<ISeriesApi<'Candlestick', Time> | null>(null);
     const volumeRef = useRef<ISeriesApi<'Histogram', Time> | null>(null);
+    const ema20Ref = useRef<ISeriesApi<'Line', Time> | null>(null);
+    const ema50Ref = useRef<ISeriesApi<'Line', Time> | null>(null);
+    const ema200Ref = useRef<ISeriesApi<'Line', Time> | null>(null);
+    const bbUpperRef = useRef<ISeriesApi<'Line', Time> | null>(null);
+    const bbMiddleRef = useRef<ISeriesApi<'Line', Time> | null>(null);
+    const bbLowerRef = useRef<ISeriesApi<'Line', Time> | null>(null);
+    const pivotLinesRef = useRef<IPriceLine[]>([]);
     const markersPluginRef = useRef<ISeriesMarkersPluginApi<Time> | null>(null);
     const primitiveRef = useRef<AnalyzerOverlayPrimitive | null>(null);
     const [hoveredBar, setHoveredBar] = useState<AnalyzerBar | null>(null);
-    const [isDark, setIsDark] = useState<boolean>(() =>
+    const [domDark, setDomDark] = useState<boolean>(() =>
       typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false
     );
+    const effectiveDark = themeMode ? themeMode === 'dark' : domDark;
 
     const barsByDate = useMemo(() => {
       const m = new Map<string, AnalyzerBar>();
@@ -693,7 +716,7 @@ export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>
     useEffect(() => {
       if (typeof document === 'undefined') return;
       const obs = new MutationObserver(() => {
-        setIsDark(document.documentElement.classList.contains('dark'));
+        setDomDark(document.documentElement.classList.contains('dark'));
       });
       obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
       return () => obs.disconnect();
@@ -717,7 +740,7 @@ export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>
         headerTitle,
         headerMeta,
         footerText,
-        dark: isDark,
+        dark: effectiveDark,
       });
     };
 
@@ -727,10 +750,12 @@ export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>
         exportPng: () => buildPngDataUrl(),
         fitContent: () => {
           chartRef.current?.timeScale().fitContent();
+          rsiChartRef.current?.timeScale().fitContent();
+          macdChartRef.current?.timeScale().fitContent();
         },
       }),
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      [data, selectedSetup, isDark]
+      [data, selectedSetup, effectiveDark]
     );
 
     useEffect(() => {
@@ -739,28 +764,28 @@ export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>
 
       const chart = createChart(el, {
         layout: {
-          background: { type: ColorType.Solid, color: isDark ? '#0f172a' : '#ffffff' },
-          textColor: isDark ? '#cbd5e1' : '#334155',
+          background: { type: ColorType.Solid, color: effectiveDark ? '#0f172a' : '#ffffff' },
+          textColor: effectiveDark ? '#cbd5e1' : '#334155',
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
           fontSize: 11,
         },
         grid: {
-          vertLines: { color: isDark ? 'rgba(51, 65, 85, 0.45)' : 'rgba(226, 232, 240, 0.7)' },
-          horzLines: { color: isDark ? 'rgba(51, 65, 85, 0.45)' : 'rgba(226, 232, 240, 0.7)' },
+          vertLines: { color: effectiveDark ? 'rgba(51, 65, 85, 0.45)' : 'rgba(226, 232, 240, 0.7)' },
+          horzLines: { color: effectiveDark ? 'rgba(51, 65, 85, 0.45)' : 'rgba(226, 232, 240, 0.7)' },
         },
         crosshair: {
           mode: CrosshairMode.Normal,
         },
         rightPriceScale: {
-          borderColor: isDark ? '#1e293b' : '#e2e8f0',
+          borderColor: effectiveDark ? '#1e293b' : '#e2e8f0',
           scaleMargins: { top: 0.08, bottom: 0.22 },
         },
         timeScale: {
-          borderColor: isDark ? '#1e293b' : '#e2e8f0',
+          borderColor: effectiveDark ? '#1e293b' : '#e2e8f0',
           timeVisible: false,
           rightOffset: 10,
         },
-        height: 520,
+        height: 500,
       });
 
       const candleSeries = chart.addSeries(CandlestickSeries, {
@@ -780,18 +805,67 @@ export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>
         scaleMargins: { top: 0.82, bottom: 0 },
       });
 
+      const ema20Series = chart.addSeries(LineSeries, {
+        color: '#f59e0b',
+        lineWidth: 1,
+        priceLineVisible: false,
+        lastValueVisible: true,
+        title: 'EMA20',
+      });
+      const ema50Series = chart.addSeries(LineSeries, {
+        color: '#0ea5e9',
+        lineWidth: 1,
+        priceLineVisible: false,
+        lastValueVisible: true,
+        title: 'EMA50',
+      });
+      const ema200Series = chart.addSeries(LineSeries, {
+        color: '#a855f7',
+        lineWidth: 2,
+        priceLineVisible: false,
+        lastValueVisible: true,
+        title: 'EMA200',
+      });
+      const bbUpperSeries = chart.addSeries(LineSeries, {
+        color: 'rgba(148, 163, 184, 0.75)',
+        lineWidth: 1,
+        lineStyle: LineStyle.Dashed,
+        priceLineVisible: false,
+        lastValueVisible: false,
+      });
+      const bbMiddleSeries = chart.addSeries(LineSeries, {
+        color: 'rgba(100, 116, 139, 0.65)',
+        lineWidth: 1,
+        lineStyle: LineStyle.Dotted,
+        priceLineVisible: false,
+        lastValueVisible: false,
+      });
+      const bbLowerSeries = chart.addSeries(LineSeries, {
+        color: 'rgba(148, 163, 184, 0.75)',
+        lineWidth: 1,
+        lineStyle: LineStyle.Dashed,
+        priceLineVisible: false,
+        lastValueVisible: false,
+      });
+
       const markersPlugin = createSeriesMarkers(candleSeries, []);
       const primitive = new AnalyzerOverlayPrimitive({
         data,
         overlays,
         selectedSetup,
-        dark: isDark,
+        dark: effectiveDark,
       });
       candleSeries.attachPrimitive(primitive);
 
       chartRef.current = chart;
       candleRef.current = candleSeries;
       volumeRef.current = volumeSeries;
+      ema20Ref.current = ema20Series;
+      ema50Ref.current = ema50Series;
+      ema200Ref.current = ema200Series;
+      bbUpperRef.current = bbUpperSeries;
+      bbMiddleRef.current = bbMiddleSeries;
+      bbLowerRef.current = bbLowerSeries;
       markersPluginRef.current = markersPlugin;
       primitiveRef.current = primitive;
 
@@ -811,6 +885,12 @@ export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>
         setHoveredBar(barsByDate.get(dt) ?? null);
       });
 
+      chart.timeScale().subscribeVisibleLogicalRangeChange((range) => {
+        if (!range) return;
+        rsiChartRef.current?.timeScale().setVisibleLogicalRange(range);
+        macdChartRef.current?.timeScale().setVisibleLogicalRange(range);
+      });
+
       return () => {
         resizeObs.disconnect();
         candleSeries.detachPrimitive(primitive);
@@ -818,6 +898,13 @@ export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>
         chartRef.current = null;
         candleRef.current = null;
         volumeRef.current = null;
+        ema20Ref.current = null;
+        ema50Ref.current = null;
+        ema200Ref.current = null;
+        bbUpperRef.current = null;
+        bbMiddleRef.current = null;
+        bbLowerRef.current = null;
+        pivotLinesRef.current = [];
         markersPluginRef.current = null;
         primitiveRef.current = null;
       };
@@ -828,17 +915,17 @@ export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>
       if (!chartRef.current) return;
       chartRef.current.applyOptions({
         layout: {
-          background: { type: ColorType.Solid, color: isDark ? '#0f172a' : '#ffffff' },
-          textColor: isDark ? '#cbd5e1' : '#334155',
+          background: { type: ColorType.Solid, color: effectiveDark ? '#0f172a' : '#ffffff' },
+          textColor: effectiveDark ? '#cbd5e1' : '#334155',
         },
         grid: {
-          vertLines: { color: isDark ? 'rgba(51, 65, 85, 0.45)' : 'rgba(226, 232, 240, 0.7)' },
-          horzLines: { color: isDark ? 'rgba(51, 65, 85, 0.45)' : 'rgba(226, 232, 240, 0.7)' },
+          vertLines: { color: effectiveDark ? 'rgba(51, 65, 85, 0.45)' : 'rgba(226, 232, 240, 0.7)' },
+          horzLines: { color: effectiveDark ? 'rgba(51, 65, 85, 0.45)' : 'rgba(226, 232, 240, 0.7)' },
         },
-        rightPriceScale: { borderColor: isDark ? '#1e293b' : '#e2e8f0' },
-        timeScale: { borderColor: isDark ? '#1e293b' : '#e2e8f0' },
+        rightPriceScale: { borderColor: effectiveDark ? '#1e293b' : '#e2e8f0' },
+        timeScale: { borderColor: effectiveDark ? '#1e293b' : '#e2e8f0' },
       });
-    }, [isDark]);
+    }, [effectiveDark]);
 
     useEffect(() => {
       if (!candleRef.current || !volumeRef.current || !markersPluginRef.current || !primitiveRef.current) {
@@ -857,41 +944,223 @@ export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>
         value: b.volume,
         color:
           b.close >= b.open
-            ? isDark
+            ? effectiveDark
               ? 'rgba(16, 185, 129, 0.35)'
               : 'rgba(16, 185, 129, 0.4)'
-            : isDark
+            : effectiveDark
               ? 'rgba(244, 63, 94, 0.35)'
               : 'rgba(244, 63, 94, 0.4)',
       }));
 
       candleRef.current.setData(candles);
       volumeRef.current.setData(vols);
+
+      const toLine = (pts?: Array<{ time: string; value: number }>): LineData<Time>[] =>
+        (pts ?? []).map((p) => ({ time: p.time as Time, value: p.value }));
+
+      ema20Ref.current?.setData(
+        indicatorToggles?.ema20 && indicatorData ? toLine(indicatorData.ema20) : []
+      );
+      ema50Ref.current?.setData(
+        indicatorToggles?.ema50 && indicatorData ? toLine(indicatorData.ema50) : []
+      );
+      ema200Ref.current?.setData(
+        indicatorToggles?.ema200 && indicatorData ? toLine(indicatorData.ema200) : []
+      );
+      bbUpperRef.current?.setData(
+        indicatorToggles?.bollinger && indicatorData ? toLine(indicatorData.bbUpper) : []
+      );
+      bbMiddleRef.current?.setData(
+        indicatorToggles?.bollinger && indicatorData ? toLine(indicatorData.bbMiddle) : []
+      );
+      bbLowerRef.current?.setData(
+        indicatorToggles?.bollinger && indicatorData ? toLine(indicatorData.bbLower) : []
+      );
+
+      // Update Floor Pivot horizontal lines
+      for (const oldLine of pivotLinesRef.current) {
+        try {
+          candleRef.current.removePriceLine(oldLine);
+        } catch {
+          // already removed
+        }
+      }
+      pivotLinesRef.current = [];
+      if (indicatorToggles?.pivots && indicatorData?.pivots) {
+        const pv = indicatorData.pivots;
+        const specs = [
+          { price: pv.r2, color: '#ef4444', title: 'R2', style: LineStyle.Dotted },
+          { price: pv.r1, color: '#f97316', title: 'R1', style: LineStyle.Dashed },
+          { price: pv.p, color: '#eab308', title: 'P', style: LineStyle.Solid },
+          { price: pv.s1, color: '#14b8a6', title: 'S1', style: LineStyle.Dashed },
+          { price: pv.s2, color: '#10b981', title: 'S2', style: LineStyle.Dotted },
+        ];
+        for (const spec of specs) {
+          pivotLinesRef.current.push(
+            candleRef.current.createPriceLine({
+              price: spec.price,
+              color: spec.color,
+              lineWidth: 1,
+              lineStyle: spec.style,
+              axisLabelVisible: true,
+              title: spec.title,
+            })
+          );
+        }
+      }
+
       markersPluginRef.current.setMarkers(buildChartMarkers(data, overlays));
       primitiveRef.current.updateState({
         data,
         overlays,
         selectedSetup,
-        dark: isDark,
+        dark: effectiveDark,
       });
       chartRef.current?.timeScale().fitContent();
-    }, [data, overlays, selectedSetup, isDark]);
+    }, [data, overlays, selectedSetup, effectiveDark, indicatorToggles, indicatorData]);
+
+    // Synchronized RSI(14) Sub-Pane
+    const showRsi = Boolean(indicatorToggles?.rsi && indicatorData && indicatorData.rsi14.length > 0);
+    useEffect(() => {
+      const el = rsiContainerRef.current;
+      if (!showRsi || !el || !indicatorData) return;
+
+      const chart = createChart(el, {
+        layout: {
+          background: { type: ColorType.Solid, color: effectiveDark ? '#0f172a' : '#ffffff' },
+          textColor: effectiveDark ? '#94a3b8' : '#475569',
+          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+          fontSize: 10,
+        },
+        grid: {
+          vertLines: { color: effectiveDark ? 'rgba(51, 65, 85, 0.35)' : 'rgba(226, 232, 240, 0.6)' },
+          horzLines: { color: effectiveDark ? 'rgba(51, 65, 85, 0.35)' : 'rgba(226, 232, 240, 0.6)' },
+        },
+        rightPriceScale: { borderColor: effectiveDark ? '#1e293b' : '#e2e8f0' },
+        timeScale: { borderColor: effectiveDark ? '#1e293b' : '#e2e8f0', visible: true },
+        width: el.clientWidth || 720,
+        height: 110,
+      });
+
+      const rsiSeries = chart.addSeries(LineSeries, {
+        color: '#38bdf8',
+        lineWidth: 2,
+        title: 'RSI 14',
+      });
+      rsiSeries.setData(indicatorData.rsi14.map((p) => ({ time: p.time as Time, value: p.value })));
+      rsiSeries.createPriceLine({
+        price: 70,
+        color: '#ef4444',
+        lineWidth: 1,
+        lineStyle: LineStyle.Dashed,
+        axisLabelVisible: true,
+        title: '70',
+      });
+      rsiSeries.createPriceLine({
+        price: 30,
+        color: '#10b981',
+        lineWidth: 1,
+        lineStyle: LineStyle.Dashed,
+        axisLabelVisible: true,
+        title: '30',
+      });
+
+      rsiChartRef.current = chart;
+      const logical = chartRef.current?.timeScale().getVisibleLogicalRange();
+      if (logical) chart.timeScale().setVisibleLogicalRange(logical);
+      else chart.timeScale().fitContent();
+
+      const ro = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          chart.applyOptions({ width: Math.floor(entry.contentRect.width) });
+        }
+      });
+      ro.observe(el);
+
+      return () => {
+        ro.disconnect();
+        chart.remove();
+        rsiChartRef.current = null;
+      };
+    }, [showRsi, indicatorData, effectiveDark]);
+
+    // Synchronized MACD(12,26,9) Sub-Pane
+    const showMacd = Boolean(indicatorToggles?.macd && indicatorData && indicatorData.macd.length > 0);
+    useEffect(() => {
+      const el = macdContainerRef.current;
+      if (!showMacd || !el || !indicatorData) return;
+
+      const chart = createChart(el, {
+        layout: {
+          background: { type: ColorType.Solid, color: effectiveDark ? '#0f172a' : '#ffffff' },
+          textColor: effectiveDark ? '#94a3b8' : '#475569',
+          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+          fontSize: 10,
+        },
+        grid: {
+          vertLines: { color: effectiveDark ? 'rgba(51, 65, 85, 0.35)' : 'rgba(226, 232, 240, 0.6)' },
+          horzLines: { color: effectiveDark ? 'rgba(51, 65, 85, 0.35)' : 'rgba(226, 232, 240, 0.6)' },
+        },
+        rightPriceScale: { borderColor: effectiveDark ? '#1e293b' : '#e2e8f0' },
+        timeScale: { borderColor: effectiveDark ? '#1e293b' : '#e2e8f0', visible: true },
+        width: el.clientWidth || 720,
+        height: 115,
+      });
+
+      const histSeries = chart.addSeries(HistogramSeries, { priceLineVisible: false });
+      const macdLine = chart.addSeries(LineSeries, { color: '#3b82f6', lineWidth: 2, title: 'MACD' });
+      const sigLine = chart.addSeries(LineSeries, { color: '#f97316', lineWidth: 1, title: 'Signal' });
+
+      histSeries.setData(
+        indicatorData.macd.map((p) => ({
+          time: p.time as Time,
+          value: p.histogram,
+          color: p.histogram >= 0 ? 'rgba(16, 185, 129, 0.55)' : 'rgba(244, 63, 94, 0.55)',
+        }))
+      );
+      macdLine.setData(indicatorData.macd.map((p) => ({ time: p.time as Time, value: p.macd })));
+      sigLine.setData(indicatorData.macd.map((p) => ({ time: p.time as Time, value: p.signal })));
+
+      macdChartRef.current = chart;
+      const logical = chartRef.current?.timeScale().getVisibleLogicalRange();
+      if (logical) chart.timeScale().setVisibleLogicalRange(logical);
+      else chart.timeScale().fitContent();
+
+      const ro = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          chart.applyOptions({ width: Math.floor(entry.contentRect.width) });
+        }
+      });
+      ro.observe(el);
+
+      return () => {
+        ro.disconnect();
+        chart.remove();
+        macdChartRef.current = null;
+      };
+    }, [showMacd, indicatorData, effectiveDark]);
 
     const displayBar = hoveredBar ?? data.bars[data.bars.length - 1] ?? null;
+    const shellCls = effectiveDark
+      ? 'border-slate-800 bg-slate-900 text-slate-100'
+      : 'border-slate-200 bg-white text-slate-900';
+    const topBarCls = effectiveDark
+      ? 'border-slate-800 bg-slate-950/70 text-slate-300'
+      : 'border-slate-100 bg-slate-50/80 text-slate-600';
 
     return (
-      <div className="relative rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+      <div className={`relative rounded-md border overflow-hidden ${shellCls}`}>
         {displayBar && (
-          <div className="px-3 py-1.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono tabular-nums">
-            <div className="flex flex-wrap items-center gap-3 text-slate-600 dark:text-slate-300">
-              <span className="font-semibold text-slate-900 dark:text-slate-100">
+          <div className={`px-3 py-1.5 border-b flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono tabular-nums ${topBarCls}`}>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className={`font-semibold ${effectiveDark ? 'text-slate-100' : 'text-slate-900'}`}>
                 {data.symbol} · {data.tf}
               </span>
               <span>{displayBar.date}</span>
               <span>O {formatNum(displayBar.open)}</span>
               <span>H {formatNum(displayBar.high)}</span>
               <span>L {formatNum(displayBar.low)}</span>
-              <span className="font-semibold text-slate-900 dark:text-slate-100">
+              <span className={`font-semibold ${effectiveDark ? 'text-slate-100' : 'text-slate-900'}`}>
                 C {formatNum(displayBar.close)}
               </span>
               <span>Vol {displayBar.volume.toLocaleString('en-US')}</span>
@@ -899,17 +1168,17 @@ export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>
             </div>
             <div className="flex items-center gap-2 shrink-0">
               {displayBar.isUpperCircuit && (
-                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                <span className={effectiveDark ? 'text-emerald-400 font-semibold' : 'text-emerald-600 font-semibold'}>
                   +10% Circuit Lock
                 </span>
               )}
               {displayBar.isLowerCircuit && (
-                <span className="text-rose-600 dark:text-rose-400 font-semibold">
+                <span className={effectiveDark ? 'text-rose-400 font-semibold' : 'text-rose-600 font-semibold'}>
                   -10% Circuit Lock
                 </span>
               )}
               {displayBar.possibleCorpActionGap && (
-                <span className="text-amber-600 dark:text-amber-400 font-semibold">
+                <span className={effectiveDark ? 'text-amber-400 font-semibold' : 'text-amber-600 font-semibold'}>
                   Corp-Action Gap Flagged
                 </span>
               )}
@@ -920,7 +1189,11 @@ export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>
                   if (url) triggerPngDownload(url, `${data.symbol}_${data.tf}_${data.asOfDate}.png`);
                 }}
                 title="Export annotated Auto Analyze chart as PNG"
-                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-sans text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors"
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded border font-sans text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  effectiveDark
+                    ? 'border-slate-700 bg-slate-900 text-slate-200 hover:bg-slate-800'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                }`}
               >
                 <Camera className="w-3 h-3" />
                 <span>Export PNG</span>
@@ -929,6 +1202,26 @@ export const AnalyzerChart = forwardRef<AnalyzerChartHandle, AnalyzerChartProps>
           </div>
         )}
         <div ref={containerRef} className="w-full" />
+        {showRsi && (
+          <div className={`border-t ${effectiveDark ? 'border-slate-800' : 'border-slate-200'}`}>
+            <div className={`px-3 py-1 text-[10px] font-mono flex items-center justify-between ${topBarCls}`}>
+              <span>RSI (14, Wilder)</span>
+              <span>Latest: {indicatorData?.summary.latestRsi14?.toFixed(1) ?? '—'} · {indicatorData?.summary.rsiRegime}</span>
+            </div>
+            <div ref={rsiContainerRef} className="w-full" />
+          </div>
+        )}
+        {showMacd && (
+          <div className={`border-t ${effectiveDark ? 'border-slate-800' : 'border-slate-200'}`}>
+            <div className={`px-3 py-1 text-[10px] font-mono flex items-center justify-between ${topBarCls}`}>
+              <span>MACD (12, 26, 9)</span>
+              <span>
+                MACD {indicatorData?.summary.latestMacd?.toFixed(2) ?? '—'} · Sig {indicatorData?.summary.latestMacdSignal?.toFixed(2) ?? '—'} · {indicatorData?.summary.macdRegime}
+              </span>
+            </div>
+            <div ref={macdContainerRef} className="w-full" />
+          </div>
+        )}
       </div>
     );
   }

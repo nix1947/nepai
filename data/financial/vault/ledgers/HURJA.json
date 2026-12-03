@@ -3,7 +3,7 @@
   "companyName": "Himalaya Urja Bikas Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-03T15:09:34.896Z",
+  "updatedAt": "2026-11-27T08:56:37.764Z",
   "records": [
     {
       "id": "HURJA:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-02T11:02:20.798Z",
+      "collectionDate": "2026-11-27T08:13:12.893Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/hurja",
       "validationStatus": "Verified",
@@ -186,11 +186,9 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": 11.85,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 2.52,

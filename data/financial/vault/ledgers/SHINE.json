@@ -3,7 +3,7 @@
   "companyName": "Shine Resunga Development Bank Limited",
   "sector": "Development Banks",
   "sectorGroup": "Banking",
-  "updatedAt": "2026-12-03T15:09:35.017Z",
+  "updatedAt": "2026-12-03T23:49:04.308Z",
   "records": [
     {
       "id": "SHINE:2083/84:Q1",
@@ -1056,45 +1056,51 @@
         "eps": {
           "value": 23.52,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Annualized (1x) Net Profit / Outstanding Shares",
-          "period": "Q4 FY 2082/83"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "netProfit": {
-          "value": 1181279.44,
+          "value": 1181279440,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2082/83",
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 2826703200,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
-          "value": 1737873.36,
+          "value": 1737873360,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2082/83",
           "source": "ShareSansar"
         },
         "ebit": {
-          "value": 1737873.36,
+          "value": 1737873360,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2082/83",
           "source": "ShareSansar"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 41.79,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q4 FY 2082/83"
         },
         "roePct": {
-          "value": null,
+          "value": 14.75,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Annualized Net Profit / Total Equity",
+          "period": "Q4 FY 2082/83"
         },
         "roaPct": {
           "value": null,
@@ -1115,9 +1121,11 @@
           "source": "ShareSansar"
         },
         "netWorth": {
-          "value": null,
+          "value": 8009292530,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Paid-up Capital + Reserves + Retained Earnings",
+          "period": "Q4 FY 2082/83"
         },
         "totalAssets": {
           "value": null,
@@ -1130,28 +1138,28 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": 2140821.45,
+          "value": 2140821450.0000002,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2082/83",
           "source": "ShareSansar"
         },
         "retainedEarnings": {
-          "value": 846498.35,
+          "value": 846498350,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2082/83",
           "source": "ShareSansar"
         },
         "shareCapital": {
-          "value": 5021972.73,
+          "value": 5021972730,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2082/83",
           "source": "ShareSansar"
         },
         "outstandingShares": {
-          "value": 50220,
+          "value": 50219727,
           "unit": "shares",
           "provenance": "Calculated",
           "note": "Derived from Share Capital / Rs 100 par value",
@@ -1214,9 +1222,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": null,
+          "value": 17.64,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": null,
@@ -1234,14 +1244,18 @@
           "provenance": "Unavailable"
         },
         "deposits": {
-          "value": null,
+          "value": 77852662140,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "loans": {
-          "value": null,
+          "value": 63267778530,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "nplPct": {
           "value": 4.93,
@@ -1263,9 +1277,11 @@
           "provenance": "Unavailable"
         },
         "costOfFundsPct": {
-          "value": null,
+          "value": 3.68,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "netPremium": {
           "value": null,
@@ -1295,7 +1311,7 @@
           "section": "Financial Summary",
           "particulars": "Paid Up Capital",
           "rawValue": "5,021,972.73",
-          "numericValue": 5021972.73
+          "numericValue": 5021972730
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -1309,14 +1325,14 @@
           "section": "Financial Summary",
           "particulars": "Retained Earnings",
           "rawValue": "846,498.35",
-          "numericValue": 846498.35
+          "numericValue": 846498350
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Reserves",
           "rawValue": "2,140,821.45",
-          "numericValue": 2140821.45
+          "numericValue": 2140821450.0000002
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -1330,21 +1346,21 @@
           "section": "Financial Summary",
           "particulars": "Loans & Advances",
           "rawValue": "63,267,778.53",
-          "numericValue": 63267778.53
+          "numericValue": 63267778530
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Net Interest Income",
           "rawValue": "2,826,703.20",
-          "numericValue": 2826703.2
+          "numericValue": 2826703200
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Personnel Expenses",
           "rawValue": "804,253.88",
-          "numericValue": 804253.88
+          "numericValue": 804253880
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -1358,21 +1374,21 @@
           "section": "Financial Summary",
           "particulars": "Operating Profit",
           "rawValue": "1,737,873.36",
-          "numericValue": 1737873.36
+          "numericValue": 1737873360
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Net Profit",
           "rawValue": "1,181,279.44",
-          "numericValue": 1181279.44
+          "numericValue": 1181279440
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Distributable Profit/ (Loss) after P/L Appropriation and Regulatory Adjustments",
           "rawValue": "846,498.35",
-          "numericValue": 846498.35
+          "numericValue": 846498350
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -1428,14 +1444,14 @@
           "section": "Financial Summary",
           "particulars": "Deposit",
           "rawValue": "77,852,662.14",
-          "numericValue": 77852662.14
+          "numericValue": 77852662140
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Impairment Charges",
           "rawValue": "207,956.56",
-          "numericValue": 207956.56
+          "numericValue": 207956560
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -2046,45 +2062,51 @@
         "eps": {
           "value": 13.24,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Annualized (1x) Net Profit / Outstanding Shares",
-          "period": "Q4 FY 2081/82"
+          "provenance": "Reported",
+          "period": "Q4 FY 2081/82",
+          "source": "ShareSansar"
         },
         "netProfit": {
-          "value": 645627.99,
+          "value": 645627990,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2081/82",
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 2644359060,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2081/82",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
-          "value": 911115.55,
+          "value": 911115550,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2081/82",
           "source": "ShareSansar"
         },
         "ebit": {
-          "value": 911115.55,
+          "value": 911115550,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2081/82",
           "source": "ShareSansar"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 24.42,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q4 FY 2081/82"
         },
         "roePct": {
-          "value": null,
+          "value": 8.74,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Annualized Net Profit / Total Equity",
+          "period": "Q4 FY 2081/82"
         },
         "roaPct": {
           "value": null,
@@ -2105,9 +2127,11 @@
           "source": "ShareSansar"
         },
         "netWorth": {
-          "value": null,
+          "value": 7383708540,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Paid-up Capital + Reserves + Retained Earnings",
+          "period": "Q4 FY 2081/82"
         },
         "totalAssets": {
           "value": null,
@@ -2120,28 +2144,28 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": 1839501.37,
+          "value": 1839501370,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2081/82",
           "source": "ShareSansar"
         },
         "retainedEarnings": {
-          "value": 668505.49,
+          "value": 668505490,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2081/82",
           "source": "ShareSansar"
         },
         "shareCapital": {
-          "value": 4875701.68,
+          "value": 4875701680,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2081/82",
           "source": "ShareSansar"
         },
         "outstandingShares": {
-          "value": 48757,
+          "value": 48757017,
           "unit": "shares",
           "provenance": "Calculated",
           "note": "Derived from Share Capital / Rs 100 par value",
@@ -2224,14 +2248,18 @@
           "provenance": "Unavailable"
         },
         "deposits": {
-          "value": null,
+          "value": 71767128450,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2081/82",
+          "source": "ShareSansar"
         },
         "loans": {
-          "value": null,
+          "value": 56907122140,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2081/82",
+          "source": "ShareSansar"
         },
         "nplPct": {
           "value": 4.27,
@@ -2253,9 +2281,11 @@
           "provenance": "Unavailable"
         },
         "costOfFundsPct": {
-          "value": null,
+          "value": 4.85,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2081/82",
+          "source": "ShareSansar"
         },
         "netPremium": {
           "value": null,
@@ -2285,7 +2315,7 @@
           "section": "Financial Summary",
           "particulars": "Paid Up Capital",
           "rawValue": "4,875,701.68",
-          "numericValue": 4875701.68
+          "numericValue": 4875701680
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -2299,14 +2329,14 @@
           "section": "Financial Summary",
           "particulars": "Retained Earnings",
           "rawValue": "668,505.49",
-          "numericValue": 668505.49
+          "numericValue": 668505490
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Reserves",
           "rawValue": "1,839,501.37",
-          "numericValue": 1839501.37
+          "numericValue": 1839501370
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -2320,21 +2350,21 @@
           "section": "Financial Summary",
           "particulars": "Loans & Advances",
           "rawValue": "56,907,122.14",
-          "numericValue": 56907122.14
+          "numericValue": 56907122140
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Net Interest Income",
           "rawValue": "2,644,359.06",
-          "numericValue": 2644359.06
+          "numericValue": 2644359060
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Personnel Expenses",
           "rawValue": "714,313.81",
-          "numericValue": 714313.81
+          "numericValue": 714313810
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -2348,21 +2378,21 @@
           "section": "Financial Summary",
           "particulars": "Operating Profit",
           "rawValue": "911,115.55",
-          "numericValue": 911115.55
+          "numericValue": 911115550
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Net Profit",
           "rawValue": "645,627.99",
-          "numericValue": 645627.99
+          "numericValue": 645627990
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Distributable Profit/ (Loss) after P/L Appropriation and Regulatory Adjustments",
           "rawValue": "668,505.49",
-          "numericValue": 668505.49
+          "numericValue": 668505490
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -2418,14 +2448,14 @@
           "section": "Financial Summary",
           "particulars": "Deposit",
           "rawValue": "71,767,128.45",
-          "numericValue": 71767128.45
+          "numericValue": 71767128450
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Impairment Charges",
           "rawValue": "950,401.15",
-          "numericValue": 950401.15
+          "numericValue": 950401150
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -3024,70 +3054,70 @@
       "collectionDate": "2024-10-23T06:00:00.000Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/newsdetail/rise-in-net-interest-income-leads-to-2437-increase-in-net-profit-for-shine-resunga-development-bank-in-q1-fy-208182-2024-10-23",
-      "validationStatus": "Verified",
+      "validationStatus": "Discrepancy",
       "validationNotes": [
+        "Balance sheet check mismatch: Assets (0.00 Cr) vs Liabilities + Equity (714.94 Cr).",
         "Operating Cash Flow not disclosed in summary statement.",
         "Collected 771 days ago; due for fresh quarterly check."
       ],
       "dataQualityFlags": [
+        "inconsistent",
         "outdated"
       ],
       "metrics": {
         "eps": {
           "value": 20.14,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Annualized (4x) Net Profit / Outstanding Shares",
-          "period": "Q1 FY 2081/82"
+          "provenance": "Reported",
+          "period": "Q1 FY 2081/82",
+          "source": "ShareSansar"
         },
         "netProfit": {
-          "value": 238363.86,
+          "value": 238363860,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2081/82",
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": 1.05,
+          "value": 658880690,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2081/82",
-          "source": "Cached Audit"
+          "source": "ShareSansar"
         },
         "operatingProfit": {
-          "value": 352079.45,
+          "value": 352079450,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2081/82",
           "source": "ShareSansar"
         },
         "ebit": {
-          "value": 352079.45,
+          "value": 352079450,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2081/82",
           "source": "ShareSansar"
         },
         "netProfitMarginPct": {
-          "value": 34152380952.38,
+          "value": 36.18,
           "unit": "%",
           "provenance": "Calculated",
           "note": "Net Profit / Revenue",
           "period": "Q1 FY 2081/82"
         },
         "roePct": {
-          "value": 14577235772.36,
+          "value": 13.34,
           "unit": "%",
           "provenance": "Calculated",
           "note": "Annualized Net Profit / Total Equity",
           "period": "Q1 FY 2081/82"
         },
         "roaPct": {
-          "value": 1763678839.3,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Annualized Net Profit / Total Assets",
-          "period": "Q1 FY 2081/82"
+          "provenance": "Unavailable"
         },
         "roicPct": {
           "value": null,
@@ -3103,10 +3133,10 @@
           "source": "ShareSansar"
         },
         "netWorth": {
-          "value": 9.840000000000003,
+          "value": 7149437530,
           "unit": "NPR",
           "provenance": "Calculated",
-          "note": "Total Assets - Total Liabilities",
+          "note": "Paid-up Capital + Reserves + Retained Earnings",
           "period": "Q1 FY 2081/82"
         },
         "totalAssets": {
@@ -3124,28 +3154,28 @@
           "source": "Cached Audit"
         },
         "reserves": {
-          "value": 2021678.38,
+          "value": 2021678380,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2081/82",
           "source": "ShareSansar"
         },
         "retainedEarnings": {
-          "value": 394068.2,
+          "value": 394068200,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2081/82",
           "source": "ShareSansar"
         },
         "shareCapital": {
-          "value": 4733690.95,
+          "value": 4733690950,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2081/82",
           "source": "ShareSansar"
         },
         "outstandingShares": {
-          "value": 47337,
+          "value": 47336910,
           "unit": "shares",
           "provenance": "Calculated",
           "note": "Derived from Share Capital / Rs 100 par value",
@@ -3208,11 +3238,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": 28.6,
+          "value": 24.92,
           "unit": "x",
           "provenance": "Reported",
           "period": "Q1 FY 2081/82",
-          "source": "Cached Audit"
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 2.63,
@@ -3232,18 +3262,18 @@
           "provenance": "Unavailable"
         },
         "deposits": {
-          "value": 66716856.29,
+          "value": 66716856290,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2081/82",
           "source": "ShareSansar"
         },
         "loans": {
-          "value": 54.49,
+          "value": 121168640,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2081/82",
-          "source": "Cached Audit"
+          "source": "ShareSansar"
         },
         "nplPct": {
           "value": 3.5,
@@ -3265,9 +3295,11 @@
           "provenance": "Unavailable"
         },
         "costOfFundsPct": {
-          "value": null,
+          "value": 5.91,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2081/82",
+          "source": "ShareSansar"
         },
         "netPremium": {
           "value": null,
@@ -3297,7 +3329,7 @@
           "section": "Financial Summary",
           "particulars": "Paid Up Capital",
           "rawValue": "4,733,690.95",
-          "numericValue": 4733690.95
+          "numericValue": 4733690950
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -3311,70 +3343,70 @@
           "section": "Financial Summary",
           "particulars": "Retained Earnings",
           "rawValue": "394,068.20",
-          "numericValue": 394068.2
+          "numericValue": 394068200
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Reserves",
           "rawValue": "2,021,678.38",
-          "numericValue": 2021678.38
+          "numericValue": 2021678380
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Deposits",
           "rawValue": "66,716,856.29",
-          "numericValue": 66716856.29
+          "numericValue": 66716856290
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Loans & Advances",
           "rawValue": "53,738,864.69",
-          "numericValue": 53738864.69
+          "numericValue": 53738864690
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Net Interest Income",
           "rawValue": "658,880.69",
-          "numericValue": 658880.69
+          "numericValue": 658880690
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Personnel Expenses",
           "rawValue": "176,251.05",
-          "numericValue": 176251.05
+          "numericValue": 176251050
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Impairment Charges/(Reversal) for loans and advances",
           "rawValue": "121,168.64",
-          "numericValue": 121168.64
+          "numericValue": 121168640
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Operating Profit",
           "rawValue": "352,079.45",
-          "numericValue": 352079.45
+          "numericValue": 352079450
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Net Profit",
           "rawValue": "238,363.86",
-          "numericValue": 238363.86
+          "numericValue": 238363860
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Distributable Profit/ (Loss) after P/L Appropriation and Regulatory Adjustments",
           "rawValue": "394,068.20",
-          "numericValue": 394068.2
+          "numericValue": 394068200
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -4048,45 +4080,51 @@
         "eps": {
           "value": 16.19,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Annualized (4x) Net Profit / Outstanding Shares",
-          "period": "Q1 FY 2080/81"
+          "provenance": "Reported",
+          "period": "Q1 FY 2080/81",
+          "source": "ShareSansar"
         },
         "netProfit": {
-          "value": 191654.46,
+          "value": 191654460,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2080/81",
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 511388330,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2080/81",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
-          "value": 293810.62,
+          "value": 293810620,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2080/81",
           "source": "ShareSansar"
         },
         "ebit": {
-          "value": 293810.62,
+          "value": 293810620,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2080/81",
           "source": "ShareSansar"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 37.48,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2080/81"
         },
         "roePct": {
-          "value": null,
+          "value": 11.14,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Annualized Net Profit / Total Equity",
+          "period": "Q1 FY 2080/81"
         },
         "roaPct": {
           "value": null,
@@ -4107,9 +4145,11 @@
           "source": "ShareSansar"
         },
         "netWorth": {
-          "value": null,
+          "value": 6883995330,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Paid-up Capital + Reserves + Retained Earnings",
+          "period": "Q1 FY 2080/81"
         },
         "totalAssets": {
           "value": null,
@@ -4122,28 +4162,28 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": 1766008.38,
+          "value": 1766008380,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2080/81",
           "source": "ShareSansar"
         },
         "retainedEarnings": {
-          "value": 384296,
+          "value": 384296000,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2080/81",
           "source": "ShareSansar"
         },
         "shareCapital": {
-          "value": 4733690.95,
+          "value": 4733690950,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2080/81",
           "source": "ShareSansar"
         },
         "outstandingShares": {
-          "value": 47337,
+          "value": 47336910,
           "unit": "shares",
           "provenance": "Calculated",
           "note": "Derived from Share Capital / Rs 100 par value",
@@ -4226,16 +4266,18 @@
           "provenance": "Unavailable"
         },
         "deposits": {
-          "value": 65945662,
+          "value": 65945662000,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2080/81",
           "source": "ShareSansar"
         },
         "loans": {
-          "value": null,
+          "value": 43905980,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2080/81",
+          "source": "ShareSansar"
         },
         "nplPct": {
           "value": 2.59,
@@ -4257,9 +4299,11 @@
           "provenance": "Unavailable"
         },
         "costOfFundsPct": {
-          "value": null,
+          "value": 9.15,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2080/81",
+          "source": "ShareSansar"
         },
         "netPremium": {
           "value": null,
@@ -4289,7 +4333,7 @@
           "section": "Financial Summary",
           "particulars": "Paid Up Capital",
           "rawValue": "4,733,690.95*",
-          "numericValue": 4733690.95
+          "numericValue": 4733690950
         },
         {
           "tab": "News Financial Table (In Rs '000)",
@@ -4303,70 +4347,70 @@
           "section": "Financial Summary",
           "particulars": "Retained Earnings",
           "rawValue": "384,296.00*",
-          "numericValue": 384296
+          "numericValue": 384296000
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Reserves",
           "rawValue": "1,766,008.38*",
-          "numericValue": 1766008.38
+          "numericValue": 1766008380
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Deposits",
           "rawValue": "65,945,662.00*",
-          "numericValue": 65945662
+          "numericValue": 65945662000
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Loans & Advances",
           "rawValue": "52,170,668.58*",
-          "numericValue": 52170668.58
+          "numericValue": 52170668580
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Net Interest Income",
           "rawValue": "511,388.33",
-          "numericValue": 511388.33
+          "numericValue": 511388330
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Personnel Expenses",
           "rawValue": "162,363.30",
-          "numericValue": 162363.3
+          "numericValue": 162363300
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Impairment Charges/(Reversal) for loans and advances",
           "rawValue": "43,905.98",
-          "numericValue": 43905.98
+          "numericValue": 43905980
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Operating Profit",
           "rawValue": "293,810.62",
-          "numericValue": 293810.62
+          "numericValue": 293810620
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Net Profit",
           "rawValue": "191,654.46",
-          "numericValue": 191654.46
+          "numericValue": 191654460
         },
         {
           "tab": "News Financial Table (In Rs '000)",
           "section": "Financial Summary",
           "particulars": "Distributable Profit/ (Loss) after P/L Appropriation and Regulatory Adjustments",
           "rawValue": "442,965.92",
-          "numericValue": 442965.92
+          "numericValue": 442965920
         },
         {
           "tab": "News Financial Table (In Rs '000)",

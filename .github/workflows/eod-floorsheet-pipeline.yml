@@ -2,10 +2,14 @@ name: Daily NEPSE EOD Closing & Floor Sheet Pipeline (3:30 PM NPT)
 
 on:
   schedule:
-    # 3:30 PM Nepal Time (Asia/Kathmandu, UTC+05:45) = 09:45 UTC
-    # Runs Sunday–Friday (NEPSE standard Sun–Thu + special Friday sessions);
-    # Saturday & market holidays are skipped cleanly by the collector script.
-    - cron: '45 9 * * 0-5'
+    # Off-peak minutes (avoiding :00, :15, :30, :45 GitHub cron spikes):
+    # - 09:43 UTC = 15:28 NPT (primary EOD + floor sheet pull w/ retry polling)
+    # - 10:17 UTC = 16:02 NPT (idempotent catchup if primary cron was delayed/dropped)
+    # - 11:41 UTC = 17:26 NPT (late evening catchup; skips cleanly if already saved)
+    # Runs Sunday–Friday; Saturday & market holidays are skipped cleanly by the collector.
+    - cron: '43 9 * * 0-5'
+    - cron: '17 10 * * 0-5'
+    - cron: '41 11 * * 0-5'
   workflow_dispatch:
     inputs:
       max_wait_minutes:

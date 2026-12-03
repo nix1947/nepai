@@ -1,5 +1,20 @@
 [
   {
+    "id": "1796300870680-y83dd",
+    "timestamp": "2026-12-03T12:27:50.680Z",
+    "targetDate": "2026-12-03",
+    "businessDate": "2026-12-03",
+    "status": "success",
+    "source": "nepse_official",
+    "contractsSaved": 35886,
+    "todayPriceRowsSaved": 352,
+    "completenessRatio": 1,
+    "attempts": 1,
+    "durationMs": 14396,
+    "message": "Collected 35,886 floor sheet contracts (Rs 434.64 Cr) and 352 price rows for 2026-12-03.",
+    "warnings": []
+  },
+  {
     "id": "1796229940090-ibe7z",
     "timestamp": "2026-12-02T16:45:40.090Z",
     "targetDate": "2026-12-02",

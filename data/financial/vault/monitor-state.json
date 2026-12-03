@@ -2671,7 +2671,7 @@
     },
     "NIFRAGED": {
       "symbol": "NIFRAGED",
-      "companyName": "6% Nifra Harit Urja Debenture 2088/89",
+      "companyName": "Nifra Green Energy Debenture 6% - 2088/89",
       "sector": "Hydropower",
       "sectorGroup": "Hydropower",
       "status": "Pending",
@@ -5099,6 +5099,25 @@
       "symbol": "SADBLP",
       "companyName": "Shangrila Development Bank Limited Promoter Share",
       "sector": "Development Banks",
+      "sectorGroup": "Banking",
+      "status": "Pending",
+      "latestFiscalYear": null,
+      "latestQuarter": null,
+      "latestPublicationDate": null,
+      "lastAttemptAt": null,
+      "lastSuccessAt": null,
+      "nextRetryAt": null,
+      "retryCount": 0,
+      "lastError": null,
+      "validationStatus": "Incomplete",
+      "dataQualityFlags": [
+        "incomplete"
+      ]
+    },
+    "KBLPO": {
+      "symbol": "KBLPO",
+      "companyName": "Kumari Bank Limited Promotor Share",
+      "sector": "Commercial Banks",
       "sectorGroup": "Banking",
       "status": "Pending",
       "latestFiscalYear": null,

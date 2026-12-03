@@ -1,6 +1,1401 @@
 {
-  "lastUpdatedAt": "2026-12-03T09:03:29.441Z",
+  "lastUpdatedAt": "2026-12-03T12:29:03.025Z",
   "observations": [
+    {
+      "id": "2026-12-03::MBJC",
+      "date": "2026-12-03",
+      "symbol": "MBJC",
+      "sector": "Trading & Others",
+      "archetype": "Volume-Dryup Confirmed Breakout",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 339,
+      "oqs": 75.9,
+      "cai": 74.5,
+      "cdi": 20.9,
+      "brs": 76.1,
+      "dps": 16.3,
+      "bnf": 44.01,
+      "signalIssued": "BUY",
+      "features": [
+        0.4401,
+        0.745,
+        0.6939,
+        -0.11200000000000003,
+        0.9096385542168675,
+        0.641623488773748,
+        0.2665916786518957,
+        0.6880000000000002,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::NIMB",
+      "date": "2026-12-03",
+      "symbol": "NIMB",
+      "sector": "Commercial Banks",
+      "archetype": "Volume-Dryup Confirmed Breakout",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 214,
+      "oqs": 74.6,
+      "cai": 73.7,
+      "cdi": 21.7,
+      "brs": 82.3,
+      "dps": 39.7,
+      "bnf": 31.94,
+      "signalIssued": "BUY",
+      "features": [
+        0.3194,
+        0.737,
+        0.6243,
+        -0.07400000000000005,
+        0.8666666666666667,
+        0.7512437810945274,
+        0.3905153133061884,
+        0.7040000000000001,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::MMKJL",
+      "date": "2026-12-03",
+      "symbol": "MMKJL",
+      "sector": "Hydropower",
+      "archetype": "Volume-Dryup Confirmed Breakout",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 401,
+      "oqs": 73.6,
+      "cai": 68.7,
+      "cdi": 21.6,
+      "brs": 71.8,
+      "dps": 20.9,
+      "bnf": 13.11,
+      "signalIssued": "BUY",
+      "features": [
+        0.1311,
+        0.687,
+        0.5638000000000001,
+        0.025999999999999943,
+        0.662162162162162,
+        0.6017222820236816,
+        0.4552122701099179,
+        0.568,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::GBIME",
+      "date": "2026-12-03",
+      "symbol": "GBIME",
+      "sector": "Commercial Banks",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 288.3,
+      "oqs": 73.1,
+      "cai": 73.8,
+      "cdi": 21.6,
+      "brs": 65.4,
+      "dps": 35.3,
+      "bnf": 45.05,
+      "signalIssued": "BUY",
+      "features": [
+        0.45049999999999996,
+        0.738,
+        0.6731999999999999,
+        -0.024000000000000056,
+        0.9075000000000003,
+        0.47089947089947093,
+        0.26029781712441546,
+        0.9540000000000001,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::PHCL",
+      "date": "2026-12-03",
+      "symbol": "PHCL",
+      "sector": "Hydropower",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 384,
+      "oqs": 72.4,
+      "cai": 73.3,
+      "cdi": 22.1,
+      "brs": 63.4,
+      "dps": 23.6,
+      "bnf": 37.4,
+      "signalIssued": "BUY",
+      "features": [
+        0.374,
+        0.733,
+        0.629,
+        -0.516,
+        0.8571428571428571,
+        0.5977011494252873,
+        0.1859391284070979,
+        0.9880000000000001,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::GBBL",
+      "date": "2026-12-03",
+      "symbol": "GBBL",
+      "sector": "Development Banks",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 418,
+      "oqs": 71.8,
+      "cai": 68.3,
+      "cdi": 22,
+      "brs": 67.3,
+      "dps": 17.3,
+      "bnf": 52.27,
+      "signalIssued": "BUY",
+      "features": [
+        0.5227,
+        0.6829999999999999,
+        0.8176000000000001,
+        0.8240000000000001,
+        0.5815899581589954,
+        0.8028540790233443,
+        0.13219153457951713,
+        0.5920000000000001,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::SINDU",
+      "date": "2026-12-03",
+      "symbol": "SINDU",
+      "sector": "Development Banks",
+      "archetype": "Volume-Dryup Confirmed Breakout",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 440,
+      "oqs": 71.7,
+      "cai": 60.8,
+      "cdi": 22.9,
+      "brs": 73.6,
+      "dps": 23.2,
+      "bnf": 18.7,
+      "signalIssued": "BUY",
+      "features": [
+        0.187,
+        0.608,
+        0.6113000000000001,
+        -0.25599999999999995,
+        0.9328859060402684,
+        0.32973459289248763,
+        0.5756439486742403,
+        0.6759999999999999,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::SOHL",
+      "date": "2026-12-03",
+      "symbol": "SOHL",
+      "sector": "Hydropower",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 625,
+      "oqs": 70.9,
+      "cai": 73.9,
+      "cdi": 21.5,
+      "brs": 52.3,
+      "dps": 17.9,
+      "bnf": 44.29,
+      "signalIssued": "BUY",
+      "features": [
+        0.4429,
+        0.7390000000000001,
+        0.6931999999999999,
+        0.06,
+        0.1935483870967742,
+        0.4892915980230643,
+        0.17142200724512466,
+        0.3559999999999999,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::API",
+      "date": "2026-12-03",
+      "symbol": "API",
+      "sector": "Hydropower",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 318.9,
+      "oqs": 70.2,
+      "cai": 74.7,
+      "cdi": 20.7,
+      "brs": 53.3,
+      "dps": 20.5,
+      "bnf": 46.52,
+      "signalIssued": "BUY",
+      "features": [
+        0.46520000000000006,
+        0.747,
+        0.6776000000000001,
+        -0.32,
+        0.07988980716253379,
+        0.6170886075949367,
+        0.15583814472745414,
+        0,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::SGHC",
+      "date": "2026-12-03",
+      "symbol": "SGHC",
+      "sector": "Hydropower",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 363,
+      "oqs": 70.1,
+      "cai": 72.9,
+      "cdi": 22.5,
+      "brs": 59.4,
+      "dps": 24.9,
+      "bnf": 30.93,
+      "signalIssued": "BUY",
+      "features": [
+        0.3093,
+        0.7290000000000001,
+        0.6086,
+        -0.055999999999999946,
+        0.7125,
+        0.1285403050108932,
+        0.11216816796861878,
+        0.7340000000000001,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::MBL",
+      "date": "2026-12-03",
+      "symbol": "MBL",
+      "sector": "Commercial Banks",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 279.5,
+      "oqs": 69.9,
+      "cai": 71.4,
+      "cdi": 22.2,
+      "brs": 60.2,
+      "dps": 28.4,
+      "bnf": 37.64,
+      "signalIssued": "BUY",
+      "features": [
+        0.3764,
+        0.7140000000000001,
+        0.7143999999999999,
+        0.4519999999999999,
+        0.6378737541528242,
+        0.6145473171981052,
+        0.1744266713572872,
+        0.8880000000000001,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::CZBIL",
+      "date": "2026-12-03",
+      "symbol": "CZBIL",
+      "sector": "Commercial Banks",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 228.3,
+      "oqs": 69.7,
+      "cai": 73,
+      "cdi": 22.4,
+      "brs": 61.9,
+      "dps": 37.5,
+      "bnf": 38.57,
+      "signalIssued": "BUY",
+      "features": [
+        0.3857,
+        0.73,
+        0.6892,
+        0.38,
+        0.6928327645051195,
+        0.5304487179487178,
+        0.2026276052528282,
+        0.7680000000000001,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::KBL",
+      "date": "2026-12-03",
+      "symbol": "KBL",
+      "sector": "Commercial Banks",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 239.7,
+      "oqs": 69.4,
+      "cai": 72.6,
+      "cdi": 22.8,
+      "brs": 66.5,
+      "dps": 39.2,
+      "bnf": 29.39,
+      "signalIssued": "BUY",
+      "features": [
+        0.2939,
+        0.726,
+        0.6626000000000001,
+        0.06400000000000006,
+        0.6885964912280693,
+        0.6607142857142856,
+        0.2057947809873286,
+        0.7659999999999999,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::UMHL",
+      "date": "2026-12-03",
+      "symbol": "UMHL",
+      "sector": "Hydropower",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 516.9,
+      "oqs": 69.2,
+      "cai": 72.6,
+      "cdi": 14.4,
+      "brs": 49.4,
+      "dps": 17.6,
+      "bnf": 31.05,
+      "signalIssued": "BUY",
+      "features": [
+        0.3105,
+        0.726,
+        0.629,
+        -0.18,
+        0.15107102593010113,
+        0.41277722608407785,
+        0.22918480021835302,
+        0,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::STC",
+      "date": "2026-12-03",
+      "symbol": "STC",
+      "sector": "Trading & Others",
+      "archetype": "Passive Supply Absorption",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 5848,
+      "oqs": 68.9,
+      "cai": 63.1,
+      "cdi": 12.2,
+      "brs": 56.5,
+      "dps": 15.5,
+      "bnf": 44.72,
+      "signalIssued": "BUY",
+      "features": [
+        0.4472,
+        0.631,
+        0.675,
+        -0.31599999999999995,
+        0.5588633288227334,
+        0.5467647960748236,
+        0.16368128272534477,
+        0.726,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::TRH",
+      "date": "2026-12-03",
+      "symbol": "TRH",
+      "sector": "Hotels & Tourism",
+      "archetype": "Volume-Dryup Confirmed Breakout",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 851.9,
+      "oqs": 68.5,
+      "cai": 65.4,
+      "cdi": 6.6,
+      "brs": 74.3,
+      "dps": 23,
+      "bnf": 12.5,
+      "signalIssued": "BUY",
+      "features": [
+        0.125,
+        0.654,
+        0.5047,
+        -0.36,
+        0.7360655737704914,
+        0.7480380008261049,
+        0.31889802401392686,
+        0.59,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::RIDI",
+      "date": "2026-12-03",
+      "symbol": "RIDI",
+      "sector": "Hydropower",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 326,
+      "oqs": 68.2,
+      "cai": 72.5,
+      "cdi": 22.9,
+      "brs": 51.7,
+      "dps": 19.1,
+      "bnf": 29.71,
+      "signalIssued": "BUY",
+      "features": [
+        0.29710000000000003,
+        0.725,
+        0.7372,
+        0.19200000000000003,
+        0.30795847750864996,
+        0.6962051928939348,
+        0.12178360836213188,
+        0.23799999999999996,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::MHNL",
+      "date": "2026-12-03",
+      "symbol": "MHNL",
+      "sector": "Hydropower",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 278.2,
+      "oqs": 68.1,
+      "cai": 73,
+      "cdi": 17.3,
+      "brs": 56.2,
+      "dps": 21.7,
+      "bnf": 15.5,
+      "signalIssued": "BUY",
+      "features": [
+        0.155,
+        0.73,
+        0.6197,
+        -0.10599999999999994,
+        0.4918918918918916,
+        0.5256410256410257,
+        0.15941549126909435,
+        0.616,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::RADHI",
+      "date": "2026-12-03",
+      "symbol": "RADHI",
+      "sector": "Trading & Others",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 673,
+      "oqs": 68,
+      "cai": 72.2,
+      "cdi": 23.2,
+      "brs": 55.2,
+      "dps": 36.5,
+      "bnf": 10.86,
+      "signalIssued": "BUY",
+      "features": [
+        0.10859999999999999,
+        0.722,
+        0.5207,
+        -0.36200000000000004,
+        0.0673076923076923,
+        0.47947947947947944,
+        0.3001192142876804,
+        0,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::MANDU",
+      "date": "2026-12-03",
+      "symbol": "MANDU",
+      "sector": "Hydropower",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 850,
+      "oqs": 64.8,
+      "cai": 65,
+      "cdi": 20.2,
+      "brs": 56.3,
+      "dps": 23.2,
+      "bnf": 19.63,
+      "signalIssued": "BUY",
+      "features": [
+        0.1963,
+        0.65,
+        0.5979,
+        -0.09799999999999998,
+        0.5102040816326531,
+        0.5916666666666667,
+        0.10161243274043787,
+        0.576,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::SNLI",
+      "date": "2026-12-03",
+      "symbol": "SNLI",
+      "sector": "Life Insurance",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 415,
+      "oqs": 64.7,
+      "cai": 60.2,
+      "cdi": 21.7,
+      "brs": 61,
+      "dps": 22.4,
+      "bnf": 10.43,
+      "signalIssued": "BUY",
+      "features": [
+        0.1043,
+        0.602,
+        0.6077,
+        -0.07599999999999994,
+        0.3939393939393939,
+        0.7263681592039801,
+        0.2308643379940809,
+        0.368,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::HPPL",
+      "date": "2026-12-03",
+      "symbol": "HPPL",
+      "sector": "Hydropower",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 418.5,
+      "oqs": 64.5,
+      "cai": 50.1,
+      "cdi": 22.6,
+      "brs": 61,
+      "dps": 27.2,
+      "bnf": 44.13,
+      "signalIssued": "BUY",
+      "features": [
+        0.4413,
+        0.501,
+        0.6879000000000001,
+        0.53,
+        0.3119266055045869,
+        0.7330394317903504,
+        0.26095334689004357,
+        0.51,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::SPC",
+      "date": "2026-12-03",
+      "symbol": "SPC",
+      "sector": "Hydropower",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 424.9,
+      "oqs": 64.2,
+      "cai": 62.2,
+      "cdi": 9.8,
+      "brs": 60.9,
+      "dps": 15.1,
+      "bnf": 35.21,
+      "signalIssued": "BUY",
+      "features": [
+        0.3521,
+        0.622,
+        0.6592,
+        -0.31200000000000006,
+        0.752631578947368,
+        0.5026178010471205,
+        0.09979390273939978,
+        0.72,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::NABIL",
+      "date": "2026-12-03",
+      "symbol": "NABIL",
+      "sector": "Commercial Banks",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 556.5,
+      "oqs": 64,
+      "cai": 48.9,
+      "cdi": 38.8,
+      "brs": 55.1,
+      "dps": 21.1,
+      "bnf": 57.44,
+      "signalIssued": "BUY",
+      "features": [
+        0.5744,
+        0.489,
+        0.7517,
+        0.51,
+        0.7,
+        0.646074646074646,
+        0.17019822066785517,
+        0.8019999999999999,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::RBCL",
+      "date": "2026-12-03",
+      "symbol": "RBCL",
+      "sector": "Non-Life Insurance",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 14000,
+      "oqs": 63.9,
+      "cai": 62.4,
+      "cdi": 12.9,
+      "brs": 66.2,
+      "dps": 21.4,
+      "bnf": 18.95,
+      "signalIssued": "WATCH",
+      "features": [
+        0.1895,
+        0.624,
+        0.6676000000000001,
+        -0.06799999999999998,
+        0.6239659062421656,
+        0.8030444421402934,
+        0.26054680303129907,
+        0.25,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::SMH",
+      "date": "2026-12-03",
+      "symbol": "SMH",
+      "sector": "Hydropower",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 588.2,
+      "oqs": 63.8,
+      "cai": 47.1,
+      "cdi": 40.6,
+      "brs": 62.2,
+      "dps": 26.9,
+      "bnf": 19.43,
+      "signalIssued": "WATCH",
+      "features": [
+        0.1943,
+        0.47100000000000003,
+        0.6502,
+        0.14599999999999994,
+        0.8115384615384624,
+        0.6825396825396826,
+        0.09981527818896724,
+        0.672,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::NTC",
+      "date": "2026-12-03",
+      "symbol": "NTC",
+      "sector": "Trading & Others",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 938,
+      "oqs": 63.7,
+      "cai": 47.7,
+      "cdi": 40,
+      "brs": 66,
+      "dps": 27.5,
+      "bnf": 23.87,
+      "signalIssued": "WATCH",
+      "features": [
+        0.23870000000000002,
+        0.47700000000000004,
+        0.5512,
+        0.28400000000000003,
+        0.4339622641509434,
+        0.8069216757741348,
+        0.28037999733347846,
+        0.408,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::MKCL",
+      "date": "2026-12-03",
+      "symbol": "MKCL",
+      "sector": "Trading & Others",
+      "archetype": "Stealth Sideways Accumulation",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 635,
+      "oqs": 62.8,
+      "cai": 68.3,
+      "cdi": 10.3,
+      "brs": 36.3,
+      "dps": 14.8,
+      "bnf": 31.63,
+      "signalIssued": "WATCH",
+      "features": [
+        0.31629999999999997,
+        0.6829999999999999,
+        0.606,
+        -0.2,
+        0.19895287958115182,
+        0,
+        0.2297382722438921,
+        0.003999999999999986,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::SIPD",
+      "date": "2026-12-03",
+      "symbol": "SIPD",
+      "sector": "Hydropower",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 510,
+      "oqs": 62.5,
+      "cai": 44.3,
+      "cdi": 23.3,
+      "brs": 54.9,
+      "dps": 20.4,
+      "bnf": 28.96,
+      "signalIssued": "WATCH",
+      "features": [
+        0.2896,
+        0.44299999999999995,
+        0.5964,
+        0.23799999999999996,
+        0.5463414634146342,
+        0.24743024963289284,
+        0.301333666471418,
+        0.508,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::RFPL",
+      "date": "2026-12-03",
+      "symbol": "RFPL",
+      "sector": "Hydropower",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 394,
+      "oqs": 61.8,
+      "cai": 48.7,
+      "cdi": 24,
+      "brs": 62,
+      "dps": 40.7,
+      "bnf": 12.01,
+      "signalIssued": "WATCH",
+      "features": [
+        0.1201,
+        0.48700000000000004,
+        0.5347,
+        -0.26799999999999996,
+        0.8696629213483144,
+        0.5825124308096444,
+        0.2326171491178498,
+        0.6779999999999999,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::MFIL",
+      "date": "2026-12-03",
+      "symbol": "MFIL",
+      "sector": "Finance",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 674,
+      "oqs": 61.8,
+      "cai": 47,
+      "cdi": 23.9,
+      "brs": 46.4,
+      "dps": 19.7,
+      "bnf": 27.32,
+      "signalIssued": "WATCH",
+      "features": [
+        0.2732,
+        0.47,
+        0.727,
+        0.5919999999999999,
+        0.36170212765957427,
+        0.5871441120239758,
+        0.10448282311991643,
+        0.322,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::CHCL",
+      "date": "2026-12-03",
+      "symbol": "CHCL",
+      "sector": "Hydropower",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 330.5,
+      "oqs": 61.6,
+      "cai": 48.4,
+      "cdi": 22.5,
+      "brs": 47.2,
+      "dps": 19.4,
+      "bnf": 20.46,
+      "signalIssued": "WATCH",
+      "features": [
+        0.2046,
+        0.484,
+        0.6167,
+        -0.11400000000000006,
+        0.3555045871559631,
+        0.5386243386243383,
+        0.19602395654748248,
+        0.06400000000000006,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::NICL",
+      "date": "2026-12-03",
+      "symbol": "NICL",
+      "sector": "Non-Life Insurance",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 421,
+      "oqs": 61.4,
+      "cai": 40,
+      "cdi": 27.6,
+      "brs": 51.9,
+      "dps": 17.8,
+      "bnf": 60.31,
+      "signalIssued": "WATCH",
+      "features": [
+        0.6031,
+        0.4,
+        0.8445,
+        0.6659999999999999,
+        0.21409214092140874,
+        0.7022512708787221,
+        0.268658256448269,
+        0.05,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::BENH",
+      "date": "2026-12-03",
+      "symbol": "BENH",
+      "sector": "Hydropower",
+      "archetype": "Passive Supply Absorption",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 719,
+      "oqs": 61,
+      "cai": 48.2,
+      "cdi": 39.5,
+      "brs": 29.4,
+      "dps": 21,
+      "bnf": 39.64,
+      "signalIssued": "WATCH",
+      "features": [
+        0.39640000000000003,
+        0.48200000000000004,
+        0.6685,
+        -0.02200000000000003,
+        0.4406150583244964,
+        0,
+        0.2040269628276435,
+        0.03399999999999999,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::NIFRA",
+      "date": "2026-12-03",
+      "symbol": "NIFRA",
+      "sector": "Investment",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 242.7,
+      "oqs": 61,
+      "cai": 46.9,
+      "cdi": 39,
+      "brs": 54,
+      "dps": 26.5,
+      "bnf": 36.03,
+      "signalIssued": "WATCH",
+      "features": [
+        0.3603,
+        0.469,
+        0.6944,
+        0.6359999999999999,
+        0.21935483870967595,
+        0.7840924919905279,
+        0.1308409404583399,
+        0.24,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::BHCL",
+      "date": "2026-12-03",
+      "symbol": "BHCL",
+      "sector": "Hydropower",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 540,
+      "oqs": 60.5,
+      "cai": 40.5,
+      "cdi": 19.4,
+      "brs": 60.1,
+      "dps": 26.6,
+      "bnf": -0.92,
+      "signalIssued": "WATCH",
+      "features": [
+        -0.0092,
+        0.405,
+        0.4886,
+        0.20799999999999996,
+        0.43333333333333335,
+        0.6108949416342413,
+        0.4964783276016218,
+        0.31200000000000006,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::RNLI",
+      "date": "2026-12-03",
+      "symbol": "RNLI",
+      "sector": "Life Insurance",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 441.7,
+      "oqs": 60.4,
+      "cai": 46.2,
+      "cdi": 37.9,
+      "brs": 57.8,
+      "dps": 29.3,
+      "bnf": 17.99,
+      "signalIssued": "WATCH",
+      "features": [
+        0.17989999999999998,
+        0.462,
+        0.6385000000000001,
+        -0.33599999999999997,
+        0.18076923076923032,
+        0.8016781083142639,
+        0.22062528417964425,
+        0.29400000000000004,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::CIT",
+      "date": "2026-12-03",
+      "symbol": "CIT",
+      "sector": "Investment",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 1720,
+      "oqs": 60.2,
+      "cai": 40.4,
+      "cdi": 30.5,
+      "brs": 57,
+      "dps": 21.2,
+      "bnf": 64.68,
+      "signalIssued": "WATCH",
+      "features": [
+        0.6468,
+        0.40399999999999997,
+        0.8933,
+        0.26,
+        0.2410810810810806,
+        0.8183817321474152,
+        0.1795684784806947,
+        0.4759999999999999,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::CHL",
+      "date": "2026-12-03",
+      "symbol": "CHL",
+      "sector": "Hydropower",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 252,
+      "oqs": 60.2,
+      "cai": 48.4,
+      "cdi": 17.4,
+      "brs": 47.3,
+      "dps": 16,
+      "bnf": 46.18,
+      "signalIssued": "WATCH",
+      "features": [
+        0.4618,
+        0.484,
+        0.7151000000000001,
+        0.37400000000000005,
+        0.3333333333333333,
+        0.5,
+        0.07893578859503696,
+        0.26400000000000007,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::BHDC",
+      "date": "2026-12-03",
+      "symbol": "BHDC",
+      "sector": "Hydropower",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 435,
+      "oqs": 60.1,
+      "cai": 40.6,
+      "cdi": 15.3,
+      "brs": 56.5,
+      "dps": 17.9,
+      "bnf": 25.97,
+      "signalIssued": "WATCH",
+      "features": [
+        0.2597,
+        0.406,
+        0.6282,
+        0.26,
+        0.6517412935323382,
+        0.6722113502935423,
+        0.19722565100881154,
+        0.47,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::BUNGAL",
+      "date": "2026-12-03",
+      "symbol": "BUNGAL",
+      "sector": "Hydropower",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 476.1,
+      "oqs": 59.6,
+      "cai": 44.7,
+      "cdi": 32.8,
+      "brs": 56.2,
+      "dps": 24.9,
+      "bnf": 21.45,
+      "signalIssued": "WATCH",
+      "features": [
+        0.2145,
+        0.447,
+        0.5902000000000001,
+        0.9740000000000001,
+        0.6078947368421058,
+        0.7203826342899191,
+        0.15385516954708325,
+        0.6240000000000001,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::RURU",
+      "date": "2026-12-03",
+      "symbol": "RURU",
+      "sector": "Trading & Others",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 599.8,
+      "oqs": 59.1,
+      "cai": 45.4,
+      "cdi": 38.7,
+      "brs": 48.4,
+      "dps": 29.1,
+      "bnf": 11.12,
+      "signalIssued": "WATCH",
+      "features": [
+        0.1112,
+        0.45399999999999996,
+        0.6032,
+        0.26799999999999996,
+        0.33513513513513454,
+        0.5710144927536231,
+        0.19209006688882446,
+        0.02,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::ADBL",
+      "date": "2026-12-03",
+      "symbol": "ADBL",
+      "sector": "Commercial Banks",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 362,
+      "oqs": 58.8,
+      "cai": 41.2,
+      "cdi": 23.8,
+      "brs": 64.2,
+      "dps": 43.9,
+      "bnf": 5.51,
+      "signalIssued": "WATCH",
+      "features": [
+        0.055099999999999996,
+        0.41200000000000003,
+        0.5401,
+        -0.09200000000000003,
+        0.9539170506912442,
+        0.5487627365356625,
+        0.5710340936021109,
+        0.9119999999999999,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::ENL",
+      "date": "2026-12-03",
+      "symbol": "ENL",
+      "sector": "Investment",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 469.8,
+      "oqs": 58.6,
+      "cai": 43.5,
+      "cdi": 34,
+      "brs": 46.9,
+      "dps": 24.1,
+      "bnf": 28.88,
+      "signalIssued": "WATCH",
+      "features": [
+        0.2888,
+        0.435,
+        0.7234,
+        0.62,
+        0.2652068126520688,
+        0.7014600130747438,
+        0.16200059836649822,
+        0.23,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
+    {
+      "id": "2026-12-03::ECL",
+      "date": "2026-12-03",
+      "symbol": "ECL",
+      "sector": "Trading & Others",
+      "archetype": "Neutral Consolidation Regime",
+      "featureSource": "floorsheet_exact",
+      "entryPrice": 994.8,
+      "oqs": 38.1,
+      "cai": 28.3,
+      "cdi": 36,
+      "brs": 22.4,
+      "dps": 59.7,
+      "bnf": -69.65,
+      "signalIssued": "HOLD",
+      "features": [
+        -0.6965,
+        0.28300000000000003,
+        0.0909,
+        0.9480000000000001,
+        0.15576923076923066,
+        0,
+        0.13699717507603928,
+        0,
+        0.2640845070422535
+      ],
+      "outcomes": {},
+      "falsePositiveFlag": false,
+      "failureReason": null,
+      "resolvedAtDate": null
+    },
     {
       "id": "2026-12-02::JBBL",
       "date": "2026-12-02",
@@ -27,10 +1422,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.03
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::UMRH",
@@ -58,10 +1455,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.18
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::NMFBS",
@@ -89,10 +1488,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -1.71
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::ECL",
@@ -120,10 +1521,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.48
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::NIMB",
@@ -151,10 +1554,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.94
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::ADBL",
@@ -182,10 +1587,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.36
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::SPDL",
@@ -213,10 +1620,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -1.21
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::NLICL",
@@ -244,10 +1653,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.02
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::NUBL",
@@ -275,10 +1686,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.5
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::BARUN",
@@ -306,10 +1719,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.15
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::SARBTM",
@@ -337,10 +1752,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.32
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::GHL",
@@ -368,10 +1785,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -2.32
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::BFC",
@@ -399,10 +1818,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -1.84
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::KBL",
@@ -430,10 +1851,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.54
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::NIL",
@@ -461,10 +1884,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.19
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::API",
@@ -492,10 +1917,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.65
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::NGPL",
@@ -523,10 +1950,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.55
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::SHINE",
@@ -554,10 +1983,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.22
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::SAPDBL",
@@ -585,10 +2016,12 @@
         0.34,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -1.58
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::MANDU",
@@ -616,10 +2049,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::SINDU",
@@ -647,10 +2082,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 7.84
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::MEPDL",
@@ -678,10 +2115,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.88
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::JOSHI",
@@ -709,10 +2148,12 @@
         0.24,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.84
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::UNHPL",
@@ -740,10 +2181,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -2.62
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::MBJC",
@@ -771,10 +2214,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 1.19
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::EBL",
@@ -802,10 +2247,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::EDBL",
@@ -833,10 +2280,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.02
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::HURJA",
@@ -864,10 +2313,12 @@
         0.7219999999999999,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.68
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::MBL",
@@ -895,10 +2346,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.53
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::SNLI",
@@ -926,10 +2379,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.73
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::STC",
@@ -957,10 +2412,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.03
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::CZBIL",
@@ -988,10 +2445,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.79
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::MKCL",
@@ -1019,10 +2478,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 2.42
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::RIDI",
@@ -1050,10 +2511,12 @@
         0.31200000000000006,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.91
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::RADHI",
@@ -1081,10 +2544,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 1.04
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::MHNL",
@@ -1112,10 +2577,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.29
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::RBCL",
@@ -1143,10 +2610,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.71
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::MEN",
@@ -1174,10 +2643,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -1.2
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::MMKJL",
@@ -1205,10 +2676,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.99
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::SAGAR",
@@ -1236,10 +2709,12 @@
         0.09599999999999995,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 1.62
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::PCBL",
@@ -1267,10 +2742,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -1.34
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::PPL",
@@ -1298,10 +2775,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.75
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::MKHC",
@@ -1329,10 +2808,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -1.06
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::UPPER",
@@ -1360,10 +2841,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": -0.16
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::HIDCL",
@@ -1391,10 +2874,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.28
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::GUFL",
@@ -1422,10 +2907,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.47
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::TRH",
@@ -1453,10 +2940,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 1.53
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::SOHL",
@@ -1484,10 +2973,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::OHL",
@@ -1515,10 +3006,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 0.32
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-12-02::SYPNL",
@@ -1546,10 +3039,12 @@
         0.4,
         0.43109540636042404
       ],
-      "outcomes": {},
+      "outcomes": {
+        "1": 2.47
+      },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": null
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-24::SHL",
@@ -2840,11 +4335,12 @@
       "outcomes": {
         "1": -0.3,
         "3": 1.62,
-        "5": 3.22
+        "5": 3.22,
+        "10": 3.78
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-19::RSML",
@@ -2875,11 +4371,12 @@
       "outcomes": {
         "1": 0.92,
         "3": 1.43,
-        "5": 2.22
+        "5": 2.22,
+        "10": 5.88
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-19::SGHC",
@@ -2910,11 +4407,12 @@
       "outcomes": {
         "1": 0.19,
         "3": 3.21,
-        "5": 1.26
+        "5": 1.26,
+        "10": -0.55
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-19::SHL",
@@ -2945,11 +4443,12 @@
       "outcomes": {
         "1": -1.59,
         "3": -0.6,
-        "5": -1.95
+        "5": -1.95,
+        "10": -1.26
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-19::SANIMA",
@@ -2980,11 +4479,12 @@
       "outcomes": {
         "1": 0.4,
         "3": 1.21,
-        "5": 1.01
+        "5": 1.01,
+        "10": 1.63
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-19::SHIVM",
@@ -3015,11 +4515,12 @@
       "outcomes": {
         "1": -1.04,
         "3": -0.7,
-        "5": -0.61
+        "5": -0.61,
+        "10": -1.34
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-19::SAHAS",
@@ -3050,11 +4551,12 @@
       "outcomes": {
         "1": 0.07,
         "3": 0.69,
-        "5": 4.56
+        "5": 4.56,
+        "10": 3.34
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-19::CFCL",
@@ -3085,11 +4587,12 @@
       "outcomes": {
         "1": -0.02,
         "3": -4.92,
-        "5": -4.92
+        "5": -4.92,
+        "10": -5.61
       },
       "falsePositiveFlag": true,
       "failureReason": "WATCH pattern (Neutral Consolidation Regime) dropped -4.92% over next sessions without follow-through.",
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-19::GBIME",
@@ -3120,11 +4623,12 @@
       "outcomes": {
         "1": -0.22,
         "3": 4.35,
-        "5": 2.92
+        "5": 2.92,
+        "10": 6.38
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-19::SHPC",
@@ -3155,11 +4659,12 @@
       "outcomes": {
         "1": 0,
         "3": 0.88,
-        "5": 2.56
+        "5": 2.56,
+        "10": 1.34
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-19::GVL",
@@ -3190,11 +4695,12 @@
       "outcomes": {
         "1": 0.36,
         "3": -2.3,
-        "5": -1.52
+        "5": -1.52,
+        "10": -4.46
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-19::NICA",
@@ -3225,11 +4731,12 @@
       "outcomes": {
         "1": -4.27,
         "3": -7.44,
-        "5": -7.41
+        "5": -7.41,
+        "10": -26.5
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-11-18::RSML",
@@ -7149,11 +8656,12 @@
         "1": -0.81,
         "3": -0.51,
         "5": -3.28,
-        "10": -3.31
+        "10": -3.31,
+        "20": -4.51
       },
       "falsePositiveFlag": true,
       "failureReason": "BUY pattern (Positive Flow Expansion) dropped -3.28% over next sessions without follow-through.",
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-10-29::KBL",
@@ -7185,11 +8693,12 @@
         "1": -1.85,
         "3": -2.38,
         "5": -5.13,
-        "10": -5.59
+        "10": -5.59,
+        "20": -1.56
       },
       "falsePositiveFlag": true,
       "failureReason": "BUY pattern (Positive Flow Expansion) dropped -5.13% over next sessions without follow-through.",
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-10-29::SOHL",
@@ -7221,11 +8730,12 @@
         "1": 1.85,
         "3": -1.08,
         "5": -3.43,
-        "10": -5.06
+        "10": -5.06,
+        "20": -3.85
       },
       "falsePositiveFlag": true,
       "failureReason": "BUY pattern (Positive Flow Expansion) dropped -3.43% over next sessions without follow-through.",
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-10-29::NIMB",
@@ -7257,11 +8767,12 @@
         "1": -0.7,
         "3": 0,
         "5": -2.44,
-        "10": -4.08
+        "10": -4.08,
+        "20": 0.47
       },
       "falsePositiveFlag": true,
       "failureReason": "BUY pattern (Positive Flow Expansion) dropped -2.44% over next sessions without follow-through.",
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-10-29::SHIVM",
@@ -7293,11 +8804,12 @@
         "1": 0.16,
         "3": -1.83,
         "5": -2.86,
-        "10": -4.67
+        "10": -4.67,
+        "20": -5.81
       },
       "falsePositiveFlag": true,
       "failureReason": "BUY pattern (Positive Flow Expansion) dropped -2.86% over next sessions without follow-through.",
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-10-29::SANIMA",
@@ -7329,11 +8841,12 @@
         "1": -1.55,
         "3": -2.63,
         "5": -4.53,
-        "10": -3.89
+        "10": -3.89,
+        "20": -1.79
       },
       "falsePositiveFlag": true,
       "failureReason": "BUY pattern (Positive Flow Expansion) dropped -4.53% over next sessions without follow-through.",
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-10-29::BPCL",
@@ -7365,11 +8878,12 @@
         "1": 2.49,
         "3": 5.9,
         "5": 1.58,
-        "10": 0
+        "10": 0,
+        "20": -3.67
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-10-29::SBL",
@@ -7401,11 +8915,12 @@
         "1": -0.62,
         "3": -2.45,
         "5": -4.26,
-        "10": -4.97
+        "10": -4.97,
+        "20": -2.69
       },
       "falsePositiveFlag": true,
       "failureReason": "BUY pattern (Positive Flow Expansion) dropped -4.26% over next sessions without follow-through.",
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-10-29::TAMOR",
@@ -7437,11 +8952,12 @@
         "1": 0.33,
         "3": 1.33,
         "5": -1.16,
-        "10": -1.68
+        "10": -1.68,
+        "20": -1.38
       },
       "falsePositiveFlag": false,
       "failureReason": null,
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-10-29::GVL",
@@ -7473,11 +8989,12 @@
         "1": 0.03,
         "3": -1.87,
         "5": -4.47,
-        "10": -3.78
+        "10": -3.78,
+        "20": -8.08
       },
       "falsePositiveFlag": true,
       "failureReason": "BUY pattern (Positive Flow Expansion) dropped -4.47% over next sessions without follow-through.",
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-10-29::LSL",
@@ -7509,11 +9026,12 @@
         "1": 0,
         "3": -1.46,
         "5": -4.63,
-        "10": -2.88
+        "10": -2.88,
+        "20": -0.71
       },
       "falsePositiveFlag": true,
       "failureReason": "BUY pattern (Positive Flow Expansion) dropped -4.63% over next sessions without follow-through.",
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-10-29::PHCL",
@@ -7545,11 +9063,12 @@
         "1": 0,
         "3": -0.85,
         "5": -3.02,
-        "10": 1.37
+        "10": 1.37,
+        "20": 5.49
       },
       "falsePositiveFlag": true,
       "failureReason": "BUY pattern (Positive Flow Expansion) dropped -3.02% over next sessions without follow-through.",
-      "resolvedAtDate": "2026-12-02"
+      "resolvedAtDate": "2026-12-03"
     },
     {
       "id": "2026-10-28::LEC",

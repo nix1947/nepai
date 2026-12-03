@@ -24,6 +24,7 @@ export interface PriceRow {
   d180: number | null;
   w52_high: number | null;
   w52_low: number | null;
+  market_cap?: number | null; // Raw NPR (NEPSE official closing market capitalization * 1e6)
 }
 
 export interface DailyAggregate {
@@ -90,6 +91,9 @@ export interface TopTurnoverEnhancedRow extends RangeSummaryRow {
   insight: string;
   sparkline_close: number[];
   sparkline_turnover: number[];
+  market_cap_cr?: number | null;
+  market_cap_tier?: 'Large' | 'Mid' | 'Small' | 'Micro' | null;
+  turnover_to_mcap_pct?: number | null;
 }
 
 export interface TopTurnoverAnalyticsResponse {
@@ -159,7 +163,7 @@ export interface ScannerResultRow {
   market_median_pct?: number;
 }
 
-export type SchedulerSourceMode = 'nepse' | 'sharesansar' | 'github' | 'both';
+export type SchedulerSourceMode = 'sharesansar' | 'github' | 'both';
 
 export interface SchedulerConfig {
   enabled: boolean;
@@ -176,15 +180,12 @@ export interface SchedulerConfig {
   crawlKbDaily: boolean;
   autoCrawlOnSearch: boolean;
   autoPushOnSearchUpdate: boolean;
-  morningIntelEnabled?: boolean;
-  morningIntelTime?: string;
-  morningIntelBatchSize?: number;
 }
 
 export interface SchedulerLogEntry {
   id: string;
   timestamp: string;
-  trigger: 'scheduled' | 'manual' | 'backfill' | 'upload' | 'github' | 'kb' | 'search' | 'morning-intel';
+  trigger: 'scheduled' | 'manual' | 'backfill' | 'upload' | 'github' | 'kb' | 'search';
   status: 'success' | 'skipped' | 'error';
   tradingDate: string | null;
   rowsSaved: number;
@@ -197,13 +198,10 @@ export interface SchedulerStatus {
   isRunning: boolean;
   hasGitHubToken: boolean;
   nextRunIso: string | null;
-  nextMorningIntelIso?: string | null;
   lastRun: SchedulerLogEntry | null;
   history: SchedulerLogEntry[];
   loadedDates: string[];
   lastKbCrawlDate?: string | null;
-  lastMorningIntelDate?: string | null;
-  lastMorningIntelAt?: string | null;
   lastGitHubPushDate?: string | null;
   lastGitHubPushAt?: string | null;
   todaySearchedSymbolsCount?: number;
@@ -232,6 +230,10 @@ export interface MarketPulseRow extends PriceRow {
   vs_d180_pct: number | null;
   turnover_vs_avg_n: number;
   volume_vs_avg_n: number;
+  market_cap_cr?: number | null;
+  market_cap_tier?: 'Large' | 'Mid' | 'Small' | 'Micro' | null;
+  market_cap_source?: 'nepse_official' | 'derived_shares' | null;
+  turnover_to_mcap_pct?: number | null;
 }
 
 export interface SectorPulseMetric {
@@ -290,6 +292,9 @@ export interface MarketPulseSummary {
     hniCount: number;         // 250k - 1M
     institutionalCount: number; // >= 1M
   };
+  totalMarketCapCr?: number | null;
+  marketCapCoverageCount?: number;
+  marketTurnoverVelocityPct?: number | null;
 }
 
 export interface MarketPulseResponse {
@@ -829,6 +834,9 @@ export interface HomepageTopTurnoverRow {
   closePosPct: number;
   vwapPct: number | null;
   avgTradeSize: number;
+  marketCapCr?: number | null;
+  marketCapTier?: 'Large' | 'Mid' | 'Small' | 'Micro' | null;
+  turnoverToMcapPct?: number | null;
 }
 
 export interface HomepageSectorHeatmapRow extends SectorPulseMetric {
@@ -853,6 +861,8 @@ export interface HomepageHeatmapStock {
   turnoverVsPrevPct: number | null;
   closePosPct: number;
   vwapPct: number | null;
+  marketCapCr?: number | null;
+  turnoverToMcapPct?: number | null;
 }
 
 export interface HomepageWowInsight {
@@ -887,6 +897,9 @@ export interface HomepageSmartMoneyFootprint {
     | 'Silent Absorption'
     | 'Institutional Buying'
     | 'Big-Ticket Exit';
+  marketCapCr?: number | null;
+  marketCapTier?: 'Large' | 'Mid' | 'Small' | 'Micro' | null;
+  turnoverToMcapPct?: number | null;
 }
 
 export interface HomepagePulseResponse {
@@ -933,6 +946,8 @@ export interface HomepagePulseResponse {
     ticketDistribution: MarketPulseSummary['ticketDistribution'];
     smartMoneyAccumCount: number;
     smartMoneyExitCount: number;
+    totalMarketCapCr?: number | null;
+    turnoverToMcapPct?: number | null;
   };
   historyStrip: HomepageHistoryPoint[];
   blowoutScripts: HomepageScriptSpotlight[];

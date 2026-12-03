@@ -7,7 +7,9 @@ import {
   BarChart3,
   Bell,
   BookOpen,
+  Brain,
   Briefcase,
+  Building2,
   CalendarClock,
   CandlestickChart,
   ChevronDown,
@@ -27,7 +29,6 @@ import {
   Menu,
   Moon,
   Radar,
-  Radio,
   RefreshCw,
   Scale,
   Search,
@@ -85,15 +86,19 @@ import { SettingsView } from './views/SettingsView';
 import { SignalScorecardView } from './views/SignalScorecardView';
 import { StockExplorerView } from './views/StockExplorerView';
 import { StrategicOutlookView } from './views/StrategicOutlookView';
-import { LiveMarketView } from './views/LiveMarketView';
 import { TodayBriefingView } from './views/TodayBriefingView';
 import { TopTurnoverView } from './views/TopTurnoverView';
 import { TurnoverDirectionView } from './views/TurnoverDirectionView';
 import { ValuationView } from './views/ValuationView';
+import { FloorSheetDashboardView } from './views/FloorSheetDashboardView';
+import { BrokerIntelligenceView } from './views/BrokerIntelligenceView';
+import { StockFloorSheetView } from './views/StockFloorSheetView';
+import { TradingIntelligenceView } from './views/TradingIntelligenceView';
+import { TradeOpportunityRadarView } from './views/TradeOpportunityRadarView';
+import { MarketMemoryView } from './views/MarketMemoryView';
 
 type NavTab =
   | 'today'
-  | 'live-market'
   | 'master-screener'
   | 'portfolio'
   | 'screener'
@@ -102,6 +107,12 @@ type NavTab =
   | 'financials-vault'
   | 'catalyst-calendar'
   | 'valuation'
+  | 'floorsheet-dashboard'
+  | 'broker-intelligence'
+  | 'stock-floorsheet'
+  | 'trading-intelligence'
+  | 'trade-opportunity-radar'
+  | 'market-memory'
   | 'overview'
   | 'pulse'
   | 'turnover'
@@ -121,7 +132,7 @@ type NavTab =
   | 'settings'
   | 'scheduler';
 
-type NavGroupId = 'start' | 'valuation' | 'market' | 'risk' | 'system';
+type NavGroupId = 'start' | 'floorsheet' | 'valuation' | 'market' | 'risk' | 'system';
 
 interface NavGroupConfig {
   id: NavGroupId;
@@ -139,9 +150,20 @@ const NAV_GROUPS: NavGroupConfig[] = [
     label: 'Start & Discovery',
     items: [
       { id: 'today', label: 'Today Briefing', icon: Home },
-      { id: 'live-market', label: 'Live Market Intel', icon: Radio },
       { id: 'master-screener', label: 'Master Screener', icon: SlidersHorizontal },
       { id: 'portfolio', label: 'Portfolio & Trade Desk', icon: Briefcase },
+    ],
+  },
+  {
+    id: 'floorsheet',
+    label: 'Floor Sheet & Brokers',
+    items: [
+      { id: 'floorsheet-dashboard', label: 'Floor Sheet Dashboard', icon: Layers },
+      { id: 'broker-intelligence', label: 'Broker Intelligence', icon: Building2 },
+      { id: 'stock-floorsheet', label: 'Stock Floor Sheet', icon: BarChart3 },
+      { id: 'trading-intelligence', label: 'Trading Intelligence', icon: Crosshair },
+      { id: 'trade-opportunity-radar', label: 'Trade Opportunity Radar', icon: Radar },
+      { id: 'market-memory', label: 'Market Memory & DNA', icon: Brain },
     ],
   },
   {
@@ -204,6 +226,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('today');
   const [expandedGroups, setExpandedGroups] = useState<Record<NavGroupId, boolean>>({
     start: true,
+    floorsheet: true,
     valuation: true,
     market: false,
     risk: false,
@@ -215,6 +238,8 @@ export default function App() {
   const [schedulerStatus, setSchedulerStatus] = useState<SchedulerStatus | null>(null);
   const [equityOnly, setEquityOnly] = useState<boolean>(true);
   const [explorerSymbol, setExplorerSymbol] = useState<string | null>(null);
+  const [floorSheetSymbol, setFloorSheetSymbol] = useState<string | null>(null);
+  const [floorSheetDate, setFloorSheetDate] = useState<string | null>(null);
   const [valuationSymbol, setValuationSymbol] = useState<string | null>(null);
   const [annualReportSymbol, setAnnualReportSymbol] = useState<string | null>(null);
   const [vaultSymbol, setVaultSymbol] = useState<string | null>(null);
@@ -425,6 +450,28 @@ export default function App() {
     navigateTo('analyzer', { explorerSymbol: clean });
   };
 
+  const inspectStockFloorSheet = (symbol: string, date?: string) => {
+    const clean = symbol.toUpperCase();
+    setActiveTicker(clean);
+    setFloorSheetSymbol(clean);
+    if (date) setFloorSheetDate(date);
+    navigateTo('stock-floorsheet');
+  };
+
+  const openBrokersForDate = (date?: string) => {
+    if (date) setFloorSheetDate(date);
+    navigateTo('broker-intelligence');
+  };
+
+  const openMarketMemory = (symbol?: string) => {
+    if (symbol) {
+      const clean = symbol.toUpperCase();
+      setActiveTicker(clean);
+      setFloorSheetSymbol(clean);
+    }
+    navigateTo('market-memory');
+  };
+
   const inspectInValuation = (symbol?: string) => {
     if (symbol) {
       const clean = symbol.toUpperCase();
@@ -523,7 +570,6 @@ export default function App() {
   const currentNav = NAV_ITEMS.find((n) => n.id === activeTab)!;
   const needsMarketData =
     activeTab !== 'today' &&
-    activeTab !== 'live-market' &&
     activeTab !== 'algorithms' &&
     activeTab !== 'scheduler' &&
     activeTab !== 'macro' &&
@@ -535,6 +581,12 @@ export default function App() {
     activeTab !== 'financials-vault' &&
     activeTab !== 'catalyst-calendar' &&
     activeTab !== 'valuation' &&
+    activeTab !== 'floorsheet-dashboard' &&
+    activeTab !== 'broker-intelligence' &&
+    activeTab !== 'stock-floorsheet' &&
+    activeTab !== 'trading-intelligence' &&
+    activeTab !== 'trade-opportunity-radar' &&
+    activeTab !== 'market-memory' &&
     activeTab !== 'settings';
 
   const stock360View: Stock360Tab | null =
@@ -934,16 +986,6 @@ export default function App() {
                   onOpenAnnualReports={inspectInAnnualReports}
                   onOpenWatchlistDrawer={() => setWatchlistOpen(true)}
                   onOpenCompareDrawer={() => setCompareOpen(true)}
-                  onOpenGuide={() => openGuide(0)}
-                />
-              )}
-              {activeTab === 'live-market' && (
-                <LiveMarketView
-                  onInspectSymbol={inspectSymbol}
-                  onOpenValuation={inspectInValuation}
-                  onInspectInScreener={inspectInScreener}
-                  onInspectInAnalyzer={inspectInAnalyzer}
-                  onOpenCompareDrawer={() => setCompareOpen(true)}
                 />
               )}
               {activeTab === 'overview' && (
@@ -1044,6 +1086,50 @@ export default function App() {
                     setValuationSymbol(sym);
                   }}
                   onSelectFundamentalMenu={handleSelectFundamentalMenu}
+                />
+              )}
+              {activeTab === 'floorsheet-dashboard' && (
+                <FloorSheetDashboardView
+                  equityOnly={equityOnly}
+                  onInspectStockFloorSheet={inspectStockFloorSheet}
+                  onOpenBrokers={openBrokersForDate}
+                  onDataCollected={loadMeta}
+                />
+              )}
+              {activeTab === 'broker-intelligence' && (
+                <BrokerIntelligenceView
+                  initialDate={floorSheetDate || undefined}
+                  onInspectStockFloorSheet={inspectStockFloorSheet}
+                />
+              )}
+              {activeTab === 'stock-floorsheet' && (
+                <StockFloorSheetView
+                  initialSymbol={floorSheetSymbol || activeTicker || explorerSymbol}
+                  initialDate={floorSheetDate}
+                  equityOnly={equityOnly}
+                  onInspectPriceChart={inspectSymbol}
+                />
+              )}
+              {activeTab === 'trading-intelligence' && (
+                <TradingIntelligenceView
+                  onInspectStockFloorSheet={inspectStockFloorSheet}
+                  onInspectPriceChart={inspectSymbol}
+                />
+              )}
+              {activeTab === 'trade-opportunity-radar' && (
+                <TradeOpportunityRadarView
+                  equityOnly={equityOnly}
+                  onInspectStockFloorSheet={inspectStockFloorSheet}
+                  onInspectPriceChart={inspectSymbol}
+                  onOpenMarketMemory={openMarketMemory}
+                />
+              )}
+              {activeTab === 'market-memory' && (
+                <MarketMemoryView
+                  allSymbols={allSymbols}
+                  initialSymbol={floorSheetSymbol || activeTicker || explorerSymbol}
+                  onInspectStockFloorSheet={inspectStockFloorSheet}
+                  onInspectPriceChart={inspectSymbol}
                 />
               )}
               {activeTab === 'pulse' && (

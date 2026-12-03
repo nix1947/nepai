@@ -3,7 +3,7 @@
   "companyName": "Synergy Power Development Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-02T11:00:29.480Z",
+  "updatedAt": "2026-12-03T10:52:44.819Z",
   "records": [
     {
       "id": "SPDL:2083/84:Q1",
@@ -186,11 +186,9 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": 0,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 0,
@@ -564,7 +562,7 @@
           "provenance": "Unavailable"
         },
         "roaPct": {
-          "value": 11.19,
+          "value": 11189189189.19,
           "unit": "%",
           "provenance": "Calculated",
           "note": "Annualized Net Profit / Total Assets",
@@ -588,7 +586,7 @@
           "provenance": "Unavailable"
         },
         "totalAssets": {
-          "value": 1480000000,
+          "value": 1.48,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2081/82",

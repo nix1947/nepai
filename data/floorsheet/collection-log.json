@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1796229940090-ibe7z",
+    "timestamp": "2026-12-02T16:45:40.090Z",
+    "targetDate": "2026-12-02",
+    "businessDate": "2026-12-02",
+    "status": "success",
+    "source": "nepse_official",
+    "contractsSaved": 48001,
+    "todayPriceRowsSaved": 366,
+    "completenessRatio": 1,
+    "attempts": 1,
+    "durationMs": 15014,
+    "message": "Collected 48,001 floor sheet contracts (Rs 521.46 Cr) and 366 price rows for 2026-12-02.",
+    "warnings": []
+  },
+  {
+    "id": "1796229478733-vtgq3",
+    "timestamp": "2026-12-02T16:37:58.733Z",
+    "targetDate": "2026-12-02",
+    "businessDate": "2026-12-02",
+    "status": "success",
+    "source": "nepse_official",
+    "contractsSaved": 48001,
+    "todayPriceRowsSaved": 366,
+    "completenessRatio": 1,
+    "attempts": 1,
+    "durationMs": 11785,
+    "message": "Collected 48,001 floor sheet contracts (Rs 521.46 Cr) and 366 price rows for 2026-12-02.",
+    "warnings": []
+  },
+  {
+    "id": "1796228204089-cgivw",
+    "timestamp": "2026-12-02T16:16:44.089Z",
+    "targetDate": "2026-12-02",
+    "businessDate": "2026-12-02",
+    "status": "success",
+    "source": "nepse_official",
+    "contractsSaved": 48001,
+    "todayPriceRowsSaved": 366,
+    "completenessRatio": 1,
+    "attempts": 1,
+    "durationMs": 11843,
+    "message": "Collected 48,001 floor sheet contracts (Rs 521.46 Cr) and 366 price rows for 2026-12-02.",
+    "warnings": []
+  },
+  {
+    "id": "1796228178941-nky3k",
+    "timestamp": "2026-12-02T16:16:18.941Z",
+    "targetDate": "2026-12-02",
+    "businessDate": null,
+    "status": "timeout",
+    "source": "nepse_official",
+    "contractsSaved": 0,
+    "todayPriceRowsSaved": 0,
+    "completenessRatio": null,
+    "attempts": 1,
+    "durationMs": 636,
+    "message": "NEPSE feed still shows previous business date unknown (waiting for 2026-12-02). Reached max wait (0m).",
+    "warnings": []
+  }
+]

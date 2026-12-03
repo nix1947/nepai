@@ -1528,6 +1528,7 @@ export function evaluateScreenerUniverse(
   const marketDate = dates[dates.length - 1] ?? null;
   const pulse = marketDate ? store.getMarketPulse(marketDate, equityOnly, { nDays: 20 }) : null;
   const pulseMap = new Map((pulse?.rows || []).map((r) => [r.symbol.toUpperCase(), r]));
+  const capLookup = marketDate ? store.getMarketCapLookup(marketDate) : new Map();
 
   // Pull momentum scores from turnoverDirection for last 20 sessions
   const momentumMap = new Map<string, number>();
@@ -1671,6 +1672,7 @@ export function evaluateScreenerUniverse(
       hasDualReports && ledger && annualIdx >= 0
         ? computeGrowthComparisons(ledger.records.slice(annualIdx))
         : null;
+    const fallbackMarketCapNpr = capLookup.get(sym)?.marketCapNpr ?? null;
     const annualValuation =
       hasDualReports && annualRecord && annualGrowth
         ? computeSectorValuation({
@@ -1678,6 +1680,7 @@ export function evaluateScreenerUniverse(
             growth: annualGrowth,
             currentPrice: market.ltp,
             benchmarkFdRatePct,
+            fallbackMarketCapNpr,
           })
         : null;
 
@@ -1696,6 +1699,7 @@ export function evaluateScreenerUniverse(
             growth: interimGrowth,
             currentPrice: market.ltp,
             benchmarkFdRatePct,
+            fallbackMarketCapNpr,
           })
         : null;
 
@@ -1705,6 +1709,7 @@ export function evaluateScreenerUniverse(
           growth,
           currentPrice: market.ltp,
           benchmarkFdRatePct,
+          fallbackMarketCapNpr,
         })
       : null;
 

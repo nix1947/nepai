@@ -10,13 +10,12 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test tests/analyzer.test.ts tests/fundamental.test.ts tests/liveMarket.test.ts"
+    "test": "tsx --test tests/analyzer.test.ts tests/fundamental.test.ts tests/floorsheet.test.ts tests/phase2.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node-cron": "^3.0.11",
-    "@types/pdf-parse": "^1.1.5",
     "@vitejs/plugin-react": "^6.1.1",
     "cheerio": "^1.2.0",
     "dotenv": "^17.2.3",
@@ -25,7 +24,6 @@
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "node-cron": "^4.6.0",
-    "pdf-parse": "^2.4.5",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "vite": "^8.3.0"

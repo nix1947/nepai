@@ -1,16 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Archive,
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   CandlestickChart,
   Check,
   CheckCircle2,
   Compass,
   HelpCircle,
   Home,
-  Landmark,
   Scale,
   Search,
   ShieldAlert,
@@ -118,24 +115,24 @@ const GUIDE_STEPS: GuideStep[] = [
     icon: Scale,
     howTo: [
       {
-        title: 'Check Fair Value, Margin of Safety & Credit Rating Ke',
+        title: 'Check Fair Value & Buy Zone',
         detail:
-          'Pricing & Valuation blends DCF, Graham, DDM, and PB-ROE (70% Annual / 30% Quarterly) and automatically adjusts the Cost of Equity (Ke) hurdle using ICRA, CARE & Infomerics Nepal ratings.',
+          'Pricing & Valuation blends DCF, Graham, DDM, and PB-ROE (weighted 70% Annual / 30% Quarterly) to estimate Margin of Safety and Buy Zone prices.',
       },
       {
-        title: 'Inspect the 9-Investor Dossier & Health Score',
+        title: 'Inspect the 9-Investor Dossier',
         detail:
-          'See how a company scores across Buffet, Graham, Lynch, Piotroski, Greenblatt, and NEPSE-specific capital, CAR, and rating-adjusted financial safety rules.',
+          'See how a company scores across Buffet, Graham, Lynch, Piotroski, Greenblatt, and NEPSE-specific capital & reserve strength rules.',
       },
       {
         title: 'Distill Multi-Year Annual Reports',
         detail:
-          'Compare audited fiscal years side-by-side across Management Quality, Growth, Risks, Weaknesses, Plans, and permanent offline ShareSansar PDF/HTML/TXT archives.',
+          'Compare audited fiscal years side-by-side across Management Quality, Growth, Risks, Weaknesses, Plans, and optional on-demand AI deep dives.',
       },
     ],
     highlights: [
       { label: 'Stock 360° Bar', desc: 'One-click context switcher across 5 single-stock views' },
-      { label: '70/30 + Credit Rating', desc: 'Prioritizes audited annual filings & rating-adjusted Ke hurdle' },
+      { label: '70/30 Basis', desc: 'Prioritizes audited annual filings while factoring latest quarters' },
       { label: 'Historical FY Tabs', desc: 'Track YoY revenue, EPS, net worth & efficiency shifts' },
     ],
     relatedTabs: ['valuation', 'screener', 'annual-reports'],
@@ -255,89 +252,6 @@ const GUIDE_STEPS: GuideStep[] = [
       { label: 'Open Watchlist Drawer', action: 'watchlist' },
     ],
   },
-  {
-    id: 'ratings-archive',
-    stepNum: '07',
-    title: 'Rating Agencies, Permanent Archive & Live Policy',
-    tagline: 'Archive immutable past ShareSansar filings locally; search only present & future decisions',
-    summary:
-      'Separate unchanging historical evidence from live catalysts: store ShareSansar Annual Report PDFs, HTML, and past news permanently on disk, while live search tracks current Rating Agencies, Regulators & Government decisions.',
-    icon: Archive,
-    howTo: [
-      {
-        title: 'Factor ICRA, CARE & Infomerics Ratings into Valuation',
-        detail:
-          'Prime AAA/AA grades lower Cost of Equity (Ke -0.60%) and lift Health & Conviction; sub-investment BB/B or Negative/Watch outlooks raise Ke (+1.0% to +2.25%) and cap Core Allocation.',
-      },
-      {
-        title: 'Archive ShareSansar PDF, HTML & Text Permanently',
-        detail:
-          'Inside Annual Reports, click Scrape & Archive ShareSansar to save PDFs, stripped .txt, and .html under data/knowledge-archive/ with SHA-256 immutability so past filings never re-download.',
-      },
-      {
-        title: 'Refresh Only Present & Future Policy Decisions',
-        detail:
-          'Use Refresh Live Rating, Regulators & Govt Decisions to scan 2025/2026+ NRB, NIA, SEBON, NEPSE, CDSC, and Ministry of Finance directives without wasting searches on old history.',
-      },
-    ],
-    highlights: [
-      { label: 'Rating Hurdle (Ke)', desc: 'Dynamic discount rate & conviction adjustment per grade' },
-      { label: 'Immutable PDF Archive', desc: 'Saved permanently with SHA-256 dedupe & local AI distillation' },
-      { label: 'Live Policy Scope', desc: 'Web search scoped strictly to present & future catalysts' },
-    ],
-    relatedTabs: ['annual-reports', 'valuation', 'hidden-gems'],
-    tryTargets: [
-      { label: 'Open Archive in Annual Reports', tabId: 'annual-reports' },
-      { label: 'Inspect Rating Impact in Valuation', tabId: 'valuation' },
-      { label: 'Open Regulatory KB & Gems', tabId: 'hidden-gems' },
-    ],
-  },
-];
-
-const QUICK_HOW_IT_WORKS_PHASES: Array<{
-  num: string;
-  title: string;
-  summary: string;
-  actionLabel: string;
-  tabId: string;
-  icon: React.ComponentType<{ className?: string }>;
-}> = [
-  {
-    num: 'Phase 1',
-    title: 'Screen & Spot Institutional Flow',
-    summary:
-      'Open Today Briefing or Master Screener to filter 200+ NEPSE equities by turnover surges, 20D/52W breakouts, coming-quarter EPS beats, and Margin of Safety.',
-    actionLabel: 'Master Screener',
-    tabId: 'master-screener',
-    icon: SlidersHorizontal,
-  },
-  {
-    num: 'Phase 2',
-    title: '70/30 Valuation & Rating Agency Hurdle',
-    summary:
-      'Switch to Pricing & Valuation (70% Annual / 30% Quarterly). Composite Fair Value and Conviction automatically factor ICRA, CARE, and Infomerics credit ratings into Ke.',
-    actionLabel: 'Pricing & Valuation',
-    tabId: 'valuation',
-    icon: Landmark,
-  },
-  {
-    num: 'Phase 3',
-    title: 'Permanent Archive vs Live Policy Intel',
-    summary:
-      'Archive unchanging ShareSansar PDFs, HTML & text once in Annual Reports (distilled offline), while live search stays strictly focused on present/upcoming Govt & Regulator decisions.',
-    actionLabel: 'Annual Reports',
-    tabId: 'annual-reports',
-    icon: Archive,
-  },
-  {
-    num: 'Phase 4',
-    title: 'Time Entry with ICT/SMC & Risk Guards',
-    summary:
-      'Use Stock Explorer & Auto Analyzer for zero-look-ahead Order Blocks / FVGs, verify DO NOT BUY & lock-in risks, and set automated Buy-Zone alerts in your Watchlist.',
-    actionLabel: 'Auto Analyzer',
-    tabId: 'analyzer',
-    icon: CandlestickChart,
-  },
 ];
 
 const CORE_EXPLORATION_MODULES: Array<{ id: string; label: string }> = [
@@ -371,7 +285,6 @@ export const OnboardingGuideModal: React.FC<OnboardingGuideModalProps> = ({
   onTryTarget,
 }) => {
   const [stepIdx, setStepIdx] = useState<number>(initialStep);
-  const [guideMode, setGuideMode] = useState<'tour' | 'howto'>('tour');
 
   useEffect(() => {
     if (open) {
@@ -458,37 +371,12 @@ export const OnboardingGuideModal: React.FC<OnboardingGuideModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="inline-flex items-center p-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-              <button
-                type="button"
-                onClick={() => setGuideMode('tour')}
-                className={`px-2.5 py-1 text-[11px] font-medium rounded transition-colors whitespace-nowrap ${
-                  guideMode === 'tour'
-                    ? 'bg-blue-600 text-white'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                Tour ({GUIDE_STEPS.length} Steps)
-              </button>
-              <button
-                type="button"
-                onClick={() => setGuideMode('howto')}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded transition-colors whitespace-nowrap ${
-                  guideMode === 'howto'
-                    ? 'bg-blue-600 text-white'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                }`}
-              >
-                <BookOpen className="w-3 h-3" />
-                <span>60s How It Works</span>
-              </button>
-            </div>
             <button
               type="button"
               onClick={onSkip}
               className="px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
             >
-              Close
+              Skip Tutorial
             </button>
             <button
               type="button"
@@ -501,78 +389,7 @@ export const OnboardingGuideModal: React.FC<OnboardingGuideModalProps> = ({
           </div>
         </div>
 
-        {/* Body: 60-Second Cheat-Sheet OR Left Step Rail + Active Step Stage */}
-        {guideMode === 'howto' ? (
-          <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
-            <div className="space-y-1">
-              <h2
-                id="onboarding-guide-title"
-                className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100"
-              >
-                How NEPSE Workbench Works in 60 Seconds
-              </h2>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-                Follow this 4-step daily &amp; fundamental workflow: rank high-flow opportunities, verify 70% annual / 30% quarterly intrinsic value with ICRA/CARE/Infomerics credit ratings, store historical ShareSansar PDFs permanently offline, and time clean chart entries.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              {QUICK_HOW_IT_WORKS_PHASES.map((phase) => {
-                const PhaseIcon = phase.icon;
-                return (
-                  <div
-                    key={phase.num}
-                    className="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-slate-50/50 dark:bg-slate-950/40 flex flex-col justify-between gap-3"
-                  >
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-blue-600 dark:text-blue-400">
-                          <PhaseIcon className="w-3.5 h-3.5" />
-                          <span>{phase.num}</span>
-                        </span>
-                      </div>
-                      <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                        {phase.title}
-                      </h3>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                        {phase.summary}
-                      </p>
-                    </div>
-                    <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
-                      <button
-                        type="button"
-                        onClick={() => onTryTarget({ label: phase.actionLabel, tabId: phase.tabId }, stepIdx)}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
-                      >
-                        <span>Open {phase.actionLabel}</span>
-                        <ArrowRight className="w-3 h-3" />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="border border-slate-200 dark:border-slate-800 rounded-lg p-4 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div className="space-y-0.5">
-                <div className="font-semibold text-slate-900 dark:text-slate-100">
-                  Keyboard Speed Tip
-                </div>
-                <div className="text-slate-600 dark:text-slate-400">
-                  Press <kbd className="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 font-mono text-[11px]">⌘K</kbd> or <kbd className="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 font-mono text-[11px]">Ctrl+K</kbd> on any screen to jump directly to any NEPSE symbol or view.
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setGuideMode('tour')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap"
-              >
-                <span>Start Step-by-Step Tour</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        ) : (
+        {/* Body: Left Step Rail + Active Step Stage */}
         <div className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-12">
           {/* Left Navigation Rail */}
           <aside className="md:col-span-4 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/30 p-3 sm:p-4">
@@ -728,7 +545,6 @@ export const OnboardingGuideModal: React.FC<OnboardingGuideModalProps> = ({
             )}
           </div>
         </div>
-        )}
 
         {/* Footer Controls */}
         <div className="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">

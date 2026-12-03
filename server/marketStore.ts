@@ -61,7 +61,30 @@ export const CSV_HEADERS = [
   'd180',
   'w52_high',
   'w52_low',
+  'market_cap',
 ] as const;
+
+export type MarketCapTier = 'Large' | 'Mid' | 'Small' | 'Micro';
+
+export function classifyMarketCapTier(capNpr: number | null | undefined): MarketCapTier | null {
+  if (capNpr === null || capNpr === undefined || !Number.isFinite(capNpr) || capNpr <= 0) {
+    return null;
+  }
+  if (capNpr >= 5e10) return 'Large'; // >= Rs 5,000 Cr
+  if (capNpr >= 1e10) return 'Mid';   // >= Rs 1,000 Cr
+  if (capNpr >= 2.5e9) return 'Small'; // >= Rs 250 Cr
+  return 'Micro';
+}
+
+export interface SymbolMarketCapInfo {
+  symbol: string;
+  marketCapNpr: number;
+  marketCapCr: number;
+  tier: MarketCapTier;
+  impliedShares: number | null;
+  source: 'nepse_official' | 'derived_shares';
+  asOfDate: string;
+}
 
 export function isValidDateStr(d: string): boolean {
   if (!DATE_RE.test(d)) return false;
@@ -264,6 +287,7 @@ export class MarketStore {
     const iD180 = idx(['d180', '180 days']);
     const iW52H = idx(['w52_high', '52 weeks high']);
     const iW52L = idx(['w52_low', '52 weeks low']);
+    const iMcap = idx(['market_cap', 'marketcapitalization', 'market cap']);
 
     const rows: PriceRow[] = [];
     const seen = new Set<string>();
@@ -302,6 +326,8 @@ export class MarketStore {
           : vwap !== null && vwap > 0 && close > 0
             ? round2(((close - vwap) / vwap) * 100)
             : null;
+      const rawMcap = iMcap !== -1 ? toNum(f[iMcap]) : null;
+      const marketCap = rawMcap !== null && rawMcap > 0 ? rawMcap : null;
 
       rows.push({
         date: dateStr,
@@ -329,6 +355,7 @@ export class MarketStore {
         d180: toNum(f[iD180]),
         w52_high: toNum(f[iW52H]),
         w52_low: toNum(f[iW52L]),
+        market_cap: marketCap,
       });
     }
     return rows;
@@ -367,6 +394,7 @@ export class MarketStore {
           r.d180,
           r.w52_high,
           r.w52_low,
+          r.market_cap ?? null,
         ]
           .map(escapeCsvField)
           .join(',')
@@ -376,6 +404,124 @@ export class MarketStore {
     this.byDate.set(dateStr, rows.map((r) => ({ ...r, date: dateStr })));
     this.rebuildIndexes();
     return rows.length;
+  }
+
+  public getMarketCapHints(): Map<
+    string,
+    { d120: number | null; d180: number | null; conf: number | null; impliedShares: number | null }
+  > {
+    const hints = new Map<
+      string,
+      { d120: number | null; d180: number | null; conf: number | null; impliedShares: number | null }
+    >();
+    for (const d of this.sortedDates) {
+      const rows = this.byDate.get(d) || [];
+      for (const r of rows) {
+        const prev = hints.get(r.symbol) || { d120: null, d180: null, conf: null, impliedShares: null };
+        const mcap = r.market_cap && r.market_cap > 0 ? r.market_cap : null;
+        const implied = mcap !== null && r.close > 0 ? mcap / r.close : prev.impliedShares;
+        hints.set(r.symbol, {
+          d120: r.d120 ?? prev.d120,
+          d180: r.d180 ?? prev.d180,
+          conf: r.conf ?? prev.conf,
+          impliedShares: implied,
+        });
+      }
+    }
+    return hints;
+  }
+
+  public getMarketCapLookup(asOfDate?: string): Map<string, SymbolMarketCapInfo> {
+    const targetDate =
+      asOfDate && isValidDateStr(asOfDate)
+        ? asOfDate
+        : this.sortedDates[this.sortedDates.length - 1] || '';
+    const map = new Map<string, SymbolMarketCapInfo>();
+    if (!targetDate) return map;
+
+    // 1. Collect latest known official market_cap & impliedShares across dates <= targetDate (or all dates fallback for backfill)
+    const officialShares = new Map<string, { shares: number; capDate: string; capNpr: number }>();
+    for (const d of this.sortedDates) {
+      for (const r of this.byDate.get(d) || []) {
+        if (r.market_cap && r.market_cap > 0 && r.close > 0) {
+          if (d <= targetDate || !officialShares.has(r.symbol)) {
+            officialShares.set(r.symbol, {
+              shares: r.market_cap / r.close,
+              capDate: d,
+              capNpr: r.market_cap,
+            });
+          }
+        }
+      }
+    }
+
+    // Also inspect data/market-cap-latest.json if available for any symbols not yet written in historical CSVs
+    try {
+      const latestSnapPath = path.resolve(this.dataDir, 'market-cap-latest.json');
+      if (fs.existsSync(latestSnapPath)) {
+        const parsed = JSON.parse(fs.readFileSync(latestSnapPath, 'utf-8')) as {
+          date?: string;
+          rows?: Array<{ symbol?: string; marketCapNpr?: number; impliedShares?: number | null; close?: number }>;
+        };
+        if (Array.isArray(parsed.rows)) {
+          for (const item of parsed.rows) {
+            const sym = String(item.symbol || '').trim().toUpperCase();
+            if (!sym || officialShares.has(sym)) continue;
+            const cap = Number(item.marketCapNpr || 0);
+            const imp = item.impliedShares && item.impliedShares > 0
+              ? item.impliedShares
+              : cap > 0 && item.close && item.close > 0
+                ? cap / item.close
+                : 0;
+            if (cap > 0 && imp > 0) {
+              officialShares.set(sym, {
+                shares: imp,
+                capDate: String(parsed.date || targetDate),
+                capNpr: cap,
+              });
+            }
+          }
+        }
+      }
+    } catch {
+      // ignore malformed snapshot
+    }
+
+    const dayRows = this.byDate.get(targetDate) || [];
+    for (const r of dayRows) {
+      if (r.market_cap && r.market_cap > 0) {
+        const tier = classifyMarketCapTier(r.market_cap);
+        if (tier) {
+          map.set(r.symbol, {
+            symbol: r.symbol,
+            marketCapNpr: Math.round(r.market_cap),
+            marketCapCr: round2(r.market_cap / 1e7),
+            tier,
+            impliedShares: r.close > 0 ? r.market_cap / r.close : null,
+            source: 'nepse_official',
+            asOfDate: targetDate,
+          });
+          continue;
+        }
+      }
+      const base = officialShares.get(r.symbol);
+      if (base && r.close > 0 && base.shares > 0) {
+        const derivedCap = Math.round(base.shares * r.close);
+        const tier = classifyMarketCapTier(derivedCap);
+        if (tier) {
+          map.set(r.symbol, {
+            symbol: r.symbol,
+            marketCapNpr: derivedCap,
+            marketCapCr: round2(derivedCap / 1e7),
+            tier,
+            impliedShares: base.shares,
+            source: 'derived_shares',
+            asOfDate: targetDate,
+          });
+        }
+      }
+    }
+    return map;
   }
 
   public hasDate(dateStr: string): boolean {
@@ -583,6 +729,7 @@ export class MarketStore {
     }
 
     const marketTotalTurnover = currentAll.reduce((s, r) => s + r.turnover, 0);
+    const capLookup = this.getMarketCapLookup(end);
 
     const enhancedAll: TopTurnoverEnhancedRow[] = currentAll.map((r) => {
       const fullHist = (this.bySymbol.get(r.symbol) || []).filter((h) => h.date <= end);
@@ -663,6 +810,10 @@ export class MarketStore {
         insight = `Cooling activity: turnover fell to ${turnVsAvgN.toFixed(1)}x its ${cleanN}d average.`;
       }
 
+      const capInfo = capLookup.get(r.symbol);
+      const turnToMcapPct =
+        capInfo && capInfo.marketCapNpr > 0 ? round2((avgDailyTurn / capInfo.marketCapNpr) * 100) : null;
+
       return {
         ...r,
         sector: r.sector || getNepseSector(r.symbol, r.name),
@@ -684,6 +835,9 @@ export class MarketStore {
         insight,
         sparkline_close: sparkSlice.map((s) => s.close),
         sparkline_turnover: sparkSlice.map((s) => s.turnover),
+        market_cap_cr: capInfo?.marketCapCr ?? null,
+        market_cap_tier: capInfo?.tier ?? null,
+        turnover_to_mcap_pct: turnToMcapPct,
       };
     });
 
@@ -1605,6 +1759,9 @@ export class MarketStore {
       }
     >();
 
+    const pulseCapLookup = this.getMarketCapLookup(anchorEnd);
+    let totalMarketCapNpr = 0;
+
     const enriched: MarketPulseRow[] = baseRows.map((r) => {
       const sector = getNepseSector(r.symbol, r.name);
       const avgTradeSize = r.trans > 0 ? round1(r.turnover / r.trans) : 0;
@@ -1671,6 +1828,13 @@ export class MarketStore {
       const dailyTurn = (r.turnover || 0) / windowDays;
       const dailyVol = (r.volume || 0) / windowDays;
 
+      const capInfo = pulseCapLookup.get(r.symbol);
+      if (capInfo) {
+        totalMarketCapNpr += capInfo.marketCapNpr;
+      }
+      const turnToMcapPct =
+        capInfo && capInfo.marketCapNpr > 0 ? round2((dailyTurn / capInfo.marketCapNpr) * 100) : null;
+
       // Sector bucket accumulation
       let sb = sectorBuckets.get(sector);
       if (!sb) {
@@ -1705,6 +1869,11 @@ export class MarketStore {
 
       return {
         ...r,
+        market_cap: capInfo?.marketCapNpr ?? r.market_cap ?? null,
+        market_cap_cr: capInfo?.marketCapCr ?? null,
+        market_cap_tier: capInfo?.tier ?? null,
+        turnover_to_mcap_pct: turnToMcapPct,
+        market_cap_source: capInfo?.source ?? null,
         sector,
         avg_trade_size: avgTradeSize,
         close_pos_pct: closePosPct,
@@ -1770,6 +1939,10 @@ export class MarketStore {
             ? 'Neutral / Selective'
             : 'Risk-Off / Cautious';
 
+    const totalMarketCapCr = totalMarketCapNpr > 0 ? round1(totalMarketCapNpr / 1e7) : null;
+    const marketTurnoverVelocityPct =
+      totalMarketCapNpr > 0 ? round2((dailyMarketTurn / totalMarketCapNpr) * 100) : null;
+
     const summary: MarketPulseSummary = {
       date: anchorEnd,
       startDate: activeDates[0],
@@ -1787,6 +1960,8 @@ export class MarketStore {
       turnoverVsAvgN,
       top5ConcentrationPct,
       top10ConcentrationPct,
+      totalMarketCapCr,
+      marketTurnoverVelocityPct,
       sentimentScore,
       sentimentLabel,
       aboveMa120,
@@ -2567,6 +2742,9 @@ export class MarketStore {
           pocketPivot,
           smartMoneyScore,
           footprintTag,
+          marketCapCr: r.market_cap_cr ?? null,
+          marketCapTier: r.market_cap_tier ?? null,
+          turnoverToMcapPct: r.turnover_to_mcap_pct ?? null,
         });
       }
     }
@@ -2615,6 +2793,9 @@ export class MarketStore {
           closePosPct: r.close_pos_pct,
           vwapPct: r.vwap_pct,
           avgTradeSize: r.avg_trade_size,
+          marketCapCr: r.market_cap_cr ?? null,
+          marketCapTier: r.market_cap_tier ?? null,
+          turnoverToMcapPct: r.turnover_to_mcap_pct ?? null,
         };
       });
 
@@ -2672,6 +2853,9 @@ export class MarketStore {
           turnoverVsPrevPct: pctChange(r.turnover, prev?.turnover ?? null),
           closePosPct: r.close_pos_pct,
           vwapPct: r.vwap_pct,
+          marketCapCr: r.market_cap_cr ?? null,
+          marketCapTier: r.market_cap_tier ?? null,
+          turnoverToMcapPct: r.turnover_to_mcap_pct ?? null,
         };
       });
 
@@ -2782,6 +2966,8 @@ export class MarketStore {
         ticketDistribution: pulse.summary.ticketDistribution,
         smartMoneyAccumCount,
         smartMoneyExitCount,
+        totalMarketCapCr: pulse.summary.totalMarketCapCr ?? null,
+        turnoverToMcapPct: pulse.summary.marketTurnoverVelocityPct ?? null,
       },
       historyStrip,
       blowoutScripts,

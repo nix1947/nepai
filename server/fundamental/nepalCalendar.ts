@@ -25,12 +25,6 @@ export function normalizeFiscalYear(raw: string): string {
     const y2Str = String(y2).padStart(2, '0');
     return `${y1}/${y2Str}`;
   }
-  const shortPair = raw.match(/(?:^|[^0-9])([6-9]\d)\s*[-/]\s*([6-9]\d)(?:[^0-9]|$)/);
-  if (shortPair) {
-    const y1 = 2000 + Number(shortPair[1]);
-    const y2Str = String(Number(shortPair[2])).padStart(2, '0');
-    return `${y1}/${y2Str}`;
-  }
   const single = raw.match(/(20\d{2})/);
   if (single) {
     const y1 = Number(single[1]);

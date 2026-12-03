@@ -523,6 +523,9 @@ export const HomepageMarketCommand: React.FC<HomepageMarketCommandProps> = ({
                     </div>
                     <div className="text-[10px] text-slate-500 dark:text-slate-400">
                       {r.marketSharePct.toFixed(1)}% mkt · {fmtVol(r.volume)}
+                      {r.turnoverToMcapPct !== null && r.turnoverToMcapPct !== undefined
+                        ? ` · ${r.turnoverToMcapPct.toFixed(2)}% cap`
+                        : ''}
                     </div>
                   </td>
                   <td className="px-2.5 py-2 text-right font-mono tabular-nums whitespace-nowrap">
@@ -612,6 +615,14 @@ export const HomepageMarketCommand: React.FC<HomepageMarketCommandProps> = ({
             <div className="font-mono text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
               {fmtCr(summary.todayTurnover, 2)}
             </div>
+            {summary.totalMarketCapCr && (
+              <div className="text-[10px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                MCap Rs {Math.round(summary.totalMarketCapCr).toLocaleString()} Cr
+                {summary.turnoverToMcapPct !== null && summary.turnoverToMcapPct !== undefined
+                  ? ` · ${summary.turnoverToMcapPct.toFixed(2)}% turned`
+                  : ''}
+              </div>
+            )}
             <div className="grid grid-cols-3 gap-2 pt-1.5 border-t border-slate-100 dark:border-slate-800 text-[11px] font-mono tabular-nums">
               <div>
                 <div className="text-[10px] text-slate-400">Prev Day</div>
@@ -951,8 +962,9 @@ export const HomepageMarketCommand: React.FC<HomepageMarketCommandProps> = ({
                               {f.footprintTag}
                             </span>
                           </div>
-                          <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate max-w-[190px]">
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate max-w-[215px]">
                             {f.sector} · Score {f.smartMoneyScore.toFixed(0)}/100
+                            {f.marketCapCr ? ` · Cap Rs ${Math.round(f.marketCapCr).toLocaleString()} Cr` : ''}
                           </div>
                         </td>
                         <td className="px-2.5 py-2 text-right font-mono tabular-nums whitespace-nowrap">
@@ -1411,6 +1423,14 @@ export const HomepageMarketCommand: React.FC<HomepageMarketCommandProps> = ({
                           </span>
                           <span>Vol {hoveredStock.volumeMultN.toFixed(1)}x</span>
                           <span>vs Prev {fmtPct(hoveredStock.turnoverVsPrevPct, 0)}</span>
+                          {hoveredStock.marketCapCr && (
+                            <span>
+                              MCap Rs {Math.round(hoveredStock.marketCapCr).toLocaleString()} Cr
+                              {hoveredStock.turnoverToMcapPct !== null && hoveredStock.turnoverToMcapPct !== undefined
+                                ? ` (${hoveredStock.turnoverToMcapPct.toFixed(2)}%)`
+                                : ''}
+                            </span>
+                          )}
                         </div>
                       </>
                     ) : (

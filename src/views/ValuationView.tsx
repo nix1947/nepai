@@ -11,9 +11,7 @@ import {
   Crosshair,
   ExternalLink,
   FileSearch,
-  Landmark,
   Layers,
-  Radio,
   RefreshCw,
   RotateCcw,
   Scale,
@@ -26,7 +24,6 @@ import {
 import type {
   AnnualReportAiDeepDive,
   CompanyValuationDossierResponse,
-  LivePolicyIntelResponse,
   ValuationUniverseCandidate,
   ValuationUniverseResponse,
 } from '../types/fundamental';
@@ -124,11 +121,6 @@ export const ValuationView: React.FC<ValuationViewProps> = ({
   const [deepDiving, setDeepDiving] = useState<boolean>(false);
   const [deepDiveError, setDeepDiveError] = useState<string | null>(null);
 
-  // Live Credit Rating, Regulatory & Government Policy Intelligence
-  const [liveIntel, setLiveIntel] = useState<LivePolicyIntelResponse | null>(null);
-  const [refreshingPolicy, setRefreshingPolicy] = useState<boolean>(false);
-  const [policyNotice, setPolicyNotice] = useState<string | null>(null);
-
   useEffect(() => {
     if (initialSymbol) {
       setSelectedSymbol(initialSymbol.toUpperCase());
@@ -168,31 +160,20 @@ export const ValuationView: React.FC<ValuationViewProps> = ({
       setLoadingDossier(true);
       setDeepDiveError(null);
       try {
-        const [res, intelRes] = await Promise.all([
-          fetch(
-            `/api/valuation/company/${encodeURIComponent(sym)}?equityOnly=${equityOnly}&annualWeightPct=${annualWeightPct}`
-          ),
-          fetch(`/api/knowledge-archive/live-intel?symbol=${encodeURIComponent(sym)}`).catch(
-            () => null
-          ),
-        ]);
+        const res = await fetch(
+          `/api/valuation/company/${encodeURIComponent(sym)}?equityOnly=${equityOnly}&annualWeightPct=${annualWeightPct}`
+        );
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         const d = data as CompanyValuationDossierResponse;
         setDossier(d);
         setSimPrice(Math.round(d.summary.market.ltp ?? d.compositeFairValue ?? 400));
-        setSimKe(d.creditRatingImpact?.adjustedKePct ?? 12.0);
+        setSimKe(12.0);
         const rawG =
           d.summary.keyMetrics.epsCagr3yPct ??
           d.summary.keyMetrics.epsYoyPct ??
           (d.summary.keyMetrics.roePct ? Math.round(d.summary.keyMetrics.roePct * 0.48) : 8);
         setSimGrowth(Math.max(2, Math.min(20, Math.round(rawG))));
-        if (intelRes && intelRes.ok) {
-          const parsedIntel = (await intelRes.json()) as LivePolicyIntelResponse;
-          setLiveIntel(parsedIntel);
-        } else {
-          setLiveIntel(null);
-        }
       } catch (err) {
         setError(err instanceof Error ? err.message : `Failed to load dossier for ${sym}`);
         setDossier(null);
@@ -205,52 +186,10 @@ export const ValuationView: React.FC<ValuationViewProps> = ({
 
   useEffect(() => {
     if (selectedSymbol) {
-      setPolicyNotice(null);
       onSymbolChange?.(selectedSymbol);
       void loadDossier(selectedSymbol);
     }
   }, [selectedSymbol, loadDossier, onSymbolChange]);
-
-  const handleRefreshRatingsAndPolicy = async () => {
-    if (!selectedSymbol) return;
-    setRefreshingPolicy(true);
-    setPolicyNotice(null);
-    try {
-      const [enrichRes, liveRes] = await Promise.all([
-        fetch('/api/screener/knowledge-base/enrich', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ symbols: [selectedSymbol], force: true }),
-        }),
-        fetch('/api/knowledge-archive/live-intel', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ symbol: selectedSymbol, force: true }),
-        }),
-      ]);
-      const enrichData = await enrichRes.json().catch(() => ({}));
-      const liveData = await liveRes.json().catch(() => ({}));
-      if (liveRes.ok) {
-        setLiveIntel(liveData as LivePolicyIntelResponse);
-      }
-      await loadDossier(selectedSymbol);
-      await loadUniverse();
-      const updatedCount = Array.isArray(enrichData?.updated) ? enrichData.updated.length : 0;
-      const liveCount = Array.isArray(liveData?.items) ? liveData.items.length : 0;
-      const warningTxt = liveData?.warning || enrichData?.warnings?.[0];
-      setPolicyNotice(
-        warningTxt && liveCount === 0 && updatedCount === 0
-          ? String(warningTxt)
-          : `Refreshed ${selectedSymbol}: ${updatedCount} rating/KB profile updated, ${liveCount} present/future policy & rating catalysts loaded.`
-      );
-    } catch (err) {
-      setPolicyNotice(
-        err instanceof Error ? err.message : 'Failed to refresh rating & policy intelligence.'
-      );
-    } finally {
-      setRefreshingPolicy(false);
-    }
-  };
 
   const handleRunDeepDive = async (force = false) => {
     if (!selectedSymbol) return;
@@ -1351,178 +1290,6 @@ export const ValuationView: React.FC<ValuationViewProps> = ({
                 </table>
               </div>
             </div>
-          </div>
-
-          {/* Credit Rating Agency Impact, Ke Hurdle & Live Present/Future Policy Intel */}
-          <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4 space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div className="flex items-start gap-2.5">
-                <Landmark className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
-                <div>
-                  <h4 className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                    Credit Rating Impact (ICRA · CARE · Infomerics), Hurdle Rate (Ke) &amp; Live Policy Intel
-                  </h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    {dossier.creditRatingImpact.explanation}
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                disabled={refreshingPolicy}
-                onClick={() => void handleRefreshRatingsAndPolicy()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap shrink-0"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${refreshingPolicy ? 'animate-spin' : ''}`} />
-                <span>
-                  {refreshingPolicy
-                    ? 'Refreshing Ratings & Policy…'
-                    : 'Refresh Live Rating, Regulators & Govt Decisions'}
-                </span>
-              </button>
-            </div>
-
-            {policyNotice && (
-              <div className="px-3 py-2 rounded border border-blue-200 dark:border-blue-900/70 bg-blue-50/70 dark:bg-blue-950/30 text-[11px] text-blue-800 dark:text-blue-200">
-                {policyNotice}
-              </div>
-            )}
-
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs font-mono tabular-nums">
-              <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5 bg-slate-50/60 dark:bg-slate-950/50">
-                <div className="text-[10px] font-sans text-slate-500">External Rating</div>
-                <div className="font-bold text-slate-900 dark:text-slate-100 truncate">
-                  {dossier.creditRatingImpact.rated
-                    ? `${dossier.creditRatingImpact.agency || ''} ${dossier.creditRatingImpact.ratingGrade}`
-                    : 'Not Indexed'}
-                </div>
-                <div className="text-[10px] font-sans text-slate-500">
-                  Outlook: {dossier.creditRatingImpact.outlook}
-                </div>
-              </div>
-
-              <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5 bg-slate-50/60 dark:bg-slate-950/50">
-                <div className="text-[10px] font-sans text-slate-500">Credit Tier</div>
-                <div className="font-semibold text-slate-900 dark:text-slate-100 text-[11px] font-sans">
-                  {dossier.creditRatingImpact.ratingTier}
-                </div>
-              </div>
-
-              <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5 bg-slate-50/60 dark:bg-slate-950/50">
-                <div className="text-[10px] font-sans text-slate-500">Hurdle Rate (Ke)</div>
-                <div className="font-bold text-slate-900 dark:text-slate-100">
-                  {dossier.creditRatingImpact.adjustedKePct.toFixed(1)}%
-                </div>
-                <div
-                  className={`text-[10px] ${
-                    dossier.creditRatingImpact.keDeltaPct < 0
-                      ? 'text-emerald-600 dark:text-emerald-400'
-                      : dossier.creditRatingImpact.keDeltaPct > 0
-                        ? 'text-red-600 dark:text-red-400'
-                        : 'text-slate-500'
-                  }`}
-                >
-                  Base {dossier.creditRatingImpact.baseKePct.toFixed(1)}% (
-                  {dossier.creditRatingImpact.keDeltaPct >= 0 ? '+' : ''}
-                  {dossier.creditRatingImpact.keDeltaPct.toFixed(2)}%)
-                </div>
-              </div>
-
-              <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5 bg-slate-50/60 dark:bg-slate-950/50">
-                <div className="text-[10px] font-sans text-slate-500">Conviction / Health Impact</div>
-                <div
-                  className={`font-bold ${
-                    dossier.creditRatingImpact.convictionDelta > 0
-                      ? 'text-emerald-600 dark:text-emerald-400'
-                      : dossier.creditRatingImpact.convictionDelta < 0
-                        ? 'text-red-600 dark:text-red-400'
-                        : 'text-slate-700 dark:text-slate-300'
-                  }`}
-                >
-                  {dossier.creditRatingImpact.convictionDelta >= 0 ? '+' : ''}
-                  {dossier.creditRatingImpact.convictionDelta} conv ·{' '}
-                  {dossier.creditRatingImpact.healthScoreDelta >= 0 ? '+' : ''}
-                  {dossier.creditRatingImpact.healthScoreDelta} health
-                </div>
-              </div>
-
-              <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5 bg-slate-50/60 dark:bg-slate-950/50">
-                <div className="text-[10px] font-sans text-slate-500">Regulatory Standing</div>
-                <div className="font-semibold text-slate-900 dark:text-slate-100 font-sans">
-                  {dossier.forensics.capitalStructure.regulatoryStanding}
-                  {dossier.kbEntry?.lockInOverhangFlag ? ' · Lock-In Flag' : ''}
-                </div>
-                <div className="text-[10px] font-sans text-slate-500">
-                  {dossier.kbEntry?.updatedAt
-                    ? `KB ${dossier.kbEntry.updatedAt.slice(0, 10)}`
-                    : 'Not crawled yet'}
-                </div>
-              </div>
-            </div>
-
-            {dossier.kbEntry && dossier.kbEntry.citations.length > 0 && (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] pt-1 border-t border-slate-100 dark:border-slate-800">
-                <span className="text-slate-500 dark:text-slate-400 font-medium">
-                  Rating &amp; Regulatory Citations:
-                </span>
-                {dossier.kbEntry.citations.slice(0, 4).map((cit, idx) => (
-                  <a
-                    key={idx}
-                    href={cit.uri}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline max-w-xs truncate"
-                  >
-                    <span className="font-mono text-[10px] text-slate-500">[{cit.agency}]</span>
-                    <span className="truncate">{cit.title}</span>
-                    <ExternalLink className="w-3 h-3 shrink-0" />
-                  </a>
-                ))}
-              </div>
-            )}
-
-            {liveIntel && liveIntel.items.length > 0 && (
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-800 dark:text-slate-200">
-                  <Radio className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>
-                    Present &amp; Future Policy, Rating &amp; Government Catalysts ({liveIntel.items.length})
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                  {liveIntel.items.slice(0, 4).map((item) => (
-                    <div
-                      key={item.id}
-                      className="p-2.5 rounded border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/40 text-xs space-y-1"
-                    >
-                      <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-slate-500 dark:text-slate-400">
-                        <span>
-                          {item.category} · {item.authority}
-                        </span>
-                        <span
-                          className={
-                            item.impact === 'Positive'
-                              ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
-                              : item.impact === 'Negative'
-                                ? 'text-red-600 dark:text-red-400 font-semibold'
-                                : 'text-slate-500'
-                          }
-                        >
-                          {item.impact} · {item.publishedDate}
-                        </span>
-                      </div>
-                      <div className="font-semibold text-slate-900 dark:text-slate-100 leading-snug">
-                        {item.title}
-                      </div>
-                      <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                        {item.summary}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Row 5: Company SWOT (Strengths, Weaknesses, Opportunities, Risks) & Worth Investing Synthesis */}

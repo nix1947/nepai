@@ -3,7 +3,7 @@
   "companyName": "Jhapa Energy Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-02T11:00:29.428Z",
+  "updatedAt": "2026-12-03T10:52:44.798Z",
   "records": [
     {
       "id": "JHAPA:2083/84:Q1",
@@ -19,11 +19,14 @@
       "collectionDate": "2026-11-27T08:31:30.908Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/jhapa",
-      "validationStatus": "Verified",
+      "validationStatus": "Incomplete",
       "validationNotes": [
+        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [],
+      "dataQualityFlags": [
+        "incomplete"
+      ],
       "metrics": {
         "eps": {
           "value": null,
@@ -36,7 +39,7 @@
           "provenance": "Unavailable"
         },
         "revenue": {
-          "value": 26450.75,
+          "value": 26450750,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -81,11 +84,9 @@
           "period": "Q1 FY 2083/84"
         },
         "bvps": {
-          "value": 103.41,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "netWorth": {
           "value": 393148520,
@@ -460,7 +461,7 @@
           "section": "General",
           "particulars": "Revenue from Operations",
           "rawValue": "26,450.75",
-          "numericValue": 26450.75
+          "numericValue": 26450750
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",
@@ -509,7 +510,7 @@
           "section": "General",
           "particulars": "Administration Expenses",
           "rawValue": "2,177.14",
-          "numericValue": 2177.14
+          "numericValue": 2177140
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",

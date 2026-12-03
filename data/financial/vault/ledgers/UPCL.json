@@ -3,7 +3,7 @@
   "companyName": "Universal Power Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-02T11:00:29.475Z",
+  "updatedAt": "2026-11-27T08:56:37.919Z",
   "records": [
     {
       "id": "UPCL:2083/84:Q1",
@@ -186,11 +186,9 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": 36.3,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 2.94,

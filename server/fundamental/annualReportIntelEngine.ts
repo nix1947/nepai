@@ -15,7 +15,6 @@ import type {
   AnnualTrendPoint,
   CompanyKnowledgeBaseEntry,
   ComparisonMetricDeltaRow,
-  CorporateActionRecord,
   FiscalYearComparisonMatrix,
   FiscalYearMetricSnapshot,
   FiscalYearReportAnalysis,
@@ -24,7 +23,6 @@ import type {
   QuarterCode,
   QuarterlyStatementRecord,
   SectorGroup,
-  ShareSansarCompanyFeedSnapshot,
 } from '../../src/types/fundamental.ts';
 import type { StockResearchResponse } from '../../src/types/market.ts';
 import { getSavedFinancials } from '../financialScraper.ts';
@@ -41,11 +39,6 @@ import {
 } from './nepalCalendar.ts';
 import { RegulatoryKnowledgeBase } from './regulatoryKnowledgeBase.ts';
 import { getSectorThresholds } from './sectorMethodology.ts';
-import {
-  discoverAndArchiveOfficialAnnualReport,
-  registerLockedUploadedArchive,
-} from './knowledgeArchiveService.ts';
-import { loadSavedCompanyFeedSnapshot } from './shareSansarCompanyFeed.ts';
 
 const PRIMARY_MODEL = 'gemini-4-hydrogen';
 const FALLBACK_MODEL = 'gemini-3.1-flash-lite';
@@ -409,8 +402,6 @@ function buildEightPillarsForFy(params: {
   benchmarkFdRatePct: number;
   ltp: number | null;
   marginOfSafetyPct: number | null;
-  companyFeedSnapshot?: ShareSansarCompanyFeedSnapshot | null;
-  corporateActions?: CorporateActionRecord[];
 }): Record<AnnualReportPillarId, AnnualReportPillarAssessment> {
   const {
     symbol,
@@ -429,8 +420,6 @@ function buildEightPillarsForFy(params: {
     benchmarkFdRatePct,
     ltp,
     marginOfSafetyPct,
-    companyFeedSnapshot,
-    corporateActions = [],
   } = params;
 
   const cfg = getSectorThresholds(sectorGroup);
@@ -480,10 +469,6 @@ function buildEightPillarsForFy(params: {
     mgmtFindings.push(
       `Regulatory KB standing is "${kbEntry.regulatoryStanding}"${ratingGrade ? ` (${ratingGrade}, Outlook: ${kbEntry.creditRating.outlook})` : ''}.`
     );
-    if (isLatest && typeof kbEntry.nepseDisclosures === 'string' && kbEntry.nepseDisclosures.trim()) {
-      const disc = kbEntry.nepseDisclosures.trim();
-      if (!mgmtFindings.includes(disc)) mgmtFindings.push(disc);
-    }
   }
   if (rec.validationStatus === 'Verified' || rec.validationStatus === 'CrossChecked') {
     mgmtFindings.push(`Financial statement disclosure status is ${rec.validationStatus} with transparent balance-sheet reconciliation.`);
@@ -621,16 +606,6 @@ function buildEightPillarsForFy(params: {
       `Investment-grade credit profile (${kbRatingGrade}) enables lower-cost institutional funding and partner confidence.`
     );
   }
-  if (isLatest && kbEntry?.tailwinds?.length) {
-    for (const tw of kbEntry.tailwinds.slice(0, 3)) {
-      if (tw && !oppFindings.includes(tw)) oppFindings.push(tw);
-    }
-  }
-  if (isLatest && companyFeedSnapshot?.distillation?.tailwinds?.length) {
-    for (const tw of companyFeedSnapshot.distillation.tailwinds.slice(0, 2)) {
-      if (tw && !oppFindings.includes(tw)) oppFindings.push(tw);
-    }
-  }
   if (oppFindings.length === 0) {
     oppFindings.push(
       `Core ${sector} market positioning and NEPSE interest-rate normalization (${benchmarkFdRatePct.toFixed(1)}% FD benchmark) offer cyclical recovery optionality.`
@@ -679,16 +654,6 @@ function buildEightPillarsForFy(params: {
     riskFindings.push(
       `Valuation compression risk: Earnings yield (${(100 / snap.reportedPe).toFixed(1)}%) trails the ${benchmarkFdRatePct.toFixed(1)}% risk-free bank FD rate.`
     );
-  }
-  if (isLatest && kbEntry?.riskFlags?.length) {
-    for (const rf of kbEntry.riskFlags.slice(0, 3)) {
-      if (rf && !riskFindings.includes(rf)) riskFindings.push(rf);
-    }
-  }
-  if (isLatest && companyFeedSnapshot?.distillation?.riskFlags?.length) {
-    for (const rf of companyFeedSnapshot.distillation.riskFlags.slice(0, 2)) {
-      if (rf && !riskFindings.includes(rf)) riskFindings.push(rf);
-    }
   }
   if (riskFindings.length === 0) {
     riskFindings.push(`Sector-wide regulatory shifts, interest-rate cycles, and credit/demand cyclicality in ${sector}.`);
@@ -815,17 +780,6 @@ function buildEightPillarsForFy(params: {
         .slice(0, 3)
         .map((c) => `${c.headline}${c.timeframe ? ` (${c.timeframe})` : ''}`)
     );
-  }
-  if (isLatest && corporateActions.length > 0) {
-    for (const ca of corporateActions.slice(0, 3)) {
-      const caLine = `${ca.actionType}: ${ca.headline}${ca.fiscalYear ? ` (FY ${ca.fiscalYear})` : ''}`;
-      if (!planFindings.includes(caLine)) planFindings.push(caLine);
-    }
-  }
-  if (isLatest && companyFeedSnapshot?.distillation?.upcomingCatalysts?.length) {
-    for (const cat of companyFeedSnapshot.distillation.upcomingCatalysts.slice(0, 3)) {
-      if (cat && !planFindings.includes(cat)) planFindings.push(cat);
-    }
   }
   if (planFindings.length === 0) {
     if (isBfi) {
@@ -1570,9 +1524,6 @@ export function buildAnnualReportIntelligence(
   const savedRaw = getSavedFinancials(store.dataDir, sym);
   const rawCache = loadRawCache(vault);
   const legacyDeepDive = getLegacyDeepDive(rawCache, sym);
-  const resolvedDataDir = store.dataDir || path.resolve(vault.vaultDir, '..', '..');
-  const companyFeedSnapshot = loadSavedCompanyFeedSnapshot(resolvedDataDir, sym);
-  const symbolCorporateActions = kb.getCorporateActions(sym);
 
   // Group all statements by fiscal year
   const recordsByFy = new Map<string, QuarterlyStatementRecord[]>();
@@ -1657,8 +1608,6 @@ export function buildAnnualReportIntelligence(
       benchmarkFdRatePct,
       ltp: dossier?.summary.market.ltp ?? null,
       marginOfSafetyPct: dossier?.marginOfSafetyPct ?? null,
-      companyFeedSnapshot,
-      corporateActions: symbolCorporateActions,
     });
 
     const lineHighlights: Array<{ section: string; particulars: string; rawValue: string }> = [];
@@ -1822,7 +1771,6 @@ export function buildAnnualReportIntelligence(
     comparison,
     trendSeries,
     legacyDeepDive,
-    companyFeedSnapshot,
   };
 }
 
@@ -1842,34 +1790,15 @@ export async function distillAnnualReportWithAi(
   }
 
   const requestedFy = fiscalYear?.trim() || null;
-  const targetFy = normalizeFiscalYear(
+  const targetFy =
     requestedFy ||
-      intel.aiDistillTargetFy ||
-      intel.recommendedAnnualFy ||
-      intel.fiscalContext.previousCompletedFy
-  );
+    intel.aiDistillTargetFy ||
+    intel.recommendedAnnualFy ||
+    intel.fiscalContext.previousCompletedFy;
   const targetFyObj =
     intel.fiscalYears.find((f) => f.fiscalYear === targetFy) ??
     intel.fiscalYears.find((f) => f.fiscalYear === intel.recommendedAnnualFy) ??
     intel.fiscalYears[0];
-
-  const dataDir = store.dataDir || path.resolve(vault.vaultDir, '..', '..');
-
-  // 1. Check permanent locked archive first (no network download if already locked on disk).
-  // If missing from archive, use Google Search + Gemini to locate & download from the official company website, lock permanently, distill, and update KB.
-  try {
-    const archiveOutcome = await discoverAndArchiveOfficialAnnualReport(store, vault, kb, {
-      symbol: sym,
-      fiscalYear: targetFy,
-      forceDistill: force,
-      dataDir,
-    });
-    if (archiveOutcome.distillation) {
-      return archiveOutcome.distillation;
-    }
-  } catch {
-    // Non-fatal: fall through to search-grounded distillation below if website download is unreachable
-  }
 
   const cache = loadRawCache(vault);
   const cacheKey = `${sym}:${targetFy}`;
@@ -1891,7 +1820,7 @@ ${
     ? `IMPORTANT NEPAL FISCAL CALENDAR CONTEXT: Current Nepal FY is ${intel.fiscalContext.currentFy} and Poush end (~${intel.fiscalContext.poushEndApproxDate}) has not yet passed, so FY ${intel.fiscalContext.latestCompletedFy} audited Annual Report may not be published yet. Therefore distill the prior completed FY ${targetFy} Audited Annual Report & AGM Disclosures.`
     : ''
 }
-Focus strictly on verified Annual Report disclosures, Board of Directors' Report, Chairman's Statement, Auditor's Report, AGM resolutions, CapEx/expansion plans, and ICRA Nepal / CARE Ratings Nepal / Infomerics Nepal / NRB / NIA / SEBON / NEPSE filings for FY ${targetFy} (and how they compare with the prior FY).
+Focus strictly on verified Annual Report disclosures, Board of Directors' Report, Chairman's Statement, Auditor's Report, AGM resolutions, CapEx/expansion plans, and ICRA Nepal / CARE Ratings Nepal / NRB / NIA / SEBON / NEPSE filings for FY ${targetFy} (and how they compare with the prior FY).
 
 Stored vault reference for ${sym} (${contextDiffersFromTarget ? `latest indexed interim/statement is ${targetFyObj.periodLabel}; use strictly as run-rate context while retrieving FY ${targetFy} Annual Report figures` : `FY ${targetFy}, indexed as ${targetFyObj.periodLabel}`}):
 - Revenue: ${fmtCr(m.revenueCr)}, Net Profit: ${fmtCr(m.netProfitCr)}, EPS: ${fmtRs(m.eps, 2)}, BVPS: ${fmtRs(m.bvps, 1)}
@@ -1984,33 +1913,10 @@ Respond strictly with ONE valid JSON object matching this exact schema (no markd
     auditorAndGovernanceNotes: strArr(parsed.auditorAndGovernanceNotes, 4),
     dividendAndBonusDeclared: strArr(parsed.dividendAndBonusDeclared, 4),
     citations: citations.slice(0, 10),
-    archiveStatus: 'search_grounded_only',
-    archiveLocked: false,
-    archivedFilePath: null,
-    discoveredWebsiteUrl: citations[0]?.uri ?? null,
-    kbUpdated: true,
   };
 
   cache[cacheKey] = result;
   saveRawCache(vault, cache);
-
-  kb.recordAnnualReportIngestion({
-    symbol: sym,
-    companyName: intel.companyName,
-    sector: intel.sector,
-    sectorGroup: intel.sectorGroup,
-    fiscalYear: targetFy,
-    sourceLabel: `Gemini Search Grounded (${usedModel})`,
-    sourceUrl: citations[0]?.uri ?? null,
-    summary: result.executiveSummary,
-    tailwinds: [
-      ...result.growthHighlights.slice(0, 2),
-      ...result.upcomingBusinessPlans.slice(0, 1),
-    ],
-    riskFlags: result.keyRisks.slice(0, 2),
-    dividends: result.dividendAndBonusDeclared,
-  });
-
   return result;
 }
 
@@ -2356,31 +2262,8 @@ Extract concrete verified findings strictly from the provided document. Respond 
 
   // Save to FY distillation cache so buildAnnualReportIntelligence materializes it immediately
   const cache = loadRawCache(vault);
-  cache[`${sym}:${targetFy}`] = {
-    ...distillation,
-    archiveStatus: 'locked_reused',
-    archiveLocked: true,
-    archivedFilePath: path.relative(process.cwd(), savedFilePath),
-    discoveredWebsiteUrl: sourceUrl,
-    kbUpdated: true,
-  };
+  cache[`${sym}:${targetFy}`] = distillation;
   saveRawCache(vault, cache);
-
-  // Also register & lock inside permanent knowledge-archive manifest so future Distill clicks reuse it without re-downloading
-  const dataDir = store.dataDir || path.resolve(vault.vaultDir, '..', '..');
-  const archiveDoc = await registerLockedUploadedArchive({
-    dataDir,
-    symbol: sym,
-    companyName,
-    fiscalYear: targetFy,
-    sourceLabel,
-    sourceUrl,
-    buffer,
-    extractedText,
-    isPdf,
-    distillation,
-    aiDistilled,
-  });
 
   // Update Regulatory Knowledge Base
   kb.recordAnnualReportIngestion({
@@ -2402,19 +2285,12 @@ Extract concrete verified findings strictly from the provided document. Respond 
     fiscalYear: targetFy,
     sourceType,
     sourceUrl,
-    savedFilePath: archiveDoc.savedFilePath || path.relative(process.cwd(), savedFilePath),
+    savedFilePath: path.relative(process.cwd(), savedFilePath),
     kbUpdated: true,
     aiDistilled,
     message: aiDistilled
-      ? `Saved & locked ${sourceType === 'url' ? 'downloaded report' : sourceLabel}, updated Regulatory Knowledge Base, and distilled FY ${targetFy} with AI.`
-      : `Saved & locked ${sourceType === 'url' ? 'downloaded report' : sourceLabel} and updated Regulatory Knowledge Base for FY ${targetFy}.`,
-    distillation: {
-      ...distillation,
-      archiveStatus: 'locked_reused',
-      archiveLocked: true,
-      archivedFilePath: archiveDoc.savedFilePath,
-      discoveredWebsiteUrl: sourceUrl,
-      kbUpdated: true,
-    },
+      ? `Saved ${sourceType === 'url' ? 'downloaded report' : sourceLabel}, updated Regulatory Knowledge Base, and distilled FY ${targetFy} with AI.`
+      : `Saved ${sourceType === 'url' ? 'downloaded report' : sourceLabel} and updated Regulatory Knowledge Base for FY ${targetFy}.`,
+    distillation,
   };
 }

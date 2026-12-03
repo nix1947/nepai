@@ -2330,6 +2330,7 @@ export function runQuantAnalysis(
   }
   const sortedRets = Array.from(ret20BySym.values()).sort((a, b) => a - b);
 
+  const quantCapLookup = store.getMarketCapLookup(asOfDate);
   const candidates: QuantStockCandidate[] = [];
   const excludedStocks: QuantStockCandidate[] = [];
 
@@ -2340,6 +2341,13 @@ export function runQuantAnalysis(
     const last = bars[bars.length - 1];
     const name = last.name || sym;
     const sector = getNepseSector(sym, name);
+    const capInfo = quantCapLookup.get(sym) ?? null;
+    const marketCapCr = capInfo?.marketCapCr ?? null;
+    const marketCapTier = capInfo?.tier ?? null;
+    const turnoverToMcapPct =
+      capInfo && capInfo.marketCapNpr > 0 && last.turnover > 0
+        ? round2((last.turnover / capInfo.marketCapNpr) * 100)
+        : null;
 
     const closes = bars.map((b) => b.close);
     const slice20 = bars.slice(-20);
@@ -2891,6 +2899,19 @@ export function runQuantAnalysis(
       )
     );
 
+    const supportingReasons = [
+      ...setupRes.supportingReasons,
+      ...(turnoverToMcapPct !== null && turnoverToMcapPct >= 0.45 && marketCapCr !== null
+        ? [`Elevated turnover velocity: ${turnoverToMcapPct.toFixed(2)}% of Rs ${marketCapCr.toFixed(0)} Cr (${marketCapTier}) cap traded today`]
+        : []),
+    ];
+    const rejectionReasons = [
+      ...setupRes.rejectionReasons,
+      ...(marketCapTier === 'Micro'
+        ? [`Micro-cap (< Rs 250 Cr) — thin float raises slippage and limit-lock risk`]
+        : []),
+    ];
+
     const candidate: QuantStockCandidate = {
       symbol: sym,
       name,
@@ -2898,6 +2919,9 @@ export function runQuantAnalysis(
       asOfDate,
       dataTimestamp: `${asOfDate} EOD`,
       dataQuality: updatedDq,
+      marketCapCr,
+      marketCapTier,
+      turnoverToMcapPct,
       fundamentalStatus,
       horizonTag,
       convictionScore,
@@ -2921,8 +2945,8 @@ export function runQuantAnalysis(
         triggerPrice: setupRes.triggerPrice,
         invalidationLevel: setupRes.invalidationLevel,
         confirmationConditions: setupRes.confirmationConditions,
-        supportingReasons: setupRes.supportingReasons,
-        rejectionReasons: setupRes.rejectionReasons,
+        supportingReasons,
+        rejectionReasons,
       },
       exitPlan: isExcluded ? null : exitPlan,
       positionSizing: isExcluded ? null : positionSizing,

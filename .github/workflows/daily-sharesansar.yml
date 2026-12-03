@@ -1,14 +1,12 @@
-name: Daily ShareSansar Data Pull (Mon-Fri)
+name: Daily EOD Closing Price & ShareSansar Enrichment (Sun-Fri)
 
 on:
   schedule:
-    # Off-peak minutes (avoiding :00, :15, :30, :45) Monday-Friday (Sunday is off) after 3:00 PM NPT close
-    # 3:22 PM NPT (15:22 NPT = 09:37 UTC) - early post-close capture
-    - cron: '37 9 * * 1-5'
-    # 3:52 PM NPT (15:52 NPT = 10:07 UTC) - catches ShareSansar final closing adjustments
-    - cron: '7 10 * * 1-5'
-    # 4:37 PM NPT (16:37 NPT = 10:52 UTC) - final late-settlement fallback
-    - cron: '52 10 * * 1-5'
+    # Off-peak catchup after 3:30 PM NPT close & ShareSansar settlement enrichment (Sun-Fri)
+    # 3:52 PM NPT (15:52 NPT = 10:07 UTC) - merges ShareSansar d120/d180/conf or fallback close
+    - cron: '7 10 * * 0-5'
+    # 4:37 PM NPT (16:37 NPT = 10:52 UTC) - late-settlement fallback
+    - cron: '52 10 * * 0-5'
   workflow_dispatch:
 
 permissions:
@@ -20,7 +18,7 @@ concurrency:
 
 jobs:
   pull-sharesansar:
-    name: Fetch and Update ShareSansar Data
+    name: Fetch and Enrich Daily Closing Prices & Market Cap
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -40,18 +38,18 @@ jobs:
       - name: Install dependencies
         run: npm ci --legacy-peer-deps --no-audit --no-fund || npm install --legacy-peer-deps --no-audit --no-fund
 
-      - name: Pull latest ShareSansar daily share prices
+      - name: Pull latest closing prices (NEPSE Primary + ShareSansar Fallback)
         run: npx tsx scripts/pull-sharesansar.ts
 
-      - name: Commit and push updated data CSV
+      - name: Commit and push updated data CSV and distilled Market Cap snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/*.csv
+          git add data/*.csv data/today-price/*.json.gz data/market-cap-latest.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No new trading day changes to commit."
           else
-            git commit -m "chore(data): daily ShareSansar share prices"
+            git commit -m "chore(data): daily NEPSE / ShareSansar closing prices & market cap"
             git pull --rebase origin ${{ github.event.repository.default_branch }} || true
             git push origin HEAD:${{ github.event.repository.default_branch }}
           fi

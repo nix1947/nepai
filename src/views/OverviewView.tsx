@@ -669,8 +669,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                             · {c.horizonTag ?? 'Swing'}
                           </span>
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[165px]">
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[205px]">
                           {c.sector} · LTP {formatNum(c.indicators.close)}
+                          {c.marketCapCr ? ` · Cap ${Math.round(c.marketCapCr).toLocaleString()} Cr` : ''}
                         </div>
                       </td>
 

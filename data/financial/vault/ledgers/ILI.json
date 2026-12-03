@@ -3,7 +3,7 @@
   "companyName": "IME Life Insurance Company Limited",
   "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-12-02T11:00:29.425Z",
+  "updatedAt": "2026-12-03T10:52:44.795Z",
   "records": [
     {
       "id": "ILI:2083/84:Q1",
@@ -19,19 +19,20 @@
       "collectionDate": "2026-11-27T08:31:24.694Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/ili",
-      "validationStatus": "Verified",
+      "validationStatus": "Incomplete",
       "validationNotes": [
         "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
+        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [],
+      "dataQualityFlags": [
+        "incomplete"
+      ],
       "metrics": {
         "eps": {
-          "value": 11.3,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netProfit": {
           "value": null,
@@ -81,11 +82,9 @@
           "note": "Industrial ROIC is inapplicable to BFIs/Insurers; ROE & ROA are used instead."
         },
         "bvps": {
-          "value": 139.18,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "netWorth": {
           "value": 6958807490,
@@ -199,11 +198,9 @@
           "source": "ShareSansar"
         },
         "reportedPe": {
-          "value": 38.88,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 3.16,

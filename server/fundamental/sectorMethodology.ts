@@ -184,8 +184,9 @@ export function computeSectorValuation(params: {
   growth: GrowthComparisons;
   currentPrice: number | null;
   benchmarkFdRatePct: number | null;
+  fallbackMarketCapNpr?: number | null;
 }): ValuationBreakdown {
-  const { record, growth, currentPrice, benchmarkFdRatePct } = params;
+  const { record, growth, currentPrice, benchmarkFdRatePct, fallbackMarketCapNpr } = params;
   const m = record.metrics;
   const cfg = getSectorThresholds(record.sectorGroup);
 
@@ -229,7 +230,9 @@ export function computeSectorValuation(params: {
   const marketCap =
     currentPrice !== null && currentPrice > 0 && shares !== null && shares > 0
       ? currentPrice * shares
-      : null;
+      : fallbackMarketCapNpr && fallbackMarketCapNpr > 0
+        ? fallbackMarketCapNpr
+        : null;
 
   let enterpriseValue: number | null = null;
   if (cfg.usesIndustrialDebtAndEv && marketCap !== null) {
@@ -277,6 +280,13 @@ export function computeSectorValuation(params: {
     });
   } else {
     limitations.push('Current market LTP unavailable; live valuation multiples could not be updated.');
+  }
+  if (marketCap !== null) {
+    formulaInputs.push({
+      label: 'Market Capitalization',
+      value: `Rs ${round1(marketCap / 1e7).toFixed(1)} Cr`,
+      provenance: shares !== null && shares > 0 ? 'Calculated' : 'Reported',
+    });
   }
 
   if (eps !== null) {

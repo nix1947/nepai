@@ -276,16 +276,6 @@ function synthesizeDecisionPlaybook(params: {
         `Credit profile: ${kbEntry.creditRating.agency ?? 'Agency'} ${kbEntry.creditRating.ratingGrade} (${kbEntry.creditRating.outlook}).`
       );
     }
-    for (const tw of (kbEntry?.tailwinds ?? []).slice(0, 2)) {
-      if (tw && !bullPoints.includes(tw)) bullPoints.push(tw);
-    }
-    if (typeof kbEntry?.nepseDisclosures === 'string' && kbEntry.nepseDisclosures.trim()) {
-      const disc = kbEntry.nepseDisclosures.trim();
-      if (!bullPoints.includes(disc)) bullPoints.push(disc);
-    }
-    for (const rf of (kbEntry?.riskFlags ?? []).slice(0, 2)) {
-      if (rf && !riskPoints.includes(rf)) riskPoints.push(rf);
-    }
     if (technical && !technical.passesLiquidityFilter) {
       riskPoints.push(
         `20d average turnover Rs ${(technical.avgTurnover20Npr / 1e5).toFixed(1)}L is below institutional comfort floor.`
@@ -509,17 +499,6 @@ function synthesizeDecisionPlaybook(params: {
       `Investment-grade credit standing: ${kbEntry.creditRating.agency ?? 'Rating'} ${kbEntry.creditRating.ratingGrade} (${kbEntry.creditRating.outlook}).`
     );
   }
-  for (const tw of (kbEntry?.tailwinds ?? []).slice(0, 2)) {
-    if (tw && !bullPoints.some((b) => b.slice(0, 24) === tw.slice(0, 24))) {
-      bullPoints.push(tw);
-    }
-  }
-  if (typeof kbEntry?.nepseDisclosures === 'string' && kbEntry.nepseDisclosures.trim()) {
-    const disc = kbEntry.nepseDisclosures.trim();
-    if (!bullPoints.some((b) => b.slice(0, 24) === disc.slice(0, 24))) {
-      bullPoints.push(disc);
-    }
-  }
   if (technical?.topSetup) {
     bullPoints.push(
       `Chart confirms Grade ${technical.topSetup.grade} ${technical.topSetup.name} with 1:${technical.topSetup.rrT2.toFixed(1)} R:R toward Rs ${technical.topSetup.target2.toFixed(1)}.`
@@ -539,7 +518,7 @@ function synthesizeDecisionPlaybook(params: {
     }
   }
   for (const s of summaryRow.recommendation.strengths) {
-    if (bullPoints.length >= 7) break;
+    if (bullPoints.length >= 6) break;
     if (!bullPoints.some((b) => b.slice(0, 24) === s.slice(0, 24))) {
       bullPoints.push(s);
     }
@@ -561,11 +540,6 @@ function synthesizeDecisionPlaybook(params: {
     riskPoints.push(
       `Regulatory KB Standing: ${kbEntry.regulatoryStanding}${kbEntry.riskFlags[0] ? ` (${kbEntry.riskFlags[0]})` : ''}.`
     );
-  }
-  for (const rf of (kbEntry?.riskFlags ?? []).slice(0, 2)) {
-    if (rf && !riskPoints.some((r) => r.slice(0, 24) === rf.slice(0, 24))) {
-      riskPoints.push(rf);
-    }
   }
   if (q4.yearsCount >= 1 && q4.epsVsAvgPct !== null && q4.epsVsAvgPct < -5) {
     riskPoints.push(

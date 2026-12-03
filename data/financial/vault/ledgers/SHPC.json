@@ -3,7 +3,7 @@
   "companyName": "Sanima Mai Hydropower Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-02T11:00:29.472Z",
+  "updatedAt": "2026-12-03T10:52:44.814Z",
   "records": [
     {
       "id": "SHPC:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-12-02T11:00:24.457Z",
+      "collectionDate": "2026-11-27T08:29:44.919Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/shpc",
       "validationStatus": "Verified",
@@ -186,11 +186,9 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": 62.42,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 3.56,

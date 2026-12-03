@@ -3,7 +3,7 @@
   "companyName": "Ingwa Hydropower Ltd",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-02T11:00:29.424Z",
+  "updatedAt": "2026-12-03T10:52:44.793Z",
   "records": [
     {
       "id": "IHL:2083/84:Q1",
@@ -186,11 +186,9 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": 62.2,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 3.43,

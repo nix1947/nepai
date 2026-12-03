@@ -3,7 +3,7 @@
   "companyName": "Dolti Power Company Ltd",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-02T11:00:29.405Z",
+  "updatedAt": "2026-12-03T10:52:44.774Z",
   "records": [
     {
       "id": "DOLTI:2083/84:Q1",
@@ -186,11 +186,9 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": 91.66,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 5.31,

@@ -3,7 +3,7 @@
   "companyName": "Citizen Investment Trust",
   "sector": "Investment",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-02T11:00:29.396Z",
+  "updatedAt": "2026-12-03T10:52:44.767Z",
   "records": [
     {
       "id": "CIT:2083/84:Q1",
@@ -225,11 +225,9 @@
           "provenance": "Unavailable"
         },
         "costOfFundsPct": {
-          "value": 4.04,
+          "value": null,
           "unit": "%",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netPremium": {
           "value": null,

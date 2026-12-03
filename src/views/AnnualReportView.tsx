@@ -1,23 +1,19 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  Archive,
   ArrowDownRight,
   ArrowUpRight,
   BookOpen,
   Building2,
   Calendar,
   Compass,
-  Database,
   ExternalLink,
   FileSpreadsheet,
   FileText,
   GitCompare,
   Layers,
   Link2,
-  Lock,
   Minus,
-  Radio,
   RefreshCw,
   Search,
   ShieldAlert,
@@ -32,7 +28,6 @@ import {
   type FundamentalMenuId,
 } from '../components/FundamentalMenuBar';
 import type {
-  AnnualReportAiFyDistillation,
   AnnualReportIngestResponse,
   AnnualReportIntelligenceResponse,
   AnnualReportPillarAssessment,
@@ -40,13 +35,8 @@ import type {
   AnnualReportPillarStatus,
   AnnualReportUniverseCandidate,
   AnnualReportUniverseResponse,
-  CompanyNewsCrawlResponse,
   ComparisonMetricDeltaRow,
   FiscalYearReportAnalysis,
-  HistoricalQuarterBackfillResponse,
-  KnowledgeArchiveStatusResponse,
-  LivePolicyIntelResponse,
-  ShareSansarArchiveScrapeResponse,
 } from '../types/fundamental';
 
 interface AnnualReportViewProps {
@@ -155,7 +145,6 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
 
   const [distilling, setDistilling] = useState<boolean>(false);
   const [distillError, setDistillError] = useState<string | null>(null);
-  const [distillResult, setDistillResult] = useState<AnnualReportAiFyDistillation | null>(null);
   const [showAllLineItems, setShowAllLineItems] = useState<boolean>(false);
 
   const [ingestOpen, setIngestOpen] = useState<boolean>(false);
@@ -170,32 +159,6 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
   const [ingesting, setIngesting] = useState<boolean>(false);
   const [ingestError, setIngestError] = useState<string | null>(null);
   const [ingestResult, setIngestResult] = useState<AnnualReportIngestResponse | null>(null);
-
-  // Permanent ShareSansar Archive vs Live Present/Future Policy Intel
-  const [archiveStatus, setArchiveStatus] = useState<KnowledgeArchiveStatusResponse | null>(null);
-  const [livePolicyIntel, setLivePolicyIntel] = useState<LivePolicyIntelResponse | null>(null);
-  const [scrapingArchive, setScrapingArchive] = useState<boolean>(false);
-  const [refreshingLivePolicy, setRefreshingLivePolicy] = useState<boolean>(false);
-  const [archiveMessage, setArchiveMessage] = useState<string | null>(null);
-  const [archiveError, setArchiveError] = useState<string | null>(null);
-
-  const [backfillingQuarters, setBackfillingQuarters] = useState<boolean>(false);
-  const [backfillMessage, setBackfillMessage] = useState<string | null>(null);
-  const [backfillError, setBackfillError] = useState<string | null>(null);
-
-  const [scrapingCompanyFeed, setScrapingCompanyFeed] = useState<boolean>(false);
-  const [activeFeedTab, setActiveFeedTab] = useState<
-    | 'news'
-    | 'events'
-    | 'announcements'
-    | 'dividends'
-    | 'agms'
-    | 'rightShares'
-    | 'auctions'
-    | 'nepsealpha'
-  >('news');
-  const [nepseAlphaHtmlOpen, setNepseAlphaHtmlOpen] = useState<boolean>(false);
-  const [nepseAlphaHtmlInput, setNepseAlphaHtmlInput] = useState<string>('');
 
   useEffect(() => {
     if (initialSymbol) {
@@ -265,206 +228,12 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
     [equityOnly]
   );
 
-  const loadArchiveAndLivePolicy = useCallback(async (sym: string) => {
-    if (!sym) return;
-    try {
-      const [archRes, liveRes] = await Promise.all([
-        fetch(`/api/knowledge-archive/status?symbol=${encodeURIComponent(sym)}`),
-        fetch(`/api/knowledge-archive/live-intel?symbol=${encodeURIComponent(sym)}`),
-      ]);
-      if (archRes.ok) {
-        setArchiveStatus((await archRes.json()) as KnowledgeArchiveStatusResponse);
-      }
-      if (liveRes.ok) {
-        setLivePolicyIntel((await liveRes.json()) as LivePolicyIntelResponse);
-      }
-    } catch {
-      // non-fatal
-    }
-  }, []);
-
   useEffect(() => {
     if (selectedSymbol) {
-      setArchiveMessage(null);
-      setArchiveError(null);
-      setBackfillMessage(null);
-      setBackfillError(null);
-      setDistillResult(null);
-      setNepseAlphaHtmlOpen(false);
-      setNepseAlphaHtmlInput('');
       onSymbolChange?.(selectedSymbol);
       void loadCompanyIntel(selectedSymbol);
-      void loadArchiveAndLivePolicy(selectedSymbol);
     }
-  }, [selectedSymbol, loadCompanyIntel, loadArchiveAndLivePolicy, onSymbolChange]);
-
-  const handleBackfillQuarters = async () => {
-    if (!selectedSymbol) return;
-    setBackfillingQuarters(true);
-    setBackfillError(null);
-    setBackfillMessage(null);
-    try {
-      const res = await fetch('/api/annual-reports/backfill-quarters', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ symbol: selectedSymbol, maxNewsArticles: 10 }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || `Quarter backfill failed (${res.status})`);
-      }
-      const out = data as HistoricalQuarterBackfillResponse;
-      setBackfillMessage(
-        `Backfilled ${out.upsertedPeriods.length} period(s) across ${out.fiscalYearsInLedger} fiscal year(s) from ${out.newsTablesParsed} ShareSansar tables & ${out.announcementNoticesParsed} notices (${out.recordsInLedger} total records in vault).`
-      );
-      if (out.errors.length > 0 && out.upsertedPeriods.length === 0) {
-        setBackfillError(out.errors[0]);
-      }
-      await Promise.all([
-        loadCompanyIntel(selectedSymbol),
-        loadArchiveAndLivePolicy(selectedSymbol),
-        loadUniverse(),
-      ]);
-    } catch (err) {
-      setBackfillError(
-        err instanceof Error
-          ? err.message
-          : `Failed to backfill historical quarters for ${selectedSymbol}`
-      );
-    } finally {
-      setBackfillingQuarters(false);
-    }
-  };
-
-  const handleScrapeShareSansarArchive = async () => {
-    if (!selectedSymbol) return;
-    setScrapingArchive(true);
-    setArchiveError(null);
-    setArchiveMessage(null);
-    try {
-      const res = await fetch('/api/knowledge-archive/scrape-sharesansar', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          symbol: selectedSymbol,
-          downloadPdfs: true,
-          distillWithAi: true,
-          maxPdfs: 4,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || `ShareSansar archive scrape failed (${res.status})`);
-      }
-      const out = data as ShareSansarArchiveScrapeResponse;
-      const quarterNote =
-        out.backfilledPeriodsCount && out.backfilledPeriodsCount > 0
-          ? `, ${out.backfilledPeriodsCount} historical quarter/FY periods backfilled`
-          : '';
-      setArchiveMessage(
-        `Archived ${selectedSymbol}: HTML/TXT ${out.companyPageSaved ? 'saved' : 'checked'}, ${out.newlyDownloadedCount} new PDFs saved (${out.skippedImmutableCount} immutable files skipped), ${out.distilledCount} locally distilled${quarterNote}.`
-      );
-      if (out.errors.length > 0 && !out.companyPageSaved && out.newlyDownloadedCount === 0) {
-        setArchiveError(out.errors[0]);
-      }
-      await loadArchiveAndLivePolicy(selectedSymbol);
-      await loadCompanyIntel(selectedSymbol);
-      await loadUniverse();
-    } catch (err) {
-      setArchiveError(
-        err instanceof Error ? err.message : `Failed to archive ShareSansar data for ${selectedSymbol}`
-      );
-    } finally {
-      setScrapingArchive(false);
-    }
-  };
-
-  const handleRefreshLivePolicyOnly = async () => {
-    if (!selectedSymbol) return;
-    setRefreshingLivePolicy(true);
-    setArchiveError(null);
-    try {
-      const res = await fetch('/api/knowledge-archive/live-intel', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ symbol: selectedSymbol, force: true }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || `Live policy search failed (${res.status})`);
-      }
-      const parsed = data as LivePolicyIntelResponse;
-      setLivePolicyIntel(parsed);
-      if (parsed.warning) {
-        setArchiveMessage(parsed.warning);
-      } else {
-        setArchiveMessage(
-          `Loaded ${parsed.items.length} present/future Rating Agency, Regulatory & Government items for ${selectedSymbol}.`
-        );
-      }
-    } catch (err) {
-      setArchiveError(
-        err instanceof Error ? err.message : `Failed to fetch live policy intel for ${selectedSymbol}`
-      );
-    } finally {
-      setRefreshingLivePolicy(false);
-    }
-  };
-
-  const handleScrapeCompanyFeed = async (force = false, customNepseAlphaHtml?: string) => {
-    if (!selectedSymbol) return;
-    setScrapingCompanyFeed(true);
-    setArchiveError(null);
-    setArchiveMessage(null);
-    try {
-      const res = await fetch('/api/knowledge-archive/scrape-company-news', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          symbol: selectedSymbol,
-          force,
-          includeNepseAlpha: true,
-          distillWithAi: true,
-          fetchArticles: true,
-          maxArticlesToFetch: 10,
-          nepseAlphaHtml: customNepseAlphaHtml?.trim() ? customNepseAlphaHtml : undefined,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || `Company feed scrape failed (${res.status})`);
-      }
-      const parsed = data as CompanyNewsCrawlResponse;
-      const r = parsed.results[0];
-      if (r) {
-        setArchiveMessage(
-          `Company feed synced for ${r.symbol}: ${r.newItemsCount} new items, ${r.articlesFetchedCount} article bodies archived, ${r.quarterlyPeriodsUpserted.length} quarterly periods synced, NepseAlpha status "${r.nepseAlphaStatus}", ${r.corporateActionsSynced} corporate actions & ${r.noticesAdded} KB notices updated.`
-        );
-        if (r.errors.length > 0) {
-          setArchiveError(r.errors[0]);
-        }
-      } else if (parsed.errors.length > 0) {
-        setArchiveError(parsed.errors[0]);
-      }
-      if (customNepseAlphaHtml?.trim()) {
-        setNepseAlphaHtmlOpen(false);
-        setNepseAlphaHtmlInput('');
-      }
-      await Promise.all([
-        loadCompanyIntel(selectedSymbol),
-        loadArchiveAndLivePolicy(selectedSymbol),
-        loadUniverse(),
-      ]);
-    } catch (err) {
-      setArchiveError(
-        err instanceof Error
-          ? err.message
-          : `Failed to scrape ShareSansar & NepseAlpha feed for ${selectedSymbol}`
-      );
-    } finally {
-      setScrapingCompanyFeed(false);
-    }
-  };
+  }, [selectedSymbol, loadCompanyIntel, onSymbolChange]);
 
   const filteredCandidates = useMemo(() => {
     const list = universe?.candidates ?? [];
@@ -494,31 +263,10 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
     );
   }, [intel, activeFyTab]);
 
-  const targetDistillFy = useMemo(() => {
-    if (!intel || !activeFyReport) return '';
-    return activeFyTab === 'compare'
-      ? intel.aiDistillTargetFy || intel.recommendedAnnualFy || activeFyReport.fiscalYear
-      : activeFyReport.fiscalYear;
-  }, [intel, activeFyReport, activeFyTab]);
-
-  const lockedArchiveForTargetFy = useMemo(() => {
-    if (!archiveStatus || !targetDistillFy) return null;
-    const norm = targetDistillFy.replace(/\s+/g, '');
-    return (
-      archiveStatus.documents.find(
-        (d) =>
-          d.immutable &&
-          (d.docType === 'annual_report_pdf' || d.docType === 'uploaded_report') &&
-          d.fiscalYear === norm
-      ) ?? null
-    );
-  }, [archiveStatus, targetDistillFy]);
-
   const handleDistillFy = async (fiscalYear: string, force = false) => {
     if (!selectedSymbol) return;
     setDistilling(true);
     setDistillError(null);
-    setDistillResult(null);
     try {
       const res = await fetch('/api/annual-reports/distill', {
         method: 'POST',
@@ -529,14 +277,9 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
       if (!res.ok) {
         throw new Error(data.error || `AI distillation failed (${res.status})`);
       }
-      const parsed = data as AnnualReportAiFyDistillation;
-      setDistillResult(parsed);
-      await Promise.all([
-        loadCompanyIntel(selectedSymbol),
-        loadArchiveAndLivePolicy(selectedSymbol),
-        loadUniverse(),
-      ]);
+      await loadCompanyIntel(selectedSymbol);
       setActiveFyTab(fiscalYear);
+      await loadUniverse();
     } catch (err) {
       setDistillError(
         err instanceof Error ? err.message : `AI distillation failed for ${selectedSymbol}`
@@ -989,21 +732,6 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
                     )}
                     <button
                       type="button"
-                      disabled={backfillingQuarters}
-                      onClick={() => void handleBackfillQuarters()}
-                      title="Scrapes historical Q1–Q4 financial tables and prior fiscal years from ShareSansar earnings disclosures and news tables."
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0"
-                    >
-                      <Database className={`w-3.5 h-3.5 ${backfillingQuarters ? 'animate-spin' : ''}`} />
-                      <span>
-                        {backfillingQuarters
-                          ? 'Backfilling Quarters…'
-                          : 'Backfill Missing Quarters (ShareSansar)'}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
                       onClick={() => setIngestOpen((v) => !v)}
                       className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 ${
                         ingestOpen
@@ -1015,42 +743,25 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
                       <span>Upload / Link Missing FY</span>
                     </button>
 
-                    {lockedArchiveForTargetFy && (
-                      <span
-                        title={`Locked in permanent local archive: ${lockedArchiveForTargetFy.savedFilePath}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-md border border-emerald-200 dark:border-emerald-900 bg-emerald-50/80 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 whitespace-nowrap shrink-0"
-                      >
-                        <Lock className="w-3 h-3" />
-                        <span>FY {targetDistillFy} Locked</span>
-                      </span>
-                    )}
-
                     <button
                       type="button"
                       disabled={distilling}
-                      title={
-                        lockedArchiveForTargetFy
-                          ? `Archive locked at ${lockedArchiveForTargetFy.savedFilePath} — distills locally without re-downloading.`
-                          : `Uses Google Search + Gemini to locate & download FY ${targetDistillFy} Annual Report PDF from ${intel.companyName}'s official website, locks it in archive, and updates the Knowledge Base.`
-                      }
                       onClick={() => {
-                        void handleDistillFy(targetDistillFy, Boolean(activeFyReport.aiDistillation));
+                        const targetFy =
+                          activeFyTab === 'compare'
+                            ? intel.aiDistillTargetFy || intel.recommendedAnnualFy || activeFyReport.fiscalYear
+                            : activeFyReport.fiscalYear;
+                        void handleDistillFy(targetFy, Boolean(activeFyReport.aiDistillation));
                       }}
                       className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-md bg-blue-600 hover:bg-blue-700 text-white transition-colors disabled:opacity-50 whitespace-nowrap shrink-0"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${distilling ? 'animate-spin' : ''}`} />
                       <span>
                         {distilling
-                          ? lockedArchiveForTargetFy
-                            ? `Distilling Locked FY ${targetDistillFy}…`
-                            : `Searching Official Site & Archiving FY ${targetDistillFy}…`
+                          ? `Distilling FY ${activeFyTab === 'compare' ? intel.aiDistillTargetFy : activeFyReport.fiscalYear}…`
                           : activeFyReport.aiDistillation
-                            ? lockedArchiveForTargetFy
-                              ? `Re-Distill Locked FY ${activeFyReport.fiscalYear}`
-                              : `Refresh AI FY ${activeFyReport.fiscalYear}`
-                            : lockedArchiveForTargetFy
-                              ? `Distill Locked FY ${targetDistillFy} with AI`
-                              : `Distill FY ${targetDistillFy} with AI`}
+                            ? `Refresh AI FY ${activeFyReport.fiscalYear}`
+                            : `Distill FY ${activeFyTab === 'compare' ? intel.aiDistillTargetFy : activeFyReport.fiscalYear} with AI`}
                       </span>
                     </button>
                   </div>
@@ -1180,46 +891,9 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
                   </form>
                 )}
 
-                {distillResult && (
-                  <div className="px-3.5 py-2.5 rounded-md border border-emerald-200 dark:border-emerald-900 bg-emerald-50/80 dark:bg-emerald-950/30 text-xs text-emerald-900 dark:text-emerald-200 space-y-1">
-                    <div className="flex flex-wrap items-center gap-1.5 font-semibold">
-                      {distillResult.archiveLocked && <Lock className="w-3.5 h-3.5 shrink-0" />}
-                      <span>
-                        {distillResult.archiveStatus === 'locked_reused'
-                          ? `Reused Locked Archive for ${distillResult.symbol} FY ${distillResult.fiscalYear} (no re-download) · Distilled (${distillResult.model}) · Knowledge Base updated`
-                          : distillResult.archiveStatus === 'downloaded_and_locked'
-                            ? `Pulled FY ${distillResult.fiscalYear} Annual Report from Official Website, Archived & Locked Permanently · Distilled (${distillResult.model}) · Knowledge Base updated`
-                            : `Distilled FY ${distillResult.fiscalYear} via Google Search + Gemini (${distillResult.model}) · Knowledge Base updated`}
-                      </span>
-                    </div>
-                    {(distillResult.archivedFilePath || distillResult.discoveredWebsiteUrl) && (
-                      <div className="font-mono text-[11px] opacity-90 flex flex-wrap items-center gap-x-3 gap-y-1">
-                        {distillResult.archivedFilePath && (
-                          <span>Archive: {distillResult.archivedFilePath}</span>
-                        )}
-                        {distillResult.discoveredWebsiteUrl && (
-                          <span>Source: {distillResult.discoveredWebsiteUrl}</span>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                )}
-
                 {distillError && (
                   <div className="px-3.5 py-2.5 rounded-md border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/30 text-xs text-amber-800 dark:text-amber-300">
                     {distillError}
-                  </div>
-                )}
-
-                {backfillMessage && (
-                  <div className="px-3.5 py-2.5 rounded-md border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 text-xs text-emerald-800 dark:text-emerald-200">
-                    {backfillMessage}
-                  </div>
-                )}
-
-                {backfillError && (
-                  <div className="px-3.5 py-2.5 rounded-md border border-red-200 dark:border-red-900 bg-red-50/70 dark:bg-red-950/30 text-xs text-red-700 dark:text-red-300">
-                    {backfillError}
                   </div>
                 )}
 
@@ -1271,656 +945,6 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
                 </div>
               </section>
 
-              {/* Permanent ShareSansar Historical Archive vs Live Present/Future Policy Split */}
-              <section className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4">
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-                  <div className="flex items-start gap-2.5">
-                    <Archive className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 shrink-0" />
-                    <div>
-                      <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                        Permanent ShareSansar Knowledge Archive (PDF / HTML / TXT) vs Live Present/Future Search
-                      </h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        Historical reports &amp; past announcements are saved permanently under{' '}
-                        <code className="font-mono text-[11px]">data/knowledge-archive/</code> with SHA-256 immutability so they are never re-fetched. Live search runs strictly for present &amp; upcoming Rating Agency, Regulator, and Government decisions.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      disabled={scrapingCompanyFeed}
-                      onClick={() => void handleScrapeCompanyFeed(true)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap"
-                    >
-                      <Sparkles className={`w-3.5 h-3.5 ${scrapingCompanyFeed ? 'animate-spin' : ''}`} />
-                      <span>
-                        {scrapingCompanyFeed
-                          ? 'Scraping Feed & NepseAlpha…'
-                          : 'Scrape & Distill ShareSansar + NepseAlpha'}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={scrapingArchive}
-                      onClick={() => void handleScrapeShareSansarArchive()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-50 whitespace-nowrap"
-                    >
-                      <Database className={`w-3.5 h-3.5 ${scrapingArchive ? 'animate-spin' : ''}`} />
-                      <span>
-                        {scrapingArchive
-                          ? 'Archiving ShareSansar…'
-                          : 'Scrape & Archive ShareSansar (PDF/HTML/TXT)'}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={refreshingLivePolicy}
-                      onClick={() => void handleRefreshLivePolicyOnly()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap"
-                    >
-                      <Radio className={`w-3.5 h-3.5 ${refreshingLivePolicy ? 'animate-spin' : ''}`} />
-                      <span>
-                        {refreshingLivePolicy
-                          ? 'Searching Present/Future…'
-                          : 'Refresh Present/Future News, Ratings & Govt'}
-                      </span>
-                    </button>
-                  </div>
-                </div>
-
-                {archiveMessage && (
-                  <div className="px-3 py-2 rounded border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/70 dark:bg-emerald-950/30 text-xs text-emerald-800 dark:text-emerald-200">
-                    {archiveMessage}
-                  </div>
-                )}
-                {archiveError && (
-                  <div className="px-3 py-2 rounded border border-red-200 dark:border-red-900/70 bg-red-50/70 dark:bg-red-950/30 text-xs text-red-700 dark:text-red-300">
-                    {archiveError}
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                  {/* Left: Permanent Local Archive */}
-                  <div className="lg:col-span-6 border border-slate-200 dark:border-slate-800 rounded-md p-3.5 bg-slate-50/50 dark:bg-slate-950/40 space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-slate-900 dark:text-slate-100">
-                        Permanent Local Files ({archiveStatus?.documents.length ?? 0})
-                      </span>
-                      <span className="font-mono text-[11px] text-slate-500 tabular-nums">
-                        {archiveStatus
-                          ? `${archiveStatus.immutableAnnualReports} PDFs · ${archiveStatus.rawHtmlSnapshots} HTML · ${Math.round(
-                              archiveStatus.totalBytes / 1024
-                            )} KB`
-                          : '0 KB'}
-                      </span>
-                    </div>
-
-                    {archiveStatus && archiveStatus.documents.length > 0 ? (
-                      <div className="divide-y divide-slate-200/80 dark:divide-slate-800 max-h-60 overflow-y-auto">
-                        {archiveStatus.documents.map((doc) => (
-                          <div key={doc.docId} className="py-2 text-xs space-y-0.5">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="font-medium text-slate-900 dark:text-slate-100 truncate">
-                                {doc.title}
-                              </span>
-                              <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-500 whitespace-nowrap shrink-0">
-                                {doc.immutable && <Lock className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />}
-                                <span>{doc.immutable ? 'Immutable' : 'Snapshot'}</span>
-                              </span>
-                            </div>
-                            <div className="font-mono text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                              {doc.savedFilePath} · {(doc.byteSize / 1024).toFixed(1)} KB · sha:{doc.sha256.slice(0, 8)}
-                              {doc.aiDistilled ? ` · Distilled (${doc.modelUsed})` : ''}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 py-3">
-                        No permanent ShareSansar HTML/PDF/TXT files archived yet for {intel.symbol}. Click{' '}
-                        <strong>Scrape &amp; Archive ShareSansar</strong> to save and distill offline.
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Right: Live Present/Future Policy, Ratings & Govt Decisions */}
-                  <div className="lg:col-span-6 border border-slate-200 dark:border-slate-800 rounded-md p-3.5 bg-slate-50/50 dark:bg-slate-950/40 space-y-2.5">
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-slate-900 dark:text-slate-100">
-                        Live Present &amp; Future Policy / Rating Feed ({livePolicyIntel?.items.length ?? 0})
-                      </span>
-                      <span className="font-mono text-[11px] text-slate-500">
-                        {livePolicyIntel?.generatedAt
-                          ? `Scope: 2025/26+ · ${livePolicyIntel.generatedAt.slice(0, 10)}`
-                          : 'Present & Future Only'}
-                      </span>
-                    </div>
-
-                    {livePolicyIntel && livePolicyIntel.items.length > 0 ? (
-                      <div className="divide-y divide-slate-200/80 dark:divide-slate-800 max-h-60 overflow-y-auto">
-                        {livePolicyIntel.items.map((item) => (
-                          <div key={item.id} className="py-2 text-xs space-y-1">
-                            <div className="flex items-center justify-between gap-2 text-[10px] font-mono text-slate-500">
-                              <span>
-                                {item.category} · {item.authority}
-                              </span>
-                              <span
-                                className={
-                                  item.impact === 'Positive'
-                                    ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
-                                    : item.impact === 'Negative'
-                                      ? 'text-red-600 dark:text-red-400 font-semibold'
-                                      : ''
-                                }
-                              >
-                                {item.impact} · {item.publishedDate}
-                              </span>
-                            </div>
-                            <div className="font-medium text-slate-900 dark:text-slate-100">
-                              {item.title}
-                            </div>
-                            <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
-                              {item.summary}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 py-3">
-                        {livePolicyIntel?.warning ||
-                          `Click Refresh Present/Future News, Ratings & Govt to scan only latest 2025/2026+ Rating Agencies, Regulators & Nepal Government decisions for ${intel.symbol}.`}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </section>
-
-              {/* ShareSansar 7-Tab Company Feed & NepseAlpha Quarterly Intelligence */}
-              <section className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-4">
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-                  <div className="flex items-start gap-2.5">
-                    <FileText className="w-4 h-4 text-emerald-600 dark:text-emerald-400 mt-0.5 shrink-0" />
-                    <div>
-                      <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                        ShareSansar 7-Tab Company Feed &amp; NepseAlpha Quarterly Intelligence
-                      </h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
-                        Daily automated scrape of News, Events, Announcements, Dividends, AGM History, Right Shares, Auctions &amp; NepseAlpha metrics for {intel.symbol} — archived permanently and distilled into the Regulatory Knowledge Base.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    {intel.companyFeedSnapshot && (
-                      <span className="px-2 py-1 text-[11px] font-mono rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 tabular-nums">
-                        Synced {intel.companyFeedSnapshot.lastScrapedAt.slice(0, 16).replace('T', ' ')}
-                        {intel.companyFeedSnapshot.nepseAlpha
-                          ? ` · NepseAlpha: ${intel.companyFeedSnapshot.nepseAlpha.sourceMode}`
-                          : ''}
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setNepseAlphaHtmlOpen((v) => !v)}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
-                    >
-                      <Upload className="w-3.5 h-3.5" />
-                      <span>{nepseAlphaHtmlOpen ? 'Hide NepseAlpha HTML' : 'Import NepseAlpha HTML'}</span>
-                    </button>
-                  </div>
-                </div>
-
-                {nepseAlphaHtmlOpen && (
-                  <div className="p-3.5 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-2.5">
-                    <div className="text-xs text-slate-600 dark:text-slate-300">
-                      If Cloudflare Turnstile blocks automated NepseAlpha retrieval and <code className="font-mono">GEMINI_API_KEY</code> is not set, copy page HTML from{' '}
-                      <a
-                        href={`https://nepsealpha.com/search?q=${encodeURIComponent(intel.symbol)}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-blue-600 dark:text-blue-400 underline"
-                      >
-                        nepsealpha.com/search?q={intel.symbol}
-                      </a>{' '}
-                      and paste below to archive, extract missing quarters, and re-distill.
-                    </div>
-                    <textarea
-                      value={nepseAlphaHtmlInput}
-                      onChange={(e) => setNepseAlphaHtmlInput(e.target.value)}
-                      rows={4}
-                      placeholder="Paste NepseAlpha search/fundamental page HTML source here..."
-                      className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-mono text-slate-800 dark:text-slate-200"
-                    />
-                    <div className="flex items-center justify-end gap-2">
-                      <button
-                        type="button"
-                        disabled={scrapingCompanyFeed || !nepseAlphaHtmlInput.trim()}
-                        onClick={() => void handleScrapeCompanyFeed(true, nepseAlphaHtmlInput)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 whitespace-nowrap"
-                      >
-                        <Upload className="w-3.5 h-3.5" />
-                        <span>{scrapingCompanyFeed ? 'Importing…' : 'Archive & Distill Pasted NepseAlpha HTML'}</span>
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {intel.companyFeedSnapshot ? (
-                  <div className="space-y-4">
-                    {/* Distilled Company Feed Summary */}
-                    {intel.companyFeedSnapshot.distillation && (
-                      <div className="p-3.5 rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <div className="font-semibold text-slate-900 dark:text-slate-100">
-                            Company Intelligence Digest · {intel.companyFeedSnapshot.distillation.regulatoryStanding} Standing
-                          </div>
-                          <div className="font-mono text-[11px] text-slate-500">
-                            {intel.companyFeedSnapshot.distillation.aiDistilled ? 'Gemini AI Distilled' : 'Structured Distiller'} ·{' '}
-                            {intel.companyFeedSnapshot.distillation.model}
-                            {intel.companyFeedSnapshot.distillation.ratingMention
-                              ? ` · Rating: ${intel.companyFeedSnapshot.distillation.ratingMention}`
-                              : ''}
-                          </div>
-                        </div>
-                        <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
-                          {intel.companyFeedSnapshot.distillation.executiveDigest}
-                        </p>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                          <div className="space-y-1">
-                            <div className="font-semibold text-emerald-700 dark:text-emerald-400">Tailwinds</div>
-                            {intel.companyFeedSnapshot.distillation.tailwinds.length > 0 ? (
-                              <ul className="space-y-1 text-slate-600 dark:text-slate-300">
-                                {intel.companyFeedSnapshot.distillation.tailwinds.slice(0, 4).map((t, idx) => (
-                                  <li key={idx}>· {t}</li>
-                                ))}
-                              </ul>
-                            ) : (
-                              <div className="text-slate-400">No explicit tailwinds distilled yet.</div>
-                            )}
-                          </div>
-                          <div className="space-y-1">
-                            <div className="font-semibold text-red-600 dark:text-red-400">Risk Flags</div>
-                            {intel.companyFeedSnapshot.distillation.riskFlags.length > 0 ? (
-                              <ul className="space-y-1 text-slate-600 dark:text-slate-300">
-                                {intel.companyFeedSnapshot.distillation.riskFlags.slice(0, 4).map((r, idx) => (
-                                  <li key={idx}>· {r}</li>
-                                ))}
-                              </ul>
-                            ) : (
-                              <div className="text-slate-400">No major risk flags triggered.</div>
-                            )}
-                          </div>
-                          <div className="space-y-1">
-                            <div className="font-semibold text-blue-700 dark:text-blue-400">Upcoming Catalysts</div>
-                            {intel.companyFeedSnapshot.distillation.upcomingCatalysts.length > 0 ? (
-                              <ul className="space-y-1 text-slate-600 dark:text-slate-300">
-                                {intel.companyFeedSnapshot.distillation.upcomingCatalysts.slice(0, 4).map((c, idx) => (
-                                  <li key={idx}>· {c}</li>
-                                ))}
-                              </ul>
-                            ) : (
-                              <div className="text-slate-400">No pending AGM/book-close catalysts listed.</div>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Segmented Tab Bar */}
-                    <div className="flex flex-wrap gap-1 border-b border-slate-200 dark:border-slate-800 pb-2">
-                      {(
-                        [
-                          { id: 'news', label: `News (${intel.companyFeedSnapshot.counts.news})` },
-                          { id: 'events', label: `Events (${intel.companyFeedSnapshot.counts.events})` },
-                          {
-                            id: 'announcements',
-                            label: `Announcements (${intel.companyFeedSnapshot.counts.announcements})`,
-                          },
-                          {
-                            id: 'dividends',
-                            label: `Dividends (${intel.companyFeedSnapshot.counts.dividends})`,
-                          },
-                          { id: 'agms', label: `AGMs (${intel.companyFeedSnapshot.counts.agms})` },
-                          {
-                            id: 'rightShares',
-                            label: `Right Shares (${intel.companyFeedSnapshot.counts.rightShares})`,
-                          },
-                          {
-                            id: 'auctions',
-                            label: `Auctions (${intel.companyFeedSnapshot.counts.auctions})`,
-                          },
-                          { id: 'nepsealpha', label: 'NepseAlpha Intel' },
-                        ] as const
-                      ).map((tab) => (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          onClick={() => setActiveFeedTab(tab.id)}
-                          className={`px-2.5 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors ${
-                            activeFeedTab === tab.id
-                              ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
-                              : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-                          }`}
-                        >
-                          {tab.label}
-                        </button>
-                      ))}
-                    </div>
-
-                    {/* Tab Body */}
-                    {(activeFeedTab === 'news' ||
-                      activeFeedTab === 'events' ||
-                      activeFeedTab === 'announcements') && (
-                      <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-72 overflow-y-auto">
-                        {intel.companyFeedSnapshot[activeFeedTab].length > 0 ? (
-                          intel.companyFeedSnapshot[activeFeedTab].slice(0, 20).map((item) => (
-                            <div key={item.id} className="py-2.5 text-xs space-y-1">
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="font-mono text-[11px] text-slate-500 tabular-nums">
-                                  {item.publishedDate}
-                                </span>
-                                {item.url && (
-                                  <a
-                                    href={item.url}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="inline-flex items-center gap-1 text-[11px] text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0"
-                                  >
-                                    <span>Read Source</span>
-                                    <ExternalLink className="w-3 h-3" />
-                                  </a>
-                                )}
-                              </div>
-                              <div className="font-medium text-slate-900 dark:text-slate-100">
-                                {item.title}
-                              </div>
-                              {item.bodyText && (
-                                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug line-clamp-3">
-                                  {item.bodyText}
-                                </p>
-                              )}
-                            </div>
-                          ))
-                        ) : (
-                          <div className="py-4 text-xs text-slate-500">
-                            No archived {activeFeedTab} records found for {intel.symbol}.
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    {activeFeedTab === 'dividends' && (
-                      <div className="overflow-x-auto">
-                        {intel.companyFeedSnapshot.dividends.length > 0 ? (
-                          <table className="w-full text-xs text-left border-collapse">
-                            <thead>
-                              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                                <th className="py-2 pr-3 font-medium">Fiscal Year</th>
-                                <th className="py-2 px-3 font-medium text-right">Bonus %</th>
-                                <th className="py-2 px-3 font-medium text-right">Cash %</th>
-                                <th className="py-2 px-3 font-medium text-right">Total %</th>
-                                <th className="py-2 px-3 font-medium">Announcement</th>
-                                <th className="py-2 pl-3 font-medium">Book Close</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono tabular-nums">
-                              {intel.companyFeedSnapshot.dividends.map((d, i) => (
-                                <tr key={i}>
-                                  <td className="py-2 pr-3 font-sans font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
-                                    {d.fiscalYear || '—'}
-                                  </td>
-                                  <td className="py-2 px-3 text-right">{d.bonusPct !== null ? `${d.bonusPct.toFixed(2)}%` : '—'}</td>
-                                  <td className="py-2 px-3 text-right">{d.cashPct !== null ? `${d.cashPct.toFixed(2)}%` : '—'}</td>
-                                  <td className="py-2 px-3 text-right font-semibold">{d.totalPct !== null ? `${d.totalPct.toFixed(2)}%` : '—'}</td>
-                                  <td className="py-2 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">{d.announcementDate || '—'}</td>
-                                  <td className="py-2 pl-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">{d.bookCloseDate || '—'}</td>
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        ) : (
-                          <div className="py-4 text-xs text-slate-500">No dividend history rows archived for {intel.symbol}.</div>
-                        )}
-                      </div>
-                    )}
-
-                    {activeFeedTab === 'agms' && (
-                      <div className="overflow-x-auto">
-                        {intel.companyFeedSnapshot.agms.length > 0 ? (
-                          <table className="w-full text-xs text-left border-collapse">
-                            <thead>
-                              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                                <th className="py-2 pr-3 font-medium">AGM</th>
-                                <th className="py-2 px-3 font-medium">Meeting Date</th>
-                                <th className="py-2 px-3 font-medium">Book Close</th>
-                                <th className="py-2 px-3 font-medium">Venue / Time</th>
-                                <th className="py-2 pl-3 font-medium">Agenda</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                              {intel.companyFeedSnapshot.agms.map((a, i) => (
-                                <tr key={i}>
-                                  <td className="py-2 pr-3 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">{a.agm}</td>
-                                  <td className="py-2 px-3 font-mono tabular-nums whitespace-nowrap">{a.meetingDate || '—'}</td>
-                                  <td className="py-2 px-3 font-mono tabular-nums whitespace-nowrap">{a.bookCloseDate || '—'}</td>
-                                  <td className="py-2 px-3 text-slate-600 dark:text-slate-300">{a.venueTime || '—'}</td>
-                                  <td className="py-2 pl-3 text-slate-600 dark:text-slate-300">{a.agenda || '—'}</td>
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        ) : (
-                          <div className="py-4 text-xs text-slate-500">No AGM history rows archived for {intel.symbol}.</div>
-                        )}
-                      </div>
-                    )}
-
-                    {activeFeedTab === 'rightShares' && (
-                      <div className="overflow-x-auto">
-                        {intel.companyFeedSnapshot.rightShares.length > 0 ? (
-                          <table className="w-full text-xs text-left border-collapse">
-                            <thead>
-                              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                                <th className="py-2 pr-3 font-medium">Ratio</th>
-                                <th className="py-2 px-3 font-medium text-right">Units</th>
-                                <th className="py-2 px-3 font-medium text-right">Issue Price</th>
-                                <th className="py-2 px-3 font-medium">Opening</th>
-                                <th className="py-2 px-3 font-medium">Closing</th>
-                                <th className="py-2 pl-3 font-medium">Issue Manager</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono tabular-nums">
-                              {intel.companyFeedSnapshot.rightShares.map((rs, i) => (
-                                <tr key={i}>
-                                  <td className="py-2 pr-3 font-sans font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">{rs.ratioValue}</td>
-                                  <td className="py-2 px-3 text-right">{rs.totalUnits !== null ? rs.totalUnits.toLocaleString() : '—'}</td>
-                                  <td className="py-2 px-3 text-right">{rs.issuePrice !== null ? `Rs ${rs.issuePrice}` : '—'}</td>
-                                  <td className="py-2 px-3 whitespace-nowrap">{rs.openingDate || '—'}</td>
-                                  <td className="py-2 px-3 whitespace-nowrap">{rs.closingDate || '—'}</td>
-                                  <td className="py-2 pl-3 font-sans text-slate-600 dark:text-slate-300">{rs.issueManager || '—'}</td>
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        ) : (
-                          <div className="py-4 text-xs text-slate-500">No right share history archived for {intel.symbol}.</div>
-                        )}
-                      </div>
-                    )}
-
-                    {activeFeedTab === 'auctions' && (
-                      <div className="overflow-x-auto">
-                        {intel.companyFeedSnapshot.auctions.length > 0 ? (
-                          <table className="w-full text-xs text-left border-collapse">
-                            <thead>
-                              <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500">
-                                <th className="py-2 pr-3 font-medium">Share Type</th>
-                                <th className="py-2 px-3 font-medium text-right">Units</th>
-                                <th className="py-2 px-3 font-medium text-right">Cut-Off</th>
-                                <th className="py-2 px-3 font-medium">Opening</th>
-                                <th className="py-2 px-3 font-medium">Closing</th>
-                                <th className="py-2 pl-3 font-medium">Issue Manager</th>
-                              </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono tabular-nums">
-                              {intel.companyFeedSnapshot.auctions.map((au, i) => (
-                                <tr key={i}>
-                                  <td className="py-2 pr-3 font-sans font-medium text-slate-900 dark:text-slate-100">{au.shareType}</td>
-                                  <td className="py-2 px-3 text-right">{au.totalAuctionUnits !== null ? au.totalAuctionUnits.toLocaleString() : '—'}</td>
-                                  <td className="py-2 px-3 text-right">{au.cutOffPrice !== null ? `Rs ${au.cutOffPrice}` : '—'}</td>
-                                  <td className="py-2 px-3 whitespace-nowrap">{au.openingDate || '—'}</td>
-                                  <td className="py-2 px-3 whitespace-nowrap">{au.closingDate || '—'}</td>
-                                  <td className="py-2 pl-3 font-sans text-slate-600 dark:text-slate-300">{au.issueManager || '—'}</td>
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        ) : (
-                          <div className="py-4 text-xs text-slate-500">No auction history archived for {intel.symbol}.</div>
-                        )}
-                      </div>
-                    )}
-
-                    {activeFeedTab === 'nepsealpha' && (
-                      <div className="space-y-3 text-xs">
-                        {intel.companyFeedSnapshot.nepseAlpha ? (
-                          <>
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-semibold text-slate-900 dark:text-slate-100">
-                                Source Mode: {intel.companyFeedSnapshot.nepseAlpha.sourceMode}
-                              </span>
-                              <a
-                                href={intel.companyFeedSnapshot.nepseAlpha.searchUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
-                              >
-                                <span>Open NepseAlpha Search</span>
-                                <ExternalLink className="w-3 h-3" />
-                              </a>
-                            </div>
-
-                            {intel.companyFeedSnapshot.nepseAlpha.warning && (
-                              <div className="px-3 py-2 rounded border border-amber-200 dark:border-amber-900/70 bg-amber-50/70 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300">
-                                {intel.companyFeedSnapshot.nepseAlpha.warning}
-                              </div>
-                            )}
-
-                            {intel.companyFeedSnapshot.nepseAlpha.summary && (
-                              <p className="text-slate-700 dark:text-slate-200 leading-relaxed">
-                                {intel.companyFeedSnapshot.nepseAlpha.summary}
-                              </p>
-                            )}
-
-                            {intel.companyFeedSnapshot.nepseAlpha.extractedMetrics && (
-                              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 pt-1">
-                                {[
-                                  {
-                                    label: 'Period',
-                                    val: intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.periodLabel || '—',
-                                  },
-                                  {
-                                    label: 'EPS',
-                                    val: fmtRs(intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.eps, 2),
-                                  },
-                                  {
-                                    label: 'BVPS',
-                                    val: fmtRs(intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.bvps, 1),
-                                  },
-                                  {
-                                    label: 'ROE',
-                                    val: fmtPct(intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.roePct),
-                                  },
-                                  {
-                                    label: 'P/E',
-                                    val:
-                                      intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.pe !== null
-                                        ? `${intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.pe.toFixed(1)}x`
-                                        : '—',
-                                  },
-                                  {
-                                    label: 'Net Profit',
-                                    val: fmtCr(intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.netProfitCr, 2),
-                                  },
-                                ].map((m) => (
-                                  <div
-                                    key={m.label}
-                                    className="p-2 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
-                                  >
-                                    <div className="text-[10px] text-slate-500">{m.label}</div>
-                                    <div className="font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-100">
-                                      {m.val}
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
-
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                              <div>
-                                <div className="font-semibold text-slate-800 dark:text-slate-200 mb-1">
-                                  Quarterly Signals
-                                </div>
-                                <ul className="space-y-1 text-slate-600 dark:text-slate-300">
-                                  {intel.companyFeedSnapshot.nepseAlpha.quarterlySignals.length > 0 ? (
-                                    intel.companyFeedSnapshot.nepseAlpha.quarterlySignals.map((s, i) => (
-                                      <li key={i}>· {s}</li>
-                                    ))
-                                  ) : (
-                                    <li className="text-slate-400">None recorded</li>
-                                  )}
-                                </ul>
-                              </div>
-                              <div>
-                                <div className="font-semibold text-slate-800 dark:text-slate-200 mb-1">
-                                  Valuation &amp; Technical
-                                </div>
-                                <ul className="space-y-1 text-slate-600 dark:text-slate-300">
-                                  {intel.companyFeedSnapshot.nepseAlpha.valuationAndTechnicalNotes.length > 0 ? (
-                                    intel.companyFeedSnapshot.nepseAlpha.valuationAndTechnicalNotes.map((s, i) => (
-                                      <li key={i}>· {s}</li>
-                                    ))
-                                  ) : (
-                                    <li className="text-slate-400">None recorded</li>
-                                  )}
-                                </ul>
-                              </div>
-                              <div>
-                                <div className="font-semibold text-slate-800 dark:text-slate-200 mb-1">
-                                  Dividend &amp; Corporate
-                                </div>
-                                <ul className="space-y-1 text-slate-600 dark:text-slate-300">
-                                  {intel.companyFeedSnapshot.nepseAlpha.dividendAndCorporateNotes.length > 0 ? (
-                                    intel.companyFeedSnapshot.nepseAlpha.dividendAndCorporateNotes.map((s, i) => (
-                                      <li key={i}>· {s}</li>
-                                    ))
-                                  ) : (
-                                    <li className="text-slate-400">None recorded</li>
-                                  )}
-                                </ul>
-                              </div>
-                            </div>
-                          </>
-                        ) : (
-                          <div className="py-3 text-slate-500">
-                            NepseAlpha snapshot has not been fetched yet for {intel.symbol}.
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <p className="text-xs text-slate-500 dark:text-slate-400 py-2">
-                    No ShareSansar 7-tab feed or NepseAlpha snapshot archived yet for {intel.symbol}. Click{' '}
-                    <strong>Scrape &amp; Distill ShareSansar + NepseAlpha</strong> above or wait for the scheduled 10:00 AM daily run.
-                  </p>
-                )}
-              </section>
-
               {activeFyTab === 'compare' ? (
                 /* Dedicated Multi-Year Comparison Tab */
                 <div className="space-y-5">
@@ -1928,8 +952,6 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
                     <ComparisonMatrixSection
                       comparison={intel.comparison}
                       fiscalYears={intel.fiscalYears}
-                      onBackfillQuarters={() => void handleBackfillQuarters()}
-                      backfillingQuarters={backfillingQuarters}
                     />
                   )}
                   <AnnualTrendCharts
@@ -2208,8 +1230,6 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
                     <ComparisonMatrixSection
                       comparison={intel.comparison}
                       fiscalYears={intel.fiscalYears}
-                      onBackfillQuarters={() => void handleBackfillQuarters()}
-                      backfillingQuarters={backfillingQuarters}
                     />
                   )}
 
@@ -2224,21 +1244,10 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
                             Stored Statement Disclosures · FY {activeFyReport.fiscalYear}
                           </h3>
                         </div>
-                        <div className="flex items-center gap-3">
-                          <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                            {activeFyReport.quarterHistoryInFy.length} period record(s) ·{' '}
-                            {activeFyReport.lineItemHighlights.length} extracted line items
-                          </span>
-                          <button
-                            type="button"
-                            disabled={backfillingQuarters}
-                            onClick={() => void handleBackfillQuarters()}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap shrink-0"
-                          >
-                            <Database className={`w-3 h-3 ${backfillingQuarters ? 'animate-spin' : ''}`} />
-                            <span>{backfillingQuarters ? 'Syncing…' : 'Backfill Quarters'}</span>
-                          </button>
-                        </div>
+                        <span className="text-xs text-slate-500 dark:text-slate-400">
+                          {activeFyReport.quarterHistoryInFy.length} period record(s) ·{' '}
+                          {activeFyReport.lineItemHighlights.length} extracted line items
+                        </span>
                       </div>
 
                       {activeFyReport.quarterHistoryInFy.length > 0 && (
@@ -2343,9 +1352,7 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
 const ComparisonMatrixSection: React.FC<{
   comparison: NonNullable<AnnualReportIntelligenceResponse['comparison']>;
   fiscalYears: FiscalYearReportAnalysis[];
-  onBackfillQuarters?: () => void;
-  backfillingQuarters?: boolean;
-}> = ({ comparison, fiscalYears, onBackfillQuarters, backfillingQuarters }) => {
+}> = ({ comparison, fiscalYears }) => {
   return (
     <section className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -2418,26 +1425,9 @@ const ComparisonMatrixSection: React.FC<{
       {/* Multi-Year Cross-Tab Snapshot when 2+ FYs exist */}
       {fiscalYears.length > 1 && (
         <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200">
-              All Indexed Fiscal Years Side-by-Side
-            </h4>
-            {onBackfillQuarters && (
-              <button
-                type="button"
-                disabled={backfillingQuarters}
-                onClick={onBackfillQuarters}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 whitespace-nowrap shrink-0"
-              >
-                <Database className={`w-3 h-3 ${backfillingQuarters ? 'animate-spin' : ''}`} />
-                <span>
-                  {backfillingQuarters
-                    ? 'Backfilling Missing FY / Quarters…'
-                    : 'Backfill Missing Quarters (ShareSansar)'}
-                </span>
-              </button>
-            )}
-          </div>
+          <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+            All Indexed Fiscal Years Side-by-Side
+          </h4>
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
               <thead>

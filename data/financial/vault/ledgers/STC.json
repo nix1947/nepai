@@ -3,7 +3,7 @@
   "companyName": "Salt Trading Corporation Limited",
   "sector": "Trading & Others",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-02T11:00:29.475Z",
+  "updatedAt": "2026-11-27T08:56:37.910Z",
   "records": [
     {
       "id": "STC:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-12-02T11:00:25.535Z",
+      "collectionDate": "2026-11-27T08:31:02.787Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/stc",
       "validationStatus": "Verified",
@@ -39,25 +39,21 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": 12225697.49,
+          "value": 12225697490,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q4 FY 2082/83",
           "source": "ShareSansar"
         },
         "operatingProfit": {
-          "value": 540555.52,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "ebit": {
-          "value": 540555.52,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
           "value": 1.12,
@@ -81,11 +77,9 @@
           "period": "Q4 FY 2082/83"
         },
         "roicPct": {
-          "value": 0.01,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
-          "period": "Q4 FY 2082/83"
+          "provenance": "Unavailable"
         },
         "bvps": {
           "value": null,
@@ -517,7 +511,7 @@
           "section": "General",
           "particulars": "Revenue from Operations",
           "rawValue": "12,225,697.49",
-          "numericValue": 12225697.49
+          "numericValue": 12225697490
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",
@@ -573,7 +567,7 @@
           "section": "General",
           "particulars": "Profit from Operations",
           "rawValue": "540,555.52",
-          "numericValue": 540555.52
+          "numericValue": 540555520
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",

@@ -2,8 +2,6 @@ import fs from 'fs';
 import path from 'path';
 import type {
   CompanyFinancialSnapshot,
-  HistoricalBackfillScrapeOutput,
-  ShareSansarAnnouncementQuarterNotice,
 } from '../financialScraper.ts';
 import type { StockResearchResponse } from '../../src/types/market.ts';
 import type {
@@ -91,7 +89,7 @@ export function createEmptyMetrics(): NormalizedFinancialMetrics {
  * Parses human text figures from verified research records (e.g. "Rs 4.10 crore", "Rs 120.5 million", "14.5%", "18.2x").
  * Never guesses when text is "Unavailable" or "N/A".
  */
-export function parseHumanNumeric(raw: string | undefined | null, kind: 'money' | 'ratio' | 'percent'): number | null {
+function parseHumanNumeric(raw: string | undefined | null, kind: 'money' | 'ratio' | 'percent'): number | null {
   if (!raw) return null;
   const s = raw.trim();
   const lower = s.toLowerCase();
@@ -108,34 +106,25 @@ export function parseHumanNumeric(raw: string | undefined | null, kind: 'money' 
     return null;
   }
 
-  // Strip quarter/fiscal-year markers before numeric extraction so "Reported per Q1 2081/82" never parses "1" as Rs 1
-  const cleanedForNum = s
-    .replace(/\((?:q[1-4]|fy|20\d{2}|[6-9]\d)[^)]*\)/gi, ' ')
-    .replace(/\b(?:fy\s*)?20\d{2}\s*[-/]\s*(?:20)?\d{2}\b/gi, ' ')
-    .replace(/\b(?:q[1-4]|1st|2nd|3rd|4th)\b/gi, ' ');
-
-  const m = cleanedForNum.replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+  const m = s.replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
   if (!m) return null;
   const base = Number(m[0]);
   if (!Number.isFinite(base)) return null;
 
   if (kind === 'money') {
-    if (/\bkharba\b/i.test(lower)) {
-      return base * 100_000_000_000;
-    }
-    if (/\barba\b|\barab\b|\bbillion\b|\bbn\b/i.test(lower)) {
+    if (lower.includes('arab') || lower.includes('billion') || /\bbn\b/.test(lower)) {
       return base * 1_000_000_000;
     }
-    if (/\bcrores?\b|\bcr\b/i.test(lower)) {
+    if (lower.includes('crore') || /\bcr\b/.test(lower)) {
       return base * 10_000_000;
     }
-    if (/\bmillions?\b|\bmn\b/i.test(lower)) {
+    if (lower.includes('million') || /\bmn\b/.test(lower)) {
       return base * 1_000_000;
     }
-    if (/\blakhs?\b|\blac\b/i.test(lower)) {
+    if (lower.includes('lakh')) {
       return base * 100_000;
     }
-    if (lower.includes("'000") || /\bthousands?\b/i.test(lower)) {
+    if (lower.includes("'000") || lower.includes('thousand')) {
       return base * 1_000;
     }
   }
@@ -177,33 +166,6 @@ export function enrichDerivedMetrics(
   }
 
   if (
-    m.netWorth.value === null &&
-    m.shareCapital.value !== null &&
-    (m.reserves.value !== null || m.retainedEarnings.value !== null)
-  ) {
-    m.netWorth = calculated(
-      m.shareCapital.value + (m.reserves.value ?? 0) + (m.retainedEarnings.value ?? 0),
-      'NPR',
-      'Paid-up Capital + Reserves + Retained Earnings',
-      periodLabel
-    );
-  }
-
-  if (
-    m.outstandingShares.value === null &&
-    m.shareCapital.value !== null &&
-    m.shareCapital.value > 0
-  ) {
-    // NEPSE standard par value is Rs 100 per share
-    m.outstandingShares = calculated(
-      Math.round(m.shareCapital.value / 100),
-      'shares',
-      'Derived from Share Capital / Rs 100 par value',
-      periodLabel
-    );
-  }
-
-  if (
     m.bvps.value === null &&
     m.netWorth.value !== null &&
     m.outstandingShares.value !== null &&
@@ -218,15 +180,15 @@ export function enrichDerivedMetrics(
   }
 
   if (
-    m.netWorth.value === null &&
-    m.bvps.value !== null &&
-    m.outstandingShares.value !== null &&
-    m.outstandingShares.value > 0
+    m.outstandingShares.value === null &&
+    m.shareCapital.value !== null &&
+    m.shareCapital.value > 0
   ) {
-    m.netWorth = calculated(
-      Math.round(m.bvps.value * m.outstandingShares.value),
-      'NPR',
-      'BVPS * Outstanding Shares',
+    // NEPSE standard par value is Rs 100 per share
+    m.outstandingShares = calculated(
+      Math.round(m.shareCapital.value / 100),
+      'shares',
+      'Derived from Share Capital / Rs 100 par value',
       periodLabel
     );
   }
@@ -251,15 +213,12 @@ export function enrichDerivedMetrics(
     m.revenue.value !== null &&
     m.revenue.value > 0
   ) {
-    const derivedMargin = round2((m.netProfit.value / m.revenue.value) * 100);
-    if (Math.abs(derivedMargin) <= 500) {
-      m.netProfitMarginPct = calculated(
-        derivedMargin,
-        '%',
-        'Net Profit / Revenue',
-        periodLabel
-      );
-    }
+    m.netProfitMarginPct = calculated(
+      round2((m.netProfit.value / m.revenue.value) * 100),
+      '%',
+      'Net Profit / Revenue',
+      periodLabel
+    );
   }
 
   if (
@@ -268,16 +227,12 @@ export function enrichDerivedMetrics(
     m.netWorth.value !== null &&
     m.netWorth.value > 0
   ) {
-    const derivedRoe = round2(((m.netProfit.value * annualMult) / m.netWorth.value) * 100);
-    // Reject obvious unit-mismatch artifacts (e.g. unscaled Net Worth in Arba vs Net Profit in Crore)
-    if (Math.abs(derivedRoe) <= 500) {
-      m.roePct = calculated(
-        derivedRoe,
-        '%',
-        'Annualized Net Profit / Total Equity',
-        periodLabel
-      );
-    }
+    m.roePct = calculated(
+      round2(((m.netProfit.value * annualMult) / m.netWorth.value) * 100),
+      '%',
+      'Annualized Net Profit / Total Equity',
+      periodLabel
+    );
   }
 
   if (
@@ -286,15 +241,12 @@ export function enrichDerivedMetrics(
     m.totalAssets.value !== null &&
     m.totalAssets.value > 0
   ) {
-    const derivedRoa = round2(((m.netProfit.value * annualMult) / m.totalAssets.value) * 100);
-    if (Math.abs(derivedRoa) <= 200) {
-      m.roaPct = calculated(
-        derivedRoa,
-        '%',
-        'Annualized Net Profit / Total Assets',
-        periodLabel
-      );
-    }
+    m.roaPct = calculated(
+      round2(((m.netProfit.value * annualMult) / m.totalAssets.value) * 100),
+      '%',
+      'Annualized Net Profit / Total Assets',
+      periodLabel
+    );
   }
 
   if (isFinancial) {
@@ -484,20 +436,14 @@ export function normalizeShareSansarSnapshot(
 
     for (const tab of snapshot.tabs || []) {
       const header0 = (tab.headers?.[0] || '').toLowerCase();
-      const titleLower = (tab.title || '').toLowerCase();
-      const combinedHeader = `${header0} ${titleLower}`;
       const tabMultiplier =
-        combinedHeader.includes("'000") ||
-        combinedHeader.includes('in 000') ||
-        combinedHeader.includes('thousand')
+        header0.includes("'000") || header0.includes('thousand')
           ? 1_000
-          : combinedHeader.includes('crore')
+          : header0.includes('crore')
             ? 10_000_000
-            : combinedHeader.includes('million')
-              ? 1_000_000
-              : combinedHeader.includes('lakh')
-                ? 100_000
-                : 1;
+            : header0.includes('lakh')
+              ? 100_000
+              : 1;
 
       // Determine column index matching this period inside tab.headers
       let colIdx = tab.headers.slice(1).findIndex((h) => h.trim() === rawPeriod.trim());
@@ -508,34 +454,21 @@ export function normalizeShareSansarSnapshot(
         const val = row.numericValues?.[colIdx] ?? null;
         const rawStr = row.values?.[colIdx] ?? '';
         const pLower = row.particulars.toLowerCase();
+        const isThousandRow = pLower.includes("'000") || tabMultiplier === 1_000;
         const isMoneyTab =
           tab.key.includes('balance') ||
           tab.key.includes('profit') ||
           tab.key.includes('cash') ||
-          tab.key.includes('news_table') ||
-          tabMultiplier > 1 ||
           pLower.includes("(in rs '000'") ||
           pLower.includes('(rs. in');
-        const isPerShareOrRatio =
-          pLower.includes('per share') ||
-          pLower.includes('(%)') ||
-          pLower.includes('ratio') ||
-          pLower.includes('times') ||
-          /\beps\b/.test(pLower) ||
-          pLower.includes('market price') ||
-          pLower.includes('qtr end price') ||
-          pLower.includes('npl') ||
-          pLower.includes('capital adequacy') ||
-          pLower.includes('cost of fund') ||
-          pLower.includes('cd ratio');
-        const mult = isPerShareOrRatio ? 1 : pLower.includes("'000") ? 1_000 : isMoneyTab ? tabMultiplier : 1;
+        const mult = pLower.includes("'000") ? 1_000 : isMoneyTab ? tabMultiplier : 1;
 
         rawLineItems.push({
           tab: tab.title,
           section: row.section,
           particulars: row.particulars,
           rawValue: rawStr,
-          numericValue: val !== null ? val * mult : val,
+          numericValue: val !== null && !pLower.includes('per share') ? val * mult : val,
         });
 
         if (val === null) continue;
@@ -544,8 +477,7 @@ export function normalizeShareSansarSnapshot(
         if (
           pLower.includes('basic earnings per share') ||
           pLower === 'eps' ||
-          pLower.includes('earnings per share') ||
-          (/\beps\b/.test(pLower) && !pLower.includes('dividend'))
+          pLower.includes('earnings per share')
         ) {
           metrics.eps = reported(val, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (
@@ -553,7 +485,7 @@ export function normalizeShareSansarSnapshot(
           pLower.includes('book value per share')
         ) {
           metrics.bvps = reported(val, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
-        } else if (pLower.includes('p/e ratio') || pLower.includes('pe ratio')) {
+        } else if (pLower.includes('p/e ratio') || pLower === 'pe ratio') {
           metrics.reportedPe = reported(val, 'x', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower.includes('p/b') || pLower.includes('price to book')) {
           metrics.reportedPb = reported(val, 'x', parsedPeriod.periodLabel, 'ShareSansar');
@@ -569,19 +501,10 @@ export function normalizeShareSansarSnapshot(
           metrics.carPct = reported(val, '%', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower.includes('credit to deposit') || pLower.includes('cd ratio')) {
           metrics.cdRatioPct = reported(val, '%', parsedPeriod.periodLabel, 'ShareSansar');
-        } else if (pLower.includes('cost of fund')) {
+        } else if (pLower.includes('cost of funds')) {
           metrics.costOfFundsPct = reported(val, '%', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower.includes('no. of outstanding shares') || pLower.includes('outstanding shares')) {
           metrics.outstandingShares = reported(val, 'shares', parsedPeriod.periodLabel, 'ShareSansar');
-        } else if (pLower.includes('paid up excluding pref')) {
-          if (val > 0) {
-            metrics.outstandingShares = calculated(
-              Math.round((val * mult) / 100),
-              'shares',
-              'Derived from Ordinary Paid-up Capital / Rs 100 par',
-              parsedPeriod.periodLabel
-            );
-          }
         } else if (pLower.includes("total shareholder's equity") || pLower === 'total equity' || pLower === 'net worth') {
           metrics.netWorth = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower === 'total assets') {
@@ -607,9 +530,9 @@ export function normalizeShareSansarSnapshot(
         ) {
           totalDebtAcc += val * mult;
           hasDebtPart = true;
-        } else if (pLower.includes('deposits from customers') || pLower === 'deposits' || pLower === 'deposit') {
+        } else if (pLower.includes('deposits from customers') || pLower === 'deposits') {
           metrics.deposits = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
-        } else if (pLower.includes('loans and advances') || pLower === 'loans & advances') {
+        } else if (pLower.includes('loans and advances to customers')) {
           metrics.loans = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower === 'current assets' || pLower === 'total current assets') {
           metrics.currentAssets = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
@@ -635,7 +558,7 @@ export function normalizeShareSansarSnapshot(
         } else if (
           pLower === 'total operating income' ||
           pLower === 'revenue' ||
-          pLower.includes('revenue from operation') ||
+          pLower.includes('revenue from operations') ||
           pLower.includes('income from sale of electricity') ||
           pLower.includes('net premium')
         ) {
@@ -643,8 +566,6 @@ export function normalizeShareSansarSnapshot(
           if (pLower.includes('net premium')) {
             metrics.netPremium = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
           }
-        } else if (pLower === 'net interest income' && metrics.revenue.provenance === 'Unavailable') {
-          metrics.revenue = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower.includes('depreciation')) {
           metrics.depreciation = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower === 'interest expense' || pLower.includes('finance cost')) {
@@ -706,149 +627,6 @@ export function normalizeShareSansarSnapshot(
   }
 
   return records;
-}
-
-/**
- * Converts a ShareSansar category=11 financial announcement notice
- * (which provides exact Fiscal Year, Quarter, publicationDate, and Net Profit headline)
- * into a QuarterlyStatementRecord for historical quarter continuity.
- */
-export function normalizeAnnouncementNoticeRecord(
-  notice: ShareSansarAnnouncementQuarterNotice,
-  meta: {
-    symbol: string;
-    companyName: string;
-    sector: string;
-  }
-): QuarterlyStatementRecord {
-  const sym = meta.symbol.trim().toUpperCase();
-  const { sector, sectorGroup } = classifySectorGroup(sym, meta.companyName, meta.sector);
-  const metrics = createEmptyMetrics();
-  if (notice.netProfitNpr !== null && Number.isFinite(notice.netProfitNpr)) {
-    metrics.netProfit = reported(
-      notice.netProfitNpr,
-      'NPR',
-      notice.periodLabel,
-      'ShareSansar Announcement'
-    );
-  }
-
-  const rawLineItems: StatementLineItem[] = [];
-  if (notice.netProfitNpr !== null) {
-    rawLineItems.push({
-      tab: 'ShareSansar Financial Report Announcement',
-      section: 'Headline Disclosure',
-      particulars: 'Net Profit (Announcement Notice)',
-      rawValue: `Rs ${(notice.netProfitNpr / 1e7).toFixed(2)} Cr`,
-      numericValue: notice.netProfitNpr,
-    });
-  }
-
-  const rec: QuarterlyStatementRecord = {
-    id: `${sym}:${notice.fiscalYear}:${notice.quarter}`,
-    symbol: sym,
-    companyName: meta.companyName || sym,
-    sector,
-    sectorGroup,
-    fiscalYear: notice.fiscalYear,
-    quarter: notice.quarter,
-    periodLabel: notice.periodLabel,
-    sortKey: computePeriodSortKey(notice.fiscalYear, notice.quarter),
-    publicationDate: notice.publishedDate,
-    collectionDate: notice.publishedDate || new Date().toISOString(),
-    dataSource: 'ShareSansar',
-    sourceUrl: notice.sourceUrl || null,
-    validationStatus: 'Incomplete',
-    validationNotes: [
-      `Official ${notice.periodLabel} announcement notice indexed (${notice.headline}).`,
-    ],
-    dataQualityFlags: [],
-    metrics,
-    lineItemsCount: rawLineItems.length,
-    rawLineItems,
-  };
-
-  const valResult = runAccountingValidation(rec);
-  rec.validationStatus = valResult.validationStatus;
-  rec.validationNotes = Array.from(new Set([...rec.validationNotes, ...valResult.notes]));
-  rec.dataQualityFlags = valResult.flags;
-  return rec;
-}
-
-/**
- * Ingests all historical periods from a ShareSansar backfill run into FundamentalVault:
- * first upserting announcement notices (Q1..Q4 across years), then overlaying full HTML tables
- * from Company Analysis/News articles and the latest quarterly widget so rich tables take priority
- * while keeping publication dates and missing interim quarters.
- */
-export function ingestShareSansarHistoricalBackfill(
-  vault: FundamentalVault,
-  backfill: HistoricalBackfillScrapeOutput
-): {
-  upsertedPeriods: string[];
-  recordsInLedger: number;
-  fiscalYearsInLedger: number;
-} {
-  vault.initIfNeeded();
-  const upsertedSet = new Set<string>();
-
-  for (const notice of backfill.announcementNotices) {
-    const rec = normalizeAnnouncementNoticeRecord(notice, {
-      symbol: backfill.symbol,
-      companyName: backfill.companyName,
-      sector: backfill.sector,
-    });
-    const sources = notice.sourceUrl
-      ? [
-          {
-            title: `${backfill.symbol} ${notice.periodLabel} Financial Notice`,
-            uri: notice.sourceUrl,
-            category: 'ShareSansar Announcement',
-          },
-        ]
-      : [];
-    vault.upsertStatementRecord(rec, sources);
-    upsertedSet.add(rec.periodLabel);
-  }
-
-  // Oldest article snapshots first, newest/merged widget last so newest reported columns refine prior periods
-  for (const snap of backfill.articleSnapshots) {
-    const recs = normalizeShareSansarSnapshot(snap);
-    for (const rec of recs) {
-      vault.upsertStatementRecord(rec, [
-        {
-          title: `${backfill.symbol} ${rec.periodLabel} ShareSansar Analysis`,
-          uri: snap.sourceUrl,
-          category: 'ShareSansar Analysis',
-        },
-      ]);
-      upsertedSet.add(rec.periodLabel);
-    }
-  }
-
-  if (backfill.mergedSnapshot) {
-    const recs = normalizeShareSansarSnapshot(backfill.mergedSnapshot);
-    for (const rec of recs) {
-      vault.upsertStatementRecord(rec, [
-        {
-          title: `${backfill.symbol} ShareSansar Quarterly Snapshot`,
-          uri: backfill.mergedSnapshot.sourceUrl,
-          category: 'Financial Portal',
-        },
-      ]);
-      upsertedSet.add(rec.periodLabel);
-    }
-  }
-
-  vault.writeConsolidatedQuarterlyCsv();
-  const ledger = vault.getCompanyLedger(backfill.symbol);
-  const fyCount = new Set((ledger?.records ?? []).map((r) => r.fiscalYear)).size;
-
-  return {
-    upsertedPeriods: Array.from(upsertedSet),
-    recordsInLedger: ledger?.records.length ?? 0,
-    fiscalYearsInLedger: fyCount,
-  };
 }
 
 /**
@@ -1634,22 +1412,6 @@ export class FundamentalVault {
           fs.readFileSync(path.join(this.ledgersDir, file), 'utf8')
         ) as CompanyLedgerFile;
         if (parsed && parsed.symbol) {
-          for (const rec of parsed.records || []) {
-            if (
-              rec.metrics?.roePct?.provenance === 'Calculated' &&
-              rec.metrics.roePct.value !== null &&
-              Math.abs(rec.metrics.roePct.value) > 500
-            ) {
-              rec.metrics.roePct = unavailable('%', 'Reset extreme calculated ratio');
-            }
-            if (
-              rec.metrics?.roaPct?.provenance === 'Calculated' &&
-              rec.metrics.roaPct.value !== null &&
-              Math.abs(rec.metrics.roaPct.value) > 200
-            ) {
-              rec.metrics.roaPct = unavailable('%', 'Reset extreme calculated ratio');
-            }
-          }
           this.cache.set(parsed.symbol.toUpperCase(), parsed);
         }
       } catch {
@@ -1744,13 +1506,7 @@ export class FundamentalVault {
               ? 2
               : 1;
 
-      if (record.dataSource === 'Cached Audit' && prev.dataSource === 'Cached Audit') {
-        // Re-normalized Cached Audit replaces stale/corrupted previously persisted Cached Audit entries
-        existing.records[idx] = {
-          ...record,
-          publicationDate: record.publicationDate || prev.publicationDate,
-        };
-      } else if (priority(record.dataSource) >= priority(prev.dataSource)) {
+      if (priority(record.dataSource) >= priority(prev.dataSource)) {
         // Preserve any non-unavailable fields from previous record (e.g. OCF or publicationDate) if new doesn't have them
         const mergedMetrics = { ...record.metrics };
         for (const k of Object.keys(mergedMetrics) as Array<keyof NormalizedFinancialMetrics>) {
@@ -1758,29 +1514,11 @@ export class FundamentalVault {
             mergedMetrics[k] = prev.metrics[k];
           }
         }
-        const reEnriched = enrichDerivedMetrics(
-          mergedMetrics,
-          record.sectorGroup,
-          record.quarter,
-          record.periodLabel
-        );
-        const mergedLineItems =
-          (record.rawLineItems?.length ?? 0) >= (prev.rawLineItems?.length ?? 0)
-            ? record.rawLineItems
-            : prev.rawLineItems;
-        const mergedRec: QuarterlyStatementRecord = {
+        existing.records[idx] = {
           ...record,
           publicationDate: record.publicationDate || prev.publicationDate,
-          sourceUrl: record.sourceUrl || prev.sourceUrl,
-          metrics: reEnriched,
-          lineItemsCount: Math.max(record.lineItemsCount, prev.lineItemsCount),
-          rawLineItems: mergedLineItems,
+          metrics: mergedMetrics,
         };
-        const valRes = runAccountingValidation(mergedRec);
-        mergedRec.validationStatus = valRes.validationStatus;
-        mergedRec.validationNotes = valRes.notes;
-        mergedRec.dataQualityFlags = valRes.flags;
-        existing.records[idx] = mergedRec;
       }
     }
 

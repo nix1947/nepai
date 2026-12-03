@@ -3,7 +3,7 @@
   "companyName": "Salt Trading Corporation Limited",
   "sector": "Trading & Others",
   "sectorGroup": "Other",
-  "updatedAt": "2026-11-27T08:56:37.910Z",
+  "updatedAt": "2026-12-03T15:09:34.948Z",
   "records": [
     {
       "id": "STC:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:02.787Z",
+      "collectionDate": "2026-12-03T15:09:31.592Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/stc",
       "validationStatus": "Verified",
@@ -46,14 +46,18 @@
           "source": "ShareSansar"
         },
         "operatingProfit": {
-          "value": null,
+          "value": 540555520,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "ebit": {
-          "value": null,
+          "value": 540555520,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "netProfitMarginPct": {
           "value": 1.12,
@@ -77,9 +81,11 @@
           "period": "Q4 FY 2082/83"
         },
         "roicPct": {
-          "value": null,
+          "value": 5.55,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
+          "period": "Q4 FY 2082/83"
         },
         "bvps": {
           "value": null,

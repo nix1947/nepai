@@ -3,7 +3,7 @@
   "companyName": "Bottlers Nepal Limited (Balaju)",
   "sector": "Manufacturing & Processing",
   "sectorGroup": "Manufacturing",
-  "updatedAt": "2026-12-02T11:00:29.391Z",
+  "updatedAt": "2026-12-03T15:09:34.867Z",
   "records": [
     {
       "id": "BNL:2083/84:Q1",
@@ -39,21 +39,21 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": 3771224,
+          "value": 3771224000,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
           "source": "ShareSansar"
         },
         "operatingProfit": {
-          "value": 413337,
+          "value": 413337000,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
           "source": "ShareSansar"
         },
         "ebit": {
-          "value": 413337,
+          "value": 413337000,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -81,7 +81,7 @@
           "period": "Q1 FY 2083/84"
         },
         "roicPct": {
-          "value": 0.01,
+          "value": 13.54,
           "unit": "%",
           "provenance": "Calculated",
           "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
@@ -510,7 +510,7 @@
           "section": "General",
           "particulars": "Revenue from Operations",
           "rawValue": "3,771,224.00",
-          "numericValue": 3771224
+          "numericValue": 3771224000
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",
@@ -559,7 +559,7 @@
           "section": "General",
           "particulars": "Profit from Operations",
           "rawValue": "413,337.00",
-          "numericValue": 413337
+          "numericValue": 413337000
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",

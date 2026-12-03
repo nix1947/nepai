@@ -3,7 +3,7 @@
   "companyName": "Sanima Bank Limited",
   "sector": "Commercial Banks",
   "sectorGroup": "Banking",
-  "updatedAt": "2026-12-03T13:48:32.802Z",
+  "updatedAt": "2026-12-03T15:09:34.950Z",
   "records": [
     {
       "id": "SANIMA:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:13:34.645Z",
+      "collectionDate": "2026-12-02T09:19:36.159Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/sanima",
       "validationStatus": "Verified",
@@ -295,7 +295,7 @@
           "provenance": "Unavailable"
         }
       },
-      "lineItemsCount": 86,
+      "lineItemsCount": 84,
       "rawLineItems": [
         {
           "tab": "BALANCE SHEET",
@@ -322,8 +322,8 @@
           "tab": "BALANCE SHEET",
           "section": "General",
           "particulars": "Derivative financial instruments",
-          "rawValue": "245,638.04",
-          "numericValue": 245638040
+          "rawValue": "0.00",
+          "numericValue": 0
         },
         {
           "tab": "BALANCE SHEET",
@@ -427,13 +427,6 @@
           "tab": "BALANCE SHEET",
           "section": "General",
           "particulars": "Due to Nepal Rastra Bank",
-          "rawValue": "0.00",
-          "numericValue": 0
-        },
-        {
-          "tab": "BALANCE SHEET",
-          "section": "General",
-          "particulars": "Derivative financial instruments",
           "rawValue": "0.00",
           "numericValue": 0
         },
@@ -742,13 +735,6 @@
           "tab": "PROFIT & LOSS ACCOUNT",
           "section": "General",
           "particulars": "Exchange gains/(losses) (arising from translating financial assets of foreign operation)",
-          "rawValue": "0.00",
-          "numericValue": 0
-        },
-        {
-          "tab": "PROFIT & LOSS ACCOUNT",
-          "section": "General",
-          "particulars": "Income tax relating to above items",
           "rawValue": "0.00",
           "numericValue": 0
         },

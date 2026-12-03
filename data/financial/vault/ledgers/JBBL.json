@@ -3,7 +3,7 @@
   "companyName": "Jyoti Bikash Bank Limited",
   "sector": "Development Banks",
   "sectorGroup": "Banking",
-  "updatedAt": "2026-12-03T13:48:32.772Z",
+  "updatedAt": "2026-12-03T15:12:00.347Z",
   "records": [
     {
       "id": "JBBL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:30:56.253Z",
+      "collectionDate": "2026-12-03T15:12:00.346Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/jbbl",
       "validationStatus": "Verified",
@@ -295,7 +295,7 @@
           "provenance": "Unavailable"
         }
       },
-      "lineItemsCount": 84,
+      "lineItemsCount": 82,
       "rawLineItems": [
         {
           "tab": "BALANCE SHEET",
@@ -322,8 +322,8 @@
           "tab": "BALANCE SHEET",
           "section": "General",
           "particulars": "Derivative financial instruments",
-          "rawValue": "4,001,199.21",
-          "numericValue": 4001199210
+          "rawValue": "3,995,055.00",
+          "numericValue": 3995055000
         },
         {
           "tab": "BALANCE SHEET",
@@ -429,13 +429,6 @@
           "particulars": "Due to Nepal Rastra Bank",
           "rawValue": "0.00",
           "numericValue": 0
-        },
-        {
-          "tab": "BALANCE SHEET",
-          "section": "General",
-          "particulars": "Derivative financial instruments",
-          "rawValue": "3,995,055.00",
-          "numericValue": 3995055000
         },
         {
           "tab": "BALANCE SHEET",
@@ -742,13 +735,6 @@
           "tab": "PROFIT & LOSS ACCOUNT",
           "section": "General",
           "particulars": "Exchange gains/(losses) (arising from translating financial assets of foreign operation)",
-          "rawValue": "0.00",
-          "numericValue": 0
-        },
-        {
-          "tab": "PROFIT & LOSS ACCOUNT",
-          "section": "General",
-          "particulars": "Income tax relating to above items",
           "rawValue": "0.00",
           "numericValue": 0
         },

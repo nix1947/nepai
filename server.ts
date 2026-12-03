@@ -187,7 +187,7 @@ async function startServer() {
 
   const store = new MarketStore(DATA_DIR);
   const floorSheetStore = new FloorSheetStore(DATA_DIR);
-  const scheduler = new DailyScheduler(store);
+  const scheduler = new DailyScheduler(store, floorSheetStore);
   const fundamentalVault = new FundamentalVault(DATA_DIR);
   const fundamentalMonitor = new FundamentalMonitorService(store, fundamentalVault);
   const regulatoryKb = new RegulatoryKnowledgeBase(DATA_DIR);
@@ -241,6 +241,12 @@ async function startServer() {
     }
     return computed;
   }
+
+  scheduler.setOnDataUpdated(() => {
+    floorSheetAnalyticsCache.clear();
+    clearPhase2SessionCache();
+    invalidateQuantFeedCache();
+  });
 
   function parseBrokerThresholdsQuery(q: express.Request['query']): BrokerClassificationThresholds {
     const n = (k: string, fallback: number, lo: number, hi: number) => {
@@ -3252,12 +3258,13 @@ async function startServer() {
         commitMessage: typeof commitMessage === 'string' && commitMessage.trim() ? commitMessage.trim() : undefined,
         onlyPaths: Array.isArray(onlyPaths) ? onlyPaths.map(String) : undefined,
       });
+      const currentMode = scheduler.getStatus().config.sourceMode;
       scheduler.updateConfig({
         githubRepo: result.repoFullName,
         githubBranch: result.branch,
         githubDataPath: 'data',
-        sourceMode: 'github',
-        pushToGitHub: false,
+        sourceMode: currentMode === 'sharesansar' ? 'sharesansar' : 'both',
+        pushToGitHub: Boolean(process.env.GITHUB_TOKEN?.trim()),
       });
       scheduler.recordExternalLog({
         trigger: 'github',

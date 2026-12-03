@@ -656,6 +656,56 @@ export async function syncFromGitHub(
     }
   }
 
+  // Also pull missing gzipped floor-sheet & today-price archives from GitHub so local workbench stays in sync
+  const subFolders = [
+    { rel: `${cleanPath}/floorsheet`, localDir: path.resolve(store.dataDir, 'floorsheet') },
+    { rel: `${cleanPath}/today-price`, localDir: path.resolve(store.dataDir, 'today-price') },
+  ];
+  for (const sub of subFolders) {
+    try {
+      const subApi = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(
+        repoName
+      )}/contents/${sub.rel.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(branch)}`;
+      const subRes = await fetch(subApi, { headers: authHeaders() });
+      if (!subRes.ok) continue;
+      const subItems = (await subRes.json()) as Array<{
+        name?: string;
+        type?: string;
+        download_url?: string | null;
+      }>;
+      if (!Array.isArray(subItems)) continue;
+      if (!fs.existsSync(sub.localDir)) fs.mkdirSync(sub.localDir, { recursive: true });
+
+      for (const item of subItems) {
+        if (item.type !== 'file' || typeof item.name !== 'string' || !item.name.endsWith('.json.gz')) {
+          continue;
+        }
+        const datePart = item.name.slice(0, -'.json.gz'.length);
+        if (!isValidDateStr(datePart)) continue;
+        const dest = path.resolve(sub.localDir, item.name);
+        if (!dest.startsWith(sub.localDir + path.sep)) continue;
+        if (!force && fs.existsSync(dest)) continue;
+        const dlUrl =
+          item.download_url &&
+          (item.download_url.startsWith('https://raw.githubusercontent.com/') ||
+            item.download_url.startsWith('https://api.github.com/'))
+            ? item.download_url
+            : `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(
+                repoName
+              )}/${encodeURIComponent(branch)}/${sub.rel}/${encodeURIComponent(item.name)}`;
+        const gzRes = await fetch(dlUrl, { headers: authHeaders() });
+        if (!gzRes.ok) continue;
+        const buf = Buffer.from(await gzRes.arrayBuffer());
+        if (buf.length > 0) {
+          fs.writeFileSync(dest, buf);
+          fetchedFiles++;
+        }
+      }
+    } catch {
+      // Non-fatal; CSV sync still succeeded
+    }
+  }
+
   return { fetchedFiles, skippedFiles, totalRows, latestDate, errors };
 }
 

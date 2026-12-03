@@ -14,6 +14,8 @@ import {
   validateGitHubConfig,
 } from './githubSync.ts';
 import {
+  collectDailyMarketAndFloorsheetWithRetry,
+  FloorSheetStore,
   saveDistilledMarketCapSnapshot,
   saveTodayPriceArchive,
 } from './floorsheet/floorsheetStore.ts';
@@ -45,7 +47,7 @@ const DEFAULT_CONFIG: SchedulerConfig = {
   days: [0, 1, 2, 3, 4, 5], // Sunday - Friday (NEPSE trading week + Friday specials)
   retryIfNotUpdated: true,
   retryDelayMinutes: 20,
-  sourceMode: 'github',
+  sourceMode: 'both',
   githubRepo: 'nix1947/nepai',
   githubBranch: 'main',
   githubDataPath: 'data',
@@ -126,6 +128,7 @@ function getDatePartsInTz(date: Date, tz: string): {
 export class DailyScheduler {
   private readonly statePath: string;
   private readonly store: MarketStore;
+  private readonly floorStore: FloorSheetStore | null;
   private readonly scraper: ShareSansarClient;
   private config: SchedulerConfig;
   private history: SchedulerLogEntry[] = [];
@@ -134,8 +137,10 @@ export class DailyScheduler {
   private lastGitHubPushAt: string | null = null;
   private dailyKbHandler: DailyKbHandler | null = null;
   private todaySearchedCounter: (() => number) | null = null;
+  private onDataUpdatedCallback: (() => void) | null = null;
   private task: ScheduledTask | null = null;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
+  private retryAttempts = 0;
   private running = false;
   private backfill: BackfillStatus = {
     active: false,
@@ -150,8 +155,9 @@ export class DailyScheduler {
     message: '',
   };
 
-  constructor(store: MarketStore) {
+  constructor(store: MarketStore, floorStore?: FloorSheetStore) {
     this.store = store;
+    this.floorStore = floorStore ?? null;
     this.scraper = new ShareSansarClient();
     this.statePath = path.resolve(store.dataDir, 'scheduler.json');
     if (!this.statePath.startsWith(store.dataDir + path.sep)) {
@@ -176,48 +182,88 @@ export class DailyScheduler {
     this.todaySearchedCounter = counter;
   }
 
+  public setOnDataUpdated(cb: () => void): void {
+    this.onDataUpdatedCallback = cb;
+  }
+
   public markKbCrawledOnDate(dateStr: string): void {
     this.lastKbCrawlDate = dateStr;
     this.saveState();
   }
 
   private scheduleStartupSync(): void {
-    if (!this.config.enabled || this.config.sourceMode !== 'github' || !this.config.githubRepo) {
+    if (!this.config.enabled) {
+      return;
+    }
+    const usesGitHub =
+      (this.config.sourceMode === 'github' || this.config.sourceMode === 'both') &&
+      Boolean(this.config.githubRepo);
+    const usesDirect =
+      this.config.sourceMode === 'sharesansar' || this.config.sourceMode === 'both';
+    if (!usesGitHub && !usesDirect) {
       return;
     }
     setTimeout(() => {
-      void this.startupSyncFromGitHub();
+      void this.startupSyncAndCatchup();
     }, 1500);
   }
 
-  private async startupSyncFromGitHub(): Promise<void> {
-    if (this.running || this.config.sourceMode !== 'github' || !this.config.githubRepo) return;
-    this.running = true;
-    const started = Date.now();
-    try {
-      const res = await syncFromGitHub(
-        this.store,
-        {
-          repo: this.config.githubRepo,
-          branch: this.config.githubBranch,
-          dataPath: this.config.githubDataPath,
-        },
-        false
-      );
-      if (res.fetchedFiles > 0) {
-        this.appendLog({
-          trigger: 'github',
-          status: 'success',
-          tradingDate: res.latestDate,
-          rowsSaved: res.totalRows,
-          durationMs: Date.now() - started,
-          message: `Startup sync: pulled ${res.fetchedFiles} new CSV file(s) (${res.totalRows} rows) from GitHub.`,
-        });
+  private async startupSyncAndCatchup(): Promise<void> {
+    if (this.running) return;
+    if (
+      (this.config.sourceMode === 'github' || this.config.sourceMode === 'both') &&
+      this.config.githubRepo
+    ) {
+      this.running = true;
+      const started = Date.now();
+      try {
+        const res = await syncFromGitHub(
+          this.store,
+          {
+            repo: this.config.githubRepo,
+            branch: this.config.githubBranch,
+            dataPath: this.config.githubDataPath,
+          },
+          false
+        );
+        if (res.fetchedFiles > 0) {
+          this.onDataUpdatedCallback?.();
+          this.appendLog({
+            trigger: 'github',
+            status: 'success',
+            tradingDate: res.latestDate,
+            rowsSaved: res.totalRows,
+            durationMs: Date.now() - started,
+            message: `Startup sync: pulled ${res.fetchedFiles} new file(s) (${res.totalRows} rows) from GitHub.`,
+          });
+        }
+      } catch {
+        // Quietly ignore transient startup network errors; catchup or scheduled cron handles retries.
+      } finally {
+        this.running = false;
       }
-    } catch {
-      // Quietly ignore transient startup network errors; scheduled cron handles retries.
-    } finally {
-      this.running = false;
+    }
+
+    // Post-close catchup: if server booted/woke up after configured close time on a scheduled trading day
+    // and today's Closing Price (with Market Cap) or Floor Sheet is still missing locally, pull it now.
+    if (
+      this.config.enabled &&
+      (this.config.sourceMode === 'sharesansar' || this.config.sourceMode === 'both')
+    ) {
+      const nowParts = getDatePartsInTz(new Date(), this.config.timezone);
+      const [targetH, targetM] = this.config.time.split(':').map(Number);
+      const isScheduledDay = this.config.days.includes(nowParts.weekday);
+      const isPastTriggerTime =
+        nowParts.hour > targetH || (nowParts.hour === targetH && nowParts.minute >= targetM);
+      if (isScheduledDay && isPastTriggerTime) {
+        const hasTodayPrice =
+          this.store.hasDate(nowParts.dateStr) &&
+          this.store.getDayPrices(nowParts.dateStr, false).some((r) => (r.market_cap ?? 0) > 0);
+        const hasTodayFloor = this.floorStore ? this.floorStore.hasDate(nowParts.dateStr) : true;
+        if (!hasTodayPrice || !hasTodayFloor) {
+          void this.pullLatest('scheduled', false);
+        }
+      }
     }
   }
 
@@ -367,6 +413,7 @@ export class DailyScheduler {
       clearTimeout(this.retryTimer);
       this.retryTimer = null;
     }
+    this.retryAttempts = 0;
     if (!this.config.enabled) return;
 
     const [hh, mm] = this.config.time.split(':').map(Number);
@@ -575,6 +622,21 @@ export class DailyScheduler {
     }
   }
 
+  private scheduleRetry(notes: string[], reason: string): void {
+    if (!this.config.retryIfNotUpdated || this.retryAttempts >= 3) return;
+    if (this.retryTimer) {
+      clearTimeout(this.retryTimer);
+      this.retryTimer = null;
+    }
+    this.retryAttempts += 1;
+    const attemptNum = this.retryAttempts;
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = null;
+      void this.pullLatest('scheduled', true);
+    }, this.config.retryDelayMinutes * 60 * 1000);
+    notes.push(`${reason}; retrying in ${this.config.retryDelayMinutes} min (${attemptNum}/3)`);
+  }
+
   public async pullLatest(
     trigger: 'scheduled' | 'manual' = 'manual',
     isRetry = false
@@ -588,6 +650,14 @@ export class DailyScheduler {
         durationMs: 0,
         message: 'Pull skipped because another sync is already running.',
       });
+    }
+
+    if (!isRetry) {
+      this.retryAttempts = 0;
+      if (this.retryTimer) {
+        clearTimeout(this.retryTimer);
+        this.retryTimer = null;
+      }
     }
 
     this.running = true;
@@ -621,21 +691,17 @@ export class DailyScheduler {
             notes.push(`GitHub: up to date (${gh.skippedFiles} existing)`);
           }
 
-          // If running scheduled GitHub-only mode and today's CSV isn't on GitHub yet, schedule a retry
+          // If running scheduled GitHub-only mode and today's files aren't on GitHub yet, schedule retries
           const todayInTz = getDatePartsInTz(new Date(), this.config.timezone).dateStr;
+          const missingOnGh =
+            !this.store.hasDate(todayInTz) ||
+            (this.floorStore ? !this.floorStore.hasDate(todayInTz) : false);
           if (
             this.config.sourceMode === 'github' &&
             trigger === 'scheduled' &&
-            !this.store.hasDate(todayInTz) &&
-            this.config.retryIfNotUpdated &&
-            !isRetry
+            missingOnGh
           ) {
-            this.retryTimer = setTimeout(() => {
-              void this.pullLatest('scheduled', true);
-            }, this.config.retryDelayMinutes * 60 * 1000);
-            notes.push(
-              `Today's file (${todayInTz}.csv) not on GitHub yet; retrying in ${this.config.retryDelayMinutes} min`
-            );
+            this.scheduleRetry(notes, `Today's market data (${todayInTz}) not on GitHub yet`);
           }
         } catch (err) {
           const msg = err instanceof Error ? err.message : String(err);
@@ -647,15 +713,53 @@ export class DailyScheduler {
         }
       }
 
-      // 2. Direct NEPSE 3:30 PM Closing pull (NEPSE primary w/ Market Cap -> ShareSansar fallback)
+      // 2. Direct NEPSE 3:30 PM Closing + Complete Floor Sheet pull (NEPSE primary -> ShareSansar fallback)
       if (this.config.sourceMode === 'sharesansar' || this.config.sourceMode === 'both') {
-        const todayInTz = getDatePartsInTz(new Date(), this.config.timezone).dateStr;
+        const nowParts = getDatePartsInTz(new Date(), this.config.timezone);
+        const todayInTz = nowParts.dateStr;
         const existingTodayHasCap =
           this.store.hasDate(todayInTz) &&
           this.store.getDayPrices(todayInTz, false).some((r) => (r.market_cap ?? 0) > 0);
-        if (trigger === 'scheduled' && existingTodayHasCap) {
+        const existingTodayHasFloor = this.floorStore ? this.floorStore.hasDate(todayInTz) : true;
+
+        if (trigger === 'scheduled' && existingTodayHasCap && existingTodayHasFloor) {
           latestDate = latestDate || todayInTz;
-          notes.push(`Direct feed: ${todayInTz}.csv with Market Cap already loaded today, skipped`);
+          notes.push(`Direct feed: ${todayInTz} prices & floor sheet already loaded, skipped`);
+        } else if (this.floorStore) {
+          try {
+            const fsRes = await collectDailyMarketAndFloorsheetWithRetry(
+              this.store,
+              this.floorStore,
+              {
+                force: trigger === 'manual',
+                maxWaitMs: trigger === 'manual' ? 60_000 : 120_000,
+                pollIntervalMs: 30_000,
+                skipWeekendCheck: false,
+                collectTodayPrice: true,
+              }
+            );
+            if (fsRes.businessDate) latestDate = fsRes.businessDate;
+            totalRows += fsRes.todayPriceRowsSaved;
+            notes.push(fsRes.message);
+
+            if (fsRes.status === 'success') {
+              didWork = true;
+            } else if (trigger === 'scheduled') {
+              const staleHoliday =
+                fsRes.status === 'holiday' &&
+                (!fsRes.businessDate || fsRes.businessDate < todayInTz) &&
+                nowParts.hour < 17;
+              if (fsRes.status === 'timeout' || fsRes.status === 'error' || staleHoliday) {
+                this.scheduleRetry(notes, `Post-close data for ${todayInTz} pending`);
+              }
+            }
+          } catch (feedErr) {
+            const msg = feedErr instanceof Error ? feedErr.message : String(feedErr);
+            notes.push(`Direct feed error: ${msg}`);
+            if (trigger === 'scheduled') {
+              this.scheduleRetry(notes, 'Direct NEPSE/ShareSansar pull failed');
+            }
+          }
         } else {
           try {
             const nepse = new NepseMarketClient();
@@ -674,13 +778,8 @@ export class DailyScheduler {
 
               if (date < todayInTz && loadedHasCap) {
                 latestDate = latestDate || date;
-                if (trigger === 'scheduled' && this.config.retryIfNotUpdated && !isRetry) {
-                  this.retryTimer = setTimeout(() => {
-                    void this.pullLatest('scheduled', true);
-                  }, this.config.retryDelayMinutes * 60 * 1000);
-                  notes.push(
-                    `Market feed still shows ${date}; retrying in ${this.config.retryDelayMinutes} min`
-                  );
+                if (trigger === 'scheduled') {
+                  this.scheduleRetry(notes, `Market feed still shows ${date}`);
                 } else {
                   notes.push(`Market closed / latest remains ${date}`);
                 }
@@ -790,6 +889,10 @@ export class DailyScheduler {
         }
       }
 
+      if (didWork || totalRows > 0) {
+        this.onDataUpdatedCallback?.();
+      }
+
       return this.appendLog({
         trigger,
         status: didWork || totalRows > 0 ? 'success' : 'skipped',
@@ -829,7 +932,7 @@ export class DailyScheduler {
     const end = new Date(`${to}T00:00:00Z`);
     while (cur <= end) {
       const dow = cur.getUTCDay();
-      if (dow !== 0 && dow !== 6) {
+      if (dow !== 6) {
         dates.push(cur.toISOString().slice(0, 10));
       }
       cur.setUTCDate(cur.getUTCDate() + 1);

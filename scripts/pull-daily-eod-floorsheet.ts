@@ -14,7 +14,12 @@ const dataDir = process.env.NEPSE_DATA
   ? path.resolve(process.env.NEPSE_DATA)
   : path.resolve(__dirname, '..', 'data');
 
-function getKathmanduNow(): { dateStr: string; weekday: string; timeStr: string } {
+function getKathmanduNow(): {
+  dateStr: string;
+  weekday: string;
+  timeStr: string;
+  minutesOfDay: number;
+} {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Kathmandu',
     year: 'numeric',
@@ -29,19 +34,24 @@ function getKathmanduNow(): { dateStr: string; weekday: string; timeStr: string 
   for (const p of parts) {
     if (p.type !== 'literal') map[p.type] = p.value;
   }
+  const hh = Number(map.hour || '0') % 24;
+  const mm = Number(map.minute || '0');
   return {
     dateStr: `${map.year}-${map.month}-${map.day}`,
     weekday: map.weekday || '',
-    timeStr: `${map.hour || '00'}:${map.minute || '00'}`,
+    timeStr: `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`,
+    minutesOfDay: hh * 60 + mm,
   };
 }
 
 function parseCliArgs(argv: string[]) {
   let targetDate: string | undefined;
   let waitMinutes = Number(process.env.NEPSE_WAIT_MINUTES ?? 0);
-  let pollSeconds = Number(process.env.NEPSE_POLL_SECONDS ?? 90);
+  let pollSeconds = Number(process.env.NEPSE_POLL_SECONDS ?? 75);
   let force = false;
   let once = false;
+  let skipRaw = false;
+  let gzipArchive = false;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -50,20 +60,30 @@ function parseCliArgs(argv: string[]) {
     } else if (arg === '--wait-minutes' && argv[i + 1]) {
       waitMinutes = Math.max(0, Number(argv[++i]) || 0);
     } else if (arg === '--poll-seconds' && argv[i + 1]) {
-      pollSeconds = Math.max(15, Number(argv[++i]) || 90);
+      pollSeconds = Math.max(15, Number(argv[++i]) || 75);
     } else if (arg === '--force') {
       force = true;
     } else if (arg === '--once') {
       once = true;
+    } else if (arg === '--skip-raw') {
+      skipRaw = true;
+    } else if (arg === '--gzip') {
+      gzipArchive = true;
     }
   }
 
   if (once) waitMinutes = 0;
-  return { targetDate, waitMinutes, pollSeconds, force };
+  return { targetDate, waitMinutes, pollSeconds, force, once, skipRaw, gzipArchive };
 }
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function rowsSignature(rows: Array<{ symbol: string; close: number; volume: number; turnover: number }>): string {
+  const totVol = rows.reduce((s, r) => s + (r.volume || 0), 0);
+  const totTurn = Math.round(rows.reduce((s, r) => s + (r.turnover || 0), 0));
+  return `${rows.length}:${totVol}:${totTurn}`;
 }
 
 async function main() {
@@ -90,22 +110,26 @@ async function main() {
 
   const deadlineMs = Date.now() + args.waitMinutes * 60_000;
   let attempt = 0;
-  let eodDone = false;
-  let floorSheetDone = false;
+  let eodSettled = false;
+  let floorSheetSettled = false;
+  let eodSavedAtLeastOnce = false;
+  let floorSavedAtLeastOnce = false;
 
   console.log(
-    `[Daily Collector] Target=${expectedDate} (Kathmandu ${nptToday} ${timeStr} ${weekday}) · waitBudget=${args.waitMinutes}m · force=${args.force}`
+    `[Daily Collector] Target=${expectedDate} (Kathmandu ${nptToday} ${timeStr} ${weekday}) · waitBudget=${args.waitMinutes}m · force=${args.force} · gzip=${args.gzipArchive}`
   );
 
   do {
     attempt++;
     const nowNpt = getKathmanduNow();
+    const isPastLateSettlement = nowNpt.minutesOfDay >= 16 * 60 + 5 || nowNpt.dateStr > expectedDate;
     console.log(
       `\n[Attempt ${attempt}] Collecting NEPSE EOD + Floor Sheet at ${nowNpt.dateStr} ${nowNpt.timeStr} NPT...`
     );
 
     // 1. EOD Today's Price (Official NEPSE primary -> ShareSansar fallback)
-    if (!eodDone || args.force) {
+    if (!eodSettled || args.force) {
+      let officialSucceeded = false;
       try {
         const official = await nepseClient.fetchOfficialTodayPrice(
           args.targetDate,
@@ -113,24 +137,37 @@ async function main() {
         );
         if (official.status === 'ok') {
           const isStale = !args.targetDate && official.date < expectedDate;
+          const isClosedSession = official.marketStatus === 'CLOSE' || Boolean(args.targetDate) || isPastLateSettlement;
+
           if (isStale && marketStore.hasDate(official.date)) {
             console.log(
-              `[EOD] Official /today-price still shows ${official.date} (< ${expectedDate}) and data/${official.date}.csv already exists (likely holiday or pending EOD publish).`
+              `[EOD] Official /today-price still shows ${official.date} (< ${expectedDate}) and data/${official.date}.csv already exists (pending today's publish or holiday).`
             );
-          } else if (marketStore.hasDate(official.date) && !args.force) {
-            console.log(
-              `[EOD] data/${official.date}.csv already exists (${official.rows.length} rows); skipping duplicate write.`
-            );
-            if (official.date >= expectedDate || Boolean(args.targetDate)) {
-              eodDone = true;
-            }
           } else {
-            const saved = marketStore.saveDayRows(official.date, official.rows);
-            console.log(
-              `[EOD] Saved ${saved} closing rows from Official NEPSE /today-price -> data/${official.date}.csv`
-            );
-            if (official.date >= expectedDate || Boolean(args.targetDate)) {
-              eodDone = true;
+            const existingRows = marketStore.hasDate(official.date)
+              ? marketStore.getDayPrices(official.date, false)
+              : [];
+            const sameData =
+              existingRows.length > 0 && rowsSignature(existingRows) === rowsSignature(official.rows);
+
+            if (sameData && !args.force) {
+              console.log(
+                `[EOD] data/${official.date}.csv up to date (${official.rows.length} rows, marketStatus=${official.marketStatus}).`
+              );
+            } else {
+              const saved = marketStore.saveDayRows(official.date, official.rows);
+              console.log(
+                `[EOD] Saved ${saved} closing rows from Official NEPSE /today-price (${official.marketStatus}) -> data/${official.date}.csv`
+              );
+            }
+            eodSavedAtLeastOnce = true;
+            officialSucceeded = true;
+            if ((official.date >= expectedDate || Boolean(args.targetDate)) && (isClosedSession || args.once)) {
+              eodSettled = true;
+            } else {
+              console.log(
+                `[EOD] Market status is "${official.marketStatus}" — will keep polling until CLOSE settles.`
+              );
             }
           }
         } else {
@@ -142,7 +179,7 @@ async function main() {
         );
       }
 
-      if (!eodDone) {
+      if (!officialSucceeded && !eodSettled) {
         try {
           const ssRes = await shareSansar.fetchLatestOrHoliday();
           if (ssRes.status === 'ok') {
@@ -152,14 +189,19 @@ async function main() {
                 `[EOD Fallback] ShareSansar still displays ${ssRes.date} (< ${expectedDate}) and CSV exists.`
               );
             } else if (marketStore.hasDate(ssRes.date) && !args.force) {
-              console.log(`[EOD Fallback] ShareSansar ${ssRes.date} already archived.`);
-              if (ssRes.date >= expectedDate) eodDone = true;
+              console.log(`[EOD Fallback] data/${ssRes.date}.csv already present; preserving existing rows.`);
+              if (ssRes.date >= expectedDate && (isPastLateSettlement || args.once)) {
+                eodSettled = true;
+              }
             } else {
               const saved = marketStore.saveDayRows(ssRes.date, ssRes.rows);
+              eodSavedAtLeastOnce = true;
               console.log(
                 `[EOD Fallback] Saved ${saved} ShareSansar closing rows -> data/${ssRes.date}.csv`
               );
-              if (ssRes.date >= expectedDate) eodDone = true;
+              if (ssRes.date >= expectedDate && (isPastLateSettlement || args.once)) {
+                eodSettled = true;
+              }
             }
           } else {
             console.log(`[EOD Fallback] ShareSansar note: ${ssRes.reason}`);
@@ -173,7 +215,7 @@ async function main() {
     }
 
     // 2. Floor Sheet (Official NEPSE primary -> ShareSansar fallback)
-    if (!floorSheetDone || args.force) {
+    if (!floorSheetSettled || args.force) {
       try {
         const fsRes = await floorScraper.fetchFloorSheetWithFallback({
           businessDate: args.targetDate,
@@ -181,26 +223,39 @@ async function main() {
         if (fsRes.status === 'ok') {
           const fsDate = fsRes.session.validation.tradingDate;
           const isStale = !args.targetDate && fsDate < expectedDate;
+          const isClosedSession =
+            fsRes.marketStatus === 'CLOSE' || Boolean(args.targetDate) || isPastLateSettlement;
+
           if (isStale && floorSheetStore.hasDate(fsDate)) {
             console.log(
-              `[FloorSheet] Feed still reflects ${fsDate} (< ${expectedDate}) and is already archived (likely market holiday or pending publish).`
+              `[FloorSheet] Feed still reflects ${fsDate} (< ${expectedDate}) and is already archived (pending publish or market holiday).`
             );
           } else {
             const saveOut = floorSheetStore.saveSession(fsRes.session, {
-              rawPayload: fsRes.rawRecords,
+              rawPayload: args.skipRaw ? undefined : fsRes.rawRecords,
               skipIfCompleteWithSameOrMore: !args.force,
+              gzipArchive: args.gzipArchive,
             });
+            floorSavedAtLeastOnce = true;
             if (saveOut.skippedDuplicate) {
               console.log(
-                `[FloorSheet] ${saveOut.tradingDate} already archived completely (${saveOut.contractsCount} contracts); duplicate skipped.`
+                `[FloorSheet] ${saveOut.tradingDate} already archived (${saveOut.contractsCount} contracts, marketStatus=${fsRes.marketStatus}); duplicate skipped.`
               );
             } else {
               console.log(
-                `[FloorSheet] Saved ${saveOut.contractsCount} validated contracts (${fsRes.session.validation.source}, status=${fsRes.session.validation.status}) -> data/floorsheet/${saveOut.tradingDate}.json`
+                `[FloorSheet] Saved ${saveOut.contractsCount} validated contracts (${fsRes.session.validation.source}, status=${fsRes.session.validation.status}, marketStatus=${fsRes.marketStatus}) -> data/floorsheet/${saveOut.tradingDate}${args.gzipArchive ? '.json.gz' : '.json'}`
               );
             }
-            if (fsDate >= expectedDate || Boolean(args.targetDate)) {
-              floorSheetDone = true;
+            if (
+              (fsDate >= expectedDate || Boolean(args.targetDate)) &&
+              fsRes.session.validation.status === 'Complete' &&
+              (isClosedSession || args.once)
+            ) {
+              floorSheetSettled = true;
+            } else if (!isClosedSession && !args.once) {
+              console.log(
+                `[FloorSheet] Market status is "${fsRes.marketStatus}" — will keep checking until CLOSE finalizes.`
+              );
             }
           }
         } else {
@@ -213,36 +268,39 @@ async function main() {
       }
     }
 
-    if (eodDone && floorSheetDone) {
-      console.log(`\n[Complete] Both EOD Today's Price and Floor Sheet verified for ${expectedDate}.`);
-      try {
-        const memEngine = new MarketMemoryEngine(floorSheetStore);
-        const alertsEngine = new Phase2AlertsEngine(floorSheetStore);
-        const mem = memEngine.syncAndEvaluate(marketStore, expectedDate);
-        const alerts = alertsEngine.evaluateAndStoreAlerts({ marketStore, date: expectedDate });
-        console.log(
-          `[Phase 2] Market Memory updated (${mem.totalFeatureSnapshots} snapshots) · ${alerts.newlyAddedCount} new Phase 2 alert(s).`
-        );
-      } catch (p2Err) {
-        console.warn('[Phase 2] Non-fatal post-collection indexing error:', p2Err);
-      }
+    if (eodSettled && floorSheetSettled) {
+      console.log(`\n[Complete] Settled EOD Today's Price and Floor Sheet verified for ${expectedDate}.`);
       break;
     }
 
     const remainingMs = deadlineMs - Date.now();
     if (remainingMs <= 5_000) {
       console.log(
-        `\n[Finished] Wait window elapsed. eodDone=${eodDone}, floorSheetDone=${floorSheetDone}. Existing archived data remains intact.`
+        `\n[Finished] Wait window elapsed. eodSettled=${eodSettled}, floorSheetSettled=${floorSheetSettled}.`
       );
       break;
     }
 
     const sleepMs = Math.min(args.pollSeconds * 1000, remainingMs);
     console.log(
-      `[Retry Wait] Waiting ${Math.round(sleepMs / 1000)}s before next check (eodDone=${eodDone}, floorSheetDone=${floorSheetDone})...`
+      `[Retry Wait] Waiting ${Math.round(sleepMs / 1000)}s before next check (eodSettled=${eodSettled}, floorSheetSettled=${floorSheetSettled})...`
     );
     await sleep(sleepMs);
   } while (Date.now() < deadlineMs);
+
+  if (eodSavedAtLeastOnce || floorSavedAtLeastOnce) {
+    try {
+      const memEngine = new MarketMemoryEngine(floorSheetStore);
+      const alertsEngine = new Phase2AlertsEngine(floorSheetStore);
+      const mem = memEngine.syncAndEvaluate(marketStore, expectedDate);
+      const alerts = alertsEngine.evaluateAndStoreAlerts({ marketStore, date: expectedDate });
+      console.log(
+        `[Phase 2] Market Memory updated (${mem.totalFeatureSnapshots} snapshots) · ${alerts.newlyAddedCount} new Phase 2 alert(s).`
+      );
+    } catch (p2Err) {
+      console.warn('[Phase 2] Non-fatal post-collection indexing error:', p2Err);
+    }
+  }
 }
 
 main().catch((err) => {

@@ -1,14 +1,12 @@
-name: Daily ShareSansar Data Pull (Sun-Thu)
+name: Daily ShareSansar Fallback Pull (Sun-Thu)
 
 on:
   schedule:
-    # Off-peak minutes Sunday-Thursday (NEPSE trading days) after 3:00 PM NPT close
-    # 3:22 PM NPT (15:22 NPT = 09:37 UTC) - early post-close capture
-    - cron: '37 9 * * 0-4'
-    # 3:52 PM NPT (15:52 NPT = 10:07 UTC) - catches ShareSansar final closing adjustments
-    - cron: '7 10 * * 0-4'
-    # 4:37 PM NPT (16:37 NPT = 10:52 UTC) - final late-settlement fallback
-    - cron: '52 10 * * 0-4'
+    # Complementary fallback after primary NEPSE EOD + Floor Sheet workflow (never races 3:12-3:55 PM NPT)
+    # 4:58 PM NPT (16:58 NPT = 11:13 UTC)
+    - cron: '13 11 * * 0-4'
+    # 6:28 PM NPT (18:28 NPT = 12:43 UTC)
+    - cron: '43 12 * * 0-4'
   workflow_dispatch:
 
 permissions:
@@ -20,7 +18,7 @@ concurrency:
 
 jobs:
   pull-sharesansar:
-    name: Fetch and Update ShareSansar Data
+    name: Fetch Missing ShareSansar Data (Fallback)
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -40,18 +38,25 @@ jobs:
       - name: Install dependencies
         run: npm ci --legacy-peer-deps --no-audit --no-fund || npm install --legacy-peer-deps --no-audit --no-fund
 
-      - name: Pull latest ShareSansar daily share prices
+      - name: Pull latest ShareSansar daily share prices (if missing)
         run: npx tsx scripts/pull-sharesansar.ts
 
-      - name: Commit and push updated data CSV
+      - name: Commit and push updated data CSV safely
         run: |
+          BRANCH="${{ github.event.repository.default_branch }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/*.csv
+          git add data/*.csv 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No new trading day changes to commit."
-          else
-            git commit -m "chore(data): daily ShareSansar share prices"
-            git pull --rebase origin ${{ github.event.repository.default_branch }} || true
-            git push origin HEAD:${{ github.event.repository.default_branch }}
+            exit 0
           fi
+          git commit -m "chore(data): ShareSansar fallback share prices"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:"$BRANCH"; then
+              exit 0
+            fi
+            git fetch origin "$BRANCH"
+            git rebase -X ours "origin/$BRANCH"
+          done
+          git push origin HEAD:"$BRANCH"

@@ -1,14 +1,19 @@
-name: Daily NEPSE EOD & Floor Sheet Collector (3:25 PM NPT)
+name: Daily NEPSE EOD & Floor Sheet Collector (3:12 PM - 3:50 PM NPT + Retries)
 
 on:
   schedule:
     # NEPSE trades Sunday-Thursday (0-4). Off days are Friday & Saturday.
-    # 3:25 PM NPT (Asia/Kathmandu, UTC+5:45) = 09:40 UTC
-    - cron: '40 9 * * 0-4'
-    # Secondary post-close retry: 3:55 PM NPT = 10:10 UTC (catches delayed floor sheet settlement)
-    - cron: '10 10 * * 0-4'
-    # Late-settlement verification: 4:35 PM NPT = 10:50 UTC
-    - cron: '50 10 * * 0-4'
+    # Off-peak cron minutes avoid GitHub Actions :00/:15/:30/:45 queue drops.
+    # Primary post-close window: 3:12 PM NPT (09:27 UTC) -> polls continuously for 38 mins until 3:50 PM NPT
+    - cron: '27 9 * * 0-4'
+    # Catch-up 1: 3:53 PM NPT = 10:08 UTC (handles delayed settlement or missed primary cron)
+    - cron: '8 10 * * 0-4'
+    # Catch-up 2: 4:23 PM NPT = 10:38 UTC
+    - cron: '38 10 * * 0-4'
+    # Catch-up 3: 5:08 PM NPT = 11:23 UTC
+    - cron: '23 11 * * 0-4'
+    # Late-day guarantee: 7:03 PM NPT = 13:18 UTC (catches severe GitHub cron queue drops)
+    - cron: '18 13 * * 0-4'
   workflow_dispatch:
     inputs:
       business_date:
@@ -18,7 +23,7 @@ on:
       wait_minutes:
         description: 'Max retry polling window in minutes if data is not yet published'
         required: false
-        default: '12'
+        default: '38'
 
 permissions:
   contents: write
@@ -31,7 +36,7 @@ jobs:
   collect-eod-floorsheet:
     name: Collect NEPSE EOD Prices & Complete Floor Sheet
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 50
 
     steps:
       - name: Checkout repository
@@ -51,24 +56,32 @@ jobs:
 
       - name: Pull Official NEPSE Today Price & Floor Sheet (with retry & ShareSansar fallback)
         env:
-          WAIT_MIN: ${{ github.event.inputs.wait_minutes || '12' }}
+          WAIT_MIN: ${{ github.event.inputs.wait_minutes || '38' }}
           TARGET_DATE: ${{ github.event.inputs.business_date || '' }}
         run: |
           if [ -n "$TARGET_DATE" ]; then
-            npx tsx scripts/pull-daily-eod-floorsheet.ts --date "$TARGET_DATE" --wait-minutes "$WAIT_MIN" --poll-seconds 90
+            npx tsx scripts/pull-daily-eod-floorsheet.ts --date "$TARGET_DATE" --wait-minutes "$WAIT_MIN" --poll-seconds 75 --skip-raw --gzip
           else
-            npx tsx scripts/pull-daily-eod-floorsheet.ts --wait-minutes "$WAIT_MIN" --poll-seconds 90
+            npx tsx scripts/pull-daily-eod-floorsheet.ts --wait-minutes "$WAIT_MIN" --poll-seconds 75 --skip-raw --gzip
           fi
 
-      - name: Commit and push updated EOD CSVs & Floor Sheet snapshots
+      - name: Commit and push updated EOD CSVs & Floor Sheet snapshots safely
         run: |
+          BRANCH="${{ github.event.repository.default_branch }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/*.csv data/floorsheet/ 2>/dev/null || git add data/
+          git add data/*.csv data/floorsheet/*.json data/floorsheet/*.json.gz data/floorsheet/_index.json data/floorsheet/market-memory.json data/floorsheet/phase2-alerts.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No new EOD or floor sheet changes to commit."
-          else
-            git commit -m "chore(data): daily NEPSE EOD & floor sheet snapshot"
-            git pull --rebase origin ${{ github.event.repository.default_branch }} || true
-            git push origin HEAD:${{ github.event.repository.default_branch }}
+            exit 0
           fi
+          git commit -m "chore(data): daily NEPSE EOD & floor sheet snapshot"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:"$BRANCH"; then
+              exit 0
+            fi
+            echo "Push attempt $attempt conflicted with remote update; rebasing cleanly..."
+            git fetch origin "$BRANCH"
+            git rebase -X ours "origin/$BRANCH"
+          done
+          git push origin HEAD:"$BRANCH"

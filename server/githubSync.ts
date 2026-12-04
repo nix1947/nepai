@@ -148,6 +148,7 @@ function collectProjectFiles(
       if (entry.isDirectory()) {
         if (ignoredTopDirs.has(entry.name)) continue;
         if (rel === 'public/assets/aistudio' || rel.startsWith('public/assets/aistudio/')) continue;
+        if (rel === 'data/floorsheet/raw' || rel.startsWith('data/floorsheet/raw/')) continue;
         walk(full);
       } else if (entry.isFile()) {
         if (ignoredFiles.has(entry.name)) continue;
@@ -656,6 +657,58 @@ export async function syncFromGitHub(
     }
   }
 
+  // Also pull missing compressed/JSON floor sheet archives under data/floorsheet/
+  try {
+    const fsApiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(
+      repoName
+    )}/contents/${cleanPath
+      .split('/')
+      .map(encodeURIComponent)
+      .join('/')}/floorsheet?ref=${encodeURIComponent(branch)}`;
+    const fsListRes = await fetch(fsApiUrl, { headers: authHeaders() });
+    if (fsListRes.ok) {
+      const fsItems = (await fsListRes.json()) as Array<{
+        name?: string;
+        type?: string;
+        download_url?: string | null;
+      }>;
+      if (Array.isArray(fsItems)) {
+        const localFsDir = path.resolve(store.dataDir, 'floorsheet');
+        if (!fs.existsSync(localFsDir)) fs.mkdirSync(localFsDir, { recursive: true });
+        for (const item of fsItems) {
+          if (item.type !== 'file' || !item.name) continue;
+          const m = item.name.match(/^(\d{4}-\d{2}-\d{2})\.json(\.gz)?$/);
+          if (!m) continue;
+          const dateStr = m[1];
+          const localJson = path.join(localFsDir, `${dateStr}.json`);
+          const localGz = path.join(localFsDir, `${dateStr}.json.gz`);
+          if (!force && (fs.existsSync(localJson) || fs.existsSync(localGz))) continue;
+          const rawUrl =
+            item.download_url &&
+            (item.download_url.startsWith('https://raw.githubusercontent.com/') ||
+              item.download_url.startsWith('https://api.github.com/'))
+              ? item.download_url
+              : `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(
+                  repoName
+                )}/${encodeURIComponent(branch)}/${cleanPath}/floorsheet/${encodeURIComponent(item.name)}`;
+          const dlRes = await fetch(rawUrl, { headers: authHeaders() });
+          if (dlRes.ok) {
+            const buf = Buffer.from(await dlRes.arrayBuffer());
+            if (buf.length > 0) {
+              const target = path.join(localFsDir, item.name);
+              const tmp = `${target}.${process.pid}.${Date.now()}.tmp`;
+              fs.writeFileSync(tmp, buf);
+              fs.renameSync(tmp, target);
+              fetchedFiles++;
+            }
+          }
+        }
+      }
+    }
+  } catch {
+    // Non-fatal floor sheet sync fallback
+  }
+
   return { fetchedFiles, skippedFiles, totalRows, latestDate, errors };
 }
 
@@ -735,6 +788,8 @@ export function collectDataFiles(
       if (!full.startsWith(root + path.sep)) continue;
       if (entry.isDirectory()) {
         if (ignoredDirs.has(entry.name)) continue;
+        const relDir = path.relative(root, full).replace(/\\/g, '/');
+        if (relDir === 'floorsheet/raw' || relDir.startsWith('floorsheet/raw/')) continue;
         walk(full);
       } else if (entry.isFile()) {
         if (ignoredFiles.has(entry.name)) continue;

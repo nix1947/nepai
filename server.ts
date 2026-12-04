@@ -2895,7 +2895,7 @@ async function startServer() {
       const status = scheduler.getStatus();
       const targetRepo = String(repo || status.config.githubRepo || '').trim();
       const targetBranch = String(branch || status.config.githubBranch || 'main').trim();
-      const file = String(workflowFile || 'daily-sharesansar.yml').trim();
+      const file = String(workflowFile || 'daily-nepse-eod-floorsheet.yml').trim();
       const result = await dispatchGitHubWorkflow(targetRepo, file, targetBranch);
       res.json(result);
     } catch (err) {

@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import type {
   FloorSheetContract,
   FloorSheetDataSource,
@@ -369,20 +370,35 @@ export class FloorSheetStore {
     fs.renameSync(tmp, targetPath);
   }
 
+  private atomicWriteBinary(targetPath: string, content: Buffer): void {
+    const dir = path.dirname(targetPath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    const tmp = `${targetPath}.${process.pid}.${Date.now()}.tmp`;
+    fs.writeFileSync(tmp, content);
+    fs.renameSync(tmp, targetPath);
+  }
+
   public getAvailableDates(): string[] {
     if (!fs.existsSync(this.floorSheetDir)) return [];
-    return fs
-      .readdirSync(this.floorSheetDir)
-      .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
-      .map((f) => f.slice(0, 10))
-      .filter(isValidFloorSheetDate)
-      .sort();
+    const seen = new Set<string>();
+    for (const f of fs.readdirSync(this.floorSheetDir)) {
+      if (/^\d{4}-\d{2}-\d{2}\.json(\.gz)?$/.test(f)) {
+        const d = f.slice(0, 10);
+        if (isValidFloorSheetDate(d)) seen.add(d);
+      }
+    }
+    return Array.from(seen).sort();
   }
 
   public hasDate(dateStr: string): boolean {
     if (!isValidFloorSheetDate(dateStr)) return false;
     try {
-      return fs.existsSync(this.safeResolve(`${dateStr}.json`));
+      return (
+        fs.existsSync(this.safeResolve(`${dateStr}.json`)) ||
+        fs.existsSync(this.safeResolve(`${dateStr}.json.gz`))
+      );
     } catch {
       return false;
     }
@@ -394,9 +410,16 @@ export class FloorSheetStore {
     if (cached) return cached;
 
     try {
-      const filePath = this.safeResolve(`${dateStr}.json`);
-      if (!fs.existsSync(filePath)) return null;
-      const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8')) as FloorSheetSessionFile;
+      const jsonPath = this.safeResolve(`${dateStr}.json`);
+      const gzPath = this.safeResolve(`${dateStr}.json.gz`);
+      let rawJson: string | null = null;
+      if (fs.existsSync(jsonPath)) {
+        rawJson = fs.readFileSync(jsonPath, 'utf8');
+      } else if (fs.existsSync(gzPath)) {
+        rawJson = zlib.gunzipSync(fs.readFileSync(gzPath)).toString('utf8');
+      }
+      if (!rawJson) return null;
+      const parsed = JSON.parse(rawJson) as FloorSheetSessionFile;
       if (!parsed || !Array.isArray(parsed.contracts) || !parsed.validation) return null;
       this.sessionCache.set(dateStr, parsed);
       return parsed;
@@ -442,6 +465,7 @@ export class FloorSheetStore {
     options?: {
       rawPayload?: unknown;
       skipIfCompleteWithSameOrMore?: boolean;
+      gzipArchive?: boolean;
     }
   ): {
     saved: boolean;
@@ -485,8 +509,14 @@ export class FloorSheetStore {
       );
     }
 
-    const filePath = this.safeResolve(`${dateStr}.json`);
-    this.atomicWrite(filePath, JSON.stringify(session));
+    const serialized = JSON.stringify(session);
+    if (options?.gzipArchive) {
+      const gzPath = this.safeResolve(`${dateStr}.json.gz`);
+      this.atomicWriteBinary(gzPath, zlib.gzipSync(Buffer.from(serialized, 'utf8'), { level: 9 }));
+    } else {
+      const filePath = this.safeResolve(`${dateStr}.json`);
+      this.atomicWrite(filePath, serialized);
+    }
     this.sessionCache.set(dateStr, session);
     this.rebuildIndex();
 

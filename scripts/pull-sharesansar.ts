@@ -41,9 +41,9 @@ async function main() {
     return;
   }
 
-  if (res.date < todayNpt && store.hasDate(res.date)) {
+  if (store.hasDate(res.date)) {
     console.log(
-      `[Holiday / Stale Feed] ShareSansar still displays ${res.date} (today in Kathmandu is ${todayNpt}) and data/${res.date}.csv is already saved. Skipping.`
+      `[Existing] data/${res.date}.csv is already present; preserving existing settled closing prices.`
     );
     return;
   }

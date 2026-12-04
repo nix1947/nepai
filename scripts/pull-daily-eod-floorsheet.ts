@@ -98,7 +98,7 @@ async function main() {
   }
 
   const expectedDate = args.targetDate ?? nptToday;
-  if (!args.targetDate && (weekday === 'Fri' || weekday === 'Sat')) {
+  if (!args.targetDate && (weekday === 'Sat' || weekday === 'Sun')) {
     console.log(
       `[Off Day] NEPSE closed on ${weekday} (${nptToday} ${timeStr} NPT). Skipping automated EOD & floor sheet pull.`
     );

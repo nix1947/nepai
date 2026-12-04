@@ -27,7 +27,7 @@ function getKathmanduToday(): { dateStr: string; weekday: string } {
 
 async function main() {
   const { dateStr: todayNpt, weekday } = getKathmanduToday();
-  if (weekday === 'Fri' || weekday === 'Sat') {
+  if (weekday === 'Sat' || weekday === 'Sun') {
     console.log(`[Off Day] NEPSE closed on ${weekday} (${todayNpt} NPT). Skipping ShareSansar pull.`);
     return;
   }

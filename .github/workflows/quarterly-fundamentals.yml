@@ -72,10 +72,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps --no-audit --no-fund || npm install --legacy-peer-deps --no-audit --no-fund
+        run: npm install --no-package-lock --legacy-peer-deps --no-audit --no-fund
 
       - name: Scrape ShareSansar quarterly & annual financial reports (skipping existing quarter data)
         env:
@@ -116,14 +115,24 @@ jobs:
 
       - name: Commit and push updated financial statements, vault ledgers & Regulatory KB
         run: |
+          BRANCH="${{ github.event.repository.default_branch }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if git status --porcelain -- 'data/financial/*.json' 'data/financial/*.csv' 'data/financial/vault/ledgers/*.json' 'data/financial/vault/quarterly_metrics.csv' 'data/financial/vault/regulatory-kb.json' 'data/financial/vault/annual-report-ai-cache.json' | grep -q .; then
             git add data/financial
             git commit -m "chore(fundamentals): quarterly financial reports & regulatory knowledge base"
-            git pull --rebase origin ${{ github.event.repository.default_branch }} || true
-            git push origin HEAD:${{ github.event.repository.default_branch }}
+            git checkout -- . 2>/dev/null || true
+            rm -f package-lock.json
+            for attempt in 1 2 3 4; do
+              if git push origin HEAD:"$BRANCH"; then
+                exit 0
+              fi
+              git rebase --abort 2>/dev/null || true
+              git fetch origin "$BRANCH"
+              git rebase -X ours "origin/$BRANCH"
+            done
+            git push origin HEAD:"$BRANCH"
           else
             git checkout -- data/financial/vault/monitor-state.json 2>/dev/null || true
             echo "No new quarterly financial statement or KB updates to commit."

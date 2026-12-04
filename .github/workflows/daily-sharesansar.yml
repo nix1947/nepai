@@ -33,10 +33,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps --no-audit --no-fund || npm install --legacy-peer-deps --no-audit --no-fund
+        run: npm install --no-package-lock --legacy-peer-deps --no-audit --no-fund
 
       - name: Pull latest ShareSansar daily share prices (if missing)
         run: npx tsx scripts/pull-sharesansar.ts
@@ -52,10 +51,13 @@ jobs:
             exit 0
           fi
           git commit -m "chore(data): ShareSansar fallback share prices"
+          git checkout -- . 2>/dev/null || true
+          rm -f package-lock.json
           for attempt in 1 2 3 4; do
             if git push origin HEAD:"$BRANCH"; then
               exit 0
             fi
+            git rebase --abort 2>/dev/null || true
             git fetch origin "$BRANCH"
             git rebase -X ours "origin/$BRANCH"
           done

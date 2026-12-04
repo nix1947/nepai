@@ -2831,12 +2831,13 @@ async function startServer() {
         branch: typeof branch === 'string' && branch.trim() ? branch.trim() : 'main',
         isPrivate: Boolean(isPrivate),
       });
+      const currentMode = scheduler.getStatus().config.sourceMode;
       scheduler.updateConfig({
         githubRepo: result.repoFullName,
         githubBranch: result.branch,
         githubDataPath: 'data',
-        sourceMode: 'github',
-        pushToGitHub: false,
+        sourceMode: currentMode === 'sharesansar' ? 'sharesansar' : 'both',
+        pushToGitHub: Boolean(process.env.GITHUB_TOKEN?.trim()),
       });
       scheduler.recordExternalLog({
         trigger: 'github',

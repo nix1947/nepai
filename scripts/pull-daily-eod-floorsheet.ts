@@ -80,10 +80,13 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function rowsSignature(rows: Array<{ symbol: string; close: number; volume: number; turnover: number }>): string {
+function rowsSignature(
+  rows: Array<{ symbol: string; close: number; volume: number; turnover: number; trans?: number }>
+): string {
   const totVol = rows.reduce((s, r) => s + (r.volume || 0), 0);
   const totTurn = Math.round(rows.reduce((s, r) => s + (r.turnover || 0), 0));
-  return `${rows.length}:${totVol}:${totTurn}`;
+  const totTrans = rows.reduce((s, r) => s + (r.trans || 0), 0);
+  return `${rows.length}:${totVol}:${totTurn}:${totTrans}`;
 }
 
 async function main() {
@@ -114,6 +117,7 @@ async function main() {
   let floorSheetSettled = false;
   let eodSavedAtLeastOnce = false;
   let floorSavedAtLeastOnce = false;
+  let lastSavedDate: string | null = null;
 
   console.log(
     `[Daily Collector] Target=${expectedDate} (Kathmandu ${nptToday} ${timeStr} ${weekday}) · waitBudget=${args.waitMinutes}m · force=${args.force} · gzip=${args.gzipArchive}`
@@ -123,6 +127,9 @@ async function main() {
     attempt++;
     const nowNpt = getKathmanduNow();
     const isPastLateSettlement = nowNpt.minutesOfDay >= 16 * 60 + 5 || nowNpt.dateStr > expectedDate;
+    const isPastHolidayCutoff = nowNpt.minutesOfDay >= 16 * 60 + 15 || nowNpt.dateStr > expectedDate;
+    let sawConfirmedStaleEod = false;
+    let sawConfirmedStaleFloor = false;
     console.log(
       `\n[Attempt ${attempt}] Collecting NEPSE EOD + Floor Sheet at ${nowNpt.dateStr} ${nowNpt.timeStr} NPT...`
     );
@@ -140,6 +147,7 @@ async function main() {
           const isClosedSession = official.marketStatus === 'CLOSE' || Boolean(args.targetDate) || isPastLateSettlement;
 
           if (isStale && marketStore.hasDate(official.date)) {
+            sawConfirmedStaleEod = official.marketStatus === 'CLOSE';
             console.log(
               `[EOD] Official /today-price still shows ${official.date} (< ${expectedDate}) and data/${official.date}.csv already exists (pending today's publish or holiday).`
             );
@@ -161,6 +169,7 @@ async function main() {
               );
             }
             eodSavedAtLeastOnce = true;
+            lastSavedDate = official.date;
             officialSucceeded = true;
             if ((official.date >= expectedDate || Boolean(args.targetDate)) && (isClosedSession || args.once)) {
               eodSettled = true;
@@ -227,6 +236,7 @@ async function main() {
             fsRes.marketStatus === 'CLOSE' || Boolean(args.targetDate) || isPastLateSettlement;
 
           if (isStale && floorSheetStore.hasDate(fsDate)) {
+            sawConfirmedStaleFloor = fsRes.marketStatus === 'CLOSE';
             console.log(
               `[FloorSheet] Feed still reflects ${fsDate} (< ${expectedDate}) and is already archived (pending publish or market holiday).`
             );
@@ -237,6 +247,7 @@ async function main() {
               gzipArchive: args.gzipArchive,
             });
             floorSavedAtLeastOnce = true;
+            lastSavedDate = saveOut.tradingDate;
             if (saveOut.skippedDuplicate) {
               console.log(
                 `[FloorSheet] ${saveOut.tradingDate} already archived (${saveOut.contractsCount} contracts, marketStatus=${fsRes.marketStatus}); duplicate skipped.`
@@ -273,6 +284,18 @@ async function main() {
       break;
     }
 
+    if (
+      !args.targetDate &&
+      isPastHolidayCutoff &&
+      sawConfirmedStaleEod &&
+      sawConfirmedStaleFloor
+    ) {
+      console.log(
+        `\n[Holiday] Past 16:15 NPT with NEPSE CLOSE and both feeds still showing prior session. Exiting cleanly.`
+      );
+      break;
+    }
+
     const remainingMs = deadlineMs - Date.now();
     if (remainingMs <= 5_000) {
       console.log(
@@ -290,12 +313,13 @@ async function main() {
 
   if (eodSavedAtLeastOnce || floorSavedAtLeastOnce) {
     try {
+      const targetMemDate = lastSavedDate || expectedDate;
       const memEngine = new MarketMemoryEngine(floorSheetStore);
       const alertsEngine = new Phase2AlertsEngine(floorSheetStore);
-      const mem = memEngine.syncAndEvaluate(marketStore, expectedDate);
-      const alerts = alertsEngine.evaluateAndStoreAlerts({ marketStore, date: expectedDate });
+      const mem = memEngine.syncAndEvaluate(marketStore, targetMemDate);
+      const alerts = alertsEngine.evaluateAndStoreAlerts({ marketStore, date: targetMemDate });
       console.log(
-        `[Phase 2] Market Memory updated (${mem.totalFeatureSnapshots} snapshots) · ${alerts.newlyAddedCount} new Phase 2 alert(s).`
+        `[Phase 2] Market Memory updated for ${targetMemDate} (${mem.totalFeatureSnapshots} snapshots) · ${alerts.newlyAddedCount} new Phase 2 alert(s).`
       );
     } catch (p2Err) {
       console.warn('[Phase 2] Non-fatal post-collection indexing error:', p2Err);

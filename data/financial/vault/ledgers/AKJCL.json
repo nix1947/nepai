@@ -3,7 +3,7 @@
   "companyName": "Ankhukhola Hydropower Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-11-27T08:56:27.079Z",
+  "updatedAt": "2026-12-04T00:44:55.002Z",
   "records": [
     {
       "id": "AKJCL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:13:24.285Z",
+      "collectionDate": "2026-12-03T15:12:09.518Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/akjcl",
       "validationStatus": "Verified",
@@ -186,9 +186,11 @@
           "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": null,
+          "value": 86.23,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 3.79,

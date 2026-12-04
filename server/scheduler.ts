@@ -38,10 +38,10 @@ const DEFAULT_CONFIG: SchedulerConfig = {
   enabled: true,
   time: '15:40', // After 3:30 PM NPT close
   timezone: 'Asia/Kathmandu',
-  days: [1, 2, 3, 4, 5], // Monday - Friday
+  days: [0, 1, 2, 3, 4], // Sunday - Thursday (NEPSE trading week)
   retryIfNotUpdated: true,
   retryDelayMinutes: 20,
-  sourceMode: 'nepse',
+  sourceMode: 'both',
   githubRepo: 'nix1947/nepai',
   githubBranch: 'main',
   githubDataPath: 'data',

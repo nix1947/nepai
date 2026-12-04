@@ -167,14 +167,16 @@ function getNepalDayOfMonth(date = new Date()): number {
 export function computeNepsePostId(
   dummyId: number,
   salts: [number, number, number, number, number],
-  dayOfMonth = getNepalDayOfMonth()
+  dayOfMonth = getNepalDayOfMonth(),
+  kind: 'today_price' | 'floorsheet' = 'today_price'
 ): number {
   const safeDummy = Number.isFinite(dummyId)
     ? Math.max(0, Math.min(NEPSE_DUMMY_DATA.length - 1, Math.trunc(dummyId)))
     : 0;
   const baseVal = NEPSE_DUMMY_DATA[safeDummy] ?? 147;
   const i = baseVal + safeDummy + 2 * dayOfMonth;
-  const saltIdx = i % 10 < 5 ? 1 : 3;
+  const threshold = kind === 'floorsheet' ? 4 : 5;
+  const saltIdx = i % 10 < threshold ? 1 : 3;
   return i + salts[saltIdx] * dayOfMonth - salts[saltIdx - 1];
 }
 
@@ -566,7 +568,7 @@ export class NepseLiveClient {
       },
     });
 
-    if (res.status === 401 && allowRetry) {
+    if ((res.status === 401 || res.status === 403) && allowRetry) {
       const freshToken = await this.getSalterToken(true);
       const retryRes = await this.fetchWithTimeout(`${NEPSE_BASE}${apiPath}`, {
         headers: {
@@ -602,6 +604,7 @@ export class NepseLiveClient {
           Authorization: `Salter ${auth.token}`,
           Accept: 'application/json',
           'Content-Type': 'application/json',
+          Origin: NEPSE_BASE,
           Referer: referer,
         },
         body: JSON.stringify(buildBody(auth.salts)),
@@ -609,7 +612,7 @@ export class NepseLiveClient {
       12_000
     );
 
-    if (res.status === 401 && allowRetry) {
+    if ((res.status === 401 || res.status === 403) && allowRetry) {
       const fresh = await this.getSalterAuth(true);
       const retryRes = await this.fetchWithTimeout(
         `${NEPSE_BASE}${apiPath}`,
@@ -619,6 +622,7 @@ export class NepseLiveClient {
             Authorization: `Salter ${fresh.token}`,
             Accept: 'application/json',
             'Content-Type': 'application/json',
+            Origin: NEPSE_BASE,
             Referer: referer,
           },
           body: JSON.stringify(buildBody(fresh.salts)),

@@ -276,7 +276,7 @@ export class FloorSheetScraper {
       },
       { fetchImpl }
     );
-    if (res.status === 401 && allowRetry) {
+    if ((res.status === 401 || res.status === 403) && allowRetry) {
       const fresh = await this.getSalterAuth(fetchImpl, true);
       const retry = await fetchWithRetry(
         `${NEPSE_BASE}${apiPath}`,
@@ -311,13 +311,14 @@ export class FloorSheetScraper {
           Authorization: `Salter ${auth.token}`,
           Accept: 'application/json',
           'Content-Type': 'application/json',
+          Origin: NEPSE_BASE,
           Referer: `${NEPSE_BASE}/floor-sheet`,
         },
         body: JSON.stringify(buildBody(auth.salts)),
       },
-      { fetchImpl, timeoutMs: 14_000 }
+      { fetchImpl, timeoutMs: 20_000 }
     );
-    if (res.status === 401 && allowRetry) {
+    if ((res.status === 401 || res.status === 403) && allowRetry) {
       const fresh = await this.getSalterAuth(fetchImpl, true);
       const retry = await fetchWithRetry(
         `${NEPSE_BASE}${apiPath}`,
@@ -327,11 +328,12 @@ export class FloorSheetScraper {
             Authorization: `Salter ${fresh.token}`,
             Accept: 'application/json',
             'Content-Type': 'application/json',
+            Origin: NEPSE_BASE,
             Referer: `${NEPSE_BASE}/floor-sheet`,
           },
           body: JSON.stringify(buildBody(fresh.salts)),
         },
-        { fetchImpl, timeoutMs: 14_000 }
+        { fetchImpl, timeoutMs: 20_000 }
       );
       if (!retry.ok) throw new Error(`NEPSE POST ${apiPath} HTTP ${retry.status}`);
       return (await retry.json()) as T;
@@ -383,7 +385,7 @@ export class FloorSheetScraper {
       }>(
         `/api/nots/nepse-data/floorsheet?page=${page}&size=500&sort=contractId,desc`,
         (salts) => ({
-          id: computeNepsePostId(dummyId, salts, dayOfMonth),
+          id: computeNepsePostId(dummyId, salts, dayOfMonth, 'floorsheet'),
         }),
         fetchImpl
       );

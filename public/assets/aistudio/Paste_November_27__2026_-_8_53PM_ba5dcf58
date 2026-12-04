@@ -1,0 +1,824 @@
+# Project: Automated Fundamental Research, Financial Intelligence & Stock Valuation Engine
+
+## 1. Overall Objective
+
+Implement a comprehensive **Valuation tab** in the existing application to perform automated fundamental analysis of publicly listed companies, build a historical financial knowledge base, discover undervalued investment opportunities, and identify important information hidden in annual and quarterly reports.
+
+The system should function like an institutional-grade equity research platform combining:
+
+- Fundamental financial analysis.
+- AI-powered annual report intelligence.
+- Forensic accounting.
+- Business quality and management analysis.
+- Intrinsic valuation.
+- Risk assessment.
+- Automated financial report collection.
+- Historical knowledge accumulation.
+- Automated undervalued stock discovery.
+
+The ultimate objective is to identify high-quality companies trading below their intrinsic value and uncover important investment opportunities or risks that conventional stock screeners might miss.
+
+Integrate everything into the existing application without breaking existing features or changing the established technology stack unnecessarily.
+
+---
+
+## 2. Automated Annual and Quarterly Report Collection
+
+Automatically collect financial reports and company disclosures from:
+
+1. Official company websites.
+2. Stock exchange websites.
+3. Regulatory portals.
+4. Investor relations pages.
+5. Other reputable financial information websites.
+6. Google Search for discovering additional report sources.
+
+Collect:
+
+- Annual reports for every available financial year.
+- Quarterly financial reports.
+- Half-yearly financial statements.
+- AGM announcements and disclosures.
+- Corporate announcements.
+- Shareholding pattern disclosures.
+- Management presentations.
+- Investor presentations.
+- Important regulatory filings.
+
+Prioritize official sources.
+
+For every report:
+- Identify the company.
+- Identify the financial year or reporting period.
+- Record publication date.
+- Record source URL.
+- Identify document type.
+- Detect whether the report has already been processed.
+- Download new or updated reports.
+- Avoid unnecessary duplicate processing.
+
+Support PDF extraction, OCR for scanned documents, tables, financial statements, and text extraction.
+
+---
+
+## 3. Distilled Financial Knowledge Base – Primary Data Architecture
+
+**Important architectural decision: Store distilled financial intelligence year-wise instead of relying on raw annual reports as the primary knowledge base.**
+
+The system must extract information from original reports, verify it, analyze it, and convert it into structured, reusable knowledge.
+
+The distilled knowledge base should become the primary source for all future fundamental analysis and valuation calculations.
+
+### 3.1 Folder structure
+
+Implement a structure similar to:
+
+```text
+financial/
+│
+├── COMPANY_A/
+│   │
+│   ├── FY_2023/
+│   │   ├── financial_summary.json
+│   │   ├── financial_statements.json
+│   │   ├── business_analysis.md
+│   │   ├── management_analysis.md
+│   │   ├── governance_analysis.md
+│   │   ├── risk_analysis.md
+│   │   ├── hidden_opportunities.md
+│   │   ├── annual_report_intelligence.md
+│   │   ├── valuation_inputs.json
+│   │   └── source_references.json
+│   │
+│   ├── FY_2024/
+│   │   └── [Same structure]
+│   │
+│   ├── FY_2025/
+│   │   └── [Same structure]
+│   │
+│   ├── QUARTERLY/
+│   │   ├── Q1_FY2025.json
+│   │   ├── Q2_FY2025.json
+│   │   ├── Q3_FY2025.json
+│   │   └── Q4_FY2025.json
+│   │
+│   ├── knowledge_base/
+│   │   ├── cumulative_financial_history.json
+│   │   ├── cumulative_business_analysis.md
+│   │   ├── management_track_record.md
+│   │   ├── governance_history.md
+│   │   ├── risk_history.md
+│   │   ├── opportunity_history.md
+│   │   ├── financial_trend_analysis.json
+│   │   ├── valuation_history.json
+│   │   ├── investment_thesis.md
+│   │   └── latest_research_verdict.json
+│   │
+│   └── metadata.json
+│
+└── index/
+    ├── company_registry.json
+    ├── report_registry.json
+    └── screening_index.json
+```
+
+The structure can be adapted to the existing source code architecture.
+
+### 3.2 What to distill from each annual report
+
+For every financial year, extract and preserve:
+
+- Revenue, expenses, operating profit, EBITDA and net profit.
+- Balance sheet information.
+- Cash flow statements.
+- EPS, book value and dividend information.
+- Debt, borrowings and interest costs.
+- ROE, ROCE and other profitability metrics.
+- Segment-wise performance.
+- Subsidiary and associate performance.
+- Management discussion and analysis.
+- Business strategy and future outlook.
+- Capital expenditure and expansion plans.
+- Order book and contracts, where applicable.
+- Promoter and institutional shareholding.
+- Corporate governance disclosures.
+- Auditor observations.
+- Contingent liabilities.
+- Litigation and regulatory matters.
+- Major business developments.
+- Risks and opportunities.
+- Hidden assets and potential catalysts.
+- Important positive and negative surprises.
+
+Preserve both reported financial figures and calculated metrics.
+
+For every important finding, preserve the original source document, page number, section, and supporting evidence.
+
+### 3.3 Do not lose historical knowledge
+
+Never overwrite previous financial-year analysis.
+
+Each financial year must have its own independent distilled knowledge base.
+
+Build a cumulative knowledge base that combines all available financial years and quarterly reports.
+
+When a new report arrives:
+- Process only new or materially changed information.
+- Update the relevant financial-year knowledge base.
+- Update cumulative company intelligence.
+- Preserve historical conclusions.
+- Record changes in the investment thesis.
+- Maintain version history.
+
+### 3.4 Raw document retention
+
+Original reports are supporting source documents, not the primary analysis database.
+
+Store original PDFs in an optional archive or external document storage location. If retained locally, use a separate archive structure.
+
+The system must not repeatedly reprocess raw PDFs when verified distilled knowledge is already available.
+
+Retain source references, report URLs, page numbers, and document hashes so that every important finding can be traced back to its original report.
+
+---
+
+## 4. Initial Company Research Using Gemini
+
+For initial company onboarding, use Gemini-assisted research to collect and analyze historical information.
+
+The initial research workflow should:
+
+1. Discover available historical annual reports.
+2. Discover quarterly reports and relevant disclosures.
+3. Extract financial and business information.
+4. Validate important figures against original reports.
+5. Generate financial-year-wise distilled knowledge bases.
+6. Build cumulative historical company intelligence.
+7. Save the results under the `financial` directory.
+8. Populate the Valuation tab using the newly created knowledge base.
+
+Use Gemini as an analytical assistant, not as the source of truth.
+
+All financial numbers must be traceable to original reports or verified market data.
+
+Keep reported facts, calculated figures, management claims, and AI interpretations separate.
+
+Do not fabricate missing financial information.
+
+---
+
+## 5. Valuation Tab – Fundamental Analysis Engine
+
+Create a fully functional Valuation tab.
+
+The tab must read from the company's distilled knowledge base and combine it with the latest available market data.
+
+### 5.1 Financial performance analysis
+
+Analyze:
+
+- Revenue growth.
+- Operating profit growth.
+- EBITDA growth.
+- Net profit growth.
+- EPS growth.
+- Gross margins.
+- Operating margins.
+- Net profit margins.
+- ROE.
+- ROCE.
+- ROA.
+- Debt-to-equity ratio.
+- Interest coverage.
+- Operating cash flow.
+- Free cash flow.
+- Working capital.
+- Inventory turnover.
+- Receivables turnover.
+- Asset utilization.
+- Dividend payout.
+- Capital expenditure trends.
+
+Provide multi-year comparisons and identify improving or deteriorating financial trends.
+
+### 5.2 Valuation methodologies
+
+Implement:
+
+**Discounted Cash Flow**
+- Forecast future free cash flows.
+- Estimate terminal value.
+- Calculate WACC.
+- Apply configurable growth assumptions.
+- Calculate intrinsic value per share.
+
+**Relative valuation**
+- P/E ratio.
+- P/B ratio.
+- EV/EBITDA.
+- EV/Sales where relevant.
+- Comparison against industry peers.
+
+**Historical valuation**
+- Historical P/E.
+- Historical P/B.
+- Historical EV/EBITDA.
+- Compare current valuation with historical averages.
+
+**Other valuation approaches**
+- Earnings-based valuation.
+- Dividend discount model where applicable.
+- Asset-based valuation.
+- Sum-of-the-parts valuation for diversified businesses.
+
+Use valuation methods appropriate to the company's industry and business model.
+
+### 5.3 Valuation output
+
+Display:
+
+- Current market price.
+- Estimated intrinsic value.
+- Bear-case valuation.
+- Base-case valuation.
+- Bull-case valuation.
+- Margin of safety.
+- Upside or downside potential.
+- Historical valuation range.
+- Peer valuation comparison.
+- Valuation assumptions.
+- Latest market data timestamp.
+
+Make every assumption transparent and configurable.
+
+---
+
+## 6. AI-Powered Annual Report Intelligence
+
+Implement an advanced intelligence engine that reads and distills annual and quarterly reports.
+
+Do not merely summarize reports. Analyze them like an experienced equity research analyst, forensic accountant, institutional investor, and long-term value investor.
+
+### 6.1 Major surprises and hidden opportunities
+
+Identify:
+
+- New business segments.
+- New products and services.
+- Major contracts and order wins.
+- Significant partnerships.
+- Acquisitions and strategic investments.
+- Capacity expansion.
+- New geographical markets.
+- Unexpected margin improvements.
+- Improving operating cash flow.
+- Hidden assets and valuable subsidiaries.
+- Undervalued business divisions.
+- Turnaround opportunities.
+- Significant management guidance.
+- Emerging growth opportunities.
+- Potential future catalysts.
+
+Highlight only discoveries supported by evidence.
+
+### 6.2 Critical information investors must not miss
+
+Extract:
+
+- Major changes in business strategy.
+- Promoter shareholding changes.
+- Institutional ownership changes.
+- Related-party transactions.
+- Auditor changes.
+- Director and CFO changes.
+- Auditor qualifications.
+- Emphasis-of-matter paragraphs.
+- Contingent liabilities.
+- Pending litigation.
+- Regulatory disputes.
+- Loan defaults.
+- Debt restructuring.
+- Capital expenditure commitments.
+- Dividend policy changes.
+- Subsidiary performance.
+- Changes in accounting policies.
+- Unusual revenue recognition.
+- Large advances and unexplained loans.
+- Material corporate announcements.
+
+### 6.3 Forensic accounting and red flags
+
+Investigate:
+
+- Profit growth without corresponding cash flow growth.
+- Rising receivables relative to sales.
+- Unusual inventory accumulation.
+- Increasing related-party transactions.
+- Frequent auditor changes.
+- Unusual accounting adjustments.
+- Aggressive revenue recognition.
+- Capitalized expenses.
+- Exceptional income supporting reported profits.
+- Rising contingent liabilities.
+- Increasing debt.
+- Declining interest coverage.
+- Poor asset utilization.
+- Unexplained advances.
+- Promoter share pledging.
+- Subsidiaries consistently reporting losses.
+- Internal control weaknesses.
+
+Classify each finding as:
+
+- Low risk.
+- Medium risk.
+- High risk.
+- Critical risk.
+
+Explain the supporting evidence and potential financial implications.
+
+Do not present suspicious patterns as proven fraud without verified evidence.
+
+### 6.4 Management quality and corporate governance
+
+Compare management promises against actual performance.
+
+Analyze:
+
+- Historical guidance versus actual results.
+- Projected growth versus delivered growth.
+- Capital expenditure plans versus execution.
+- Management commentary consistency.
+- Capital allocation decisions.
+- Related-party transactions.
+- Promoter ownership trends.
+- Dividend and reinvestment decisions.
+- Corporate governance practices.
+
+Identify discrepancies between management statements and actual financial performance.
+
+### 6.5 Competitive advantages and economic moat
+
+Identify:
+
+- Brand strength.
+- Pricing power.
+- Distribution advantages.
+- Market leadership.
+- Technology and intellectual property.
+- Economies of scale.
+- Customer retention.
+- Recurring revenue.
+- High entry barriers.
+- Supply chain advantages.
+- Sustainable competitive positioning.
+
+Determine whether the company's competitive advantage is improving, stable, or deteriorating.
+
+### 6.6 Multi-year change detection
+
+Compare every new annual report against previous years.
+
+Identify:
+
+- New opportunities.
+- Emerging risks.
+- Changes in management commentary.
+- Improving or deteriorating financial quality.
+- Changes in strategy.
+- Unexpected capital allocation decisions.
+- Repeated unresolved concerns.
+- Newly visible growth drivers.
+
+Include a dedicated feature:
+
+**WHAT CHANGED MY MIND?**
+
+For every new annual report, identify the three to five most important discoveries that could materially change the previous investment thesis.
+
+Explain:
+- What was believed previously?
+- What new information was discovered?
+- Why does it matter?
+- Does it strengthen or weaken the investment thesis?
+- Does it change intrinsic value?
+
+---
+
+## 7. Valuation Tab – Annual Report Intelligence Dashboard
+
+Create a dedicated, visually prominent section named **Annual Report Intelligence** inside the Valuation tab.
+
+Include these subsections:
+
+1. Major Surprises.
+2. Hidden Opportunities.
+3. Critical Information.
+4. Red Flags and Risks.
+5. Management Insights.
+6. Competitive Advantages.
+7. Year-over-Year Changes.
+8. What Changed My Mind?
+9. Valuation Impact.
+10. Investment Research Verdict.
+
+Each finding should display:
+
+- Finding title.
+- Positive, negative, or neutral classification.
+- Risk or opportunity severity.
+- Short explanation.
+- Why investors should care.
+- Financial year and reporting period.
+- Source report and page number.
+- Financial or valuation impact.
+- Confidence level.
+- Date identified.
+
+Prioritize findings by materiality rather than the number of findings.
+
+Show the most important discoveries first.
+
+---
+
+## 8. Valuation Impact Assessment
+
+Connect important discoveries to financial performance and valuation.
+
+For each major finding, answer:
+
+1. What was discovered?
+2. Where was it found?
+3. Why is it important?
+4. Is it positive, negative, or neutral?
+5. Is it new or recurring?
+6. What is the potential financial impact?
+7. Does it affect revenue, margins, cash flow, debt, or growth?
+8. Does it change intrinsic value?
+9. Does it affect the margin of safety?
+10. What should investors monitor next?
+
+Do not automatically change valuation estimates based on speculative information.
+
+Use explicit assumptions and scenario analysis.
+
+---
+
+## 9. Investment Intelligence Scoring
+
+Create separate scores for:
+
+- Business quality.
+- Financial strength.
+- Management quality.
+- Corporate governance.
+- Growth potential.
+- Competitive advantage.
+- Risk exposure.
+- Valuation attractiveness.
+
+Generate an overall investment intelligence score.
+
+The scoring methodology must be transparent, configurable, and supported by evidence.
+
+Important safeguards:
+
+- Critical governance issues must not be hidden by high growth scores.
+- Excessive debt must affect financial strength.
+- Weak cash conversion must affect financial quality.
+- Unresolved auditor concerns must trigger appropriate warnings.
+- Missing data must not automatically receive a positive score.
+
+---
+
+## 10. What the Market Might Be Missing
+
+For every analyzed company, generate an investment research conclusion answering:
+
+- What is the most important thing investors might be overlooking?
+- What is the biggest potential upside catalyst?
+- What is the biggest hidden risk?
+- What could make this company a multibagger?
+- What could permanently impair shareholder value?
+- Is the current market price already reflecting positive developments?
+- What evidence would invalidate the investment thesis?
+
+Generate one of the following verdicts:
+
+- Potential Undervalued Opportunity.
+- High-Quality Business at Fair Value.
+- Growth Opportunity – Expensive Valuation.
+- Potential Value Trap.
+- High Risk – Avoid Further Consideration.
+- Insufficient Information – More Research Required.
+
+Every verdict must contain supporting evidence, assumptions, and source references.
+
+These are research classifications, not guaranteed investment outcomes.
+
+---
+
+## 11. Undervalued Gem Discovery and Stock Screening
+
+Use the cumulative knowledge base to screen companies and identify potential undervalued opportunities.
+
+Screen for:
+
+- Consistent revenue growth.
+- Consistent earnings growth.
+- High ROE and ROCE.
+- Healthy operating cash flow.
+- Sustainable competitive advantages.
+- Reasonable debt.
+- Strong management execution.
+- Attractive intrinsic valuation.
+- Sufficient margin of safety.
+- Positive business developments.
+- Improving fundamentals.
+
+Also identify potential value traps:
+
+- Declining business fundamentals.
+- Poor cash flow.
+- High debt.
+- Weak management execution.
+- Governance concerns.
+- Deteriorating industry conditions.
+- Unsustainable earnings.
+
+Rank companies using a combination of business quality, financial strength, growth, risk, and valuation attractiveness.
+
+Allow users to filter by industry, market capitalization, valuation, growth, financial strength, and risk level.
+
+Show a detailed explanation of why each company appears in the results.
+
+---
+
+## 12. Automated Post-FY-End Research Workflow
+
+Automate company research around financial year-end, annual report publication, and AGM announcements.
+
+Do not assume all companies publish annual reports immediately after financial year-end or AGM.
+
+Track actual report publication dates separately from AGM dates.
+
+Workflow:
+
+1. Track financial year-end dates.
+2. Monitor expected annual report publication periods.
+3. Crawl official company websites and stock exchange announcements.
+4. Detect new annual reports.
+5. Download the latest report.
+6. Extract and verify financial information.
+7. Generate the year-wise distilled knowledge base.
+8. Compare the report against historical knowledge.
+9. Update cumulative company intelligence.
+10. Recalculate financial ratios and intrinsic valuations.
+11. Update Annual Report Intelligence.
+12. Recalculate undervalued stock rankings.
+13. Record processing history and errors.
+
+Also monitor quarterly reports and material corporate disclosures throughout the year.
+
+---
+
+## 13. GitHub Actions Automation
+
+Use GitHub Actions to automate research and data updates.
+
+Create scheduled workflows for:
+
+- Discovering new annual reports.
+- Discovering quarterly reports.
+- Monitoring company announcements.
+- Monitoring AGM disclosures.
+- Downloading newly published documents.
+- Processing new financial information.
+- Updating financial-year-wise knowledge bases.
+- Updating cumulative knowledge bases.
+- Recalculating valuation metrics.
+- Refreshing the stock screening dashboard.
+
+Implement:
+
+- Scheduled cron-based crawling.
+- Incremental processing.
+- Duplicate detection.
+- Document hash checking.
+- Retry mechanisms.
+- Error logging.
+- Processing status tracking.
+- Failure notifications.
+- Manual workflow triggers.
+
+Avoid unnecessarily processing historical reports again.
+
+Store API credentials securely using GitHub Secrets or environment variables.
+
+Never hardcode API keys or sensitive credentials in source code.
+
+If Gemini or other AI APIs are used, support configurable providers and model settings.
+
+---
+
+## 14. Source Code Data Integration
+
+Organize the application so that:
+
+- `financial/` contains company-specific, financial-year-wise distilled knowledge.
+- The designated source-code data directory contains application-consumable indexes and structured screening data.
+- The Valuation tab reads from the knowledge base.
+- The valuation engine uses structured financial inputs.
+- Historical data remains available.
+- New reports update only the affected records.
+- Source references are preserved.
+- Data versions can be recovered.
+
+Keep raw documents separate from distilled knowledge.
+
+Avoid placing unnecessarily large raw PDF files inside the Git repository.
+
+Use appropriate external storage or archival storage if needed.
+
+Ensure that the application can rebuild its indexes from the financial knowledge base.
+
+---
+
+## 15. User Interface and Experience
+
+The Valuation tab should provide:
+
+### Company overview
+- Company name.
+- Industry.
+- Latest available financial year.
+- Latest market price.
+- Market capitalization.
+- Latest report publication date.
+- Last analysis update.
+
+### Financial analysis
+- Multi-year financial trends.
+- Profitability metrics.
+- Cash flow analysis.
+- Balance sheet analysis.
+- Debt analysis.
+- Growth analysis.
+
+### Valuation
+- Intrinsic value.
+- Current market price.
+- Margin of safety.
+- Bull, base, and bear scenarios.
+- Historical valuation.
+- Peer comparison.
+
+### Annual Report Intelligence
+- Major surprises.
+- Hidden opportunities.
+- Critical information.
+- Red flags.
+- Management insights.
+- Competitive advantages.
+- What Changed My Mind?
+
+### Investment verdict
+- Investment intelligence score.
+- Business quality score.
+- Financial strength score.
+- Management quality score.
+- Risk score.
+- Valuation attractiveness.
+- Final research verdict.
+
+### Research history
+- Financial-year-wise reports.
+- Previous analyses.
+- Changes in investment thesis.
+- Historical valuation changes.
+- New findings from the latest reports.
+
+Make the interface interactive, searchable, and easy to navigate.
+
+---
+
+## 16. Data Quality, Reliability and Validation
+
+Implement strict financial data validation.
+
+- Cross-check important figures against original reports.
+- Preserve units and currency.
+- Distinguish standalone and consolidated financial statements.
+- Handle different financial year-end dates.
+- Account for stock splits, bonus issues, and corporate actions.
+- Identify restated financial statements.
+- Maintain source URLs and page references.
+- Clearly label missing or estimated data.
+- Distinguish reported figures from calculated figures.
+- Distinguish management guidance from verified results.
+- Identify stale market data.
+- Avoid mixing incompatible accounting periods.
+
+For conflicting data, prioritize official filings and disclose discrepancies.
+
+Never invent missing financial figures or present AI-generated estimates as reported facts.
+
+---
+
+## 17. Implementation and Development Instructions
+
+Before implementing:
+
+1. Inspect the existing repository and understand its architecture.
+2. Identify the existing frontend, backend, database, and data storage systems.
+3. Understand existing stock analysis and financial data functionality.
+4. Reuse existing components and services wherever possible.
+5. Identify integration points for the Valuation tab.
+6. Design the knowledge base around the existing architecture.
+7. Implement the data collection and analysis pipeline.
+8. Implement valuation calculations.
+9. Implement Annual Report Intelligence.
+10. Integrate GitHub Actions automation.
+11. Test the entire workflow using actual company financial reports.
+
+Do not just create a mockup or static dashboard.
+
+Implement working functionality with proper data persistence, error handling, logging, and validation.
+
+Provide:
+- Updated source code.
+- New folder structures.
+- Configuration examples.
+- Environment variable documentation.
+- GitHub Actions workflow files.
+- Data schema documentation.
+- Testing instructions.
+- Deployment instructions.
+
+Do not break existing features.
+
+---
+
+# FINAL EXPECTED OUTCOME
+
+Build an automated, continuously improving fundamental research and stock valuation platform.
+
+The system should:
+
+1. Discover annual and quarterly financial reports automatically.
+2. Extract and verify their financial and business information.
+3. Distill each report into a dedicated financial-year-wise knowledge base.
+4. Maintain a cumulative knowledge base for every company.
+5. Identify major surprises, hidden opportunities, critical information, and financial red flags.
+6. Analyze business quality, management, governance, and competitive advantages.
+7. Calculate intrinsic value using appropriate valuation methodologies.
+8. Compare intrinsic value with market price.
+9. Discover undervalued companies with strong fundamentals.
+10. Automatically update its research as new reports are published.
+11. Explain what changed in the investment thesis after every new report.
+
+**Core architectural principle:**
+
+The original financial reports are the evidence. The year-wise distilled knowledge bases are the institutional memory. The cumulative knowledge base is the company's financial intelligence. The Valuation engine converts that intelligence into investment research and potential opportunities.
+
+The system should become progressively more knowledgeable about every company with each new financial disclosure, helping investors identify opportunities and risks that ordinary financial screeners and surface-level annual report summaries miss.

@@ -3,7 +3,7 @@
   "companyName": "Nabil Bank Limited",
   "sector": "Commercial Banks",
   "sectorGroup": "Banking",
-  "updatedAt": "2026-12-04T04:00:23.408Z",
+  "updatedAt": "2026-12-04T04:34:22.064Z",
   "records": [
     {
       "id": "NABIL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-01T07:34:22.607Z",
+      "collectionDate": "2026-12-04T04:34:22.054Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/nabil",
       "validationStatus": "Verified",
@@ -1179,5 +1179,11 @@
       "lineItemsCount": 0
     }
   ],
-  "officialSources": []
+  "officialSources": [
+    {
+      "title": "NABIL ShareSansar Financials",
+      "uri": "https://www.sharesansar.com/company/nabil",
+      "category": "NEPSE Portal"
+    }
+  ]
 }

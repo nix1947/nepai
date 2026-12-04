@@ -10,7 +10,7 @@ import type {
   CorporateActionRecord,
   KnowledgeArchiveDocument,
   LockInEventRecord,
-  NepseAlphaFeedSnapshot,
+  NepseAlphaIntelSnapshot,
   NepseAlphaQuarterlyMetricSnapshot,
   QuarterCode,
   RegulatoryAgency,
@@ -22,7 +22,7 @@ import type {
   ShareSansarCompanyAuctionItem,
   ShareSansarCompanyDividendItem,
   ShareSansarCompanyFeedDistillation,
-  ShareSansarCompanyFeedArchiveSnapshot,
+  ShareSansarCompanyFeedSnapshot,
   ShareSansarCompanyNewsItem,
   ShareSansarCompanyRightShareItem,
 } from '../../src/types/fundamental.ts';
@@ -265,13 +265,13 @@ function resolveCompanyMeta(
 export function loadSavedCompanyFeedSnapshot(
   dataDir: string,
   symbol: string
-): ShareSansarCompanyFeedArchiveSnapshot | null {
+): ShareSansarCompanyFeedSnapshot | null {
   try {
     const cleanSym = sanitizeSymbol(symbol);
     const root = path.resolve(dataDir, 'knowledge-archive');
     const feedPath = safeResolve(root, 'sharesansar-raw', cleanSym, 'company-feed.json');
     if (!fs.existsSync(feedPath)) return null;
-    return JSON.parse(fs.readFileSync(feedPath, 'utf8')) as ShareSansarCompanyFeedArchiveSnapshot;
+    return JSON.parse(fs.readFileSync(feedPath, 'utf8')) as ShareSansarCompanyFeedSnapshot;
   } catch {
     return null;
   }
@@ -288,7 +288,7 @@ export function listSavedCompanyFeedSummaries(dataDir: string): CompanyFeedArchi
     const feedPath = path.join(rawBase, entry.name, 'company-feed.json');
     if (!fs.existsSync(feedPath)) continue;
     try {
-      const snap = JSON.parse(fs.readFileSync(feedPath, 'utf8')) as ShareSansarCompanyFeedArchiveSnapshot;
+      const snap = JSON.parse(fs.readFileSync(feedPath, 'utf8')) as ShareSansarCompanyFeedSnapshot;
       summaries.push({
         symbol: snap.symbol,
         companyName: snap.companyName,
@@ -391,7 +391,7 @@ function parseNepseAlphaHtmlContent(
   symbol: string,
   searchUrl: string,
   html: string
-): NepseAlphaFeedSnapshot {
+): NepseAlphaIntelSnapshot {
   const $ = cheerio.load(html);
   const nowIso = new Date().toISOString();
 
@@ -487,9 +487,35 @@ function parseNepseAlphaHtmlContent(
 
   return {
     symbol,
+    companyName: null,
     searchUrl,
+    infoUrl: `https://nepsealpha.com/stocks/${encodeURIComponent(symbol)}/info`,
     fetchedAt: nowIso,
     sourceMode: 'live',
+    sector: null,
+    listedDate: null,
+    sentimentToday: null,
+    ltp: null,
+    changePct: null,
+    volume: null,
+    asOfDate: null,
+    marketCapNpr: null,
+    paidUpCapitalNpr: extractedPaidUpCr !== null ? extractedPaidUpCr * 1e7 : null,
+    week52HighAdj: null,
+    week52LowAdj: null,
+    epsTtm: extractedEps,
+    epsReported: extractedEps,
+    epsReportedPeriod: detectedPeriodLabel,
+    peRatioTtm: extractedPe,
+    peAvg3to5Yr: null,
+    pbRatio: extractedPb,
+    pbAvg3to5Yr: null,
+    roeTtmPct: extractedRoe,
+    bookValueAdj: extractedBvps,
+    generalInfo: null,
+    quarterlyPerformance: [],
+    recentPriceHistory: [],
+    announcements: [],
     summary: hasMetrics
       ? `Extracted ${tableFacts.length} financial ratio/quarterly rows directly from NepseAlpha for ${symbol}.`
       : `Archived NepseAlpha search snapshot (${plainText.length} chars) for ${symbol}.`,
@@ -537,7 +563,7 @@ export async function extractAndArchiveNepseAlphaIntel(
     aiClientOverride?: GoogleGenAI | null;
   }
 ): Promise<{
-  snapshot: NepseAlphaFeedSnapshot;
+  snapshot: NepseAlphaIntelSnapshot;
   quarterlyUpsertedPeriods: string[];
   rawTextPath: string | null;
 }> {
@@ -552,7 +578,7 @@ export async function extractAndArchiveNepseAlphaIntel(
   const { companyName, sector, sectorGroup } = resolveCompanyMeta(store, vault, symbol);
   const nowIso = new Date().toISOString();
 
-  let snapshot: NepseAlphaFeedSnapshot | null = null;
+  let snapshot: NepseAlphaIntelSnapshot | null = null;
   let rawHtmlSaved: string | null = null;
 
   // 1. User-provided NepseAlpha HTML override (always works even behind Cloudflare!)
@@ -709,11 +735,38 @@ Respond strictly with ONE valid JSON object:
             }
           : null;
 
+        const infoUrl = `https://nepsealpha.com/stocks/${encodeURIComponent(symbol)}/info`;
         snapshot = {
           symbol,
+          companyName,
           searchUrl,
+          infoUrl,
           fetchedAt: nowIso,
           sourceMode: 'gemini_grounded',
+          sector,
+          listedDate: null,
+          sentimentToday: null,
+          ltp: null,
+          changePct: null,
+          volume: null,
+          asOfDate: null,
+          marketCapNpr: null,
+          paidUpCapitalNpr: extractedMetrics?.paidUpCapitalCr != null ? extractedMetrics.paidUpCapitalCr * 1e7 : null,
+          week52HighAdj: null,
+          week52LowAdj: null,
+          epsTtm: extractedMetrics?.eps ?? null,
+          epsReported: extractedMetrics?.eps ?? null,
+          epsReportedPeriod: extractedMetrics?.periodLabel ?? null,
+          peRatioTtm: extractedMetrics?.pe ?? null,
+          peAvg3to5Yr: null,
+          pbRatio: extractedMetrics?.pb ?? null,
+          pbAvg3to5Yr: null,
+          roeTtmPct: extractedMetrics?.roePct ?? null,
+          bookValueAdj: extractedMetrics?.bvps ?? null,
+          generalInfo: null,
+          quarterlyPerformance: [],
+          recentPriceHistory: [],
+          announcements: [],
           summary:
             typeof parsed?.summary === 'string' && parsed.summary.trim()
               ? parsed.summary.trim()
@@ -731,9 +784,35 @@ Respond strictly with ONE valid JSON object:
       } catch (err) {
         snapshot = {
           symbol,
+          companyName,
           searchUrl,
+          infoUrl: `https://nepsealpha.com/stocks/${encodeURIComponent(symbol)}/info`,
           fetchedAt: nowIso,
           sourceMode: cloudflareBlocked ? 'cloudflare_blocked' : 'not_attempted',
+          sector,
+          listedDate: null,
+          sentimentToday: null,
+          ltp: null,
+          changePct: null,
+          volume: null,
+          asOfDate: null,
+          marketCapNpr: null,
+          paidUpCapitalNpr: null,
+          week52HighAdj: null,
+          week52LowAdj: null,
+          epsTtm: null,
+          epsReported: null,
+          epsReportedPeriod: null,
+          peRatioTtm: null,
+          peAvg3to5Yr: null,
+          pbRatio: null,
+          pbAvg3to5Yr: null,
+          roeTtmPct: null,
+          bookValueAdj: null,
+          generalInfo: null,
+          quarterlyPerformance: [],
+          recentPriceHistory: [],
+          announcements: [],
           summary: null,
           quarterlySignals: [],
           valuationAndTechnicalNotes: [],
@@ -751,7 +830,7 @@ Respond strictly with ONE valid JSON object:
       const prevPath = safeResolve(alphaDir, 'nepsealpha-intel.json');
       if (fs.existsSync(prevPath)) {
         try {
-          const prev = JSON.parse(fs.readFileSync(prevPath, 'utf8')) as NepseAlphaFeedSnapshot;
+          const prev = JSON.parse(fs.readFileSync(prevPath, 'utf8')) as NepseAlphaIntelSnapshot;
           if (prev && prev.sourceMode !== 'cloudflare_blocked' && prev.summary) {
             return {
               snapshot: prev,
@@ -766,9 +845,35 @@ Respond strictly with ONE valid JSON object:
 
       snapshot = {
         symbol,
+        companyName,
         searchUrl,
+        infoUrl: `https://nepsealpha.com/stocks/${encodeURIComponent(symbol)}/info`,
         fetchedAt: nowIso,
         sourceMode: cloudflareBlocked ? 'cloudflare_blocked' : 'not_attempted',
+        sector,
+        listedDate: null,
+        sentimentToday: null,
+        ltp: null,
+        changePct: null,
+        volume: null,
+        asOfDate: null,
+        marketCapNpr: null,
+        paidUpCapitalNpr: null,
+        week52HighAdj: null,
+        week52LowAdj: null,
+        epsTtm: null,
+        epsReported: null,
+        epsReportedPeriod: null,
+        peRatioTtm: null,
+        peAvg3to5Yr: null,
+        pbRatio: null,
+        pbAvg3to5Yr: null,
+        roeTtmPct: null,
+        bookValueAdj: null,
+        generalInfo: null,
+        quarterlyPerformance: [],
+        recentPriceHistory: [],
+        announcements: [],
         summary: null,
         quarterlySignals: [],
         valuationAndTechnicalNotes: [],
@@ -792,40 +897,45 @@ Respond strictly with ONE valid JSON object:
     fs.writeFileSync(htmlAbs, rawHtmlSaved, 'utf8');
   }
 
+  const finalSnapshot: NepseAlphaIntelSnapshot = snapshot!;
+
   const txtLines = [
     `# NepseAlpha Intelligence — ${symbol} (${companyName})`,
-    `Source: ${snapshot.searchUrl}`,
-    `Mode: ${snapshot.sourceMode} | FetchedAt: ${snapshot.fetchedAt}`,
-    snapshot.summary ? `\nSummary:\n${snapshot.summary}` : '',
-    snapshot.quarterlySignals.length
-      ? `\nQuarterly Signals:\n- ${snapshot.quarterlySignals.join('\n- ')}`
+    `Source: ${finalSnapshot.searchUrl}`,
+    `Mode: ${finalSnapshot.sourceMode} | FetchedAt: ${finalSnapshot.fetchedAt}`,
+    finalSnapshot.summary ? `\nSummary:\n${finalSnapshot.summary}` : '',
+    finalSnapshot.quarterlySignals.length
+      ? `\nQuarterly Signals:\n- ${finalSnapshot.quarterlySignals.join('\n- ')}`
       : '',
-    snapshot.valuationAndTechnicalNotes.length
-      ? `\nValuation & Ratios:\n- ${snapshot.valuationAndTechnicalNotes.join('\n- ')}`
+    finalSnapshot.valuationAndTechnicalNotes.length
+      ? `\nValuation & Ratios:\n- ${finalSnapshot.valuationAndTechnicalNotes.join('\n- ')}`
       : '',
-    snapshot.dividendAndCorporateNotes.length
-      ? `\nDividend & Corporate Notes:\n- ${snapshot.dividendAndCorporateNotes.join('\n- ')}`
+    finalSnapshot.dividendAndCorporateNotes.length
+      ? `\nDividend & Corporate Notes:\n- ${finalSnapshot.dividendAndCorporateNotes.join('\n- ')}`
       : '',
   ]
     .filter(Boolean)
     .join('\n');
 
-  const jsonPayload = JSON.stringify(snapshot, null, 2);
+  const jsonPayload = JSON.stringify(finalSnapshot, null, 2);
   fs.writeFileSync(jsonAbs, jsonPayload, 'utf8');
   fs.writeFileSync(txtAbs, txtLines, 'utf8');
 
   // Register in manifest when substantive content exists
-  if (snapshot.sourceMode !== 'cloudflare_blocked' && snapshot.sourceMode !== 'not_attempted') {
+  if (finalSnapshot.sourceMode !== 'cloudflare_blocked' && finalSnapshot.sourceMode !== 'not_attempted') {
     const manifest = loadArchiveManifest(dataDir);
     const docId = `${symbol}:nepsealpha-intel`;
     manifest[docId] = {
       docId,
       symbol,
       companyName,
-      fiscalYear: snapshot.extractedMetrics?.fiscalYear ?? null,
+      fiscalYear:
+        finalSnapshot.extractedMetrics && 'fiscalYear' in finalSnapshot.extractedMetrics
+          ? (finalSnapshot.extractedMetrics.fiscalYear as string | null) ?? null
+          : null,
       docType: 'nepsealpha_intel',
-      title: `${symbol} NepseAlpha Quarterly & Profile Intelligence (${snapshot.sourceMode})`,
-      sourceUrl: snapshot.searchUrl,
+      title: `${symbol} NepseAlpha Quarterly & Profile Intelligence (${finalSnapshot.sourceMode})`,
+      sourceUrl: finalSnapshot.searchUrl,
       savedFilePath: path.relative(process.cwd(), jsonAbs),
       textFilePath: path.relative(process.cwd(), txtAbs),
       distilledFilePath: path.relative(process.cwd(), jsonAbs),
@@ -843,7 +953,11 @@ Respond strictly with ONE valid JSON object:
 
   // Cross-fill missing quarterly record into FundamentalVault when verified metrics were extracted
   const quarterlyUpsertedPeriods: string[] = [];
-  const em = snapshot.extractedMetrics;
+  const emRaw = finalSnapshot.extractedMetrics;
+  const em =
+    emRaw && 'fiscalYear' in emRaw && 'quarter' in emRaw
+      ? (emRaw as NepseAlphaQuarterlyMetricSnapshot)
+      : null;
   if (
     em &&
     em.fiscalYear &&
@@ -923,7 +1037,7 @@ Respond strictly with ONE valid JSON object:
         rec.validationNotes = Array.from(
           new Set([
             ...rec.validationNotes,
-            `Cross-filled via NepseAlpha (${snapshot.sourceMode})`,
+            `Cross-filled via NepseAlpha (${finalSnapshot.sourceMode})`,
           ])
         );
         vault.upsertStatementRecord(rec, [
@@ -942,7 +1056,7 @@ Respond strictly with ONE valid JSON object:
   }
 
   return {
-    snapshot,
+    snapshot: finalSnapshot,
     quarterlyUpsertedPeriods,
     rawTextPath: path.relative(process.cwd(), txtAbs),
   };
@@ -961,7 +1075,7 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
     fetchImpl?: typeof fetch;
   }
 ): Promise<{
-  snapshot: ShareSansarCompanyFeedArchiveSnapshot;
+  snapshot: ShareSansarCompanyFeedSnapshot;
   newItemsCount: number;
   articlesFetchedCount: number;
   quarterlyPeriodsUpserted: string[];
@@ -1136,28 +1250,41 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
     120
   );
 
-  const dividends: ShareSansarCompanyDividendItem[] = rawDividends.map((d) => ({
-    fiscalYear:
-      typeof d.year === 'string' && d.year.trim() ? normalizeFiscalYear(d.year.trim()) : null,
-    bonusPct: parseOptionalNumber(d.bonus_share),
-    cashPct: parseOptionalNumber(d.cash_dividend),
-    totalPct: parseOptionalNumber(d.total_dividend),
-    announcementDate: normalizeIsoDate(d.announcement_date),
-    bookCloseDate: normalizeIsoDate(d.bookclose_date),
-    distributionDate: normalizeIsoDate(d.distribution_date),
-    bonusListingDate: normalizeIsoDate(d.bonus_listing_date),
-  }));
+  const dividends: ShareSansarCompanyDividendItem[] = rawDividends.map((d) => {
+    const bonusPct = parseOptionalNumber(d.bonus_share);
+    const cashPct = parseOptionalNumber(d.cash_dividend);
+    const totalPct = parseOptionalNumber(d.total_dividend);
+    return {
+      fiscalYear:
+        typeof d.year === 'string' && d.year.trim() ? normalizeFiscalYear(d.year.trim()) : null,
+      bonusPct,
+      cashPct,
+      totalPct,
+      bonusSharePct: bonusPct,
+      cashDividendPct: cashPct,
+      totalDividendPct: totalPct,
+      announcementDate: normalizeIsoDate(d.announcement_date),
+      bookCloseDate: normalizeIsoDate(d.bookclose_date),
+      distributionDate: normalizeIsoDate(d.distribution_date),
+      bonusListingDate: normalizeIsoDate(d.bonus_listing_date),
+    };
+  });
 
-  const agms: ShareSansarCompanyAgmItem[] = rawAgms.map((a) => ({
-    agm: stripHtmlText(String(a.agm || 'AGM')),
-    meetingDate: normalizeIsoDate(a.meeting_date),
-    bookCloseDate: normalizeIsoDate(a.bookclose_date),
-    venueTime: stripHtmlText(String(a.venue_time || '')) || null,
-    agenda: stripHtmlText(String(a.agenda || '')) || null,
-  }));
+  const agms: ShareSansarCompanyAgmItem[] = rawAgms.map((a) => {
+    const agm = stripHtmlText(String(a.agm || 'AGM'));
+    return {
+      agm,
+      agmLabel: agm,
+      meetingDate: normalizeIsoDate(a.meeting_date),
+      bookCloseDate: normalizeIsoDate(a.bookclose_date),
+      venueTime: stripHtmlText(String(a.venue_time || '')) || null,
+      agenda: stripHtmlText(String(a.agenda || '')) || null,
+    };
+  });
 
   const rightShares: ShareSansarCompanyRightShareItem[] = rawRights.map((r) => {
     const ratioValue = String(r.ratio_value || '').trim() || 'Right';
+    const bookCloseDate = normalizeIsoDate(r.final_date);
     let announcementUrl: string | null = null;
     if (typeof r.announcement_link === 'string' && r.announcement_link.trim()) {
       try {
@@ -1168,12 +1295,14 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
     }
     return {
       ratioValue,
+      ratio: ratioValue,
       ratioPct: parseRatioPct(ratioValue),
       totalUnits: parseOptionalNumber(r.total_units),
       issuePrice: parseOptionalNumber(r.issue_price),
       openingDate: normalizeIsoDate(r.opening_date),
       closingDate: normalizeIsoDate(r.closing_date),
-      bookCloseDate: normalizeIsoDate(r.final_date),
+      bookCloseDate,
+      finalDate: bookCloseDate,
       listingDate: normalizeIsoDate(r.listing_date),
       issueManager:
         typeof r.issue_manager === 'string' && r.issue_manager.trim()
@@ -1192,12 +1321,16 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
         announcementUrl = null;
       }
     }
+    const totalAuctionUnits = parseOptionalNumber(a.total_auction);
     return {
       shareType:
         typeof a.displayable_share_type === 'string' && a.displayable_share_type.trim()
           ? a.displayable_share_type.trim()
           : 'Shares',
-      totalAuctionUnits: parseOptionalNumber(a.total_auction),
+      totalAuctionUnits,
+      totalAuction: totalAuctionUnits,
+      totalAllotted: parseOptionalNumber(a.total_alloted),
+      bidOpeningDate: normalizeIsoDate(a.bid_opening_date),
       cutOffPrice: parseOptionalNumber(a.cut_off_price),
       openingDate: normalizeIsoDate(a.opening_date),
       closingDate: normalizeIsoDate(a.closing_date),
@@ -1241,7 +1374,7 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
           savedArticles[item.url] = {
             url: item.url,
             title: item.title,
-            publishedDate: item.publishedDate,
+            publishedDate: item.publishedDate || getNepalDateStr(),
             bodyText: extracted.bodyText,
             attachedFileUrls: extracted.attachedFileUrls,
           };
@@ -1328,7 +1461,7 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
     Math.max(0, rightShares.length - (existingFeed?.rightShares?.length ?? 0)) +
     Math.max(0, auctions.length - (existingFeed?.auctions?.length ?? 0));
 
-  const snapshot: ShareSansarCompanyFeedArchiveSnapshot = {
+  const snapshot: ShareSansarCompanyFeedSnapshot = {
     symbol,
     companyId,
     companyName,
@@ -1436,7 +1569,7 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
 }
 
 function buildStructuredRecordsFromSnapshot(
-  snapshot: ShareSansarCompanyFeedArchiveSnapshot
+  snapshot: ShareSansarCompanyFeedSnapshot
 ): {
   corporateActions: CorporateActionRecord[];
   lockInEvents: LockInEventRecord[];
@@ -1541,7 +1674,7 @@ function buildStructuredRecordsFromSnapshot(
   for (const item of scanItems) {
     const hay = `${item.title} ${item.bodyText || ''}`;
     if (/lock[-\s]?in|unlock/i.test(hay)) {
-      const unlockIso = normalizeIsoDate(hay) || item.publishedDate;
+      const unlockIso = normalizeIsoDate(hay) || item.publishedDate || todayIso;
       const cat: LockInEventRecord['shareholderCategory'] = /promoter/i.test(hay)
         ? 'Promoter'
         : /local|affected/i.test(hay)
@@ -1580,7 +1713,7 @@ function buildStructuredRecordsFromSnapshot(
         id: sha1Short(`${agency}|${item.title}|${item.url || ''}`),
         agency,
         title: item.title.slice(0, 180),
-        publishedDate: item.publishedDate,
+        publishedDate: item.publishedDate || todayIso,
         summary: (item.bodyText || item.title).slice(0, 360),
         url: item.url || snapshot.sourceUrl,
         symbols: [sym],
@@ -1602,7 +1735,7 @@ function buildStructuredRecordsFromSnapshot(
 }
 
 function buildDeterministicFeedDistillation(
-  snapshot: ShareSansarCompanyFeedArchiveSnapshot,
+  snapshot: ShareSansarCompanyFeedSnapshot,
   contentHash: string
 ): ShareSansarCompanyFeedDistillation {
   const sym = snapshot.symbol;
@@ -1672,7 +1805,7 @@ export async function distillAndSyncCompanyFeedToKb(
   store: MarketStore,
   vault: FundamentalVault,
   kb: RegulatoryKnowledgeBase,
-  snapshot: ShareSansarCompanyFeedArchiveSnapshot,
+  snapshot: ShareSansarCompanyFeedSnapshot,
   options: {
     dataDir: string;
     distillWithAi?: boolean;
@@ -2025,7 +2158,7 @@ export async function runDailyCompanyIntelCrawl(
         fetchImpl: options?.fetchImpl,
       });
 
-      let nepseAlphaStatus: NepseAlphaFeedSnapshot['sourceMode'] =
+      let nepseAlphaStatus: NepseAlphaIntelSnapshot['sourceMode'] =
         feedOut.snapshot.nepseAlpha?.sourceMode ?? 'not_attempted';
       const quarterlyPeriods = [...feedOut.quarterlyPeriodsUpserted];
 

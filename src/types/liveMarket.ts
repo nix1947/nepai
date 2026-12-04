@@ -701,4 +701,358 @@ export interface LiveChartWorkbenchResponse {
   };
 }
 
+export type SetupConfirmationTier = 'Confirmed' | 'Early Warning' | 'Speculative';
+
+export type SetupDirection = 'Long Setup' | 'Exit / Take-Profit Warning';
+
+export type SetupSignalType =
+  | 'Early Breakout'
+  | 'Pullback Opportunity'
+  | 'Momentum Continuation'
+  | 'Opening Range Breakout'
+  | 'Volume-Price Divergence'
+  | 'Reversal / Exit Warning';
+
+export interface OrderBookLevel {
+  price: number;
+  quantity: number;
+  orders: number;
+}
+
+export interface OrderBookDepthSnapshot {
+  symbol: string;
+  securityId: string | null;
+  observedAt: string;
+  available: boolean;
+  source: string;
+  reason: string | null;
+  totalBuyQty: number;
+  totalSellQty: number;
+  bidAskRatio: number | null;
+  imbalancePct: number | null;
+  pressureLabel: 'Bid-Heavy' | 'Balanced' | 'Ask-Heavy' | 'Unavailable';
+  bestBid: number | null;
+  bestAsk: number | null;
+  spreadNpr: number | null;
+  spreadPct: number | null;
+  bids: OrderBookLevel[];
+  asks: OrderBookLevel[];
+}
+
+export interface LiveTradeSetupCard {
+  id: string;
+  symbol: string;
+  securityId?: string | null;
+  companyName: string;
+  sector: string;
+  signalType: SetupSignalType;
+  direction: SetupDirection;
+  confirmationTier: SetupConfirmationTier;
+  detectedAt: string;
+  ltp: number;
+  changePct: number;
+  turnover: number;
+  rvol: number;
+  rto: number;
+  confirmationConditions: Array<{
+    label: string;
+    met: boolean;
+    detail: string;
+  }>;
+  entryZone: {
+    min: number;
+    max: number;
+    ideal: number;
+  };
+  invalidationLevel: number;
+  stopLoss: number;
+  targets: number[];
+  grossRr: number | null;
+  netAfterCostRr: number | null;
+  confidenceScore: number;
+  scoreFactors: Array<{
+    label: string;
+    points: number;
+    maxPoints: number;
+  }>;
+  reasons: string[];
+  riskFlags: string[];
+  nepseConstraints: {
+    upperCircuit: number;
+    lowerCircuit: number;
+    distToUpperCircuitPct: number;
+    distToLowerCircuitPct: number;
+    nearCircuitLock: boolean;
+    tickSize: number;
+    liquidityTier: string;
+    amihudIlliquidity: number;
+    tPlus2Note: string;
+    shortSellNote: string;
+  };
+  indicators: {
+    vwap: number | null;
+    vwapSpreadPct: number | null;
+    rsi14: number | null;
+    rsiRegime: string;
+    macdHist: number | null;
+    macdRegime: string;
+    ema20: number | null;
+    ema50: number | null;
+    atr14: number | null;
+    atrPct: number | null;
+    rsVsNepsePct: number | null;
+    nearestSupport: number | null;
+    nearestResistance: number | null;
+  };
+  historicalWinRateHint: number | null;
+}
+
+export interface RiskManagementConfig {
+  accountCapitalNpr: number;
+  riskPerTradePct: number;
+  maxDailyLossPct: number;
+  maxSingleStockPct: number;
+  maxSectorExposurePct: number;
+  maxTotalExposurePct: number;
+  minNetRr: number;
+  minTurnoverNpr: number;
+  slippagePct: number;
+  cgtRatePct: 7.5 | 5;
+  autoCloseOnSlTp: boolean;
+}
+
+export interface PositionSizingResult {
+  symbol: string;
+  recommendedShares: number;
+  entryPrice: number;
+  stopLoss: number;
+  targetPrice: number;
+  grossCapitalNpr: number;
+  buyFeesNpr: number;
+  totalBuyCostNpr: number;
+  breakevenExitNpr: number;
+  maxLossAfterFeesNpr: number;
+  netProfitAtTargetNpr: number;
+  netRr: number | null;
+  exposurePct: number;
+  riskPctOfAccount: number;
+  guardrailWarnings: string[];
+  allowed: boolean;
+}
+
+export interface PaperTradePosition {
+  id: string;
+  symbol: string;
+  companyName: string;
+  sector: string;
+  setupType: SetupSignalType | 'Manual';
+  confirmationTier: SetupConfirmationTier | 'Manual';
+  openedAt: string;
+  tradingDate: string;
+  shares: number;
+  entryPrice: number;
+  execEntryPrice: number;
+  buyFeesNpr: number;
+  totalBuyCostNpr: number;
+  stopLoss: number;
+  invalidationLevel: number;
+  targets: number[];
+  notes: string;
+  tags: string[];
+  tPlus2SettleNote: string;
+  liveLtp?: number;
+  unrealizedNetPnlNpr?: number;
+  unrealizedNetPnlPct?: number;
+  liveAlertFlag?: 'Stop Triggered' | 'Target 1 Reached' | 'Exit Warning Active' | null;
+}
+
+export interface PaperTradeClosedEntry {
+  id: string;
+  symbol: string;
+  companyName: string;
+  sector: string;
+  setupType: SetupSignalType | 'Manual';
+  confirmationTier: SetupConfirmationTier | 'Manual';
+  openedAt: string;
+  closedAt: string;
+  tradingDate: string;
+  shares: number;
+  entryPrice: number;
+  execEntryPrice: number;
+  buyFeesNpr: number;
+  totalBuyCostNpr: number;
+  exitPrice: number;
+  execExitPrice: number;
+  sellFeesNpr: number;
+  cgtNpr: number;
+  netReceivableNpr: number;
+  netPnlNpr: number;
+  netPnlPct: number;
+  exitReason: 'Target Hit' | 'Stop-Loss Hit' | 'Manual Exit' | 'Exit Warning';
+  notes: string;
+  lessonNotes: string;
+  tags: string[];
+}
+
+export interface PaperTradingMetrics {
+  startingCapitalNpr: number;
+  cashBalanceNpr: number;
+  openMarketValueNpr: number;
+  totalEquityNpr: number;
+  realizedPnlNpr: number;
+  unrealizedPnlNpr: number;
+  totalReturnPct: number;
+  totalExposurePct: number;
+  sectorExposurePct: Record<string, number>;
+  stockExposurePct: Record<string, number>;
+  dailyRealizedLossPct: number;
+  dailyLossLimitBreached: boolean;
+  totalClosedTrades: number;
+  winRatePct: number;
+  avgWinNpr: number;
+  avgLossNpr: number;
+  avgWinPct: number;
+  avgLossPct: number;
+  profitFactor: number | null;
+  maxDrawdownPct: number;
+  expectancyNpr: number;
+}
+
+export interface PaperTradingState {
+  riskConfig: RiskManagementConfig;
+  startingCapitalNpr: number;
+  cashBalanceNpr: number;
+  openPositions: PaperTradePosition[];
+  closedTrades: PaperTradeClosedEntry[];
+  equityHistory: Array<{ timestamp: string; equityNpr: number }>;
+  metrics: PaperTradingMetrics;
+}
+
+export interface SetupLedgerEntry {
+  id: string;
+  detectedAt: string;
+  tradingDate: string;
+  symbol: string;
+  signalType: SetupSignalType;
+  direction: SetupDirection;
+  confirmationTier: SetupConfirmationTier;
+  confidenceScore: number;
+  entryPrice: number;
+  stopLoss: number;
+  target1: number;
+  currentPrice: number | null;
+  mfePct: number;
+  maePct: number;
+  netReturnPct: number | null;
+  outcome: 'Target 1 Hit' | 'Stop Hit' | 'Favorable Drift' | 'Adverse Drift' | 'Pending';
+}
+
+export interface SetupAccuracySummary {
+  totalTracked: number;
+  resolvedCount: number;
+  winRatePct: number;
+  avgNetReturnPct: number;
+  avgMfePct: number;
+  avgMaePct: number;
+  bySignalType: Array<{
+    signalType: string;
+    count: number;
+    resolved: number;
+    winRatePct: number;
+    avgReturnPct: number;
+  }>;
+  byTier: Array<{
+    tier: string;
+    count: number;
+    resolved: number;
+    winRatePct: number;
+    avgReturnPct: number;
+  }>;
+  recentEntries: SetupLedgerEntry[];
+}
+
+export type BacktestStrategyId =
+  | 'orb_high_close'
+  | 'breakout_20d_rvol'
+  | 'vwap_ema_pullback'
+  | 'stealth_accum'
+  | 'oversold_support_bounce';
+
+export interface StrategyBacktestRequest {
+  strategyId: BacktestStrategyId;
+  lookbackSessions: number;
+  holdingDays: number;
+  stopLossPct: number;
+  takeProfitPct: number;
+  minRvol: number;
+  minTurnoverNpr: number;
+  slippagePct: number;
+  cgtRatePct: 7.5 | 5;
+  initialCapitalNpr: number;
+  maxPositions: number;
+}
+
+export interface BacktestTradeRecord {
+  symbol: string;
+  entryDate: string;
+  exitDate: string;
+  entryPrice: number;
+  exitPrice: number;
+  shares: number;
+  grossReturnPct: number;
+  netReturnPct: number;
+  netPnlNpr: number;
+  feesAndTaxNpr: number;
+  exitReason: 'Take Profit' | 'Stop Loss' | 'Time Exit';
+  rvolAtEntry: number;
+}
+
+export interface StrategyBacktestResult {
+  strategyId: BacktestStrategyId;
+  strategyName: string;
+  description: string;
+  evaluatedFrom: string;
+  evaluatedTo: string;
+  sessionsEvaluated: number;
+  totalTrades: number;
+  winRatePct: number;
+  avgWinPct: number;
+  avgLossPct: number;
+  avgNetReturnPct: number;
+  profitFactor: number | null;
+  totalNetReturnPct: number;
+  endingEquityNpr: number;
+  maxDrawdownPct: number;
+  sharpeLikeRatio: number | null;
+  totalFeesPaidNpr: number;
+  totalCgtPaidNpr: number;
+  equityCurve: Array<{ date: string; equityNpr: number; drawdownPct: number }>;
+  trades: BacktestTradeRecord[];
+  caveats: string[];
+}
+
+export interface StrategyComparisonResponse {
+  generatedAt: string;
+  paramsUsed: StrategyBacktestRequest;
+  strategies: StrategyBacktestResult[];
+  bestByExpectancy: BacktestStrategyId | null;
+}
+
+export interface LiveSetupsResponse {
+  observedAt: string;
+  tradingDate: string;
+  dataMode: LiveTerminalSnapshot['summary']['dataMode'];
+  setups: LiveTradeSetupCard[];
+  counts: {
+    total: number;
+    confirmed: number;
+    earlyWarning: number;
+    speculative: number;
+    exitWarnings: number;
+  };
+  setupAccuracy: SetupAccuracySummary;
+  riskConfig: RiskManagementConfig;
+}
+
+
 

@@ -12,6 +12,7 @@ import type {
   ValuationUniverseCandidate,
 } from '../../src/types/fundamental.ts';
 import type { PriceRow } from '../../src/types/market.ts';
+import type { CompanyRegulatoryProfileV4 } from '../../src/types/regulatory.ts';
 import type { MarketStore } from '../marketStore.ts';
 import {
   computeCreditRatingImpact,
@@ -434,6 +435,7 @@ export function computeMasterScreener(
     benchmarkFdRatePct?: number;
     annualWeightPct?: number;
     monitorStatusMap?: Map<string, ReportMonitorStatus>;
+    regProfileMap?: Map<string, CompanyRegulatoryProfileV4>;
   } = {}
 ): MasterScreenerResponse {
   const equityOnly = opts.equityOnly !== false;
@@ -455,6 +457,7 @@ export function computeMasterScreener(
     annualWeightPct,
     monitorStatusMap: opts.monitorStatusMap,
     kbMap,
+    regProfileMap: opts.regProfileMap,
   });
 
   const valUniverse = getValuationUniverseSummary(store, vault, kb, {
@@ -591,6 +594,12 @@ export function computeMasterScreener(
         actionTags.push(`${ratingImpact.agency || 'Rated'} ${ratingImpact.ratingGrade}`);
       }
     }
+    const regProfile = opts.regProfileMap?.get(row.symbol) ?? row.regulatoryProfile ?? null;
+    if (regProfile && regProfile.regulatoryFundamentalRiskScore >= 55) {
+      actionTags.push('Reg Alert');
+    } else if (regProfile && regProfile.regulatoryOpportunityScore >= 52) {
+      actionTags.push('Reg Tailwind');
+    }
     if (liquidity.playerTier === 'Institutional / HNI Flow') actionTags.push('High Player Flow');
     if (inBuyZone) actionTags.push('In Buy Zone');
     if (row.reportWeighting.hasAnnualReport) actionTags.push('Annual Verified');
@@ -672,7 +681,8 @@ export function computeMasterScreener(
         whyGem: gemCand?.whyHiddenGem ?? [],
       },
       comingQuarterOutlook: row.comingQuarterOutlook,
-      actionTags: actionTags.slice(0, 5),
+      regulatoryProfile: regProfile,
+      actionTags: actionTags.slice(0, 6),
     });
   }
 

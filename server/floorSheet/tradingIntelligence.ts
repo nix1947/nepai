@@ -6,6 +6,7 @@ import type {
   TradingIntelligenceSignal,
   TradingSignalVerdict,
 } from '../../src/types/floorSheet.ts';
+import type { CompanyRegulatoryProfileV4 } from '../../src/types/regulatory.ts';
 import type { LiveMarketEngine } from '../live/liveMarketEngine.ts';
 import { calcWilderRsiSeries } from '../live/technicalIndicators.ts';
 import type { MarketStore } from '../marketStore.ts';
@@ -98,8 +99,9 @@ export function buildTradingIntelligenceFromContext(params: {
   marketStore: MarketStore;
   liveEngine?: LiveMarketEngine | null;
   minTurnover?: number;
+  regProfileMap?: Map<string, CompanyRegulatoryProfileV4>;
 }): TradingIntelligenceResponse {
-  const { ctx, marketStore, liveEngine } = params;
+  const { ctx, marketStore, liveEngine, regProfileMap } = params;
   const minTurnover = params.minTurnover ?? 200_000;
 
   const liveSnapshot = liveEngine?.getCachedSnapshot() ?? null;
@@ -419,6 +421,30 @@ export function buildTradingIntelligenceFromContext(params: {
       );
     }
 
+    const regProfile = regProfileMap?.get(stock.symbol.toUpperCase()) ?? null;
+    const regulatoryContext = regProfile
+      ? {
+          riskScore: regProfile.regulatoryFundamentalRiskScore,
+          opportunityScore: regProfile.regulatoryOpportunityScore,
+          activeAlertsCount: regProfile.activeRegulatoryAlertCount,
+          summary: regProfile.regulatorySummary,
+          linkedDocIds: regProfile.linkedDocumentIds,
+          topAlertTitle: regProfile.topAlerts[0]?.title ?? null,
+          upcomingDeadline: regProfile.upcomingComplianceDeadline ?? null,
+        }
+      : null;
+
+    if (regProfile && regProfile.regulatoryFundamentalRiskScore >= 55) {
+      reasonsAgainst.push(
+        `Regulatory Headwind (${regProfile.regulatoryFundamentalRiskScore.toFixed(0)}/100): ${regProfile.topAlerts[0]?.title || regProfile.regulatorySummary}`
+      );
+      if (regProfile.upcomingComplianceDeadline) {
+        invalidations.push(
+          `Regulatory compliance window active until ${regProfile.upcomingComplianceDeadline}; avoid over-sizing ahead of policy enforcement.`
+        );
+      }
+    }
+
     if (reasonsAgainst.length === 0) {
       reasonsAgainst.push(
         'Floor sheet broker IDs do not disclose underlying retail vs institutional beneficiary identity.'
@@ -462,6 +488,7 @@ export function buildTradingIntelligenceFromContext(params: {
       brokerActivityExplanation: buildBrokerActivityExplanation(stock),
       reasonsAgainst,
       invalidationConditions: invalidations,
+      regulatoryContext,
     });
   }
 
@@ -505,6 +532,7 @@ export function buildTradingIntelligence(params: {
   marketStore: MarketStore;
   liveEngine?: LiveMarketEngine | null;
   date?: string;
+  regProfileMap?: Map<string, CompanyRegulatoryProfileV4>;
 }): TradingIntelligenceResponse {
   const availableDates = params.floorSheetStore.getAvailableDates();
   const ctx = buildFloorSheetSessionContext({
@@ -530,5 +558,6 @@ export function buildTradingIntelligence(params: {
     ctx,
     marketStore: params.marketStore,
     liveEngine: params.liveEngine,
+    regProfileMap: params.regProfileMap,
   });
 }

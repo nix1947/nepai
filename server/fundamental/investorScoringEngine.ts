@@ -23,6 +23,7 @@ import type {
   StockRecommendationExplanation,
   ValuationBreakdown,
 } from '../../src/types/fundamental.ts';
+import type { CompanyRegulatoryProfileV4 } from '../../src/types/regulatory.ts';
 import type { MarketStore } from '../marketStore.ts';
 import { computeComingQuarterOutlook, emptyComingQuarterOutlook } from './comingQuarterOutlook.ts';
 import { computeFreshnessDays, classifySectorGroup, extractStartBsYear } from './nepalCalendar.ts';
@@ -1511,6 +1512,7 @@ export function evaluateScreenerUniverse(
     benchmarkFdRatePct?: number;
     annualWeightPct?: number;
     kbMap?: Map<string, CompanyKnowledgeBaseEntry>;
+    regProfileMap?: Map<string, CompanyRegulatoryProfileV4>;
     now?: Date;
   } = {}
 ): EvaluatedUniverseResult {
@@ -1930,6 +1932,7 @@ export function evaluateScreenerUniverse(
         },
         recommendation: rec,
         comingQuarterOutlook: emptyComingQuarterOutlook(options.now),
+        regulatoryProfile: options.regProfileMap?.get(item.symbol) ?? null,
       };
       rows.push(row);
       continue;
@@ -2386,6 +2389,7 @@ export function evaluateScreenerUniverse(
         benchmarkFdRatePct,
         now: options.now,
       }),
+      regulatoryProfile: options.regProfileMap?.get(item.symbol) ?? null,
     };
 
     rows.push(row);

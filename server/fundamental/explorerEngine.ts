@@ -12,6 +12,10 @@ import type {
   ScreenedCompanyRow,
   SectorPeerBenchmark,
 } from '../../src/types/fundamental.ts';
+import type {
+  CompanyRegulatoryProfileV4,
+  DistilledRegulatoryDocument,
+} from '../../src/types/regulatory.ts';
 import { analyzeSymbolFromStore } from '../analyzer/index.ts';
 import type { MarketStore } from '../marketStore.ts';
 import { getNepseSector } from '../sectors.ts';
@@ -55,6 +59,8 @@ export function buildExplorerOverview(params: {
   equityOnly?: boolean;
   monitorStatusMap?: Map<string, ReportMonitorStatus>;
   benchmarkFdRatePct?: number;
+  regProfile?: CompanyRegulatoryProfileV4 | null;
+  regulatoryDocuments?: DistilledRegulatoryDocument[];
 }): ExplorerOverviewResponse {
   const {
     store,
@@ -65,14 +71,18 @@ export function buildExplorerOverview(params: {
     equityOnly = false,
     monitorStatusMap,
     benchmarkFdRatePct = 6.5,
+    regProfile = null,
+    regulatoryDocuments = [],
   } = params;
 
   const sym = symbol.trim().toUpperCase();
+  const regProfileMap = regProfile ? new Map([[sym, regProfile]]) : undefined;
   const evaluated = evaluateScreenerUniverse(store, vault, {
     equityOnly,
     monitorStatusMap,
     benchmarkFdRatePct,
     kbMap: kb?.getAllCompanyEntries(),
+    regProfileMap,
   });
 
   const fundamental: CompanyFundamentalDetailResponse | null =
@@ -155,6 +165,7 @@ export function buildExplorerOverview(params: {
     corporateActions,
     lockInEvents,
     companyIntel,
+    regProfile,
   });
 
   return {
@@ -173,6 +184,8 @@ export function buildExplorerOverview(params: {
     corporateActions,
     lockInEvents,
     companyIntel,
+    regulatoryProfile: regProfile,
+    regulatoryDocuments,
   };
 }
 
@@ -187,6 +200,7 @@ function synthesizeDecisionPlaybook(params: {
   corporateActions: CorporateActionRecord[];
   lockInEvents: LockInEventRecord[];
   companyIntel: CompanyIntelDetailResponse | null;
+  regProfile: CompanyRegulatoryProfileV4 | null;
 }): ExplorerDecisionPlaybook {
   const {
     symbol,
@@ -199,6 +213,7 @@ function synthesizeDecisionPlaybook(params: {
     corporateActions,
     lockInEvents,
     companyIntel,
+    regProfile,
   } = params;
 
   const avg = sectorBenchmark?.averages ?? null;
@@ -313,6 +328,16 @@ function synthesizeDecisionPlaybook(params: {
       const nextUnlock = activeLockIns[0];
       riskPoints.push(
         `Supply overhang: ${nextUnlock.shareholderCategory} lock-in expires on ${nextUnlock.unlockDate} (${nextUnlock.daysRemaining}d remaining).`
+      );
+    }
+    if (regProfile && regProfile.regulatoryOpportunityScore >= 52) {
+      bullPoints.push(
+        `Regulatory Tailwind (${regProfile.regulatoryOpportunityScore.toFixed(0)}/100): ${regProfile.regulatorySummary}`
+      );
+    }
+    if (regProfile && regProfile.regulatoryFundamentalRiskScore >= 52) {
+      riskPoints.push(
+        `Regulatory Risk (${regProfile.regulatoryFundamentalRiskScore.toFixed(0)}/100): ${regProfile.regulatorySummary}`
       );
     }
 
@@ -592,6 +617,16 @@ function synthesizeDecisionPlaybook(params: {
       if (riskPoints.length >= 6) break;
       if (!riskPoints.includes(rf)) riskPoints.push(rf);
     }
+  }
+  if (regProfile && regProfile.regulatoryOpportunityScore >= 52) {
+    bullPoints.unshift(
+      `Regulatory Opportunity (${regProfile.regulatoryOpportunityScore.toFixed(0)}/100 · Support ${regProfile.sectorPolicySupportScore.toFixed(0)}): ${regProfile.regulatorySummary}`
+    );
+  }
+  if (regProfile && regProfile.regulatoryFundamentalRiskScore >= 52) {
+    riskPoints.unshift(
+      `Regulatory Headwind (${regProfile.regulatoryFundamentalRiskScore.toFixed(0)}/100 · ${regProfile.activeRegulatoryAlertCount} active alert(s)): ${regProfile.regulatorySummary}`
+    );
   }
   for (const r of summaryRow.recommendation.downsideRisks) {
     if (riskPoints.length >= 6) break;

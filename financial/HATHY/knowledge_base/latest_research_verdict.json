@@ -1,0 +1,120 @@
+{
+  "symbol": "HATHY",
+  "updatedAt": "2026-11-27T15:25:24.424Z",
+  "verdict": "High-Quality Business at Fair Value",
+  "verdictRationale": "Overall Intelligence Score 37.3/100 reflects sound business execution, while current pricing (-76.0% MoS) sits within fair-value range.",
+  "intrinsicValueBase": 235.8,
+  "marginOfSafetyPct": -76,
+  "intelligence": {
+    "symbol": "HATHY",
+    "latestFiscalYear": "2083/84",
+    "generatedAt": "2026-11-27T15:25:24.419Z",
+    "modelUsed": "gemini-3.1-flash-lite",
+    "searchGrounded": false,
+    "majorSurprises": [],
+    "hiddenOpportunities": [
+      {
+        "id": "HATHY:audit-opp-0",
+        "title": "Market Recovery",
+        "category": "hidden_opportunity",
+        "sentiment": "positive",
+        "severity": "high",
+        "shortExplanation": "Capital gains on portfolio holdings.",
+        "whyInvestorsCare": "Potential fundamental catalyst identified in company filings and sector disclosures.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2081/82",
+        "sourceReport": "Filing Search",
+        "pageOrSection": "Investment sector nature",
+        "supportingEvidence": "Investment sector nature",
+        "financialImpact": "Can expand future revenue or asset utilization.",
+        "valuationImpact": "Upside optionality if execution materializes.",
+        "confidence": "low",
+        "dateIdentified": "2026-11-26",
+        "factType": "AI Interpretation"
+      }
+    ],
+    "criticalInformation": [],
+    "redFlags": [],
+    "managementInsights": [
+      {
+        "id": "HATHY:mgmt-execution",
+        "title": "Operating Execution & Capital Stewardship Overview",
+        "category": "management_insight",
+        "sentiment": "neutral",
+        "severity": "medium",
+        "shortExplanation": "Strong balance sheet with negligible debt; highly dependent on market cycles.",
+        "whyInvestorsCare": "Management capital allocation discipline governs whether ROE compounds per share.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2081/82",
+        "sourceReport": "Filing Research",
+        "pageOrSection": "Management Discussion",
+        "supportingEvidence": "FY 2080/81 audited report pending consolidation.",
+        "financialImpact": "Governs cost efficiency and reinvestment returns.",
+        "valuationImpact": "Affects long-term compounding confidence.",
+        "confidence": "low",
+        "dateIdentified": "2026-11-26",
+        "factType": "AI Interpretation"
+      }
+    ],
+    "competitiveAdvantages": [],
+    "moatTrajectory": "Stable",
+    "yoyChanges": [
+      {
+        "id": "HATHY:period-shift",
+        "title": "Financial Shift (Q1 FY 2081/82 → Q1 FY 2083/84)",
+        "category": "yoy_change",
+        "sentiment": "positive",
+        "severity": "medium",
+        "shortExplanation": "ROE 10.36% → 7.81%",
+        "whyInvestorsCare": "Tracks sequential & YoY momentum across profitability, capital return, and asset quality.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Multi-Period Ledger",
+        "supportingEvidence": "Compared Q1 FY 2083/84 vs Q1 FY 2081/82.",
+        "financialImpact": "Updates run-rate earnings base.",
+        "valuationImpact": "Refreshes intrinsic value multiples.",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "factType": "Reported Fact"
+      }
+    ],
+    "whatChangedMyMind": [
+      {
+        "id": "HATHY:wcmm-baseline",
+        "topic": "Annual Report Footnotes Needed for Thesis Shift Check",
+        "previousBelief": "Quantitative ShareSansar ratios provide quarterly earnings and balance-sheet baselines.",
+        "newDiscovery": "Hathway Investment demonstrates a stable balance sheet with minimal debt, but net profit has seen a YoY contraction in Q1 FY 2081/82. The stock trades at a significant premium to book value, making it susceptible to market volatility compared to risk-free 6.5-7% FD yields. A watchlist stance is appropriate until revenue diversification and net profit growth stabilize relative to the current valuation.",
+        "whyItMatters": "Subsidiary profit/loss, contingent liabilities, related-party transactions, and auditor notes live in full Annual Report PDFs.",
+        "thesisImpact": "Mixed / Reassess",
+        "intrinsicValueImpact": "No valuation override applied pending full annual disclosure ingestion.",
+        "fiscalYear": "2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Knowledge Base Baseline",
+        "confidence": "medium",
+        "dateIdentified": "2026-11-27"
+      }
+    ],
+    "valuationImpacts": [],
+    "whatMarketMightBeMissing": {
+      "mostOverlooked": "Full audited annual footnotes (contingent claims, subsidiary performance) are not yet reflected in summary ratios.",
+      "biggestUpsideCatalyst": "Dividend Announcement for FY 2080/81",
+      "biggestHiddenRisk": "Unaudited quarterly disclosures can be revised in audited annual reports or AGM bonus adjustments.",
+      "multibaggerPath": "Requires step-change in capital efficiency and verified revenue growth acceleration before qualifying as a compounder.",
+      "permanentImpairmentRisk": "Moderate/Contained based on currently disclosed capital and leverage ratios, pending full annual audit verification.",
+      "pricedInAssessment": "Optimistic growth assumptions appear already priced into current multiples.",
+      "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
+    },
+    "verdict": "High-Quality Business at Fair Value",
+    "verdictRationale": "Overall Intelligence Score 37.3/100 reflects sound business execution, while current pricing (-76.0% MoS) sits within fair-value range.",
+    "verdictAssumptions": [
+      "Discount Rate: 11.0% WACC / 12.0% Cost of Equity (Nepal FD baseline 6.5%).",
+      "Explicit 10-year growth starting at 8.5% tapering to 4.0% terminal.",
+      "Scenario bounds: Bear (-22% stress) vs Bull (+24% upside).",
+      "Cost of Equity (ke): 12.0% (Nepal benchmark FD/risk-free 6.5% + equity risk premium)."
+    ],
+    "verdictSources": [
+      "ShareSansar (Q1 FY 2083/84)"
+    ]
+  }
+}

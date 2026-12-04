@@ -3,7 +3,17 @@ import type {
   LiveAiAnalystResponse,
   LiveDailyMarketReport,
   LiveTerminalSnapshot,
+  LiveTradeSetupCard,
+  PaperTradingState,
+  SetupAccuracySummary,
 } from '../../src/types/liveMarket.ts';
+
+export interface LiveAiDecisionContext {
+  setups?: LiveTradeSetupCard[];
+  setupAccuracy?: SetupAccuracySummary;
+  paperState?: PaperTradingState;
+  focusSymbol?: string;
+}
 
 const PRIMARY_MODEL = 'gemini-4-hydrogen';
 const FALLBACK_MODEL = 'gemini-3.1-flash-lite';
@@ -26,7 +36,10 @@ function getAiClient(): GoogleGenAI {
   });
 }
 
-function buildCompactMarketBriefContext(snapshot: LiveTerminalSnapshot): string {
+function buildCompactMarketBriefContext(
+  snapshot: LiveTerminalSnapshot,
+  decisionCtx?: LiveAiDecisionContext
+): string {
   const { summary, stocks, sectorRotations } = snapshot;
 
   const fmtCr = (n: number) => `Rs ${(n / 1e7).toFixed(2)} Cr`;
@@ -92,6 +105,31 @@ function buildCompactMarketBriefContext(snapshot: LiveTerminalSnapshot): string 
       }`
   );
 
+  const setups = decisionCtx?.setups ?? [];
+  const focusUpper = decisionCtx?.focusSymbol?.trim().toUpperCase();
+  const focusSetup = focusUpper ? setups.find((c) => c.symbol === focusUpper) : null;
+  const topSetups = [
+    ...(focusSetup ? [focusSetup] : []),
+    ...setups.filter((c) => c.symbol !== focusUpper).slice(0, 10),
+  ];
+
+  const setupLines = topSetups.map((c) => {
+    const pendingConds = c.confirmationConditions
+      .filter((x) => !x.met)
+      .map((x) => x.label);
+    return `${c.symbol} [${c.confirmationTier} · ${c.direction} · ${c.signalType}]: Conf=${c.confidenceScore}/100, LTP Rs ${c.ltp.toFixed(1)} (${c.changePct >= 0 ? '+' : ''}${c.changePct.toFixed(2)}%), Entry Rs ${c.entryZone.min.toFixed(1)}–${c.entryZone.max.toFixed(1)}, Stop Rs ${c.stopLoss.toFixed(1)}, Invalid Rs ${c.invalidationLevel.toFixed(1)}, T1/T2 Rs ${c.targets.slice(0, 2).map((t) => t.toFixed(1)).join('/')}, Net R:R=${c.netAfterCostRr !== null ? `1:${c.netAfterCostRr.toFixed(2)}` : 'N/A'}, RVOL ${c.rvol.toFixed(2)}x, RSI ${c.indicators.rsi14 ?? 'N/A'}, MACD=${c.indicators.macdRegime}, RS=${c.indicators.rsVsNepsePct !== null ? `${c.indicators.rsVsNepsePct >= 0 ? '+' : ''}${c.indicators.rsVsNepsePct.toFixed(1)}%` : 'N/A'}, Unmet=[${pendingConds.join('; ') || 'All Core Met'}], Risks=[${c.riskFlags.slice(0, 2).join('; ') || 'Standard'}]`;
+  });
+
+  const acc = decisionCtx?.setupAccuracy;
+  const accLine = acc
+    ? `Live Tracked Setups: ${acc.totalTracked} tracked, ${acc.resolvedCount} resolved, Win Rate ${acc.winRatePct.toFixed(1)}%, Avg Net Return ${acc.avgNetReturnPct >= 0 ? '+' : ''}${acc.avgNetReturnPct.toFixed(2)}%`
+    : 'Setup accuracy ledger empty yet.';
+
+  const paper = decisionCtx?.paperState;
+  const paperLine = paper
+    ? `Paper Portfolio: Equity Rs ${Math.round(paper.metrics.totalEquityNpr).toLocaleString()}, Exposure ${paper.metrics.totalExposurePct.toFixed(1)}% (Limit ${paper.riskConfig.maxTotalExposurePct}%), Open=${paper.openPositions.length}, Closed=${paper.metrics.totalClosedTrades} (Win ${paper.metrics.winRatePct.toFixed(1)}%)`
+    : '';
+
   return [
     `SNAPSHOT METADATA:`,
     `- Trading Date: ${summary.tradingDate} | Observed At: ${summary.observedAt} | NEPSE AsOf: ${summary.nepseAsOf || 'N/A'}`,
@@ -104,6 +142,11 @@ function buildCompactMarketBriefContext(snapshot: LiveTerminalSnapshot): string 
     `- Pressure Estimate: ${summary.buyingPressurePct.toFixed(1)}% Buying-tilted turnover vs ${summary.sellingPressurePct.toFixed(1)}% Selling-tilted turnover`,
     `- Sentiment: ${summary.sentimentLabel} (${summary.sentimentScore.toFixed(0)}/100)`,
     `- 5-Min Shift: ${summary.fiveMinuteShiftSummary}`,
+    `- ${accLine}`,
+    ...(paperLine ? [`- ${paperLine}`] : []),
+    ``,
+    `RANKED TRADE SETUPS & EXIT WARNINGS (WITH AFTER-COST R:R):`,
+    ...(setupLines.length > 0 ? setupLines : ['No trade setups active on current filters.']),
     ``,
     `SECTOR ROTATION & FLOWS:`,
     ...sectorLines,
@@ -130,7 +173,8 @@ function buildCompactMarketBriefContext(snapshot: LiveTerminalSnapshot): string 
 
 export async function askLiveAiMarketAnalyst(
   snapshot: LiveTerminalSnapshot,
-  question: string
+  question: string,
+  decisionCtx?: LiveAiDecisionContext
 ): Promise<LiveAiAnalystResponse> {
   const cleanQ = question.trim().slice(0, 600);
   if (!cleanQ) {
@@ -138,17 +182,17 @@ export async function askLiveAiMarketAnalyst(
   }
 
   const ai = getAiClient();
-  const contextText = buildCompactMarketBriefContext(snapshot);
+  const contextText = buildCompactMarketBriefContext(snapshot, decisionCtx);
 
-  const systemInstruction = `You are the NEPSE Quantum Institutional Market Analyst embedded inside a live Nepal Stock Exchange surveillance terminal.
-Strict Evidence & Epistemic Rules:
-1. Answer concisely in structured plain prose/bullets using ONLY the supplied snapshot and historical baseline context.
-2. Cite exact ticker symbols, exact prices/RVOL/RTO/turnover figures, and explicitly reference the observation timestamp (${snapshot.summary.observedAt}) and data mode (${snapshot.summary.dataMode}).
-3. Never invent news, corporate announcements, broker identities, or Level-2 order book claims not present in the context.
-4. Explicitly note uncertainty, market-closed status, or missing multi-minute deltas whenever applicable.
-5. Frame insights strictly as quantitative analytical observations to investigate further—never guaranteed predictions or buy/sell financial advice.`;
+  const systemInstruction = `You are the NEPSE Quantum AI Trading Decision Copilot embedded inside a live Nepal Stock Exchange surveillance and risk-management terminal.
+Strict Evidence, Execution & Epistemic Rules:
+1. Answer concisely in structured prose/bullets using ONLY the supplied snapshot, technical indicators, setup cards, after-cost R:R, and historical baseline context.
+2. When discussing trade opportunities, explicitly cover: (a) which stocks currently have the strongest setups and their tier (Confirmed vs Early Warning vs Speculative vs Exit Warning), (b) why they qualify (RVOL, RTO, VWAP, RSI, MACD, RS, S/R), (c) what confirmation is still required before risking capital, and (d) exact invalidation/stop-loss levels and NEPSE execution risks (circuit proximity, Amihud thin liquidity, brokerage/CGT impact, T+2 long-only rule).
+3. Cite exact ticker symbols, exact prices, and explicitly note the observation timestamp (${snapshot.summary.observedAt}) and data mode (${snapshot.summary.dataMode}).
+4. Never invent news, broker identities, or Level-2 order-book depth not present in the context.
+5. Prioritize capital preservation. Never promise guaranteed profits; frame all insights as disciplined decision support.`;
 
-  const prompt = `CURRENT NEPSE SURVEILLANCE DATA:\n${contextText}\n\nTRADER QUESTION:\n${cleanQ}`;
+  const prompt = `CURRENT NEPSE SURVEILLANCE & TRADE SETUP DATA:\n${contextText}\n\nTRADER QUESTION:\n${cleanQ}`;
 
   let lastErr: unknown = null;
   for (const model of [PRIMARY_MODEL, FALLBACK_MODEL, TERTIARY_MODEL]) {
@@ -181,7 +225,7 @@ Strict Evidence & Epistemic Rules:
           'Intraday 5-minute tick history has fewer than 3 snapshots in this session, so multi-minute acceleration reflects session-level baseline ratios.'
         );
       }
-      caveats.push('Directional pressure is inferred from LTP, VWAP, intraday range, and trade volume—not Level-2 order-book depth.');
+      caveats.push('NEPSE retail trading is long-only (T+2 settlement); bearish setups represent exit/take-profit warnings.');
 
       return {
         answer: text,
@@ -216,15 +260,16 @@ Strict Evidence & Epistemic Rules:
 }
 
 export async function generateLiveDailyMarketReport(
-  snapshot: LiveTerminalSnapshot
+  snapshot: LiveTerminalSnapshot,
+  decisionCtx?: LiveAiDecisionContext
 ): Promise<LiveDailyMarketReport> {
   const ai = getAiClient();
-  const contextText = buildCompactMarketBriefContext(snapshot);
+  const contextText = buildCompactMarketBriefContext(snapshot, decisionCtx);
 
-  const systemInstruction = `You are an institutional NEPSE quantitative strategist generating a structured Daily Market Intelligence Report from real exchange snapshot telemetry.
+  const systemInstruction = `You are an institutional NEPSE quantitative strategist generating a structured Daily Market & Trade Decision Report from real exchange snapshot telemetry.
 Strict Rules:
-1. Ground every single claim, number, percentage, and ticker in the supplied NEPSE surveillance brief.
-2. Cover: (a) Market Regime, Breadth & Turnover Concentration, (b) Sector Rotation Flows, (c) Leading Opportunity & Breakout Candidates, (d) Unusual Activity, Divergences & Liquidity/Volatility Risks.
+1. Ground every single claim, number, percentage, setup tier, and ticker in the supplied NEPSE surveillance brief.
+2. Cover: (a) Market Regime, Breadth & Turnover Concentration, (b) Sector Rotation Flows, (c) Confirmed vs Early-Warning Trade Setups (with entry/stop/net R:R & pending confirmations), (d) Reversal / Exit Warnings & Liquidity/Circuit Risks.
 3. Never invent broker IDs, Level-2 depth, news events, or guaranteed forecasts.`;
 
   const prompt = `Generate a concise, high-signal institutional NEPSE Daily Market Report from this snapshot:\n\n${contextText}`;

@@ -3,7 +3,7 @@
   "companyName": "Sonapur Minerals and Oil Limited",
   "sector": "Manufacturing & Processing",
   "sectorGroup": "Manufacturing",
-  "updatedAt": "2026-12-04T00:52:58.826Z",
+  "updatedAt": "2026-12-04T04:08:23.075Z",
   "records": [
     {
       "id": "SONA:2083/84:Q1",
@@ -130,9 +130,11 @@
           "period": "Q1 FY 2083/84"
         },
         "totalDebt": {
-          "value": null,
+          "value": 6432578210,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -150,9 +152,11 @@
           "provenance": "Unavailable"
         },
         "debtToEquity": {
-          "value": null,
+          "value": 1.04,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Total Debt / Net Worth",
+          "period": "Q1 FY 2083/84"
         },
         "operatingCashFlow": {
           "value": null,

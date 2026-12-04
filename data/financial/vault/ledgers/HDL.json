@@ -3,7 +3,7 @@
   "companyName": "Himalayan Distillery Limited",
   "sector": "Manufacturing & Processing",
   "sectorGroup": "Manufacturing",
-  "updatedAt": "2026-12-04T00:52:58.753Z",
+  "updatedAt": "2026-12-04T04:08:23.000Z",
   "records": [
     {
       "id": "HDL:2083/84:Q1",
@@ -19,19 +19,18 @@
       "collectionDate": "2026-12-02T09:20:23.660Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/hdl",
-      "validationStatus": "Incomplete",
+      "validationStatus": "Verified",
       "validationNotes": [
-        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "incomplete"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": null,
+          "value": 23.32,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netProfit": {
           "value": null,

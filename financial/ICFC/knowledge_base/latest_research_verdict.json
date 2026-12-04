@@ -1,0 +1,136 @@
+{
+  "symbol": "ICFC",
+  "updatedAt": "2026-11-27T15:25:22.653Z",
+  "verdict": "High-Quality Business at Fair Value",
+  "verdictRationale": "Overall Intelligence Score 54.1/100 reflects sound business execution, while current pricing (-54.2% MoS) sits within fair-value range.",
+  "intrinsicValueBase": 392.4,
+  "marginOfSafetyPct": -54.2,
+  "intelligence": {
+    "symbol": "ICFC",
+    "latestFiscalYear": "2083/84",
+    "generatedAt": "2026-11-27T15:25:22.651Z",
+    "modelUsed": null,
+    "searchGrounded": false,
+    "majorSurprises": [],
+    "hiddenOpportunities": [],
+    "criticalInformation": [
+      {
+        "id": "ICFC:regulatory-capital-npl",
+        "title": "Regulatory Capital & Credit Quality Snapshot",
+        "category": "critical_info",
+        "sentiment": "neutral",
+        "severity": "high",
+        "shortExplanation": "Reported NPL: 1.95% · CAR: 13.03%.",
+        "whyInvestorsCare": "NRB capital adequacy and NPL directly govern BFI dividend approvals and loan growth capacity.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "NRB Regulatory Key Ratios",
+        "supportingEvidence": "ShareSansar quarterly ratio disclosure.",
+        "financialImpact": "Dictates loan-loss provisioning and distributable retained earnings.",
+        "valuationImpact": "Key driver for P/B multiple expansion or discount.",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "factType": "Reported Fact"
+      }
+    ],
+    "redFlags": [
+      {
+        "id": "ICFC:other-income-reliance",
+        "title": "High Reliance on Non-Core / Other Income",
+        "flagType": "Exceptional Income Dependence",
+        "riskLevel": "Medium",
+        "shortExplanation": "Other/non-operating income equals 86% of net profit in Q1 FY 2083/84.",
+        "supportingEvidence": "Other income line item Rs 6.00 Cr vs Net Profit Rs 6.98 Cr.",
+        "financialImplications": "Headline EPS may overstate recurring core operating profitability if one-off gains normalize.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Profit & Loss Statement",
+        "confidence": "medium",
+        "dateIdentified": "2026-11-27",
+        "verificationDisclaimer": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
+      }
+    ],
+    "managementInsights": [],
+    "competitiveAdvantages": [
+      {
+        "id": "ICFC:reserves-cushion",
+        "title": "Reserve Compounding Cushion (0.84x Paid-Up Capital)",
+        "category": "competitive_advantage",
+        "sentiment": "positive",
+        "severity": "medium",
+        "shortExplanation": "Accumulated reserves of Rs 99.49 Cr against Rs 118.35 Cr paid-up capital.",
+        "whyInvestorsCare": "Strong reserves support bonus/cash dividends and absorb cyclical shocks without equity dilution.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Balance Sheet Equity",
+        "supportingEvidence": "Reported Balance Sheet Reserves & Share Capital.",
+        "financialImpact": "Enhances book value per share resilience.",
+        "valuationImpact": "Supports Book Value floor.",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "factType": "Reported Fact"
+      }
+    ],
+    "moatTrajectory": "Stable",
+    "yoyChanges": [],
+    "whatChangedMyMind": [
+      {
+        "id": "ICFC:wcmm-baseline",
+        "topic": "Annual Report Footnotes Needed for Thesis Shift Check",
+        "previousBelief": "Quantitative ShareSansar ratios provide quarterly earnings and balance-sheet baselines.",
+        "newDiscovery": "No full audited Annual Report PDF has been ingested for 2083/84 yet; automated comparative thesis tracking is primed once a report PDF/URL is analyzed.",
+        "whyItMatters": "Subsidiary profit/loss, contingent liabilities, related-party transactions, and auditor notes live in full Annual Report PDFs.",
+        "thesisImpact": "Mixed / Reassess",
+        "intrinsicValueImpact": "No valuation override applied pending full annual disclosure ingestion.",
+        "fiscalYear": "2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Knowledge Base Baseline",
+        "confidence": "medium",
+        "dateIdentified": "2026-11-27"
+      }
+    ],
+    "valuationImpacts": [
+      {
+        "findingId": "ICFC:other-income-reliance",
+        "findingTitle": "High Reliance on Non-Core / Other Income",
+        "whatWasDiscovered": "Other/non-operating income equals 86% of net profit in Q1 FY 2083/84.",
+        "whereFound": "ShareSansar (Q1 FY 2083/84) · Profit & Loss Statement",
+        "whyImportant": "Headline EPS may overstate recurring core operating profitability if one-off gains normalize.",
+        "sentiment": "negative",
+        "recurrence": "Recurring",
+        "potentialFinancialImpact": "Headline EPS may overstate recurring core operating profitability if one-off gains normalize.",
+        "affectedDrivers": [
+          "Margins"
+        ],
+        "changesIntrinsicValue": false,
+        "affectsMarginOfSafety": true,
+        "monitorNext": "Inspect audited notes for Exceptional Income Dependence before assuming intrinsic discount.",
+        "speculativeNote": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
+      }
+    ],
+    "whatMarketMightBeMissing": {
+      "mostOverlooked": "High Reliance on Non-Core / Other Income: Other/non-operating income equals 86% of net profit in Q1 FY 2083/84.",
+      "biggestUpsideCatalyst": "NPL normalization + interest rate easing expanding net interest margin and distributable profit.",
+      "biggestHiddenRisk": "Other/non-operating income equals 86% of net profit in Q1 FY 2083/84.",
+      "multibaggerPath": "Requires step-change in capital efficiency and verified revenue growth acceleration before qualifying as a compounder.",
+      "permanentImpairmentRisk": "Moderate/Contained based on currently disclosed capital and leverage ratios, pending full annual audit verification.",
+      "pricedInAssessment": "Optimistic growth assumptions appear already priced into current multiples.",
+      "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
+    },
+    "verdict": "High-Quality Business at Fair Value",
+    "verdictRationale": "Overall Intelligence Score 54.1/100 reflects sound business execution, while current pricing (-54.2% MoS) sits within fair-value range.",
+    "verdictAssumptions": [
+      "Discount Rate: 12.0% WACC / 12.0% Cost of Equity (Nepal FD baseline 6.5%).",
+      "Explicit 10-year growth starting at 9.0% tapering to 4.0% terminal.",
+      "Scenario bounds: Bear (-22% stress) vs Bull (+24% upside).",
+      "Cost of Equity (ke): 12.0% (Nepal benchmark FD/risk-free 6.5% + equity risk premium).",
+      "Justified P/B = (ROE 12.8% - g 3.5%) / (ke 12.0% - g) = 1.10x."
+    ],
+    "verdictSources": [
+      "ShareSansar (Q1 FY 2083/84)"
+    ]
+  }
+}

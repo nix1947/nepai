@@ -49,6 +49,7 @@ import type {
   ScreenedCompanyRow,
   ScreenerOverviewResponse,
 } from '../types/fundamental';
+import type { RegulatoryScreenerFilterKey } from '../types/regulatory';
 
 interface FundamentalScreenerViewProps {
   equityOnly: boolean;
@@ -308,6 +309,7 @@ export const FundamentalScreenerView: React.FC<FundamentalScreenerViewProps> = (
   const [quarterFilter, setQuarterFilter] = useState<'' | QuarterCode>('');
   const [annualWeightPct, setAnnualWeightPct] = useState<number>(70);
   const [onlyEvaluated, setOnlyEvaluated] = useState<boolean>(false);
+  const [regFilter, setRegFilter] = useState<RegulatoryScreenerFilterKey>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<string>('overallScore');
 
@@ -337,6 +339,7 @@ export const FundamentalScreenerView: React.FC<FundamentalScreenerViewProps> = (
       });
       if (fiscalYearFilter) qs.set('fiscalYear', fiscalYearFilter);
       if (quarterFilter) qs.set('quarter', quarterFilter);
+      if (regFilter !== 'all') qs.set('regFilter', regFilter);
 
       const res = await fetch(`/api/screener/overview?${qs.toString()}`);
       if (!res.ok) throw new Error('Failed to load fundamental screener overview');
@@ -347,7 +350,7 @@ export const FundamentalScreenerView: React.FC<FundamentalScreenerViewProps> = (
     } finally {
       setLoading(false);
     }
-  }, [annualWeightPct, equityOnly, fiscalYearFilter, quarterFilter, sortBy]);
+  }, [annualWeightPct, equityOnly, fiscalYearFilter, quarterFilter, regFilter, sortBy]);
 
   useEffect(() => {
     void loadOverview();
@@ -408,6 +411,7 @@ export const FundamentalScreenerView: React.FC<FundamentalScreenerViewProps> = (
     setOutlookFilter('all');
     setConsensusFilter('all');
     setSectorFilter('All');
+    setRegFilter('all');
     setSearchQuery('');
     setOnlyEvaluated(false);
   };
@@ -994,6 +998,42 @@ export const FundamentalScreenerView: React.FC<FundamentalScreenerViewProps> = (
           sortValue: (r) => r.keyMetrics.carPct,
           render: (r) => fmtNullable(r.keyMetrics.carPct, '%', 1),
         },
+        {
+          key: 'regRiskOpp',
+          label: 'Reg R / O',
+          align: 'right',
+          sortValue: (r) => r.regulatoryProfile?.regulatoryFundamentalRiskScore ?? null,
+          csvValue: (r) =>
+            r.regulatoryProfile
+              ? `R:${r.regulatoryProfile.regulatoryFundamentalRiskScore} O:${r.regulatoryProfile.regulatoryOpportunityScore}`
+              : '',
+          render: (r) =>
+            r.regulatoryProfile ? (
+              <div className="font-mono text-[11px] tabular-nums">
+                <span
+                  className={
+                    r.regulatoryProfile.regulatoryFundamentalRiskScore >= 60
+                      ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                      : 'text-slate-600 dark:text-slate-300'
+                  }
+                >
+                  R:{r.regulatoryProfile.regulatoryFundamentalRiskScore.toFixed(0)}
+                </span>{' '}
+                <span className="text-slate-400">/</span>{' '}
+                <span
+                  className={
+                    r.regulatoryProfile.regulatoryOpportunityScore >= 55
+                      ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                      : 'text-slate-600 dark:text-slate-300'
+                  }
+                >
+                  O:{r.regulatoryProfile.regulatoryOpportunityScore.toFixed(0)}
+                </span>
+              </div>
+            ) : (
+              '—'
+            ),
+        },
       ];
     }
 
@@ -1407,6 +1447,49 @@ export const FundamentalScreenerView: React.FC<FundamentalScreenerViewProps> = (
             </div>
           );
         },
+      },
+      {
+        key: 'regRiskOpp',
+        label: 'Reg Risk / Opp',
+        align: 'right',
+        sortValue: (r) => r.regulatoryProfile?.regulatoryFundamentalRiskScore ?? null,
+        csvValue: (r) =>
+          r.regulatoryProfile
+            ? `R:${r.regulatoryProfile.regulatoryFundamentalRiskScore} O:${r.regulatoryProfile.regulatoryOpportunityScore}`
+            : '',
+        render: (r) =>
+          r.regulatoryProfile ? (
+            <div className="font-mono text-[11px] tabular-nums">
+              <div>
+                <span
+                  className={
+                    r.regulatoryProfile.regulatoryFundamentalRiskScore >= 60
+                      ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                      : 'text-slate-600 dark:text-slate-300'
+                  }
+                >
+                  R:{r.regulatoryProfile.regulatoryFundamentalRiskScore.toFixed(0)}
+                </span>{' '}
+                <span className="text-slate-400">/</span>{' '}
+                <span
+                  className={
+                    r.regulatoryProfile.regulatoryOpportunityScore >= 55
+                      ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                      : 'text-slate-600 dark:text-slate-300'
+                  }
+                >
+                  O:{r.regulatoryProfile.regulatoryOpportunityScore.toFixed(0)}
+                </span>
+              </div>
+              <div className="text-[10px] text-slate-400 truncate max-w-[110px]">
+                {r.regulatoryProfile.upcomingComplianceDeadline
+                  ? `Due ${r.regulatoryProfile.upcomingComplianceDeadline}`
+                  : `${r.regulatoryProfile.activeRegulatoryAlertCount} alert(s)`}
+              </div>
+            </div>
+          ) : (
+            <span className="text-slate-400">—</span>
+          ),
       },
       {
         key: 'period',
@@ -1895,6 +1978,11 @@ export const FundamentalScreenerView: React.FC<FundamentalScreenerViewProps> = (
                 <option value="growth">Sort: Growth Score</option>
                 <option value="consensus">Sort: Consensus Count</option>
                 <option value="turnover">Sort: Turnover</option>
+                <option value="regRiskDesc">Sort: Highest Regulatory Risk</option>
+                <option value="regOpportunityDesc">Sort: Highest Reg Opportunity</option>
+                <option value="regEarningsImpactDesc">Sort: Reg Earnings Impact</option>
+                <option value="regComplianceRiskDesc">Sort: Compliance Risk</option>
+                <option value="regPolicySupportDesc">Sort: Sector Policy Support</option>
               </select>
 
               <div className="flex items-center justify-end gap-1.5">
@@ -1940,6 +2028,31 @@ export const FundamentalScreenerView: React.FC<FundamentalScreenerViewProps> = (
                   <BarChart2 className="w-4 h-4" />
                 </button>
               </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80">
+              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Regulatory Lens:
+              </span>
+              <select
+                value={regFilter}
+                onChange={(e) => setRegFilter(e.target.value as RegulatoryScreenerFilterKey)}
+                className="px-2.5 py-1 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs"
+              >
+                <option value="all">All Regulatory Exposure</option>
+                <option value="high_reg_risk">High Regulatory Risk (≥ 60)</option>
+                <option value="high_reg_opportunity">High Regulatory Opportunity (≥ 55)</option>
+                <option value="active_alerts">Active Regulatory Alerts</option>
+                <option value="recent_30d">Impacted Last 30 Days</option>
+                <option value="pending_changes">Pending Policy / Proposed</option>
+                <option value="compliance_deadline">Upcoming Compliance Deadlines</option>
+                <option value="nrb_affected">NRB Directive Exposed</option>
+                <option value="nia_affected">NIA Insurance Directive Exposed</option>
+                <option value="sebon_affected">SEBON Regulation Exposed</option>
+                <option value="cdsc_affected">CDSC Clearing Exposed</option>
+                <option value="beneficiary">Net Regulatory Beneficiaries</option>
+                <option value="risk_exposed">Net Risk-Exposed Companies</option>
+              </select>
             </div>
 
             {/* Expandable Multi-Parameter Screener Filter Matrix */}

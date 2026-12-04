@@ -1756,50 +1756,82 @@ Return ONLY valid JSON:
       }
     }
 
-    const dividends: ShareSansarDividendRecord[] = rawDividends.map((row) => ({
-      fiscalYear: stripTags(String(row.fiscal_year || '')) || null,
-      bonusSharePct: parseNumber(row.bonus_share as string | number | null),
-      cashDividendPct: parseNumber(row.cash_dividend as string | number | null),
-      totalDividendPct: parseNumber(row.total_dividend as string | number | null),
-      announcementDate: extractIsoDate(String(row.announcement_date || '')) || null,
-      distributionDate: extractIsoDate(String(row.distribution_date || '')) || null,
-      bookCloseDate: extractIsoDate(String(row.bookclose_date || '')) || null,
-      bonusListingDate: extractIsoDate(String(row.bonus_listing_date || '')) || null,
-    }));
+    const dividends: ShareSansarDividendRecord[] = rawDividends.map((row) => {
+      const bonusSharePct = parseNumber(row.bonus_share as string | number | null);
+      const cashDividendPct = parseNumber(row.cash_dividend as string | number | null);
+      const totalDividendPct = parseNumber(row.total_dividend as string | number | null);
+      return {
+        fiscalYear: stripTags(String(row.fiscal_year || '')) || null,
+        bonusSharePct,
+        cashDividendPct,
+        totalDividendPct,
+        bonusPct: bonusSharePct,
+        cashPct: cashDividendPct,
+        totalPct: totalDividendPct,
+        announcementDate: extractIsoDate(String(row.announcement_date || '')) || null,
+        distributionDate: extractIsoDate(String(row.distribution_date || '')) || null,
+        bookCloseDate: extractIsoDate(String(row.bookclose_date || '')) || null,
+        bonusListingDate: extractIsoDate(String(row.bonus_listing_date || '')) || null,
+      };
+    });
 
-    const agms: ShareSansarAgmRecord[] = rawAgms.map((row) => ({
-      agmLabel: stripTags(String(row.agm || 'AGM')),
-      venueTime: stripTags(String(row.venue_time || '')) || null,
-      bookCloseDate: extractIsoDate(String(row.bookclose_date || '')) || null,
-      meetingDate: extractIsoDate(String(row.meeting_date || '')) || null,
-      agenda: stripTags(String(row.agenda || '')) || null,
-    }));
+    const agms: ShareSansarAgmRecord[] = rawAgms.map((row) => {
+      const agmLabel = stripTags(String(row.agm || 'AGM'));
+      return {
+        agm: agmLabel,
+        agmLabel,
+        venueTime: stripTags(String(row.venue_time || '')) || null,
+        bookCloseDate: extractIsoDate(String(row.bookclose_date || '')) || null,
+        meetingDate: extractIsoDate(String(row.meeting_date || '')) || null,
+        agenda: stripTags(String(row.agenda || '')) || null,
+      };
+    });
 
-    const rightShares: ShareSansarRightShareRecord[] = rawRights.map((row) => ({
-      ratio: stripTags(String(row.ratio_value || '')) || null,
-      totalUnits: parseNumber(row.total_units as string | number | null),
-      issuePrice: parseNumber(row.issue_price as string | number | null),
-      openingDate: extractIsoDate(String(row.opening_date || '')) || null,
-      closingDate: extractIsoDate(String(row.closing_date || '')) || null,
-      finalDate: extractIsoDate(String(row.final_date || '')) || null,
-      listingDate: extractIsoDate(String(row.listing_date || '')) || null,
-    }));
+    const rightShares: ShareSansarRightShareRecord[] = rawRights.map((row) => {
+      const ratio = stripTags(String(row.ratio_value || '')) || null;
+      const ratioValue = ratio || 'Right';
+      const colon = ratio?.match(/(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)/);
+      const ratioPct =
+        colon && Number(colon[1]) > 0
+          ? Math.round((Number(colon[2]) / Number(colon[1])) * 10000) / 100
+          : null;
+      const finalDate = extractIsoDate(String(row.final_date || '')) || null;
+      return {
+        ratio,
+        ratioValue,
+        ratioPct,
+        totalUnits: parseNumber(row.total_units as string | number | null),
+        issuePrice: parseNumber(row.issue_price as string | number | null),
+        openingDate: extractIsoDate(String(row.opening_date || '')) || null,
+        closingDate: extractIsoDate(String(row.closing_date || '')) || null,
+        finalDate,
+        bookCloseDate: finalDate,
+        listingDate: extractIsoDate(String(row.listing_date || '')) || null,
+        issueManager: stripTags(String(row.issue_manager || '')) || null,
+        announcementUrl: null,
+      };
+    });
 
-    const auctions: ShareSansarAuctionRecord[] = rawAuctions.map((row) => ({
-      shareType:
-        Number(row.share_type) === 1
-          ? 'Promoter'
-          : Number(row.share_type) === 2
-            ? 'Public / Ordinary'
-            : stripTags(String(row.share_type || '')) || null,
-      totalAuction: parseNumber(row.total_auction as string | number | null),
-      totalAllotted: parseNumber(row.total_alloted as string | number | null),
-      openingDate: extractIsoDate(String(row.opening_date || '')) || null,
-      closingDate: extractIsoDate(String(row.closing_date || '')) || null,
-      bidOpeningDate: extractIsoDate(String(row.bid_opening_date || '')) || null,
-      cutOffPrice: stripTags(String(row.cut_off_price || '')) || null,
-      issueManager: stripTags(String(row.issue_manager || '')) || null,
-    }));
+    const auctions: ShareSansarAuctionRecord[] = rawAuctions.map((row) => {
+      const totalAuction = parseNumber(row.total_auction as string | number | null);
+      return {
+        shareType:
+          Number(row.share_type) === 1
+            ? 'Promoter'
+            : Number(row.share_type) === 2
+              ? 'Public / Ordinary'
+              : stripTags(String(row.share_type || '')) || null,
+        totalAuction,
+        totalAuctionUnits: totalAuction,
+        totalAllotted: parseNumber(row.total_alloted as string | number | null),
+        openingDate: extractIsoDate(String(row.opening_date || '')) || null,
+        closingDate: extractIsoDate(String(row.closing_date || '')) || null,
+        bidOpeningDate: extractIsoDate(String(row.bid_opening_date || '')) || null,
+        cutOffPrice: stripTags(String(row.cut_off_price || '')) || null,
+        issueManager: stripTags(String(row.issue_manager || '')) || null,
+        announcementUrl: null,
+      };
+    });
 
     const recentPriceHistory = rawPrices.slice(0, 25).map((row) => ({
       date: extractIsoDate(String(row.published_date || '')) || String(row.published_date || ''),

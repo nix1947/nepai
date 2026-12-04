@@ -3,7 +3,7 @@
   "companyName": "Bottlers Nepal Limited (Balaju)",
   "sector": "Manufacturing & Processing",
   "sectorGroup": "Manufacturing",
-  "updatedAt": "2026-12-04T00:52:58.717Z",
+  "updatedAt": "2026-12-04T04:08:22.949Z",
   "records": [
     {
       "id": "BNL:2083/84:Q1",
@@ -27,9 +27,11 @@
       "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": null,
+          "value": 637.19,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netProfit": {
           "value": 342424000,
@@ -88,9 +90,11 @@
           "period": "Q1 FY 2083/84"
         },
         "bvps": {
-          "value": null,
+          "value": 3820.44,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 7445626000,

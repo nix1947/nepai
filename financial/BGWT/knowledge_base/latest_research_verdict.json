@@ -1,0 +1,156 @@
+{
+  "symbol": "BGWT",
+  "updatedAt": "2026-11-27T15:25:24.234Z",
+  "verdict": "High-Quality Business at Fair Value",
+  "verdictRationale": "Overall Intelligence Score 38/100 reflects sound business execution, while current pricing (-26.5% MoS) sits within fair-value range.",
+  "intrinsicValueBase": 406.1,
+  "marginOfSafetyPct": -26.5,
+  "intelligence": {
+    "symbol": "BGWT",
+    "latestFiscalYear": "2083/84",
+    "generatedAt": "2026-11-27T15:25:24.229Z",
+    "modelUsed": "gemini-3.1-flash-lite",
+    "searchGrounded": false,
+    "majorSurprises": [],
+    "hiddenOpportunities": [
+      {
+        "id": "BGWT:audit-opp-0",
+        "title": "Energy Policy Reforms",
+        "category": "hidden_opportunity",
+        "sentiment": "positive",
+        "severity": "medium",
+        "shortExplanation": "Potential for better PPA rates in future",
+        "whyInvestorsCare": "Potential fundamental catalyst identified in company filings and sector disclosures.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2081/82",
+        "sourceReport": "Filing Search",
+        "pageOrSection": "Industry trends",
+        "supportingEvidence": "Industry trends",
+        "financialImpact": "Can expand future revenue or asset utilization.",
+        "valuationImpact": "Upside optionality if execution materializes.",
+        "confidence": "low",
+        "dateIdentified": "2026-11-26",
+        "factType": "AI Interpretation"
+      }
+    ],
+    "criticalInformation": [],
+    "redFlags": [
+      {
+        "id": "BGWT:thin-liquidity",
+        "title": "Thin Secondary Market Liquidity",
+        "flagType": "Internal Control / Disclosure Gap",
+        "riskLevel": "Low",
+        "shortExplanation": "Average daily turnover ranks in the Low liquidity tier (20D Avg Rs 51.9L).",
+        "supportingEvidence": "Derived from loaded NEPSE daily turnover history (2026-11-27).",
+        "financialImplications": "Increases execution slippage and entry/exit difficulty for larger positions.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "NEPSE Market Store",
+        "pageOrSection": "Daily Turnover Series",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "verificationDisclaimer": "Liquidity observation based strictly on exchange EOD turnover."
+      }
+    ],
+    "managementInsights": [
+      {
+        "id": "BGWT:mgmt-execution",
+        "title": "Operating Execution & Capital Stewardship Overview",
+        "category": "management_insight",
+        "sentiment": "neutral",
+        "severity": "medium",
+        "shortExplanation": "Stable, low-risk operational model focused on 4.5MW generation; however, capital efficiency is low.",
+        "whyInvestorsCare": "Management capital allocation discipline governs whether ROE compounds per share.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2081/82",
+        "sourceReport": "Filing Research",
+        "pageOrSection": "Management Discussion",
+        "supportingEvidence": "Maintained profitability; however, EPS growth is constrained by paid-up capital base.",
+        "financialImpact": "Governs cost efficiency and reinvestment returns.",
+        "valuationImpact": "Affects long-term compounding confidence.",
+        "confidence": "low",
+        "dateIdentified": "2026-11-26",
+        "factType": "AI Interpretation"
+      }
+    ],
+    "competitiveAdvantages": [],
+    "moatTrajectory": "Stable",
+    "yoyChanges": [
+      {
+        "id": "BGWT:period-shift",
+        "title": "Financial Shift (Q1 FY 2081/82 → Q1 FY 2083/84)",
+        "category": "yoy_change",
+        "sentiment": "positive",
+        "severity": "medium",
+        "shortExplanation": "EPS 5.48 → 14.48 | ROE 4.65% → 12.38%",
+        "whyInvestorsCare": "Tracks sequential & YoY momentum across profitability, capital return, and asset quality.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Multi-Period Ledger",
+        "supportingEvidence": "Compared Q1 FY 2083/84 vs Q1 FY 2081/82.",
+        "financialImpact": "Updates run-rate earnings base.",
+        "valuationImpact": "Refreshes intrinsic value multiples.",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "factType": "Reported Fact"
+      }
+    ],
+    "whatChangedMyMind": [
+      {
+        "id": "BGWT:wcmm-baseline",
+        "topic": "Annual Report Footnotes Needed for Thesis Shift Check",
+        "previousBelief": "Quantitative ShareSansar ratios provide quarterly earnings and balance-sheet baselines.",
+        "newDiscovery": "Bhagawati Hydropower shows stable operational cash flows but faces valuation compression as market prices trade significantly below historical moving averages. While earnings remain positive, the current yield fails to provide a robust risk premium over prevailing bank deposit rates. The stock requires a clear technical reversal or a major expansion announcement to justify a transition from watchlist to buy.",
+        "whyItMatters": "Subsidiary profit/loss, contingent liabilities, related-party transactions, and auditor notes live in full Annual Report PDFs.",
+        "thesisImpact": "Mixed / Reassess",
+        "intrinsicValueImpact": "No valuation override applied pending full annual disclosure ingestion.",
+        "fiscalYear": "2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Knowledge Base Baseline",
+        "confidence": "medium",
+        "dateIdentified": "2026-11-27"
+      }
+    ],
+    "valuationImpacts": [
+      {
+        "findingId": "BGWT:thin-liquidity",
+        "findingTitle": "Thin Secondary Market Liquidity",
+        "whatWasDiscovered": "Average daily turnover ranks in the Low liquidity tier (20D Avg Rs 51.9L).",
+        "whereFound": "NEPSE Market Store · Daily Turnover Series",
+        "whyImportant": "Increases execution slippage and entry/exit difficulty for larger positions.",
+        "sentiment": "negative",
+        "recurrence": "Recurring",
+        "potentialFinancialImpact": "Increases execution slippage and entry/exit difficulty for larger positions.",
+        "affectedDrivers": [
+          "Margins"
+        ],
+        "changesIntrinsicValue": false,
+        "affectsMarginOfSafety": true,
+        "monitorNext": "Inspect audited notes for Internal Control / Disclosure Gap before assuming intrinsic discount.",
+        "speculativeNote": "Liquidity observation based strictly on exchange EOD turnover."
+      }
+    ],
+    "whatMarketMightBeMissing": {
+      "mostOverlooked": "Thin Secondary Market Liquidity: Average daily turnover ranks in the Low liquidity tier (20D Avg Rs 51.9L).",
+      "biggestUpsideCatalyst": "Annual General Meeting (AGM) dividend announcement",
+      "biggestHiddenRisk": "Average daily turnover ranks in the Low liquidity tier (20D Avg Rs 51.9L).",
+      "multibaggerPath": "Requires step-change in capital efficiency and verified revenue growth acceleration before qualifying as a compounder.",
+      "permanentImpairmentRisk": "Moderate/Contained based on currently disclosed capital and leverage ratios, pending full annual audit verification.",
+      "pricedInAssessment": "Optimistic growth assumptions appear already priced into current multiples.",
+      "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
+    },
+    "verdict": "High-Quality Business at Fair Value",
+    "verdictRationale": "Overall Intelligence Score 38/100 reflects sound business execution, while current pricing (-26.5% MoS) sits within fair-value range.",
+    "verdictAssumptions": [
+      "Discount Rate: 11.5% WACC / 12.5% Cost of Equity (Nepal FD baseline 6.5%).",
+      "Explicit 10-year growth starting at 7.5% tapering to 4.0% terminal.",
+      "Scenario bounds: Bear (-22% stress) vs Bull (+24% upside).",
+      "Cost of Equity (ke): 12.5% (Nepal benchmark FD/risk-free 6.5% + equity risk premium).",
+      "10Y FCF growth 5.6% tapering to 4.0% terminal at 12.0% discount rate."
+    ],
+    "verdictSources": [
+      "ShareSansar (Q1 FY 2083/84)"
+    ]
+  }
+}

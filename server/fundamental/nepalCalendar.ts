@@ -300,15 +300,16 @@ export function classifySectorGroup(symbol: string, companyName?: string | null,
   sectorGroup: SectorGroup;
 } {
   const sector = getNepseSector(symbol, companyName || rawSector || '');
-  const raw = (rawSector || '').toLowerCase();
+  const raw = `${rawSector || ''} ${companyName || ''}`.toLowerCase();
 
   let resolvedSector: NepseSector = sector;
   if (raw.includes('commercial bank')) resolvedSector = 'Commercial Banks';
   else if (raw.includes('development bank')) resolvedSector = 'Development Banks';
-  else if (raw.includes('finance')) resolvedSector = 'Finance';
+  else if (raw.includes('finance') && !raw.includes('microfinance')) resolvedSector = 'Finance';
   else if (raw.includes('microfinance') || raw.includes('laghubitta')) resolvedSector = 'Microfinance';
-  else if (raw.includes('life insurance')) resolvedSector = 'Life Insurance';
-  else if (raw.includes('non-life') || raw.includes('non life') || raw.includes('insurance'))
+  else if (raw.includes('life insurance') && !raw.includes('non-life') && !raw.includes('non life'))
+    resolvedSector = 'Life Insurance';
+  else if (raw.includes('non-life') || raw.includes('non life') || raw.includes('reinsurance') || raw.includes('insurance'))
     resolvedSector = 'Non-Life Insurance';
   else if (raw.includes('hydro')) resolvedSector = 'Hydropower';
   else if (raw.includes('manufacturing')) resolvedSector = 'Manufacturing & Processing';

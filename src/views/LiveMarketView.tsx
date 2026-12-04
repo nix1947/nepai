@@ -17,12 +17,15 @@ import { LiveCommandCenter } from '../components/live/LiveCommandCenter';
 import { LiveComparisonPanel } from '../components/live/LiveComparisonPanel';
 import { LiveIntradayReplayBar } from '../components/live/LiveIntradayReplayBar';
 import { LiveMarketInternals } from '../components/live/LiveMarketInternals';
+import { LivePaperTradingDesk } from '../components/live/LivePaperTradingDesk';
 import { LiveRotationAndRanks } from '../components/live/LiveRotationAndRanks';
 import { LiveStockDeepDiveModal } from '../components/live/LiveStockDeepDiveModal';
 import {
   LiveAccuracyAndQualityPanel,
   LiveStrategyBuilder,
 } from '../components/live/LiveStrategyAndAccuracy';
+import { LiveStrategyBacktesterPanel } from '../components/live/LiveStrategyBacktesterPanel';
+import { LiveTradeOpportunityDeck } from '../components/live/LiveTradeOpportunityDeck';
 import { QuantumStockRadar } from '../components/live/QuantumStockRadar';
 import { LIVE_THEMES, type LiveThemeMode } from '../components/live/liveTheme';
 import { useCompareList, useWatchlist } from '../hooks/useWatchlist';
@@ -31,8 +34,11 @@ import type {
   AlertSeverity,
   BaselineHorizon,
   LiveAlertEvent,
+  LiveSetupsResponse,
   LiveTerminalSnapshot,
+  LiveTradeSetupCard,
   LiveWatchlistGroup,
+  PaperTradingState,
 } from '../types/liveMarket';
 import { formatCrore, formatNum, formatPct } from '../utils/format';
 
@@ -126,8 +132,25 @@ export const LiveMarketView: React.FC<LiveMarketViewProps> = ({
   const [deepDiveSymbol, setDeepDiveSymbol] = useState<string | null>(null);
   const [showLimitations, setShowLimitations] = useState(false);
   const [workspaceTab, setWorkspaceTab] = useState<
-    'overview' | 'scanners' | 'rotation' | 'compare' | 'intelligence'
+    | 'overview'
+    | 'setups'
+    | 'paper'
+    | 'backtest'
+    | 'scanners'
+    | 'rotation'
+    | 'compare'
+    | 'intelligence'
   >('overview');
+
+  const [setupsData, setSetupsData] = useState<LiveSetupsResponse | null>(null);
+  const [setupsLoading, setSetupsLoading] = useState(false);
+  const [paperState, setPaperState] = useState<PaperTradingState | null>(null);
+  const [paperLoading, setPaperLoading] = useState(false);
+  const [aiExternalPrompt, setAiExternalPrompt] = useState<{
+    question: string;
+    focusSymbol?: string;
+    nonce: number;
+  } | null>(null);
 
   const { watchlist, addSymbol } = useWatchlist();
   const { compareSymbols, toggleCompare } = useCompareList();
@@ -236,6 +259,45 @@ export const LiveMarketView: React.FC<LiveMarketViewProps> = ({
       if (reconnectTimer) clearTimeout(reconnectTimer);
       es?.close();
     };
+  }, []);
+
+  const refreshSetups = useCallback(async () => {
+    setSetupsLoading(true);
+    try {
+      const res = await fetch('/api/live/setups');
+      if (res.ok) {
+        setSetupsData((await res.json()) as LiveSetupsResponse);
+      }
+    } finally {
+      setSetupsLoading(false);
+    }
+  }, []);
+
+  const refreshPaper = useCallback(async () => {
+    setPaperLoading(true);
+    try {
+      const res = await fetch('/api/live/paper');
+      if (res.ok) {
+        setPaperState((await res.json()) as PaperTradingState);
+      }
+    } finally {
+      setPaperLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!snapshot) return;
+    void refreshSetups();
+    void refreshPaper();
+  }, [snapshot?.summary.observedAt, refreshSetups, refreshPaper]);
+
+  const handleAskAiAboutSetup = useCallback((setup: LiveTradeSetupCard) => {
+    setAiExternalPrompt({
+      question: `Analyze ${setup.symbol} (${setup.confirmationTier} ${setup.signalType}, LTP Rs ${setup.ltp.toFixed(1)}, Stop Rs ${setup.stopLoss.toFixed(1)}, T1 Rs ${(setup.targets[0] ?? setup.ltp).toFixed(1)}, Net R:R ${setup.netAfterCostRr !== null ? `1:${setup.netAfterCostRr.toFixed(2)}` : 'N/A'}). Explain why it qualifies, what confirmation is still required, and what invalidates the setup under NEPSE rules.`,
+      focusSymbol: setup.symbol,
+      nonce: Date.now(),
+    });
+    setWorkspaceTab('intelligence');
   }, []);
 
   const handleForcePoll = useCallback(async () => {
@@ -428,18 +490,21 @@ export const LiveMarketView: React.FC<LiveMarketViewProps> = ({
         selectedSector={selectedSector}
       />
 
-      {/* Workspace Mode Switcher (Organizes all 15 surveillance capabilities cleanly) */}
+      {/* Workspace Mode Switcher (Organizes surveillance, decision setups, paper desk, backtest & AI copilot inside Live Market) */}
       <nav
         aria-label="Live Terminal Workspace"
         className={`flex items-center gap-1.5 p-1.5 rounded-xl border overflow-x-auto ${theme.segmentedBg}`}
       >
         {(
           [
-            ['overview', 'Overview & Quantum Radar'],
-            ['scanners', 'Breakouts, Divergences & Patterns'],
-            ['rotation', 'Rotation, Rank Movers & Replay'],
-            ['compare', '5-Stock Compare & Strategy'],
-            ['intelligence', 'AI Report, Alerts, Accuracy & Quality'],
+            ['overview', 'Overview & Radar'],
+            ['setups', `Trade Setups (${setupsData?.counts.confirmed ?? 0} Confirmed)`],
+            ['paper', `Paper Desk (${paperState?.openPositions.length ?? 0})`],
+            ['backtest', 'Backtest & Edge'],
+            ['scanners', 'Scanners & Patterns'],
+            ['rotation', 'Rotation & Replay'],
+            ['compare', 'Compare & Rules'],
+            ['intelligence', 'AI Copilot & Alerts'],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -457,6 +522,52 @@ export const LiveMarketView: React.FC<LiveMarketViewProps> = ({
 
       {workspaceTab === 'overview' && (
         <>
+          {/* Decision Intelligence Quick Banner */}
+          {setupsData && (
+            <section className={`border rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 ${theme.sectionCard}`}>
+              <div className="flex flex-wrap items-center gap-3 text-xs">
+                <span className={`font-display font-bold ${theme.headingText}`}>
+                  Intraday Decision Pulse
+                </span>
+                <span className={`font-mono tabular-nums ${theme.positiveText}`}>
+                  {setupsData.counts.confirmed} Confirmed Setups
+                </span>
+                <span className={`font-mono tabular-nums ${theme.accentText}`}>
+                  {setupsData.counts.earlyWarning} Early Warnings
+                </span>
+                <span className={`font-mono tabular-nums ${theme.warningText}`}>
+                  {setupsData.counts.exitWarnings} Exit / TP Warnings
+                </span>
+                {setupsData.setups.slice(0, 3).map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setWorkspaceTab('setups')}
+                    className={`px-2 py-0.5 text-[11px] font-mono rounded border whitespace-nowrap ${theme.subSurface} ${theme.accentText}`}
+                  >
+                    {c.symbol} · {c.signalType} ({c.confidenceScore}/100)
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setWorkspaceTab('setups')}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded whitespace-nowrap ${theme.accentButton}`}
+                >
+                  Open Trade Setups
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setWorkspaceTab('backtest')}
+                  className={`px-3 py-1.5 text-xs font-medium rounded border whitespace-nowrap ${theme.subSurface} ${theme.bodyText}`}
+                >
+                  Strategy Backtest
+                </button>
+              </div>
+            </section>
+          )}
+
           {/* 2. Session Replay Timeline & Real Triggered Signal Tape */}
           <LiveIntradayReplayBar
             pulses={snapshot.pulses}
@@ -641,6 +752,36 @@ export const LiveMarketView: React.FC<LiveMarketViewProps> = ({
         </>
       )}
 
+      {workspaceTab === 'setups' && (
+        <LiveTradeOpportunityDeck
+          setupsData={setupsData}
+          loading={setupsLoading}
+          theme={theme}
+          onRefresh={() => void refreshSetups()}
+          onOpenDeepDive={(sym) => setDeepDiveSymbol(sym)}
+          onPaperTradeExecuted={() => void refreshPaper()}
+          onAskAiAboutSetup={handleAskAiAboutSetup}
+        />
+      )}
+
+      {workspaceTab === 'paper' && (
+        <LivePaperTradingDesk
+          paperState={paperState}
+          loading={paperLoading}
+          theme={theme}
+          onRefresh={() => void refreshPaper()}
+          onOpenDeepDive={(sym) => setDeepDiveSymbol(sym)}
+        />
+      )}
+
+      {workspaceTab === 'backtest' && (
+        <LiveStrategyBacktesterPanel
+          setupAccuracy={setupsData?.setupAccuracy ?? null}
+          theme={theme}
+          onOpenDeepDive={(sym) => setDeepDiveSymbol(sym)}
+        />
+      )}
+
       {workspaceTab === 'scanners' && (
         <LiveAdvancedScanners
           stocks={snapshot.stocks}
@@ -709,6 +850,7 @@ export const LiveMarketView: React.FC<LiveMarketViewProps> = ({
               observedAt={snapshot.summary.observedAt}
               theme={theme}
               onOpenDeepDive={(sym) => setDeepDiveSymbol(sym)}
+              externalPrompt={aiExternalPrompt}
             />
           </div>
 

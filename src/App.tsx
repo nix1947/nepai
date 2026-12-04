@@ -23,6 +23,7 @@ import {
   Globe,
   HelpCircle,
   Home,
+  Landmark,
   Layers,
   LayoutGrid,
   Menu,
@@ -98,6 +99,7 @@ import { TradingIntelligenceView } from './views/TradingIntelligenceView';
 import { TradeOpportunityRadarView } from './views/TradeOpportunityRadarView';
 import { MarketMemoryAndDnaView } from './views/MarketMemoryAndDnaView';
 import { MarketWidePhase2View } from './views/MarketWidePhase2View';
+import { RegulatoryIntelligenceView } from './views/RegulatoryIntelligenceView';
 
 type NavTab =
   | 'today'
@@ -134,7 +136,8 @@ type NavTab =
   | 'trading-intelligence'
   | 'trade-opportunity-radar'
   | 'market-memory-dna'
-  | 'market-wide-phase2';
+  | 'market-wide-phase2'
+  | 'regulatory-intelligence';
 
 type NavGroupId = 'start' | 'floorsheet' | 'valuation' | 'market' | 'risk' | 'system';
 
@@ -182,6 +185,7 @@ const NAV_GROUPS: NavGroupConfig[] = [
       { id: 'strategic-outlook', label: 'Strategic Outlook Heat Map', icon: LayoutGrid },
       { id: 'financials-vault', label: 'Quarterly Financials Vault', icon: Database },
       { id: 'catalyst-calendar', label: 'Catalysts & Lock-Ins', icon: CalendarClock },
+      { id: 'regulatory-intelligence', label: 'Regulatory Updates & Intel', icon: Landmark },
       { id: 'radar', label: 'Opportunity Radar', icon: Sparkles },
     ],
   },
@@ -580,6 +584,7 @@ export default function App() {
     activeTab !== 'strategic-outlook' &&
     activeTab !== 'financials-vault' &&
     activeTab !== 'catalyst-calendar' &&
+    activeTab !== 'regulatory-intelligence' &&
     activeTab !== 'valuation' &&
     activeTab !== 'settings';
 
@@ -1119,6 +1124,12 @@ export default function App() {
               {activeTab === 'catalyst-calendar' && (
                 <CatalystCalendarView
                   equityOnly={equityOnly}
+                  onInspectSymbol={inspectSymbol}
+                  onOpenValuation={inspectInValuation}
+                />
+              )}
+              {activeTab === 'regulatory-intelligence' && (
+                <RegulatoryIntelligenceView
                   onInspectSymbol={inspectSymbol}
                   onOpenValuation={inspectInValuation}
                 />

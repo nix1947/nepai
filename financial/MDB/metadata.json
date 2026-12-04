@@ -1,0 +1,46 @@
+{
+  "symbol": "MDB",
+  "companyName": "Miteri Development Bank Limited",
+  "sector": "Development Banks",
+  "sectorGroup": "Banking",
+  "fiscalYearEndConvention": "Ashad End (Mid-July, Nepal BS)",
+  "expectedAnnualReportMonths": "Kartik – Poush (Oct – Jan)",
+  "latestAvailableFy": "2083/84",
+  "latestQuarter": "Q1",
+  "latestPublicationDate": "2026-11-27",
+  "lastAgmDate": null,
+  "lastAnalysisUpdate": "2026-11-27T21:28:10+05:45",
+  "officialWebsiteUrl": null,
+  "investorRelationsUrl": null,
+  "processedReportHashes": [
+    "51bb615653aceff3cc461a732ccd217f321119110def6b4816b181d75fc13a39"
+  ],
+  "fyDirectories": [
+    "FY_2083_84"
+  ],
+  "quarterlyFiles": [
+    "Q1_2083_84.json"
+  ],
+  "versionHistory": [
+    {
+      "version": 2,
+      "timestamp": "2026-11-27T21:28:10+05:45",
+      "fiscalYear": "2083/84",
+      "eventType": "New Report Processed",
+      "summary": "Distilled Quarterly Report (2083/84) via daily pipeline.",
+      "verdictAfter": "High-Quality Business at Fair Value",
+      "intrinsicValueAfter": 228.6,
+      "reportHash": "51bb615653aceff3cc461a732ccd217f321119110def6b4816b181d75fc13a39"
+    },
+    {
+      "version": 1,
+      "timestamp": "2026-11-27T15:25:24.080Z",
+      "fiscalYear": "2083/84",
+      "eventType": "Initial Distillation",
+      "summary": "Seeded 2083/84 knowledge base from verified Vault & ShareSansar records.",
+      "verdictAfter": "High-Quality Business at Fair Value",
+      "intrinsicValueAfter": 228.6,
+      "reportHash": null
+    }
+  ]
+}

@@ -372,6 +372,15 @@ export interface TradingIntelligenceSignal {
   brokerActivityExplanation: string;
   reasonsAgainst: string[];
   invalidationConditions: string[];
+  regulatoryContext?: {
+    riskScore: number;
+    opportunityScore: number;
+    activeAlertsCount: number;
+    summary: string;
+    linkedDocIds: string[];
+    topAlertTitle: string | null;
+    upcomingDeadline: string | null;
+  } | null;
 }
 
 export interface TradingIntelligenceResponse {

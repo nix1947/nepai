@@ -32,6 +32,7 @@ import type {
 } from '../types/fundamental';
 import { ValuationHealthScoreCard } from '../components/valuation/ValuationHealthScoreCard';
 import { AnnualReportDissectorPanel } from '../components/valuation/AnnualReportDissectorPanel';
+import { MultiAgencyKbLabPanel } from '../components/valuation/MultiAgencyKbLabPanel';
 import {
   FundamentalMenuBar,
   type FundamentalMenuId,
@@ -100,6 +101,7 @@ export const ValuationView: React.FC<ValuationViewProps> = ({
   onSymbolChange,
   onSelectFundamentalMenu,
 }) => {
+  const [labMode, setLabMode] = useState<'dossier' | 'kb_lab'>('dossier');
   const [annualWeightPct, setAnnualWeightPct] = useState<number>(70);
   const [universe, setUniverse] = useState<ValuationUniverseResponse | null>(null);
   const [selectedSymbol, setSelectedSymbol] = useState<string>(initialSymbol || '');
@@ -363,6 +365,52 @@ export const ValuationView: React.FC<ValuationViewProps> = ({
           onSelect={onSelectFundamentalMenu}
         />
       )}
+
+      <div className="flex flex-wrap items-center justify-between gap-2 border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 px-3 py-2">
+        <div className="inline-flex rounded-md border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-0.5 text-xs">
+          <button
+            type="button"
+            onClick={() => setLabMode('dossier')}
+            className={`px-3 py-1.5 rounded font-medium whitespace-nowrap transition-colors ${
+              labMode === 'dossier'
+                ? 'bg-blue-600 text-white'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+          >
+            Pricing &amp; Annual Dossier
+          </button>
+          <button
+            type="button"
+            onClick={() => setLabMode('kb_lab')}
+            className={`px-3 py-1.5 rounded font-medium whitespace-nowrap transition-colors ${
+              labMode === 'kb_lab'
+                ? 'bg-blue-600 text-white'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+          >
+            Multi-Agency Gems &amp; FY KB Lab
+          </button>
+        </div>
+        <span className="text-[11px] text-slate-500 dark:text-slate-400">
+          Switch between live Pricing Dossier and Multi-Agency ICRA/CARE/NRB/NIA/SEBON/NEPSE/CDSC Screener &amp; FY KB Workspace
+        </span>
+      </div>
+
+      {labMode === 'kb_lab' ? (
+        <MultiAgencyKbLabPanel
+          allSymbols={(universe?.candidates || []).map((c) => ({
+            symbol: c.symbol,
+            name: c.companyName,
+            sector: c.sector,
+            category: c.sector,
+            isEquity: true,
+          }))}
+          initialSymbol={selectedSymbol || initialSymbol || 'NABIL'}
+          onInspectSymbol={onInspectSymbol}
+          onInspectInAnalyzer={onInspectInAnalyzer}
+        />
+      ) : (
+        <>
 
       {/* Header & Weighting Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -1621,6 +1669,8 @@ export const ValuationView: React.FC<ValuationViewProps> = ({
           </div>
         </div>
       ) : null}
+        </>
+      )}
     </div>
   );
 };

@@ -342,6 +342,47 @@ export const TradingIntelligenceView: React.FC<TradingIntelligenceViewProps> = (
                   {s.brokerActivityExplanation}
                 </p>
 
+                {s.regulatoryContext &&
+                  (s.regulatoryContext.activeAlertsCount > 0 ||
+                    s.regulatoryContext.riskScore >= 40 ||
+                    s.regulatoryContext.opportunityScore >= 50) && (
+                    <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 px-2.5 py-2 text-[11px] space-y-0.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono tabular-nums">
+                        <span className="font-semibold text-slate-800 dark:text-slate-200">
+                          Regulatory Overlay ({s.regulatoryContext.activeAlertsCount} alert
+                          {s.regulatoryContext.activeAlertsCount === 1 ? '' : 's'})
+                        </span>
+                        <span>
+                          <span
+                            className={
+                              s.regulatoryContext.riskScore >= 60
+                                ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                                : 'text-slate-600 dark:text-slate-300'
+                            }
+                          >
+                            Risk {s.regulatoryContext.riskScore}
+                          </span>
+                          {' · '}
+                          <span
+                            className={
+                              s.regulatoryContext.opportunityScore >= 55
+                                ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                                : 'text-slate-600 dark:text-slate-300'
+                            }
+                          >
+                            Opp {s.regulatoryContext.opportunityScore}
+                          </span>
+                          {s.regulatoryContext.upcomingDeadline
+                            ? ` · Due ${s.regulatoryContext.upcomingDeadline}`
+                            : ''}
+                        </span>
+                      </div>
+                      <div className="text-slate-600 dark:text-slate-300 truncate">
+                        {s.regulatoryContext.topAlertTitle || s.regulatoryContext.summary}
+                      </div>
+                    </div>
+                  )}
+
                 <div className="text-[11px] space-y-1 text-slate-500 dark:text-slate-400">
                   <div>
                     <strong className="text-amber-700 dark:text-amber-300">Risks / Against:</strong>{' '}

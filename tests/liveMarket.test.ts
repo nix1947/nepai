@@ -642,3 +642,364 @@ test('RankAndQualityTracker tracks rank shifts, feed quality, signal accuracy, a
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+import {
+  DEFAULT_RISK_CONFIG,
+  computeAfterCostRr,
+  computeIntelligentPositionSizing,
+  computeNepseCircuitLimits,
+  roundToNepseTick,
+} from '../server/live/nepseCostModel.ts';
+import { NepseLiveClient } from '../server/live/nepseLiveClient.ts';
+import { PaperTradingStore } from '../server/live/paperTradingStore.ts';
+import {
+  compareAllHistoricalStrategies,
+  runHistoricalStrategyBacktest,
+} from '../server/live/strategyBacktester.ts';
+import { TradeDecisionEngine } from '../server/live/tradeDecisionEngine.ts';
+
+test('nepseCostModel enforces Rs 0.10 ticks, +-10% circuits, after-cost R:R, and exposure guardrails', () => {
+  assert.equal(roundToNepseTick(512.34), 512.3);
+  assert.equal(roundToNepseTick(512.36), 512.4);
+
+  const circuits = computeNepseCircuitLimits(500);
+  assert.equal(circuits.upperCircuit, 550);
+  assert.equal(circuits.lowerCircuit, 450);
+
+  const rr = computeAfterCostRr({
+    entryPrice: 500,
+    stopLoss: 480,
+    targetPrice: 540,
+    sampleCapitalNpr: 100_000,
+    slippagePct: 0.15,
+    cgtRatePct: 7.5,
+  });
+  assert.equal(rr.grossRr, 2.0);
+  assert.ok(rr.netRr !== null && rr.netRr < rr.grossRr);
+  assert.ok(rr.breakevenPrice > 500);
+
+  const sizing = computeIntelligentPositionSizing({
+    symbol: 'SAHAS',
+    sector: 'Hydropower',
+    entryPrice: 545, // near 550 upper circuit (99.1%)
+    stopLoss: 515,
+    targetPrice: 585,
+    turnoverNpr: 800_000, // below minTurnoverNpr 1,500,000
+    prevClose: 500,
+    config: { ...DEFAULT_RISK_CONFIG, accountCapitalNpr: 500_000 },
+    cashAvailableNpr: 500_000,
+    currentTotalExposureNpr: 0,
+    currentStockExposureNpr: 0,
+    currentSectorExposureNpr: 0,
+    dailyRealizedLossPct: 0,
+  });
+
+  assert.equal(sizing.allowed, true);
+  assert.ok(sizing.recommendedShares >= 10);
+  assert.ok(sizing.totalBuyCostNpr <= 100_000); // 20% single stock cap
+  assert.ok(sizing.guardrailWarnings.some((w) => w.includes('upper circuit')));
+  assert.ok(sizing.guardrailWarnings.some((w) => w.includes('Liquidity below floor')));
+
+  const blockedDailyLoss = computeIntelligentPositionSizing({
+    symbol: 'NABIL',
+    sector: 'Commercial Banks',
+    entryPrice: 500,
+    stopLoss: 480,
+    targetPrice: 540,
+    turnoverNpr: 50_000_000,
+    prevClose: 495,
+    config: DEFAULT_RISK_CONFIG,
+    cashAvailableNpr: 500_000,
+    currentTotalExposureNpr: 0,
+    currentStockExposureNpr: 0,
+    currentSectorExposureNpr: 0,
+    dailyRealizedLossPct: 3.5,
+  });
+  assert.equal(blockedDailyLoss.allowed, false);
+  assert.ok(blockedDailyLoss.guardrailWarnings.some((w) => w.includes('Daily realized loss limit')));
+});
+
+test('TradeDecisionEngine classifies setups, enforces long-only Exit Warnings, and tracks ledger accuracy', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    const intradayStore = new IntradayStore(tmpDir);
+
+    const histDates = [
+      '2026-11-10', '2026-11-11', '2026-11-12', '2026-11-13', '2026-11-16',
+      '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-23',
+      '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-30',
+    ];
+    for (let i = 0; i < histDates.length; i++) {
+      const d = histDates[i];
+      marketStore.saveDayRows(d, [
+        makePriceRow(d, 'SAHAS', { high: 520, low: 495, close: 505 + i, volume: 90_000, turnover: 45_000_000 }),
+        makePriceRow(d, 'NABIL', { high: 515, low: 498, close: 505, volume: 100_000, turnover: 50_000_000 }),
+      ]);
+    }
+
+    const raw: RawLiveMarketFetchResult = {
+      tradingDate: '2026-12-01',
+      observedAt: '2026-12-01T07:15:00.000Z',
+      nepseAsOf: '2026-12-01T13:00:00',
+      marketStatus: 'OPEN',
+      dataMode: 'LIVE',
+      sourceName: 'Test Feed',
+      latencyMs: 60,
+      nepseIndex: { id: 58, name: 'NEPSE Index', currentValue: 2710, change: 10, perChange: 0.37, high: 2715, low: 2695, previousClose: 2700 },
+      sensitiveIndex: null,
+      floatIndex: null,
+      sensitiveFloatIndex: null,
+      subIndices: [],
+      sectorSummary: [],
+      marketSummary: { totalTurnover: 220_000_000, totalVolume: 450_000, totalTransactions: 1500, totalScripsTraded: 2 },
+      stocks: [
+        {
+          symbol: 'SAHAS',
+          companyName: 'Sahas Urja Limited',
+          sector: 'Hydropower',
+          ltp: 536,
+          open: 519,
+          high: 538,
+          low: 518,
+          prevClose: 519,
+          absChange: 17,
+          changePct: 3.28,
+          volume: 180_000,
+          turnover: 95_000_000,
+          transactions: 820,
+          lastTradedVolume: 300,
+          vwap: 528,
+          lastUpdatedTime: '2026-12-01 13:00:00',
+        },
+        {
+          symbol: 'NABIL',
+          companyName: 'Nabil Bank Limited',
+          sector: 'Commercial Banks',
+          ltp: 486,
+          open: 508,
+          high: 510,
+          low: 485,
+          prevClose: 505,
+          absChange: -19,
+          changePct: -3.76,
+          volume: 210_000,
+          turnover: 102_000_000,
+          transactions: 700,
+          lastTradedVolume: 200,
+          vwap: 496,
+          lastUpdatedTime: '2026-12-01 13:00:00',
+        },
+      ],
+      limitations: [],
+    };
+
+    const evaluated = evaluateQuantumStocks({
+      raw,
+      store: marketStore,
+      intradayStore,
+      baselineHorizon: '5d',
+      pollIntervalMs: 1500,
+    });
+
+    const decisionEngine = new TradeDecisionEngine(marketStore, intradayStore);
+    const snapshot = {
+      summary: evaluated.summary,
+      sectorRotations: evaluated.sectorRotations,
+      stocks: evaluated.stocks,
+      categoryCounts: evaluated.categoryCounts,
+      pulses: [],
+      alerts: [],
+      rules: [],
+      dataQuality: {
+        activeSource: 'Test Feed',
+        fallbackActive: false,
+        fallbackReason: null,
+        lastSuccessAt: raw.observedAt,
+        pollLatencyMs: 60,
+        avgLatencyMs: 60,
+        totalPolls: 1,
+        failedPolls: 0,
+        consecutiveFailures: 0,
+        uptimePct: 100,
+        stocksTotal: evaluated.stocks.length,
+        stocksWithVolume: evaluated.stocks.length,
+        missingVwapCount: 0,
+        missingTxCount: 0,
+        staleQuoteCount: 0,
+        inconsistentCount: 0,
+        recentPolls: [],
+      },
+    };
+
+    const cards = decisionEngine.evaluateSetups(snapshot, DEFAULT_RISK_CONFIG, true);
+    const sahasCard = cards.find((c) => c.symbol === 'SAHAS');
+    const nabilCard = cards.find((c) => c.symbol === 'NABIL');
+
+    assert.ok(sahasCard, 'Expected SAHAS setup card');
+    assert.equal(sahasCard.direction, 'Long Setup');
+    assert.ok(sahasCard.targets[0] > sahasCard.entryZone.ideal);
+    assert.ok(sahasCard.stopLoss < sahasCard.entryZone.ideal);
+    assert.ok(sahasCard.netAfterCostRr !== null && sahasCard.netAfterCostRr > 0);
+
+    assert.ok(nabilCard, 'Expected NABIL exit warning card');
+    assert.equal(nabilCard.direction, 'Exit / Take-Profit Warning');
+    assert.ok(nabilCard.nepseConstraints.shortSellNote.includes('long-only'));
+
+    // Simulate subsequent live move hitting Target 1 for SAHAS and confirm ledger updates
+    const nextSnapshot = {
+      ...snapshot,
+      stocks: evaluated.stocks.map((st) =>
+        st.symbol === 'SAHAS'
+          ? { ...st, ltp: sahasCard.targets[0] + 2, high: sahasCard.targets[0] + 3 }
+          : st
+      ),
+    };
+    decisionEngine.evaluateSetups(nextSnapshot, DEFAULT_RISK_CONFIG, true);
+    const accuracy = decisionEngine.getSetupAccuracySummary(nextSnapshot);
+    assert.ok(accuracy.totalTracked >= 1);
+    const sahasLedger = accuracy.recentEntries.find((e) => e.symbol === 'SAHAS');
+    assert.ok(sahasLedger);
+    assert.equal(sahasLedger.outcome, 'Target 1 Hit');
+    assert.ok(sahasLedger.mfePct > 0);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('strategyBacktester executes causal after-cost backtests and skips upper-circuit locks', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    // Seed 45 trading days with breakout + pullback behavior and one upper-circuit day
+    for (let i = 0; i < 45; i++) {
+      const day = String(1 + (i % 28)).padStart(2, '0');
+      const month = i < 28 ? '10' : '11';
+      const date = `2026-${month}-${day}`;
+      const base = 500 + i * 1.8;
+      const isSpike = i === 25 || i === 32;
+      const isUpperCircuit = i === 36;
+      const close = isUpperCircuit
+        ? base * 1.1 // +10% upper circuit lock -> must be skipped
+        : isSpike
+          ? base + 22
+          : base + 3;
+      marketStore.saveDayRows(date, [
+        makePriceRow(date, 'SAHAS', {
+          open: base,
+          high: close + 2,
+          low: base - 2,
+          close,
+          ltp: close,
+          prev_close: base,
+          diff_pct: isUpperCircuit ? 10 : isSpike ? 4.2 : 0.6,
+          volume: isSpike || isUpperCircuit ? 280_000 : 80_000,
+          turnover: isSpike || isUpperCircuit ? 145_000_000 : 40_000_000,
+          vwap: (base + close) / 2,
+        }),
+      ]);
+    }
+
+    const res = runHistoricalStrategyBacktest(marketStore, {
+      strategyId: 'orb_high_close',
+      lookbackSessions: 30,
+      holdingDays: 3,
+      stopLossPct: 4,
+      takeProfitPct: 8,
+      minRvol: 1.3,
+      minTurnoverNpr: 1_000_000,
+      slippagePct: 0.15,
+      cgtRatePct: 7.5,
+      initialCapitalNpr: 500_000,
+      maxPositions: 4,
+    });
+
+    assert.ok(res.sessionsEvaluated >= 10);
+    assert.ok(res.totalTrades >= 1);
+    assert.ok(res.totalFeesPaidNpr > 0);
+    // Ensure the +10% upper-circuit bar (2026-11-09, i=36) was skipped
+    assert.equal(
+      res.trades.some((t) => t.entryDate === '2026-11-09'),
+      false
+    );
+
+    const comparison = compareAllHistoricalStrategies(marketStore, {
+      lookbackSessions: 30,
+      initialCapitalNpr: 500_000,
+    });
+    assert.equal(comparison.strategies.length, 5);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('PaperTradingStore manages buy cost, circuit locks, MTM P&L, CGT on sell, and journal notes', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const intradayStore = new IntradayStore(tmpDir);
+    const paper = new PaperTradingStore(intradayStore);
+
+    assert.throws(
+      () =>
+        paper.executeBuy({
+          symbol: 'SAHAS',
+          shares: 50,
+          entryPrice: 550,
+          prevClose: 500, // +10% upper circuit lock
+          stopLoss: 520,
+        }),
+      /upper circuit lock/
+    );
+
+    const bought = paper.executeBuy({
+      symbol: 'SAHAS',
+      sector: 'Hydropower',
+      shares: 100,
+      entryPrice: 500,
+      prevClose: 490,
+      stopLoss: 480,
+      targets: [540, 560],
+      setupType: 'Early Breakout',
+      confirmationTier: 'Confirmed',
+      notes: 'ORB breakout above Rs 500',
+    });
+
+    assert.equal(bought.state.openPositions.length, 1);
+    assert.ok(bought.position.buyFeesNpr > 0);
+    assert.ok(bought.state.cashBalanceNpr < 500_000 - 50_000);
+
+    // Journal update
+    const journaled = paper.updateJournal(bought.position.id, {
+      notes: 'Holding above VWAP',
+      tags: ['breakout', 'hydro'],
+    });
+    assert.equal(journaled.openPositions[0].notes, 'Holding above VWAP');
+
+    // Close at profit (CGT + sell fees must be deducted)
+    const closed = paper.closePosition(bought.position.id, {
+      exitPrice: 540,
+      exitReason: 'Target Hit',
+      lessonNotes: 'Clean VWAP continuation',
+    });
+
+    assert.equal(closed.state.openPositions.length, 0);
+    assert.equal(closed.state.closedTrades.length, 1);
+    assert.ok(closed.closed.cgtNpr > 0);
+    assert.ok(closed.closed.sellFeesNpr > 0);
+    assert.ok(closed.closed.netPnlNpr > 0 && closed.closed.netPnlNpr < 4000);
+    assert.equal(closed.state.metrics.winRatePct, 100);
+    assert.equal(closed.state.metrics.totalClosedTrades, 1);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('NepseLiveClient.fetchOfficialMarketDepth returns honest unavailable state without fabricating depth', async () => {
+  const client = new NepseLiveClient();
+  const depth = await client.fetchOfficialMarketDepth('NABIL', null);
+  assert.equal(depth.available, false);
+  assert.equal(depth.bids.length, 0);
+  assert.equal(depth.asks.length, 0);
+  assert.equal(depth.pressureLabel, 'Unavailable');
+  assert.ok(depth.reason && depth.reason.includes('securityId'));
+});

@@ -56,7 +56,9 @@ type SortKey =
   | 'hiddenGemScore'
   | 'tenXScore'
   | 'bull5yMultiple'
-  | 'comingQuarterScore';
+  | 'comingQuarterScore'
+  | 'regRisk'
+  | 'regOpp';
 
 const PRESET_MENUS: Array<{
   id: MasterScreenerPreset;
@@ -197,6 +199,7 @@ export const MasterScreenerView: React.FC<MasterScreenerViewProps> = ({
   // Filter States across all requested domains
   const [search, setSearch] = useState<string>('');
   const [sectorFilter, setSectorFilter] = useState<string>('ALL');
+  const [regFilter, setRegFilter] = useState<'ALL' | 'high_risk' | 'opportunity' | 'active_alerts' | 'clean'>('ALL');
   const [annualOnly, setAnnualOnly] = useState<boolean>(false);
   const [excludeRiskFlags, setExcludeRiskFlags] = useState<boolean>(false);
 
@@ -263,6 +266,7 @@ export const MasterScreenerView: React.FC<MasterScreenerViewProps> = ({
   const resetAllFilters = () => {
     setSearch('');
     setSectorFilter('ALL');
+    setRegFilter('ALL');
     setAnnualOnly(false);
     setExcludeRiskFlags(false);
     setMinAvgTurnoverCr('');
@@ -293,6 +297,7 @@ export const MasterScreenerView: React.FC<MasterScreenerViewProps> = ({
     const flags = [
       search.trim() !== '',
       sectorFilter !== 'ALL',
+      regFilter !== 'ALL',
       annualOnly,
       excludeRiskFlags,
       minAvgTurnoverCr !== '',
@@ -322,6 +327,7 @@ export const MasterScreenerView: React.FC<MasterScreenerViewProps> = ({
   }, [
     search,
     sectorFilter,
+    regFilter,
     annualOnly,
     excludeRiskFlags,
     minAvgTurnoverCr,
@@ -438,6 +444,10 @@ export const MasterScreenerView: React.FC<MasterScreenerViewProps> = ({
         if (!hit) return false;
       }
       if (sectorFilter !== 'ALL' && r.sector !== sectorFilter) return false;
+      if (regFilter === 'high_risk' && (r.regulatoryProfile?.regulatoryFundamentalRiskScore ?? 0) < 60) return false;
+      if (regFilter === 'opportunity' && (r.regulatoryProfile?.regulatoryOpportunityScore ?? 0) < 55) return false;
+      if (regFilter === 'active_alerts' && (r.regulatoryProfile?.activeRegulatoryAlertCount ?? 0) === 0) return false;
+      if (regFilter === 'clean' && (r.regulatoryProfile?.regulatoryFundamentalRiskScore ?? 0) >= 55) return false;
       if (annualOnly && !r.hasAnnualReport) return false;
       if (
         excludeRiskFlags &&
@@ -542,6 +552,10 @@ export const MasterScreenerView: React.FC<MasterScreenerViewProps> = ({
           return r.comingQuarterOutlook.direction === 'Insufficient Data'
             ? null
             : r.comingQuarterOutlook.score;
+        case 'regRisk':
+          return r.regulatoryProfile?.regulatoryFundamentalRiskScore ?? null;
+        case 'regOpp':
+          return r.regulatoryProfile?.regulatoryOpportunityScore ?? null;
       }
     };
 
@@ -560,6 +574,7 @@ export const MasterScreenerView: React.FC<MasterScreenerViewProps> = ({
     preset,
     search,
     sectorFilter,
+    regFilter,
     annualOnly,
     excludeRiskFlags,
     minAvgTurnoverCr,
@@ -825,6 +840,20 @@ export const MasterScreenerView: React.FC<MasterScreenerViewProps> = ({
                     {s}
                   </option>
                 ))}
+              </select>
+
+              <select
+                value={regFilter}
+                onChange={(e) =>
+                  setRegFilter(e.target.value as 'ALL' | 'high_risk' | 'opportunity' | 'active_alerts' | 'clean')
+                }
+                className="px-2.5 py-1.5 text-xs rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100"
+              >
+                <option value="ALL">All Regulatory</option>
+                <option value="high_risk">Reg High Risk (≥ 60)</option>
+                <option value="opportunity">Reg Tailwind (≥ 55)</option>
+                <option value="active_alerts">Active Reg Alerts</option>
+                <option value="clean">Low Reg Risk (&lt; 55)</option>
               </select>
 
               <label className="inline-flex items-center gap-1.5 text-xs text-slate-700 dark:text-slate-300 cursor-pointer whitespace-nowrap">
@@ -1313,6 +1342,16 @@ export const MasterScreenerView: React.FC<MasterScreenerViewProps> = ({
                         <ArrowUpDown className="w-3 h-3" />
                       </button>
                     </th>
+                    <th className="px-2.5 py-2 text-right font-medium">
+                      <button
+                        type="button"
+                        onClick={() => handleSort('regRisk')}
+                        className="inline-flex items-center gap-0.5 hover:text-slate-900 dark:hover:text-white whitespace-nowrap"
+                      >
+                        <span>Reg R / O</span>
+                        <ArrowUpDown className="w-3 h-3" />
+                      </button>
+                    </th>
                     <th className="px-3 py-2 text-right font-medium">Details</th>
                   </tr>
                 </thead>
@@ -1513,6 +1552,39 @@ export const MasterScreenerView: React.FC<MasterScreenerViewProps> = ({
                             </div>
                           </td>
 
+                          <td className="px-2.5 py-2 text-right whitespace-nowrap">
+                            {r.regulatoryProfile ? (
+                              <>
+                                <div>
+                                  <span
+                                    className={
+                                      r.regulatoryProfile.regulatoryFundamentalRiskScore >= 60
+                                        ? 'text-rose-600 dark:text-rose-400 font-semibold'
+                                        : 'text-slate-600 dark:text-slate-300'
+                                    }
+                                  >
+                                    R:{r.regulatoryProfile.regulatoryFundamentalRiskScore.toFixed(0)}
+                                  </span>{' '}
+                                  <span className="text-slate-400">/</span>{' '}
+                                  <span
+                                    className={
+                                      r.regulatoryProfile.regulatoryOpportunityScore >= 55
+                                        ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                                        : 'text-slate-600 dark:text-slate-300'
+                                    }
+                                  >
+                                    O:{r.regulatoryProfile.regulatoryOpportunityScore.toFixed(0)}
+                                  </span>
+                                </div>
+                                <div className="text-[10px] text-slate-400">
+                                  {r.regulatoryProfile.activeRegulatoryAlertCount} alert(s)
+                                </div>
+                              </>
+                            ) : (
+                              <span className="text-slate-400">—</span>
+                            )}
+                          </td>
+
                           <td
                             className="px-3 py-2 text-right font-sans whitespace-nowrap"
                             onClick={(e) => e.stopPropagation()}
@@ -1569,7 +1641,7 @@ export const MasterScreenerView: React.FC<MasterScreenerViewProps> = ({
                         {/* Expandable 4-Pillar + Next Qtr Quick Dossier Drawer */}
                         {expanded && (
                           <tr className="bg-slate-50/70 dark:bg-slate-950/60 font-sans">
-                            <td colSpan={13} className="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 space-y-3">
+                            <td colSpan={14} className="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800 space-y-3">
                               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 text-xs">
                                 <div className="space-y-1">
                                   <div className="font-semibold text-slate-800 dark:text-slate-200">
@@ -1715,6 +1787,38 @@ export const MasterScreenerView: React.FC<MasterScreenerViewProps> = ({
                                   </div>
                                 )}
                               </div>
+
+                                {r.regulatoryProfile && (
+                                  <div className="pt-2.5 border-t border-slate-200 dark:border-slate-800 space-y-1 text-xs">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                      <div className="font-semibold text-slate-800 dark:text-slate-200">
+                                        Regulatory Intelligence (NRB · SEBON · NIA · CDSC)
+                                      </div>
+                                      <div className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                                        Risk {r.regulatoryProfile.regulatoryFundamentalRiskScore}/100 · Opp {r.regulatoryProfile.regulatoryOpportunityScore}/100 · Earnings {r.regulatoryProfile.regulatoryEarningsImpactScore >= 0 ? '+' : ''}
+                                        {r.regulatoryProfile.regulatoryEarningsImpactScore}
+                                        {r.regulatoryProfile.upcomingComplianceDeadline
+                                          ? ` · Deadline ${r.regulatoryProfile.upcomingComplianceDeadline}`
+                                          : ''}
+                                      </div>
+                                    </div>
+                                    <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                                      {r.regulatoryProfile.regulatorySummary}
+                                    </p>
+                                    {r.regulatoryProfile.topAlerts.length > 0 && (
+                                      <ul className="space-y-0.5 text-[11px] text-slate-500 dark:text-slate-400 list-disc list-inside">
+                                        {r.regulatoryProfile.topAlerts.slice(0, 3).map((a) => (
+                                          <li key={a.docId}>
+                                            <span className="font-mono font-semibold text-slate-700 dark:text-slate-200">
+                                              [{a.sourceId.toUpperCase()}]
+                                            </span>{' '}
+                                            {a.title} ({a.matchBasis}, R:{a.riskScore} / O:{a.opportunityScore})
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    )}
+                                  </div>
+                                )}
                             </td>
                           </tr>
                         )}

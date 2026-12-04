@@ -1,16 +1,16 @@
 {
   "symbol": "NRIC",
   "companyName": "Nepal Reinsurance Company Limited",
-  "sector": "Trading & Others",
-  "sectorGroup": "Other",
-  "updatedAt": "2026-12-04T00:52:58.804Z",
+  "sector": "Non-Life Insurance",
+  "sectorGroup": "Insurance",
+  "updatedAt": "2026-12-04T04:08:23.050Z",
   "records": [
     {
       "id": "NRIC:2082/83:Q3",
       "symbol": "NRIC",
       "companyName": "Nepal Reinsurance Company Limited",
-      "sector": "Trading & Others",
-      "sectorGroup": "Other",
+      "sector": "Non-Life Insurance",
+      "sectorGroup": "Insurance",
       "fiscalYear": "2082/83",
       "quarter": "Q3",
       "periodLabel": "Q3 FY 2082/83",
@@ -27,17 +27,21 @@
       "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": null,
+          "value": -43.51,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q3 FY 2082/83",
+          "source": "ShareSansar"
         },
         "netProfit": {
-          "value": null,
+          "value": -5840295340,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q3 FY 2082/83",
+          "source": "ShareSansar"
         },
         "revenue": {
-          "value": 85.86,
+          "value": 5837519930,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q3 FY 2082/83",
@@ -54,9 +58,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": -100.05,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q3 FY 2082/83"
         },
         "roePct": {
           "value": 0,
@@ -75,14 +81,15 @@
         "roicPct": {
           "value": null,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Unavailable",
+          "note": "Industrial ROIC is inapplicable to BFIs/Insurers; ROE & ROA are used instead."
         },
         "bvps": {
           "value": 109.2,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q3 FY 2082/83"
+          "provenance": "Reported",
+          "period": "Q3 FY 2082/83",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 14657259080,
@@ -106,9 +113,11 @@
           "source": "ShareSansar"
         },
         "reserves": {
-          "value": null,
+          "value": 4921649020,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q3 FY 2082/83",
+          "source": "ShareSansar"
         },
         "retainedEarnings": {
           "value": -4906557120,
@@ -251,7 +260,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 85.86,
+          "value": 5837519930,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q3 FY 2082/83",

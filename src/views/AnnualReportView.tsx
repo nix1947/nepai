@@ -1816,49 +1816,41 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
                               </p>
                             )}
 
-                            {intel.companyFeedSnapshot.nepseAlpha.extractedMetrics && (
-                              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 pt-1">
-                                {[
-                                  {
-                                    label: 'Period',
-                                    val: intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.periodLabel || '—',
-                                  },
-                                  {
-                                    label: 'EPS',
-                                    val: fmtRs(intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.eps, 2),
-                                  },
-                                  {
-                                    label: 'BVPS',
-                                    val: fmtRs(intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.bvps, 1),
-                                  },
-                                  {
-                                    label: 'ROE',
-                                    val: fmtPct(intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.roePct),
-                                  },
-                                  {
-                                    label: 'P/E',
-                                    val:
-                                      intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.pe !== null
-                                        ? `${intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.pe.toFixed(1)}x`
-                                        : '—',
-                                  },
-                                  {
-                                    label: 'Net Profit',
-                                    val: fmtCr(intel.companyFeedSnapshot.nepseAlpha.extractedMetrics.netProfitCr, 2),
-                                  },
-                                ].map((m) => (
-                                  <div
-                                    key={m.label}
-                                    className="p-2 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
-                                  >
-                                    <div className="text-[10px] text-slate-500">{m.label}</div>
-                                    <div className="font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-100">
-                                      {m.val}
+                            {intel.companyFeedSnapshot.nepseAlpha.extractedMetrics && (() => {
+                              const em = intel.companyFeedSnapshot.nepseAlpha.extractedMetrics as Record<string, string | number | null | undefined>;
+                              const numOrNull = (k1: string, k2?: string): number | null => {
+                                const raw = em[k1] ?? (k2 ? em[k2] : null);
+                                return typeof raw === 'number' && Number.isFinite(raw) ? raw : null;
+                              };
+                              const periodVal = String(em.periodLabel || em.epsReportedPeriod || '—');
+                              const epsVal = numOrNull('eps', 'epsTtm');
+                              const bvpsVal = numOrNull('bvps', 'bookValueAdj');
+                              const roeVal = numOrNull('roePct', 'roeTtmPct');
+                              const peVal = numOrNull('pe', 'peRatioTtm');
+                              const npVal = numOrNull('netProfitCr');
+                              return (
+                                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 pt-1">
+                                  {[
+                                    { label: 'Period', val: periodVal },
+                                    { label: 'EPS', val: fmtRs(epsVal, 2) },
+                                    { label: 'BVPS', val: fmtRs(bvpsVal, 1) },
+                                    { label: 'ROE', val: fmtPct(roeVal) },
+                                    { label: 'P/E', val: peVal !== null ? `${peVal.toFixed(1)}x` : '—' },
+                                    { label: 'Net Profit', val: fmtCr(npVal, 2) },
+                                  ].map((m) => (
+                                    <div
+                                      key={m.label}
+                                      className="p-2 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950"
+                                    >
+                                      <div className="text-[10px] text-slate-500">{m.label}</div>
+                                      <div className="font-mono tabular-nums font-semibold text-slate-900 dark:text-slate-100">
+                                        {m.val}
+                                      </div>
                                     </div>
-                                  </div>
-                                ))}
-                              </div>
-                            )}
+                                  ))}
+                                </div>
+                              );
+                            })()}
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                               <div>

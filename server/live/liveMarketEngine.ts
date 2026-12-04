@@ -4,18 +4,35 @@ import type {
   LiveAlertEvent,
   LiveCompareSeriesResponse,
   LiveReplaySessionResponse,
+  LiveSetupsResponse,
   LiveStockDeepDive,
   LiveStockRaw,
   LiveTerminalSnapshot,
+  LiveTradeSetupCard,
+  OrderBookDepthSnapshot,
+  PaperTradingState,
+  PositionSizingResult,
+  RiskManagementConfig,
+  SetupAccuracySummary,
   SignalAccuracyResponse,
+  StrategyBacktestRequest,
+  StrategyBacktestResult,
+  StrategyComparisonResponse,
 } from '../../src/types/liveMarket.ts';
 import type { MarketStore } from '../marketStore.ts';
 import { getNepseSector } from '../sectors.ts';
 import { LiveAlertEngine } from './alertEngine.ts';
 import { IntradayStore, type CompactIntradayTick } from './intradayStore.ts';
+import { computeIntelligentPositionSizing } from './nepseCostModel.ts';
 import { NepseLiveClient, type RawLiveMarketFetchResult } from './nepseLiveClient.ts';
+import { PaperTradingStore } from './paperTradingStore.ts';
 import { evaluateQuantumStocks, type IntradayDeltaRef } from './quantumAnalytics.ts';
 import { RankAndQualityTracker } from './rankAndQualityTracker.ts';
+import {
+  compareAllHistoricalStrategies,
+  runHistoricalStrategyBacktest,
+} from './strategyBacktester.ts';
+import { TradeDecisionEngine } from './tradeDecisionEngine.ts';
 
 export class LiveMarketEngine extends EventEmitter {
   public readonly store: MarketStore;
@@ -23,6 +40,8 @@ export class LiveMarketEngine extends EventEmitter {
   public readonly client: NepseLiveClient;
   public readonly alertEngine: LiveAlertEngine;
   public readonly tracker: RankAndQualityTracker;
+  public readonly decisionEngine: TradeDecisionEngine;
+  public readonly paperStore: PaperTradingStore;
 
   private pollIntervalMs = 1500;
   private baselineHorizon: BaselineHorizon = '20d';
@@ -39,6 +58,8 @@ export class LiveMarketEngine extends EventEmitter {
   private prevAnomalyScores = new Map<string, number>();
   private firstDetectedMap = new Map<string, string>();
 
+  private cachedSetups: LiveTradeSetupCard[] = [];
+
   constructor(store: MarketStore) {
     super();
     this.store = store;
@@ -46,6 +67,8 @@ export class LiveMarketEngine extends EventEmitter {
     this.client = new NepseLiveClient();
     this.alertEngine = new LiveAlertEngine(this.intradayStore);
     this.tracker = new RankAndQualityTracker(this.intradayStore);
+    this.decisionEngine = new TradeDecisionEngine(this.store, this.intradayStore);
+    this.paperStore = new PaperTradingStore(this.intradayStore);
 
     // Bootstrap last saved session or MarketStore EOD immediately so UI never starts blank
     this.bootstrapInitialSnapshot();
@@ -359,6 +382,17 @@ export class LiveMarketEngine extends EventEmitter {
       alerts: this.alertEngine.getEvents(60),
       rules: this.alertEngine.getRules(),
     };
+
+    // Update setup opportunities, continuous setup accuracy, and optional paper SL/TP triggers
+    this.cachedSetups = this.decisionEngine.evaluateSetups(
+      this.lastSnapshot,
+      this.paperStore.getRiskConfig(),
+      evaluateAlerts
+    );
+    if (evaluateAlerts) {
+      this.paperStore.evaluateAgainstLive(evaluated.stocks);
+    }
+
     return newAlerts;
   }
 
@@ -501,6 +535,102 @@ export class LiveMarketEngine extends EventEmitter {
       symbols: cleanSymbols,
       series,
     };
+  }
+
+  public getTradeSetups(): LiveSetupsResponse {
+    const snap = this.lastSnapshot;
+    const riskConfig = this.paperStore.getRiskConfig();
+    if (snap && this.cachedSetups.length === 0) {
+      this.cachedSetups = this.decisionEngine.evaluateSetups(snap, riskConfig, false);
+    }
+    const setups = this.cachedSetups;
+    return {
+      observedAt: snap?.summary.observedAt ?? new Date().toISOString(),
+      tradingDate: snap?.summary.tradingDate ?? new Date().toISOString().slice(0, 10),
+      dataMode: snap?.summary.dataMode ?? 'HISTORICAL_EOD',
+      setups,
+      counts: {
+        total: setups.length,
+        confirmed: setups.filter((c) => c.confirmationTier === 'Confirmed').length,
+        earlyWarning: setups.filter((c) => c.confirmationTier === 'Early Warning').length,
+        speculative: setups.filter((c) => c.confirmationTier === 'Speculative').length,
+        exitWarnings: setups.filter((c) => c.direction === 'Exit / Take-Profit Warning').length,
+      },
+      setupAccuracy: this.decisionEngine.getSetupAccuracySummary(snap ?? undefined),
+      riskConfig,
+    };
+  }
+
+  public getSetupAccuracySummary(): SetupAccuracySummary {
+    return this.decisionEngine.getSetupAccuracySummary(this.lastSnapshot ?? undefined);
+  }
+
+  public async getStockOrderBookDepth(symbol: string): Promise<OrderBookDepthSnapshot> {
+    const clean = symbol.trim().toUpperCase();
+    const quote = this.lastSnapshot?.stocks.find((s) => s.symbol === clean);
+    return this.client.fetchOfficialMarketDepth(clean, quote?.securityId);
+  }
+
+  public getPaperTradingState(): PaperTradingState {
+    return this.paperStore.getState(this.lastSnapshot?.stocks ?? []);
+  }
+
+  public computePositionSize(input: {
+    symbol: string;
+    entryPrice?: number;
+    stopLoss?: number;
+    targetPrice?: number;
+    customBudgetNpr?: number;
+    configOverride?: Partial<RiskManagementConfig>;
+  }): PositionSizingResult {
+    const clean = input.symbol.trim().toUpperCase();
+    const quote = this.lastSnapshot?.stocks.find((s) => s.symbol === clean);
+    const setup = this.cachedSetups.find((s) => s.symbol === clean);
+    const paper = this.getPaperTradingState();
+    const config: RiskManagementConfig = {
+      ...paper.riskConfig,
+      ...(input.configOverride || {}),
+    };
+    const entryPrice = input.entryPrice ?? setup?.entryZone.ideal ?? quote?.ltp ?? 0;
+    const stopLoss = input.stopLoss ?? setup?.stopLoss ?? entryPrice * 0.96;
+    const targetPrice = input.targetPrice ?? setup?.targets[0] ?? entryPrice * 1.07;
+    const sector = quote?.sector ?? setup?.sector ?? 'Others';
+
+    const currentStockExposureNpr = paper.openPositions
+      .filter((p) => p.symbol === clean)
+      .reduce((a, p) => a + p.totalBuyCostNpr, 0);
+    const currentSectorExposureNpr = paper.openPositions
+      .filter((p) => p.sector === sector)
+      .reduce((a, p) => a + p.totalBuyCostNpr, 0);
+    const currentTotalExposureNpr = paper.openPositions.reduce(
+      (a, p) => a + p.totalBuyCostNpr,
+      0
+    );
+
+    return computeIntelligentPositionSizing({
+      symbol: clean,
+      sector,
+      entryPrice,
+      stopLoss,
+      targetPrice,
+      turnoverNpr: quote?.turnover ?? 0,
+      prevClose: quote?.prevClose ?? entryPrice,
+      config,
+      cashAvailableNpr: paper.cashBalanceNpr,
+      currentTotalExposureNpr,
+      currentStockExposureNpr,
+      currentSectorExposureNpr,
+      dailyRealizedLossPct: paper.metrics.dailyRealizedLossPct,
+      customBudgetNpr: input.customBudgetNpr,
+    });
+  }
+
+  public runStrategyBacktest(req: Partial<StrategyBacktestRequest>): StrategyBacktestResult {
+    return runHistoricalStrategyBacktest(this.store, req);
+  }
+
+  public compareStrategies(req: Partial<StrategyBacktestRequest>): StrategyComparisonResponse {
+    return compareAllHistoricalStrategies(this.store, req);
   }
 
   public stop(): void {

@@ -12,8 +12,8 @@
     "ACLBSL": {
       "symbol": "ACLBSL",
       "companyName": "Aarambha Chautari Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -114,8 +114,8 @@
     "ALBSL": {
       "symbol": "ALBSL",
       "companyName": "Asha Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -148,8 +148,8 @@
     "ANLB": {
       "symbol": "ANLB",
       "companyName": "Aatmanirbhar Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -199,8 +199,8 @@
     "AVYAN": {
       "symbol": "AVYAN",
       "companyName": "Aviyan Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -252,15 +252,15 @@
       "companyName": "Bishal Bazar Company Limited",
       "sector": "Trading & Others",
       "sectorGroup": "Other",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:22.529Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:22.529Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for BBC",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -288,15 +288,15 @@
       "companyName": "Beni Hydropower Project Limited",
       "sector": "Hydropower",
       "sectorGroup": "Hydropower",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:05.745Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:05.745Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for BENH",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -413,7 +413,7 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:17.416Z",
       "lastSuccessAt": "2026-12-01T10:30:17.414Z",
       "nextRetryAt": null,
       "retryCount": 0,
@@ -492,8 +492,8 @@
     "CBBL": {
       "symbol": "CBBL",
       "companyName": "Chhimek Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -571,10 +571,8 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "CHL": {
       "symbol": "CHL",
@@ -683,15 +681,15 @@
       "companyName": "Crest Micro Life Insurance Limited",
       "sector": "Life Insurance",
       "sectorGroup": "Insurance",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:10.690Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:10.690Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for CREST",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -700,8 +698,8 @@
     "CYCL": {
       "symbol": "CYCL",
       "companyName": "CYC Nepal Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -734,8 +732,8 @@
     "DDBL": {
       "symbol": "DDBL",
       "companyName": "Deprosc Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -785,8 +783,8 @@
     "DLBS": {
       "symbol": "DLBS",
       "companyName": "Dhaulagiri Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -855,15 +853,15 @@
       "companyName": "Everest Colour Limited",
       "sector": "Trading & Others",
       "sectorGroup": "Other",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:08.220Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:08.220Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for ECL",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -923,8 +921,8 @@
     "FMDBL": {
       "symbol": "FMDBL",
       "companyName": "First Microfinance Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -940,8 +938,8 @@
     "FOWAD": {
       "symbol": "FOWAD",
       "companyName": "Forward Microfinance Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -991,8 +989,8 @@
     "GBLBS": {
       "symbol": "GBLBS",
       "companyName": "Grameen Bikas Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -1059,8 +1057,8 @@
     "GILB": {
       "symbol": "GILB",
       "companyName": "Global IME Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -1076,8 +1074,8 @@
     "GLBSL": {
       "symbol": "GLBSL",
       "companyName": "Gurans Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -1110,8 +1108,8 @@
     "GMFBS": {
       "symbol": "GMFBS",
       "companyName": "Ganapati Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -1146,15 +1144,15 @@
       "companyName": "Guardian Micro Life Insurance Limited",
       "sector": "Life Insurance",
       "sectorGroup": "Insurance",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:20.835Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:20.835Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for GMLI",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -1278,15 +1276,13 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Incomplete",
-      "dataQualityFlags": [
-        "incomplete"
-      ]
+      "validationStatus": "Verified",
+      "dataQualityFlags": []
     },
     "HEI": {
       "symbol": "HEI",
       "companyName": "Himalayan Everest Insurance Limited",
-      "sector": "Life Insurance",
+      "sector": "Non-Life Insurance",
       "sectorGroup": "Insurance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
@@ -1305,15 +1301,15 @@
       "companyName": "Himalayan Everest Insurance Limited Promoter",
       "sector": "Non-Life Insurance",
       "sectorGroup": "Insurance",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:23.437Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:23.437Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for HEIP",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -1356,8 +1352,8 @@
     "HIDCL": {
       "symbol": "HIDCL",
       "companyName": "Hydroelectricity Investment and Development Company Limited",
-      "sector": "Investment",
-      "sectorGroup": "Other",
+      "sector": "Hydropower",
+      "sectorGroup": "Hydropower",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -1379,11 +1375,11 @@
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-27T08:13:39.461Z",
+      "lastAttemptAt": "2026-12-01T10:30:06.637Z",
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-11-27T08:43:39.461Z",
-      "retryCount": 1,
-      "lastError": "ShareSansar returned no parseable fiscal periods for HIDCLP",
+      "nextRetryAt": "2026-12-01T11:00:06.637Z",
+      "retryCount": 2,
+      "lastError": "No parseable fiscal periods found for HIDCLP",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -1409,8 +1405,8 @@
     "HLBSL": {
       "symbol": "HLBSL",
       "companyName": "Himalayan Laghubitta Bittiya Sanstha Limited (Former Civil Laghubitta)",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -1466,7 +1462,7 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q3",
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:03.037Z",
       "lastSuccessAt": "2026-12-01T10:30:03.034Z",
       "nextRetryAt": null,
       "retryCount": 0,
@@ -1511,7 +1507,7 @@
     "IGI": {
       "symbol": "IGI",
       "companyName": "IGI Prudential Insurance Limited",
-      "sector": "Life Insurance",
+      "sector": "Non-Life Insurance",
       "sectorGroup": "Insurance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
@@ -1545,8 +1541,8 @@
     "ILBS": {
       "symbol": "ILBS",
       "companyName": "Infinity Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -1596,8 +1592,8 @@
     "JBLB": {
       "symbol": "JBLB",
       "companyName": "Jeevan Bikas Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -1653,7 +1649,7 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:19.852Z",
       "lastSuccessAt": "2026-12-01T10:30:19.851Z",
       "nextRetryAt": null,
       "retryCount": 0,
@@ -1664,8 +1660,8 @@
     "JSLBB": {
       "symbol": "JSLBB",
       "companyName": "Janautthan Samudayic Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -1783,8 +1779,8 @@
     "KMCDB": {
       "symbol": "KMCDB",
       "companyName": "Kalika Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -1885,8 +1881,8 @@
     "LLBS": {
       "symbol": "LLBS",
       "companyName": "Laxmi Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -1970,8 +1966,8 @@
     "MATRI": {
       "symbol": "MATRI",
       "companyName": "Matribhumi Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -2027,13 +2023,15 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:25.122Z",
       "lastSuccessAt": "2026-12-01T10:30:25.120Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Verified",
-      "dataQualityFlags": []
+      "validationStatus": "Discrepancy",
+      "dataQualityFlags": [
+        "inconsistent"
+      ]
     },
     "MDB": {
       "symbol": "MDB",
@@ -2066,8 +2064,10 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Verified",
-      "dataQualityFlags": []
+      "validationStatus": "Discrepancy",
+      "dataQualityFlags": [
+        "inconsistent"
+      ]
     },
     "MEL": {
       "symbol": "MEL",
@@ -2083,8 +2083,10 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Verified",
-      "dataQualityFlags": []
+      "validationStatus": "Discrepancy",
+      "dataQualityFlags": [
+        "inconsistent"
+      ]
     },
     "MEN": {
       "symbol": "MEN",
@@ -2123,8 +2125,8 @@
     "MERO": {
       "symbol": "MERO",
       "companyName": "Mero Microfinance Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2083/84",
       "latestQuarter": "Q1",
@@ -2168,8 +2170,10 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Verified",
-      "dataQualityFlags": []
+      "validationStatus": "Discrepancy",
+      "dataQualityFlags": [
+        "inconsistent"
+      ]
     },
     "MHL": {
       "symbol": "MHL",
@@ -2202,8 +2206,10 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Verified",
-      "dataQualityFlags": []
+      "validationStatus": "Discrepancy",
+      "dataQualityFlags": [
+        "inconsistent"
+      ]
     },
     "MKCL": {
       "symbol": "MKCL",
@@ -2578,8 +2584,10 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Verified",
-      "dataQualityFlags": []
+      "validationStatus": "Discrepancy",
+      "dataQualityFlags": [
+        "inconsistent"
+      ]
     },
     "NICA": {
       "symbol": "NICA",
@@ -2656,15 +2664,15 @@
       "companyName": "Nifra Green Energy Debenture 6% - 2088/89",
       "sector": "Hydropower",
       "sectorGroup": "Hydropower",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:26.726Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:26.726Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for NIFRAGED",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -2709,17 +2717,17 @@
     "NIMBPO": {
       "symbol": "NIMBPO",
       "companyName": "Nepal Investment Mega Bank Ltd. Promoter Share",
-      "sector": "Commercial Banks",
-      "sectorGroup": "Banking",
-      "status": "Pending",
+      "sector": "Investment",
+      "sectorGroup": "Other",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:25.927Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:25.927Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for NIMBPO",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -2838,15 +2846,15 @@
       "companyName": "Nepal Micro Insurance Company Limited",
       "sector": "Non-Life Insurance",
       "sectorGroup": "Insurance",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:18.258Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:18.258Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for NMIC",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -2872,13 +2880,13 @@
     "NRIC": {
       "symbol": "NRIC",
       "companyName": "Nepal Reinsurance Company Limited",
-      "sector": "Trading & Others",
-      "sectorGroup": "Other",
+      "sector": "Non-Life Insurance",
+      "sectorGroup": "Insurance",
       "status": "Published",
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q3",
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:12.424Z",
       "lastSuccessAt": "2026-12-01T10:30:12.422Z",
       "nextRetryAt": null,
       "retryCount": 0,
@@ -3050,15 +3058,15 @@
       "companyName": "Palpa Cement Industries Limited",
       "sector": "Manufacturing & Processing",
       "sectorGroup": "Manufacturing",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:04.870Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:04.870Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for PCIL",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -3254,8 +3262,10 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Verified",
-      "dataQualityFlags": []
+      "validationStatus": "Discrepancy",
+      "dataQualityFlags": [
+        "inconsistent"
+      ]
     },
     "RAWA": {
       "symbol": "RAWA",
@@ -3523,15 +3533,15 @@
       "companyName": "Sagar Distillery Limited",
       "sector": "Manufacturing & Processing",
       "sectorGroup": "Manufacturing",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:13.994Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:13.994Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for SAGAR",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -3559,15 +3569,15 @@
       "companyName": "Shreenagar Agritech Industries Limited",
       "sector": "Manufacturing & Processing",
       "sectorGroup": "Manufacturing",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:13.208Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:13.208Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for SAIL",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -3648,15 +3658,15 @@
       "companyName": "Sarvottam Paints Industries Limited",
       "sector": "Manufacturing & Processing",
       "sectorGroup": "Manufacturing",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:07.433Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:07.433Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for SAPIL",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -3732,7 +3742,7 @@
     },
     "SCBD": {
       "symbol": "SCBD",
-      "companyName": "10.30% Standard Chartered Bank Limited Debenture",
+      "companyName": "10.30% Standard Chartered Bank Nepal Limited Debenture",
       "sector": "Commercial Banks",
       "sectorGroup": "Banking",
       "status": "Pending",
@@ -3816,8 +3826,10 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Verified",
-      "dataQualityFlags": []
+      "validationStatus": "Discrepancy",
+      "dataQualityFlags": [
+        "inconsistent"
+      ]
     },
     "SHINE": {
       "symbol": "SHINE",
@@ -3894,13 +3906,13 @@
     "SHLB": {
       "symbol": "SHLB",
       "companyName": "Shrijanshil Laghubitta Bittiya Sanstha Limited",
-      "sector": "Finance",
-      "sectorGroup": "Banking",
+      "sector": "Microfinance",
+      "sectorGroup": "Microfinance",
       "status": "Published",
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
-      "latestPublicationDate": "2081-08-01 (approx. NEPSE disclosure cycle)",
-      "lastAttemptAt": null,
+      "latestPublicationDate": null,
+      "lastAttemptAt": "2026-12-01T10:30:24.234Z",
       "lastSuccessAt": "2026-12-01T10:30:24.231Z",
       "nextRetryAt": null,
       "retryCount": 0,
@@ -3917,13 +3929,15 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-11-27T08:45:11.169Z",
+      "lastAttemptAt": "2026-12-01T10:30:01.887Z",
       "lastSuccessAt": "2026-12-01T10:30:01.884Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Verified",
-      "dataQualityFlags": []
+      "validationStatus": "Discrepancy",
+      "dataQualityFlags": [
+        "inconsistent"
+      ]
     },
     "SICL": {
       "symbol": "SICL",
@@ -4300,8 +4314,10 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Verified",
-      "dataQualityFlags": []
+      "validationStatus": "Discrepancy",
+      "dataQualityFlags": [
+        "inconsistent"
+      ]
     },
     "SONA": {
       "symbol": "SONA",
@@ -4325,15 +4341,15 @@
       "companyName": "Sopan Pharmaceuticals Limited",
       "sector": "Trading & Others",
       "sectorGroup": "Other",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:09.078Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:09.078Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for SOPL",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -4382,7 +4398,7 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:21.718Z",
       "lastSuccessAt": "2026-12-01T10:30:21.716Z",
       "nextRetryAt": null,
       "retryCount": 0,
@@ -4471,7 +4487,7 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q4",
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:14.968Z",
       "lastSuccessAt": "2026-12-01T10:30:14.966Z",
       "nextRetryAt": null,
       "retryCount": 0,
@@ -4535,15 +4551,15 @@
       "companyName": "SY Panel Nepal Limited",
       "sector": "Trading & Others",
       "sectorGroup": "Other",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:04.057Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:04.057Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for SYPNL",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -4639,15 +4655,15 @@
       "companyName": "Trade Tower Limited",
       "sector": "Trading & Others",
       "sectorGroup": "Other",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:11.514Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:11.514Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for TTL",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -4839,8 +4855,10 @@
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
-      "validationStatus": "Verified",
-      "dataQualityFlags": []
+      "validationStatus": "Discrepancy",
+      "dataQualityFlags": [
+        "inconsistent"
+      ]
     },
     "UPPER": {
       "symbol": "UPPER",
@@ -4966,15 +4984,15 @@
       "companyName": "First Microfinance Laghubitta Bittiya Sanstha Limited Promoter Share",
       "sector": "Microfinance",
       "sectorGroup": "Microfinance",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:09.878Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:09.878Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for FMDBLP",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -5037,18 +5055,18 @@
     },
     "CZBILP": {
       "symbol": "CZBILP",
-      "companyName": "Citizens Bank Internatioal Limited Promoter Share",
+      "companyName": "Citizens Bank International Limited Promoter Share",
       "sector": "Commercial Banks",
       "sectorGroup": "Banking",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:15.799Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:15.799Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for CZBILP",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -5059,15 +5077,15 @@
       "companyName": "Jyoti Bikas Bank Limited Promoter Share",
       "sector": "Development Banks",
       "sectorGroup": "Banking",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:16.622Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:16.622Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for JBBLPO",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -5078,15 +5096,15 @@
       "companyName": "Shangrila Development Bank Limited Promoter Share",
       "sector": "Development Banks",
       "sectorGroup": "Banking",
-      "status": "Pending",
+      "status": "Retrying",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-12-01T10:30:19.066Z",
       "lastSuccessAt": null,
-      "nextRetryAt": null,
-      "retryCount": 0,
-      "lastError": null,
+      "nextRetryAt": "2026-12-01T11:00:19.066Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for SADBLP",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
         "incomplete"
@@ -5113,6 +5131,276 @@
     }
   },
   "logs": [
+    {
+      "id": "1796121026726-hdkcs",
+      "timestamp": "2026-12-01T10:30:26.726Z",
+      "trigger": "manual-batch",
+      "symbol": "NIFRAGED",
+      "status": "error",
+      "message": "NIFRAGED fetch failed (attempt 1): No parseable fiscal periods found for NIFRAGED",
+      "durationMs": 577
+    },
+    {
+      "id": "1796121025927-l1ibf",
+      "timestamp": "2026-12-01T10:30:25.927Z",
+      "trigger": "manual-batch",
+      "symbol": "NIMBPO",
+      "status": "error",
+      "message": "NIMBPO fetch failed (attempt 1): No parseable fiscal periods found for NIMBPO",
+      "durationMs": 582
+    },
+    {
+      "id": "1796121025122-32x0x",
+      "timestamp": "2026-12-01T10:30:25.122Z",
+      "trigger": "manual-batch",
+      "symbol": "MCHL",
+      "status": "success",
+      "message": "Collected 1 period(s) for MCHL (Q4 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 665
+    },
+    {
+      "id": "1796121024234-auncy",
+      "timestamp": "2026-12-01T10:30:24.234Z",
+      "trigger": "manual-batch",
+      "symbol": "SHLB",
+      "status": "success",
+      "message": "Collected 1 period(s) for SHLB (Q4 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 575
+    },
+    {
+      "id": "1796121023437-cikqk",
+      "timestamp": "2026-12-01T10:30:23.437Z",
+      "trigger": "manual-batch",
+      "symbol": "HEIP",
+      "status": "error",
+      "message": "HEIP fetch failed (attempt 1): No parseable fiscal periods found for HEIP",
+      "durationMs": 685
+    },
+    {
+      "id": "1796121022529-pldm1",
+      "timestamp": "2026-12-01T10:30:22.529Z",
+      "trigger": "manual-batch",
+      "symbol": "BBC",
+      "status": "error",
+      "message": "BBC fetch failed (attempt 1): No parseable fiscal periods found for BBC",
+      "durationMs": 589
+    },
+    {
+      "id": "1796121021718-663hr",
+      "timestamp": "2026-12-01T10:30:21.718Z",
+      "trigger": "manual-batch",
+      "symbol": "SPHL",
+      "status": "success",
+      "message": "Collected 1 period(s) for SPHL (Q4 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 660
+    },
+    {
+      "id": "1796121020835-png4k",
+      "timestamp": "2026-12-01T10:30:20.835Z",
+      "trigger": "manual-batch",
+      "symbol": "GMLI",
+      "status": "error",
+      "message": "GMLI fetch failed (attempt 1): No parseable fiscal periods found for GMLI",
+      "durationMs": 760
+    },
+    {
+      "id": "1796121019852-8vdi6",
+      "timestamp": "2026-12-01T10:30:19.852Z",
+      "trigger": "manual-batch",
+      "symbol": "JOSHI",
+      "status": "success",
+      "message": "Collected 1 period(s) for JOSHI (Q4 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 565
+    },
+    {
+      "id": "1796121019066-5mgmd",
+      "timestamp": "2026-12-01T10:30:19.066Z",
+      "trigger": "manual-batch",
+      "symbol": "SADBLP",
+      "status": "error",
+      "message": "SADBLP fetch failed (attempt 1): No parseable fiscal periods found for SADBLP",
+      "durationMs": 586
+    },
+    {
+      "id": "1796121018258-nj7qv",
+      "timestamp": "2026-12-01T10:30:18.258Z",
+      "trigger": "manual-batch",
+      "symbol": "NMIC",
+      "status": "error",
+      "message": "NMIC fetch failed (attempt 1): No parseable fiscal periods found for NMIC",
+      "durationMs": 620
+    },
+    {
+      "id": "1796121017416-m3bh3",
+      "timestamp": "2026-12-01T10:30:17.416Z",
+      "trigger": "manual-batch",
+      "symbol": "BJHL",
+      "status": "success",
+      "message": "Collected 1 period(s) for BJHL (Q4 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 572
+    },
+    {
+      "id": "1796121016622-df3ko",
+      "timestamp": "2026-12-01T10:30:16.622Z",
+      "trigger": "manual-batch",
+      "symbol": "JBBLPO",
+      "status": "error",
+      "message": "JBBLPO fetch failed (attempt 1): No parseable fiscal periods found for JBBLPO",
+      "durationMs": 598
+    },
+    {
+      "id": "1796121015799-1fhme",
+      "timestamp": "2026-12-01T10:30:15.799Z",
+      "trigger": "manual-batch",
+      "symbol": "CZBILP",
+      "status": "error",
+      "message": "CZBILP fetch failed (attempt 1): No parseable fiscal periods found for CZBILP",
+      "durationMs": 608
+    },
+    {
+      "id": "1796121014968-slwo0",
+      "timestamp": "2026-12-01T10:30:14.968Z",
+      "trigger": "manual-batch",
+      "symbol": "STC",
+      "status": "success",
+      "message": "Collected 1 period(s) for STC (Q4 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 753
+    },
+    {
+      "id": "1796121013994-eovd9",
+      "timestamp": "2026-12-01T10:30:13.994Z",
+      "trigger": "manual-batch",
+      "symbol": "SAGAR",
+      "status": "error",
+      "message": "SAGAR fetch failed (attempt 1): No parseable fiscal periods found for SAGAR",
+      "durationMs": 564
+    },
+    {
+      "id": "1796121013208-h79zd",
+      "timestamp": "2026-12-01T10:30:13.208Z",
+      "trigger": "manual-batch",
+      "symbol": "SAIL",
+      "status": "error",
+      "message": "SAIL fetch failed (attempt 1): No parseable fiscal periods found for SAIL",
+      "durationMs": 562
+    },
+    {
+      "id": "1796121012424-w77hy",
+      "timestamp": "2026-12-01T10:30:12.424Z",
+      "trigger": "manual-batch",
+      "symbol": "NRIC",
+      "status": "success",
+      "message": "Collected 1 period(s) for NRIC (Q3 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 687
+    },
+    {
+      "id": "1796121011514-bipii",
+      "timestamp": "2026-12-01T10:30:11.514Z",
+      "trigger": "manual-batch",
+      "symbol": "TTL",
+      "status": "error",
+      "message": "TTL fetch failed (attempt 1): No parseable fiscal periods found for TTL",
+      "durationMs": 601
+    },
+    {
+      "id": "1796121010690-t3ied",
+      "timestamp": "2026-12-01T10:30:10.690Z",
+      "trigger": "manual-batch",
+      "symbol": "CREST",
+      "status": "error",
+      "message": "CREST fetch failed (attempt 1): No parseable fiscal periods found for CREST",
+      "durationMs": 589
+    },
+    {
+      "id": "1796121009878-1r8je",
+      "timestamp": "2026-12-01T10:30:09.878Z",
+      "trigger": "manual-batch",
+      "symbol": "FMDBLP",
+      "status": "error",
+      "message": "FMDBLP fetch failed (attempt 1): No parseable fiscal periods found for FMDBLP",
+      "durationMs": 578
+    },
+    {
+      "id": "1796121009078-sie99",
+      "timestamp": "2026-12-01T10:30:09.078Z",
+      "trigger": "manual-batch",
+      "symbol": "SOPL",
+      "status": "error",
+      "message": "SOPL fetch failed (attempt 1): No parseable fiscal periods found for SOPL",
+      "durationMs": 635
+    },
+    {
+      "id": "1796121008221-3xxc3",
+      "timestamp": "2026-12-01T10:30:08.221Z",
+      "trigger": "manual-batch",
+      "symbol": "ECL",
+      "status": "error",
+      "message": "ECL fetch failed (attempt 1): No parseable fiscal periods found for ECL",
+      "durationMs": 565
+    },
+    {
+      "id": "1796121007433-0z0w5",
+      "timestamp": "2026-12-01T10:30:07.433Z",
+      "trigger": "manual-batch",
+      "symbol": "SAPIL",
+      "status": "error",
+      "message": "SAPIL fetch failed (attempt 1): No parseable fiscal periods found for SAPIL",
+      "durationMs": 573
+    },
+    {
+      "id": "1796121006637-ck7gx",
+      "timestamp": "2026-12-01T10:30:06.637Z",
+      "trigger": "manual-batch",
+      "symbol": "HIDCLP",
+      "status": "error",
+      "message": "HIDCLP fetch failed (attempt 2): No parseable fiscal periods found for HIDCLP",
+      "durationMs": 670
+    },
+    {
+      "id": "1796121005745-kzund",
+      "timestamp": "2026-12-01T10:30:05.745Z",
+      "trigger": "manual-batch",
+      "symbol": "BENH",
+      "status": "error",
+      "message": "BENH fetch failed (attempt 1): No parseable fiscal periods found for BENH",
+      "durationMs": 651
+    },
+    {
+      "id": "1796121004870-dyqcq",
+      "timestamp": "2026-12-01T10:30:04.870Z",
+      "trigger": "manual-batch",
+      "symbol": "PCIL",
+      "status": "error",
+      "message": "PCIL fetch failed (attempt 1): No parseable fiscal periods found for PCIL",
+      "durationMs": 592
+    },
+    {
+      "id": "1796121004057-bag0u",
+      "timestamp": "2026-12-01T10:30:04.057Z",
+      "trigger": "manual-batch",
+      "symbol": "SYPNL",
+      "status": "error",
+      "message": "SYPNL fetch failed (attempt 1): No parseable fiscal periods found for SYPNL",
+      "durationMs": 797
+    },
+    {
+      "id": "1796121003037-ezvt1",
+      "timestamp": "2026-12-01T10:30:03.037Z",
+      "trigger": "manual-batch",
+      "symbol": "HRL",
+      "status": "success",
+      "message": "Collected 1 period(s) for HRL (Q3 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 927
+    },
+    {
+      "id": "1796121001887-kzy3c",
+      "timestamp": "2026-12-01T10:30:01.887Z",
+      "trigger": "manual-batch",
+      "symbol": "SHPC",
+      "status": "success",
+      "message": "Collected 1 period(s) for SHPC (Q4 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 1864
+    },
     {
       "id": "1796110355760-1bjp3",
       "timestamp": "2026-12-01T07:32:35.760Z",

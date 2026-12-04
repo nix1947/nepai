@@ -21,7 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import { useCompareList, useWatchlist } from '../../hooks/useWatchlist';
-import type { LiveStockDeepDive } from '../../types/liveMarket';
+import type { LiveStockDeepDive, OrderBookDepthSnapshot } from '../../types/liveMarket';
 import { formatCrore, formatInt, formatNum, formatPct } from '../../utils/format';
 import type { LiveThemeTokens } from './liveTheme';
 
@@ -54,6 +54,7 @@ export const LiveStockDeepDiveModal: React.FC<LiveStockDeepDiveModalProps> = ({
   onInspectInAnalyzer,
 }) => {
   const [data, setData] = useState<LiveStockDeepDive | null>(null);
+  const [depth, setDepth] = useState<OrderBookDepthSnapshot | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [budgetNpr, setBudgetNpr] = useState('100000');
@@ -70,6 +71,7 @@ export const LiveStockDeepDiveModal: React.FC<LiveStockDeepDiveModalProps> = ({
     let cancelled = false;
     setLoading(true);
     setError(null);
+    setDepth(null);
     fetch(`/api/live/stock/${encodeURIComponent(symbol)}`)
       .then(async (res) => {
         const body = await res.json();
@@ -91,6 +93,14 @@ export const LiveStockDeepDiveModal: React.FC<LiveStockDeepDiveModalProps> = ({
       .finally(() => {
         if (!cancelled) setLoading(false);
       });
+
+    fetch(`/api/live/depth/${encodeURIComponent(symbol)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!cancelled) setDepth(d as OrderBookDepthSnapshot | null);
+      })
+      .catch(() => null);
+
     return () => {
       cancelled = true;
     };
@@ -594,6 +604,46 @@ export const LiveStockDeepDiveModal: React.FC<LiveStockDeepDiveModalProps> = ({
                 </div>
               )}
             </div>
+
+            {/* Genuine Order-Book Depth & Imbalance (shown honestly when NEPSE depth exists) */}
+            {depth && (
+              <div className={`rounded-lg border p-3 space-y-2 text-xs ${theme.subSurface}`}>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className={`font-semibold ${theme.headingText}`}>
+                    Order-Book Imbalance &amp; Market Depth
+                  </span>
+                  {depth.available ? (
+                    <span className={`font-mono font-semibold ${depth.pressureLabel === 'Bid-Heavy' ? theme.positiveText : depth.pressureLabel === 'Ask-Heavy' ? theme.negativeText : theme.bodyText}`}>
+                      {depth.pressureLabel} ({depth.imbalancePct !== null ? `${depth.imbalancePct >= 0 ? '+' : ''}${depth.imbalancePct.toFixed(1)}%` : '—'}) · Buy {formatInt(depth.totalBuyQty)} / Sell {formatInt(depth.totalSellQty)}
+                    </span>
+                  ) : (
+                    <span className={`text-[11px] ${theme.mutedText}`}>{depth.reason}</span>
+                  )}
+                </div>
+                {depth.available && (
+                  <div className="grid grid-cols-2 gap-3 font-mono text-[11px] tabular-nums">
+                    <div>
+                      <div className={`text-[10px] font-sans mb-1 ${theme.positiveText}`}>Top Bids</div>
+                      {depth.bids.slice(0, 5).map((b, i) => (
+                        <div key={i} className="flex justify-between">
+                          <span>Rs {formatNum(b.price, 1)}</span>
+                          <span>{formatInt(b.quantity)} ({b.orders})</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div>
+                      <div className={`text-[10px] font-sans mb-1 ${theme.negativeText}`}>Top Asks</div>
+                      {depth.asks.slice(0, 5).map((a, i) => (
+                        <div key={i} className="flex justify-between">
+                          <span>Rs {formatNum(a.price, 1)}</span>
+                          <span>{formatInt(a.quantity)} ({a.orders})</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Historical Baseline Comparison 1D vs 5D vs 20D */}
             <div className="space-y-2">

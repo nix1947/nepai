@@ -24,7 +24,7 @@ import type {
   QuarterCode,
   QuarterlyStatementRecord,
   SectorGroup,
-  ShareSansarCompanyFeedArchiveSnapshot,
+  ShareSansarCompanyFeedSnapshot,
 } from '../../src/types/fundamental.ts';
 import type { StockResearchResponse } from '../../src/types/market.ts';
 import { getSavedFinancials } from '../financialScraper.ts';
@@ -409,7 +409,7 @@ function buildEightPillarsForFy(params: {
   benchmarkFdRatePct: number;
   ltp: number | null;
   marginOfSafetyPct: number | null;
-  companyFeedSnapshot?: ShareSansarCompanyFeedArchiveSnapshot | null;
+  companyFeedSnapshot?: ShareSansarCompanyFeedSnapshot | null;
   corporateActions?: CorporateActionRecord[];
 }): Record<AnnualReportPillarId, AnnualReportPillarAssessment> {
   const {

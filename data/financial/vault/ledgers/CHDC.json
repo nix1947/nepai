@@ -3,7 +3,7 @@
   "companyName": "CEDB Holdings Limited",
   "sector": "Investment",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-04T00:52:58.721Z",
+  "updatedAt": "2026-12-04T04:08:22.954Z",
   "records": [
     {
       "id": "CHDC:2083/84:Q1",
@@ -19,20 +19,19 @@
       "collectionDate": "2026-11-27T08:30:54.839Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/chdc",
-      "validationStatus": "Incomplete",
+      "validationStatus": "Verified",
       "validationNotes": [
         "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
-        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "incomplete"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": null,
+          "value": 51.13,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netProfit": {
           "value": 132208690,
@@ -81,9 +80,11 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": null,
+          "value": 281.46,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 2910989110,

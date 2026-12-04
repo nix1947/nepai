@@ -1,0 +1,155 @@
+{
+  "symbol": "BNT",
+  "updatedAt": "2026-11-27T15:25:22.464Z",
+  "verdict": "Insufficient Information – More Research Required",
+  "verdictRationale": "Data completeness is 75% and verified inputs do not yet support a high-confidence intrinsic range. Ingest the latest Annual Report PDF or run Gemini Live Research.",
+  "intrinsicValueBase": null,
+  "marginOfSafetyPct": null,
+  "intelligence": {
+    "symbol": "BNT",
+    "latestFiscalYear": "2083/84",
+    "generatedAt": "2026-11-27T15:25:22.459Z",
+    "modelUsed": "gemini-3.1-flash-lite",
+    "searchGrounded": false,
+    "majorSurprises": [],
+    "hiddenOpportunities": [
+      {
+        "id": "BNT:audit-opp-0",
+        "title": "Market Dominance",
+        "category": "hidden_opportunity",
+        "sentiment": "positive",
+        "severity": "medium",
+        "shortExplanation": "Continued reliance on established distribution networks.",
+        "whyInvestorsCare": "Potential fundamental catalyst identified in company filings and sector disclosures.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2081/82",
+        "sourceReport": "Filing Search",
+        "pageOrSection": "Historical market share data",
+        "supportingEvidence": "Historical market share data",
+        "financialImpact": "Can expand future revenue or asset utilization.",
+        "valuationImpact": "Upside optionality if execution materializes.",
+        "confidence": "low",
+        "dateIdentified": "2026-11-26",
+        "factType": "AI Interpretation"
+      }
+    ],
+    "criticalInformation": [],
+    "redFlags": [
+      {
+        "id": "BNT:thin-liquidity",
+        "title": "Thin Secondary Market Liquidity",
+        "flagType": "Internal Control / Disclosure Gap",
+        "riskLevel": "Low",
+        "shortExplanation": "Average daily turnover ranks in the Low liquidity tier (20D Avg Rs 29.9L).",
+        "supportingEvidence": "Derived from loaded NEPSE daily turnover history (2026-11-27).",
+        "financialImplications": "Increases execution slippage and entry/exit difficulty for larger positions.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "NEPSE Market Store",
+        "pageOrSection": "Daily Turnover Series",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "verificationDisclaimer": "Liquidity observation based strictly on exchange EOD turnover."
+      }
+    ],
+    "managementInsights": [
+      {
+        "id": "BNT:mgmt-execution",
+        "title": "Operating Execution & Capital Stewardship Overview",
+        "category": "management_insight",
+        "sentiment": "positive",
+        "severity": "medium",
+        "shortExplanation": "Bottlers Nepal (Terai) maintains a solid operational base with consistent revenue generation, though earnings are heavily seasonal and cost-sensitive.",
+        "whyInvestorsCare": "Management capital allocation discipline governs whether ROE compounds per share.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2081/82",
+        "sourceReport": "Filing Research",
+        "pageOrSection": "Management Discussion",
+        "supportingEvidence": "FY 2080/81 Audited Report confirms recovery trends vs prior year",
+        "financialImpact": "Governs cost efficiency and reinvestment returns.",
+        "valuationImpact": "Affects long-term compounding confidence.",
+        "confidence": "low",
+        "dateIdentified": "2026-11-26",
+        "factType": "AI Interpretation"
+      }
+    ],
+    "competitiveAdvantages": [],
+    "moatTrajectory": "Stable",
+    "yoyChanges": [
+      {
+        "id": "BNT:period-shift",
+        "title": "Financial Shift (Q1 FY 2081/82 → Q1 FY 2083/84)",
+        "category": "yoy_change",
+        "sentiment": "positive",
+        "severity": "medium",
+        "shortExplanation": "ROE 4.30% → 30.54%",
+        "whyInvestorsCare": "Tracks sequential & YoY momentum across profitability, capital return, and asset quality.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Multi-Period Ledger",
+        "supportingEvidence": "Compared Q1 FY 2083/84 vs Q1 FY 2081/82.",
+        "financialImpact": "Updates run-rate earnings base.",
+        "valuationImpact": "Refreshes intrinsic value multiples.",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "factType": "Reported Fact"
+      }
+    ],
+    "whatChangedMyMind": [
+      {
+        "id": "BNT:wcmm-baseline",
+        "topic": "Annual Report Footnotes Needed for Thesis Shift Check",
+        "previousBelief": "Quantitative ShareSansar ratios provide quarterly earnings and balance-sheet baselines.",
+        "newDiscovery": "Bottlers Nepal (Terai) maintains a strong market position with a high-margin business model, though it faces severe liquidity and valuation headwinds. The stock's extreme price volatility and low free-float liquidity pose significant risks that outweigh immediate dividend appeal. Investors are advised to maintain current positions while awaiting clearer recovery in consumption patterns and improved regulatory clarity.",
+        "whyItMatters": "Subsidiary profit/loss, contingent liabilities, related-party transactions, and auditor notes live in full Annual Report PDFs.",
+        "thesisImpact": "Mixed / Reassess",
+        "intrinsicValueImpact": "No valuation override applied pending full annual disclosure ingestion.",
+        "fiscalYear": "2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Knowledge Base Baseline",
+        "confidence": "medium",
+        "dateIdentified": "2026-11-27"
+      }
+    ],
+    "valuationImpacts": [
+      {
+        "findingId": "BNT:thin-liquidity",
+        "findingTitle": "Thin Secondary Market Liquidity",
+        "whatWasDiscovered": "Average daily turnover ranks in the Low liquidity tier (20D Avg Rs 29.9L).",
+        "whereFound": "NEPSE Market Store · Daily Turnover Series",
+        "whyImportant": "Increases execution slippage and entry/exit difficulty for larger positions.",
+        "sentiment": "negative",
+        "recurrence": "Recurring",
+        "potentialFinancialImpact": "Increases execution slippage and entry/exit difficulty for larger positions.",
+        "affectedDrivers": [
+          "Margins"
+        ],
+        "changesIntrinsicValue": false,
+        "affectsMarginOfSafety": true,
+        "monitorNext": "Inspect audited notes for Internal Control / Disclosure Gap before assuming intrinsic discount.",
+        "speculativeNote": "Liquidity observation based strictly on exchange EOD turnover."
+      }
+    ],
+    "whatMarketMightBeMissing": {
+      "mostOverlooked": "Thin Secondary Market Liquidity: Average daily turnover ranks in the Low liquidity tier (20D Avg Rs 29.9L).",
+      "biggestUpsideCatalyst": "Summer Season Sales Cycle",
+      "biggestHiddenRisk": "Average daily turnover ranks in the Low liquidity tier (20D Avg Rs 29.9L).",
+      "multibaggerPath": "Requires step-change in capital efficiency and verified revenue growth acceleration before qualifying as a compounder.",
+      "permanentImpairmentRisk": "Moderate/Contained based on currently disclosed capital and leverage ratios, pending full annual audit verification.",
+      "pricedInAssessment": "Insufficient verified data to assess what is priced in.",
+      "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
+    },
+    "verdict": "Insufficient Information – More Research Required",
+    "verdictRationale": "Data completeness is 75% and verified inputs do not yet support a high-confidence intrinsic range. Ingest the latest Annual Report PDF or run Gemini Live Research.",
+    "verdictAssumptions": [
+      "Discount Rate: 11.0% WACC / 12.0% Cost of Equity (Nepal FD baseline 6.5%).",
+      "Explicit 10-year growth starting at 10.0% tapering to 4.0% terminal.",
+      "Scenario bounds: Bear (-22% stress) vs Bull (+24% upside).",
+      "Cost of Equity (ke): 12.0% (Nepal benchmark FD/risk-free 6.5% + equity risk premium)."
+    ],
+    "verdictSources": [
+      "ShareSansar (Q1 FY 2083/84)"
+    ]
+  }
+}

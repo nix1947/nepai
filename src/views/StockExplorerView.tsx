@@ -857,6 +857,148 @@ export const StockExplorerView: React.FC<StockExplorerViewProps> = ({
         </section>
       )}
 
+      {/* Phase 4: Nepal Regulatory Intelligence & Exposure */}
+      {explorer && (explorer.regulatoryProfile || (explorer.regulatoryDocuments && explorer.regulatoryDocuments.length > 0)) && (
+        <section className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <div>
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                Nepal Regulatory Intelligence &amp; Policy Exposure (NRB · SEBON · NIA · CDSC)
+              </h3>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                {explorer.regulatoryProfile?.regulatorySummary || 'Official circulars and sector policy directives matched to this issuer.'}
+              </p>
+            </div>
+            {explorer.regulatoryProfile?.upcomingComplianceDeadline && (
+              <span className="text-[11px] font-mono font-medium text-amber-700 dark:text-amber-300 tabular-nums">
+                Compliance Deadline: {explorer.regulatoryProfile.upcomingComplianceDeadline}
+              </span>
+            )}
+          </div>
+
+          {explorer.regulatoryProfile && (
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+              <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">Reg Risk Score</div>
+                <div
+                  className={`mt-0.5 text-base font-mono font-bold tabular-nums ${
+                    explorer.regulatoryProfile.regulatoryFundamentalRiskScore >= 60
+                      ? 'text-rose-600 dark:text-rose-400'
+                      : explorer.regulatoryProfile.regulatoryFundamentalRiskScore >= 35
+                        ? 'text-amber-600 dark:text-amber-400'
+                        : 'text-slate-700 dark:text-slate-200'
+                  }`}
+                >
+                  {explorer.regulatoryProfile.regulatoryFundamentalRiskScore.toFixed(0)} / 100
+                </div>
+              </div>
+              <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">Reg Opportunity</div>
+                <div
+                  className={`mt-0.5 text-base font-mono font-bold tabular-nums ${
+                    explorer.regulatoryProfile.regulatoryOpportunityScore >= 55
+                      ? 'text-emerald-600 dark:text-emerald-400'
+                      : 'text-slate-700 dark:text-slate-200'
+                  }`}
+                >
+                  {explorer.regulatoryProfile.regulatoryOpportunityScore.toFixed(0)} / 100
+                </div>
+              </div>
+              <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">Earnings Impact</div>
+                <div
+                  className={`mt-0.5 text-base font-mono font-bold tabular-nums ${
+                    explorer.regulatoryProfile.regulatoryEarningsImpactScore > 0
+                      ? 'text-emerald-600 dark:text-emerald-400'
+                      : explorer.regulatoryProfile.regulatoryEarningsImpactScore < 0
+                        ? 'text-rose-600 dark:text-rose-400'
+                        : 'text-slate-700 dark:text-slate-200'
+                  }`}
+                >
+                  {explorer.regulatoryProfile.regulatoryEarningsImpactScore >= 0 ? '+' : ''}
+                  {explorer.regulatoryProfile.regulatoryEarningsImpactScore.toFixed(0)}
+                </div>
+              </div>
+              <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">Compliance Risk</div>
+                <div className="mt-0.5 text-base font-mono font-bold tabular-nums text-slate-800 dark:text-slate-100">
+                  {explorer.regulatoryProfile.complianceRiskScore.toFixed(0)} / 100
+                </div>
+              </div>
+              <div className="border border-slate-100 dark:border-slate-800 rounded p-2.5">
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">Policy Support</div>
+                <div className="mt-0.5 text-base font-mono font-bold tabular-nums text-blue-600 dark:text-blue-400">
+                  {explorer.regulatoryProfile.sectorPolicySupportScore.toFixed(0)} / 100
+                </div>
+              </div>
+            </div>
+          )}
+
+          {explorer.regulatoryDocuments && explorer.regulatoryDocuments.length > 0 && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                    <th className="py-2 pr-3 font-medium">Agency</th>
+                    <th className="py-2 pr-3 font-medium">Date (AD / BS)</th>
+                    <th className="py-2 pr-3 font-medium">Category</th>
+                    <th className="py-2 pr-3 font-medium text-right">Risk / Opp</th>
+                    <th className="py-2 font-medium">Official Circular &amp; Analytical Summary</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  {explorer.regulatoryDocuments.slice(0, 6).map((doc) => {
+                    const href = safeExternalHref(doc.detailUrl);
+                    return (
+                      <tr key={doc.docId} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
+                        <td className="py-2 pr-3 font-mono font-semibold text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                          {doc.sourceId.toUpperCase()}
+                        </td>
+                        <td className="py-2 pr-3 font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums whitespace-nowrap">
+                          {doc.publishedDateAd || 'Unstated'}
+                          {doc.publishedDateBs ? ` · ${doc.publishedDateBs}` : ''}
+                        </td>
+                        <td className="py-2 pr-3 text-[11px] text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                          {doc.category}
+                        </td>
+                        <td className="py-2 pr-3 text-right font-mono tabular-nums whitespace-nowrap">
+                          <span className={doc.scores.riskScore >= 55 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-slate-600 dark:text-slate-300'}>
+                            R:{doc.scores.riskScore}
+                          </span>{' '}
+                          <span className="text-slate-400">/</span>{' '}
+                          <span className={doc.scores.opportunityScore >= 55 ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-600 dark:text-slate-300'}>
+                            O:{doc.scores.opportunityScore}
+                          </span>
+                        </td>
+                        <td className="py-2 text-slate-700 dark:text-slate-300 max-w-lg">
+                          <div className="font-medium truncate">
+                            {href ? (
+                              <a
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:text-blue-600 dark:hover:text-blue-400 hover:underline"
+                              >
+                                {doc.englishTitle || doc.title}
+                              </a>
+                            ) : (
+                              doc.englishTitle || doc.title
+                            )}
+                          </div>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                            {doc.executiveSummary}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Company Intelligence Archive (NepseAlpha + ShareSansar Deep Scrape) */}
       {explorer && (
         <section className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4 space-y-4">

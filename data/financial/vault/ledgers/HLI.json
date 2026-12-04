@@ -3,7 +3,7 @@
   "companyName": "Himalayan Life Insurance Limited",
   "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-12-04T00:52:58.758Z",
+  "updatedAt": "2026-12-04T04:08:23.006Z",
   "records": [
     {
       "id": "HLI:2083/84:Q1",
@@ -34,12 +34,14 @@
           "source": "ShareSansar"
         },
         "netProfit": {
-          "value": null,
+          "value": 99016120,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "revenue": {
-          "value": 97.74,
+          "value": 5036164710,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -56,9 +58,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 1.97,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 4.87,
@@ -83,9 +87,9 @@
         "bvps": {
           "value": 88.91,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 8129699060,
@@ -253,7 +257,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 97.74,
+          "value": 5036164710,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",

@@ -2561,6 +2561,9 @@ test('CompanyIntelService archives ShareSansar + NepseAlpha, distills intelligen
       dividends: [
         {
           fiscalYear: '2081/82',
+          bonusPct: 12,
+          cashPct: 0.63,
+          totalPct: 12.63,
           bonusSharePct: 12,
           cashDividendPct: 0.63,
           totalDividendPct: 12.63,

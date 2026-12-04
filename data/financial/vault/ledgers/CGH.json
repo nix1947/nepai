@@ -3,7 +3,7 @@
   "companyName": "Chandragiri Hills Limited",
   "sector": "Hotels & Tourism",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-04T00:52:58.720Z",
+  "updatedAt": "2026-12-04T04:08:22.953Z",
   "records": [
     {
       "id": "CGH:2083/84:Q1",
@@ -40,9 +40,11 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 194349970,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
           "value": null,
@@ -55,9 +57,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 14.57,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 1.64,
@@ -79,23 +83,25 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 107412.18,
-          "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
-        },
-        "netWorth": {
-          "value": 1730190592000,
+          "value": 107.41,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
           "source": "ShareSansar"
         },
-        "totalAssets": {
-          "value": null,
+        "netWorth": {
+          "value": 1730190592,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Corrected 1000x Key Ratios unit distortion against Balance Sheet Equity",
+          "period": "Q1 FY 2083/84"
+        },
+        "totalAssets": {
+          "value": 4140439170,
+          "unit": "NPR",
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "totalLiabilities": {
           "value": null,
@@ -103,9 +109,11 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": null,
+          "value": 119395040,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "retainedEarnings": {
           "value": null,
@@ -127,9 +135,11 @@
           "source": "ShareSansar"
         },
         "totalDebt": {
-          "value": null,
+          "value": 2266392430,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -151,9 +161,11 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": null,
+          "value": 1.31,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Total Debt / Net Worth",
+          "period": "Q1 FY 2083/84"
         },
         "operatingCashFlow": {
           "value": null,

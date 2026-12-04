@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { AlertCircle, Bot, Check, Copy, FileText, Send, Sparkles } from 'lucide-react';
 import type {
   LiveAiAnalystResponse,
@@ -12,18 +12,18 @@ interface LiveAiAnalystPanelProps {
   observedAt: string;
   theme: LiveThemeTokens;
   onOpenDeepDive: (symbol: string) => void;
+  externalPrompt?: { question: string; focusSymbol?: string; nonce: number } | null;
 }
 
 const QUICK_PROMPTS = [
-  'What is happening in NEPSE right now?',
-  'Which stocks are showing unusual early volume?',
-  'Which stocks are seeing rising turnover?',
-  'Is buying pressure strengthening or weakening?',
-  'Which sectors are leading the market?',
-  'Which stocks look like early breakouts?',
-  'Which stocks are showing selling pressure?',
-  'Which stocks show high volume with little price movement?',
-  'What changed in the last 5 minutes?',
+  'Which stocks currently have the strongest Confirmed setups and why do they qualify?',
+  'Which Early Warning setups are close to confirmation and what exact trigger is still needed?',
+  'What risks, invalidation levels, or NEPSE circuit/liquidity constraints apply to the top setups?',
+  'Which stocks are triggering Reversal or Exit Warnings right now?',
+  'How does my current paper exposure align with risk limits and market breadth?',
+  'Which sectors are rotating in with genuine relative volume?',
+  'Which stocks show Stealth Accumulation (high RVOL with flat price)?',
+  'What changed in the last 5 minutes across NEPSE?',
 ];
 
 export const LiveAiAnalystPanel: React.FC<LiveAiAnalystPanelProps> = ({
@@ -31,6 +31,7 @@ export const LiveAiAnalystPanel: React.FC<LiveAiAnalystPanelProps> = ({
   observedAt,
   theme,
   onOpenDeepDive,
+  externalPrompt,
 }) => {
   const [panelMode, setPanelMode] = useState<'qa' | 'report'>('qa');
   const [question, setQuestion] = useState(QUICK_PROMPTS[0]);
@@ -43,17 +44,18 @@ export const LiveAiAnalystPanel: React.FC<LiveAiAnalystPanelProps> = ({
   const [report, setReport] = useState<LiveDailyMarketReport | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const askAnalyst = async (qText?: string) => {
+  const askAnalyst = async (qText?: string, focusSymbol?: string) => {
     const prompt = (qText ?? question).trim();
     if (!prompt) return;
     if (qText) setQuestion(qText);
+    setPanelMode('qa');
     setLoading(true);
     setError(null);
     try {
       const res = await fetch('/api/live/ai-analyst', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: prompt }),
+        body: JSON.stringify({ question: prompt, focusSymbol }),
       });
       const body = await res.json();
       if (!res.ok) {
@@ -66,6 +68,12 @@ export const LiveAiAnalystPanel: React.FC<LiveAiAnalystPanelProps> = ({
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (externalPrompt && externalPrompt.question) {
+      void askAnalyst(externalPrompt.question, externalPrompt.focusSymbol);
+    }
+  }, [externalPrompt?.nonce]);
 
   const generateReport = async () => {
     setReportLoading(true);

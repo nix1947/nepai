@@ -3,7 +3,7 @@
   "companyName": "Citizen Life Insurance Company Limited",
   "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-12-04T00:52:58.725Z",
+  "updatedAt": "2026-12-04T04:08:22.959Z",
   "records": [
     {
       "id": "CLI:2083/84:Q1",
@@ -34,12 +34,14 @@
           "source": "ShareSansar"
         },
         "netProfit": {
-          "value": null,
+          "value": 100066000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "revenue": {
-          "value": 96.46,
+          "value": 2484061810,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -56,9 +58,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 4.03,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 6,
@@ -83,9 +87,9 @@
         "bvps": {
           "value": 133.5,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 6674918200,
@@ -253,7 +257,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 96.46,
+          "value": 2484061810,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",

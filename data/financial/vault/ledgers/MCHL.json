@@ -3,7 +3,7 @@
   "companyName": "Menchhiyam Hydropower  Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-04T00:52:58.793Z",
+  "updatedAt": "2026-12-04T04:08:23.038Z",
   "records": [
     {
       "id": "MCHL:2082/83:Q4",
@@ -19,11 +19,14 @@
       "collectionDate": "2026-12-01T10:30:25.120Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/mchl",
-      "validationStatus": "Verified",
+      "validationStatus": "Discrepancy",
       "validationNotes": [
+        "Balance sheet check mismatch: Assets (103.23 Cr) vs Liabilities + Equity (133.17 Cr).",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [],
+      "dataQualityFlags": [
+        "inconsistent"
+      ],
       "metrics": {
         "eps": {
           "value": -1.03,
@@ -40,9 +43,11 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 133051090,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
           "value": null,
@@ -50,14 +55,18 @@
           "provenance": "Unavailable"
         },
         "ebit": {
-          "value": null,
+          "value": 61301320.00000001,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit + Interest Expense (EBIT proxy)",
+          "period": "Q4 FY 2082/83"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": -4.2,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q4 FY 2082/83"
         },
         "roePct": {
           "value": 4.03,
@@ -74,34 +83,46 @@
           "source": "ShareSansar"
         },
         "roicPct": {
-          "value": null,
+          "value": 4.45,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
+          "period": "Q4 FY 2082/83"
         },
         "bvps": {
-          "value": null,
+          "value": -25.6,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "netWorth": {
-          "value": null,
+          "value": -138884780,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Paid-up Capital + Reserves + Retained Earnings",
+          "period": "Q4 FY 2082/83"
         },
         "totalAssets": {
-          "value": null,
+          "value": 1032311340,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "totalLiabilities": {
-          "value": null,
+          "value": 1470547620,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Long-Term Debt + Current Liabilities",
+          "period": "Q4 FY 2082/83"
         },
         "reserves": {
-          "value": null,
+          "value": -681468080,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "retainedEarnings": {
           "value": null,
@@ -123,9 +144,11 @@
           "period": "Q4 FY 2082/83"
         },
         "totalDebt": {
-          "value": null,
+          "value": 1171196120,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -181,9 +204,11 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": null,
+          "value": 66893880.00000001,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "reportedPe": {
           "value": -266.9,

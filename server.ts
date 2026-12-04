@@ -1,5 +1,8 @@
 import express from 'express';
+import http from 'http';
 import path from 'path';
+import { execFile } from 'child_process';
+import { promisify } from 'util';
 import { fileURLToPath } from 'url';
 import { dispatchGitHubWorkflow, getGitHubAccount, pushProjectToGitHub } from './server/githubSync.ts';
 import { isValidDateStr, MarketStore } from './server/marketStore.ts';
@@ -30,11 +33,13 @@ import {
   listSavedFinancials,
   scrapeBatchFinancials,
   scrapeCompanyFinancials,
+  scrapeHistoricalQuartersFromShareSansar,
 } from './server/financialScraper.ts';
 import { DailyScheduler, type DailyKbRunResult } from './server/scheduler.ts';
 import {
   buildSpreadsheetExport,
   FundamentalVault,
+  ingestShareSansarHistoricalBackfill,
   normalizeShareSansarSnapshot,
 } from './server/fundamental/fundamentalVault.ts';
 import {
@@ -64,6 +69,13 @@ import {
   RegulatoryKnowledgeBase,
 } from './server/fundamental/regulatoryKnowledgeBase.ts';
 import { CompanyIntelService } from './server/fundamental/companyIntelService.ts';
+import {
+  fetchLivePresentFutureIntel,
+  getCachedLivePolicyIntel,
+  getKnowledgeArchiveStatus,
+  scrapeAndArchiveShareSansar,
+} from './server/fundamental/knowledgeArchiveService.ts';
+import { runDailyCompanyIntelCrawl } from './server/fundamental/shareSansarCompanyFeed.ts';
 import { computeSectorRotation } from './server/fundamental/sectorRotationEngine.ts';
 import { computeSignalScorecard } from './server/fundamental/signalScorecardEngine.ts';
 import { buildStrategicOutlookHeatmap } from './server/fundamental/strategicOutlookEngine.ts';
@@ -96,6 +108,20 @@ import {
   generateLiveDailyMarketReport,
 } from './server/live/liveAiAnalyst.ts';
 import { buildLiveChartWorkbench } from './server/live/chartWorkbench.ts';
+import { KnowledgeBaseManager } from './server/valuation/knowledgeBase.ts';
+import { RegulatoryIntelligenceHub } from './server/valuation/regulatoryHub.ts';
+import {
+  buildValuationWorkspace,
+  getGemScreeningResponse,
+  ingestAndAnalyzeReport,
+  PostFyResearchMonitor,
+  runInitialCompanyResearch,
+} from './server/valuation/reportPipeline.ts';
+import type {
+  ReportDocumentType,
+  ReportSourceCategory,
+  ValuationAssumptionsConfig,
+} from './src/types/valuation.ts';
 import {
   FloorSheetStore,
   parseFloorSheetUploadPayload,
@@ -140,6 +166,12 @@ import type {
   Phase2SignalCategory,
   RadarCategoryTag,
 } from './src/types/phase2.ts';
+import { RegulatoryIntelligenceService } from './server/regulatory/regulatoryIntelligenceService.ts';
+import type {
+  RegulatorSourceId,
+  RegulatoryScreenerFilterKey,
+  RegulatoryScreenerSortKey,
+} from './src/types/regulatory.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -196,6 +228,7 @@ const VALID_SCANNERS = new Set<ScannerKind>([
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
+  const httpServer = http.createServer(app);
 
   app.use(express.json({ limit: '25mb' }));
 
@@ -204,12 +237,16 @@ async function startServer() {
   const fundamentalVault = new FundamentalVault(DATA_DIR);
   const fundamentalMonitor = new FundamentalMonitorService(store, fundamentalVault);
   const regulatoryKb = new RegulatoryKnowledgeBase(DATA_DIR);
+  const kbManager = new KnowledgeBaseManager(__dirname);
+  const regulatoryHub = new RegulatoryIntelligenceHub(kbManager);
+  const postFyMonitor = new PostFyResearchMonitor(kbManager);
   const companyIntel = new CompanyIntelService(DATA_DIR);
   const liveEngine = new LiveMarketEngine(store);
   const floorSheetStore = new FloorSheetStore(DATA_DIR);
   const floorSheetScraper = new FloorSheetScraper();
   const marketMemoryEngine = new MarketMemoryEngine(floorSheetStore);
   const phase2AlertsEngine = new Phase2AlertsEngine(floorSheetStore);
+  const regulatoryIntelligence = new RegulatoryIntelligenceService(__dirname);
   scheduler.setOnEodSavedHandler(() => {
     invalidateQuantFeedCache();
     liveEngine.refreshHistoricalBaselines();
@@ -968,6 +1005,7 @@ async function startServer() {
       }
       const equityOnly = req.query.equityOnly !== 'false';
       fundamentalMonitor.syncEntriesFromMarketAndVault(equityOnly);
+      const regData = regulatoryIntelligence.getCompanyProfile(symbol, store, fundamentalVault, regulatoryKb);
       const overview = buildExplorerOverview({
         store,
         vault: fundamentalVault,
@@ -977,6 +1015,8 @@ async function startServer() {
         equityOnly,
         monitorStatusMap: fundamentalMonitor.getStatusMap(),
         benchmarkFdRatePct: parseBenchmarkFdRate(),
+        regProfile: regData.profile,
+        regulatoryDocuments: regData.documents,
       });
       res.json(overview);
     } catch (err) {
@@ -1363,6 +1403,11 @@ async function startServer() {
 
       fundamentalMonitor.syncEntriesFromMarketAndVault(equityOnly);
       const statusMap = fundamentalMonitor.getStatusMap();
+      const regProfileMap = regulatoryIntelligence.getCompanyProfileMap(
+        store,
+        fundamentalVault,
+        regulatoryKb
+      );
       const evaluated = evaluateScreenerUniverse(store, fundamentalVault, {
         equityOnly,
         fiscalYear,
@@ -1371,6 +1416,7 @@ async function startServer() {
         benchmarkFdRatePct: parseBenchmarkFdRate(),
         annualWeightPct,
         kbMap: regulatoryKb.getAllCompanyEntries(),
+        regProfileMap,
       });
 
       const activeQ = getActiveNepalFiscalQuarter(
@@ -1552,13 +1598,74 @@ async function startServer() {
         );
       }
 
+      const regFilter =
+        typeof req.query.regFilter === 'string'
+          ? (req.query.regFilter.trim() as RegulatoryScreenerFilterKey)
+          : 'all';
+      if (regFilter && regFilter !== 'all') {
+        const regOverview =
+          regFilter === 'recent_30d' ||
+          regFilter === 'nrb_affected' ||
+          regFilter === 'nia_affected' ||
+          regFilter === 'sebon_affected' ||
+          regFilter === 'cdsc_affected'
+            ? regulatoryIntelligence.getOverview(store, fundamentalVault, regulatoryKb)
+            : null;
+        const regDocById = regOverview
+          ? new Map(regOverview.documents.map((d) => [d.docId, d]))
+          : null;
+        const cutoff30d = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10);
+
+        rows = rows.filter((r) => {
+          const rp = r.regulatoryProfile;
+          if (!rp) return false;
+          switch (regFilter) {
+            case 'high_reg_risk':
+              return rp.regulatoryFundamentalRiskScore >= 55;
+            case 'high_reg_opportunity':
+              return rp.regulatoryOpportunityScore >= 52;
+            case 'recent_30d':
+              return rp.linkedDocumentIds.some((id) => {
+                const doc = regDocById?.get(id);
+                return Boolean(doc?.publishedDateAd && doc.publishedDateAd >= cutoff30d);
+              });
+            case 'pending_changes':
+              return rp.pendingRegulatoryChangeCount > 0;
+            case 'compliance_deadline':
+              return Boolean(rp.upcomingComplianceDeadline);
+            case 'nrb_affected':
+              return rp.linkedDocumentIds.some((id) => regDocById?.get(id)?.sourceId === 'nrb');
+            case 'nia_affected':
+              return rp.linkedDocumentIds.some((id) => regDocById?.get(id)?.sourceId === 'nia');
+            case 'sebon_affected':
+              return rp.linkedDocumentIds.some((id) => regDocById?.get(id)?.sourceId === 'sebon');
+            case 'cdsc_affected':
+              return rp.linkedDocumentIds.some((id) => regDocById?.get(id)?.sourceId === 'cdsc');
+            case 'beneficiary':
+              return (
+                rp.regulatoryOpportunityScore >= 50 &&
+                rp.regulatoryEarningsImpactScore > 0
+              );
+            case 'risk_exposed':
+              return (
+                rp.regulatoryFundamentalRiskScore >= 50 &&
+                rp.regulatoryEarningsImpactScore < 0
+              );
+            case 'active_alerts':
+              return rp.activeRegulatoryAlertCount > 0;
+            default:
+              return true;
+          }
+        });
+      }
+
       const sortBy = typeof req.query.sortBy === 'string' ? req.query.sortBy : 'overallScore';
       rows = [...rows].sort((a, b) => {
         if (a.hasFundamentalData !== b.hasFundamentalData) {
           return a.hasFundamentalData ? -1 : 1;
         }
         const getVal = (r: ScreenedCompanyRow): number => {
-          switch (sortBy) {
+          switch (sortBy as string | RegulatoryScreenerSortKey) {
             case 'quality':
               return r.scores.fundamentalQualityScore;
             case 'value':
@@ -1595,6 +1702,16 @@ async function startServer() {
               return r.hasFundamentalData ? r.comingQuarterOutlook.score : -999;
             case 'blowDown':
               return r.hasFundamentalData ? -r.comingQuarterOutlook.score : -999;
+            case 'regRiskDesc':
+              return r.regulatoryProfile?.regulatoryFundamentalRiskScore ?? -1;
+            case 'regOpportunityDesc':
+              return r.regulatoryProfile?.regulatoryOpportunityScore ?? -1;
+            case 'regEarningsImpactDesc':
+              return r.regulatoryProfile?.regulatoryEarningsImpactScore ?? -999;
+            case 'regComplianceRiskDesc':
+              return r.regulatoryProfile?.complianceRiskScore ?? -1;
+            case 'regPolicySupportDesc':
+              return r.regulatoryProfile?.sectorPolicySupportScore ?? -1;
             default:
               return r.scores.overallScore;
           }
@@ -1662,6 +1779,11 @@ async function startServer() {
         ? Math.max(0, Math.min(100, Math.round(annualWeightRaw)))
         : 70;
 
+      const regProfileMap = regulatoryIntelligence.getCompanyProfileMap(
+        store,
+        fundamentalVault,
+        regulatoryKb
+      );
       const evaluated = evaluateScreenerUniverse(store, fundamentalVault, {
         equityOnly,
         fiscalYear,
@@ -1670,6 +1792,7 @@ async function startServer() {
         benchmarkFdRatePct: parseBenchmarkFdRate(),
         annualWeightPct,
         kbMap: regulatoryKb.getAllCompanyEntries(),
+        regProfileMap,
       });
 
       const detail = evaluated.bySymbol.get(symbol);
@@ -2001,12 +2124,18 @@ async function startServer() {
         : 70;
 
       fundamentalMonitor.syncEntriesFromMarketAndVault(equityOnly);
+      const regProfileMap = regulatoryIntelligence.getCompanyProfileMap(
+        store,
+        fundamentalVault,
+        regulatoryKb
+      );
       res.json(
         computeMasterScreener(store, fundamentalVault, regulatoryKb, {
           equityOnly,
           benchmarkFdRatePct: parseBenchmarkFdRate(),
           annualWeightPct,
           monitorStatusMap: fundamentalMonitor.getStatusMap(),
+          regProfileMap,
         })
       );
     } catch (err) {
@@ -2100,6 +2229,452 @@ async function startServer() {
     } catch (err) {
       res.status(500).json({
         error: err instanceof Error ? err.message : `Annual report deep-dive failed for ${symbol}`,
+      });
+    }
+  });
+
+  // ---------------------------------------------------------------- Multi-Agency Regulatory Hub, FY Knowledge Base & Valuation Lab Routes
+  app.get('/api/valuation/screener', (_req, res) => {
+    try {
+      res.json(getGemScreeningResponse(store, fundamentalVault, kbManager, parseBenchmarkFdRate()));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load valuation gem screener',
+      });
+    }
+  });
+
+  app.get('/api/valuation/knowledge-base/index', (_req, res) => {
+    try {
+      let companies = kbManager.getCompanyRegistry();
+      if (companies.length === 0) {
+        kbManager.rebuildIndexes(store, fundamentalVault, {
+          seedTopN: 25,
+          benchmarkFdRatePct: parseBenchmarkFdRate(),
+        });
+        companies = kbManager.getCompanyRegistry();
+      }
+      res.json({
+        companies,
+        reports: kbManager.getReportRegistry(),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load financial knowledge base index',
+      });
+    }
+  });
+
+  app.post('/api/valuation/knowledge-base/rebuild', (req, res) => {
+    try {
+      const seedTopN =
+        req.body?.seedTopN !== undefined ? Math.max(0, Math.min(300, Number(req.body.seedTopN))) : 30;
+      const summary = kbManager.rebuildIndexes(store, fundamentalVault, {
+        seedTopN,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+      });
+      res.json({
+        ...summary,
+        companies: kbManager.getCompanyRegistry(),
+        reports: kbManager.getReportRegistry(),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to rebuild financial knowledge base indexes',
+      });
+    }
+  });
+
+  app.get('/api/valuation/regulatory/index', (_req, res) => {
+    try {
+      res.json({
+        generatedAt: new Date().toISOString(),
+        entries: regulatoryHub.getRegulatoryIndex(),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to read regulatory ratings index',
+      });
+    }
+  });
+
+  app.get('/api/valuation/regulatory/:symbol', (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      fundamentalVault.initIfNeeded();
+      const universe = evaluateScreenerUniverse(store, fundamentalVault, {
+        equityOnly: true,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+      });
+      const detail = universe.bySymbol.get(symbol);
+      if (!detail) {
+        res.status(404).json({ error: `No fundamental record found for ${symbol}` });
+        return;
+      }
+      const profile = regulatoryHub.getOrSeedSyncProfile(detail);
+      res.json(profile);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Failed to load regulatory profile for ${symbol}`,
+      });
+    }
+  });
+
+  app.post('/api/valuation/regulatory/fetch/:symbol', async (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      fundamentalVault.initIfNeeded();
+      const universe = evaluateScreenerUniverse(store, fundamentalVault, {
+        equityOnly: true,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+      });
+      const detail = universe.bySymbol.get(symbol);
+      if (!detail) {
+        res.status(404).json({ error: `No fundamental record found for ${symbol}` });
+        return;
+      }
+      const profile = await regulatoryHub.fetchCompanyRegulatoryProfile({
+        detail,
+        forceRefresh: Boolean(req.body?.forceRefresh),
+        useGemini: req.body?.useGemini !== false,
+      });
+      kbManager.rebuildIndexes(store, fundamentalVault, {
+        seedTopN: 0,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+      });
+      res.json(profile);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Failed to harvest regulatory data for ${symbol}`,
+      });
+    }
+  });
+
+  app.post('/api/valuation/regulatory/scan-sector', async (req, res) => {
+    try {
+      fundamentalVault.initIfNeeded();
+      const universe = evaluateScreenerUniverse(store, fundamentalVault, {
+        equityOnly: true,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+      });
+      const sectorFilter = typeof req.body?.sectorGroup === 'string' ? req.body.sectorGroup.trim() : '';
+      const limit = req.body?.limit !== undefined ? Math.max(1, Math.min(20, Number(req.body.limit))) : 6;
+      const requestedSymbols = Array.isArray(req.body?.symbols)
+        ? (req.body.symbols as unknown[]).map((s) => String(s || '').trim().toUpperCase()).filter(isValidSymbol)
+        : [];
+      const targets = requestedSymbols.length > 0
+        ? requestedSymbols
+            .map((sym) => universe.bySymbol.get(sym))
+            .filter((d): d is NonNullable<typeof d> => Boolean(d))
+            .slice(0, limit)
+        : Array.from(universe.bySymbol.values())
+            .filter((d) => !sectorFilter || sectorFilter === 'All' || d.summary.sectorGroup === sectorFilter)
+            .slice(0, limit);
+      const profiles = await regulatoryHub.batchHarvestCohort({
+        details: targets,
+        forceRefresh: Boolean(req.body?.forceRefresh),
+        useGemini: req.body?.useGemini !== false,
+      });
+      kbManager.rebuildIndexes(store, fundamentalVault, {
+        seedTopN: 0,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+      });
+      res.json({
+        scannedCount: profiles.length,
+        profiles,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Batch regulatory harvest failed',
+      });
+    }
+  });
+
+  app.get('/api/valuation/monitor', (_req, res) => {
+    try {
+      res.json(postFyMonitor.getStatus(store, fundamentalVault));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to inspect post-FY monitor status',
+      });
+    }
+  });
+
+  app.post('/api/valuation/monitor/run', async (req, res) => {
+    try {
+      const symbols = Array.isArray(req.body?.symbols)
+        ? (req.body.symbols as unknown[]).map((s) => String(s || '').trim().toUpperCase()).filter(isValidSymbol)
+        : undefined;
+      const result = await postFyMonitor.runCycle({
+        store,
+        vault: fundamentalVault,
+        symbols,
+        runGeminiForDue: Boolean(req.body?.runGeminiForDue),
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+      });
+      res.json(result);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Post-FY monitor cycle failed',
+      });
+    }
+  });
+
+  app.get('/api/valuation/workspace/:symbol', (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const workspace = buildValuationWorkspace({
+        symbol,
+        store,
+        vault: fundamentalVault,
+        kb: kbManager,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+      });
+      res.json(workspace);
+    } catch (err) {
+      res.status(404).json({
+        error: err instanceof Error ? err.message : `Failed to build valuation workspace for ${symbol}`,
+      });
+    }
+  });
+
+  app.post('/api/valuation/company/:symbol/calculate', (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const overrides = (req.body?.assumptions ?? req.body ?? {}) as Partial<ValuationAssumptionsConfig>;
+      const workspace = buildValuationWorkspace({
+        symbol,
+        store,
+        vault: fundamentalVault,
+        kb: kbManager,
+        assumptionsOverride: overrides,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+      });
+      res.json(workspace);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : `Failed to recalculate valuation for ${symbol}`,
+      });
+    }
+  });
+
+  app.get('/api/valuation/company/:symbol/file', (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    const relPath = typeof req.query.path === 'string' ? req.query.path.trim() : '';
+    if (!relPath) {
+      res.status(400).json({ error: 'Missing file path parameter' });
+      return;
+    }
+    try {
+      res.json(kbManager.readCompanyFile(symbol, relPath));
+    } catch (err) {
+      res.status(404).json({
+        error: err instanceof Error ? err.message : 'File not found or path denied',
+      });
+    }
+  });
+
+  app.post('/api/valuation/company/:symbol/research', async (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const workspace = await runInitialCompanyResearch({
+        symbol,
+        store,
+        vault: fundamentalVault,
+        kb: kbManager,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+      });
+      res.json(workspace);
+    } catch (err) {
+      res.status(502).json({
+        error: err instanceof Error ? err.message : `Gemini research failed for ${symbol}`,
+      });
+    }
+  });
+
+  app.post('/api/valuation/company/:symbol/analyze-report', async (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const body = req.body ?? {};
+      const documentType = String(body.documentType || 'Annual Report') as ReportDocumentType;
+      const sourceCategory = String(body.sourceCategory || 'Official Company Website') as ReportSourceCategory;
+      const fiscalYear = String(body.fiscalYear || getActiveNepalFiscalQuarter().fiscalYear);
+      const result = await ingestAndAnalyzeReport({
+        symbol,
+        fiscalYear,
+        documentType,
+        sourceCategory,
+        sourceUrl: typeof body.sourceUrl === 'string' ? body.sourceUrl : null,
+        publicationDate: typeof body.publicationDate === 'string' ? body.publicationDate : null,
+        agmDate: typeof body.agmDate === 'string' ? body.agmDate : null,
+        fileName: typeof body.fileName === 'string' ? body.fileName : null,
+        fileBase64Pdf: typeof body.fileBase64Pdf === 'string' ? body.fileBase64Pdf : null,
+        rawText: typeof body.rawText === 'string' ? body.rawText : null,
+        force: Boolean(body.force),
+        store,
+        vault: fundamentalVault,
+        kb: kbManager,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+      });
+      res.json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : `Report analysis failed for ${symbol}`,
+      });
+    }
+  });
+
+  const execFileAsync = promisify(execFile);
+
+  app.get('/api/valuation/automation/status', (_req, res) => {
+    try {
+      res.json(kbManager.getPipelineExecutionStatus());
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load automation pipeline status',
+      });
+    }
+  });
+
+  app.post('/api/valuation/automation/alerts/:alertId/acknowledge', (req, res) => {
+    const alertId = String(req.params.alertId || '').trim();
+    if (!alertId || alertId.length > 100 || !/^[A-Za-z0-9:._-]+$/.test(alertId)) {
+      res.status(400).json({ error: 'Invalid alert ID' });
+      return;
+    }
+    try {
+      res.json(kbManager.acknowledgeAlert(alertId));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to acknowledge alert',
+      });
+    }
+  });
+
+  app.put('/api/valuation/automation/notifications', (req, res) => {
+    try {
+      const body = req.body ?? {};
+      res.json(
+        kbManager.updateNotificationSettings({
+          notifyCriticalRisks:
+            typeof body.notifyCriticalRisks === 'boolean' ? body.notifyCriticalRisks : undefined,
+          notifyMajorDiscoveries:
+            typeof body.notifyMajorDiscoveries === 'boolean' ? body.notifyMajorDiscoveries : undefined,
+        })
+      );
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to update notification settings',
+      });
+    }
+  });
+
+  app.post('/api/valuation/automation/run-gather', async (req, res) => {
+    try {
+      const body = req.body ?? {};
+      const scopeRaw = String(body.scope || 'all');
+      const scope = ['all', 'company', 'new_only'].includes(scopeRaw) ? scopeRaw : 'all';
+      const symbolRaw = typeof body.symbol === 'string' ? body.symbol.trim().toUpperCase() : '';
+      if (symbolRaw && !isValidSymbol(symbolRaw)) {
+        res.status(400).json({ error: 'Invalid ticker symbol' });
+        return;
+      }
+      const scriptPath = path.resolve(__dirname, 'scripts', 'gather_financial_knowledge.py');
+      const args = [scriptPath, '--scope', scope];
+      if (symbolRaw) args.push('--symbol', symbolRaw);
+      if (body.fetchWeb) args.push('--fetch-web');
+      if (body.useGemini && (process.env.GEMINI_API_KEY || '').trim()) {
+        args.push('--use-gemini', '--gemini-limit', '5');
+      }
+      await execFileAsync('python3', args, {
+        cwd: __dirname,
+        timeout: 90_000,
+        env: {
+          ...process.env,
+          TZ: 'Asia/Kathmandu',
+          NEPSE_DATA: DATA_DIR,
+          NEPSE_FINANCIAL_DIR: kbManager.rootDir,
+        },
+      });
+      res.json(kbManager.getPipelineExecutionStatus());
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Weekly gathering run failed',
+      });
+    }
+  });
+
+  app.post('/api/valuation/automation/run-distill', async (req, res) => {
+    try {
+      const body = req.body ?? {};
+      const scopeRaw = String(body.scope || 'only_new');
+      const scope = ['all', 'company', 'only_new', 'full_historical'].includes(scopeRaw)
+        ? scopeRaw
+        : 'only_new';
+      const symbolRaw = typeof body.symbol === 'string' ? body.symbol.trim().toUpperCase() : '';
+      if (symbolRaw && !isValidSymbol(symbolRaw)) {
+        res.status(400).json({ error: 'Invalid ticker symbol' });
+        return;
+      }
+      const fyRaw = typeof body.fiscalYear === 'string' ? body.fiscalYear.trim() : '';
+      if (fyRaw && !/^[0-9]{4}\/[0-9]{2}$/.test(fyRaw)) {
+        res.status(400).json({ error: 'Invalid fiscalYear format (expected YYYY/YY)' });
+        return;
+      }
+      const scriptPath = path.resolve(__dirname, 'scripts', 'distill_financial_knowledge.py');
+      const args = [scriptPath, '--scope', scope];
+      if (symbolRaw) args.push('--symbol', symbolRaw);
+      if (fyRaw) args.push('--fy', fyRaw);
+      if (body.retryFailed !== false) args.push('--retry-failed');
+      if (body.useGemini && (process.env.GEMINI_API_KEY || '').trim()) {
+        args.push('--use-gemini');
+      }
+      await execFileAsync('python3', args, {
+        cwd: __dirname,
+        timeout: 120_000,
+        env: {
+          ...process.env,
+          TZ: 'Asia/Kathmandu',
+          NEPSE_DATA: DATA_DIR,
+          NEPSE_FINANCIAL_DIR: kbManager.rootDir,
+        },
+      });
+      kbManager.rebuildIndexes(store, fundamentalVault, {
+        seedTopN: 30,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+      });
+      res.json(kbManager.getPipelineExecutionStatus());
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Daily distillation run failed',
       });
     }
   });
@@ -2219,6 +2794,144 @@ async function startServer() {
       const status =
         /unsupported|invalid|provide|exceeds|private|localhost|http/i.test(message) ? 400 : 500;
       res.status(status).json({ error: message });
+    }
+  });
+
+  app.post('/api/annual-reports/backfill-quarters', async (req, res) => {
+    const symbol = String(req.body?.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Valid ticker symbol required' });
+      return;
+    }
+    const maxNewsArticles = Math.max(
+      1,
+      Math.min(25, Number.isFinite(Number(req.body?.maxNewsArticles)) ? Number(req.body.maxNewsArticles) : 10)
+    );
+    try {
+      const backfill = await scrapeHistoricalQuartersFromShareSansar(DATA_DIR, symbol, {
+        maxNewsArticles,
+      });
+      const ingestRes = ingestShareSansarHistoricalBackfill(fundamentalVault, backfill);
+      res.json({
+        symbol,
+        upsertedPeriods: ingestRes.upsertedPeriods,
+        fiscalYearsInLedger: ingestRes.fiscalYearsInLedger,
+        newsTablesParsed: backfill.newsTablesParsed,
+        announcementNoticesParsed: backfill.announcementNotices.length,
+        recordsInLedger: ingestRes.recordsInLedger,
+        errors: backfill.errors,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Historical quarter backfill failed for ${symbol}`,
+      });
+    }
+  });
+
+  // ---------------------------------------------------------------- Knowledge Archive & Live Policy Intel Routes
+  app.get('/api/knowledge-archive/status', (req, res) => {
+    const symRaw = typeof req.query.symbol === 'string' ? req.query.symbol.trim().toUpperCase() : '';
+    if (symRaw && !isValidSymbol(symRaw)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      res.json(getKnowledgeArchiveStatus(DATA_DIR, symRaw || undefined));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load knowledge archive status',
+      });
+    }
+  });
+
+  app.get('/api/knowledge-archive/live-intel', (req, res) => {
+    const symRaw = typeof req.query.symbol === 'string' ? req.query.symbol.trim().toUpperCase() : '';
+    if (symRaw && !isValidSymbol(symRaw)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      res.json(getCachedLivePolicyIntel(DATA_DIR, symRaw || undefined));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load live policy intel cache',
+      });
+    }
+  });
+
+  app.post('/api/knowledge-archive/live-intel', async (req, res) => {
+    const symRaw = typeof req.body?.symbol === 'string' ? req.body.symbol.trim().toUpperCase() : '';
+    if (symRaw && !isValidSymbol(symRaw)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const out = await fetchLivePresentFutureIntel(store, fundamentalVault, DATA_DIR, {
+        symbol: symRaw || undefined,
+        force: Boolean(req.body?.force),
+      });
+      res.json(out);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to fetch live present/future policy intel',
+      });
+    }
+  });
+
+  app.post('/api/knowledge-archive/scrape-sharesansar', async (req, res) => {
+    const symbol = String(req.body?.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Valid ticker symbol required' });
+      return;
+    }
+    try {
+      const out = await scrapeAndArchiveShareSansar(store, fundamentalVault, regulatoryKb, {
+        symbol,
+        downloadPdfs: req.body?.downloadPdfs !== false,
+        distillWithAi: req.body?.distillWithAi !== false,
+        backfillQuarters: req.body?.backfillQuarters !== false,
+        maxPdfs: Number.isFinite(Number(req.body?.maxPdfs)) ? Number(req.body.maxPdfs) : 4,
+        dataDir: DATA_DIR,
+      });
+      res.json(out);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Failed to archive ShareSansar data for ${symbol}`,
+      });
+    }
+  });
+
+  app.post('/api/knowledge-archive/scrape-company-news', async (req, res) => {
+    const symRaw = typeof req.body?.symbol === 'string' ? req.body.symbol.trim().toUpperCase() : '';
+    if (symRaw && !isValidSymbol(symRaw)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    const symbolsList = Array.isArray(req.body?.symbols)
+      ? req.body.symbols
+          .map((s: unknown) => String(s || '').trim().toUpperCase())
+          .filter(isValidSymbol)
+      : undefined;
+    try {
+      const out = await runDailyCompanyIntelCrawl(store, fundamentalVault, regulatoryKb, {
+        symbol: symRaw || undefined,
+        symbols: symbolsList && symbolsList.length > 0 ? symbolsList : undefined,
+        batchSize: Number.isFinite(Number(req.body?.batchSize)) ? Number(req.body.batchSize) : undefined,
+        distillWithAi: req.body?.distillWithAi !== false,
+        fetchArticles: req.body?.fetchArticles !== false,
+        maxArticlesToFetch: Number.isFinite(Number(req.body?.maxArticlesToFetch))
+          ? Number(req.body.maxArticlesToFetch)
+          : undefined,
+        includeNepseAlpha: req.body?.includeNepseAlpha !== false,
+        nepseAlphaHtml: typeof req.body?.nepseAlphaHtml === 'string' ? req.body.nepseAlphaHtml : undefined,
+        force: Boolean(req.body?.force),
+        dataDir: DATA_DIR,
+      });
+      res.json(out);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to crawl ShareSansar & NepseAlpha company feed',
+      });
     }
   });
 
@@ -3205,6 +3918,8 @@ async function startServer() {
   app.post('/api/live/ai-analyst', async (req, res) => {
     try {
       const question = typeof req.body?.question === 'string' ? req.body.question.trim() : '';
+      const focusSymbol =
+        typeof req.body?.focusSymbol === 'string' ? req.body.focusSymbol.trim().toUpperCase() : undefined;
       if (!question) {
         res.status(400).json({ error: 'Provide a market analysis question' });
         return;
@@ -3214,7 +3929,14 @@ async function startServer() {
         res.status(503).json({ error: 'No live market snapshot loaded yet to analyze' });
         return;
       }
-      const reply = await askLiveAiMarketAnalyst(snapshot, question);
+      const setupsResp = liveEngine.getTradeSetups();
+      const paperState = liveEngine.getPaperTradingState();
+      const reply = await askLiveAiMarketAnalyst(snapshot, question, {
+        setups: setupsResp.setups,
+        setupAccuracy: setupsResp.setupAccuracy,
+        paperState,
+        focusSymbol,
+      });
       res.json(reply);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'AI Market Analyst failed';
@@ -3235,7 +3957,13 @@ async function startServer() {
         res.status(503).json({ error: 'No live market snapshot loaded yet for daily report' });
         return;
       }
-      const report = await generateLiveDailyMarketReport(snapshot);
+      const setupsResp = liveEngine.getTradeSetups();
+      const paperState = liveEngine.getPaperTradingState();
+      const report = await generateLiveDailyMarketReport(snapshot, {
+        setups: setupsResp.setups,
+        setupAccuracy: setupsResp.setupAccuracy,
+        paperState,
+      });
       res.json(report);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'AI Daily Market Report failed';
@@ -3246,6 +3974,177 @@ async function startServer() {
             ? 429
             : 500;
       res.status(status).json({ error: msg });
+    }
+  });
+
+  app.get('/api/live/setups', async (_req, res) => {
+    try {
+      if (!liveEngine.getCachedSnapshot()) {
+        await liveEngine.getSnapshot(false).catch(() => null);
+      }
+      res.json(liveEngine.getTradeSetups());
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to evaluate live trade setups',
+      });
+    }
+  });
+
+  app.get('/api/live/depth/:symbol', async (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const depth = await liveEngine.getStockOrderBookDepth(symbol);
+      res.json(depth);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Failed to inspect market depth for ${symbol}`,
+      });
+    }
+  });
+
+  app.post('/api/live/backtest', (req, res) => {
+    try {
+      const mode = req.body?.mode === 'compare' ? 'compare' : 'single';
+      if (mode === 'compare') {
+        res.json(liveEngine.compareStrategies(req.body || {}));
+        return;
+      }
+      res.json(liveEngine.runStrategyBacktest(req.body || {}));
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Historical strategy backtest failed',
+      });
+    }
+  });
+
+  app.get('/api/live/paper', (_req, res) => {
+    try {
+      res.json(liveEngine.getPaperTradingState());
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load paper trading portfolio',
+      });
+    }
+  });
+
+  app.post('/api/live/paper/config', (req, res) => {
+    try {
+      const liveStocks = liveEngine.getCachedSnapshot()?.stocks ?? [];
+      const state = liveEngine.paperStore.updateConfig(req.body || {}, liveStocks);
+      res.json(state);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Invalid paper trading risk config',
+      });
+    }
+  });
+
+  app.post('/api/live/paper/size', (req, res) => {
+    const symbol = String(req.body?.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const result = liveEngine.computePositionSize({
+        symbol,
+        entryPrice: req.body?.entryPrice !== undefined ? Number(req.body.entryPrice) : undefined,
+        stopLoss: req.body?.stopLoss !== undefined ? Number(req.body.stopLoss) : undefined,
+        targetPrice: req.body?.targetPrice !== undefined ? Number(req.body.targetPrice) : undefined,
+        customBudgetNpr:
+          req.body?.customBudgetNpr !== undefined ? Number(req.body.customBudgetNpr) : undefined,
+      });
+      res.json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to calculate position size',
+      });
+    }
+  });
+
+  app.post('/api/live/paper/buy', (req, res) => {
+    const symbol = String(req.body?.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const snap = liveEngine.getCachedSnapshot();
+      const result = liveEngine.paperStore.executeBuy(
+        {
+          symbol,
+          companyName: typeof req.body?.companyName === 'string' ? req.body.companyName : undefined,
+          sector: typeof req.body?.sector === 'string' ? req.body.sector : undefined,
+          shares: Number(req.body?.shares),
+          entryPrice: Number(req.body?.entryPrice),
+          stopLoss: Number(req.body?.stopLoss),
+          invalidationLevel:
+            req.body?.invalidationLevel !== undefined
+              ? Number(req.body.invalidationLevel)
+              : undefined,
+          targets: Array.isArray(req.body?.targets)
+            ? req.body.targets.map((n: unknown) => Number(n))
+            : undefined,
+          setupType: req.body?.setupType,
+          confirmationTier: req.body?.confirmationTier,
+          notes: typeof req.body?.notes === 'string' ? req.body.notes : undefined,
+          tags: Array.isArray(req.body?.tags) ? req.body.tags.map(String) : undefined,
+          tradingDate: snap?.summary.tradingDate,
+        },
+        snap?.stocks ?? []
+      );
+      res.json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to execute paper order',
+      });
+    }
+  });
+
+  app.post('/api/live/paper/close/:id', (req, res) => {
+    try {
+      const snap = liveEngine.getCachedSnapshot();
+      const result = liveEngine.paperStore.closePosition(
+        String(req.params.id || ''),
+        {
+          exitPrice: req.body?.exitPrice !== undefined ? Number(req.body.exitPrice) : undefined,
+          exitReason: req.body?.exitReason,
+          lessonNotes:
+            typeof req.body?.lessonNotes === 'string' ? req.body.lessonNotes : undefined,
+          tags: Array.isArray(req.body?.tags) ? req.body.tags.map(String) : undefined,
+        },
+        snap?.stocks ?? []
+      );
+      res.json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to close paper position',
+      });
+    }
+  });
+
+  app.patch('/api/live/paper/journal/:id', (req, res) => {
+    try {
+      const snap = liveEngine.getCachedSnapshot();
+      const state = liveEngine.paperStore.updateJournal(
+        String(req.params.id || ''),
+        {
+          notes: typeof req.body?.notes === 'string' ? req.body.notes : undefined,
+          lessonNotes:
+            typeof req.body?.lessonNotes === 'string' ? req.body.lessonNotes : undefined,
+          tags: Array.isArray(req.body?.tags) ? req.body.tags.map(String) : undefined,
+        },
+        snap?.stocks ?? []
+      );
+      res.json(state);
+    } catch (err) {
+      res.status(404).json({
+        error: err instanceof Error ? err.message : 'Trade journal entry not found',
+      });
     }
   });
 
@@ -3426,11 +4325,17 @@ async function startServer() {
         return;
       }
       const signalFilter = typeof req.query.signal === 'string' ? req.query.signal.trim().toUpperCase() : '';
+      const regProfileMap = regulatoryIntelligence.getCompanyProfileMap(
+        store,
+        fundamentalVault,
+        regulatoryKb
+      );
       const intel = buildTradingIntelligence({
         floorSheetStore,
         marketStore: store,
         liveEngine,
         date: dateParam,
+        regProfileMap,
       });
       if (signalFilter && ['BUY', 'SELL', 'HOLD', 'WATCHLIST'].includes(signalFilter)) {
         res.json({
@@ -3501,7 +4406,6 @@ async function startServer() {
       }
       const force = Boolean(req.body?.force);
 
-      // Sync Official EOD Today Price first (non-fatal if already present or closed)
       const eodEntry = await scheduler
         .pullOfficialNepseEod({ date: businessDate, force, trigger: 'manual' })
         .catch((e) => ({
@@ -3511,7 +4415,6 @@ async function startServer() {
           message: e instanceof Error ? e.message : 'Official EOD sync skipped',
         }));
 
-      // Sync Floor Sheet (Official NEPSE primary -> ShareSansar fallback)
       const fsRes = await floorSheetScraper.fetchFloorSheetWithFallback({ businessDate });
       if (fsRes.status === 'no_data') {
         res.status(200).json({
@@ -3980,11 +4883,208 @@ async function startServer() {
     }
   });
 
+  // ---------------------------------------------------------------- Phase 4: Nepal Regulatory Intelligence & Daily Archive Routes
+  app.get('/api/regulatory/overview', (_req, res) => {
+    try {
+      res.json(regulatoryIntelligence.getOverview(store, fundamentalVault, regulatoryKb));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build Phase 4 Regulatory Overview',
+      });
+    }
+  });
+
+  app.get('/api/regulatory/documents', (req, res) => {
+    try {
+      const minRiskRaw = typeof req.query.minRisk === 'string' && req.query.minRisk.trim() ? Number(req.query.minRisk) : undefined;
+      const minOppRaw = typeof req.query.minOpportunity === 'string' && req.query.minOpportunity.trim() ? Number(req.query.minOpportunity) : undefined;
+      const docs = regulatoryIntelligence.queryDocuments(
+        store,
+        fundamentalVault,
+        {
+          source: typeof req.query.source === 'string' ? req.query.source.trim() : undefined,
+          category: typeof req.query.category === 'string' ? req.query.category.trim() : undefined,
+          sectorGroup: typeof req.query.sectorGroup === 'string' ? req.query.sectorGroup.trim() : undefined,
+          symbol: typeof req.query.symbol === 'string' ? req.query.symbol.trim().toUpperCase() : undefined,
+          q: typeof req.query.q === 'string' ? req.query.q : undefined,
+          minRisk: Number.isFinite(minRiskRaw) ? minRiskRaw : undefined,
+          minOpportunity: Number.isFinite(minOppRaw) ? minOppRaw : undefined,
+          onlyAmended: req.query.onlyAmended === 'true',
+          dateFrom: typeof req.query.dateFrom === 'string' && isValidDateStr(req.query.dateFrom.trim()) ? req.query.dateFrom.trim() : undefined,
+          dateTo: typeof req.query.dateTo === 'string' && isValidDateStr(req.query.dateTo.trim()) ? req.query.dateTo.trim() : undefined,
+        },
+        regulatoryKb
+      );
+      res.json({ total: docs.length, documents: docs });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to query regulatory documents',
+      });
+    }
+  });
+
+  app.get('/api/regulatory/documents/:id', (req, res) => {
+    const docId = String(req.params.id || '').trim();
+    if (!/^[A-Za-z0-9_:-]{1,128}$/.test(docId)) {
+      res.status(400).json({ error: 'Invalid regulatory document ID' });
+      return;
+    }
+    try {
+      const doc = regulatoryIntelligence.getDocumentById(docId, store, fundamentalVault, regulatoryKb);
+      if (!doc) {
+        res.status(404).json({ error: `Regulatory document ${docId} not found` });
+        return;
+      }
+      res.json(doc);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to fetch regulatory document',
+      });
+    }
+  });
+
+  app.post('/api/regulatory/sync', async (req, res) => {
+    try {
+      const allowedSources = new Set<RegulatorSourceId>(['cdsc', 'nrb', 'nia', 'sebon']);
+      const requestedSources = Array.isArray(req.body?.sources)
+        ? (req.body.sources as unknown[])
+            .map((s) => String(s || '').trim().toLowerCase() as RegulatorSourceId)
+            .filter((s) => allowedSources.has(s))
+        : undefined;
+      const maxDocsRaw = req.body?.maxDocs !== undefined ? Number(req.body.maxDocs) : undefined;
+      const maxDocs = Number.isFinite(maxDocsRaw) ? maxDocsRaw : undefined;
+      const result = await regulatoryIntelligence.runLiveCollectionAndSync({
+        store,
+        vault: fundamentalVault,
+        kb: regulatoryKb,
+        sources: requestedSources && requestedSources.length > 0 ? requestedSources : undefined,
+        maxDocs,
+      });
+      res.json(result);
+    } catch (err) {
+      res.status(502).json({
+        error: err instanceof Error ? err.message : 'Failed to run live regulatory collection',
+      });
+    }
+  });
+
+  app.post('/api/regulatory/distill/:id', async (req, res) => {
+    const docId = String(req.params.id || '').trim();
+    if (!/^[A-Za-z0-9_:-]{1,128}$/.test(docId)) {
+      res.status(400).json({ error: 'Invalid regulatory document ID' });
+      return;
+    }
+    try {
+      const doc = await regulatoryIntelligence.distillDocumentAi(
+        docId,
+        store,
+        fundamentalVault,
+        regulatoryKb
+      );
+      if (!doc) {
+        res.status(404).json({ error: `Regulatory document ${docId} not found` });
+        return;
+      }
+      res.json(doc);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to distill regulatory document with AI',
+      });
+    }
+  });
+
+  app.get('/api/regulatory/opportunities', (_req, res) => {
+    try {
+      const overview = regulatoryIntelligence.getOverview(store, fundamentalVault, regulatoryKb);
+      res.json({
+        generatedAt: overview.generatedAt,
+        total: overview.opportunities.length,
+        opportunities: overview.opportunities,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to compute Event-to-Opportunity Finder',
+      });
+    }
+  });
+
+  app.get('/api/regulatory/event-history', (_req, res) => {
+    try {
+      const history = regulatoryIntelligence.getEventImpactHistory(store, fundamentalVault, regulatoryKb);
+      res.json({
+        generatedAt: new Date().toISOString(),
+        total: history.length,
+        eventImpacts: history,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to compute causal regulatory event impacts',
+      });
+    }
+  });
+
+  app.get('/api/regulatory/deadlines', (_req, res) => {
+    try {
+      const deadlines = regulatoryIntelligence.getDeadlines(store, fundamentalVault, regulatoryKb);
+      res.json({
+        generatedAt: new Date().toISOString(),
+        total: deadlines.length,
+        deadlines,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to fetch regulatory compliance deadlines',
+      });
+    }
+  });
+
+  app.get('/api/regulatory/daily-reports', (_req, res) => {
+    try {
+      res.json({
+        generatedAt: new Date().toISOString(),
+        dailyReports: regulatoryIntelligence.getDailyReports(30),
+        runHistory: regulatoryIntelligence.getRunHistory(30),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to read regulatory daily archive reports',
+      });
+    }
+  });
+
+  app.get('/api/regulatory/company/:symbol', (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const result = regulatoryIntelligence.getCompanyProfile(
+        symbol,
+        store,
+        fundamentalVault,
+        regulatoryKb
+      );
+      res.json({
+        symbol,
+        ...result,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Failed to load regulatory profile for ${symbol}`,
+      });
+    }
+  });
+
   // ---------------------------------------------------------------- Vite / Static Serving
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true, allowedHosts: true },
+      server: {
+        middlewareMode: true,
+        allowedHosts: true,
+        hmr: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -3996,7 +5096,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`NEPSE Turnover & Scanner Workbench running on http://localhost:${PORT}`);
   });
 }

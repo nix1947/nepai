@@ -1079,4 +1079,138 @@ export class NepseLiveClient {
       return fallback;
     }
   }
+
+  /**
+   * Fetches genuine Level-2 bid/ask order book depth from NEPSE when securityId
+   * is available and market depth is exposed by NEPSE. Never fabricates orders.
+   */
+  public async fetchOfficialMarketDepth(
+    symbol: string,
+    securityId: string | null | undefined
+  ): Promise<import('../../src/types/liveMarket.ts').OrderBookDepthSnapshot> {
+    const cleanSymbol = symbol.trim().toUpperCase();
+    const observedAt = new Date().toISOString();
+    const emptySnapshot = (reason: string): import('../../src/types/liveMarket.ts').OrderBookDepthSnapshot => ({
+      symbol: cleanSymbol,
+      securityId: securityId ? String(securityId) : null,
+      observedAt,
+      available: false,
+      source: 'Official NEPSE (/api/nots/nepse-data/marketdepth)',
+      reason,
+      totalBuyQty: 0,
+      totalSellQty: 0,
+      bidAskRatio: null,
+      imbalancePct: null,
+      pressureLabel: 'Unavailable',
+      bestBid: null,
+      bestAsk: null,
+      spreadNpr: null,
+      spreadPct: null,
+      bids: [],
+      asks: [],
+    });
+
+    if (!securityId || !/^\d+$/.test(String(securityId))) {
+      return emptySnapshot(
+        'Numeric NEPSE securityId is unavailable in the active snapshot (market closed or fallback feed active).'
+      );
+    }
+
+    try {
+      const raw = await this.fetchNepseJson<Record<string, unknown>>(
+        `/api/nots/nepse-data/marketdepth/${encodeURIComponent(String(securityId))}`
+      );
+      const depthContainer =
+        (raw?.marketDepth as Record<string, unknown> | undefined) ?? raw;
+      const buyListRaw = Array.isArray(depthContainer?.buyMarketDepthList)
+        ? depthContainer.buyMarketDepthList
+        : Array.isArray(raw?.buyDepth)
+          ? raw.buyDepth
+          : [];
+      const sellListRaw = Array.isArray(depthContainer?.sellMarketDepthList)
+        ? depthContainer.sellMarketDepthList
+        : Array.isArray(raw?.sellDepth)
+          ? raw.sellDepth
+          : [];
+
+      const parseLevels = (arr: unknown[]) =>
+        arr
+          .map((item) => {
+            const rec = item as Record<string, unknown>;
+            const price =
+              cleanNum(rec.orderBookOpenPrice) ??
+              cleanNum(rec.price) ??
+              cleanNum(rec.buyPrice) ??
+              cleanNum(rec.sellPrice) ??
+              0;
+            const quantity = Math.round(cleanNum(rec.quantity) ?? cleanNum(rec.qty) ?? 0);
+            const orders = Math.round(cleanNum(rec.orderCount) ?? cleanNum(rec.orders) ?? 0);
+            return { price, quantity, orders };
+          })
+          .filter((l) => l.price > 0 && l.quantity > 0);
+
+      const bids = parseLevels(buyListRaw).sort((a, b) => b.price - a.price).slice(0, 10);
+      const asks = parseLevels(sellListRaw).sort((a, b) => a.price - b.price).slice(0, 10);
+
+      const totalBuyQty =
+        Math.round(cleanNum(raw?.totalBuyQty) ?? 0) ||
+        bids.reduce((sum, l) => sum + l.quantity, 0);
+      const totalSellQty =
+        Math.round(cleanNum(raw?.totalSellQty) ?? 0) ||
+        asks.reduce((sum, l) => sum + l.quantity, 0);
+
+      if (bids.length === 0 && asks.length === 0 && totalBuyQty === 0 && totalSellQty === 0) {
+        return emptySnapshot(
+          'NEPSE market depth returned no active resting buy/sell orders (session closed or depth book empty).'
+        );
+      }
+
+      const bestBid = bids[0]?.price ?? null;
+      const bestAsk = asks[0]?.price ?? null;
+      const spreadNpr =
+        bestBid !== null && bestAsk !== null && bestAsk >= bestBid
+          ? round2(bestAsk - bestBid)
+          : null;
+      const mid = bestBid !== null && bestAsk !== null ? (bestBid + bestAsk) / 2 : null;
+      const spreadPct =
+        spreadNpr !== null && mid && mid > 0 ? round2((spreadNpr / mid) * 100) : null;
+      const totalDepth = totalBuyQty + totalSellQty;
+      const imbalancePct =
+        totalDepth > 0 ? round2(((totalBuyQty - totalSellQty) / totalDepth) * 100) : null;
+      const bidAskRatio =
+        totalSellQty > 0 ? round2(totalBuyQty / totalSellQty) : totalBuyQty > 0 ? 10 : null;
+      const pressureLabel: 'Bid-Heavy' | 'Balanced' | 'Ask-Heavy' | 'Unavailable' =
+        imbalancePct === null
+          ? 'Unavailable'
+          : imbalancePct >= 15
+            ? 'Bid-Heavy'
+            : imbalancePct <= -15
+              ? 'Ask-Heavy'
+              : 'Balanced';
+
+      return {
+        symbol: cleanSymbol,
+        securityId: String(securityId),
+        observedAt,
+        available: true,
+        source: 'Official NEPSE (/api/nots/nepse-data/marketdepth)',
+        reason: null,
+        totalBuyQty,
+        totalSellQty,
+        bidAskRatio,
+        imbalancePct,
+        pressureLabel,
+        bestBid,
+        bestAsk,
+        spreadNpr,
+        spreadPct,
+        bids,
+        asks,
+      };
+    } catch (err) {
+      return emptySnapshot(
+        `Official NEPSE market depth unavailable (${err instanceof Error ? err.message : 'endpoint error'}).`
+      );
+    }
+  }
 }

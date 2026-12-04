@@ -1,3 +1,8 @@
+import type {
+  CompanyRegulatoryProfileV4,
+  DistilledRegulatoryDocument,
+} from './regulatory';
+
 export type DataProvenance = 'Reported' | 'Calculated' | 'Estimate' | 'Unavailable';
 
 export type QuarterCode = 'Q1' | 'Q2' | 'Q3' | 'Q4' | 'Annual';
@@ -500,6 +505,7 @@ export interface ScreenedCompanyRow {
   reportWeighting: ReportWeightingInfo;
   recommendation: StockRecommendationExplanation;
   comingQuarterOutlook: ComingQuarterOutlook;
+  regulatoryProfile?: CompanyRegulatoryProfileV4 | null;
 }
 
 export type ReportWeightingBasis =
@@ -673,6 +679,8 @@ export interface ExplorerOverviewResponse {
   corporateActions: CorporateActionRecord[];
   lockInEvents: LockInEventRecord[];
   companyIntel?: CompanyIntelDetailResponse | null;
+  regulatoryProfile?: CompanyRegulatoryProfileV4 | null;
+  regulatoryDocuments?: DistilledRegulatoryDocument[];
 }
 
 export interface MonitorSymbolEntry {
@@ -801,26 +809,6 @@ export interface CompanyCreditRatingInfo {
   ratingAction: string | null;
   rationale: string | null;
   lastRatedDate: string | null;
-}
-
-export interface CreditRatingImpact {
-  rated: boolean;
-  agency: CompanyCreditRatingInfo['agency'];
-  ratingGrade: string | null;
-  outlook: RatingOutlook;
-  ratingTier:
-    | 'Prime Investment Grade'
-    | 'Upper Investment Grade'
-    | 'Investment Grade'
-    | 'Sub-Investment / Speculative'
-    | 'High Credit Distress Risk'
-    | 'Not Rated';
-  baseKePct: number;
-  keDeltaPct: number;
-  adjustedKePct: number;
-  convictionDelta: number;
-  healthScoreDelta: number;
-  explanation: string;
 }
 
 export interface CompanyKnowledgeBaseEntry {
@@ -980,6 +968,26 @@ export interface ValuationSensitivityCell {
   growthPct: number;
   fairValue: number | null;
   mosPct: number | null;
+}
+
+export interface CreditRatingImpact {
+  rated: boolean;
+  agency: 'ICRA' | 'CARE' | 'INFOMERICS' | null;
+  ratingGrade: string | null;
+  outlook: RatingOutlook;
+  ratingTier:
+    | 'Prime Investment Grade'
+    | 'Upper Investment Grade'
+    | 'Investment Grade'
+    | 'Sub-Investment / Speculative'
+    | 'High Credit Distress Risk'
+    | 'Not Rated';
+  baseKePct: number;
+  keDeltaPct: number;
+  adjustedKePct: number;
+  convictionDelta: number;
+  healthScoreDelta: number;
+  explanation: string;
 }
 
 export interface AnnualReportForensics {
@@ -1240,9 +1248,9 @@ export interface CompanyValuationDossierResponse {
   };
   forensics: AnnualReportForensics;
   swot: SwotAndFutureWorth;
-  creditRatingImpact: CreditRatingImpact;
   kbEntry: CompanyKnowledgeBaseEntry | null;
   peerBenchmark: SectorPeerBenchmark | null;
+  creditRatingImpact: CreditRatingImpact;
   aiDeepDive: AnnualReportAiDeepDive | null;
 }
 
@@ -1416,6 +1424,7 @@ export interface MasterScreenerRow {
     whyGem: string[];
   };
   comingQuarterOutlook: ComingQuarterOutlook;
+  regulatoryProfile?: CompanyRegulatoryProfileV4 | null;
   actionTags: string[];
 }
 
@@ -1473,7 +1482,14 @@ export interface AnnualReportAiFyDistillation {
   auditorAndGovernanceNotes: string[];
   dividendAndBonusDeclared: string[];
   citations: Array<{ title: string; uri: string }>;
-  archiveStatus?: string;
+  archiveStatus?:
+    | 'locked_reused'
+    | 'downloaded_and_locked'
+    | 'search_grounded_only'
+    | 'newly_archived'
+    | 'downloaded'
+    | 'uploaded'
+    | string;
   archiveLocked?: boolean;
   archivedFilePath?: string | null;
   discoveredWebsiteUrl?: string | null;
@@ -1663,7 +1679,7 @@ export interface AnnualReportIntelligenceResponse {
   comparison: FiscalYearComparisonMatrix | null;
   trendSeries: AnnualTrendPoint[];
   legacyDeepDive: AnnualReportAiDeepDive | null;
-  companyFeedSnapshot?: ShareSansarCompanyFeedArchiveSnapshot | null;
+  companyFeedSnapshot?: ShareSansarCompanyFeedSnapshot | null;
 }
 
 export interface AnnualReportUniverseCandidate {
@@ -1931,9 +1947,9 @@ export type NepseAlphaSourceMode =
   | 'jina_reader_markdown'
   | 'gemini_grounded'
   | 'hybrid'
-  | 'cloudflare_blocked'
   | 'live'
   | 'manual_html'
+  | 'cloudflare_blocked'
   | 'not_attempted';
 
 export interface NepseAlphaGeneralInfo {
@@ -1981,6 +1997,25 @@ export interface NepseAlphaQuarterlyPoint {
   netProfitTtmYoyPct: number | null;
   revenueTtmCr: number | null;
   revenueTtmYoyPct: number | null;
+}
+
+export interface NepseAlphaQuarterlyMetricSnapshot {
+  fiscalYear: string | null;
+  quarter: QuarterCode | null;
+  periodLabel: string | null;
+  eps: number | null;
+  bvps: number | null;
+  roePct: number | null;
+  roaPct: number | null;
+  pe: number | null;
+  pb: number | null;
+  netProfitCr: number | null;
+  revenueCr: number | null;
+  paidUpCapitalCr: number | null;
+  reservesCr: number | null;
+  nplPct: number | null;
+  carPct: number | null;
+  solvencyRatio: number | null;
 }
 
 export interface NepseAlphaAnnouncementItem {
@@ -2034,7 +2069,7 @@ export interface NepseAlphaIntelSnapshot {
   quarterlySignals: string[];
   valuationAndTechnicalNotes: string[];
   dividendAndCorporateNotes: string[];
-  extractedMetrics: Record<string, string | number | null> | null;
+  extractedMetrics: NepseAlphaQuarterlyMetricSnapshot | Record<string, string | number | null> | null;
   rawTextExcerpt: string | null;
   citations: Array<{ title: string; uri: string }>;
   warning: string | null;
@@ -2044,15 +2079,20 @@ export interface ShareSansarFeedArticle {
   id: string;
   category: 'news' | 'event' | 'announcement';
   title: string;
-  slug: string;
+  slug: string | null;
   url: string | null;
   publishedDate: string | null;
   bodyText: string | null;
   attachedFileUrls?: string[];
 }
 
-export interface ShareSansarDividendRecord {
+export type ShareSansarCompanyNewsItem = ShareSansarFeedArticle;
+
+export interface ShareSansarCompanyDividendItem {
   fiscalYear: string | null;
+  bonusPct: number | null;
+  cashPct: number | null;
+  totalPct: number | null;
   bonusSharePct: number | null;
   cashDividendPct: number | null;
   totalDividendPct: number | null;
@@ -2062,7 +2102,10 @@ export interface ShareSansarDividendRecord {
   bonusListingDate: string | null;
 }
 
-export interface ShareSansarAgmRecord {
+export type ShareSansarDividendRecord = ShareSansarCompanyDividendItem;
+
+export interface ShareSansarCompanyAgmItem {
+  agm: string;
   agmLabel: string;
   venueTime: string | null;
   bookCloseDate: string | null;
@@ -2070,25 +2113,54 @@ export interface ShareSansarAgmRecord {
   agenda: string | null;
 }
 
-export interface ShareSansarRightShareRecord {
+export type ShareSansarAgmRecord = ShareSansarCompanyAgmItem;
+
+export interface ShareSansarCompanyRightShareItem {
+  ratioValue: string;
+  ratioPct: number | null;
   ratio: string | null;
   totalUnits: number | null;
   issuePrice: number | null;
   openingDate: string | null;
   closingDate: string | null;
+  bookCloseDate: string | null;
   finalDate: string | null;
   listingDate: string | null;
+  issueManager: string | null;
+  announcementUrl: string | null;
 }
 
-export interface ShareSansarAuctionRecord {
+export type ShareSansarRightShareRecord = ShareSansarCompanyRightShareItem;
+
+export interface ShareSansarCompanyAuctionItem {
   shareType: string | null;
+  totalAuctionUnits: number | null;
   totalAuction: number | null;
   totalAllotted: number | null;
   openingDate: string | null;
   closingDate: string | null;
   bidOpeningDate: string | null;
-  cutOffPrice: string | null;
+  cutOffPrice: number | string | null;
   issueManager: string | null;
+  announcementUrl: string | null;
+}
+
+export type ShareSansarAuctionRecord = ShareSansarCompanyAuctionItem;
+
+export interface ShareSansarCompanyFeedDistillation {
+  symbol: string;
+  generatedAt: string;
+  model: string;
+  aiDistilled: boolean;
+  contentHash: string;
+  executiveDigest: string;
+  quarterlyTakeaways: string[];
+  tailwinds: string[];
+  riskFlags: string[];
+  upcomingCatalysts: string[];
+  regulatoryStanding: RegulatoryStanding;
+  ratingMention: string | null;
+  keyDisclosuresSummary: string;
 }
 
 export interface ShareSansarCompanyFeedSnapshot {
@@ -2125,6 +2197,8 @@ export interface ShareSansarCompanyFeedSnapshot {
     volume: number | null;
     turnover: number | null;
   }>;
+  nepseAlpha?: NepseAlphaIntelSnapshot | null;
+  distillation?: ShareSansarCompanyFeedDistillation | null;
 }
 
 export interface DistilledCompanyIntelligence {
@@ -2223,137 +2297,6 @@ export interface KnowledgeArchiveDocument {
   summarySnippet: string | null;
 }
 
-export interface ShareSansarCompanyNewsItem {
-  id: string;
-  category: 'news' | 'event' | 'announcement';
-  title: string;
-  slug: string | null;
-  url: string | null;
-  publishedDate: string;
-  bodyText: string | null;
-  attachedFileUrls?: string[];
-}
-
-export interface ShareSansarCompanyDividendItem {
-  fiscalYear: string | null;
-  bonusPct: number | null;
-  cashPct: number | null;
-  totalPct: number | null;
-  announcementDate: string | null;
-  bookCloseDate: string | null;
-  distributionDate: string | null;
-  bonusListingDate: string | null;
-}
-
-export interface ShareSansarCompanyAgmItem {
-  agm: string;
-  meetingDate: string | null;
-  bookCloseDate: string | null;
-  venueTime: string | null;
-  agenda: string | null;
-}
-
-export interface ShareSansarCompanyRightShareItem {
-  ratioValue: string;
-  ratioPct: number | null;
-  totalUnits: number | null;
-  issuePrice: number | null;
-  openingDate: string | null;
-  closingDate: string | null;
-  bookCloseDate: string | null;
-  listingDate: string | null;
-  issueManager: string | null;
-  announcementUrl: string | null;
-}
-
-export interface ShareSansarCompanyAuctionItem {
-  shareType: string;
-  totalAuctionUnits: number | null;
-  cutOffPrice: number | null;
-  openingDate: string | null;
-  closingDate: string | null;
-  issueManager: string | null;
-  announcementUrl: string | null;
-}
-
-export interface NepseAlphaQuarterlyMetricSnapshot {
-  fiscalYear: string | null;
-  quarter: QuarterCode | null;
-  periodLabel: string | null;
-  eps: number | null;
-  bvps: number | null;
-  roePct: number | null;
-  roaPct: number | null;
-  pe: number | null;
-  pb: number | null;
-  netProfitCr: number | null;
-  revenueCr: number | null;
-  paidUpCapitalCr: number | null;
-  reservesCr: number | null;
-  nplPct: number | null;
-  carPct: number | null;
-  solvencyRatio: number | null;
-}
-
-export interface NepseAlphaFeedSnapshot {
-  symbol: string;
-  searchUrl: string;
-  fetchedAt: string;
-  sourceMode: NepseAlphaSourceMode;
-  summary: string | null;
-  quarterlySignals: string[];
-  valuationAndTechnicalNotes: string[];
-  dividendAndCorporateNotes: string[];
-  extractedMetrics: NepseAlphaQuarterlyMetricSnapshot | null;
-  rawTextExcerpt: string | null;
-  citations: Array<{ title: string; uri: string }>;
-  warning: string | null;
-}
-
-export interface ShareSansarCompanyFeedDistillation {
-  symbol: string;
-  generatedAt: string;
-  model: string;
-  aiDistilled: boolean;
-  contentHash: string;
-  executiveDigest: string;
-  quarterlyTakeaways: string[];
-  tailwinds: string[];
-  riskFlags: string[];
-  upcomingCatalysts: string[];
-  regulatoryStanding: RegulatoryStanding;
-  ratingMention: string | null;
-  keyDisclosuresSummary: string;
-}
-
-export interface ShareSansarCompanyFeedArchiveSnapshot {
-  symbol: string;
-  companyId: string;
-  companyName: string;
-  sector: string;
-  sourceUrl: string;
-  lastScrapedAt: string;
-  counts: {
-    news: number;
-    events: number;
-    announcements: number;
-    dividends: number;
-    agms: number;
-    rightShares: number;
-    auctions: number;
-    archivedArticleBodies: number;
-  };
-  news: ShareSansarCompanyNewsItem[];
-  events: ShareSansarCompanyNewsItem[];
-  announcements: ShareSansarCompanyNewsItem[];
-  dividends: ShareSansarCompanyDividendItem[];
-  agms: ShareSansarCompanyAgmItem[];
-  rightShares: ShareSansarCompanyRightShareItem[];
-  auctions: ShareSansarCompanyAuctionItem[];
-  nepseAlpha: NepseAlphaFeedSnapshot | null;
-  distillation: ShareSansarCompanyFeedDistillation | null;
-}
-
 export interface CompanyFeedArchiveSummary {
   symbol: string;
   companyName: string;
@@ -2371,6 +2314,19 @@ export interface CompanyFeedArchiveSummary {
   modelUsed: string | null;
   nepseAlphaStatus: NepseAlphaSourceMode;
   nepseAlphaUpdatedAt: string | null;
+}
+
+export interface KnowledgeArchiveStatusResponse {
+  archiveRootDir: string;
+  totalDocuments: number;
+  immutableAnnualReports: number;
+  rawHtmlSnapshots: number;
+  pastNewsItems: number;
+  distilledDocuments: number;
+  totalBytes: number;
+  symbolCount: number;
+  documents: KnowledgeArchiveDocument[];
+  companyNewsFeeds: CompanyFeedArchiveSummary[];
 }
 
 export interface CompanyNewsCrawlSymbolResult {
@@ -2414,39 +2370,6 @@ export interface CompanyNewsCrawlResponse {
   errors: string[];
 }
 
-export interface KnowledgeArchiveStatusResponse {
-  archiveRootDir: string;
-  totalDocuments: number;
-  immutableAnnualReports: number;
-  rawHtmlSnapshots: number;
-  pastNewsItems: number;
-  distilledDocuments: number;
-  totalBytes: number;
-  symbolCount: number;
-  documents: KnowledgeArchiveDocument[];
-  companyNewsFeeds: CompanyFeedArchiveSummary[];
-}
-
-export interface ShareSansarArchiveScrapeResponse {
-  symbol: string;
-  companyName: string;
-  scrapedAt: string;
-  companyPageSaved: boolean;
-  rawHtmlPath: string | null;
-  rawTextPath: string | null;
-  discoveredPdfCount: number;
-  newlyDownloadedCount: number;
-  skippedImmutableCount: number;
-  distilledCount: number;
-  backfilledPeriodsCount: number;
-  quartersBackfilled: string[];
-  companyNewsItemsCount: number;
-  companyNewsNewItems: number;
-  nepseAlphaStatus: NepseAlphaSourceMode;
-  errors: string[];
-  documents: KnowledgeArchiveDocument[];
-}
-
 export interface LivePolicyIntelItem {
   id: string;
   category:
@@ -2474,6 +2397,26 @@ export interface LivePolicyIntelResponse {
   warning: string | null;
 }
 
+export interface ShareSansarArchiveScrapeResponse {
+  symbol: string;
+  companyName: string;
+  scrapedAt: string;
+  companyPageSaved: boolean;
+  rawHtmlPath: string | null;
+  rawTextPath: string | null;
+  discoveredPdfCount: number;
+  newlyDownloadedCount: number;
+  skippedImmutableCount: number;
+  distilledCount: number;
+  backfilledPeriodsCount: number;
+  quartersBackfilled: string[];
+  companyNewsItemsCount: number;
+  companyNewsNewItems: number;
+  nepseAlphaStatus: NepseAlphaSourceMode;
+  errors: string[];
+  documents: KnowledgeArchiveDocument[];
+}
+
 export interface HistoricalQuarterBackfillResponse {
   symbol: string;
   upsertedPeriods: string[];
@@ -2483,9 +2426,3 @@ export interface HistoricalQuarterBackfillResponse {
   recordsInLedger: number;
   errors: string[];
 }
-
-
-
-
-
-

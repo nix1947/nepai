@@ -1,0 +1,46 @@
+{
+  "symbol": "KSBBL",
+  "companyName": "Kamana Sewa Bikas Bank Limited",
+  "sector": "Development Banks",
+  "sectorGroup": "Banking",
+  "fiscalYearEndConvention": "Ashad End (Mid-July, Nepal BS)",
+  "expectedAnnualReportMonths": "Kartik – Poush (Oct – Jan)",
+  "latestAvailableFy": "2083/84",
+  "latestQuarter": "Q1",
+  "latestPublicationDate": "2026-11-27",
+  "lastAgmDate": null,
+  "lastAnalysisUpdate": "2026-11-27T21:28:10+05:45",
+  "officialWebsiteUrl": null,
+  "investorRelationsUrl": null,
+  "processedReportHashes": [
+    "639cc1bbe58241ab333e4000cceaf98b02038d6b2fb17157a9cd7725a5cec7e6"
+  ],
+  "fyDirectories": [
+    "FY_2083_84"
+  ],
+  "quarterlyFiles": [
+    "Q1_2083_84.json"
+  ],
+  "versionHistory": [
+    {
+      "version": 2,
+      "timestamp": "2026-11-27T21:28:10+05:45",
+      "fiscalYear": "2083/84",
+      "eventType": "New Report Processed",
+      "summary": "Distilled Quarterly Report (2083/84) via daily pipeline.",
+      "verdictAfter": "High-Quality Business at Fair Value",
+      "intrinsicValueAfter": 307,
+      "reportHash": "639cc1bbe58241ab333e4000cceaf98b02038d6b2fb17157a9cd7725a5cec7e6"
+    },
+    {
+      "version": 1,
+      "timestamp": "2026-11-27T15:25:23.179Z",
+      "fiscalYear": "2083/84",
+      "eventType": "Initial Distillation",
+      "summary": "Seeded 2083/84 knowledge base from verified Vault & ShareSansar records.",
+      "verdictAfter": "High-Quality Business at Fair Value",
+      "intrinsicValueAfter": 307,
+      "reportHash": null
+    }
+  ]
+}

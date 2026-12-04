@@ -1,0 +1,124 @@
+{
+  "timezone": "Asia/Kathmandu",
+  "weeklyGathering": {
+    "runId": "gather-20261127-212910",
+    "lastRunAt": "2026-11-27T21:29:10+05:45",
+    "timezone": "Asia/Kathmandu",
+    "scheduleCronUtc": "0 20 * * 6",
+    "scheduleDescriptionNpt": "Every Sunday at 2:00 AM NPT",
+    "status": "success",
+    "companiesScanned": 1,
+    "newReportsDiscovered": 1,
+    "documentsProcessed": 0,
+    "fyKnowledgeBasesUpdated": 0,
+    "newInsightsDiscovered": 0,
+    "newRisksIdentified": 0,
+    "valuationRecordsUpdated": 0,
+    "failedProcessingJobs": 0,
+    "summaryNotes": "Scanned 1 companies; queued 1 new and 0 changed source(s) into financial/staging/discovery_registry.json (existing distilled FY KBs untouched).",
+    "agmDisclosuresFound": 0,
+    "announcementsCollected": 0,
+    "changedSourcesDetected": 0
+  },
+  "dailyDistillation": {
+    "runId": "distill-20261127-212910",
+    "lastRunAt": "2026-11-27T21:29:10+05:45",
+    "timezone": "Asia/Kathmandu",
+    "scheduleCronUtc": "15 17 * * *",
+    "scheduleDescriptionNpt": "Every day at 11:00 PM NPT",
+    "status": "success",
+    "companiesScanned": 1,
+    "newReportsDiscovered": 0,
+    "documentsProcessed": 1,
+    "fyKnowledgeBasesUpdated": 1,
+    "newInsightsDiscovered": 3,
+    "newRisksIdentified": 0,
+    "valuationRecordsUpdated": 1,
+    "failedProcessingJobs": 0,
+    "skippedDuplicates": 0,
+    "summaryNotes": "Processed 1 doc(s), skipped 0 duplicate(s), updated 1 FY KB(s), validated 555 JSON files."
+  },
+  "queueSummary": {
+    "totalStaged": 1,
+    "pending": 0,
+    "processed": 1,
+    "failed": 0,
+    "skippedDuplicates": 0
+  },
+  "notificationSettings": {
+    "notifyCriticalRisks": true,
+    "notifyMajorDiscoveries": true
+  },
+  "alerts": [
+    {
+      "id": "alert-disc-NABIL-f4cbcc96",
+      "timestamp": "2026-11-27T21:29:10+05:45",
+      "symbol": "NABIL",
+      "severity": "major_discovery",
+      "title": "NABIL: New Investment Discovery in FY 2083/84",
+      "summary": "Net profit expanded 65.9% over FY 2081/82.",
+      "fiscalYear": "2083/84",
+      "verdict": "High-Quality Business at Fair Value",
+      "acknowledged": false
+    }
+  ],
+  "recentQueueItems": [
+    {
+      "discoveryId": "NABIL:2083_84:f4cbcc96ced4",
+      "symbol": "NABIL",
+      "companyName": "Nabil Bank Limited",
+      "documentType": "Quarterly Report",
+      "fiscalYear": "2083/84",
+      "quarter": "Q1",
+      "reportingPeriod": "1st Quarter 2083/2084 (Quarterly Report)",
+      "publicationDate": "2026-11-27",
+      "sourceUrl": "https://www.sharesansar.com/company/nabil",
+      "sourceCategory": "Stock Exchange",
+      "documentHash": "f4cbcc96ced4f44a61450a3aff5e6c22549636d7cf9cfd71647912092c0f1a02",
+      "contentFormat": "json",
+      "stagedFilePath": "documents/NABIL/2083_84_Quarterly_Report_f4cbcc96ce.json",
+      "discoveryDate": "2026-11-27",
+      "lastCheckedDate": "2026-11-27",
+      "processingStatus": "processed",
+      "retryCount": 0,
+      "lastError": null,
+      "processedAt": "2026-11-27T21:29:10+05:45",
+      "distilledFyPath": "financial/NABIL/FY_2083_84",
+      "changeDetected": false,
+      "queuedAt": "2026-11-27T21:29:10+05:45"
+    }
+  ],
+  "failedJobs": [],
+  "history": [
+    {
+      "runId": "distill-20261127-212910",
+      "workflow": "daily_distillation",
+      "timestamp": "2026-11-27T21:29:10+05:45",
+      "status": "success",
+      "companiesScanned": 1,
+      "newReportsDiscovered": 0,
+      "documentsProcessed": 1,
+      "fyKnowledgeBasesUpdated": 1,
+      "newInsightsDiscovered": 3,
+      "newRisksIdentified": 0,
+      "valuationRecordsUpdated": 1,
+      "failedProcessingJobs": 0,
+      "note": "Processed 1 doc(s), skipped 0 duplicate(s), updated 1 FY KB(s), validated 555 JSON files."
+    },
+    {
+      "runId": "gather-20261127-212910",
+      "workflow": "weekly_gathering",
+      "timestamp": "2026-11-27T21:29:10+05:45",
+      "status": "success",
+      "companiesScanned": 1,
+      "newReportsDiscovered": 1,
+      "documentsProcessed": 0,
+      "fyKnowledgeBasesUpdated": 0,
+      "newInsightsDiscovered": 0,
+      "newRisksIdentified": 0,
+      "valuationRecordsUpdated": 0,
+      "failedProcessingJobs": 0,
+      "note": "Scanned 1 companies; queued 1 new and 0 changed source(s) into financial/staging/discovery_registry.json (existing distilled FY KBs untouched)."
+    }
+  ]
+}

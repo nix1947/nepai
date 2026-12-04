@@ -167,6 +167,24 @@ export function enrichDerivedMetrics(
   const annualMult =
     quarter === 'Q1' ? 4 : quarter === 'Q2' ? 2 : quarter === 'Q3' ? 4 / 3 : 1;
 
+  const eqAnchor =
+    m.shareCapital.value !== null && m.shareCapital.value > 0
+      ? m.shareCapital.value + (m.reserves.value ?? 0) + (m.retainedEarnings.value ?? 0)
+      : null;
+
+  // Guard against ShareSansar Key Ratios 1000x unit distortion (raw NPR row under "(in Rs '000)" header)
+  if (m.netWorth.value !== null && eqAnchor !== null && eqAnchor > 0 && m.netWorth.value > eqAnchor * 100) {
+    const downscaled = m.netWorth.value / 1000;
+    const repaired =
+      Math.abs(downscaled - eqAnchor) / eqAnchor <= 0.3 ? Math.round(downscaled) : Math.round(eqAnchor);
+    m.netWorth = calculated(
+      repaired,
+      'NPR',
+      'Corrected 1000x Key Ratios unit distortion against Balance Sheet Equity',
+      periodLabel
+    );
+  }
+
   if (m.netWorth.value === null && m.totalAssets.value !== null && m.totalLiabilities.value !== null) {
     m.netWorth = calculated(
       m.totalAssets.value - m.totalLiabilities.value,
@@ -178,11 +196,10 @@ export function enrichDerivedMetrics(
 
   if (
     m.netWorth.value === null &&
-    m.shareCapital.value !== null &&
-    (m.reserves.value !== null || m.retainedEarnings.value !== null)
+    eqAnchor !== null
   ) {
     m.netWorth = calculated(
-      m.shareCapital.value + (m.reserves.value ?? 0) + (m.retainedEarnings.value ?? 0),
+      eqAnchor,
       'NPR',
       'Paid-up Capital + Reserves + Retained Earnings',
       periodLabel
@@ -545,11 +562,13 @@ export function normalizeShareSansarSnapshot(
           pLower.includes('basic earnings per share') ||
           pLower === 'eps' ||
           pLower.includes('earnings per share') ||
+          pLower.includes('earning per share') ||
           (/\beps\b/.test(pLower) && !pLower.includes('dividend'))
         ) {
           metrics.eps = reported(val, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (
           pLower.includes('net worth per share') ||
+          pLower.includes('networth per share') ||
           pLower.includes('book value per share')
         ) {
           metrics.bvps = reported(val, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
@@ -584,13 +603,18 @@ export function normalizeShareSansarSnapshot(
           }
         } else if (pLower.includes("total shareholder's equity") || pLower === 'total equity' || pLower === 'net worth') {
           metrics.netWorth = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
-        } else if (pLower === 'total assets') {
+        } else if (pLower === 'total assets' || pLower === 'application of fund/assets') {
           metrics.totalAssets = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower === 'total liabilities') {
           metrics.totalLiabilities = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower === 'share capital' || pLower === 'paid up capital') {
           metrics.shareCapital = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
-        } else if (pLower === 'reserves' || pLower.includes('reserve and surplus')) {
+        } else if (
+          pLower === 'reserves' ||
+          pLower.includes('reserve and surplus') ||
+          pLower.includes('reserve & surplus') ||
+          pLower === 'special reserve'
+        ) {
           metrics.reserves = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower === 'retained earnings') {
           metrics.retainedEarnings = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
@@ -603,7 +627,9 @@ export function normalizeShareSansarSnapshot(
           pLower.includes('long term debt') ||
           pLower.includes('short term debt') ||
           pLower.includes('debt securities issued') ||
-          pLower.includes('subordinated liabilities')
+          pLower.includes('subordinated liabilities') ||
+          pLower.includes('loans & long-term liabilities') ||
+          pLower.includes('loans and long-term liabilities')
         ) {
           totalDebtAcc += val * mult;
           hasDebtPart = true;
@@ -618,7 +644,9 @@ export function normalizeShareSansarSnapshot(
         } else if (
           pLower === 'profit for the period' ||
           pLower === 'net profit' ||
-          pLower === 'profit/(loss) for the period'
+          pLower === 'profit/(loss) for the period' ||
+          pLower.includes('net profit/(loss) for the year') ||
+          pLower.includes('net profit/ (loss) for the year')
         ) {
           metrics.netProfit = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (
@@ -637,23 +665,38 @@ export function normalizeShareSansarSnapshot(
           pLower === 'revenue' ||
           pLower.includes('revenue from operation') ||
           pLower.includes('income from sale of electricity') ||
-          pLower.includes('net premium')
+          pLower.includes('income from sales of electricity') ||
+          pLower.includes('net earned premium') ||
+          (pLower.includes('net premium') && !pLower.includes('%') && !pLower.includes('/'))
         ) {
           metrics.revenue = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
-          if (pLower.includes('net premium')) {
+          if (pLower.includes('net earned premium') || pLower.includes('net premium')) {
             metrics.netPremium = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
+          }
+        } else if (pLower === 'operating income') {
+          if (metrics.revenue.provenance === 'Unavailable') {
+            metrics.revenue = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
+          } else if (metrics.operatingProfit.provenance === 'Unavailable') {
+            metrics.operatingProfit = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
+            if (metrics.ebit.provenance === 'Unavailable') {
+              metrics.ebit = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
+            }
           }
         } else if (pLower === 'net interest income' && metrics.revenue.provenance === 'Unavailable') {
           metrics.revenue = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower.includes('depreciation')) {
           metrics.depreciation = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
-        } else if (pLower === 'interest expense' || pLower.includes('finance cost')) {
+        } else if (
+          pLower === 'interest expense' ||
+          pLower.includes('finance cost') ||
+          pLower.includes('financial expenses')
+        ) {
           metrics.interestExpense = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower.includes('operating cash flow') || pLower.includes('cash flow from operating')) {
           metrics.operatingCashFlow = reported(val * mult, 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower.includes('capital expenditure') || pLower.includes('purchase of property')) {
           metrics.capex = reported(Math.abs(val * mult), 'NPR', parsedPeriod.periodLabel, 'ShareSansar');
-        } else if (pLower.includes('solvency')) {
+        } else if (pLower.includes('solvency') && !pLower.includes('margin')) {
           metrics.solvencyRatio = reported(val, 'x', parsedPeriod.periodLabel, 'ShareSansar');
         } else if (pLower.includes('dividend yield')) {
           metrics.dividendYieldPct = reported(val, '%', parsedPeriod.periodLabel, 'ShareSansar');

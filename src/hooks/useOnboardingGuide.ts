@@ -122,6 +122,7 @@ export function useOnboardingGuide() {
   const persist = useCallback((updater: (prev: OnboardingState) => OnboardingState) => {
     const current = readOnboardingState();
     const next = updater(current);
+    if (next === current) return;
     writeOnboardingState(next);
     setState(next);
   }, []);

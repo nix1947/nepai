@@ -100,6 +100,7 @@ import { TradeOpportunityRadarView } from './views/TradeOpportunityRadarView';
 import { MarketMemoryAndDnaView } from './views/MarketMemoryAndDnaView';
 import { MarketWidePhase2View } from './views/MarketWidePhase2View';
 import { RegulatoryIntelligenceView } from './views/RegulatoryIntelligenceView';
+import { CompanyArchiveDashboardView } from './views/CompanyArchiveDashboardView';
 
 type NavTab =
   | 'today'
@@ -137,7 +138,8 @@ type NavTab =
   | 'trade-opportunity-radar'
   | 'market-memory-dna'
   | 'market-wide-phase2'
-  | 'regulatory-intelligence';
+  | 'regulatory-intelligence'
+  | 'archive-monitor';
 
 type NavGroupId = 'start' | 'floorsheet' | 'valuation' | 'market' | 'risk' | 'system';
 
@@ -186,6 +188,7 @@ const NAV_GROUPS: NavGroupConfig[] = [
       { id: 'financials-vault', label: 'Quarterly Financials Vault', icon: Database },
       { id: 'catalyst-calendar', label: 'Catalysts & Lock-Ins', icon: CalendarClock },
       { id: 'regulatory-intelligence', label: 'Regulatory Updates & Intel', icon: Landmark },
+      { id: 'archive-monitor', label: 'Company Intel Archive', icon: Database },
       { id: 'radar', label: 'Opportunity Radar', icon: Sparkles },
     ],
   },
@@ -443,100 +446,175 @@ export default function App() {
     });
   }, []);
 
-  const inspectSymbol = (symbol: string) => {
-    const clean = symbol.toUpperCase();
-    setActiveTicker(clean);
-    navigateTo('explorer', { explorerSymbol: clean });
-  };
-
-  const inspectInQuant = (symbol: string) => {
-    const clean = symbol.toUpperCase();
-    setActiveTicker(clean);
-    navigateTo('scanners', { quantSymbol: clean, bumpQuantTick: true });
-  };
-
-  const inspectInAnalyzer = (symbol: string) => {
-    const clean = symbol.toUpperCase();
-    setActiveTicker(clean);
-    navigateTo('analyzer', { explorerSymbol: clean });
-  };
-
-  const inspectInValuation = (symbol?: string) => {
-    if (symbol) {
+  const inspectSymbol = useCallback(
+    (symbol: string) => {
       const clean = symbol.toUpperCase();
       setActiveTicker(clean);
-      setValuationSymbol(clean);
-    }
-    navigateTo('valuation');
-  };
+      navigateTo('explorer', { explorerSymbol: clean });
+    },
+    [navigateTo]
+  );
 
-  const inspectInScreener = (symbol: string) => {
-    const clean = symbol.toUpperCase();
-    setActiveTicker(clean);
-    setScreenerTarget({ symbol: clean, tick: Date.now() });
-    navigateTo('screener');
-  };
-
-  const inspectInAnnualReports = (symbol?: string) => {
-    if (symbol) {
+  const inspectInQuant = useCallback(
+    (symbol: string) => {
       const clean = symbol.toUpperCase();
       setActiveTicker(clean);
-      setAnnualReportSymbol(clean);
-    }
-    navigateTo('annual-reports');
-  };
+      navigateTo('scanners', { quantSymbol: clean, bumpQuantTick: true });
+    },
+    [navigateTo]
+  );
 
-  const inspectInFinancialsVault = (symbol?: string) => {
-    if (symbol) {
+  const inspectInAnalyzer = useCallback(
+    (symbol: string) => {
       const clean = symbol.toUpperCase();
       setActiveTicker(clean);
-      setVaultSymbol(clean);
-    }
-    navigateTo('financials-vault');
-  };
+      navigateTo('analyzer', { explorerSymbol: clean });
+    },
+    [navigateTo]
+  );
 
-  const inspectStockFloorSheet = (symbol: string, date?: string) => {
-    const clean = symbol.toUpperCase();
-    setActiveTicker(clean);
-    setFloorSheetSymbol(clean);
-    if (date) setFloorSheetDate(date);
-    navigateTo('stock-floor-sheet');
-  };
+  const inspectInValuation = useCallback(
+    (symbol?: string) => {
+      if (symbol) {
+        const clean = symbol.toUpperCase();
+        setActiveTicker(clean);
+        setValuationSymbol(clean);
+      }
+      navigateTo('valuation');
+    },
+    [navigateTo]
+  );
 
-  const inspectBroker = (brokerId: string, date?: string) => {
-    setBrokerFocusId(brokerId);
-    if (date) setFloorSheetDate(date);
-    navigateTo('broker-intelligence');
-  };
-
-  const handleSelectFundamentalMenu = (target: FundamentalMenuId, symbol?: string | null) => {
-    const clean = symbol ? symbol.toUpperCase() : undefined;
-    if (target === 'valuation') {
-      inspectInValuation(clean);
-    } else if (target === 'annual-reports') {
-      inspectInAnnualReports(clean);
-    } else if (target === 'strategic-outlook') {
-      if (clean) setActiveTicker(clean);
-      navigateTo('strategic-outlook');
-    } else if (target === 'financials-vault') {
-      inspectInFinancialsVault(clean);
-    } else {
-      if (clean) setActiveTicker(clean);
-      setScreenerTarget(null);
-      setScreenerSubViewTarget({ view: target, tick: Date.now() });
+  const inspectInScreener = useCallback(
+    (symbol: string) => {
+      const clean = symbol.toUpperCase();
+      setActiveTicker(clean);
+      setScreenerTarget({ symbol: clean, tick: Date.now() });
       navigateTo('screener');
-    }
-  };
+    },
+    [navigateTo]
+  );
 
-  const handleStock360Switch = (view: Stock360Tab, sym: string) => {
-    const clean = sym.toUpperCase();
-    if (view === 'valuation') inspectInValuation(clean);
-    else if (view === 'screener') inspectInScreener(clean);
-    else if (view === 'annual-reports') inspectInAnnualReports(clean);
-    else if (view === 'financials-vault') inspectInFinancialsVault(clean);
-    else if (view === 'explorer') inspectSymbol(clean);
-    else inspectInAnalyzer(clean);
-  };
+  const inspectInAnnualReports = useCallback(
+    (symbol?: string) => {
+      if (symbol) {
+        const clean = symbol.toUpperCase();
+        setActiveTicker(clean);
+        setAnnualReportSymbol(clean);
+      }
+      navigateTo('annual-reports');
+    },
+    [navigateTo]
+  );
+
+  const inspectInFinancialsVault = useCallback(
+    (symbol?: string) => {
+      if (symbol) {
+        const clean = symbol.toUpperCase();
+        setActiveTicker(clean);
+        setVaultSymbol(clean);
+      }
+      navigateTo('financials-vault');
+    },
+    [navigateTo]
+  );
+
+  const inspectStockFloorSheet = useCallback(
+    (symbol: string, date?: string) => {
+      const clean = symbol.toUpperCase();
+      setActiveTicker(clean);
+      setFloorSheetSymbol(clean);
+      if (date) setFloorSheetDate(date);
+      navigateTo('stock-floor-sheet');
+    },
+    [navigateTo]
+  );
+
+  const inspectBroker = useCallback(
+    (brokerId: string, date?: string) => {
+      setBrokerFocusId(brokerId);
+      if (date) setFloorSheetDate(date);
+      navigateTo('broker-intelligence');
+    },
+    [navigateTo]
+  );
+
+  const handleSelectFundamentalMenu = useCallback(
+    (target: FundamentalMenuId, symbol?: string | null) => {
+      const clean = symbol ? symbol.toUpperCase() : undefined;
+      if (target === 'valuation') {
+        inspectInValuation(clean);
+      } else if (target === 'annual-reports') {
+        inspectInAnnualReports(clean);
+      } else if (target === 'strategic-outlook') {
+        if (clean) setActiveTicker(clean);
+        navigateTo('strategic-outlook');
+      } else if (target === 'financials-vault') {
+        inspectInFinancialsVault(clean);
+      } else {
+        if (clean) setActiveTicker(clean);
+        setScreenerTarget(null);
+        setScreenerSubViewTarget({ view: target, tick: Date.now() });
+        navigateTo('screener');
+      }
+    },
+    [inspectInValuation, inspectInAnnualReports, inspectInFinancialsVault, navigateTo]
+  );
+
+  const handleStock360Switch = useCallback(
+    (view: Stock360Tab, sym: string) => {
+      const clean = sym.toUpperCase();
+      if (view === 'valuation') inspectInValuation(clean);
+      else if (view === 'screener') inspectInScreener(clean);
+      else if (view === 'annual-reports') inspectInAnnualReports(clean);
+      else if (view === 'financials-vault') inspectInFinancialsVault(clean);
+      else if (view === 'explorer') inspectSymbol(clean);
+      else inspectInAnalyzer(clean);
+    },
+    [
+      inspectInValuation,
+      inspectInScreener,
+      inspectInAnnualReports,
+      inspectInFinancialsVault,
+      inspectSymbol,
+      inspectInAnalyzer,
+    ]
+  );
+
+  const handleScreenerSymbolChange = useCallback((sym: string) => {
+    setActiveTicker(sym);
+  }, []);
+
+  const handleAnnualReportSymbolChange = useCallback((sym: string) => {
+    setActiveTicker(sym);
+    setAnnualReportSymbol(sym);
+  }, []);
+
+  const handleStrategicOutlookSymbolChange = useCallback((sym: string) => {
+    setActiveTicker(sym);
+  }, []);
+
+  const handleVaultSymbolChange = useCallback((sym: string) => {
+    setActiveTicker(sym);
+    setVaultSymbol(sym);
+  }, []);
+
+  const handleValuationSymbolChange = useCallback((sym: string) => {
+    setActiveTicker(sym);
+    setValuationSymbol(sym);
+  }, []);
+
+  const handleExplorerSymbolChange = useCallback((sym: string) => {
+    setActiveTicker(sym);
+    setExplorerSymbol(sym);
+  }, []);
+
+  const handleOpenCompareDrawer = useCallback(() => setCompareOpen(true), []);
+  const handleOpenScheduler = useCallback(() => navigateTo('scheduler'), [navigateTo]);
+  const handleClosePalette = useCallback(() => setPaletteOpen(false), []);
+  const handleCloseWatchlist = useCallback(() => setWatchlistOpen(false), []);
+  const handleCloseCompare = useCallback(() => setCompareOpen(false), []);
+  const handleNavigateTabById = useCallback((id: string) => navigateTo(id as NavTab), [navigateTo]);
 
   const handleTryGuideTarget = (target: GuideStepTarget, stepIndex: number) => {
     pauseAndTryInApp(stepIndex);
@@ -585,6 +663,7 @@ export default function App() {
     activeTab !== 'financials-vault' &&
     activeTab !== 'catalyst-calendar' &&
     activeTab !== 'regulatory-intelligence' &&
+    activeTab !== 'archive-monitor' &&
     activeTab !== 'valuation' &&
     activeTab !== 'settings';
 
@@ -994,7 +1073,7 @@ export default function App() {
                   onOpenValuation={inspectInValuation}
                   onInspectInScreener={inspectInScreener}
                   onInspectInAnalyzer={inspectInAnalyzer}
-                  onOpenCompareDrawer={() => setCompareOpen(true)}
+                  onOpenCompareDrawer={handleOpenCompareDrawer}
                 />
               )}
               {activeTab === 'floor-sheet-dashboard' && (
@@ -1050,7 +1129,7 @@ export default function App() {
                   onInspectSymbol={inspectSymbol}
                   onInspectInQuant={inspectInQuant}
                   onInspectInAnalyzer={inspectInAnalyzer}
-                  onOpenScheduler={() => navigateTo('scheduler')}
+                  onOpenScheduler={handleOpenScheduler}
                 />
               )}
               {activeTab === 'master-screener' && (
@@ -1080,7 +1159,7 @@ export default function App() {
                   onInspectSymbol={inspectSymbol}
                   onInspectInAnalyzer={inspectInAnalyzer}
                   onOpenValuation={inspectInValuation}
-                  onSymbolChange={(sym) => setActiveTicker(sym)}
+                  onSymbolChange={handleScreenerSymbolChange}
                   onSelectFundamentalMenu={handleSelectFundamentalMenu}
                 />
               )}
@@ -1088,10 +1167,7 @@ export default function App() {
                 <AnnualReportView
                   equityOnly={equityOnly}
                   initialSymbol={annualReportSymbol || valuationSymbol || explorerSymbol}
-                  onSymbolChange={(sym) => {
-                    setActiveTicker(sym);
-                    setAnnualReportSymbol(sym);
-                  }}
+                  onSymbolChange={handleAnnualReportSymbolChange}
                   onOpenValuation={inspectInValuation}
                   onInspectInScreener={inspectInScreener}
                   onSelectFundamentalMenu={handleSelectFundamentalMenu}
@@ -1101,7 +1177,7 @@ export default function App() {
                 <StrategicOutlookView
                   equityOnly={equityOnly}
                   initialSymbol={activeTicker || annualReportSymbol || valuationSymbol || explorerSymbol}
-                  onSymbolChange={(sym) => setActiveTicker(sym)}
+                  onSymbolChange={handleStrategicOutlookSymbolChange}
                   onOpenAnnualReports={inspectInAnnualReports}
                   onOpenValuation={inspectInValuation}
                   onInspectSymbol={inspectSymbol}
@@ -1113,10 +1189,7 @@ export default function App() {
                 <FinancialsVaultView
                   allSymbols={allSymbols}
                   initialSymbol={vaultSymbol || activeTicker || valuationSymbol || annualReportSymbol || explorerSymbol}
-                  onSymbolChange={(sym) => {
-                    setActiveTicker(sym);
-                    setVaultSymbol(sym);
-                  }}
+                  onSymbolChange={handleVaultSymbolChange}
                   onInspectChart={inspectSymbol}
                   onSelectFundamentalMenu={handleSelectFundamentalMenu}
                 />
@@ -1134,6 +1207,12 @@ export default function App() {
                   onOpenValuation={inspectInValuation}
                 />
               )}
+              {activeTab === 'archive-monitor' && (
+                <CompanyArchiveDashboardView
+                  onInspectSymbol={inspectSymbol}
+                  onInspectInScreener={inspectInScreener}
+                />
+              )}
               {activeTab === 'valuation' && (
                 <ValuationView
                   equityOnly={equityOnly}
@@ -1141,10 +1220,7 @@ export default function App() {
                   onInspectSymbol={inspectSymbol}
                   onInspectInAnalyzer={inspectInAnalyzer}
                   onInspectInScreener={inspectInScreener}
-                  onSymbolChange={(sym) => {
-                    setActiveTicker(sym);
-                    setValuationSymbol(sym);
-                  }}
+                  onSymbolChange={handleValuationSymbolChange}
                   onSelectFundamentalMenu={handleSelectFundamentalMenu}
                 />
               )}
@@ -1209,10 +1285,7 @@ export default function App() {
                   equityOnly={equityOnly}
                   initialSymbol={explorerSymbol}
                   onInspectInQuant={inspectInQuant}
-                  onSymbolChange={(sym) => {
-                    setActiveTicker(sym);
-                    setExplorerSymbol(sym);
-                  }}
+                  onSymbolChange={handleExplorerSymbolChange}
                 />
               )}
               {activeTab === 'analyzer' && (
@@ -1221,10 +1294,7 @@ export default function App() {
                   equityOnly={equityOnly}
                   allSymbols={allSymbols}
                   initialSymbol={explorerSymbol}
-                  onSymbolChange={(sym) => {
-                    setActiveTicker(sym);
-                    setExplorerSymbol(sym);
-                  }}
+                  onSymbolChange={handleExplorerSymbolChange}
                 />
               )}
               {activeTab === 'macro' && (
@@ -1278,10 +1348,10 @@ export default function App() {
 
       <CommandPaletteModal
         open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
+        onClose={handleClosePalette}
         symbols={allSymbols}
         navItems={PALETTE_NAV_ITEMS}
-        onNavigateTab={(id) => navigateTo(id as NavTab)}
+        onNavigateTab={handleNavigateTabById}
         onOpenValuation={inspectInValuation}
         onInspectInScreener={inspectInScreener}
         onOpenAnnualReports={inspectInAnnualReports}
@@ -1291,16 +1361,16 @@ export default function App() {
 
       <WatchlistAlertsDrawer
         open={watchlistOpen}
-        onClose={() => setWatchlistOpen(false)}
+        onClose={handleCloseWatchlist}
         rows={masterData?.rows ?? []}
         onOpenValuation={inspectInValuation}
         onInspectSymbol={inspectSymbol}
-        onOpenCompareDrawer={() => setCompareOpen(true)}
+        onOpenCompareDrawer={handleOpenCompareDrawer}
       />
 
       <CompareStocksDrawer
         open={compareOpen}
-        onClose={() => setCompareOpen(false)}
+        onClose={handleCloseCompare}
         rows={masterData?.rows ?? []}
         onOpenValuation={inspectInValuation}
         onInspectSymbol={inspectSymbol}

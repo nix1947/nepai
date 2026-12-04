@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Archive,
@@ -197,6 +197,9 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
   const [nepseAlphaHtmlOpen, setNepseAlphaHtmlOpen] = useState<boolean>(false);
   const [nepseAlphaHtmlInput, setNepseAlphaHtmlInput] = useState<string>('');
 
+  const onSymbolChangeRef = useRef(onSymbolChange);
+  onSymbolChangeRef.current = onSymbolChange;
+
   useEffect(() => {
     if (initialSymbol) {
       setSelectedSymbol(initialSymbol.toUpperCase());
@@ -292,11 +295,11 @@ export const AnnualReportView: React.FC<AnnualReportViewProps> = ({
       setDistillResult(null);
       setNepseAlphaHtmlOpen(false);
       setNepseAlphaHtmlInput('');
-      onSymbolChange?.(selectedSymbol);
+      onSymbolChangeRef.current?.(selectedSymbol);
       void loadCompanyIntel(selectedSymbol);
       void loadArchiveAndLivePolicy(selectedSymbol);
     }
-  }, [selectedSymbol, loadCompanyIntel, loadArchiveAndLivePolicy, onSymbolChange]);
+  }, [selectedSymbol, loadCompanyIntel, loadArchiveAndLivePolicy]);
 
   const handleBackfillQuarters = async () => {
     if (!selectedSymbol) return;

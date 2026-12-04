@@ -404,6 +404,11 @@ export class FloorSheetStore {
     }
   }
 
+  public hasCompleteSession(dateStr: string): boolean {
+    const sess = this.loadSession(dateStr);
+    return Boolean(sess && sess.validation.status === 'Complete' && sess.contracts.length > 0);
+  }
+
   public loadSession(dateStr: string): FloorSheetSessionFile | null {
     if (!isValidFloorSheetDate(dateStr)) return null;
     const cached = this.sessionCache.get(dateStr);
@@ -510,12 +515,18 @@ export class FloorSheetStore {
     }
 
     const serialized = JSON.stringify(session);
+    const jsonPath = this.safeResolve(`${dateStr}.json`);
+    const gzPath = this.safeResolve(`${dateStr}.json.gz`);
     if (options?.gzipArchive) {
-      const gzPath = this.safeResolve(`${dateStr}.json.gz`);
       this.atomicWriteBinary(gzPath, zlib.gzipSync(Buffer.from(serialized, 'utf8'), { level: 9 }));
+      if (fs.existsSync(jsonPath)) {
+        fs.unlinkSync(jsonPath);
+      }
     } else {
-      const filePath = this.safeResolve(`${dateStr}.json`);
-      this.atomicWrite(filePath, serialized);
+      this.atomicWrite(jsonPath, serialized);
+      if (fs.existsSync(gzPath)) {
+        fs.unlinkSync(gzPath);
+      }
     }
     this.sessionCache.set(dateStr, session);
     this.rebuildIndex();

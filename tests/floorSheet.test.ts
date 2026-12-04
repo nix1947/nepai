@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
+  buildBrokerProfileResponse,
   buildFloorSheetDashboard,
   buildStockFloorSheetDetail,
   classifyBrokerActivity,
@@ -20,7 +21,9 @@ import {
   normalizeFloorSheetSymbol,
   parseFloorSheetUploadPayload,
 } from '../server/floorSheet/floorSheetStore.ts';
+import { syncFloorSheetArchiveFirst } from '../server/floorSheet/floorSheetSyncService.ts';
 import { buildTradingIntelligence } from '../server/floorSheet/tradingIntelligence.ts';
+import { collectDataFiles } from '../server/githubSync.ts';
 import { MarketStore } from '../server/marketStore.ts';
 import { DEFAULT_BROKER_CLASSIFICATION_CONFIG } from '../src/types/floorSheet.ts';
 import type { PriceRow } from '../src/types/market.ts';
@@ -342,3 +345,290 @@ test('Concentration math, 10 documented metrics, Early Radar & strictly causal b
   const intelAfter = buildTradingIntelligence({ floorSheetStore, marketStore, date: fsEntryDate });
   assert.deepEqual(intelAfter.signals, intelBefore.signals);
 });
+
+test('MarketStore permanently archives compressed today-price JSON snapshots and guards unsafe dates', () => {
+  const dir = makeTempDir();
+  const marketStore = new MarketStore(dir);
+  const dateStr = '2026-12-01';
+  const rows = [makePriceRow(dateStr, 'NABIL', 525, 515, 120_000)];
+
+  assert.equal(marketStore.hasTodayPriceArchive(dateStr), false);
+  const savedPath = marketStore.saveTodayPriceArchive(dateStr, rows, {
+    source: 'nepse_official',
+    marketStatus: 'CLOSE',
+    totalMarketCapNpr: 4_120_000_000_000,
+  });
+
+  assert.ok(savedPath.endsWith(path.join('today-price', `${dateStr}.json.gz`)));
+  assert.ok(fs.existsSync(savedPath));
+  assert.equal(marketStore.hasTodayPriceArchive(dateStr), true);
+
+  const reloaded = new MarketStore(dir);
+  const loaded = reloaded.loadTodayPriceArchive(dateStr);
+  assert.ok(loaded);
+  assert.equal(loaded.businessDate, dateStr);
+  assert.equal(loaded.rowCount, 1);
+  assert.equal(loaded.rows[0].symbol, 'NABIL');
+  assert.equal(loaded.rows[0].close, 525);
+
+  assert.equal(reloaded.hasTodayPriceArchive('../../etc/passwd'), false);
+  assert.equal(reloaded.loadTodayPriceArchive('../../etc/passwd'), null);
+  assert.throws(() => reloaded.saveTodayPriceArchive('../../etc/passwd', rows));
+});
+
+test('All historical days are stored permanently forever (20+ sessions) and served strictly from local archives without pruning or 5/15-day caps', () => {
+  const dir = makeTempDir();
+  const marketStore = new MarketStore(dir);
+  const floorSheetStore = new FloorSheetStore(dir);
+
+  const sessionDates: string[] = [];
+  for (let day = 12; day <= 30; day++) {
+    sessionDates.push(`2026-11-${String(day).padStart(2, '0')}`);
+  }
+  sessionDates.push('2026-12-01');
+
+  for (let i = 0; i < sessionDates.length; i++) {
+    const d = sessionDates[i];
+    const price = 500 + i * 5;
+    marketStore.saveDayRows(d, [makePriceRow(d, 'NABIL', price, price - 3, 90_000)]);
+    const sess = normalizeAndValidateFloorSheetRows(
+      [
+        {
+          contractId: `${d}-001`,
+          symbol: 'NABIL',
+          buyerBrokerId: '58',
+          sellerBrokerId: '44',
+          quantity: 1500 + i * 100,
+          rate: price,
+        },
+        {
+          contractId: `${d}-002`,
+          symbol: 'NABIL',
+          buyerBrokerId: '45',
+          sellerBrokerId: '34',
+          quantity: 700,
+          rate: price,
+        },
+      ],
+      { tradingDate: d, source: 'NEPSE Official', sourceUrl: null }
+    );
+    // First save uncompressed on day 0, then verify gzip resave cleans stale .json sibling
+    if (i === 0) {
+      floorSheetStore.saveSession(sess, { gzipArchive: false });
+      assert.ok(fs.existsSync(path.join(floorSheetStore.floorSheetDir, `${d}.json`)));
+    }
+    floorSheetStore.saveSession(sess, { gzipArchive: true });
+    assert.equal(fs.existsSync(path.join(floorSheetStore.floorSheetDir, `${d}.json`)), false);
+    assert.ok(fs.existsSync(path.join(floorSheetStore.floorSheetDir, `${d}.json.gz`)));
+  }
+
+  // Fresh store instances confirm persistence on disk across restarts for EVERY archived day
+  const freshMarket = new MarketStore(dir);
+  const freshFs = new FloorSheetStore(dir);
+
+  assert.equal(freshMarket.getDates().length, 20);
+  assert.equal(freshMarket.getSymbolHistory('NABIL').length, 20);
+  assert.equal(freshFs.getAvailableDates().length, 20);
+
+  // Querying historical 19-days-ago session & latest session reads strictly from local archive
+  const stockDetailFirstDay = buildStockFloorSheetDetail({
+    floorSheetStore: freshFs,
+    marketStore: freshMarket,
+    symbol: 'NABIL',
+    date: '2026-11-12',
+  });
+  assert.ok(stockDetailFirstDay);
+  assert.equal(stockDetailFirstDay.tradingDate, '2026-11-12');
+  assert.equal(stockDetailFirstDay.historicalTrends.length, 1);
+
+  const stockDetailLatest = buildStockFloorSheetDetail({
+    floorSheetStore: freshFs,
+    marketStore: freshMarket,
+    symbol: 'NABIL',
+    date: '2026-12-01',
+  });
+  assert.ok(stockDetailLatest);
+  assert.equal(stockDetailLatest.historicalTrends.length, 20);
+  assert.equal(stockDetailLatest.historicalTrends[0].date, '2026-11-12');
+  assert.equal(stockDetailLatest.historicalTrends[19].date, '2026-12-01');
+
+  const brokerProfile = buildBrokerProfileResponse({
+    floorSheetStore: freshFs,
+    marketStore: freshMarket,
+    brokerId: '58',
+    date: '2026-12-01',
+  });
+  assert.ok(brokerProfile);
+  assert.equal(brokerProfile.history.length, 20);
+  assert.equal(brokerProfile.history[0].date, '2026-11-12');
+  assert.equal(brokerProfile.history[19].date, '2026-12-01');
+});
+
+test('syncFloorSheetArchiveFirst serves complete local archives with zero network calls and persists new fetches as .json.gz', async () => {
+  const dir = makeTempDir();
+  const marketStore = new MarketStore(dir);
+  const floorSheetStore = new FloorSheetStore(dir);
+  const targetDate = '2026-12-02';
+
+  let fetchCalls = 0;
+  let pullEodCalls = 0;
+  let memorySyncCalls = 0;
+  let alertsEvalCalls = 0;
+
+  const mockSession = normalizeAndValidateFloorSheetRows(
+    [
+      {
+        contractId: `${targetDate}-101`,
+        symbol: 'NABIL',
+        buyerBrokerId: '58',
+        sellerBrokerId: '44',
+        quantity: 2000,
+        rate: 530,
+      },
+    ],
+    { tradingDate: targetDate, source: 'NEPSE Official', sourceUrl: 'https://nepalstock.com.np' }
+  );
+
+  // 1st sync: missing locally -> fetches once and archives permanently as .json.gz + triggers Phase 2
+  const firstRes = await syncFloorSheetArchiveFirst({
+    floorSheetStore,
+    marketStore,
+    businessDate: targetDate,
+    gzipArchive: true,
+    floorSheetScraper: {
+      fetchFloorSheetWithFallback: async () => {
+        fetchCalls++;
+        return {
+          status: 'ok' as const,
+          session: mockSession,
+          rawRecords: mockSession.contracts,
+          marketStatus: 'CLOSE',
+          attempts: 1,
+        };
+      },
+    },
+    pullEodFn: async () => {
+      pullEodCalls++;
+      marketStore.saveDayRows(targetDate, [makePriceRow(targetDate, 'NABIL', 530, 520, 80_000)]);
+      return {
+        status: 'success',
+        tradingDate: targetDate,
+        rowsSaved: 1,
+        message: 'Saved EOD',
+      };
+    },
+    marketMemoryEngine: {
+      syncAndEvaluate: (() => {
+        memorySyncCalls++;
+        return null;
+      }) as unknown as NonNullable<Parameters<typeof syncFloorSheetArchiveFirst>[0]['marketMemoryEngine']>['syncAndEvaluate'],
+    },
+    phase2AlertsEngine: {
+      evaluateAndStoreAlerts: () => {
+        alertsEvalCalls++;
+        return {
+          tradingDate: targetDate,
+          newlyAddedCount: 0,
+          alertsForDate: [],
+          history: [],
+        };
+      },
+    },
+  });
+
+  assert.equal(firstRes.synced, true);
+  assert.equal(firstRes.fromArchive, false);
+  assert.equal(fetchCalls, 1);
+  assert.equal(pullEodCalls, 1);
+  assert.equal(memorySyncCalls, 1);
+  assert.equal(alertsEvalCalls, 1);
+  assert.ok(fs.existsSync(path.join(floorSheetStore.floorSheetDir, `${targetDate}.json.gz`)));
+
+  // 2nd sync (!force): complete session & EOD exist locally -> zero external calls
+  const secondRes = await syncFloorSheetArchiveFirst({
+    floorSheetStore,
+    marketStore,
+    businessDate: targetDate,
+    force: false,
+    floorSheetScraper: {
+      fetchFloorSheetWithFallback: async () => {
+        fetchCalls++;
+        throw new Error('Should not hit external scraper when archive is complete');
+      },
+    },
+    pullEodFn: async () => {
+      pullEodCalls++;
+      throw new Error('Should not re-pull EOD when CSV already exists');
+    },
+  });
+
+  assert.equal(secondRes.synced, true);
+  assert.equal(secondRes.fromArchive, true);
+  assert.equal(secondRes.skippedDuplicate, true);
+  assert.equal(fetchCalls, 1);
+  assert.equal(pullEodCalls, 1);
+
+  // 3rd sync (force: true): forces fresh fetch when explicitly requested
+  const thirdRes = await syncFloorSheetArchiveFirst({
+    floorSheetStore,
+    marketStore,
+    businessDate: targetDate,
+    force: true,
+    floorSheetScraper: {
+      fetchFloorSheetWithFallback: async () => {
+        fetchCalls++;
+        return {
+          status: 'ok' as const,
+          session: mockSession,
+          rawRecords: mockSession.contracts,
+          marketStatus: 'CLOSE',
+          attempts: 1,
+        };
+      },
+    },
+    pullEodFn: async () => {
+      pullEodCalls++;
+      return {
+        status: 'success',
+        tradingDate: targetDate,
+        rowsSaved: 1,
+        message: 'Forced EOD refresh',
+      };
+    },
+  });
+
+  assert.equal(thirdRes.synced, true);
+  assert.equal(thirdRes.fromArchive, false);
+  assert.equal(fetchCalls, 2);
+  assert.equal(pullEodCalls, 2);
+});
+
+test('collectDataFiles gathers data/, today-price/, and extra sibling regulatory-archive/ while excluding .tmp and floorsheet/raw', () => {
+  const rootDir = makeTempDir();
+  const dataDir = path.join(rootDir, 'data');
+  const regDir = path.join(rootDir, 'regulatory-archive');
+
+  fs.mkdirSync(path.join(dataDir, 'today-price'), { recursive: true });
+  fs.mkdirSync(path.join(dataDir, 'floorsheet', 'raw'), { recursive: true });
+  fs.mkdirSync(path.join(regDir, 'notices'), { recursive: true });
+
+  fs.writeFileSync(path.join(dataDir, '2026-12-03.csv'), 'symbol,close\nNABIL,520\n', 'utf8');
+  fs.writeFileSync(path.join(dataDir, 'today-price', '2026-12-03.json.gz'), 'gz-bytes', 'utf8');
+  fs.writeFileSync(path.join(dataDir, 'floorsheet', '2026-12-03.json.gz'), 'fs-gz', 'utf8');
+  fs.writeFileSync(path.join(dataDir, 'floorsheet', 'raw', '2026-12-03.raw.json'), '{}', 'utf8');
+  fs.writeFileSync(path.join(dataDir, 'temp.tmp'), 'ignore-me', 'utf8');
+  fs.writeFileSync(path.join(regDir, 'notices', 'sebon-001.json'), '{"id":"001"}', 'utf8');
+
+  const collected = collectDataFiles(dataDir, 'data', [
+    { dir: regDir, prefix: 'regulatory-archive' },
+  ]);
+  const repoPaths = collected.map((f) => f.repoPath);
+
+  assert.ok(repoPaths.includes('data/2026-12-03.csv'));
+  assert.ok(repoPaths.includes('data/today-price/2026-12-03.json.gz'));
+  assert.ok(repoPaths.includes('data/floorsheet/2026-12-03.json.gz'));
+  assert.ok(repoPaths.includes('regulatory-archive/notices/sebon-001.json'));
+  assert.equal(repoPaths.some((p) => p.includes('floorsheet/raw')), false);
+  assert.equal(repoPaths.some((p) => p.endsWith('.tmp')), false);
+});
+

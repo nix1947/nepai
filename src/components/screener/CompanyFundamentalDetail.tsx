@@ -25,6 +25,7 @@ import type {
   TrackedMetric,
 } from '../../types/fundamental';
 import { CompanyHistoricalTrendChart } from './ScreenerVisualCharts';
+import { Phase5CompanyIntelligencePanel } from '../phase5/Phase5CompanyIntelligencePanel';
 
 interface CompanyFundamentalDetailProps {
   symbol: string;
@@ -1242,6 +1243,15 @@ export const CompanyFundamentalDetail: React.FC<CompanyFundamentalDetailProps> =
           </div>
         )}
       </div>
+
+      {/* Phase 5 Complete 20-Metric Intelligence, Change Radar, Event Study & Knowledge Base */}
+      <Phase5CompanyIntelligencePanel
+        bundle={detail.phase5}
+        symbol={symbol}
+        onKnowledgeExtracted={() => {
+          void loadDetail();
+        }}
+      />
 
       {/* Sources */}
       {officialSources.length > 0 && (

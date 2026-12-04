@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import type {
   CompareStockSummary,
   DailyAggregate,
@@ -178,6 +179,78 @@ export class MarketStore {
       throw new Error('Unsafe file path rejected');
     }
     return resolved;
+  }
+
+  private safeTodayPricePath(dateStr: string): string {
+    if (!isValidDateStr(dateStr)) {
+      throw new Error(`Invalid date format: ${dateStr}`);
+    }
+    const todayPriceDir = path.resolve(this.dataDir, 'today-price');
+    const resolved = path.resolve(todayPriceDir, `${dateStr}.json.gz`);
+    if (!resolved.startsWith(todayPriceDir + path.sep)) {
+      throw new Error('Unsafe today-price archive path rejected');
+    }
+    return resolved;
+  }
+
+  public hasTodayPriceArchive(dateStr: string): boolean {
+    try {
+      return fs.existsSync(this.safeTodayPricePath(dateStr));
+    } catch {
+      return false;
+    }
+  }
+
+  public saveTodayPriceArchive(
+    dateStr: string,
+    rows: PriceRow[],
+    meta?: {
+      source?: string;
+      sourceUrl?: string | null;
+      marketStatus?: string;
+      totalMarketCapNpr?: number | null;
+    }
+  ): string {
+    const targetPath = this.safeTodayPricePath(dateStr);
+    const dir = path.dirname(targetPath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    const payload = {
+      businessDate: dateStr,
+      fetchedAt: new Date().toISOString(),
+      source: meta?.source || 'nepse_official',
+      sourceUrl: meta?.sourceUrl ?? 'https://nepalstock.com.np/today-price',
+      marketStatus: meta?.marketStatus || 'CLOSE',
+      totalMarketCapNpr: meta?.totalMarketCapNpr ?? null,
+      rowCount: rows.length,
+      rows: rows.map((r) => ({ ...r, date: dateStr })),
+    };
+    const compressed = zlib.gzipSync(Buffer.from(JSON.stringify(payload), 'utf8'), { level: 9 });
+    const tmpPath = `${targetPath}.${process.pid}.${Date.now()}.tmp`;
+    fs.writeFileSync(tmpPath, compressed);
+    fs.renameSync(tmpPath, targetPath);
+    return targetPath;
+  }
+
+  public loadTodayPriceArchive(dateStr: string): {
+    businessDate: string;
+    fetchedAt: string;
+    source: string;
+    marketStatus: string;
+    rowCount: number;
+    rows: PriceRow[];
+  } | null {
+    try {
+      const targetPath = this.safeTodayPricePath(dateStr);
+      if (!fs.existsSync(targetPath)) return null;
+      const raw = zlib.gunzipSync(fs.readFileSync(targetPath)).toString('utf8');
+      const parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.rows)) return null;
+      return parsed;
+    } catch {
+      return null;
+    }
   }
 
   public reloadAll(): number {

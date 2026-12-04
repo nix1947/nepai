@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -149,6 +149,9 @@ export const StrategicOutlookView: React.FC<StrategicOutlookViewProps> = ({
   const [distillingSymbol, setDistillingSymbol] = useState<string | null>(null);
   const [actionMsg, setActionMsg] = useState<string | null>(null);
 
+  const initialSymbolRef = useRef(initialSymbol);
+  initialSymbolRef.current = initialSymbol;
+
   const loadHeatmap = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -160,9 +163,10 @@ export const StrategicOutlookView: React.FC<StrategicOutlookViewProps> = ({
       }
       const payload = (await res.json()) as StrategicOutlookHeatmapResponse;
       setData(payload);
+      const preferred = initialSymbolRef.current?.toUpperCase();
       setSelectedSymbol((prev) => {
-        if (initialSymbol && payload.rows.some((r) => r.symbol === initialSymbol.toUpperCase())) {
-          return initialSymbol.toUpperCase();
+        if (preferred && payload.rows.some((r) => r.symbol === preferred)) {
+          return prev === preferred ? prev : preferred;
         }
         if (prev && payload.rows.some((r) => r.symbol === prev)) return prev;
         return payload.rows[0]?.symbol || '';
@@ -172,15 +176,16 @@ export const StrategicOutlookView: React.FC<StrategicOutlookViewProps> = ({
     } finally {
       setLoading(false);
     }
-  }, [equityOnly, initialSymbol]);
+  }, [equityOnly]);
 
   useEffect(() => {
     void loadHeatmap();
   }, [loadHeatmap]);
 
   useEffect(() => {
-    if (initialSymbol && data?.rows.some((r) => r.symbol === initialSymbol.toUpperCase())) {
-      setSelectedSymbol(initialSymbol.toUpperCase());
+    const upper = initialSymbol?.toUpperCase();
+    if (upper && data?.rows.some((r) => r.symbol === upper)) {
+      setSelectedSymbol((prev) => (prev === upper ? prev : upper));
     }
   }, [initialSymbol, data]);
 

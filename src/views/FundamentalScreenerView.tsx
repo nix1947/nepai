@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Award,
@@ -292,9 +292,12 @@ export const FundamentalScreenerView: React.FC<FundamentalScreenerViewProps> = (
     }
   }, [initialSubView?.view, initialSubView?.tick]);
 
+  const onSymbolChangeRef = useRef(onSymbolChange);
+  onSymbolChangeRef.current = onSymbolChange;
+
   useEffect(() => {
-    if (selectedSymbol) onSymbolChange?.(selectedSymbol);
-  }, [selectedSymbol, onSymbolChange]);
+    if (selectedSymbol) onSymbolChangeRef.current?.(selectedSymbol);
+  }, [selectedSymbol]);
 
   const [overview, setOverview] = useState<ScreenerOverviewResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);

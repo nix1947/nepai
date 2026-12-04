@@ -22,6 +22,7 @@ import {
   type ChartLevel,
   type TradingViewChartHandle,
 } from '../components/TradingViewChart';
+import { Phase5CompanyIntelligencePanel } from '../components/phase5/Phase5CompanyIntelligencePanel';
 import { LOOKBACK_PRESETS, useTradingSettings } from '../hooks/useTradingSettings';
 import { useWatchlist } from '../hooks/useWatchlist';
 import type { ExplorerOverviewResponse } from '../types/fundamental';
@@ -98,6 +99,9 @@ export const StockExplorerView: React.FC<StockExplorerViewProps> = ({
   const { watchlist, hasSymbol, toggleSymbol } = useWatchlist();
   const chartRef = useRef<TradingViewChartHandle | null>(null);
 
+  const onSymbolChangeRef = useRef(onSymbolChange);
+  onSymbolChangeRef.current = onSymbolChange;
+
   useEffect(() => {
     if (initialSymbol) setSelectedSymbol(initialSymbol);
   }, [initialSymbol]);
@@ -159,7 +163,7 @@ export const StockExplorerView: React.FC<StockExplorerViewProps> = ({
 
   useEffect(() => {
     if (!selectedSymbol) return;
-    onSymbolChange?.(selectedSymbol);
+    onSymbolChangeRef.current?.(selectedSymbol);
     void loadSymbolData(selectedSymbol, equityOnly);
   }, [selectedSymbol, equityOnly, loadSymbolData]);
 
@@ -1426,6 +1430,17 @@ export const StockExplorerView: React.FC<StockExplorerViewProps> = ({
           symbol={selectedSymbol}
           companyName={last?.name || symbols.find((s) => s.symbol === selectedSymbol)?.name}
           autoLoad={false}
+        />
+      )}
+
+      {/* Phase 5 Complete 20-Metric Fundamental Dossier, Change Radar, Event Study & Knowledge Base */}
+      {selectedSymbol && (
+        <Phase5CompanyIntelligencePanel
+          bundle={explorer?.phase5}
+          symbol={selectedSymbol}
+          onKnowledgeExtracted={() => {
+            void loadSymbolData(selectedSymbol, equityOnly);
+          }}
         />
       )}
 

@@ -134,7 +134,7 @@ export class IntradayStore {
     fs.appendFileSync(filePath, `${JSON.stringify(tick)}\n`, 'utf8');
   }
 
-  public loadSessionTicks(tradingDate: string, maxLines = 480): CompactIntradayTick[] {
+  public loadSessionTicks(tradingDate: string, maxLines = 10_000): CompactIntradayTick[] {
     if (!DATE_RE.test(tradingDate)) return [];
     const filePath = this.getSessionFilePath(tradingDate);
     if (!fs.existsSync(filePath)) return [];
@@ -198,7 +198,7 @@ export class IntradayStore {
   public getStockIntradaySeries(symbol: string, tradingDate: string): StockIntradayPoint[] {
     const cleanSym = symbol.trim().toUpperCase();
     if (!SYMBOL_RE.test(cleanSym) || !DATE_RE.test(tradingDate)) return [];
-    const ticks = this.loadSessionTicks(tradingDate, 480);
+    const ticks = this.loadSessionTicks(tradingDate, 10_000);
     const series: StockIntradayPoint[] = [];
     let prevVol: number | null = null;
     let prevTurn: number | null = null;
@@ -238,7 +238,7 @@ export class IntradayStore {
     for (const file of files) {
       const dateStr = file.slice(6, -6);
       if (!DATE_RE.test(dateStr) || dateStr === excludeDate) continue;
-      const ticks = this.loadSessionTicks(dateStr, 480);
+      const ticks = this.loadSessionTicks(dateStr, 10_000);
       if (ticks.length < 4) continue;
       const finalTurn = ticks[ticks.length - 1]?.totalTurnover ?? 0;
       if (finalTurn <= 0) continue;
@@ -367,7 +367,7 @@ export class IntradayStore {
         ? tradingDate
         : availableDates[0] || new Date().toISOString().slice(0, 10);
 
-    const ticks = DATE_RE.test(targetDate) ? this.loadSessionTicks(targetDate, 480) : [];
+    const ticks = DATE_RE.test(targetDate) ? this.loadSessionTicks(targetDate, 10_000) : [];
     const seenSpike = new Set<string>();
     const firstSpikeOrigins: Array<{
       symbol: string;

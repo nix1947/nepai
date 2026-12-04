@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Database } from 'lucide-react';
 import { FinancialsVaultPanel } from '../components/FinancialsVaultPanel';
 import {
@@ -46,11 +46,14 @@ export const FinancialsVaultView: React.FC<FinancialsVaultViewProps> = ({
   const availableSymbols =
     allSymbols.length > 0 ? allSymbols.map((s) => s.symbol) : fallbackSymbols;
 
-  const handleSymbolChange = (sym: string) => {
-    const clean = sym.toUpperCase();
-    setCurrentSymbol(clean);
-    onSymbolChange?.(clean);
-  };
+  const handleSymbolChange = useCallback(
+    (sym: string) => {
+      const clean = sym.toUpperCase();
+      setCurrentSymbol(clean);
+      onSymbolChange?.(clean);
+    },
+    [onSymbolChange]
+  );
 
   return (
     <div className="space-y-4">

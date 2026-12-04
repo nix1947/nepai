@@ -155,7 +155,7 @@ function collectProjectFiles(
         if (entry.name.startsWith('.env') && entry.name !== '.env.example') continue;
         if (entry.name.endsWith('.log')) continue;
         const stat = fs.statSync(full);
-        if (stat.size > 5 * 1024 * 1024) continue; // skip oversized artifacts
+        if (stat.size > 25 * 1024 * 1024) continue; // skip oversized artifacts
         const buf = fs.readFileSync(full);
         const gitSha = crypto
           .createHash('sha1')
@@ -709,6 +709,55 @@ export async function syncFromGitHub(
     // Non-fatal floor sheet sync fallback
   }
 
+  // Also pull missing compressed today-price archives under data/today-price/
+  try {
+    const tpApiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(
+      repoName
+    )}/contents/${cleanPath
+      .split('/')
+      .map(encodeURIComponent)
+      .join('/')}/today-price?ref=${encodeURIComponent(branch)}`;
+    const tpListRes = await fetch(tpApiUrl, { headers: authHeaders() });
+    if (tpListRes.ok) {
+      const tpItems = (await tpListRes.json()) as Array<{
+        name?: string;
+        type?: string;
+        download_url?: string | null;
+      }>;
+      if (Array.isArray(tpItems)) {
+        const localTpDir = path.resolve(store.dataDir, 'today-price');
+        if (!fs.existsSync(localTpDir)) fs.mkdirSync(localTpDir, { recursive: true });
+        for (const item of tpItems) {
+          if (item.type !== 'file' || !item.name) continue;
+          const m = item.name.match(/^(\d{4}-\d{2}-\d{2})\.json\.gz$/);
+          if (!m) continue;
+          const target = path.join(localTpDir, item.name);
+          if (!force && fs.existsSync(target)) continue;
+          const rawUrl =
+            item.download_url &&
+            (item.download_url.startsWith('https://raw.githubusercontent.com/') ||
+              item.download_url.startsWith('https://api.github.com/'))
+              ? item.download_url
+              : `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(
+                  repoName
+                )}/${encodeURIComponent(branch)}/${cleanPath}/today-price/${encodeURIComponent(item.name)}`;
+          const dlRes = await fetch(rawUrl, { headers: authHeaders() });
+          if (dlRes.ok) {
+            const buf = Buffer.from(await dlRes.arrayBuffer());
+            if (buf.length > 0) {
+              const tmp = `${target}.${process.pid}.${Date.now()}.tmp`;
+              fs.writeFileSync(tmp, buf);
+              fs.renameSync(tmp, target);
+              fetchedFiles++;
+            }
+          }
+        }
+      }
+    }
+  } catch {
+    // Non-fatal today-price archive sync fallback
+  }
+
   return { fetchedFiles, skippedFiles, totalRows, latestDate, errors };
 }
 
@@ -772,48 +821,61 @@ export async function pushDayCsvToGitHub(
 
 export function collectDataFiles(
   dataDir: string,
-  cleanPath = 'data'
+  cleanPath = 'data',
+  extraDirs: Array<{ dir: string; prefix: string }> = []
 ): Array<{ repoPath: string; contentBase64: string; gitSha: string }> {
-  const root = path.resolve(dataDir);
-  if (!fs.existsSync(root)) return [];
   const normalizedPrefix = cleanPath.replace(/^\/+|\/+$/g, '') || 'data';
   const ignoredFiles = new Set(['.DS_Store', 'scheduler.json']);
   const ignoredDirs = new Set(['.git', 'node_modules']);
   const files: Array<{ repoPath: string; contentBase64: string; gitSha: string }> = [];
 
-  const walk = (dir: string) => {
-    const entries = fs.readdirSync(dir, { withFileTypes: true });
-    for (const entry of entries) {
-      const full = path.resolve(dir, entry.name);
-      if (!full.startsWith(root + path.sep)) continue;
-      if (entry.isDirectory()) {
-        if (ignoredDirs.has(entry.name)) continue;
-        const relDir = path.relative(root, full).replace(/\\/g, '/');
-        if (relDir === 'floorsheet/raw' || relDir.startsWith('floorsheet/raw/')) continue;
-        walk(full);
-      } else if (entry.isFile()) {
-        if (ignoredFiles.has(entry.name)) continue;
-        if (entry.name.startsWith('.env') || entry.name.endsWith('.log')) continue;
-        const stat = fs.statSync(full);
-        if (stat.size > 5 * 1024 * 1024) continue;
-        const buf = fs.readFileSync(full);
-        const rel = path.relative(root, full).replace(/\\/g, '/');
-        if (!rel || rel.startsWith('..')) continue;
-        const gitSha = crypto
-          .createHash('sha1')
-          .update(`blob ${buf.length}\0`)
-          .update(buf)
-          .digest('hex');
-        files.push({
-          repoPath: `${normalizedPrefix}/${rel}`,
-          contentBase64: buf.toString('base64'),
-          gitSha,
-        });
+  const collectFromRoot = (dirRoot: string, repoPrefix: string) => {
+    const root = path.resolve(dirRoot);
+    if (!fs.existsSync(root)) return;
+
+    const walk = (dir: string) => {
+      const entries = fs.readdirSync(dir, { withFileTypes: true });
+      for (const entry of entries) {
+        const full = path.resolve(dir, entry.name);
+        if (!full.startsWith(root + path.sep)) continue;
+        if (entry.isDirectory()) {
+          if (ignoredDirs.has(entry.name)) continue;
+          const relDir = path.relative(root, full).replace(/\\/g, '/');
+          if (relDir === 'floorsheet/raw' || relDir.startsWith('floorsheet/raw/')) continue;
+          walk(full);
+        } else if (entry.isFile()) {
+          if (ignoredFiles.has(entry.name)) continue;
+          if (entry.name.startsWith('.env') || entry.name.endsWith('.log') || entry.name.endsWith('.tmp')) continue;
+          const stat = fs.statSync(full);
+          if (stat.size > 25 * 1024 * 1024) continue;
+          const buf = fs.readFileSync(full);
+          const rel = path.relative(root, full).replace(/\\/g, '/');
+          if (!rel || rel.startsWith('..')) continue;
+          const gitSha = crypto
+            .createHash('sha1')
+            .update(`blob ${buf.length}\0`)
+            .update(buf)
+            .digest('hex');
+          files.push({
+            repoPath: `${repoPrefix}/${rel}`,
+            contentBase64: buf.toString('base64'),
+            gitSha,
+          });
+        }
       }
-    }
+    };
+
+    walk(root);
   };
 
-  walk(root);
+  collectFromRoot(dataDir, normalizedPrefix);
+  for (const extra of extraDirs) {
+    const cleanExtraPrefix = extra.prefix.replace(/^\/+|\/+$/g, '');
+    if (cleanExtraPrefix) {
+      collectFromRoot(extra.dir, cleanExtraPrefix);
+    }
+  }
+
   return files.sort((a, b) => a.repoPath.localeCompare(b.repoPath));
 }
 
@@ -833,7 +895,12 @@ export async function pushDataDirectoryToGitHub(
   return enqueueDataPush(async () => {
     const headers = authHeaders(true);
     const { owner, repoName, branch, cleanPath } = validateGitHubConfig(cfg);
-    const localFiles = collectDataFiles(dataDir, cleanPath);
+    const siblingRegArchive = path.resolve(dataDir, '..', 'regulatory-archive');
+    const extraDirs =
+      cleanPath === 'data' && fs.existsSync(siblingRegArchive)
+        ? [{ dir: siblingRegArchive, prefix: 'regulatory-archive' }]
+        : [];
+    const localFiles = collectDataFiles(dataDir, cleanPath, extraDirs);
 
     if (localFiles.length === 0) {
       return {

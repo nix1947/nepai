@@ -109,14 +109,17 @@ export const KnowledgeBaseAndReportPanel: React.FC<KnowledgeBaseAndReportPanelPr
   const [pdfBase64, setPdfBase64] = useState<string>('');
   const [forceReprocess, setForceReprocess] = useState<boolean>(false);
 
+  const defaultKbPath =
+    kbFiles.find((f) => f.relativePath.includes('investment_thesis.md'))?.relativePath ||
+    kbFiles[0]?.relativePath ||
+    '';
+
   useEffect(() => {
     setFiscalYear(metadata.latestAvailableFy || '2081/82');
-    const first =
-      kbFiles.find((f) => f.relativePath.includes('investment_thesis.md'))?.relativePath ||
-      kbFiles[0]?.relativePath ||
-      '';
-    setSelectedFile(first);
-  }, [symbol, metadata.latestAvailableFy, kbFiles]);
+    setSelectedFile((prev) =>
+      prev && kbFiles.some((f) => f.relativePath === prev) ? prev : defaultKbPath
+    );
+  }, [symbol, metadata.latestAvailableFy, defaultKbPath]);
 
   useEffect(() => {
     if (!selectedFile) {

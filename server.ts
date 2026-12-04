@@ -127,6 +127,7 @@ import {
   parseFloorSheetUploadPayload,
 } from './server/floorSheet/floorSheetStore.ts';
 import { FloorSheetScraper } from './server/floorSheet/floorSheetScraper.ts';
+import { syncFloorSheetArchiveFirst } from './server/floorSheet/floorSheetSyncService.ts';
 import {
   buildBrokerListResponse,
   buildBrokerProfileResponse,
@@ -172,6 +173,15 @@ import type {
   RegulatoryScreenerFilterKey,
   RegulatoryScreenerSortKey,
 } from './src/types/regulatory.ts';
+import { Phase5ArchiveStore } from './server/phase5/archiveStore.ts';
+import { Phase5EntityResolver } from './server/phase5/entityResolver.ts';
+import { Phase5MultiSourceHarvester } from './server/phase5/multiSourceHarvester.ts';
+import { extractAndPersistCompanyKnowledgeFacts } from './server/phase5/knowledgeExtractor.ts';
+import {
+  buildPhase5CompanyBundle,
+  buildUniverseRadarHighlights,
+} from './server/phase5/metricsEngine.ts';
+import type { Phase5SourcePortal } from './src/types/phase5.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -247,6 +257,52 @@ async function startServer() {
   const marketMemoryEngine = new MarketMemoryEngine(floorSheetStore);
   const phase2AlertsEngine = new Phase2AlertsEngine(floorSheetStore);
   const regulatoryIntelligence = new RegulatoryIntelligenceService(__dirname);
+  const phase5Archive = new Phase5ArchiveStore(DATA_DIR);
+  phase5Archive.init();
+  const phase5Resolver = new Phase5EntityResolver(phase5Archive);
+  const phase5Harvester = new Phase5MultiSourceHarvester(phase5Archive, phase5Resolver);
+
+  // Hydrate Phase 5 relational SQLite index cleanly from existing Phase 1-4 archives on boot
+  try {
+    phase5Archive.hydrateFromExistingRepository({
+      store,
+      vault: fundamentalVault,
+      kb: regulatoryKb,
+      getCompanyIntel: (sym) => companyIntel.getArchivedCompanyIntel(sym),
+    });
+    phase5Resolver.refreshCatalog(store, fundamentalVault);
+  } catch (err) {
+    console.warn('Phase 5 startup hydration warning:', err instanceof Error ? err.message : err);
+  }
+
+  scheduler.setTwiceDailyIntelHandler(async (slot) => {
+    const trigger = slot === '08:00' ? 'scheduled_0800' : 'scheduled_1500';
+    const run = await phase5Harvester.runHarvest({
+      store,
+      vault: fundamentalVault,
+      kb: regulatoryKb,
+      companyIntel,
+      options: {
+        mode: 'incremental',
+        trigger,
+        maxCompanies: 12,
+        maxPagesPerSection: 2,
+      },
+    });
+    const changed = run.documentsArchived > 0 || run.documentsUpdated > 0;
+    const cfg = scheduler.getStatus().config;
+    if (changed && cfg.pushToGitHub) {
+      await scheduler.triggerAutoGitHubPush(
+        'kb',
+        `chore(phase5): ${slot} NPT incremental company archive (+${run.documentsArchived} new, ${run.documentsUpdated} updated)`
+      );
+    }
+    return {
+      summary: `Discovered ${run.documentsDiscovered}, archived ${run.documentsArchived}, updated ${run.documentsUpdated}, failures ${run.failuresCount}.`,
+      changed,
+    };
+  });
+
   scheduler.setOnEodSavedHandler(() => {
     invalidateQuantFeedCache();
     liveEngine.refreshHistoricalBaselines();
@@ -544,6 +600,37 @@ async function startServer() {
       trigger,
     })
   );
+  scheduler.setDailyFloorSheetHandler(async ({ businessDate, force, trigger }) => {
+    const out = await syncFloorSheetArchiveFirst({
+      floorSheetStore,
+      marketStore: store,
+      floorSheetScraper,
+      marketMemoryEngine,
+      phase2AlertsEngine,
+      businessDate,
+      force: Boolean(force),
+      gzipArchive: true,
+      trigger,
+      skipEodPull: true,
+    });
+    if (!out.synced) {
+      return {
+        status: 'no_data',
+        tradingDate: businessDate ?? null,
+        contractsCount: 0,
+        message: out.reason || 'Floor sheet not published yet',
+      };
+    }
+    return {
+      status: out.skippedDuplicate ? 'skipped' : 'saved',
+      tradingDate: out.tradingDate ?? businessDate ?? null,
+      contractsCount: out.contractsCount ?? 0,
+      fromArchive: out.fromArchive,
+      message: out.skippedDuplicate
+        ? `FloorSheet ${out.tradingDate}: served from archive (${out.contractsCount} contracts)`
+        : `FloorSheet ${out.tradingDate}: permanently archived ${out.contractsCount} contracts`,
+    };
+  });
   scheduler.setTodaySearchedCounter(() => regulatoryKb.getDailySearchCountForDate());
   fundamentalMonitor.setOnDataUpdated(async (msg) => {
     await scheduler.triggerAutoGitHubPush('kb', `chore(financials): ${msg}`);
@@ -693,7 +780,7 @@ async function startServer() {
     const end = typeof req.query.end === 'string' && isValidDateStr(req.query.end)
       ? req.query.end
       : undefined;
-    const days = req.query.days ? Math.max(1, Math.min(500, Number(req.query.days))) : undefined;
+    const days = req.query.days ? Math.max(1, Math.min(20_000, Number(req.query.days))) : undefined;
     const history = store.getSymbolHistory(symbol, end, days);
     res.json({ symbol, history });
   });
@@ -1018,7 +1105,24 @@ async function startServer() {
         regProfile: regData.profile,
         regulatoryDocuments: regData.documents,
       });
-      res.json(overview);
+      const phase5 = buildPhase5CompanyBundle({
+        symbol,
+        companyName: overview.companyName,
+        sector: overview.sector,
+        sectorGroup: overview.sectorGroup,
+        marketPriceDate: overview.fundamental?.summary.market.date || store.getDates().slice(-1)[0] || null,
+        benchmarkFdRatePct: overview.benchmarkFdRatePct,
+        store,
+        archive: phase5Archive,
+        fundamental: overview.fundamental,
+        sectorBenchmark: overview.sectorBenchmark,
+        technical: overview.technical,
+        kbEntry: overview.kbEntry,
+        companyIntel: overview.companyIntel ?? null,
+        regProfile: regData.profile,
+        lockInEvents: overview.lockInEvents,
+      });
+      res.json({ ...overview, phase5 });
     } catch (err) {
       res.status(500).json({
         error: err instanceof Error ? err.message : 'Failed to build Explorer 360 overview',
@@ -1808,7 +1912,35 @@ async function startServer() {
         res.status(404).json({ error: `Company ${symbol} not found in universe` });
         return;
       }
-      res.json(detail);
+      const overview = buildExplorerOverview({
+        store,
+        vault: fundamentalVault,
+        kb: regulatoryKb,
+        companyIntel: companyIntel.getArchivedCompanyIntel(symbol),
+        symbol,
+        equityOnly,
+        monitorStatusMap: fundamentalMonitor.getStatusMap(),
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+        regProfile: regProfileMap.get(symbol) ?? null,
+      });
+      const phase5 = buildPhase5CompanyBundle({
+        symbol,
+        companyName: detail.summary.companyName,
+        sector: detail.summary.sector,
+        sectorGroup: detail.summary.sectorGroup,
+        marketPriceDate: detail.summary.market.date || store.getDates().slice(-1)[0] || null,
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+        store,
+        archive: phase5Archive,
+        fundamental: detail,
+        sectorBenchmark: overview.sectorBenchmark,
+        technical: overview.technical,
+        kbEntry: overview.kbEntry,
+        companyIntel: overview.companyIntel ?? null,
+        regProfile: regProfileMap.get(symbol) ?? null,
+        lockInEvents: overview.lockInEvents,
+      });
+      res.json({ ...detail, phase5 });
     } catch (err) {
       res.status(500).json({
         error: err instanceof Error ? err.message : 'Failed to inspect company fundamentals',
@@ -4406,69 +4538,22 @@ async function startServer() {
       }
       const force = Boolean(req.body?.force);
 
-      const eodEntry = await scheduler
-        .pullOfficialNepseEod({ date: businessDate, force, trigger: 'manual' })
-        .catch((e) => ({
-          status: 'error' as const,
-          tradingDate: businessDate ?? null,
-          rowsSaved: 0,
-          message: e instanceof Error ? e.message : 'Official EOD sync skipped',
-        }));
-
-      const fsRes = await floorSheetScraper.fetchFloorSheetWithFallback({ businessDate });
-      if (fsRes.status === 'no_data') {
-        res.status(200).json({
-          synced: false,
-          reason: fsRes.reason,
-          marketStatus: fsRes.marketStatus,
-          eodStatus: eodEntry.message,
-          availableDates: floorSheetStore.getAvailableDates(),
-        });
-        return;
-      }
-
-      const saveOut = floorSheetStore.saveSession(fsRes.session, {
-        rawPayload: fsRes.rawRecords,
-        skipIfCompleteWithSameOrMore: !force,
-      });
-
-      scheduler.recordExternalLog({
+      const result = await syncFloorSheetArchiveFirst({
+        floorSheetStore,
+        marketStore: store,
+        floorSheetScraper,
+        marketMemoryEngine,
+        phase2AlertsEngine,
+        pullEodFn: (opts) => scheduler.pullOfficialNepseEod(opts),
+        recordLogFn: (entry) => scheduler.recordExternalLog(entry),
+        triggerGitHubPushFn: (trigger, msg) => scheduler.triggerAutoGitHubPush(trigger, msg),
+        businessDate,
+        force,
+        gzipArchive: true,
         trigger: 'manual',
-        status: saveOut.skippedDuplicate ? 'skipped' : 'success',
-        tradingDate: saveOut.tradingDate,
-        rowsSaved: saveOut.contractsCount,
-        durationMs: 0,
-        message: saveOut.skippedDuplicate
-          ? `Floor sheet ${saveOut.tradingDate} already archived (${saveOut.contractsCount} contracts).`
-          : `Floor sheet ${saveOut.tradingDate}: saved ${saveOut.contractsCount} contracts (${fsRes.session.validation.source}, status=${fsRes.session.validation.status}).`,
       });
 
-      if (!saveOut.skippedDuplicate) {
-        try {
-          marketMemoryEngine.syncAndEvaluate(store, saveOut.tradingDate);
-          phase2AlertsEngine.evaluateAndStoreAlerts({
-            marketStore: store,
-            date: saveOut.tradingDate,
-          });
-        } catch {
-          // non-fatal Phase 2 post-sync indexing
-        }
-        void scheduler.triggerAutoGitHubPush(
-          'manual',
-          `chore(data): official NEPSE floor sheet & EOD (${saveOut.tradingDate})`
-        );
-      }
-
-      res.json({
-        synced: true,
-        tradingDate: saveOut.tradingDate,
-        contractsCount: saveOut.contractsCount,
-        skippedDuplicate: saveOut.skippedDuplicate,
-        source: fsRes.session.validation.source,
-        validationStatus: fsRes.session.validation.status,
-        eodStatus: eodEntry.message,
-        availableDates: floorSheetStore.getAvailableDates(),
-      });
+      res.json(result);
     } catch (err) {
       res.status(502).json({
         error: err instanceof Error ? err.message : 'Floor sheet sync failed',
@@ -4960,6 +5045,14 @@ async function startServer() {
         sources: requestedSources && requestedSources.length > 0 ? requestedSources : undefined,
         maxDocs,
       });
+      const newCount = Number(result.collectorSummary?.new_count ?? 0);
+      const updatedCount = Number(result.collectorSummary?.updated_count ?? 0);
+      if (newCount > 0 || updatedCount > 0) {
+        void scheduler.triggerAutoGitHubPush(
+          'kb',
+          `chore(regulatory): archive +${newCount} new, ${updatedCount} updated regulatory notice(s) (${getNepalDateStr()})`
+        );
+      }
       res.json(result);
     } catch (err) {
       res.status(502).json({
@@ -5072,6 +5165,266 @@ async function startServer() {
     } catch (err) {
       res.status(500).json({
         error: err instanceof Error ? err.message : `Failed to load regulatory profile for ${symbol}`,
+      });
+    }
+  });
+
+  // ---------------------------------------------------------------- Phase 5 Historical Company Intelligence & Archive Routes
+  app.get('/api/phase5/dashboard', (_req, res) => {
+    try {
+      const totals = phase5Archive.getDashboardCounts();
+      const sourceHealth = phase5Archive.getSourceHealth();
+      const recentRuns = phase5Archive.getRecentRuns(20);
+      const unmatchedQueue = phase5Archive.getUnmatchedQueue('pending', 100);
+      const companiesCoverage = phase5Archive.getAllCompanies();
+      const radarHighlights = buildUniverseRadarHighlights({
+        archive: phase5Archive,
+        vault: fundamentalVault,
+        limit: 25,
+      });
+      res.json({
+        generatedAt: new Date().toISOString(),
+        archiveRootDir: phase5Archive.archiveRootDir,
+        sqliteDbPath: phase5Archive.sqliteDbPath,
+        totals,
+        sourceHealth,
+        recentRuns,
+        unmatchedQueue,
+        companiesCoverage,
+        radarHighlights,
+        monitoringSchedule: {
+          morningTimeNpt: '08:00 AM',
+          afternoonTimeNpt: '03:00 PM',
+          timezone: 'Asia/Kathmandu',
+          nextRunsDescription: 'Twice daily automated incremental monitoring (08:00 AM & 03:00 PM NPT)',
+        },
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load Phase 5 Archive Dashboard',
+      });
+    }
+  });
+
+  app.get('/api/phase5/radar', (req, res) => {
+    try {
+      const categoryFilter = typeof req.query.category === 'string' ? req.query.category.trim() : '';
+      const urgencyFilter = typeof req.query.urgency === 'string' ? req.query.urgency.trim() : '';
+      let items = buildUniverseRadarHighlights({
+        archive: phase5Archive,
+        vault: fundamentalVault,
+        limit: 80,
+      });
+      if (categoryFilter) {
+        items = items.filter((i) => i.category === categoryFilter);
+      }
+      if (urgencyFilter) {
+        items = items.filter((i) => i.urgency === urgencyFilter);
+      }
+      res.json({
+        generatedAt: new Date().toISOString(),
+        total: items.length,
+        items,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to compute Phase 5 Change Radar',
+      });
+    }
+  });
+
+  app.get('/api/phase5/company/:symbol', (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const regData = regulatoryIntelligence.getCompanyProfile(
+        symbol,
+        store,
+        fundamentalVault,
+        regulatoryKb
+      );
+      const overview = buildExplorerOverview({
+        store,
+        vault: fundamentalVault,
+        kb: regulatoryKb,
+        companyIntel: companyIntel.getArchivedCompanyIntel(symbol),
+        symbol,
+        equityOnly: false,
+        monitorStatusMap: fundamentalMonitor.getStatusMap(),
+        benchmarkFdRatePct: parseBenchmarkFdRate(),
+        regProfile: regData.profile,
+        regulatoryDocuments: regData.documents,
+      });
+      const bundle = buildPhase5CompanyBundle({
+        symbol,
+        companyName: overview.companyName,
+        sector: overview.sector,
+        sectorGroup: overview.sectorGroup,
+        marketPriceDate: overview.fundamental?.summary.market.date || store.getDates().slice(-1)[0] || null,
+        benchmarkFdRatePct: overview.benchmarkFdRatePct,
+        store,
+        archive: phase5Archive,
+        fundamental: overview.fundamental,
+        sectorBenchmark: overview.sectorBenchmark,
+        technical: overview.technical,
+        kbEntry: overview.kbEntry,
+        companyIntel: overview.companyIntel ?? null,
+        regProfile: regData.profile,
+        lockInEvents: overview.lockInEvents,
+      });
+      res.json(bundle);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : `Failed to load Phase 5 intelligence for ${symbol}`,
+      });
+    }
+  });
+
+  app.get('/api/phase5/document/:docId/versions', (req, res) => {
+    const docId = String(req.params.docId || '').trim();
+    if (!/^[A-Za-z0-9_-]{4,64}$/.test(docId)) {
+      res.status(400).json({ error: 'Invalid document ID' });
+      return;
+    }
+    try {
+      const doc = phase5Archive.getSourceDocumentById(docId);
+      if (!doc) {
+        res.status(404).json({ error: 'Document not found' });
+        return;
+      }
+      res.json({
+        document: doc,
+        versions: phase5Archive.getDocumentVersions(docId),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load document version history',
+      });
+    }
+  });
+
+  app.post('/api/phase5/harvest', async (req, res) => {
+    try {
+      const modeRaw = String(req.body?.mode || 'incremental').trim();
+      const mode = (['backfill', 'incremental', 'targeted', 'retry_failed'].includes(modeRaw)
+        ? modeRaw
+        : 'incremental') as 'backfill' | 'incremental' | 'targeted' | 'retry_failed';
+      const sourcesRaw = Array.isArray(req.body?.sources)
+        ? req.body.sources
+            .map((s: unknown) => String(s || '').trim().toLowerCase())
+            .filter((s: string): s is Phase5SourcePortal =>
+              ['sharesansar', 'merolagani', 'nepsealpha'].includes(s)
+            )
+        : undefined;
+      const symbols = Array.isArray(req.body?.symbols)
+        ? req.body.symbols
+            .map((s: unknown) => String(s || '').trim().toUpperCase())
+            .filter(isValidSymbol)
+        : undefined;
+      const maxCompanies = Math.max(
+        1,
+        Math.min(120, Number.isFinite(Number(req.body?.maxCompanies)) ? Number(req.body.maxCompanies) : mode === 'backfill' ? 20 : 8)
+      );
+      const maxPagesPerSection = Math.max(
+        1,
+        Math.min(50, Number.isFinite(Number(req.body?.maxPagesPerSection)) ? Number(req.body.maxPagesPerSection) : mode === 'backfill' ? 5 : 2)
+      );
+
+      const run = await phase5Harvester.runHarvest({
+        store,
+        vault: fundamentalVault,
+        kb: regulatoryKb,
+        companyIntel,
+        options: {
+          mode,
+          trigger: 'manual',
+          sources: sourcesRaw && sourcesRaw.length > 0 ? sourcesRaw : undefined,
+          symbols: symbols && symbols.length > 0 ? symbols : undefined,
+          maxCompanies,
+          maxPagesPerSection,
+          force: Boolean(req.body?.force),
+        },
+      });
+
+      const cfg = scheduler.getStatus().config;
+      if ((run.documentsArchived > 0 || run.documentsUpdated > 0) && cfg.pushToGitHub) {
+        void scheduler.triggerAutoGitHubPush(
+          'kb',
+          `chore(phase5): manual ${mode} archive sync (+${run.documentsArchived} new, ${run.documentsUpdated} updated)`
+        );
+      }
+
+      res.json({
+        run,
+        totals: phase5Archive.getDashboardCounts(),
+        sourceHealth: phase5Archive.getSourceHealth(),
+      });
+    } catch (err) {
+      res.status(err instanceof Error && err.message.includes('already active') ? 409 : 500).json({
+        error: err instanceof Error ? err.message : 'Phase 5 archive harvest failed',
+      });
+    }
+  });
+
+  app.post('/api/phase5/company/:symbol/extract-knowledge', async (req, res) => {
+    const symbol = String(req.params.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const cov = phase5Archive.getCompanyCoverage(symbol);
+      const out = await extractAndPersistCompanyKnowledgeFacts({
+        archive: phase5Archive,
+        symbol,
+        companyName: cov?.companyName || symbol,
+        useAi: req.body?.useAi !== false,
+      });
+      res.json({
+        symbol,
+        ...out,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to extract knowledge facts',
+      });
+    }
+  });
+
+  app.post('/api/phase5/unmatched/:queueId/resolve', (req, res) => {
+    const queueId = String(req.params.queueId || '').trim();
+    if (!/^[A-Za-z0-9_-]{4,64}$/.test(queueId)) {
+      res.status(400).json({ error: 'Invalid queue ID' });
+      return;
+    }
+    const action = req.body?.action === 'ignored' ? 'ignored' : 'resolved';
+    const rawSym = req.body?.symbol ? String(req.body.symbol).trim().toUpperCase() : null;
+    if (action === 'resolved' && (!rawSym || !isValidSymbol(rawSym))) {
+      res.status(400).json({ error: 'Valid NEPSE ticker symbol is required when resolving' });
+      return;
+    }
+    try {
+      const updated = phase5Archive.resolveUnmatchedItem(
+        queueId,
+        rawSym,
+        action,
+        req.body?.saveAlias !== false
+      );
+      if (!updated) {
+        res.status(404).json({ error: 'Queue entry not found' });
+        return;
+      }
+      phase5Resolver.refreshCatalog(store, fundamentalVault);
+      res.json({
+        resolved: updated,
+        totals: phase5Archive.getDashboardCounts(),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to resolve unmatched queue entry',
       });
     }
   });

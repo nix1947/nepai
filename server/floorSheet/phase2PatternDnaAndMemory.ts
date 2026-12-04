@@ -624,11 +624,8 @@ export class MarketMemoryEngine {
     }
 
     file.updatedAt = new Date().toISOString();
-    // Retain up to 5000 most recent snapshots cleanly
-    if (file.snapshots.length > 5000) {
-      file.snapshots.sort((a, b) => a.date.localeCompare(b.date));
-      file.snapshots = file.snapshots.slice(-5000);
-    }
+    // Keep full permanent historical memory forever across all trading days
+    file.snapshots.sort((a, b) => a.date.localeCompare(b.date));
     this.saveFile(file);
 
     return this.buildReport(file, upToDate);

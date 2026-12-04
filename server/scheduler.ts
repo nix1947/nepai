@@ -34,6 +34,20 @@ export type DailyKbHandler = (opts: {
   trigger: 'scheduled' | 'manual';
 }) => Promise<DailyKbRunResult>;
 
+export interface DailyFloorSheetResult {
+  status: 'saved' | 'skipped' | 'no_data' | 'error';
+  tradingDate: string | null;
+  contractsCount: number;
+  fromArchive?: boolean;
+  message: string;
+}
+
+export type DailyFloorSheetHandler = (opts: {
+  businessDate?: string;
+  force?: boolean;
+  trigger: 'scheduled' | 'manual';
+}) => Promise<DailyFloorSheetResult>;
+
 const DEFAULT_CONFIG: SchedulerConfig = {
   enabled: true,
   time: '15:40', // After 3:30 PM NPT close
@@ -130,9 +144,13 @@ export class DailyScheduler {
   private lastGitHubPushDate: string | null = null;
   private lastGitHubPushAt: string | null = null;
   private dailyKbHandler: DailyKbHandler | null = null;
+  private dailyFloorSheetHandler: DailyFloorSheetHandler | null = null;
+  private twiceDailyIntelHandler: ((slot: '08:00' | '15:00') => Promise<{ summary: string; changed: boolean }>) | null = null;
   private onEodSavedHandler: ((date: string, rowCount: number) => void) | null = null;
   private todaySearchedCounter: (() => number) | null = null;
   private task: ScheduledTask | null = null;
+  private morningIntelTask: ScheduledTask | null = null;
+  private afternoonIntelTask: ScheduledTask | null = null;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
   private running = false;
   private backfill: BackfillStatus = {
@@ -169,6 +187,16 @@ export class DailyScheduler {
 
   public setDailyKbHandler(handler: DailyKbHandler): void {
     this.dailyKbHandler = handler;
+  }
+
+  public setDailyFloorSheetHandler(handler: DailyFloorSheetHandler): void {
+    this.dailyFloorSheetHandler = handler;
+  }
+
+  public setTwiceDailyIntelHandler(
+    handler: (slot: '08:00' | '15:00') => Promise<{ summary: string; changed: boolean }>
+  ): void {
+    this.twiceDailyIntelHandler = handler;
   }
 
   public setOnEodSavedHandler(handler: (date: string, rowCount: number) => void): void {
@@ -366,6 +394,14 @@ export class DailyScheduler {
       this.task.stop();
       this.task = null;
     }
+    if (this.morningIntelTask) {
+      this.morningIntelTask.stop();
+      this.morningIntelTask = null;
+    }
+    if (this.afternoonIntelTask) {
+      this.afternoonIntelTask.stop();
+      this.afternoonIntelTask = null;
+    }
     if (this.retryTimer) {
       clearTimeout(this.retryTimer);
       this.retryTimer = null;
@@ -384,6 +420,47 @@ export class DailyScheduler {
       {
         timezone: this.config.timezone,
       }
+    );
+
+    const runIntelSlot = async (slot: '08:00' | '15:00') => {
+      if (!this.twiceDailyIntelHandler) return;
+      const started = Date.now();
+      try {
+        const res = await this.twiceDailyIntelHandler(slot);
+        this.appendLog({
+          trigger: 'scheduled',
+          status: 'success',
+          tradingDate: getDatePartsInTz(new Date(), 'Asia/Kathmandu').dateStr,
+          rowsSaved: res.changed ? 1 : 0,
+          durationMs: Date.now() - started,
+          message: `Phase 5 twice-daily monitor (${slot} NPT): ${res.summary}`,
+        });
+      } catch (err) {
+        this.appendLog({
+          trigger: 'scheduled',
+          status: 'error',
+          tradingDate: getDatePartsInTz(new Date(), 'Asia/Kathmandu').dateStr,
+          rowsSaved: 0,
+          durationMs: Date.now() - started,
+          message: `Phase 5 monitor (${slot} NPT) failed: ${err instanceof Error ? err.message : 'Unknown error'}`,
+        });
+      }
+    };
+
+    // Twice-daily Phase 5 incremental company intelligence monitor (08:00 AM & 03:00 PM Asia/Kathmandu)
+    this.morningIntelTask = cron.schedule(
+      '0 8 * * *',
+      () => {
+        void runIntelSlot('08:00');
+      },
+      { timezone: 'Asia/Kathmandu' }
+    );
+    this.afternoonIntelTask = cron.schedule(
+      '0 15 * * *',
+      () => {
+        void runIntelSlot('15:00');
+      },
+      { timezone: 'Asia/Kathmandu' }
     );
   }
 
@@ -617,18 +694,61 @@ export class DailyScheduler {
       const { date, rows, marketStatus } = official;
       const alreadyLoaded = this.store.hasDate(date);
       if (alreadyLoaded && opts?.force === false) {
+        if (!this.store.hasTodayPriceArchive(date)) {
+          this.store.saveTodayPriceArchive(date, rows, {
+            source: 'nepse_official',
+            sourceUrl: 'https://nepalstock.com.np/today-price',
+            marketStatus,
+          });
+        }
+        let fsAlreadyNote = '';
+        if (this.dailyFloorSheetHandler && (marketStatus === 'CLOSE' || Boolean(reqDate))) {
+          try {
+            const fsOut = await this.dailyFloorSheetHandler({
+              businessDate: date,
+              force: false,
+              trigger,
+            });
+            if (fsOut.status === 'saved') {
+              fsAlreadyNote = ` · ${fsOut.message}`;
+            }
+          } catch {
+            // Non-fatal secondary floor sheet archive check
+          }
+        }
         return this.appendLog({
           trigger,
           status: 'skipped',
           tradingDate: date,
           rowsSaved: 0,
           durationMs: Date.now() - started,
-          message: `Official NEPSE /today-price: ${date}.csv already loaded (${rows.length} rows available).`,
+          message: `Official NEPSE /today-price: ${date}.csv already loaded (${rows.length} rows available)${fsAlreadyNote}.`,
         });
       }
 
       const saved = this.store.saveDayRows(date, rows);
+      this.store.saveTodayPriceArchive(date, rows, {
+        source: 'nepse_official',
+        sourceUrl: 'https://nepalstock.com.np/today-price',
+        marketStatus,
+      });
       this.onEodSavedHandler?.(date, saved);
+
+      let fsNote = '';
+      if (this.dailyFloorSheetHandler && (marketStatus === 'CLOSE' || Boolean(reqDate))) {
+        try {
+          const fsOut = await this.dailyFloorSheetHandler({
+            businessDate: date,
+            force: Boolean(opts?.force),
+            trigger,
+          });
+          if (fsOut.status === 'saved') {
+            fsNote = ` · ${fsOut.message}`;
+          }
+        } catch {
+          // Non-fatal secondary floor sheet archival
+        }
+      }
 
       let pushNote = '';
       if (this.config.pushToGitHub && this.config.githubRepo && process.env.GITHUB_TOKEN?.trim()) {
@@ -659,7 +779,7 @@ export class DailyScheduler {
         tradingDate: date,
         rowsSaved: saved,
         durationMs: Date.now() - started,
-        message: `Official NEPSE /today-price (${marketStatus}): saved ${saved} closing rows for ${date}${pushNote}.`,
+        message: `Official NEPSE /today-price (${marketStatus}): saved ${saved} closing rows for ${date}${fsNote}${pushNote}.`,
       });
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -788,6 +908,11 @@ export class DailyScheduler {
                 pulledOfficial = true;
               } else {
                 const saved = this.store.saveDayRows(date, rows);
+                this.store.saveTodayPriceArchive(date, rows, {
+                  source: 'nepse_official',
+                  sourceUrl: 'https://nepalstock.com.np/today-price',
+                  marketStatus,
+                });
                 this.onEodSavedHandler?.(date, saved);
                 totalRows += saved;
                 latestDate = date;
@@ -842,6 +967,38 @@ export class DailyScheduler {
               );
             }
           }
+        }
+      }
+
+      // 2b. Daily Floor Sheet permanent archive for settled EOD date (archive-first, no repeat crawl)
+      const todayInTzFs = getDatePartsInTz(new Date(), this.config.timezone).dateStr;
+      const fsTargetDate = latestDate || (this.store.hasDate(todayInTzFs) ? todayInTzFs : null);
+      if (
+        this.dailyFloorSheetHandler &&
+        fsTargetDate &&
+        this.store.hasDate(fsTargetDate) &&
+        (this.config.sourceMode === 'nepse' ||
+          this.config.sourceMode === 'sharesansar' ||
+          this.config.sourceMode === 'both')
+      ) {
+        try {
+          const fsRes = await this.dailyFloorSheetHandler({
+            businessDate: fsTargetDate,
+            force: false,
+            trigger,
+          });
+          if (fsRes.status === 'saved') {
+            didWork = true;
+            notes.push(fsRes.message);
+          } else if (fsRes.status === 'skipped') {
+            notes.push(`FloorSheet: ${fsTargetDate} already archived`);
+          } else if (fsRes.status === 'no_data') {
+            notes.push(`FloorSheet: ${fsRes.message}`);
+          }
+        } catch (fsErr) {
+          notes.push(
+            `FloorSheet skipped: ${fsErr instanceof Error ? fsErr.message : String(fsErr)}`
+          );
         }
       }
 

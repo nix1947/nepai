@@ -2,6 +2,7 @@ import type {
   CompanyRegulatoryProfileV4,
   DistilledRegulatoryDocument,
 } from './regulatory';
+import type { Phase5CompanyIntelligenceBundle } from './phase5';
 
 export type DataProvenance = 'Reported' | 'Calculated' | 'Estimate' | 'Unavailable';
 
@@ -563,6 +564,7 @@ export interface CompanyFundamentalDetailResponse {
   investorDetails: Record<InvestorId, InvestorScoreResult>;
   statements: QuarterlyStatementRecord[];
   officialSources: Array<{ title: string; uri: string; category: string }>;
+  phase5?: Phase5CompanyIntelligenceBundle | null;
 }
 
 export interface SectorPeerMetricsAvg {
@@ -681,6 +683,7 @@ export interface ExplorerOverviewResponse {
   companyIntel?: CompanyIntelDetailResponse | null;
   regulatoryProfile?: CompanyRegulatoryProfileV4 | null;
   regulatoryDocuments?: DistilledRegulatoryDocument[];
+  phase5?: Phase5CompanyIntelligenceBundle | null;
 }
 
 export interface MonitorSymbolEntry {

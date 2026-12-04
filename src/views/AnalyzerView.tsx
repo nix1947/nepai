@@ -222,9 +222,12 @@ export const AnalyzerView: React.FC<AnalyzerViewProps> = ({
     }
   }, [initialSymbol]);
 
+  const onSymbolChangeRef = useRef(onSymbolChange);
+  onSymbolChangeRef.current = onSymbolChange;
+
   useEffect(() => {
-    if (symbol) onSymbolChange?.(symbol);
-  }, [symbol, onSymbolChange]);
+    if (symbol) onSymbolChangeRef.current?.(symbol);
+  }, [symbol]);
 
   useEffect(() => {
     if (!replayActive && dates.length > 0) {

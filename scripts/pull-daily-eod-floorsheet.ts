@@ -159,13 +159,25 @@ async function main() {
               existingRows.length > 0 && rowsSignature(existingRows) === rowsSignature(official.rows);
 
             if (sameData && !args.force) {
+              if (!marketStore.hasTodayPriceArchive(official.date)) {
+                marketStore.saveTodayPriceArchive(official.date, official.rows, {
+                  source: 'nepse_official',
+                  sourceUrl: 'https://nepalstock.com.np/today-price',
+                  marketStatus: official.marketStatus,
+                });
+              }
               console.log(
                 `[EOD] data/${official.date}.csv up to date (${official.rows.length} rows, marketStatus=${official.marketStatus}).`
               );
             } else {
               const saved = marketStore.saveDayRows(official.date, official.rows);
+              marketStore.saveTodayPriceArchive(official.date, official.rows, {
+                source: 'nepse_official',
+                sourceUrl: 'https://nepalstock.com.np/today-price',
+                marketStatus: official.marketStatus,
+              });
               console.log(
-                `[EOD] Saved ${saved} closing rows from Official NEPSE /today-price (${official.marketStatus}) -> data/${official.date}.csv`
+                `[EOD] Saved ${saved} closing rows from Official NEPSE /today-price (${official.marketStatus}) -> data/${official.date}.csv + data/today-price/${official.date}.json.gz`
               );
             }
             eodSavedAtLeastOnce = true;

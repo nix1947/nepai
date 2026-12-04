@@ -36,7 +36,7 @@ import {
   normalizeShareSansarSnapshot,
 } from './fundamentalVault.ts';
 import { classifySectorGroup } from './nepalCalendar.ts';
-import type { RegulatoryKnowledgeBase } from './regulatoryKnowledgeBase.ts';
+import { getNepalDateStr, type RegulatoryKnowledgeBase } from './regulatoryKnowledgeBase.ts';
 
 const BROWSER_UA =
   'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
@@ -2722,6 +2722,27 @@ Return ONLY valid JSON:
     const warnings: string[] = [];
 
     const existing = this.getArchivedCompanyIntel(symbol);
+    const todayNpt = getNepalDateStr();
+    const existingCursor = this.loadCursor();
+    const lastScrapedIso = existingCursor.lastScrapedBySymbol[symbol];
+    const alreadyScrapedToday =
+      typeof lastScrapedIso === 'string' &&
+      !Number.isNaN(Date.parse(lastScrapedIso)) &&
+      getNepalDateStr(new Date(lastScrapedIso)) === todayNpt;
+    if (
+      !params.force &&
+      alreadyScrapedToday &&
+      existing.archived &&
+      existing.shareSansar &&
+      existing.nepseAlpha &&
+      existing.nepseAlpha.sourceMode !== 'cloudflare_blocked'
+    ) {
+      return {
+        detail: existing,
+        warnings: [`Already archived today (${todayNpt}); serving permanent local archive.`],
+        quarterlyUpdated: false,
+      };
+    }
 
     const [naRes, ssRes] = await Promise.all([
       this.fetchNepseAlphaCompanyIntel(symbol),

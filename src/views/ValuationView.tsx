@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
@@ -131,6 +131,9 @@ export const ValuationView: React.FC<ValuationViewProps> = ({
   const [refreshingPolicy, setRefreshingPolicy] = useState<boolean>(false);
   const [policyNotice, setPolicyNotice] = useState<string | null>(null);
 
+  const onSymbolChangeRef = useRef(onSymbolChange);
+  onSymbolChangeRef.current = onSymbolChange;
+
   useEffect(() => {
     if (initialSymbol) {
       setSelectedSymbol(initialSymbol.toUpperCase());
@@ -208,10 +211,10 @@ export const ValuationView: React.FC<ValuationViewProps> = ({
   useEffect(() => {
     if (selectedSymbol) {
       setPolicyNotice(null);
-      onSymbolChange?.(selectedSymbol);
+      onSymbolChangeRef.current?.(selectedSymbol);
       void loadDossier(selectedSymbol);
     }
-  }, [selectedSymbol, loadDossier, onSymbolChange]);
+  }, [selectedSymbol, loadDossier]);
 
   const handleRefreshRatingsAndPolicy = async () => {
     if (!selectedSymbol) return;

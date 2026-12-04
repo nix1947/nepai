@@ -16,6 +16,7 @@ import type {
   CompanyRegulatoryProfileV4,
   DistilledRegulatoryDocument,
 } from '../../src/types/regulatory.ts';
+import type { Phase5CompanyIntelligenceBundle } from '../../src/types/phase5.ts';
 import { analyzeSymbolFromStore } from '../analyzer/index.ts';
 import type { MarketStore } from '../marketStore.ts';
 import { getNepseSector } from '../sectors.ts';
@@ -61,6 +62,7 @@ export function buildExplorerOverview(params: {
   benchmarkFdRatePct?: number;
   regProfile?: CompanyRegulatoryProfileV4 | null;
   regulatoryDocuments?: DistilledRegulatoryDocument[];
+  phase5?: Phase5CompanyIntelligenceBundle | null;
 }): ExplorerOverviewResponse {
   const {
     store,
@@ -73,6 +75,7 @@ export function buildExplorerOverview(params: {
     benchmarkFdRatePct = 6.5,
     regProfile = null,
     regulatoryDocuments = [],
+    phase5 = null,
   } = params;
 
   const sym = symbol.trim().toUpperCase();
@@ -186,6 +189,7 @@ export function buildExplorerOverview(params: {
     companyIntel,
     regulatoryProfile: regProfile,
     regulatoryDocuments,
+    phase5,
   };
 }
 

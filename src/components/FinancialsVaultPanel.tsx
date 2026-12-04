@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Database,
   Download,
@@ -70,6 +70,10 @@ export const FinancialsVaultPanel: React.FC<FinancialsVaultPanelProps> = ({
   const [scraping, setScraping] = useState<boolean>(false);
   const [batchScraping, setBatchScraping] = useState<boolean>(false);
   const [statusMsg, setStatusMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const onSymbolChangeRef = useRef(onSymbolChange);
+  onSymbolChangeRef.current = onSymbolChange;
+  const lastLoadedSymbolRef = useRef<string | null>(null);
+  const lastNotifiedSymbolRef = useRef<string | null>(null);
 
   const loadIntelForSymbol = useCallback(async (sym: string) => {
     try {
@@ -100,10 +104,14 @@ export const FinancialsVaultPanel: React.FC<FinancialsVaultPanelProps> = ({
     async (sym: string, forceScrape = false) => {
       const clean = sym.trim().toUpperCase();
       if (!clean) return;
+      lastLoadedSymbolRef.current = clean;
       setActiveSymbol(clean);
       setSymbolInput(clean);
       setStatusMsg(null);
-      onSymbolChange?.(clean);
+      if (lastNotifiedSymbolRef.current !== clean) {
+        lastNotifiedSymbolRef.current = clean;
+        onSymbolChangeRef.current?.(clean);
+      }
       void loadIntelForSymbol(clean);
 
       if (!forceScrape) {
@@ -152,7 +160,7 @@ export const FinancialsVaultPanel: React.FC<FinancialsVaultPanelProps> = ({
         setScraping(false);
       }
     },
-    [loadSavedIndex, onSymbolChange]
+    [loadSavedIndex, loadIntelForSymbol]
   );
 
   useEffect(() => {
@@ -160,8 +168,9 @@ export const FinancialsVaultPanel: React.FC<FinancialsVaultPanelProps> = ({
   }, [loadSavedIndex]);
 
   useEffect(() => {
-    if (selectedSymbolExternal) {
-      void loadOrScrapeSymbol(selectedSymbolExternal, false);
+    const cleanExternal = selectedSymbolExternal?.trim().toUpperCase() || null;
+    if (cleanExternal && cleanExternal !== lastLoadedSymbolRef.current) {
+      void loadOrScrapeSymbol(cleanExternal, false);
     }
   }, [selectedSymbolExternal, loadOrScrapeSymbol]);
 

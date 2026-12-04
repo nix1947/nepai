@@ -761,10 +761,7 @@ export class Phase2AlertsEngine {
 
     if (newlyAddedCount > 0) {
       file.updatedAt = new Date().toISOString();
-      if (file.alerts.length > 3000) {
-        file.alerts.sort((a, b) => a.tradingDate.localeCompare(b.tradingDate));
-        file.alerts = file.alerts.slice(-3000);
-      }
+      file.alerts.sort((a, b) => a.tradingDate.localeCompare(b.tradingDate));
       this.saveFile(file);
     }
 

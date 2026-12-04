@@ -7,6 +7,7 @@ import {
   BarChart3,
   Bell,
   BookOpen,
+  Brain,
   Briefcase,
   CalendarClock,
   CandlestickChart,
@@ -94,6 +95,9 @@ import { FloorSheetDashboardView } from './views/FloorSheetDashboardView';
 import { BrokerIntelligenceView } from './views/BrokerIntelligenceView';
 import { StockFloorSheetView } from './views/StockFloorSheetView';
 import { TradingIntelligenceView } from './views/TradingIntelligenceView';
+import { TradeOpportunityRadarView } from './views/TradeOpportunityRadarView';
+import { MarketMemoryAndDnaView } from './views/MarketMemoryAndDnaView';
+import { MarketWidePhase2View } from './views/MarketWidePhase2View';
 
 type NavTab =
   | 'today'
@@ -127,7 +131,10 @@ type NavTab =
   | 'floor-sheet-dashboard'
   | 'broker-intelligence'
   | 'stock-floor-sheet'
-  | 'trading-intelligence';
+  | 'trading-intelligence'
+  | 'trade-opportunity-radar'
+  | 'market-memory-dna'
+  | 'market-wide-phase2';
 
 type NavGroupId = 'start' | 'floorsheet' | 'valuation' | 'market' | 'risk' | 'system';
 
@@ -160,6 +167,9 @@ const NAV_GROUPS: NavGroupConfig[] = [
       { id: 'broker-intelligence', label: 'Broker Intelligence', icon: Compass },
       { id: 'stock-floor-sheet', label: 'Stock Floor Sheet', icon: BarChart3 },
       { id: 'trading-intelligence', label: 'Trading Intelligence', icon: Crosshair },
+      { id: 'trade-opportunity-radar', label: 'Trade Opportunity Radar', icon: Radar },
+      { id: 'market-memory-dna', label: 'Pattern DNA & Memory', icon: Brain },
+      { id: 'market-wide-phase2', label: 'Market Rotation & Alerts', icon: Bell },
     ],
   },
   {
@@ -1008,6 +1018,23 @@ export default function App() {
                 <TradingIntelligenceView
                   onInspectStockFloorSheet={inspectStockFloorSheet}
                   onInspectSymbol={inspectSymbol}
+                />
+              )}
+              {activeTab === 'trade-opportunity-radar' && (
+                <TradeOpportunityRadarView
+                  onInspectStockFloorSheet={inspectStockFloorSheet}
+                  onInspectSymbol={inspectSymbol}
+                />
+              )}
+              {activeTab === 'market-memory-dna' && (
+                <MarketMemoryAndDnaView
+                  onInspectStockFloorSheet={inspectStockFloorSheet}
+                />
+              )}
+              {activeTab === 'market-wide-phase2' && (
+                <MarketWidePhase2View
+                  onInspectStockFloorSheet={inspectStockFloorSheet}
+                  onInspectBroker={inspectBroker}
                 />
               )}
               {activeTab === 'overview' && (

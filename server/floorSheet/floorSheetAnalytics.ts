@@ -277,7 +277,7 @@ interface BrokerAcc {
   >;
 }
 
-function buildBrokerMapForSession(contracts: FloorSheetContract[]): Map<string, BrokerAcc> {
+export function buildBrokerMapForSession(contracts: FloorSheetContract[]): Map<string, BrokerAcc> {
   const map = new Map<string, BrokerAcc>();
   const ensureBroker = (id: string): BrokerAcc => {
     let b = map.get(id);
@@ -417,7 +417,7 @@ export function computeBrokersForSession(
   return rows.sort((a, b) => Math.abs(b.netValue) - Math.abs(a.netValue));
 }
 
-function computeSingleSessionStockSummaries(params: {
+export function computeSingleSessionStockSummaries(params: {
   session: FloorSheetSessionFile;
   prevSessionMetricsBySymbol?: Map<string, { top5BuyerPct: number; buyerHHI: number }>;
   priorSessionsBySymbol?: Map<string, Array<{ nas: number; bsi: number }>>;
@@ -1268,3 +1268,96 @@ export function buildStockFloorSheetDetail(params: {
     repeatedParticipationBrokers: ctx.repeatedBrokersBySymbol.get(sym) ?? [],
   };
 }
+
+export interface OrderedFloorSheetSessionData {
+  tradingDate: string;
+  session: FloorSheetSessionFile;
+  stocks: StockFloorSheetSummaryRow[];
+  stockBySymbol: Map<string, StockFloorSheetSummaryRow>;
+  brokers: BrokerIntelligenceRow[];
+  repeatedBrokersBySymbol: Map<string, StockRepeatedBrokerParticipation[]>;
+}
+
+/**
+ * Loads up to `maxSessions` ordered trading sessions ending at `targetDate` (inclusive),
+ * counting strictly trading sessions archived in FloorSheetStore (never calendar days),
+ * and preserving causal prior-session APS & delta context.
+ */
+export function loadOrderedFloorSheetSessions(params: {
+  floorSheetStore: FloorSheetStore;
+  marketStore: MarketStore;
+  targetDate?: string;
+  maxSessions?: number;
+  brokerConfig?: Partial<BrokerClassificationConfig>;
+}): {
+  targetDate: string;
+  availableDates: string[];
+  classificationConfig: BrokerClassificationConfig;
+  sessions: OrderedFloorSheetSessionData[];
+} | null {
+  const availableDates = params.floorSheetStore.getAvailableDates();
+  if (availableDates.length === 0) return null;
+
+  const targetDate =
+    params.targetDate && availableDates.includes(params.targetDate)
+      ? params.targetDate
+      : availableDates[availableDates.length - 1];
+
+  const targetIdx = availableDates.indexOf(targetDate);
+  const maxSessions = Math.max(1, Math.min(250, params.maxSessions ?? 25));
+  const sliceDates = availableDates.slice(Math.max(0, targetIdx - maxSessions + 1), targetIdx + 1);
+  const classificationConfig = sanitizeBrokerConfig(params.brokerConfig);
+
+  const priorSessionsBySymbol = new Map<string, Array<{ nas: number; bsi: number }>>();
+  let prevMetricsBySymbol: Map<string, { top5BuyerPct: number; buyerHHI: number }> | undefined;
+  let prevSessionFile: FloorSheetSessionFile | null = null;
+  const sessions: OrderedFloorSheetSessionData[] = [];
+
+  for (const d of sliceDates) {
+    const sess = params.floorSheetStore.loadSession(d);
+    if (!sess) continue;
+
+    const computed = computeSingleSessionStockSummaries({
+      session: sess,
+      prevSessionMetricsBySymbol: prevMetricsBySymbol,
+      priorSessionsBySymbol,
+      store: params.marketStore,
+    });
+
+    const brokers = computeBrokersForSession(sess, prevSessionFile, classificationConfig);
+    const nextPrevMap = new Map<string, { top5BuyerPct: number; buyerHHI: number }>();
+    const stockBySymbol = new Map<string, StockFloorSheetSummaryRow>();
+
+    for (const r of computed.rows) {
+      stockBySymbol.set(r.symbol, r);
+      nextPrevMap.set(r.symbol, {
+        top5BuyerPct: r.concentration.top5BuyerPct,
+        buyerHHI: r.concentration.buyerHHI,
+      });
+      const arr = priorSessionsBySymbol.get(r.symbol) ?? [];
+      arr.push({ nas: r.metrics.nas, bsi: r.metrics.bsi });
+      priorSessionsBySymbol.set(r.symbol, arr);
+    }
+
+    sessions.push({
+      tradingDate: d,
+      session: sess,
+      stocks: computed.rows,
+      stockBySymbol,
+      brokers,
+      repeatedBrokersBySymbol: computed.repeatedBrokersBySymbol,
+    });
+
+    prevMetricsBySymbol = nextPrevMap;
+    prevSessionFile = sess;
+  }
+
+  if (sessions.length === 0) return null;
+  return {
+    targetDate,
+    availableDates,
+    classificationConfig,
+    sessions,
+  };
+}
+

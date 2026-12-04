@@ -116,6 +116,30 @@ import type {
   FloorSheetBacktestHorizon,
   TradingSignalVerdict,
 } from './src/types/floorSheet.ts';
+import {
+  buildPhase2StockUniverse,
+  getPhase2MetricFormulas,
+  sanitizePhase2Config,
+} from './server/floorSheet/phase2ConfigAndMetrics.ts';
+import {
+  buildBrokerFingerprints,
+  buildMarketWidePhase2Intelligence,
+} from './server/floorSheet/phase2BrokerAndMarket.ts';
+import {
+  attachPatternDnaSummaries,
+  evaluatePatternDnaForStock,
+  MarketMemoryEngine,
+} from './server/floorSheet/phase2PatternDnaAndMemory.ts';
+import {
+  buildPhase2Recommendations,
+  Phase2AlertsEngine,
+} from './server/floorSheet/phase2SignalsAndAlerts.ts';
+import type {
+  Phase2DetectionConfig,
+  Phase2RadarResponse,
+  Phase2SignalCategory,
+  RadarCategoryTag,
+} from './src/types/phase2.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -184,6 +208,8 @@ async function startServer() {
   const liveEngine = new LiveMarketEngine(store);
   const floorSheetStore = new FloorSheetStore(DATA_DIR);
   const floorSheetScraper = new FloorSheetScraper();
+  const marketMemoryEngine = new MarketMemoryEngine(floorSheetStore);
+  const phase2AlertsEngine = new Phase2AlertsEngine(floorSheetStore);
   scheduler.setOnEodSavedHandler(() => {
     invalidateQuantFeedCache();
     liveEngine.refreshHistoricalBaselines();
@@ -215,6 +241,37 @@ async function startServer() {
     if (g !== undefined) out.minNetValueStrongDist = g;
     if (h !== undefined) out.minNetRatioStrongDist = h;
     if (i !== undefined) out.minTotalTurnoverForClassification = i;
+    return out;
+  }
+
+  function parsePhase2ConfigQuery(q: Record<string, unknown>): Partial<Phase2DetectionConfig> {
+    const out: Partial<Phase2DetectionConfig> = {};
+    const keys: Array<keyof Phase2DetectionConfig> = [
+      'accumMinNas',
+      'accumMinBsi',
+      'distMinDrs',
+      'distMaxBsi',
+      'sidewaysMaxAbsReturnPct',
+      'risingMinReturnPct',
+      'minTurnoverNpr',
+      'unusualBuyConcPct',
+      'unusualSellConcPct',
+      'alertMinConsecAccum',
+      'alertMinConsecDist',
+      'alertMinBreakoutReadiness',
+      'alertMinAbsorptionIndex',
+      'alertMinExhaustionIndex',
+      'alertMinBrokerRotationIndex',
+    ];
+    for (const k of keys) {
+      const raw = q[k];
+      if (raw !== undefined && raw !== null && String(raw).trim() !== '') {
+        const n = Number(raw);
+        if (Number.isFinite(n)) {
+          out[k] = n;
+        }
+      }
+    }
     return out;
   }
 
@@ -3483,6 +3540,15 @@ async function startServer() {
       });
 
       if (!saveOut.skippedDuplicate) {
+        try {
+          marketMemoryEngine.syncAndEvaluate(store, saveOut.tradingDate);
+          phase2AlertsEngine.evaluateAndStoreAlerts({
+            marketStore: store,
+            date: saveOut.tradingDate,
+          });
+        } catch {
+          // non-fatal Phase 2 post-sync indexing
+        }
         void scheduler.triggerAutoGitHubPush(
           'manual',
           `chore(data): official NEPSE floor sheet & EOD (${saveOut.tradingDate})`
@@ -3533,6 +3599,15 @@ async function startServer() {
         rawPayload: payload.length <= 2_000_000 ? payload : { length: payload.length, note: 'Imported payload > 2MB' },
         skipIfCompleteWithSameOrMore: false,
       });
+      try {
+        marketMemoryEngine.syncAndEvaluate(store, saveOut.tradingDate);
+        phase2AlertsEngine.evaluateAndStoreAlerts({
+          marketStore: store,
+          date: saveOut.tradingDate,
+        });
+      } catch {
+        // non-fatal Phase 2 post-import indexing
+      }
       res.json({
         imported: true,
         tradingDate: saveOut.tradingDate,
@@ -3543,6 +3618,363 @@ async function startServer() {
     } catch (err) {
       res.status(400).json({
         error: err instanceof Error ? err.message : 'Invalid floor sheet import payload',
+      });
+    }
+  });
+
+  // ---------------------------------------------------------------- Phase 2 Trade Discovery & Predictive Intelligence Routes
+  app.get('/api/phase2/formulas', (_req, res) => {
+    res.json({ formulas: getPhase2MetricFormulas() });
+  });
+
+  app.get('/api/phase2/radar', (req, res) => {
+    try {
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      const configOverrides = parsePhase2ConfigQuery(req.query as Record<string, unknown>);
+      const config = sanitizePhase2Config(configOverrides);
+      const universe = buildPhase2StockUniverse({
+        floorSheetStore,
+        marketStore: store,
+        date: dateParam,
+        configOverrides: config,
+      });
+
+      const emptyCats: Record<RadarCategoryTag, number> = {
+        'Top Accumulation': 0,
+        'Top Distribution Risk': 0,
+        'Continuous Buying': 0,
+        'Continuous Selling': 0,
+        'Broker Rotation': 0,
+        'Early Breakout': 0,
+        'Supply Absorption': 0,
+        'Seller Exhaustion': 0,
+        'Unusual Activity': 0,
+        'Pattern Match': 0,
+      };
+
+      if (!universe) {
+        const emptyResp: Phase2RadarResponse = {
+          generatedAt: new Date().toISOString(),
+          tradingDate: null,
+          availableDates: floorSheetStore.getAvailableDates(),
+          validation: null,
+          config,
+          sessionsAnalyzed: 0,
+          categoryCounts: emptyCats,
+          stocks: [],
+          dataAvailabilityNote:
+            'No floor sheet snapshots archived yet. Sync official NEPSE floor sheets or import CSV/JSON to unlock Phase 2 Trade Opportunity Radar.',
+        };
+        res.json(emptyResp);
+        return;
+      }
+
+      attachPatternDnaSummaries({
+        floorSheetStore,
+        marketStore: store,
+        stocks: universe.stocks,
+        tradingDate: universe.tradingDate,
+      });
+
+      for (const s of universe.stocks) {
+        for (const tag of s.matchedCategories) {
+          emptyCats[tag]++;
+        }
+      }
+
+      const latestSess = universe.sessions[universe.sessions.length - 1];
+      const payload: Phase2RadarResponse = {
+        generatedAt: new Date().toISOString(),
+        tradingDate: universe.tradingDate,
+        availableDates: universe.availableDates,
+        validation: latestSess?.session.validation ?? null,
+        config: universe.config,
+        sessionsAnalyzed: universe.sessionsAnalyzed,
+        categoryCounts: emptyCats,
+        stocks: universe.stocks,
+        dataAvailabilityNote:
+          universe.sessionsAnalyzed < 3
+            ? `Currently analyzing ${universe.sessionsAnalyzed} archived session(s). Multi-session streaks (2..20d) and Pattern DNA matches deepen automatically as daily floor sheets accumulate.`
+            : null,
+      };
+      res.json(payload);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build Phase 2 Opportunity Radar',
+      });
+    }
+  });
+
+  app.get('/api/phase2/stock/:symbol', (req, res) => {
+    try {
+      const symbol = String(req.params.symbol || '').trim().toUpperCase();
+      if (!isValidSymbol(symbol)) {
+        res.status(400).json({ error: 'Invalid ticker symbol' });
+        return;
+      }
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      const configOverrides = parsePhase2ConfigQuery(req.query as Record<string, unknown>);
+      const universe = buildPhase2StockUniverse({
+        floorSheetStore,
+        marketStore: store,
+        date: dateParam,
+        configOverrides,
+      });
+      if (!universe) {
+        res.status(404).json({ error: 'No archived floor sheet sessions found' });
+        return;
+      }
+      const stock = universe.stockBySymbol.get(symbol);
+      if (!stock) {
+        res.status(404).json({ error: `No floor sheet activity found for ${symbol} on ${universe.tradingDate}` });
+        return;
+      }
+
+      const patternDna = evaluatePatternDnaForStock({
+        floorSheetStore,
+        marketStore: store,
+        symbol,
+        targetDate: universe.tradingDate,
+      });
+      const recs = buildPhase2Recommendations({
+        floorSheetStore,
+        marketStore: store,
+        liveEngine,
+        date: universe.tradingDate,
+        configOverrides,
+      }).recommendations.filter((r) => r.symbol === symbol);
+
+      res.json({
+        tradingDate: universe.tradingDate,
+        availableDates: universe.availableDates,
+        sessionsAnalyzed: universe.sessionsAnalyzed,
+        stock,
+        patternDna,
+        recommendations: recs,
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build Phase 2 stock analysis',
+      });
+    }
+  });
+
+  app.get('/api/phase2/brokers', (req, res) => {
+    try {
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      const brokerConfig = parseBrokerConfigQuery(req.query);
+      res.json(
+        buildBrokerFingerprints({
+          floorSheetStore,
+          marketStore: store,
+          targetDate: dateParam,
+          brokerConfig,
+          maxSessions: 20,
+        })
+      );
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build broker fingerprints',
+      });
+    }
+  });
+
+  app.get('/api/phase2/broker/:brokerId', (req, res) => {
+    try {
+      const brokerId = String(req.params.brokerId || '').trim();
+      if (!/^[A-Za-z0-9_-]{1,16}$/.test(brokerId)) {
+        res.status(400).json({ error: 'Invalid broker ID' });
+        return;
+      }
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      const brokerConfig = parseBrokerConfigQuery(req.query);
+      const out = buildBrokerFingerprints({
+        floorSheetStore,
+        marketStore: store,
+        targetDate: dateParam,
+        brokerId,
+        brokerConfig,
+        maxSessions: 20,
+      });
+      if (out.profiles.length === 0) {
+        res.status(404).json({ error: `No historical fingerprint found for Broker #${brokerId}` });
+        return;
+      }
+      res.json({
+        tradingDate: out.tradingDate,
+        availableDates: out.availableDates,
+        sessionsAnalyzed: out.sessionsAnalyzed,
+        profile: out.profiles[0],
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build broker fingerprint',
+      });
+    }
+  });
+
+  app.get('/api/phase2/recommendations', (req, res) => {
+    try {
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      const validCats = new Set<Phase2SignalCategory>([
+        'Intraday',
+        'Early Accumulation',
+        'Confirmed Breakout',
+        'Swing',
+        'Positional',
+        'Distribution / Exit Warning',
+      ]);
+      const catRaw = typeof req.query.category === 'string' ? req.query.category.trim() : '';
+      const category = validCats.has(catRaw as Phase2SignalCategory)
+        ? (catRaw as Phase2SignalCategory)
+        : undefined;
+      const sigRaw = typeof req.query.signal === 'string' ? req.query.signal.trim().toUpperCase() : '';
+      const configOverrides = parsePhase2ConfigQuery(req.query as Record<string, unknown>);
+
+      const resp = buildPhase2Recommendations({
+        floorSheetStore,
+        marketStore: store,
+        liveEngine,
+        date: dateParam,
+        category,
+        configOverrides,
+      });
+      if (sigRaw && ['BUY', 'SELL', 'HOLD', 'WATCH'].includes(sigRaw)) {
+        res.json({
+          ...resp,
+          recommendations: resp.recommendations.filter((r) => r.signal === sigRaw),
+        });
+        return;
+      }
+      res.json(resp);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build Phase 2 recommendations',
+      });
+    }
+  });
+
+  app.get('/api/phase2/market-wide', (req, res) => {
+    try {
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      const configOverrides = parsePhase2ConfigQuery(req.query as Record<string, unknown>);
+      res.json(
+        buildMarketWidePhase2Intelligence({
+          floorSheetStore,
+          marketStore: store,
+          targetDate: dateParam,
+          configOverrides,
+        })
+      );
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build market-wide intelligence',
+      });
+    }
+  });
+
+  app.get('/api/phase2/alerts', (req, res) => {
+    try {
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      const configOverrides = parsePhase2ConfigQuery(req.query as Record<string, unknown>);
+      res.json(
+        phase2AlertsEngine.evaluateAndStoreAlerts({
+          marketStore: store,
+          date: dateParam,
+          configOverrides,
+        })
+      );
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load Phase 2 alerts',
+      });
+    }
+  });
+
+  app.post('/api/phase2/alerts/evaluate', (req, res) => {
+    try {
+      const dateParam =
+        typeof req.body?.date === 'string' && req.body.date.trim()
+          ? req.body.date.trim()
+          : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date format (expected YYYY-MM-DD)' });
+        return;
+      }
+      const configOverrides = parsePhase2ConfigQuery(
+        (req.body?.config && typeof req.body.config === 'object' ? req.body.config : req.body ?? {}) as Record<string, unknown>
+      );
+      res.json(
+        phase2AlertsEngine.evaluateAndStoreAlerts({
+          marketStore: store,
+          date: dateParam,
+          configOverrides,
+        })
+      );
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to evaluate Phase 2 alerts',
+      });
+    }
+  });
+
+  app.get('/api/phase2/market-memory', (req, res) => {
+    try {
+      const dateParam = typeof req.query.date === 'string' ? req.query.date.trim() : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date parameter (expected YYYY-MM-DD)' });
+        return;
+      }
+      res.json(marketMemoryEngine.syncAndEvaluate(store, dateParam));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load Market Memory engine',
+      });
+    }
+  });
+
+  app.post('/api/phase2/market-memory/update', (req, res) => {
+    try {
+      const dateParam =
+        typeof req.body?.date === 'string' && req.body.date.trim()
+          ? req.body.date.trim()
+          : undefined;
+      if (dateParam && !isValidDateStr(dateParam)) {
+        res.status(400).json({ error: 'Invalid date format (expected YYYY-MM-DD)' });
+        return;
+      }
+      res.json(marketMemoryEngine.syncAndEvaluate(store, dateParam));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to update Market Memory archive',
       });
     }
   });

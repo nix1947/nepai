@@ -4,6 +4,8 @@ import { FloorSheetScraper } from '../server/floorSheet/floorSheetScraper.ts';
 import { FloorSheetStore } from '../server/floorSheet/floorSheetStore.ts';
 import { NepseLiveClient } from '../server/live/nepseLiveClient.ts';
 import { isValidDateStr, MarketStore } from '../server/marketStore.ts';
+import { MarketMemoryEngine } from '../server/floorSheet/phase2PatternDnaAndMemory.ts';
+import { Phase2AlertsEngine } from '../server/floorSheet/phase2SignalsAndAlerts.ts';
 import { ShareSansarClient } from '../server/scraper.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -213,6 +215,17 @@ async function main() {
 
     if (eodDone && floorSheetDone) {
       console.log(`\n[Complete] Both EOD Today's Price and Floor Sheet verified for ${expectedDate}.`);
+      try {
+        const memEngine = new MarketMemoryEngine(floorSheetStore);
+        const alertsEngine = new Phase2AlertsEngine(floorSheetStore);
+        const mem = memEngine.syncAndEvaluate(marketStore, expectedDate);
+        const alerts = alertsEngine.evaluateAndStoreAlerts({ marketStore, date: expectedDate });
+        console.log(
+          `[Phase 2] Market Memory updated (${mem.totalFeatureSnapshots} snapshots) · ${alerts.newlyAddedCount} new Phase 2 alert(s).`
+        );
+      } catch (p2Err) {
+        console.warn('[Phase 2] Non-fatal post-collection indexing error:', p2Err);
+      }
       break;
     }
 

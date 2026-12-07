@@ -1,6 +1,6 @@
 {
   "tradingDate": "2026-12-07",
-  "observedAt": "2026-12-07T09:28:40.967Z",
+  "observedAt": "2026-12-07T09:34:39.758Z",
   "nepseAsOf": "2026-12-07T15:00:00",
   "marketStatus": "CLOSE",
   "sourceName": "Official NEPSE (/api/nots/nepse-data/today-price)",
@@ -12,10 +12,10 @@
     "perChange": -0.48,
     "high": 2610.8536,
     "low": 2591.7608,
-    "previousClose": 2608.7882,
+    "previousClose": 2596.1698,
     "fiftyTwoWeekHigh": 2960.4,
     "fiftyTwoWeekLow": 2513.42,
-    "generatedTime": "2026-12-07T15:00:00.017"
+    "generatedTime": "2026-12-07T15:19:12.28"
   },
   "sensitiveIndex": {
     "id": 57,
@@ -25,10 +25,10 @@
     "perChange": -0.52,
     "high": 479.3363,
     "low": 475.5435,
-    "previousClose": 478.8579,
+    "previousClose": 476.3406,
     "fiftyTwoWeekHigh": 507,
     "fiftyTwoWeekLow": 444.44,
-    "generatedTime": "2026-12-07T14:59:59.853"
+    "generatedTime": "2026-12-07T15:19:12.28"
   },
   "floatIndex": {
     "id": 62,
@@ -38,10 +38,10 @@
     "perChange": -0.54,
     "high": 182.379,
     "low": 180.9711,
-    "previousClose": 182.2446,
+    "previousClose": 181.2478,
     "fiftyTwoWeekHigh": 204.21,
     "fiftyTwoWeekLow": 172.25,
-    "generatedTime": "2026-12-07T15:00:00.02"
+    "generatedTime": "2026-12-07T15:19:12.283"
   },
   "sensitiveFloatIndex": {
     "id": 63,
@@ -51,104 +51,183 @@
     "perChange": -0.58,
     "high": 163.0449,
     "low": 161.6693,
-    "previousClose": 162.918,
+    "previousClose": 161.9613,
     "fiftyTwoWeekHigh": 173.41,
     "fiftyTwoWeekLow": 149.78,
-    "generatedTime": "2026-12-07T14:59:59.857"
+    "generatedTime": "2026-12-07T15:19:12.283"
   },
-  "subIndices": [],
-  "sectorSummary": [
+  "subIndices": [
     {
-      "sectorName": "Commercial Banks",
-      "turnover": 738040850.3,
-      "volume": 2551489,
-      "transactions": 5718
+      "id": 64,
+      "name": "Microfinance Index",
+      "currentValue": 4325.01,
+      "change": 59.69,
+      "perChange": 1.39,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     },
     {
-      "sectorName": "Corporate Debenture",
-      "turnover": 187235150,
-      "volume": 136229,
-      "transactions": 399
+      "id": 65,
+      "name": "Life Insurance",
+      "currentValue": 11366.01,
+      "change": -59.21,
+      "perChange": -0.51,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     },
     {
-      "sectorName": "Development Banks",
-      "turnover": 152563203.7,
-      "volume": 331685,
-      "transactions": 1474
+      "id": 66,
+      "name": "Mutual Fund",
+      "currentValue": 19.9,
+      "change": -0.15,
+      "perChange": -0.78,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     },
     {
-      "sectorName": "Finance",
-      "turnover": 117266476.4,
-      "volume": 230060,
-      "transactions": 1044
+      "id": 67,
+      "name": "Investment Index",
+      "currentValue": 92.33,
+      "change": -0.55,
+      "perChange": -0.6,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     },
     {
-      "sectorName": "Hotels And Tourism",
-      "turnover": 76294092.8,
-      "volume": 154275,
-      "transactions": 1052
+      "id": 51,
+      "name": "Banking SubIndex",
+      "currentValue": 1605.05,
+      "change": -12.95,
+      "perChange": -0.8,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     },
     {
-      "sectorName": "Hydro Power",
-      "turnover": 1305337648.3,
-      "volume": 3483485,
-      "transactions": 15948
+      "id": 52,
+      "name": "Hotels And Tourism Index",
+      "currentValue": 6853.15,
+      "change": 3.26,
+      "perChange": 0.04,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     },
     {
-      "sectorName": "Investment",
-      "turnover": 138915879.6,
-      "volume": 223265,
-      "transactions": 1297
+      "id": 53,
+      "name": "Others Index",
+      "currentValue": 1788.3,
+      "change": -9.37,
+      "perChange": -0.52,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     },
     {
-      "sectorName": "Life Insurance",
-      "turnover": 99547195.7,
-      "volume": 200372,
-      "transactions": 1846
+      "id": 54,
+      "name": "HydroPower Index",
+      "currentValue": 3537.64,
+      "change": -24.56,
+      "perChange": -0.68,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     },
     {
-      "sectorName": "Manufacturing And Processing",
-      "turnover": 677257232.85,
-      "volume": 549259,
-      "transactions": 5001
+      "id": 55,
+      "name": "Development Bank Index",
+      "currentValue": 5378.03,
+      "change": -54.32,
+      "perChange": -0.99,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     },
     {
-      "sectorName": "Microfinance",
-      "turnover": 256665033.8,
-      "volume": 314603,
-      "transactions": 3639
+      "id": 56,
+      "name": "Manufacturing And Processing",
+      "currentValue": 10054.82,
+      "change": -97.31,
+      "perChange": -0.95,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     },
     {
-      "sectorName": "Mutual Fund",
-      "turnover": 24002964.72,
-      "volume": 2213442,
-      "transactions": 393
+      "id": 59,
+      "name": "Non Life Insurance",
+      "currentValue": 9081.17,
+      "change": -82.99,
+      "perChange": -0.9,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     },
     {
-      "sectorName": "Non Life Insurance",
-      "turnover": 43421155.8,
-      "volume": 82525,
-      "transactions": 641
+      "id": 60,
+      "name": "Finance Index",
+      "currentValue": 2102.23,
+      "change": -13.17,
+      "perChange": -0.62,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     },
     {
-      "sectorName": "Others",
-      "turnover": 251106860.6,
-      "volume": 470442,
-      "transactions": 2496
-    },
-    {
-      "sectorName": "Promoter Share",
-      "turnover": 25477512.3,
-      "volume": 150938,
-      "transactions": 119
-    },
-    {
-      "sectorName": "Tradings",
-      "turnover": 8292244,
-      "volume": 1677,
-      "transactions": 68
+      "id": 61,
+      "name": "Trading Index",
+      "currentValue": 3038.74,
+      "change": 39.99,
+      "perChange": 1.33,
+      "high": null,
+      "low": null,
+      "previousClose": null,
+      "fiftyTwoWeekHigh": null,
+      "fiftyTwoWeekLow": null,
+      "generatedTime": null
     }
   ],
+  "sectorSummary": [],
   "marketSummary": {
     "totalTurnover": null,
     "totalVolume": null,
@@ -2004,13 +2083,13 @@
       "securityId": null,
       "companyName": "Himalayan Power Partner Ltd.",
       "sector": "Hydropower",
-      "ltp": 417.7,
+      "ltp": 414,
       "open": 418,
       "high": 419,
       "low": 413.1,
       "prevClose": 418.2,
-      "absChange": -0.5,
-      "changePct": -0.12,
+      "absChange": -4.2,
+      "changePct": -1,
       "volume": 77255,
       "turnover": 32116674.5,
       "transactions": 225,

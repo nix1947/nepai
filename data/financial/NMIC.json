@@ -1,0 +1,64 @@
+{
+  "symbol": "NMIC",
+  "companyName": "Nepal Micro Insurance Company Limited",
+  "sector": "Non-Life Insurance",
+  "companyId": "1324",
+  "scrapedAt": "2026-12-04T21:00:54.271Z",
+  "sourceUrl": "https://www.sharesansar.com/company/nmic",
+  "periods": [
+    "Duration"
+  ],
+  "tabs": [
+    {
+      "key": "balance",
+      "title": "BALANCE SHEET",
+      "headers": [
+        "Particulars",
+        "Duration"
+      ],
+      "rows": [
+        {
+          "section": "No data available",
+          "isSectionHeader": true,
+          "particulars": "No data available",
+          "values": [],
+          "numericValues": []
+        }
+      ]
+    },
+    {
+      "key": "profitloss",
+      "title": "PROFIT & LOSS ACCOUNT",
+      "headers": [
+        "Particulars",
+        "Duration"
+      ],
+      "rows": [
+        {
+          "section": "No data available",
+          "isSectionHeader": true,
+          "particulars": "No data available",
+          "values": [],
+          "numericValues": []
+        }
+      ]
+    },
+    {
+      "key": "keymetrics",
+      "title": "KEY METRICS",
+      "headers": [
+        "Particulars",
+        "Duration"
+      ],
+      "rows": [
+        {
+          "section": "No data available",
+          "isSectionHeader": true,
+          "particulars": "No data available",
+          "values": [],
+          "numericValues": []
+        }
+      ]
+    }
+  ]
+}

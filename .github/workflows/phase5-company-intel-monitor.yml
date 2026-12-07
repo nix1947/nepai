@@ -1,0 +1,116 @@
+name: Phase 5 Twice-Daily NEPSE Company Intelligence Archive
+
+on:
+  schedule:
+    # 08:00 AM NPT = 02:15 UTC (offset to 02:17 UTC) and 03:00 PM NPT = 09:15 UTC (offset to 09:17 UTC)
+    - cron: '17 2 * * *'
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Collection mode (incremental, backfill, targeted, retry_failed)'
+        required: false
+        default: 'incremental'
+        type: string
+      sources:
+        description: 'Comma-separated sources (sharesansar,merolagani,nepsealpha)'
+        required: false
+        default: 'sharesansar,merolagani,nepsealpha'
+        type: string
+      symbols:
+        description: 'Optional comma-separated NEPSE ticker symbols'
+        required: false
+        default: ''
+        type: string
+      max_companies:
+        description: 'Max companies to deep-collect per run'
+        required: false
+        default: '12'
+        type: string
+      max_pages:
+        description: 'Max pages per archive section'
+        required: false
+        default: '3'
+        type: string
+      ai_extract:
+        description: 'Run Gemini fact distillation over newly archived news'
+        required: false
+        default: true
+        type: boolean
+      force:
+        description: 'Force re-collection even if recently fetched'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phase5-company-intel-monitor
+  cancel-in-progress: false
+
+jobs:
+  phase5-archive-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-package-lock --legacy-peer-deps --no-audit --no-fund
+
+      - name: Run Phase 5 Multi-Source Company Intelligence Harvester
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'incremental' }}"
+          SOURCES="${{ github.event.inputs.sources || 'sharesansar,merolagani,nepsealpha' }}"
+          SYMBOLS="${{ github.event.inputs.symbols || '' }}"
+          MAX_CO="${{ github.event.inputs.max_companies || '12' }}"
+          MAX_PAGES="${{ github.event.inputs.max_pages || '3' }}"
+          AI_EXTRACT="${{ github.event.inputs.ai_extract || 'true' }}"
+          FORCE="${{ github.event.inputs.force || 'false' }}"
+
+          CMD="npx tsx scripts/run-phase5-archive.ts --mode=${MODE} --sources=${SOURCES} --max-companies=${MAX_CO} --max-pages=${MAX_PAGES}"
+          if [ -n "$SYMBOLS" ]; then
+            CMD="${CMD} --symbols=${SYMBOLS}"
+          fi
+          if [ "$AI_EXTRACT" = "true" ]; then
+            CMD="${CMD} --ai-extract"
+          fi
+          if [ "$FORCE" = "true" ]; then
+            CMD="${CMD} --force"
+          fi
+          echo "Executing: $CMD"
+          $CMD
+
+      - name: Commit and push permanent Phase 5 Archive updates
+        run: |
+          BRANCH="${{ github.event.repository.default_branch }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git status --porcelain -- 'data/phase5-archive/**' 'data/financial/**' 'data/knowledge-archive/**' | grep -q .; then
+            git add data/phase5-archive data/financial data/knowledge-archive
+            git commit -m "chore(phase5): twice-daily company intelligence & permanent archive sync"
+            for attempt in 1 2 3 4; do
+              if git push origin HEAD:"$BRANCH"; then
+                exit 0
+              fi
+              git rebase --abort 2>/dev/null || true
+              git fetch origin "$BRANCH"
+              git rebase -X ours "origin/$BRANCH"
+            done
+            git push origin HEAD:"$BRANCH"
+          else
+            echo "No new Phase 5 archive changes to commit."
+          fi

@@ -1,0 +1,128 @@
+[
+  {
+    "report_date": "2026-12-04",
+    "started_at": "2026-12-04T09:25:06.649392+05:45",
+    "finished_at": "2026-12-04T09:26:32.461424+05:45",
+    "sources": [
+      "cdsc",
+      "nrb",
+      "nia",
+      "sebon"
+    ],
+    "new_count": 9,
+    "updated_count": 0,
+    "unchanged_count": 5,
+    "failed_count": 2,
+    "total_archived_documents": 17,
+    "source_stats": {
+      "cdsc": {
+        "discovered": 10,
+        "new": 3,
+        "updated": 0,
+        "unchanged": 1,
+        "failed": 0,
+        "errors": []
+      },
+      "nrb": {
+        "discovered": 12,
+        "new": 2,
+        "updated": 0,
+        "unchanged": 0,
+        "failed": 2,
+        "errors": [
+          "NRB [Public Notices] https://www.nrb.org.np/category/notices/feed/: Failed fetching https://www.nrb.org.np/category/notices/feed/ after 2 attempts: Remote end closed connection without response",
+          "NRB [Monetary Policy] https://www.nrb.org.np/category/monetary-policy/feed/: Failed fetching https://www.nrb.org.np/category/monetary-policy/feed/ after 2 attempts: Remote end closed connection without response",
+          "नेपाल राष्ट्र बैंक खरिद विनियमावली, २०७१ (पाँचौ संशोधन, २०७९ समेत मिलाइएको रुपमा: Failed fetching https://www.nrb.org.np/lgd/%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2-%e0%a4%b0%e0%a4%be%e0%a4%b7%e0%a5%8d%e0%a4%9f%e0%a5%8d%e0%a4%b0-%e0%a4%ac%e0%a5%88%e0%a4%82%e0%a4%95-%e0%a4%96%e0%a4%b0%e0%a4%bf%e0%a4%a6-%e0%a4%b5-2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2-%25e0%25a4%25b0%25e0%25a4%25be%25e0%25a4%25b7%25e0%25a5%258d%25e0%25a4%259f%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25ac%25e0%25a5%2588%25e0%25a4%2582%25e0%25a4%2595-%25e0%25a4%2596%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25a6-%25e0%25a4%25b5-2 after 2 attempts: Remote end closed connection without response",
+          "सूचना नं. १२/०८३ –८४ : भन्सार जाँचपास गर्ने प्रयोजनको लागि आवश्यक बैंकिङ सेवा सु: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%b8%e0%a5%82%e0%a4%9a%e0%a4%a8%e0%a4%be-%e0%a4%a8%e0%a4%82-%e0%a5%a7%e0%a5%a8-%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%ad%e0%a4%a8%e0%a5%8d%e0%a4%b8%e0%a4%be%e0%a4%b0/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25b8%25e0%25a5%2582%25e0%25a4%259a%25e0%25a4%25a8%25e0%25a4%25be-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25a7%25e0%25a5%25a8-%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25ad%25e0%25a4%25a8%25e0%25a5%258d%25e0%25a4%25b8%25e0%25a4%25be%25e0%25a4%25b0 after 2 attempts: Remote end closed connection without response"
+        ]
+      },
+      "nia": {
+        "discovered": 10,
+        "new": 1,
+        "updated": 0,
+        "unchanged": 3,
+        "failed": 0,
+        "errors": []
+      },
+      "sebon": {
+        "discovered": 14,
+        "new": 3,
+        "updated": 0,
+        "unchanged": 1,
+        "failed": 0,
+        "errors": []
+      }
+    },
+    "tls_notes": [
+      "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)"
+    ],
+    "daily_report_md": "regulatory-archive/daily-reports/2026/12/2026-12-04.md",
+    "daily_report_json": "regulatory-archive/daily-reports/2026/12/2026-12-04.json",
+    "dry_run": false
+  },
+  {
+    "report_date": "2026-12-04",
+    "started_at": "2026-12-04T09:23:07.580110+05:45",
+    "finished_at": "2026-12-04T09:24:25.594363+05:45",
+    "sources": [
+      "cdsc",
+      "nrb",
+      "nia",
+      "sebon"
+    ],
+    "new_count": 8,
+    "updated_count": 0,
+    "unchanged_count": 0,
+    "failed_count": 4,
+    "total_archived_documents": 8,
+    "source_stats": {
+      "cdsc": {
+        "discovered": 10,
+        "new": 1,
+        "updated": 0,
+        "unchanged": 0,
+        "failed": 2,
+        "errors": [
+          "मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा-2083-08-11: Failed fetching https://cdsc.com.np/news_notice_files/2026_12_01_13_17_56_मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा-2083-08-11.pdf after 2 attempts: URL can't contain control characters. '/news_notice_files/2026_12_01_13_17_56_मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा-2083-08-11.pdf' (found at least ' ')",
+          "बोलपत्रको आशय पत्र सम्बन्धी सूचना (२०८३।०६।२७): Failed fetching https://cdsc.com.np/news_notice_files/2026_10_13_16_14_47_बोलपत्रको आशय पत्र सम्बन्धी सूचना (२०८३।०६।२७).pdf after 2 attempts: URL can't contain control characters. '/news_notice_files/2026_10_13_16_14_47_बोलपत्रको आशय पत्र सम्बन्धी सूचना (२०८३।०६।२७).pdf' (found at least ' ')"
+        ]
+      },
+      "nrb": {
+        "discovered": 12,
+        "new": 3,
+        "updated": 0,
+        "unchanged": 0,
+        "failed": 0,
+        "errors": [
+          "NRB [Financial Stability Reports] https://www.nrb.org.np/category/financial-stability-report/feed/: Failed fetching https://www.nrb.org.np/category/financial-stability-report/feed/ after 2 attempts: Remote end closed connection without response",
+          "NRB [BFR Miscellaneous Notices] https://www.nrb.org.np/category/miscellaneous-notices/feed/?department=bfr: Failed fetching https://www.nrb.org.np/category/miscellaneous-notices/feed/?department=bfr after 2 attempts: Remote end closed connection without response"
+        ]
+      },
+      "nia": {
+        "discovered": 10,
+        "new": 3,
+        "updated": 0,
+        "unchanged": 0,
+        "failed": 0,
+        "errors": []
+      },
+      "sebon": {
+        "discovered": 14,
+        "new": 1,
+        "updated": 0,
+        "unchanged": 0,
+        "failed": 2,
+        "errors": [
+          "नयाँ बेञ्चमार्क सूचकाङ्क सञ्चालन तथा गणना सम्बन्धमा बोर्ड तथा नेपाल स्टक एक्सचेन: Failed fetching https://www.sebon.gov.np/news/नयाँ-बेञ्चमार्क-सूचकाङ्क-सञ्चालन-तथा-गणना-सम्बन्धमा-बोर्ड-तथा-नेपाल-स्टक-एक्सचेन्ज-लिमिटेडका-उच्च-पदाधिकारीबीच-छलफल-तथा-प्रस्तुतिकरण। after 2 attempts: 'ascii' codec can't encode characters in position 10-13: ordinal not in range(128)",
+          "नेपाल धितोपत्र बोर्डका अध्यक्षज्यूबाट माननीय अर्थमन्त्रीज्यू समक्ष “नेपाल धितोपत: Failed fetching https://www.sebon.gov.np/news/नेपाल-धितोपत्र-बोर्डका-अध्यक्षज्यूबाट-माननीय-अर्थमन्त्रीज्यू-समक्ष-“नेपाल-धितोपत्र-बोर्ड-विधेयक-२०८३”-र-“धितोपत्र-बजार-तथा-वित्तीय-उपकरण-व्यवस्थापन-विधेयक-२०८३”-को-मस्यौदा-पेश-। after 2 attempts: 'ascii' codec can't encode characters in position 10-14: ordinal not in range(128)"
+        ]
+      }
+    },
+    "tls_notes": [
+      "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:992)"
+    ],
+    "daily_report_md": "regulatory-archive/daily-reports/2026/12/2026-12-04.md",
+    "daily_report_json": "regulatory-archive/daily-reports/2026/12/2026-12-04.json",
+    "dry_run": false
+  }
+]

@@ -1,0 +1,98 @@
+name: Annual Valuation Research & Knowledge Base Sync
+
+on:
+  schedule:
+    # Weekly Sunday 18:15 NPT (12:30 UTC) + post-FY Ashad/Kartik-Poush reporting windows
+    - cron: '30 12 * * 0'
+    - cron: '30 12 1,15 10-12 *'
+    - cron: '30 12 1,15 1 *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run mode (monitor = check due FY reports & sync KB, rebuild-index = rebuild indexes from vault, research = deep Gemini research on single symbol)'
+        required: false
+        default: 'monitor'
+        type: choice
+        options:
+          - monitor
+          - rebuild-index
+          - research
+      symbol:
+        description: 'Optional NEPSE ticker symbol (e.g. NABIL)'
+        required: false
+        default: ''
+        type: string
+      limit:
+        description: 'Max due companies to process per workflow run'
+        required: false
+        default: '5'
+        type: string
+      run_gemini:
+        description: 'Enable live Gemini search-grounded discovery when GEMINI_API_KEY is configured'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: annual-valuation-research
+  cancel-in-progress: false
+
+jobs:
+  valuation-kb-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-package-lock --legacy-peer-deps --no-audit --no-fund
+
+      - name: Run Valuation Knowledge Base & Post-FY Monitor
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'monitor' }}"
+          SYMBOL="${{ github.event.inputs.symbol || '' }}"
+          LIMIT="${{ github.event.inputs.limit || '5' }}"
+          RUN_GEMINI="${{ github.event.inputs.run_gemini || 'false' }}"
+
+          CMD="npx tsx scripts/run-valuation-research.ts --mode=${MODE} --limit=${LIMIT}"
+          if [ -n "$SYMBOL" ]; then
+            CMD="${CMD} --symbol=${SYMBOL}"
+          fi
+          if [ "$RUN_GEMINI" = "true" ] && [ -n "${GEMINI_API_KEY}" ]; then
+            CMD="${CMD} --gemini"
+          fi
+
+          echo "Executing: $CMD"
+          $CMD
+
+      - name: Verify unit tests and TypeScript types
+        run: |
+          npm run lint
+          npm test
+
+      - name: Commit updated distilled financial knowledge base
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git status --porcelain -- 'financial/' | grep -q .; then
+            git add financial/
+            git commit -m "chore(valuation): sync distilled financial knowledge base"
+            git pull --rebase origin ${{ github.event.repository.default_branch }} || true
+            git push origin HEAD:${{ github.event.repository.default_branch }}
+          else
+            echo "No changes in financial/ knowledge base."
+          fi

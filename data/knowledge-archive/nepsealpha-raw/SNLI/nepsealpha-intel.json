@@ -1,0 +1,603 @@
+{
+  "symbol": "SNLI",
+  "companyName": "Sun Nepal Life Insurance Company Limited",
+  "searchUrl": "https://nepsealpha.com/search?q=SNLI",
+  "infoUrl": "https://nepsealpha.com/stocks/SNLI/info",
+  "fetchedAt": "2026-12-01T07:39:21.575Z",
+  "sourceMode": "jina_reader_html",
+  "sector": "Life Insurance",
+  "listedDate": "Sep 19th, 2023",
+  "sentimentToday": "Weakly Bearish Sentiment Today",
+  "ltp": 410,
+  "changePct": -1.42,
+  "volume": 27393,
+  "asOfDate": "Nov 30th 2026",
+  "marketCapNpr": 21659430082.5,
+  "paidUpCapitalNpr": 5282787825,
+  "week52HighAdj": 502,
+  "week52LowAdj": 379.8,
+  "epsTtm": 8.03,
+  "epsReported": 18.55,
+  "epsReportedPeriod": "FY-083-084/Q1",
+  "peRatioTtm": 51.05,
+  "peAvg3to5Yr": 42.25,
+  "pbRatio": 2.71,
+  "pbAvg3to5Yr": 3.35,
+  "roeTtmPct": 5.58,
+  "bookValueAdj": 151.41,
+  "generalInfo": {
+    "shareRegistrar": "Nepal SBI Merchant Banking Limited",
+    "website": "https://sunlife.com.np/",
+    "email": "info@snlic.com",
+    "contactNo": "+977-01-4536126",
+    "headOffice": "New PLaza,Kathmandu",
+    "managementHead": "Mr. Raj Kumar Aryal",
+    "promoterHoldingPct": 70,
+    "promoterShares": 36979514.77,
+    "publicHoldingPct": 30,
+    "publicShares": 15848363.47,
+    "lockedHoldingPct": 0,
+    "lockedShares": 0,
+    "topBrokers1Y": [
+      {
+        "brokerId": "B42",
+        "unitsLabel": "247K",
+        "estimatedUnits": 247000
+      },
+      {
+        "brokerId": "B16",
+        "unitsLabel": "101K",
+        "estimatedUnits": 101000
+      },
+      {
+        "brokerId": "B66",
+        "unitsLabel": "76K",
+        "estimatedUnits": 76000
+      }
+    ],
+    "mutualFundHoldingLabel": "666K",
+    "mutualFundUnits": 666000
+  },
+  "quarterlyPerformance": [
+    {
+      "period": "081-082Q2",
+      "peRatio": 45.8,
+      "pbRatio": 4.1,
+      "psRatio": 6.4,
+      "roeTtmPct": 7.95,
+      "roaTtmPct": 3.6,
+      "netMarginTtmPct": 14.88,
+      "assetTurnoverTtmPct": 24.21,
+      "epsTtm": 10.01,
+      "epsTtmYoyPct": -19.48,
+      "bvps": 144.82,
+      "bvpsYoyPct": 27.82,
+      "netProfitTillQtrCr": 28.23,
+      "netProfitTillQtrYoyPct": -14.05,
+      "revenueTillQtrCr": 245.71,
+      "revenueTillQtrYoyPct": 38.08,
+      "netProfitTtmCr": 52.88,
+      "netProfitTtmYoyPct": -19.48,
+      "revenueTtmCr": 355.31,
+      "revenueTtmYoyPct": -0.17
+    },
+    {
+      "period": "081-082Q3",
+      "peRatio": 47,
+      "pbRatio": 3.2,
+      "psRatio": 5.4,
+      "roeTtmPct": 6.1,
+      "roaTtmPct": 2.66,
+      "netMarginTtmPct": 11.05,
+      "assetTurnoverTtmPct": 24.06,
+      "epsTtm": 7.77,
+      "epsTtmYoyPct": -37.65,
+      "bvps": 123.16,
+      "bvpsYoyPct": 4.74,
+      "netProfitTillQtrCr": 32.9,
+      "netProfitTillQtrYoyPct": -33.36,
+      "revenueTillQtrCr": 371.31,
+      "revenueTillQtrYoyPct": 33.11,
+      "netProfitTtmCr": 41.03,
+      "netProfitTtmYoyPct": -37.65,
+      "revenueTtmCr": 371.31,
+      "revenueTtmYoyPct": -0.14
+    },
+    {
+      "period": "081-082Q4",
+      "peRatio": 56.5,
+      "pbRatio": 3.6,
+      "psRatio": 4.8,
+      "roeTtmPct": 7.65,
+      "roaTtmPct": 3.29,
+      "netMarginTtmPct": 16.06,
+      "assetTurnoverTtmPct": 20.51,
+      "epsTtm": 10.27,
+      "epsTtmYoyPct": -5.65,
+      "bvps": 146.34,
+      "bvpsYoyPct": 23.61,
+      "netProfitTillQtrCr": 54.25,
+      "netProfitTillQtrYoyPct": -5.65,
+      "revenueTillQtrCr": 453.94,
+      "revenueTillQtrYoyPct": 16.83,
+      "netProfitTtmCr": 54.25,
+      "netProfitTtmYoyPct": -5.65,
+      "revenueTtmCr": 337.76,
+      "revenueTtmYoyPct": 14.86
+    },
+    {
+      "period": "082-083Q1",
+      "peRatio": 43.8,
+      "pbRatio": 3.1,
+      "psRatio": 5.2,
+      "roeTtmPct": 8.2,
+      "roaTtmPct": 3.53,
+      "netMarginTtmPct": 25.22,
+      "assetTurnoverTtmPct": 14.01,
+      "epsTtm": 11.65,
+      "epsTtmYoyPct": 6.92,
+      "bvps": 154.18,
+      "bvpsYoyPct": 25.51,
+      "netProfitTillQtrCr": 23.93,
+      "netProfitTillQtrYoyPct": 44.02,
+      "revenueTillQtrCr": 35.9,
+      "revenueTillQtrYoyPct": -69.1,
+      "netProfitTtmCr": 61.56,
+      "netProfitTtmYoyPct": 6.92,
+      "revenueTtmCr": 244.12,
+      "revenueTtmYoyPct": -25.29
+    },
+    {
+      "period": "082-083Q2",
+      "peRatio": 40,
+      "pbRatio": 3,
+      "psRatio": 6.6,
+      "roeTtmPct": 7.33,
+      "roaTtmPct": 3.01,
+      "netMarginTtmPct": 17.15,
+      "assetTurnoverTtmPct": 17.58,
+      "epsTtm": 10.33,
+      "epsTtmYoyPct": 3.17,
+      "bvps": 140.27,
+      "bvpsYoyPct": -3.14,
+      "netProfitTillQtrCr": 28.54,
+      "netProfitTillQtrYoyPct": 1.11,
+      "revenueTillQtrCr": 235.59,
+      "revenueTillQtrYoyPct": -4.12,
+      "netProfitTtmCr": 54.56,
+      "netProfitTtmYoyPct": 3.17,
+      "revenueTtmCr": 318.21,
+      "revenueTtmYoyPct": -10.44
+    },
+    {
+      "period": "082-083Q3",
+      "peRatio": 43.6,
+      "pbRatio": 3.2,
+      "psRatio": 5.4,
+      "roeTtmPct": 7.2,
+      "roaTtmPct": 2.93,
+      "netMarginTtmPct": 15.71,
+      "assetTurnoverTtmPct": 18.66,
+      "epsTtm": 10.48,
+      "epsTtmYoyPct": 34.9,
+      "bvps": 141.38,
+      "bvpsYoyPct": 14.79,
+      "netProfitTillQtrCr": 34,
+      "netProfitTillQtrYoyPct": 3.35,
+      "revenueTillQtrCr": 352.42,
+      "revenueTillQtrYoyPct": -5.09,
+      "netProfitTtmCr": 55.35,
+      "netProfitTtmYoyPct": 34.9,
+      "revenueTtmCr": 352.42,
+      "revenueTtmYoyPct": -5.09
+    },
+    {
+      "period": "082-083Q4",
+      "peRatio": 39,
+      "pbRatio": 2.9,
+      "psRatio": 6.2,
+      "roeTtmPct": 5.48,
+      "roaTtmPct": 2.14,
+      "netMarginTtmPct": 8.84,
+      "assetTurnoverTtmPct": 24.24,
+      "epsTtm": 7.92,
+      "epsTtmYoyPct": -22.84,
+      "bvps": 142.88,
+      "bvpsYoyPct": -2.37,
+      "netProfitTillQtrCr": 41.86,
+      "netProfitTillQtrYoyPct": -22.84,
+      "revenueTillQtrCr": 509.62,
+      "revenueTillQtrYoyPct": 12.27,
+      "netProfitTtmCr": 41.86,
+      "netProfitTtmYoyPct": -22.84,
+      "revenueTtmCr": 473.72,
+      "revenueTtmYoyPct": 40.25
+    },
+    {
+      "period": "083-084Q1",
+      "peRatio": 52.5,
+      "pbRatio": 2.9,
+      "psRatio": 4.6,
+      "roeTtmPct": 5.58,
+      "roaTtmPct": 2.09,
+      "netMarginTtmPct": 10.5,
+      "assetTurnoverTtmPct": 19.94,
+      "epsTtm": 8.03,
+      "epsTtmYoyPct": -31.09,
+      "bvps": 151.41,
+      "bvpsYoyPct": -1.79,
+      "netProfitTillQtrCr": 24.49,
+      "netProfitTillQtrYoyPct": 2.36,
+      "revenueTillQtrCr": 129.87,
+      "revenueTillQtrYoyPct": 261.74,
+      "netProfitTtmCr": 42.42,
+      "netProfitTtmYoyPct": -31.09,
+      "revenueTtmCr": 403.9,
+      "revenueTtmYoyPct": 65.45
+    }
+  ],
+  "recentPriceHistory": [
+    {
+      "date": "2026-11-30",
+      "open": 415,
+      "high": 420,
+      "low": 402,
+      "close": 410,
+      "changePct": -1.42,
+      "volume": 27393,
+      "turnover": 11276120.2
+    },
+    {
+      "date": "2026-11-27",
+      "open": 420,
+      "high": 420,
+      "low": 413.2,
+      "close": 415.9,
+      "changePct": -0.22,
+      "volume": 8232,
+      "turnover": 3420411.4
+    },
+    {
+      "date": "2026-11-26",
+      "open": 420,
+      "high": 420,
+      "low": 415.1,
+      "close": 416.8,
+      "changePct": -0.71,
+      "volume": 8309,
+      "turnover": 3471214
+    },
+    {
+      "date": "2026-11-25",
+      "open": 413.1,
+      "high": 422,
+      "low": 413.1,
+      "close": 419.8,
+      "changePct": 1.16,
+      "volume": 8164,
+      "turnover": 3409225.4
+    },
+    {
+      "date": "2026-11-24",
+      "open": 410,
+      "high": 416,
+      "low": 410,
+      "close": 415,
+      "changePct": 0.97,
+      "volume": 11122,
+      "turnover": 4610072
+    },
+    {
+      "date": "2026-11-23",
+      "open": 412.1,
+      "high": 415,
+      "low": 408.3,
+      "close": 411,
+      "changePct": -0.24,
+      "volume": 20749,
+      "turnover": 8515694.2
+    },
+    {
+      "date": "2026-11-20",
+      "open": 414.7,
+      "high": 418,
+      "low": 412,
+      "close": 412,
+      "changePct": -0.65,
+      "volume": 15039,
+      "turnover": 6218671
+    },
+    {
+      "date": "2026-11-19",
+      "open": 413.1,
+      "high": 416,
+      "low": 412,
+      "close": 414.7,
+      "changePct": 0.39,
+      "volume": 6880,
+      "turnover": 2849371.3
+    },
+    {
+      "date": "2026-11-18",
+      "open": 416,
+      "high": 420,
+      "low": 413,
+      "close": 413.1,
+      "changePct": -0.72,
+      "volume": 15095,
+      "turnover": 6262004.1
+    },
+    {
+      "date": "2026-11-17",
+      "open": 416,
+      "high": 419,
+      "low": 415.1,
+      "close": 416.1,
+      "changePct": 0.02,
+      "volume": 12194,
+      "turnover": 5083061.7
+    },
+    {
+      "date": "2026-11-13",
+      "open": 416,
+      "high": 420,
+      "low": 410,
+      "close": 416,
+      "changePct": 0,
+      "volume": 11707,
+      "turnover": 4853469.8
+    },
+    {
+      "date": "2026-11-06",
+      "open": 411,
+      "high": 417,
+      "low": 411,
+      "close": 416,
+      "changePct": 0.53,
+      "volume": 6847,
+      "turnover": 2840172.4
+    },
+    {
+      "date": "2026-11-05",
+      "open": 415.1,
+      "high": 415.5,
+      "low": 411,
+      "close": 413.8,
+      "changePct": -0.58,
+      "volume": 7213,
+      "turnover": 2981993.8
+    },
+    {
+      "date": "2026-11-04",
+      "open": 418.8,
+      "high": 421,
+      "low": 414.2,
+      "close": 416.2,
+      "changePct": -0.62,
+      "volume": 16087,
+      "turnover": 6718714.8
+    },
+    {
+      "date": "2026-11-03",
+      "open": 415.1,
+      "high": 420,
+      "low": 415.1,
+      "close": 418.8,
+      "changePct": -0.02,
+      "volume": 13480,
+      "turnover": 5620315.9
+    },
+    {
+      "date": "2026-11-02",
+      "open": 421.1,
+      "high": 423.9,
+      "low": 416.7,
+      "close": 418.9,
+      "changePct": -1.57,
+      "volume": 22672,
+      "turnover": 9506441.3
+    },
+    {
+      "date": "2026-10-30",
+      "open": 434,
+      "high": 434.9,
+      "low": 425.5,
+      "close": 425.6,
+      "changePct": -2.12,
+      "volume": 39369,
+      "turnover": 16965373.3
+    },
+    {
+      "date": "2026-10-29",
+      "open": 423.1,
+      "high": 435,
+      "low": 423.1,
+      "close": 434.8,
+      "changePct": 1.83,
+      "volume": 47217,
+      "turnover": 20320557.2
+    },
+    {
+      "date": "2026-10-28",
+      "open": 417.5,
+      "high": 428,
+      "low": 412.6,
+      "close": 427,
+      "changePct": 2.28,
+      "volume": 32493,
+      "turnover": 13782160.5
+    },
+    {
+      "date": "2026-10-27",
+      "open": 421,
+      "high": 421,
+      "low": 415.2,
+      "close": 417.5,
+      "changePct": -0.83,
+      "volume": 15640,
+      "turnover": 6564181
+    },
+    {
+      "date": "2026-10-26",
+      "open": 419.7,
+      "high": 423,
+      "low": 411,
+      "close": 421,
+      "changePct": -0.12,
+      "volume": 15086,
+      "turnover": 6310208.3
+    },
+    {
+      "date": "2026-10-16",
+      "open": 418.1,
+      "high": 423,
+      "low": 416.1,
+      "close": 421.5,
+      "changePct": 0.64,
+      "volume": 17908,
+      "turnover": 7546463.3
+    },
+    {
+      "date": "2026-10-15",
+      "open": 420,
+      "high": 423.6,
+      "low": 416,
+      "close": 418.8,
+      "changePct": -0.17,
+      "volume": 26110,
+      "turnover": 10920812.8
+    },
+    {
+      "date": "2026-10-14",
+      "open": 416,
+      "high": 420,
+      "low": 413,
+      "close": 419.5,
+      "changePct": 0.84,
+      "volume": 15155,
+      "turnover": 6336285
+    },
+    {
+      "date": "2026-10-13",
+      "open": 403,
+      "high": 416,
+      "low": 403,
+      "close": 416,
+      "changePct": 3.17,
+      "volume": 24702,
+      "turnover": 10171557.5
+    },
+    {
+      "date": "2026-10-12",
+      "open": 406,
+      "high": 408.9,
+      "low": 401,
+      "close": 403.2,
+      "changePct": -0.69,
+      "volume": 22436,
+      "turnover": 9067900.6
+    }
+  ],
+  "announcements": [
+    {
+      "title": "Time Extension of Board Member till AGM",
+      "url": "https://nepsealpha.com/announcement/time-extension-of-board-member-till-agm-np-news-alert-snli2026-04-20",
+      "publishedDate": "2026-04-20",
+      "bodyText": null
+    },
+    {
+      "title": "Statutory Audit Appointment of SNLI for FY 2082/83",
+      "url": "https://nepsealpha.com/announcement/statutory-audit-appointment-of-snli-for-fy-208283-np-news-alert-snli2026-01-13",
+      "publishedDate": "2026-01-13",
+      "bodyText": null
+    },
+    {
+      "title": "Statutory Audit Appointment for FY 2082/83",
+      "url": "https://nepsealpha.com/announcement/statutory-audit-appointment-for-fy-208283-np-news-alert-snli2026-01-12",
+      "publishedDate": "2026-01-12",
+      "bodyText": null
+    },
+    {
+      "title": "Price Adjusted",
+      "url": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-snli2025-12-29",
+      "publishedDate": "2025-12-29",
+      "bodyText": null
+    },
+    {
+      "title": "Notice Regarding Lock IN Notice",
+      "url": "https://nepsealpha.com/announcement/notice-regarding-lock-in-notice-np-news-alert-snli2026-08-02",
+      "publishedDate": "2026-08-02",
+      "bodyText": null
+    }
+  ],
+  "summary": "Sun Nepal Life Insurance Company Limited (SNLI) · Life Insurance · LTP Rs 410 (-1.42%) · EPS TTM Rs 8.03 / Reported Rs 18.55 (FY-083-084/Q1) · P/E TTM 51.05x vs 3-5Y Avg 42.25x · P/B 2.71x vs 3-5Y Avg 3.35x · Promoter/Public 70%/30%",
+  "quarterlySignals": [
+    "NepseAlpha 083-084Q1: EPS TTM Rs 8.03 (-31.09% YoY), BVPS Rs 151.41.",
+    "083-084Q1 Cumulative: Net Profit Rs 24.49 Cr (+2.36% YoY), Revenue Rs 129.87 Cr (+261.74% YoY).",
+    "TTM Profitability (083-084Q1): ROE 5.58%, ROA 2.09%, Net Margin 10.5%."
+  ],
+  "valuationAndTechnicalNotes": [
+    "Technical/Market Sentiment: Weakly Bearish Sentiment Today at Rs 410.",
+    "NepseAlpha Valuation: P/E TTM 51.05x (3-5Y Avg 42.25x), P/B 2.71x (3-5Y Avg 3.35x).",
+    "52-Week Book-Close Adj Range: Rs 379.8 – Rs 502."
+  ],
+  "dividendAndCorporateNotes": [
+    "Shareholding Structure: Promoter 70% / Public Tradable 30% / Locked 0%.",
+    "Top 3 1Y Net Holding Brokers: B42 (247K), B16 (101K), B66 (76K).",
+    "Mutual Fund Holding: 666K.",
+    "Governance: Management Head Mr. Raj Kumar Aryal · Registrar Nepal SBI Merchant Banking Limited.",
+    "NepseAlpha Announcement (2026-04-20): Time Extension of Board Member till AGM",
+    "NepseAlpha Announcement (2026-01-13): Statutory Audit Appointment of SNLI for FY 2082/83",
+    "NepseAlpha Announcement (2026-01-12): Statutory Audit Appointment for FY 2082/83"
+  ],
+  "extractedMetrics": {
+    "ltp": 410,
+    "changePct": -1.42,
+    "marketCapNpr": 21659430082.5,
+    "paidUpCapitalNpr": 5282787825,
+    "epsTtm": 8.03,
+    "epsReported": 18.55,
+    "peRatioTtm": 51.05,
+    "peAvg3to5Yr": 42.25,
+    "pbRatio": 2.71,
+    "pbAvg3to5Yr": 3.35,
+    "roeTtmPct": 5.58,
+    "bookValueAdj": 151.41,
+    "week52HighAdj": 502,
+    "week52LowAdj": 379.8,
+    "promoterPct": 70,
+    "publicPct": 30,
+    "lockedPct": 0,
+    "mutualFundUnits": 666000,
+    "managementHead": "Mr. Raj Kumar Aryal",
+    "shareRegistrar": "Nepal SBI Merchant Banking Limited"
+  },
+  "rawTextExcerpt": "१५ मंसिर २०८३, मंगलबार 🎉 Special Offer! Explore Now Home Media 10 News 4 Announcement 6 Stock Analysis Articles Investing Ideas Financial Reports Audited Annual Reports Stock Picks Newsletter Trading Signals Live Market Watch Daily NEPSE Summary Fundamental Signals Technical Signals Floorsheet Filter Today Live Floorsheet Broker Dominance Scan Stock Holding History Trader Floorsheet Trader Volume Sentiment Floorsheet Bot Net Accumulation Distribution Zero Sum Floorsheet Daily Monthly Broker Holdings Broker Holdings Changes Signal Explorer My Algorithms Free AI Signal Stocks For Selling 52 Weeks Hi-Lo Signals Volume Alerts Relative Volume Float Turnover Candlestick Signals Stocks Risk Prime Picks Alpha Screen Listed Securities Stock Screeners Technical Screener Fundamental Screener Draw To Scan Users Shared Screeners Correlation Advanced Screener Global Stock Ideas Parameter Scan MTF Scan Chart Pattern Divergence Scan Macroeconomic Indicators Share Loan & Margin Trading Loan Against Shares Eligibility Margin Trading Stock Scan Financial Comparison Stocks Comparison Promoter Lock-In Trending Stocks Sector Rotation SIP Pro Stocks Momentum Debenture Tracker Mutual Fund Performance Pivot Point Live Investment Calendar SEBON Watch Upcoming IPO Upcoming FPO Upcoming Mutual Fund Upcoming Debenture Upcoming Right IPO FPO Dividends Right Auction Upcoming Mutual Fund Bonds/Debentures Company AGM Alpha Charts Technical Analysis Chart RRG Chart Order Flow Chart Multi Chart Technical Analysis Alpha Floorsheet Chart Stage Analysis Gold & Silver Price Positional Trading O'Neil CAN-SLIM Chart Minervini SEPA-VCP Chart Trade Monitor Stocks Heat Map Live Alpha Candle Watch Trading Simulator Market Breadth Nepse ADL Net High low AD Ratio AD Volume Line Arms Index Above SMA 50 Above SMA 200",
+  "citations": [
+    {
+      "title": "NepseAlpha SNLI",
+      "uri": "https://nepsealpha.com/stocks/SNLI/info"
+    },
+    {
+      "title": "Time Extension of Board Member till AGM",
+      "uri": "https://nepsealpha.com/announcement/time-extension-of-board-member-till-agm-np-news-alert-snli2026-04-20"
+    },
+    {
+      "title": "Statutory Audit Appointment of SNLI for FY 2082/83",
+      "uri": "https://nepsealpha.com/announcement/statutory-audit-appointment-of-snli-for-fy-208283-np-news-alert-snli2026-01-13"
+    },
+    {
+      "title": "Statutory Audit Appointment for FY 2082/83",
+      "uri": "https://nepsealpha.com/announcement/statutory-audit-appointment-for-fy-208283-np-news-alert-snli2026-01-12"
+    },
+    {
+      "title": "Price Adjusted",
+      "uri": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-snli2025-12-29"
+    },
+    {
+      "title": "Notice Regarding Lock IN Notice",
+      "uri": "https://nepsealpha.com/announcement/notice-regarding-lock-in-notice-np-news-alert-snli2026-08-02"
+    }
+  ],
+  "warning": null
+}

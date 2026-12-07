@@ -1,0 +1,28 @@
+{
+  "runId": "run_1796440764159_erbq2",
+  "mode": "targeted",
+  "trigger": "manual",
+  "startedAt": "2026-12-05T03:19:24.159Z",
+  "finishedAt": "2026-12-05T03:22:34.541Z",
+  "status": "completed",
+  "sourcesAttempted": [
+    "sharesansar"
+  ],
+  "documentsDiscovered": 87,
+  "documentsArchived": 0,
+  "documentsUpdated": 5,
+  "documentsSkippedUnchanged": 10,
+  "unmatchedQueued": 72,
+  "failuresCount": 0,
+  "sourceStats": {
+    "sharesansar": {
+      "status": "ok",
+      "discovered": 102,
+      "archived": 9601,
+      "updated": 5,
+      "failures": 0,
+      "errorMessage": null
+    }
+  },
+  "notes": []
+}

@@ -1,0 +1,28 @@
+{
+  "runId": "run_1796434296036_yswdn",
+  "mode": "backfill",
+  "trigger": "manual",
+  "startedAt": "2026-12-05T01:31:36.036Z",
+  "finishedAt": "2026-12-05T01:33:39.584Z",
+  "status": "completed",
+  "sourcesAttempted": [
+    "sharesansar"
+  ],
+  "documentsDiscovered": 199,
+  "documentsArchived": 14,
+  "documentsUpdated": 12,
+  "documentsSkippedUnchanged": 11,
+  "unmatchedQueued": 162,
+  "failuresCount": 0,
+  "sourceStats": {
+    "sharesansar": {
+      "status": "ok",
+      "discovered": 209,
+      "archived": 6427,
+      "updated": 12,
+      "failures": 0,
+      "errorMessage": null
+    }
+  },
+  "notes": []
+}

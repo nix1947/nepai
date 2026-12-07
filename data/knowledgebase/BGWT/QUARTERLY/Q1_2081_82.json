@@ -1,0 +1,262 @@
+{
+  "id": "BGWT:2081/82:Q1",
+  "symbol": "BGWT",
+  "companyName": "Bhagawati Hydropower Development Company Limited",
+  "sector": "Hydropower",
+  "sectorGroup": "Hydropower",
+  "fiscalYear": "2081/82",
+  "quarter": "Q1",
+  "periodLabel": "Q1 FY 2081/82",
+  "sortKey": 20811,
+  "publicationDate": "2081-08-01",
+  "collectionDate": "2026-11-26T13:20:39.846Z",
+  "dataSource": "Cached Audit",
+  "sourceUrl": null,
+  "validationStatus": "Unverified",
+  "validationNotes": [
+    "Live Google Search Grounding was unavailable (429/cooldown); recent external quarterly/annual PDFs could not be fetched live.",
+    "Full detailed FY 2080/81 audited annual report figures are extracted from summary disclosures; some granular cash flow components may require full PDF validation.",
+    "Specific recent internal project cost/MW for capacity expansion beyond existing PPA not fully detailed in recent disclosures.",
+    "Operating Cash Flow not disclosed in summary statement."
+  ],
+  "dataQualityFlags": [
+    "unverified"
+  ],
+  "metrics": {
+    "eps": {
+      "value": 5.48,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "netProfit": {
+      "value": 11500000,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "revenue": {
+      "value": 41000000,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "operatingProfit": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "ebit": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "netProfitMarginPct": {
+      "value": 28.05,
+      "unit": "%",
+      "provenance": "Calculated",
+      "note": "Net Profit / Revenue",
+      "period": "Q1 FY 2081/82"
+    },
+    "roePct": {
+      "value": 4.65,
+      "unit": "%",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "roaPct": {
+      "value": 4.97,
+      "unit": "%",
+      "provenance": "Calculated",
+      "note": "Annualized Net Profit / Total Assets",
+      "period": "Q1 FY 2081/82"
+    },
+    "roicPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "bvps": {
+      "value": 117.84,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "netWorth": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "totalAssets": {
+      "value": 925000000,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "totalLiabilities": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "reserves": {
+      "value": 75000000,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "retainedEarnings": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "shareCapital": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "outstandingShares": {
+      "value": null,
+      "unit": "shares",
+      "provenance": "Unavailable"
+    },
+    "totalDebt": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "cashAndEquivalents": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "currentAssets": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "currentLiabilities": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "debtToEquity": {
+      "value": null,
+      "unit": "x",
+      "provenance": "Unavailable"
+    },
+    "operatingCashFlow": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "capex": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "freeCashFlow": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "ownerEarnings": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "depreciation": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "interestExpense": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "reportedPe": {
+      "value": 93.4,
+      "unit": "x",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "reportedPb": {
+      "value": 4.34,
+      "unit": "x",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "dividendYieldPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "payoutRatioPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "deposits": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "loans": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "nplPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "carPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "cdRatioPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "costOfFundsPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "netPremium": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "claimRatioPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "solvencyRatio": {
+      "value": null,
+      "unit": "x",
+      "provenance": "Unavailable"
+    },
+    "installedCapacityMw": {
+      "value": 4.5,
+      "unit": "MW",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    }
+  },
+  "lineItemsCount": 0
+}

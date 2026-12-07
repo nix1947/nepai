@@ -1,0 +1,28 @@
+{
+  "runId": "run_1796441980879_4fjn9",
+  "mode": "targeted",
+  "trigger": "manual",
+  "startedAt": "2026-12-05T03:39:40.879Z",
+  "finishedAt": "2026-12-05T03:41:48.288Z",
+  "status": "completed",
+  "sourcesAttempted": [
+    "sharesansar"
+  ],
+  "documentsDiscovered": 87,
+  "documentsArchived": 0,
+  "documentsUpdated": 5,
+  "documentsSkippedUnchanged": 10,
+  "unmatchedQueued": 72,
+  "failuresCount": 0,
+  "sourceStats": {
+    "sharesansar": {
+      "status": "ok",
+      "discovered": 97,
+      "archived": 12508,
+      "updated": 5,
+      "failures": 0,
+      "errorMessage": null
+    }
+  },
+  "notes": []
+}

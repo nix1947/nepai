@@ -1,0 +1,28 @@
+{
+  "runId": "run_1796433337690_kgciv",
+  "mode": "backfill",
+  "trigger": "manual",
+  "startedAt": "2026-12-05T01:15:37.690Z",
+  "finishedAt": "2026-12-05T01:19:45.547Z",
+  "status": "completed",
+  "sourcesAttempted": [
+    "sharesansar"
+  ],
+  "documentsDiscovered": 231,
+  "documentsArchived": 22,
+  "documentsUpdated": 20,
+  "documentsSkippedUnchanged": 8,
+  "unmatchedQueued": 181,
+  "failuresCount": 0,
+  "sourceStats": {
+    "sharesansar": {
+      "status": "ok",
+      "discovered": 246,
+      "archived": 5350,
+      "updated": 20,
+      "failures": 0,
+      "errorMessage": null
+    }
+  },
+  "notes": []
+}

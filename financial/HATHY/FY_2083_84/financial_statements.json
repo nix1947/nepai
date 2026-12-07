@@ -1,0 +1,341 @@
+{
+  "symbol": "HATHY",
+  "fiscalYear": "2083/84",
+  "statementBasis": "Standalone",
+  "currency": "NPR",
+  "unitNote": "Amounts normalized to NPR; raw ShareSansar portal cells preserve Rs in 000 where applicable.",
+  "periodsIncluded": [
+    "Q1 FY 2083/84"
+  ],
+  "incomeStatement": [
+    {
+      "particulars": "Revenue from Operation",
+      "valueNpr": 10101100,
+      "rawValue": "10,101.10",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Other Income",
+      "valueNpr": 84720,
+      "rawValue": "84.72",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Total Income",
+      "valueNpr": 10185820,
+      "rawValue": "10,185.82",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Purchase of Investments",
+      "valueNpr": 207038500,
+      "rawValue": "207,038.50",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "(Increase)/Decrease in Investments",
+      "valueNpr": -277739120,
+      "rawValue": "-277,739.12",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Personnel Expenses",
+      "valueNpr": 3061360,
+      "rawValue": "3,061.36",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Administrative Expenses",
+      "valueNpr": 4703940,
+      "rawValue": "4,703.94",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Depreciation and Amortization",
+      "valueNpr": 816190,
+      "rawValue": "816.19",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Finance Expenses",
+      "valueNpr": 10834890,
+      "rawValue": "10,834.89",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Total Expense",
+      "valueNpr": -51284250,
+      "rawValue": "-51,284.25",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Profit Before Tax",
+      "valueNpr": 61470070,
+      "rawValue": "61,470.07",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Income Taxes",
+      "valueNpr": 61470070,
+      "rawValue": "61,470.07",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Deffered Tax Income/(Expenses)",
+      "valueNpr": 16790730,
+      "rawValue": "16,790.73",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Profit for the Year",
+      "valueNpr": 44679340,
+      "rawValue": "44,679.34",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Other Comprehensive Income for the year",
+      "valueNpr": 21674310,
+      "rawValue": "21,674.31",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Total Comprehensive Income for the Period",
+      "valueNpr": 66353649.99999999,
+      "rawValue": "66,353.65",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    }
+  ],
+  "balanceSheet": [
+    {
+      "particulars": "Cash and Cash Equivalent",
+      "valueNpr": 2151670,
+      "rawValue": "2,151.67",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Investment in Securities",
+      "valueNpr": 2502810450,
+      "rawValue": "2,502,810.45",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Other Financial Assets",
+      "valueNpr": 375357070,
+      "rawValue": "375,357.07",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Currents Tax Assets",
+      "valueNpr": 37665210,
+      "rawValue": "37,665.21",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Deffered Tax Assets",
+      "valueNpr": 0,
+      "rawValue": "0.00",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Property and Equipment",
+      "valueNpr": 10028810,
+      "rawValue": "10,028.81",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Investment Properties",
+      "valueNpr": 181730400,
+      "rawValue": "181,730.40",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Other Assets",
+      "valueNpr": 36148960,
+      "rawValue": "36,148.96",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Total Assets",
+      "valueNpr": 3145892560,
+      "rawValue": "3,145,892.56",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Due to BFIs",
+      "valueNpr": 662773760,
+      "rawValue": "662,773.76",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Other Financial Liabilities",
+      "valueNpr": 262400,
+      "rawValue": "262.40",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Current Tax Liabilities",
+      "valueNpr": 0,
+      "rawValue": "0.00",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Net Defined Benefit Obligation",
+      "valueNpr": 0,
+      "rawValue": "0.00",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Deferred Tax Liabilities",
+      "valueNpr": 192939000,
+      "rawValue": "192,939.00",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Other Liabilities",
+      "valueNpr": 2899500,
+      "rawValue": "2,899.50",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Total Liabilities",
+      "valueNpr": 858874660,
+      "rawValue": "858,874.66",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Share Capital",
+      "valueNpr": 1585584000,
+      "rawValue": "1,585,584.00",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Retained Earning",
+      "valueNpr": 234518030,
+      "rawValue": "234,518.03",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Fair Value Reserve",
+      "valueNpr": 466915870,
+      "rawValue": "466,915.87",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Total Equities",
+      "valueNpr": 2287017900,
+      "rawValue": "2,287,017.90",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Total Liabilities and Equities",
+      "valueNpr": 3145892560,
+      "rawValue": "3,145,892.56",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    }
+  ],
+  "cashFlowAndRatios": [
+    {
+      "particulars": "Annualized Earning Per Share (in Rs.)",
+      "value": 5.64,
+      "unit": "Reported",
+      "rawValue": "5.64",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Market Value Per Share (in Rs.)",
+      "value": 410,
+      "unit": "Reported",
+      "rawValue": "410.00",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Net Worth Per Share (in Rs.)",
+      "value": 72.12,
+      "unit": "Reported",
+      "rawValue": "72.12",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Total Assets Value Per Share (in Rs.)",
+      "value": 99.2,
+      "unit": "Reported",
+      "rawValue": "99.20",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Price Earning Ratio",
+      "value": 72.75,
+      "unit": "Reported",
+      "rawValue": "72.75",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Price to Book (PB) Ratio",
+      "value": 5.69,
+      "unit": "Reported",
+      "rawValue": "5.69",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Return on Equity (%)",
+      "value": 7.81,
+      "unit": "%",
+      "rawValue": "7.81",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    },
+    {
+      "particulars": "Return on Asset (%)",
+      "value": 5.68,
+      "unit": "%",
+      "rawValue": "5.68",
+      "provenance": "Reported",
+      "sourceRef": "ShareSansar"
+    }
+  ],
+  "segments": [],
+  "subsidiaries": []
+}

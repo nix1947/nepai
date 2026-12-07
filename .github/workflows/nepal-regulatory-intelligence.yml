@@ -1,0 +1,133 @@
+name: Nepal Financial Regulatory Daily Intelligence
+
+on:
+  schedule:
+    # Daily at 06:00 AM Nepal time (Asia/Kathmandu = UTC+5:45 -> 00:15 UTC), including weekends & holidays
+    - cron: '15 0 * * *'
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: 'Regulator sources to scan (comma-separated: cdsc,nrb,nia,sebon)'
+        required: false
+        default: 'cdsc,nrb,nia,sebon'
+        type: string
+      max_docs:
+        description: 'Maximum documents to ingest per run'
+        required: false
+        default: '40'
+        type: string
+      use_gemini:
+        description: 'Use Gemini API for bilingual translation and deep regulatory scoring when GEMINI_API_KEY is configured'
+        required: false
+        default: true
+        type: boolean
+
+env:
+  TZ: Asia/Kathmandu
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nepal-regulatory-intelligence-sync
+  cancel-in-progress: false
+
+jobs:
+  collect-and-distill-regulatory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'scripts/requirements-regulatory.txt'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install OCR tools, Python & Node dependencies
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y tesseract-ocr tesseract-ocr-nep poppler-utils || true
+          python -m pip install --upgrade pip
+          pip install -r scripts/requirements-regulatory.txt
+          npm install --no-package-lock --legacy-peer-deps --no-audit --no-fund
+
+      - name: Run Daily Nepal Regulatory Collector (CDSC, NRB, NIA, SEBON)
+        id: collect
+        run: |
+          SOURCES="${{ github.event.inputs.sources || 'cdsc,nrb,nia,sebon' }}"
+          MAX_DOCS="${{ github.event.inputs.max_docs || '40' }}"
+          python3 scripts/collect_regulatory_intelligence.py \
+            --sources "$SOURCES" \
+            --max-docs "$MAX_DOCS" \
+            --max-per-section 8 | tee regulatory_collect_summary.json
+
+      - name: Run Phase 4 Analytical Distillation, Scoring, Impact & Company Mapping
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          USE_AI="${{ github.event.inputs.use_gemini || 'true' }}"
+          npx tsx scripts/sync-regulatory-phase4.ts --ai="$USE_AI"
+
+      - name: Verify Regulatory Tests & Codebase
+        run: |
+          python3 -m unittest discover -s tests -p "test_regulatory*.py"
+          npm run lint
+          npm test
+
+      - name: Write Daily Regulatory Step Summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          p = Path("regulatory_collect_summary.json")
+          if not p.exists():
+              print("### Nepal Regulatory Intelligence\nNo run summary generated.")
+          else:
+              s = json.loads(p.read_text(encoding="utf-8"))
+              print("### NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE")
+              print(f"- **Report Date (Nepal Time):** {s.get('report_date')}")
+              print(f"- **New Documents Archived:** {s.get('new_count', 0)}")
+              print(f"- **Amended / Updated Documents:** {s.get('updated_count', 0)}")
+              print(f"- **Unchanged / Deduplicated:** {s.get('unchanged_count', 0)}")
+              print(f"- **Failed Items:** {s.get('failed_count', 0)}")
+              print(f"- **Total Archived Corpus:** {s.get('total_archived_documents', 0)}")
+              for sid, st in (s.get("source_stats") or {}).items():
+                  print(f"  - **{sid.upper()}**: discovered={st.get('discovered', 0)}, new={st.get('new', 0)}, updated={st.get('updated', 0)}, errors={len(st.get('errors', []))}")
+          PY
+
+      - name: Upload Regulatory Run Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nepal-regulatory-run-${{ github.run_number }}
+          path: |
+            regulatory_collect_summary.json
+            regulatory-archive/metadata/daily-run-history.json
+            regulatory-archive/daily-reports/
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit & Push Updated Regulatory Archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git status --porcelain -- 'regulatory-archive/' 'data/financial/vault/' | grep -q .; then
+            git add regulatory-archive/ data/financial/vault/
+            git commit -m "chore(regulatory): daily CDSC/NRB/NIA/SEBON archive & intelligence sync"
+            git pull --rebase origin "${{ github.event.repository.default_branch }}" || true
+            git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          else
+            echo "No material regulatory archive updates to commit."
+          fi

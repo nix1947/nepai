@@ -1,0 +1,64 @@
+name: Daily ShareSansar Fallback Pull (Mon-Fri)
+
+on:
+  schedule:
+    # Complementary fallback after primary NEPSE EOD + Floor Sheet workflow (never races 3:12-3:55 PM NPT)
+    # 4:58 PM NPT (16:58 NPT = 11:13 UTC)
+    - cron: '13 11 * * 1-5'
+    # 6:28 PM NPT (18:28 NPT = 12:43 UTC)
+    - cron: '43 12 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sharesansar-daily-pull
+  cancel-in-progress: false
+
+jobs:
+  pull-sharesansar:
+    name: Fetch Missing ShareSansar Data (Fallback)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-package-lock --legacy-peer-deps --no-audit --no-fund
+
+      - name: Pull latest ShareSansar daily share prices (if missing)
+        run: npx tsx scripts/pull-sharesansar.ts
+
+      - name: Commit and push updated data CSV safely
+        run: |
+          BRANCH="${{ github.event.repository.default_branch }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.csv 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "No new trading day changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): ShareSansar fallback share prices"
+          git checkout -- . 2>/dev/null || true
+          rm -f package-lock.json
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:"$BRANCH"; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            git fetch origin "$BRANCH"
+            git rebase -X ours "origin/$BRANCH"
+          done
+          git push origin HEAD:"$BRANCH"

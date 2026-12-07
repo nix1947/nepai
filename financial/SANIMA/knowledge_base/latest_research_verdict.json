@@ -1,0 +1,184 @@
+{
+  "symbol": "SANIMA",
+  "updatedAt": "2026-11-27T21:28:10+05:45",
+  "verdict": "High-Quality Business at Fair Value",
+  "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 1 thesis-change item(s), 0 risk flag(s).",
+  "intrinsicValueBase": 314.9,
+  "marginOfSafetyPct": -29.6,
+  "intelligence": {
+    "symbol": "SANIMA",
+    "latestFiscalYear": "2083/84",
+    "generatedAt": "2026-11-27T21:28:10+05:45",
+    "modelUsed": "gemini-3.1-flash-lite",
+    "searchGrounded": false,
+    "majorSurprises": [
+      {
+        "id": "SANIMA:surprise-np-2083_84",
+        "category": "major_surprise",
+        "title": "Strong Earnings Acceleration (+94.4% YoY)",
+        "shortExplanation": "Net profit expanded 94.4% over FY 2081/82.",
+        "whyInvestorsCare": "Earnings acceleration can drive valuation re-rating if backed by operating cash flow.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "FY 2083/84",
+        "sourceReport": "Distilled FY 2083/84 Statement",
+        "pageOrSection": "Profit & Loss",
+        "supportingEvidence": "Net profit rose from Rs 54.08 Cr to Rs 105.15 Cr.",
+        "financialImpact": "Expanded profit pool by Rs 51.07 Cr.",
+        "valuationImpact": "Raises fair value and forward earnings base if cash conversion holds.",
+        "confidence": "high",
+        "sentiment": "positive",
+        "severity": "high",
+        "dateIdentified": "2026-11-27",
+        "factType": "Calculated Figure",
+        "isNewVsPriorYear": true
+      }
+    ],
+    "hiddenOpportunities": [
+      {
+        "id": "SANIMA:opp-eps-2083_84",
+        "category": "hidden_opportunity",
+        "title": "EPS Compounding Momentum (+66.5% vs 2081/82)",
+        "shortExplanation": "EPS progressed from Rs 15.68 to Rs 26.11.",
+        "whyInvestorsCare": "Per-share earnings compounding indicates genuine shareholder accretion beyond dilution.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "FY 2083/84",
+        "sourceReport": "FY 2083/84 Key Ratios",
+        "pageOrSection": "Per-Share Metrics",
+        "supportingEvidence": "Reported EPS = Rs 26.11 vs Rs 15.68.",
+        "financialImpact": "+66.5% per-share earnings expansion.",
+        "valuationImpact": "Supports higher justified P/E and intrinsic value.",
+        "confidence": "high",
+        "sentiment": "positive",
+        "severity": "medium",
+        "dateIdentified": "2026-11-27",
+        "factType": "Calculated Figure",
+        "isNewVsPriorYear": true
+      }
+    ],
+    "criticalInformation": [
+      {
+        "id": "SANIMA:regulatory-capital-npl",
+        "title": "Regulatory Capital & Credit Quality Snapshot",
+        "category": "critical_info",
+        "sentiment": "neutral",
+        "severity": "high",
+        "shortExplanation": "Reported NPL: 2.86% · CAR: 12.37%.",
+        "whyInvestorsCare": "NRB capital adequacy and NPL directly govern BFI dividend approvals and loan growth capacity.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "NRB Regulatory Key Ratios",
+        "supportingEvidence": "ShareSansar quarterly ratio disclosure.",
+        "financialImpact": "Dictates loan-loss provisioning and distributable retained earnings.",
+        "valuationImpact": "Key driver for P/B multiple expansion or discount.",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "factType": "Reported Fact"
+      }
+    ],
+    "redFlags": [],
+    "managementInsights": [
+      {
+        "id": "SANIMA:mgmt-execution",
+        "title": "Operating Execution & Capital Stewardship Overview",
+        "category": "management_insight",
+        "sentiment": "neutral",
+        "severity": "medium",
+        "shortExplanation": "Strong balance sheet with healthy liquidity ratios and diversified lending portfolio.",
+        "whyInvestorsCare": "Management capital allocation discipline governs whether ROE compounds per share.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2081/82",
+        "sourceReport": "Filing Research",
+        "pageOrSection": "Management Discussion",
+        "supportingEvidence": "Audited FY 2080/81 reports consistent with disclosed quarterly trends.",
+        "financialImpact": "Governs cost efficiency and reinvestment returns.",
+        "valuationImpact": "Affects long-term compounding confidence.",
+        "confidence": "low",
+        "dateIdentified": "2026-11-26",
+        "factType": "AI Interpretation"
+      }
+    ],
+    "competitiveAdvantages": [
+      {
+        "id": "SANIMA:reserves-cushion",
+        "title": "Reserve Compounding Cushion (0.61x Paid-Up Capital)",
+        "category": "competitive_advantage",
+        "sentiment": "neutral",
+        "severity": "medium",
+        "shortExplanation": "Accumulated reserves of Rs 958.08 Cr against Rs 1558.15 Cr paid-up capital.",
+        "whyInvestorsCare": "Strong reserves support bonus/cash dividends and absorb cyclical shocks without equity dilution.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Balance Sheet Equity",
+        "supportingEvidence": "Reported Balance Sheet Reserves & Share Capital.",
+        "financialImpact": "Enhances book value per share resilience.",
+        "valuationImpact": "Supports Book Value floor.",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "factType": "Reported Fact"
+      }
+    ],
+    "moatTrajectory": "Stable",
+    "yoyChanges": [
+      {
+        "id": "SANIMA:yoy-np-2083_84",
+        "category": "yoy_change",
+        "title": "Net Profit YoY shift: +94.4% vs FY 2081/82",
+        "shortExplanation": "Reported net profit changed from Rs 54.08 Cr (2081/82) to Rs 105.15 Cr (2083/84).",
+        "whyInvestorsCare": "Sustained earnings trajectory directly anchors forward EPS and intrinsic value.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "FY 2083/84",
+        "sourceReport": "Distilled FY 2083/84 Statement",
+        "pageOrSection": "Profit & Loss",
+        "supportingEvidence": "Net profit Rs 105.15 Cr vs prior Rs 54.08 Cr.",
+        "financialImpact": "+94.4% YoY net profit movement.",
+        "valuationImpact": "Updates baseline earnings power in DCF and relative P/E checks.",
+        "confidence": "high",
+        "sentiment": "positive",
+        "severity": "high",
+        "dateIdentified": "2026-11-27",
+        "factType": "Calculated Figure",
+        "isNewVsPriorYear": true
+      }
+    ],
+    "whatChangedMyMind": [
+      {
+        "id": "SANIMA:wcm-growth-2083_84",
+        "topic": "Earnings Trajectory (2083/84)",
+        "previousBelief": "Baseline earnings power near Rs 54.08 Cr.",
+        "newDiscovery": "Net profit expanded 94.4% YoY to Rs 105.15 Cr.",
+        "whyItMatters": "Signals stronger operating leverage or asset yield expansion.",
+        "thesisImpact": "Strengthens",
+        "intrinsicValueImpact": "Raises fair value and forward earnings base if cash conversion holds.",
+        "fiscalYear": "2083/84",
+        "sourceReport": "FY 2083/84 Statement",
+        "pageOrSection": "Profit & Loss",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27"
+      }
+    ],
+    "valuationImpacts": [],
+    "whatMarketMightBeMissing": {
+      "mostOverlooked": "Full audited annual footnotes (contingent claims, subsidiary performance) are not yet reflected in summary ratios.",
+      "biggestUpsideCatalyst": "Credit expansion revival",
+      "biggestHiddenRisk": "Unaudited quarterly disclosures can be revised in audited annual reports or AGM bonus adjustments.",
+      "multibaggerPath": "Requires step-change in capital efficiency and verified revenue growth acceleration before qualifying as a compounder.",
+      "permanentImpairmentRisk": "Moderate/Contained based on currently disclosed capital and leverage ratios, pending full annual audit verification.",
+      "pricedInAssessment": "Optimistic growth assumptions appear already priced into current multiples.",
+      "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
+    },
+    "verdict": "High-Quality Business at Fair Value",
+    "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 1 thesis-change item(s), 0 risk flag(s).",
+    "verdictAssumptions": [
+      "Discount Rate: 12.0% WACC / 12.0% Cost of Equity (Nepal FD baseline 6.5%).",
+      "Explicit 10-year growth starting at 9.0% tapering to 4.0% terminal.",
+      "Scenario bounds: Bear (-22% stress) vs Bull (+24% upside).",
+      "Cost of Equity (ke): 12.0% (Nepal benchmark FD/risk-free 6.5% + equity risk premium).",
+      "Justified P/B = (ROE 14.1% - g 3.8%) / (ke 12.0% - g) = 1.25x."
+    ],
+    "verdictSources": [
+      "ShareSansar (Q1 FY 2083/84)"
+    ]
+  }
+}

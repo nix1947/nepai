@@ -1,0 +1,28 @@
+{
+  "runId": "run_1796370987708_cc2ba",
+  "mode": "targeted",
+  "trigger": "cli",
+  "startedAt": "2026-12-04T07:56:27.708Z",
+  "finishedAt": "2026-12-04T07:56:33.095Z",
+  "status": "completed",
+  "sourcesAttempted": [
+    "merolagani"
+  ],
+  "documentsDiscovered": 64,
+  "documentsArchived": 36,
+  "documentsUpdated": 0,
+  "documentsSkippedUnchanged": 0,
+  "unmatchedQueued": 29,
+  "failuresCount": 0,
+  "sourceStats": {
+    "merolagani": {
+      "status": "ok",
+      "discovered": 65,
+      "archived": 36,
+      "updated": 0,
+      "failures": 0,
+      "errorMessage": null
+    }
+  },
+  "notes": []
+}

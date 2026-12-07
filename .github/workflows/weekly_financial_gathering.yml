@@ -1,0 +1,139 @@
+name: Weekly Financial Knowledge Gathering
+
+on:
+  schedule:
+    # Every Sunday at 2:00 AM Nepal time (Asia/Kathmandu)
+    - cron: '0 20 * * 6'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Gathering scope'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - company
+          - only_new
+      symbol:
+        description: 'Optional NEPSE company ticker (e.g. NABIL)'
+        required: false
+        default: ''
+        type: string
+      use_gemini:
+        description: 'Enable Gemini Search discovery for official websites, AGM, and investor updates'
+        required: false
+        default: true
+        type: boolean
+      fetch_web:
+        description: 'Fetch recorded company websites and investor relations portals'
+        required: false
+        default: true
+        type: boolean
+
+env:
+  TZ: Asia/Kathmandu
+
+permissions:
+  contents: write
+
+concurrency:
+  group: financial-kb-sync
+  cancel-in-progress: false
+
+jobs:
+  weekly-knowledge-gathering:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'scripts/requirements-valuation.txt'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r scripts/requirements-valuation.txt
+
+      - name: Execute Weekly Knowledge Gathering (Staging Queue Only)
+        id: gather
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          SCOPE="${{ github.event.inputs.scope || 'all' }}"
+          if [ "$SCOPE" = "only_new" ]; then
+            SCOPE="new_only"
+          fi
+          SYMBOL="${{ github.event.inputs.symbol || '' }}"
+          USE_GEMINI="${{ github.event.inputs.use_gemini || 'true' }}"
+          FETCH_WEB="${{ github.event.inputs.fetch_web || 'true' }}"
+
+          ARGS=(--scope "$SCOPE")
+          if [ -n "$SYMBOL" ]; then
+            ARGS+=(--symbol "$SYMBOL")
+          fi
+          if [ "$FETCH_WEB" = "true" ]; then
+            ARGS+=(--fetch-web)
+          fi
+          if [ "$USE_GEMINI" = "true" ] && [ -n "${GEMINI_API_KEY}" ]; then
+            ARGS+=(--use-gemini --gemini-limit 15)
+          fi
+
+          python3 scripts/gather_financial_knowledge.py "${ARGS[@]}" | tee gather_summary.json
+
+      - name: Write Weekly Gathering Execution Summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          p = Path("financial/staging/execution_status.json")
+          if not p.exists():
+              print("### Weekly Financial Gathering\nStatus file missing.")
+          else:
+              data = json.loads(p.read_text(encoding="utf-8"))
+              w = data.get("weeklyGathering", {})
+              q = data.get("queueSummary", {})
+              print("### Weekly Financial Knowledge Gathering Summary (Asia/Kathmandu)")
+              print(f"- **Last Run:** {w.get('lastRunAt')}")
+              print(f"- **Status:** {w.get('status')}")
+              print(f"- **Companies Scanned:** {w.get('companiesScanned', 0)}")
+              print(f"- **New / Changed Reports Discovered:** {w.get('newReportsDiscovered', 0)}")
+              print(f"- **AGM & Corporate Disclosures Found:** {w.get('agmDisclosuresFound', 0)} / {w.get('announcementsCollected', 0)}")
+              print(f"- **Staging Queue Pending:** {q.get('pending', 0)}")
+              print(f"- **Failed Checks:** {w.get('failedProcessingJobs', 0)}")
+          PY
+
+      - name: Upload Gathering Logs & Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-gathering-logs-${{ github.run_number }}
+          path: |
+            financial/staging/logs/
+            financial/staging/execution_status.json
+            gather_summary.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit Staged Discoveries (Preserving Distilled KB)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git status --porcelain -- 'financial/staging/' | grep -q .; then
+            git add financial/staging/
+            git commit -m "chore(valuation): weekly knowledge gathering staging sync"
+            git pull --rebase origin "${{ github.event.repository.default_branch }}" || true
+            git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          else
+            echo "No new staging discoveries to commit."
+          fi

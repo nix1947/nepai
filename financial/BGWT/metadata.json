@@ -1,0 +1,46 @@
+{
+  "symbol": "BGWT",
+  "companyName": "Bhagawati Hydropower Development Company Limited",
+  "sector": "Hydropower",
+  "sectorGroup": "Hydropower",
+  "fiscalYearEndConvention": "Ashad End (Mid-July, Nepal BS)",
+  "expectedAnnualReportMonths": "Kartik – Poush (Oct – Jan)",
+  "latestAvailableFy": "2083/84",
+  "latestQuarter": "Q1",
+  "latestPublicationDate": "2081-08-01",
+  "lastAgmDate": null,
+  "lastAnalysisUpdate": "2026-11-27T15:25:24.237Z",
+  "officialWebsiteUrl": null,
+  "investorRelationsUrl": null,
+  "processedReportHashes": [],
+  "fyDirectories": [
+    "FY_2083_84",
+    "FY_2081_82"
+  ],
+  "quarterlyFiles": [
+    "Q1_2083_84.json",
+    "Q1_2081_82.json"
+  ],
+  "versionHistory": [
+    {
+      "version": 2,
+      "timestamp": "2026-11-27T15:25:24.237Z",
+      "fiscalYear": "2083/84",
+      "eventType": "Initial Distillation",
+      "summary": "Seeded 2083/84 knowledge base from verified Vault & ShareSansar records.",
+      "verdictAfter": "High-Quality Business at Fair Value",
+      "intrinsicValueAfter": 406.1,
+      "reportHash": null
+    },
+    {
+      "version": 1,
+      "timestamp": "2026-11-27T15:25:24.232Z",
+      "fiscalYear": "2081/82",
+      "eventType": "Initial Distillation",
+      "summary": "Seeded 2081/82 knowledge base from verified Vault & ShareSansar records.",
+      "verdictAfter": "High-Quality Business at Fair Value",
+      "intrinsicValueAfter": 406.1,
+      "reportHash": null
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "symbol": "NABIL",
+  "companyName": "Nabil Bank Limited",
+  "sector": "Commercial Banks",
+  "sectorGroup": "Banking",
+  "fiscalYearEndConvention": "Ashad End (Mid-July, Nepal BS)",
+  "expectedAnnualReportMonths": "Kartik – Poush (Oct – Jan)",
+  "latestAvailableFy": "2083/84",
+  "latestQuarter": "Q1",
+  "latestPublicationDate": "2026-11-27",
+  "lastAgmDate": null,
+  "lastAnalysisUpdate": "2026-11-27T21:28:10+05:45",
+  "officialWebsiteUrl": null,
+  "investorRelationsUrl": null,
+  "processedReportHashes": [
+    "f4cbcc96ced4f44a61450a3aff5e6c22549636d7cf9cfd71647912092c0f1a02"
+  ],
+  "fyDirectories": [
+    "FY_2083_84",
+    "FY_2081_82"
+  ],
+  "quarterlyFiles": [
+    "Q1_2083_84.json",
+    "Q1_2081_82.json"
+  ],
+  "versionHistory": [
+    {
+      "version": 3,
+      "timestamp": "2026-11-27T21:28:10+05:45",
+      "fiscalYear": "2083/84",
+      "eventType": "New Report Processed",
+      "summary": "Distilled Quarterly Report (2083/84) via daily pipeline.",
+      "verdictAfter": "High-Quality Business at Fair Value",
+      "intrinsicValueAfter": 388,
+      "reportHash": "f4cbcc96ced4f44a61450a3aff5e6c22549636d7cf9cfd71647912092c0f1a02"
+    },
+    {
+      "version": 2,
+      "timestamp": "2026-11-27T15:25:22.915Z",
+      "fiscalYear": "2083/84",
+      "eventType": "Initial Distillation",
+      "summary": "Seeded 2083/84 knowledge base from verified Vault & ShareSansar records.",
+      "verdictAfter": "High-Quality Business at Fair Value",
+      "intrinsicValueAfter": 388,
+      "reportHash": null
+    },
+    {
+      "version": 1,
+      "timestamp": "2026-11-27T15:25:22.912Z",
+      "fiscalYear": "2081/82",
+      "eventType": "Initial Distillation",
+      "summary": "Seeded 2081/82 knowledge base from verified Vault & ShareSansar records.",
+      "verdictAfter": "High-Quality Business at Fair Value",
+      "intrinsicValueAfter": 388,
+      "reportHash": null
+    }
+  ]
+}

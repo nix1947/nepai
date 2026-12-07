@@ -3,25 +3,25 @@
   "companyName": "Himalaya Urja Bikas Company Limited",
   "searchUrl": "https://nepsealpha.com/search?q=HURJA",
   "infoUrl": "https://nepsealpha.com/stocks/HURJA/info",
-  "fetchedAt": "2026-12-02T11:02:15.713Z",
+  "fetchedAt": "2026-12-07T10:32:16.068Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hydro Power",
   "listedDate": "2019-05-21",
   "sentimentToday": null,
-  "ltp": 280,
-  "changePct": 0,
-  "volume": 186776,
-  "asOfDate": "2026-12-02",
-  "marketCapNpr": 5544000000,
+  "ltp": 276,
+  "changePct": -1.43,
+  "volume": 104580,
+  "asOfDate": "2026-12-07",
+  "marketCapNpr": 5464800000,
   "paidUpCapitalNpr": 1980000000,
   "week52HighAdj": 305,
   "week52LowAdj": 218,
   "epsTtm": 9.73,
   "epsReported": 22.03,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 28.76,
-  "peAvg3to5Yr": 1009.26,
-  "pbRatio": 2.7,
+  "peRatioTtm": 28.35,
+  "peAvg3to5Yr": 954.74,
+  "pbRatio": 2.67,
   "pbAvg3to5Yr": 2.94,
   "roeTtmPct": 10.04,
   "bookValueAdj": 103.53,
@@ -43,22 +43,22 @@
     "topBrokers1Y": [
       {
         "brokerId": "B58",
-        "unitsLabel": "159K",
-        "estimatedUnits": 158833
+        "unitsLabel": "185K",
+        "estimatedUnits": 185104
       },
       {
         "brokerId": "B29",
-        "unitsLabel": "153K",
-        "estimatedUnits": 153315
+        "unitsLabel": "157K",
+        "estimatedUnits": 157145
       },
       {
         "brokerId": "B5",
-        "unitsLabel": "96K",
-        "estimatedUnits": 96417
+        "unitsLabel": "99K",
+        "estimatedUnits": 99002
       }
     ],
-    "mutualFundHoldingLabel": "167K",
-    "mutualFundUnits": 167124
+    "mutualFundHoldingLabel": "188K",
+    "mutualFundUnits": 188463
   },
   "quarterlyPerformance": [
     {
@@ -253,42 +253,54 @@
       "bodyText": null
     },
     {
+      "title": "Decision of Board Meeting",
+      "url": "https://nepsealpha.com/announcement/decision-of-board-meeting-np-news-alert-hurja2026-04-28",
+      "publishedDate": "2026-04-28",
+      "bodyText": null
+    },
+    {
       "title": "Death of Director",
       "url": "https://nepsealpha.com/announcement/death-of-director-np-news-alert-hurja2026-04-28",
       "publishedDate": "2026-04-28",
       "bodyText": null
+    },
+    {
+      "title": "Change of Board Member",
+      "url": "https://nepsealpha.com/announcement/change-of-board-member-np-news-alert-hurja2026-07-23",
+      "publishedDate": "2026-07-23",
+      "bodyText": null
     }
   ],
-  "summary": "Himalaya Urja Bikas Company Limited (HURJA) · Hydro Power · LTP Rs 280 (+0%) · EPS TTM Rs 9.73 / Reported Rs 22.03 (FY-083-084/Q1) · P/E TTM 28.76x vs 3-5Y Avg 1009.26x · P/B 2.7x vs 3-5Y Avg 2.94x · 100% Public Free-Float (Lock-in completed)",
+  "summary": "Himalaya Urja Bikas Company Limited (HURJA) · Hydro Power · LTP Rs 276 (-1.43%) · EPS TTM Rs 9.73 / Reported Rs 22.03 (FY-083-084/Q1) · P/E TTM 28.35x vs 3-5Y Avg 954.74x · P/B 2.67x vs 3-5Y Avg 2.94x · 100% Public Free-Float (Lock-in completed)",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 9.73 (+0% YoY), BVPS Rs 103.53.",
     "083-084/Q1 Cumulative: Net Profit Rs 10.91 Cr (+64.65% YoY), Revenue Rs 19.46 Cr (+3.58% YoY).",
     "TTM Profitability (083-084/Q1): ROE 10.04%, ROA 5.33%, Net Margin 39.08%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 150.58 · MFI(14) 66.94 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 28.76x (3-5Y Avg 1009.26x), P/B 2.7x (3-5Y Avg 2.94x).",
+    "Quant Signals: Graham Number Rs 150.58 · MFI(14) 64.75 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 28.35x (3-5Y Avg 954.74x), P/B 2.67x (3-5Y Avg 2.94x).",
     "52-Week Book-Close Adj Range: Rs 218 – Rs 305."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: 100% Public Free-Float (Lock-in completed on 2022-04-16; all shares unified into tradable public pool).",
-    "Top 3 1Y Net Holding Brokers: B58 (159K), B29 (153K), B5 (96K).",
-    "Mutual Fund Holding: 167K.",
+    "Top 3 1Y Net Holding Brokers: B58 (185K), B29 (157K), B5 (99K).",
+    "Mutual Fund Holding: 188K.",
     "Governance: Management Head Mr. Hari Prasad Pandey · Registrar Nabil Investment Banking Limited.",
     "NepseAlpha Announcement (2026-04-28): Right Share",
     "NepseAlpha Announcement (2026-04-28): Notice of AGM",
-    "NepseAlpha Announcement (2026-04-28): Death of Director"
+    "NepseAlpha Announcement (2026-04-28): Decision of Board Meeting"
   ],
   "extractedMetrics": {
-    "ltp": 280,
-    "changePct": 0,
-    "marketCapNpr": 5544000000,
+    "ltp": 276,
+    "changePct": -1.43,
+    "marketCapNpr": 5464800000,
     "paidUpCapitalNpr": 1980000000,
     "epsTtm": 9.73,
     "epsReported": 22.03,
-    "peRatioTtm": 28.76,
-    "peAvg3to5Yr": 1009.26,
-    "pbRatio": 2.7,
+    "peRatioTtm": 28.35,
+    "peAvg3to5Yr": 954.74,
+    "pbRatio": 2.67,
     "pbAvg3to5Yr": 2.94,
     "roeTtmPct": 10.04,
     "bookValueAdj": 103.53,
@@ -297,11 +309,11 @@
     "promoterPct": 0,
     "publicPct": 100,
     "lockedPct": 0,
-    "mutualFundUnits": 167124,
+    "mutualFundUnits": 188463,
     "managementHead": "Mr. Hari Prasad Pandey",
     "shareRegistrar": "Nabil Investment Banking Limited",
     "grahamNumber": 150.58,
-    "mfi14": 66.94,
+    "mfi14": 64.75,
     "dividendYieldPct": 0,
     "roaTtmPct": 5.33
   },
@@ -320,8 +332,16 @@
       "uri": "https://nepsealpha.com/announcement/notice-of-agm-np-news-alert-hurja2026-04-28"
     },
     {
+      "title": "Decision of Board Meeting",
+      "uri": "https://nepsealpha.com/announcement/decision-of-board-meeting-np-news-alert-hurja2026-04-28"
+    },
+    {
       "title": "Death of Director",
       "uri": "https://nepsealpha.com/announcement/death-of-director-np-news-alert-hurja2026-04-28"
+    },
+    {
+      "title": "Change of Board Member",
+      "uri": "https://nepsealpha.com/announcement/change-of-board-member-np-news-alert-hurja2026-07-23"
     }
   ],
   "warning": null

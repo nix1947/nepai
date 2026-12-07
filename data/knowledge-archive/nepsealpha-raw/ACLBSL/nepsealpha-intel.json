@@ -3,25 +3,25 @@
   "companyName": "Aarambha Chautari Laghubitta Bittiya Sanstha Limited",
   "searchUrl": "https://nepsealpha.com/search?q=ACLBSL",
   "infoUrl": "https://nepsealpha.com/stocks/ACLBSL/info",
-  "fetchedAt": "2026-12-04T17:58:14.664Z",
+  "fetchedAt": "2026-12-07T11:43:42.312Z",
   "sourceMode": "jina_reader_html",
   "sector": "Microfinance",
   "listedDate": "2019-01-01",
   "sentimentToday": null,
-  "ltp": 706,
-  "changePct": -4.59,
-  "volume": 1357,
-  "asOfDate": "2026-12-04",
-  "marketCapNpr": 2592032475,
+  "ltp": 734,
+  "changePct": 3.97,
+  "volume": 1764,
+  "asOfDate": "2026-12-07",
+  "marketCapNpr": 2694832629,
   "paidUpCapitalNpr": 367143410,
   "week52HighAdj": 1074,
   "week52LowAdj": 706,
   "epsTtm": 19.13,
   "epsReported": -25.67,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 36.9,
-  "peAvg3to5Yr": -59.23,
-  "pbRatio": 4.01,
+  "peRatioTtm": 38.36,
+  "peAvg3to5Yr": -59.3,
+  "pbRatio": 4.17,
   "pbAvg3to5Yr": 6.08,
   "roeTtmPct": 11.08,
   "bookValueAdj": 175.99,
@@ -48,13 +48,13 @@
       },
       {
         "brokerId": "B69",
-        "unitsLabel": "5K",
-        "estimatedUnits": 5482
+        "unitsLabel": "6K",
+        "estimatedUnits": 5516
       },
       {
         "brokerId": "B57",
         "unitsLabel": "5K",
-        "estimatedUnits": 5314
+        "estimatedUnits": 5294
       }
     ],
     "mutualFundHoldingLabel": "8K",
@@ -271,20 +271,20 @@
       "bodyText": null
     }
   ],
-  "summary": "Aarambha Chautari Laghubitta Bittiya Sanstha Limited (ACLBSL) · Microfinance · LTP Rs 706 (-4.59%) · EPS TTM Rs 19.13 / Reported Rs -25.67 (FY-083-084/Q1) · P/E TTM 36.9x vs 3-5Y Avg -59.23x · P/B 4.01x vs 3-5Y Avg 6.08x · Promoter/Public 60%/40%",
+  "summary": "Aarambha Chautari Laghubitta Bittiya Sanstha Limited (ACLBSL) · Microfinance · LTP Rs 734 (+3.97%) · EPS TTM Rs 19.13 / Reported Rs -25.67 (FY-083-084/Q1) · P/E TTM 38.36x vs 3-5Y Avg -59.3x · P/B 4.17x vs 3-5Y Avg 6.08x · Promoter/Public 60%/40%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 19.13 (-13.39% YoY), BVPS Rs 175.99.",
     "083-084/Q1 Cumulative: Net Profit Rs -2.36 Cr (+0% YoY), Revenue Rs 17.17 Cr (-15.64% YoY).",
     "TTM Profitability (083-084/Q1): ROE 11.08%, ROA 1.12%, Net Margin 8.91%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 275.26 · MFI(14) 18.93 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 36.9x (3-5Y Avg -59.23x), P/B 4.01x (3-5Y Avg 6.08x).",
+    "Quant Signals: Graham Number Rs 275.26 · MFI(14) 27.32 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 38.36x (3-5Y Avg -59.3x), P/B 4.17x (3-5Y Avg 6.08x).",
     "52-Week Book-Close Adj Range: Rs 706 – Rs 1074."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 60% / Public Tradable 40% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B62 (7K), B69 (5K), B57 (5K).",
+    "Top 3 1Y Net Holding Brokers: B62 (7K), B69 (6K), B57 (5K).",
     "Mutual Fund Holding: 8K.",
     "Governance: Management Head Mr. Shiva Prasad Gyawali · Registrar Muktinath Capital Limited.",
     "NepseAlpha Announcement (2026-11-02): स्बतन्त्र संचालकको राजिनामा स्बिकृत तथा नया नियुक्त गरिएको सम्बन्धमा",
@@ -292,15 +292,15 @@
     "NepseAlpha Announcement (2026-06-10): Regarding Resignation of Board Members"
   ],
   "extractedMetrics": {
-    "ltp": 706,
-    "changePct": -4.59,
-    "marketCapNpr": 2592032475,
+    "ltp": 734,
+    "changePct": 3.97,
+    "marketCapNpr": 2694832629,
     "paidUpCapitalNpr": 367143410,
     "epsTtm": 19.13,
     "epsReported": -25.67,
-    "peRatioTtm": 36.9,
-    "peAvg3to5Yr": -59.23,
-    "pbRatio": 4.01,
+    "peRatioTtm": 38.36,
+    "peAvg3to5Yr": -59.3,
+    "pbRatio": 4.17,
     "pbAvg3to5Yr": 6.08,
     "roeTtmPct": 11.08,
     "bookValueAdj": 175.99,
@@ -313,7 +313,7 @@
     "managementHead": "Mr. Shiva Prasad Gyawali",
     "shareRegistrar": "Muktinath Capital Limited",
     "grahamNumber": 275.26,
-    "mfi14": 18.93,
+    "mfi14": 27.32,
     "dividendYieldPct": 0,
     "roaTtmPct": 1.12
   },

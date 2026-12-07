@@ -3,25 +3,25 @@
   "companyName": "Asian Hydropower Limited",
   "searchUrl": "https://nepsealpha.com/search?q=AHL",
   "infoUrl": "https://nepsealpha.com/stocks/AHL/info",
-  "fetchedAt": "2026-12-04T17:58:29.371Z",
+  "fetchedAt": "2026-12-07T11:44:09.346Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hydro Power",
   "listedDate": "2023-03-22",
   "sentimentToday": null,
-  "ltp": 395,
-  "changePct": 0,
-  "volume": 2083,
-  "asOfDate": "2026-12-04",
-  "marketCapNpr": 1343000000,
+  "ltp": 394,
+  "changePct": -0.25,
+  "volume": 765,
+  "asOfDate": "2026-12-07",
+  "marketCapNpr": 1339600000,
   "paidUpCapitalNpr": 340000000,
   "week52HighAdj": 633.1,
   "week52LowAdj": 350.2,
   "epsTtm": -11.77,
   "epsReported": 39.86,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": -33.55,
-  "peAvg3to5Yr": -143.85,
-  "pbRatio": 5.08,
+  "peRatioTtm": -33.47,
+  "peAvg3to5Yr": -143.72,
+  "pbRatio": 5.07,
   "pbAvg3to5Yr": 5.75,
   "roeTtmPct": 0,
   "bookValueAdj": 77.73,
@@ -49,7 +49,7 @@
       {
         "brokerId": "B45",
         "unitsLabel": "15K",
-        "estimatedUnits": 14880
+        "estimatedUnits": 14860
       },
       {
         "brokerId": "B54",
@@ -241,6 +241,12 @@
   "recentPriceHistory": [],
   "announcements": [
     {
+      "title": "Resignation of Director",
+      "url": "https://nepsealpha.com/announcement/resignation-of-director-np-news-alert-ahl2025-12-31",
+      "publishedDate": "2025-12-31",
+      "bodyText": null
+    },
+    {
       "title": "Plant Resumption Notice of Lower Jogmai Khola Hydropower Project(6.2 MW)",
       "url": "https://nepsealpha.com/announcement/plant-resumption-notice-of-lower-jogmai-khola-hydropower-project62-mw-np-news-alert-ahl2026-06-03",
       "publishedDate": "2026-06-03",
@@ -265,15 +271,15 @@
       "bodyText": null
     }
   ],
-  "summary": "Asian Hydropower Limited (AHL) · Hydro Power · LTP Rs 395 (+0%) · EPS TTM Rs -11.77 / Reported Rs 39.86 (FY-083-084/Q1) · P/E TTM -33.55x vs 3-5Y Avg -143.85x · P/B 5.08x vs 3-5Y Avg 5.75x · 100% Public Free-Float (Lock-in completed)",
+  "summary": "Asian Hydropower Limited (AHL) · Hydro Power · LTP Rs 394 (-0.25%) · EPS TTM Rs -11.77 / Reported Rs 39.86 (FY-083-084/Q1) · P/E TTM -33.47x vs 3-5Y Avg -143.72x · P/B 5.07x vs 3-5Y Avg 5.75x · 100% Public Free-Float (Lock-in completed)",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs -11.77 (+0% YoY), BVPS Rs 77.73.",
     "083-084/Q1 Cumulative: Net Profit Rs 3.39 Cr (+130.13% YoY), Revenue Rs 6.86 Cr (+32.1% YoY).",
     "TTM Profitability (083-084/Q1): ROE 0%, ROA -3.05%, Net Margin -40.78%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: MFI(14) 56.02 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM -33.55x (3-5Y Avg -143.85x), P/B 5.08x (3-5Y Avg 5.75x).",
+    "Quant Signals: MFI(14) 39.8 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM -33.47x (3-5Y Avg -143.72x), P/B 5.07x (3-5Y Avg 5.75x).",
     "52-Week Book-Close Adj Range: Rs 350.2 – Rs 633.1."
   ],
   "dividendAndCorporateNotes": [
@@ -281,20 +287,20 @@
     "Top 3 1Y Net Holding Brokers: B33 (18K), B45 (15K), B54 (14K).",
     "Mutual Fund Holding: 12K.",
     "Governance: Management Head BIJAY BAHADUR RAJBHANDARY · Registrar NMB Capital Limited.",
+    "NepseAlpha Announcement (2025-12-31): Resignation of Director",
     "NepseAlpha Announcement (2026-06-03): Plant Resumption Notice of Lower Jogmai Khola Hydropower Project(6.2 MW)",
-    "NepseAlpha Announcement (2026-01-23): Notice Regarding End of Lock in Period",
-    "NepseAlpha Announcement (2026-05-27): New BOD Formation"
+    "NepseAlpha Announcement (2026-01-23): Notice Regarding End of Lock in Period"
   ],
   "extractedMetrics": {
-    "ltp": 395,
-    "changePct": 0,
-    "marketCapNpr": 1343000000,
+    "ltp": 394,
+    "changePct": -0.25,
+    "marketCapNpr": 1339600000,
     "paidUpCapitalNpr": 340000000,
     "epsTtm": -11.77,
     "epsReported": 39.86,
-    "peRatioTtm": -33.55,
-    "peAvg3to5Yr": -143.85,
-    "pbRatio": 5.08,
+    "peRatioTtm": -33.47,
+    "peAvg3to5Yr": -143.72,
+    "pbRatio": 5.07,
     "pbAvg3to5Yr": 5.75,
     "roeTtmPct": 0,
     "bookValueAdj": 77.73,
@@ -307,7 +313,7 @@
     "managementHead": "BIJAY BAHADUR RAJBHANDARY",
     "shareRegistrar": "NMB Capital Limited",
     "grahamNumber": null,
-    "mfi14": 56.02,
+    "mfi14": 39.8,
     "dividendYieldPct": 0,
     "roaTtmPct": -3.05
   },
@@ -316,6 +322,10 @@
     {
       "title": "NepseAlpha AHL",
       "uri": "https://nepsealpha.com/stocks/AHL/info"
+    },
+    {
+      "title": "Resignation of Director",
+      "uri": "https://nepsealpha.com/announcement/resignation-of-director-np-news-alert-ahl2025-12-31"
     },
     {
       "title": "Plant Resumption Notice of Lower Jogmai Khola Hydropower Project(6.2 MW)",

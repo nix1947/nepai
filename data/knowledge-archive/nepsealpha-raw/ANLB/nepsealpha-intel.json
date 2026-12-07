@@ -3,7 +3,7 @@
   "companyName": "Aatmanirbhar Laghubitta Bittiya Sanstha Limited",
   "searchUrl": "https://nepsealpha.com/search?q=ANLB",
   "infoUrl": "https://nepsealpha.com/stocks/ANLB/info",
-  "fetchedAt": "2026-12-07T11:44:48.385Z",
+  "fetchedAt": "2026-12-07T22:53:13.858Z",
   "sourceMode": "jina_reader_html",
   "sector": "Microfinance",
   "listedDate": "2023-04-30",
@@ -239,7 +239,14 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [],
+  "announcements": [
+    {
+      "title": "Price Adjusted",
+      "url": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-anlb2026-04-10",
+      "publishedDate": "2026-04-10",
+      "bodyText": null
+    }
+  ],
   "summary": "Aatmanirbhar Laghubitta Bittiya Sanstha Limited (ANLB) · Microfinance · LTP Rs 4419 (+0.83%) · EPS TTM Rs 80.75 / Reported Rs 95.37 (FY-083-084/Q1) · P/E TTM 54.73x vs 3-5Y Avg 152.61x · P/B 11.57x vs 3-5Y Avg 10.95x · Promoter/Public 67.37%/32.63%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 80.75 (+19.4% YoY), BVPS Rs 381.79.",
@@ -254,7 +261,8 @@
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 67.37% / Public Tradable 32.63% / Locked 0%.",
     "Top 3 1Y Net Holding Brokers: B62 (10K), B69 (2K), B60 (2K).",
-    "Governance: Management Head Shogat Bir Chaudhari · Registrar BOK Capital Limited."
+    "Governance: Management Head Shogat Bir Chaudhari · Registrar BOK Capital Limited.",
+    "NepseAlpha Announcement (2026-04-10): Price Adjusted"
   ],
   "extractedMetrics": {
     "ltp": 4419,
@@ -287,6 +295,10 @@
     {
       "title": "NepseAlpha ANLB",
       "uri": "https://nepsealpha.com/stocks/ANLB/info"
+    },
+    {
+      "title": "Price Adjusted",
+      "uri": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-anlb2026-04-10"
     }
   ],
   "warning": null

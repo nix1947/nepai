@@ -292,10 +292,10 @@
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-12-05T14:02:20.464Z",
+      "lastAttemptAt": "2026-12-07T09:55:32.044Z",
       "lastSuccessAt": null,
       "nextRetryAt": null,
-      "retryCount": 4,
+      "retryCount": 5,
       "lastError": "No parseable fiscal periods found for BENH",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
@@ -681,14 +681,14 @@
       "companyName": "Crest Micro Life Insurance Limited",
       "sector": "Life Insurance",
       "sectorGroup": "Insurance",
-      "status": "Retrying",
+      "status": "Failed",
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-12-05T14:02:29.863Z",
+      "lastAttemptAt": "2026-12-07T09:55:31.486Z",
       "lastSuccessAt": null,
-      "nextRetryAt": "2026-12-05T14:32:29.863Z",
-      "retryCount": 3,
+      "nextRetryAt": null,
+      "retryCount": 4,
       "lastError": "No parseable fiscal periods found for CREST",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
@@ -1460,8 +1460,8 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q3",
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-12-05T14:02:22.448Z",
-      "lastSuccessAt": "2026-12-04T21:00:51.549Z",
+      "lastAttemptAt": "2026-12-07T09:55:30.912Z",
+      "lastSuccessAt": "2026-12-07T09:55:30.912Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
@@ -4537,10 +4537,10 @@
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-12-05T14:02:21.680Z",
+      "lastAttemptAt": "2026-12-07T09:55:30.365Z",
       "lastSuccessAt": null,
       "nextRetryAt": null,
-      "retryCount": 4,
+      "retryCount": 5,
       "lastError": "No parseable fiscal periods found for SYPNL",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
@@ -5132,6 +5132,42 @@
     }
   },
   "logs": [
+    {
+      "id": "1796637332044-vk2tu",
+      "timestamp": "2026-12-07T09:55:32.044Z",
+      "trigger": "manual-batch",
+      "symbol": "BENH",
+      "status": "error",
+      "message": "BENH fetch failed (attempt 5): No parseable fiscal periods found for BENH",
+      "durationMs": 557
+    },
+    {
+      "id": "1796637331486-4y133",
+      "timestamp": "2026-12-07T09:55:31.486Z",
+      "trigger": "manual-batch",
+      "symbol": "CREST",
+      "status": "error",
+      "message": "CREST fetch failed (attempt 4): No parseable fiscal periods found for CREST",
+      "durationMs": 573
+    },
+    {
+      "id": "1796637330912-rl7j2",
+      "timestamp": "2026-12-07T09:55:30.912Z",
+      "trigger": "manual-batch",
+      "symbol": "HRL",
+      "status": "success",
+      "message": "Collected 1 period(s) for HRL (Q3 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 545
+    },
+    {
+      "id": "1796637330365-ig6dg",
+      "timestamp": "2026-12-07T09:55:30.365Z",
+      "trigger": "manual-batch",
+      "symbol": "SYPNL",
+      "status": "error",
+      "message": "SYPNL fetch failed (attempt 5): No parseable fiscal periods found for SYPNL",
+      "durationMs": 572
+    },
     {
       "id": "1796479360282-ndk3z",
       "timestamp": "2026-12-05T14:02:40.282Z",
@@ -6175,42 +6211,6 @@
       "status": "success",
       "message": "Collected 1 period(s) for AKJCL (Q1 FY 2083/84) via ShareSansar.",
       "durationMs": 622
-    },
-    {
-      "id": "1795767203440-a5rfr",
-      "timestamp": "2026-11-27T08:13:23.440Z",
-      "trigger": "manual-batch",
-      "symbol": "SHPC",
-      "status": "success",
-      "message": "Collected 1 period(s) for SHPC (Q4 FY 2082/83) via ShareSansar.",
-      "durationMs": 833
-    },
-    {
-      "id": "1795767202386-1swvb",
-      "timestamp": "2026-11-27T08:13:22.386Z",
-      "trigger": "manual-batch",
-      "symbol": "LBBL",
-      "status": "success",
-      "message": "Collected 1 period(s) for LBBL (Q1 FY 2083/84) via ShareSansar.",
-      "durationMs": 592
-    },
-    {
-      "id": "1795767201572-rbw9o",
-      "timestamp": "2026-11-27T08:13:21.572Z",
-      "trigger": "manual-batch",
-      "symbol": "NMB",
-      "status": "success",
-      "message": "Collected 1 period(s) for NMB (Q1 FY 2083/84) via ShareSansar.",
-      "durationMs": 575
-    },
-    {
-      "id": "1795767200774-xkvfu",
-      "timestamp": "2026-11-27T08:13:20.774Z",
-      "trigger": "manual-batch",
-      "symbol": "SGHC",
-      "status": "success",
-      "message": "Collected 1 period(s) for SGHC (Q1 FY 2083/84) via ShareSansar.",
-      "durationMs": 537
     }
   ]
 }

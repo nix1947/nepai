@@ -1,0 +1,265 @@
+{
+  "id": "SMATA:2081/82:Q1",
+  "symbol": "SMATA",
+  "companyName": "Samata Gharelu Laghubitta Bittiya Sanstha Limited",
+  "sector": "Microfinance",
+  "sectorGroup": "Microfinance",
+  "fiscalYear": "2081/82",
+  "quarter": "Q1",
+  "periodLabel": "Q1 FY 2081/82",
+  "sortKey": 20811,
+  "publicationDate": "2081-08-01 (approx. based on mid-quarter filing cycle)",
+  "collectionDate": "2026-11-26T13:21:40.304Z",
+  "dataSource": "Cached Audit",
+  "sourceUrl": null,
+  "validationStatus": "Unverified",
+  "validationNotes": [
+    "Live Google Search Grounding was unavailable (429/cooldown); recent external quarterly/annual PDFs could not be fetched live.",
+    "Specific operating cash flow figures not explicitly categorized in summary disclosures.",
+    "Exact current 364-day T-Bill rate unavailable; using average market proxy.",
+    "Audited FY 2080/81 full breakdown may have minor adjustments pending final AGM approval.",
+    "Operating Cash Flow not disclosed in summary statement."
+  ],
+  "dataQualityFlags": [
+    "unverified"
+  ],
+  "metrics": {
+    "eps": {
+      "value": 11.96,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "netProfit": {
+      "value": 10500000,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "revenue": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "operatingProfit": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "ebit": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "netProfitMarginPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "roePct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "roaPct": {
+      "value": 0.69,
+      "unit": "%",
+      "provenance": "Calculated",
+      "note": "Annualized Net Profit / Total Assets",
+      "period": "Q1 FY 2081/82"
+    },
+    "roicPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable",
+      "note": "Industrial ROIC is inapplicable to BFIs/Insurers; ROE & ROA are used instead."
+    },
+    "bvps": {
+      "value": 162.77,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "netWorth": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "totalAssets": {
+      "value": 6120000000,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "totalLiabilities": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "reserves": {
+      "value": 386500000,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "retainedEarnings": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "shareCapital": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "outstandingShares": {
+      "value": null,
+      "unit": "shares",
+      "provenance": "Unavailable"
+    },
+    "totalDebt": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "cashAndEquivalents": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "currentAssets": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "currentLiabilities": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "debtToEquity": {
+      "value": null,
+      "unit": "x",
+      "provenance": "Unavailable",
+      "note": "Not applicable for deposit-taking/float financial institutions; evaluate CAR & NPL instead."
+    },
+    "operatingCashFlow": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "capex": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "freeCashFlow": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "ownerEarnings": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "depreciation": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "interestExpense": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "reportedPe": {
+      "value": 51.38,
+      "unit": "x",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "reportedPb": {
+      "value": 3.77,
+      "unit": "x",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "dividendYieldPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "payoutRatioPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "deposits": {
+      "value": 1250000000,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "loans": {
+      "value": 4520000000,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "nplPct": {
+      "value": 8.85,
+      "unit": "%",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "carPct": {
+      "value": 11.15,
+      "unit": "%",
+      "provenance": "Reported",
+      "period": "Q1 FY 2081/82",
+      "source": "Cached Audit"
+    },
+    "cdRatioPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "costOfFundsPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "netPremium": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "claimRatioPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "solvencyRatio": {
+      "value": null,
+      "unit": "x",
+      "provenance": "Unavailable"
+    },
+    "installedCapacityMw": {
+      "value": null,
+      "unit": "MW",
+      "provenance": "Unavailable"
+    }
+  },
+  "lineItemsCount": 0
+}

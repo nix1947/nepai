@@ -1,0 +1,28 @@
+{
+  "symbol": "SHINE",
+  "updatedAt": "2026-12-08T05:41:44.284Z",
+  "periodsTracked": 5,
+  "latestFy": "2083/84",
+  "moatTrajectory": "Stable",
+  "yoyChanges": [
+    {
+      "id": "SHINE:period-shift",
+      "title": "Financial Shift (Q4 FY 2082/83 → Q1 FY 2083/84)",
+      "category": "yoy_change",
+      "sentiment": "negative",
+      "severity": "medium",
+      "shortExplanation": "EPS 23.52 → 14.85 | ROE 14.75% → 10.36% | NPL 4.93% → 4.71%",
+      "whyInvestorsCare": "Tracks sequential & YoY momentum across profitability, capital return, and asset quality.",
+      "fiscalYear": "2083/84",
+      "reportingPeriod": "Q1 FY 2083/84",
+      "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+      "pageOrSection": "Multi-Period Ledger",
+      "supportingEvidence": "Compared Q1 FY 2083/84 vs Q4 FY 2082/83.",
+      "financialImpact": "Updates run-rate earnings base.",
+      "valuationImpact": "Refreshes intrinsic value multiples.",
+      "confidence": "high",
+      "dateIdentified": "2024-10-23",
+      "factType": "Reported Fact"
+    }
+  ]
+}

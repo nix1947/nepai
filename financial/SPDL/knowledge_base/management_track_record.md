@@ -1,0 +1,3 @@
+# SPDL — Cumulative Management Track Record
+
+- **2083/84 | Operating Execution & Capital Stewardship Overview**: Stable balance sheet with core income derived from a single 10MW asset.

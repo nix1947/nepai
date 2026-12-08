@@ -1,0 +1,1006 @@
+{
+  "id": "SHINE:2082/83:Q4",
+  "symbol": "SHINE",
+  "companyName": "Shine Resunga Development Bank Limited",
+  "sector": "Development Banks",
+  "sectorGroup": "Banking",
+  "fiscalYear": "2082/83",
+  "quarter": "Q4",
+  "periodLabel": "Q4 FY 2082/83",
+  "sortKey": 20824,
+  "publicationDate": null,
+  "collectionDate": "2024-10-23T06:00:00.000Z",
+  "dataSource": "ShareSansar",
+  "sourceUrl": "https://www.sharesansar.com/newsdetail/rise-in-net-interest-income-leads-to-2437-increase-in-net-profit-for-shine-resunga-development-bank-in-q1-fy-208182-2024-10-23",
+  "validationStatus": "Verified",
+  "validationNotes": [
+    "Operating Cash Flow not disclosed in summary statement.",
+    "Collected 775 days ago; due for fresh quarterly check."
+  ],
+  "dataQualityFlags": [
+    "outdated"
+  ],
+  "metrics": {
+    "eps": {
+      "value": 23.52,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "netProfit": {
+      "value": 1181279440,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "revenue": {
+      "value": 2826703200,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "operatingProfit": {
+      "value": 1737873360,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "ebit": {
+      "value": 1737873360,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "netProfitMarginPct": {
+      "value": 41.79,
+      "unit": "%",
+      "provenance": "Calculated",
+      "note": "Net Profit / Revenue",
+      "period": "Q4 FY 2082/83"
+    },
+    "roePct": {
+      "value": 14.75,
+      "unit": "%",
+      "provenance": "Calculated",
+      "note": "Annualized Net Profit / Total Equity",
+      "period": "Q4 FY 2082/83"
+    },
+    "roaPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "roicPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable",
+      "note": "Industrial ROIC is inapplicable to BFIs/Insurers; ROE & ROA are used instead."
+    },
+    "bvps": {
+      "value": 159.48,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "netWorth": {
+      "value": 8009292530,
+      "unit": "NPR",
+      "provenance": "Calculated",
+      "note": "Paid-up Capital + Reserves + Retained Earnings",
+      "period": "Q4 FY 2082/83"
+    },
+    "totalAssets": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "totalLiabilities": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "reserves": {
+      "value": 2140821450.0000002,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "retainedEarnings": {
+      "value": 846498350,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "shareCapital": {
+      "value": 5021972730,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "outstandingShares": {
+      "value": 50219727,
+      "unit": "shares",
+      "provenance": "Calculated",
+      "note": "Derived from Share Capital / Rs 100 par value",
+      "period": "Q4 FY 2082/83"
+    },
+    "totalDebt": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "cashAndEquivalents": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "currentAssets": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "currentLiabilities": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "debtToEquity": {
+      "value": null,
+      "unit": "x",
+      "provenance": "Unavailable",
+      "note": "Not applicable for deposit-taking/float financial institutions; evaluate CAR & NPL instead."
+    },
+    "operatingCashFlow": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "capex": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "freeCashFlow": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "ownerEarnings": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "depreciation": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "interestExpense": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "reportedPe": {
+      "value": 17.64,
+      "unit": "x",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "reportedPb": {
+      "value": null,
+      "unit": "x",
+      "provenance": "Unavailable"
+    },
+    "dividendYieldPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "payoutRatioPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "deposits": {
+      "value": 77852662140,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "loans": {
+      "value": 63267778530,
+      "unit": "NPR",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "nplPct": {
+      "value": 4.93,
+      "unit": "%",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "carPct": {
+      "value": 13.7,
+      "unit": "%",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "cdRatioPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "costOfFundsPct": {
+      "value": 3.68,
+      "unit": "%",
+      "provenance": "Reported",
+      "period": "Q4 FY 2082/83",
+      "source": "ShareSansar"
+    },
+    "netPremium": {
+      "value": null,
+      "unit": "NPR",
+      "provenance": "Unavailable"
+    },
+    "claimRatioPct": {
+      "value": null,
+      "unit": "%",
+      "provenance": "Unavailable"
+    },
+    "solvencyRatio": {
+      "value": null,
+      "unit": "x",
+      "provenance": "Unavailable"
+    },
+    "installedCapacityMw": {
+      "value": null,
+      "unit": "MW",
+      "provenance": "Unavailable"
+    }
+  },
+  "lineItemsCount": 104,
+  "rawLineItems": [
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Paid Up Capital",
+      "rawValue": "5,021,972.73",
+      "numericValue": 5021972730
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Share Premium",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Retained Earnings",
+      "rawValue": "846,498.35",
+      "numericValue": 846498350
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Reserves",
+      "rawValue": "2,140,821.45",
+      "numericValue": 2140821450.0000002
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Deposits",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Loans & Advances",
+      "rawValue": "63,267,778.53",
+      "numericValue": 63267778530
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Net Interest Income",
+      "rawValue": "2,826,703.20",
+      "numericValue": 2826703200
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Personnel Expenses",
+      "rawValue": "804,253.88",
+      "numericValue": 804253880
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Impairment Charges/(Reversal) for loans and advances",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Operating Profit",
+      "rawValue": "1,737,873.36",
+      "numericValue": 1737873360
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Net Profit",
+      "rawValue": "1,181,279.44",
+      "numericValue": 1181279440
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Distributable Profit/ (Loss) after P/L Appropriation and Regulatory Adjustments",
+      "rawValue": "846,498.35",
+      "numericValue": 846498350
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Capital Adequacy (%)",
+      "rawValue": "13.70",
+      "numericValue": 13.7
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Non- Performing Loan (NPL)(%)",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Cost of Fund (%)",
+      "rawValue": "3.68",
+      "numericValue": 3.68
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Annualized EPS (In Rs.)",
+      "rawValue": "23.52",
+      "numericValue": 23.52
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Net Worth per Share (In Rs.)",
+      "rawValue": "159.48",
+      "numericValue": 159.48
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Qtr end PE Ratio (times)",
+      "rawValue": "17.64",
+      "numericValue": 17.64
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Qtr End Market Price",
+      "rawValue": "415",
+      "numericValue": 415
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Deposit",
+      "rawValue": "77,852,662.14",
+      "numericValue": 77852662140
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "Impairment Charges",
+      "rawValue": "207,956.56",
+      "numericValue": 207956560
+    },
+    {
+      "tab": "News Financial Table (In Rs '000)",
+      "section": "Financial Summary",
+      "particulars": "NPL (%)",
+      "rawValue": "4.93",
+      "numericValue": 4.93
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Cash and cash equivalent",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Due from Nepal Rastra Bank",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Placement with Bank and Financial Institutions",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Derivative financial instruments",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Other trading assets",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Loan and advances to B/FIs",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Loans and advances to customers",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Investment securities",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Current tax assets",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Investment in subsidiaries",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Investment in associates",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Investment property",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Property and equipment",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Goodwill and Intangible assets",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Deferred tax assets",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Other assets",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Total Assets",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Due to Bank and Financial Institutions",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Due to Nepal Rastra Bank",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Deposits from customers",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Borrowing",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Current Tax Liabilities",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Provisions",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Deferred tax liabilities",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Other liabilities",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Debt securities issued",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Subordinated Liabilities",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Total liabilities",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Share capital",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Share premium",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Retained earnings",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Reserves",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Total equity",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "BALANCE SHEET",
+      "section": "General",
+      "particulars": "Total liabilities and equity",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Interest income",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Interest expense",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Net interest income",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Fees and commission income",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Fees and commission expense",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Net fee and commission income",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Net interest, fee and commission income",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Net trading income",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Other operating income",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Total operating income",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Impairment charge/(reversal) for loan and other losses",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Net operating income",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Personnel expense",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Other operating expense",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Depreciation & Amortisation",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Operating Profit",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Non operating income",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Non operating expense",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Profit before income tax",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Current Tax",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Deferred Tax",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Profit for the period",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Gains/(losses) from investments in equity instruments measured at fair value",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Gains/(losses) on revalution",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Actuarial gains/(losses) on defined benefit plans",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Income tax relating to above items",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Net other comprehsive income that will not be reclassified to profit or loss",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Gains/(losses) on cash flow hedge",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Exchange gains/(losses) (arising from translating financial assets of foreign operation)",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Net other comprehsive income that are or may be reclassified to profit or loss",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Other Comprehensive Income For The Period, Net Of Income Tax",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "PROFIT & LOSS ACCOUNT",
+      "section": "General",
+      "particulars": "Total Comprehensive Income For The Period",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Basic Earnings Per Share(Annualized EPS)",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Diluted Earnings Per Share",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Capital fund to RWA",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Non-Performing loan(NPL) to Total Loan",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Total Loan loss provision to Total NPL",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Cost of Funds",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Credit to Deposit Ratio",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Base Rate",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Interest Spread Rate",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Total Shareholder's Equity (in Rs '000')",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "No. of Outstanding Shares",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Net Worth Per Share",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "P/E Ratio",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Price to Book (P/B) Ratio",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Return on Equity",
+      "rawValue": "",
+      "numericValue": null
+    },
+    {
+      "tab": "KEY METRICS",
+      "section": "General",
+      "particulars": "Return on Assets",
+      "rawValue": "",
+      "numericValue": null
+    }
+  ]
+}

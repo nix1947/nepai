@@ -1,0 +1,175 @@
+{
+  "symbol": "SPDL",
+  "updatedAt": "2026-12-08T05:41:44.441Z",
+  "verdict": "High Risk – Avoid Further Consideration",
+  "verdictRationale": "Triggered 1 critical risk/governance flag(s) with Risk Control 58/100 and Governance 34/100. Downside capital impairment risk outweighs valuation appeal.",
+  "intrinsicValueBase": 356.1,
+  "marginOfSafetyPct": 2,
+  "intelligence": {
+    "symbol": "SPDL",
+    "latestFiscalYear": "2083/84",
+    "generatedAt": "2026-12-08T05:41:44.439Z",
+    "modelUsed": "gemini-3.1-flash-lite",
+    "searchGrounded": false,
+    "majorSurprises": [],
+    "hiddenOpportunities": [
+      {
+        "id": "SPDL:audit-opp-0",
+        "title": "Dividend Potential",
+        "category": "hidden_opportunity",
+        "sentiment": "positive",
+        "severity": "medium",
+        "shortExplanation": "Consistent track record of bonus share issuance.",
+        "whyInvestorsCare": "Potential fundamental catalyst identified in company filings and sector disclosures.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2081/82",
+        "sourceReport": "Filing Search",
+        "pageOrSection": "FY 2079/80 record",
+        "supportingEvidence": "FY 2079/80 record",
+        "financialImpact": "Can expand future revenue or asset utilization.",
+        "valuationImpact": "Upside optionality if execution materializes.",
+        "confidence": "low",
+        "dateIdentified": "2026-11-26",
+        "factType": "AI Interpretation"
+      }
+    ],
+    "criticalInformation": [],
+    "redFlags": [
+      {
+        "id": "SPDL:low-interest-coverage",
+        "title": "Tight Interest Coverage Ratio",
+        "flagType": "Leverage & Coverage Stress",
+        "riskLevel": "Critical",
+        "shortExplanation": "Operating profit covers interest expense only -3.83x.",
+        "supportingEvidence": "EBIT/Operating Profit Rs -1.83 Cr vs Interest Rs 0.48 Cr.",
+        "financialImplications": "Leaves narrow solvency cushion; equity holders face elevated refinancing or dilution risk.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Profit & Loss Statement",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "verificationDisclaimer": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
+      }
+    ],
+    "managementInsights": [
+      {
+        "id": "SPDL:mgmt-execution",
+        "title": "Operating Execution & Capital Stewardship Overview",
+        "category": "management_insight",
+        "sentiment": "neutral",
+        "severity": "medium",
+        "shortExplanation": "Stable balance sheet with core income derived from a single 10MW asset.",
+        "whyInvestorsCare": "Management capital allocation discipline governs whether ROE compounds per share.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2081/82",
+        "sourceReport": "Filing Research",
+        "pageOrSection": "Management Discussion",
+        "supportingEvidence": "Audited Annual Report for FY 2080/81 confirms profitability alignment.",
+        "financialImpact": "Governs cost efficiency and reinvestment returns.",
+        "valuationImpact": "Affects long-term compounding confidence.",
+        "confidence": "low",
+        "dateIdentified": "2026-11-26",
+        "factType": "AI Interpretation"
+      }
+    ],
+    "competitiveAdvantages": [
+      {
+        "id": "SPDL:reserves-cushion",
+        "title": "Reserve Compounding Cushion (0.08x Paid-Up Capital)",
+        "category": "competitive_advantage",
+        "sentiment": "neutral",
+        "severity": "medium",
+        "shortExplanation": "Accumulated reserves of Rs 10.01 Cr against Rs 133.08 Cr paid-up capital.",
+        "whyInvestorsCare": "Strong reserves support bonus/cash dividends and absorb cyclical shocks without equity dilution.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Balance Sheet Equity",
+        "supportingEvidence": "Reported Balance Sheet Reserves & Share Capital.",
+        "financialImpact": "Enhances book value per share resilience.",
+        "valuationImpact": "Supports Book Value floor.",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "factType": "Reported Fact"
+      }
+    ],
+    "moatTrajectory": "Stable",
+    "yoyChanges": [
+      {
+        "id": "SPDL:period-shift",
+        "title": "Financial Shift (Q1 FY 2081/82 → Q1 FY 2083/84)",
+        "category": "yoy_change",
+        "sentiment": "negative",
+        "severity": "medium",
+        "shortExplanation": "EPS 16.56 → -6.94",
+        "whyInvestorsCare": "Tracks sequential & YoY momentum across profitability, capital return, and asset quality.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Multi-Period Ledger",
+        "supportingEvidence": "Compared Q1 FY 2083/84 vs Q1 FY 2081/82.",
+        "financialImpact": "Updates run-rate earnings base.",
+        "valuationImpact": "Refreshes intrinsic value multiples.",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "factType": "Reported Fact"
+      }
+    ],
+    "whatChangedMyMind": [
+      {
+        "id": "SPDL:wcmm-baseline",
+        "topic": "Annual Report Footnotes Needed for Thesis Shift Check",
+        "previousBelief": "Quantitative ShareSansar ratios provide quarterly earnings and balance-sheet baselines.",
+        "newDiscovery": "Synergy Power displays stable operational revenue from its 10MW Sipring Khola project, though profitability remains sensitive to seasonal hydrology and financing costs. With an LTP of 368 near its 120-day MA, the stock is range-bound and requires further confirmation of margin expansion or dividend announcements to justify a premium over risk-free FD rates. The company is fundamentally sound but lacks a significant growth catalyst in the current immediate-term.",
+        "whyItMatters": "Subsidiary profit/loss, contingent liabilities, related-party transactions, and auditor notes live in full Annual Report PDFs.",
+        "thesisImpact": "Mixed / Reassess",
+        "intrinsicValueImpact": "No valuation override applied pending full annual disclosure ingestion.",
+        "fiscalYear": "2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Knowledge Base Baseline",
+        "confidence": "medium",
+        "dateIdentified": "2026-12-08"
+      }
+    ],
+    "valuationImpacts": [
+      {
+        "findingId": "SPDL:low-interest-coverage",
+        "findingTitle": "Tight Interest Coverage Ratio",
+        "whatWasDiscovered": "Operating profit covers interest expense only -3.83x.",
+        "whereFound": "ShareSansar (Q1 FY 2083/84) · Profit & Loss Statement",
+        "whyImportant": "Leaves narrow solvency cushion; equity holders face elevated refinancing or dilution risk.",
+        "sentiment": "negative",
+        "recurrence": "Recurring",
+        "potentialFinancialImpact": "Leaves narrow solvency cushion; equity holders face elevated refinancing or dilution risk.",
+        "affectedDrivers": [
+          "Debt"
+        ],
+        "changesIntrinsicValue": true,
+        "affectsMarginOfSafety": true,
+        "monitorNext": "Inspect audited notes for Leverage & Coverage Stress before assuming intrinsic discount.",
+        "speculativeNote": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
+      }
+    ],
+    "whatMarketMightBeMissing": {
+      "mostOverlooked": "Tight Interest Coverage Ratio: Operating profit covers interest expense only -3.83x.",
+      "biggestUpsideCatalyst": "Dividend Declaration",
+      "biggestHiddenRisk": "Operating profit covers interest expense only -3.83x.",
+      "multibaggerPath": "Requires step-change in capital efficiency and verified revenue growth acceleration before qualifying as a compounder.",
+      "permanentImpairmentRisk": "Elevated: Critical balance-sheet, NPL/CAR, or governance warnings could permanently impair equity value.",
+      "pricedInAssessment": "Current price largely discounts base-case trajectory.",
+      "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
+    },
+    "verdict": "High Risk – Avoid Further Consideration",
+    "verdictRationale": "Triggered 1 critical risk/governance flag(s) with Risk Control 58/100 and Governance 34/100. Downside capital impairment risk outweighs valuation appeal.",
+    "verdictAssumptions": [
+      "Discount Rate: 11.5% WACC / 12.5% Cost of Equity (Nepal FD baseline 6.5%).",
+      "Explicit 10-year growth starting at 7.5% tapering to 4.0% terminal.",
+      "Scenario bounds: Bear (-22% stress) vs Bull (+24% upside).",
+      "Cost of Equity (ke): 12.5% (Nepal benchmark FD/risk-free 6.5% + equity risk premium)."
+    ],
+    "verdictSources": [
+      "ShareSansar (Q1 FY 2083/84)"
+    ]
+  }
+}

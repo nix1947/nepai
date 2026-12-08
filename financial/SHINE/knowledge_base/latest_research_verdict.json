@@ -1,0 +1,196 @@
+{
+  "symbol": "SHINE",
+  "updatedAt": "2026-12-08T05:41:44.284Z",
+  "verdict": "High-Quality Business at Fair Value",
+  "verdictRationale": "Overall Intelligence Score 55.3/100 reflects sound business execution, while current pricing (-65.1% MoS) sits within fair-value range.",
+  "intrinsicValueBase": 245.9,
+  "marginOfSafetyPct": -65.1,
+  "intelligence": {
+    "symbol": "SHINE",
+    "latestFiscalYear": "2083/84",
+    "generatedAt": "2026-12-08T05:41:44.274Z",
+    "modelUsed": "gemini-3.1-flash-lite",
+    "searchGrounded": false,
+    "majorSurprises": [],
+    "hiddenOpportunities": [
+      {
+        "id": "SHINE:audit-opp-0",
+        "title": "SME Credit Expansion",
+        "category": "hidden_opportunity",
+        "sentiment": "positive",
+        "severity": "high",
+        "shortExplanation": "Capitalizing on the resurgence of private sector credit demand.",
+        "whyInvestorsCare": "Potential fundamental catalyst identified in company filings and sector disclosures.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2081/82",
+        "sourceReport": "Filing Search",
+        "pageOrSection": "Q1 FY 2081/82 Loan growth",
+        "supportingEvidence": "Q1 FY 2081/82 Loan growth",
+        "financialImpact": "Can expand future revenue or asset utilization.",
+        "valuationImpact": "Upside optionality if execution materializes.",
+        "confidence": "low",
+        "dateIdentified": "2026-11-26",
+        "factType": "AI Interpretation"
+      }
+    ],
+    "criticalInformation": [
+      {
+        "id": "SHINE:regulatory-capital-npl",
+        "title": "Regulatory Capital & Credit Quality Snapshot",
+        "category": "critical_info",
+        "sentiment": "negative",
+        "severity": "high",
+        "shortExplanation": "Reported NPL: 4.71% · CAR: 12.55%.",
+        "whyInvestorsCare": "NRB capital adequacy and NPL directly govern BFI dividend approvals and loan growth capacity.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "NRB Regulatory Key Ratios",
+        "supportingEvidence": "ShareSansar quarterly ratio disclosure.",
+        "financialImpact": "Dictates loan-loss provisioning and distributable retained earnings.",
+        "valuationImpact": "Key driver for P/B multiple expansion or discount.",
+        "confidence": "high",
+        "dateIdentified": "2024-10-23",
+        "factType": "Reported Fact"
+      }
+    ],
+    "redFlags": [
+      {
+        "id": "SHINE:elevated-npl",
+        "title": "Elevated Non-Performing Loans (NPL)",
+        "flagType": "Asset Quality / Credit Risk",
+        "riskLevel": "Medium",
+        "shortExplanation": "Reported NPL ratio is 4.71%, putting pressure on provisioning and distributable profit.",
+        "supportingEvidence": "Disclosed NPL ratio in Q1 FY 2083/84.",
+        "financialImplications": "Higher loan-loss provisions reduce ROE, dividend capacity, and regulatory CAR headroom.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Key Ratios / Asset Quality",
+        "confidence": "high",
+        "dateIdentified": "2024-10-23",
+        "verificationDisclaimer": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
+      }
+    ],
+    "managementInsights": [
+      {
+        "id": "SHINE:mgmt-execution",
+        "title": "Operating Execution & Capital Stewardship Overview",
+        "category": "management_insight",
+        "sentiment": "neutral",
+        "severity": "medium",
+        "shortExplanation": "Strong balance sheet with adequate capital reserves exceeding regulatory minimums.",
+        "whyInvestorsCare": "Management capital allocation discipline governs whether ROE compounds per share.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2081/82",
+        "sourceReport": "Filing Research",
+        "pageOrSection": "Management Discussion",
+        "supportingEvidence": "Consistent performance in FY 2080/81 relative to sector challenges.",
+        "financialImpact": "Governs cost efficiency and reinvestment returns.",
+        "valuationImpact": "Affects long-term compounding confidence.",
+        "confidence": "low",
+        "dateIdentified": "2026-11-26",
+        "factType": "AI Interpretation"
+      }
+    ],
+    "competitiveAdvantages": [
+      {
+        "id": "SHINE:reserves-cushion",
+        "title": "Reserve Compounding Cushion (0.42x Paid-Up Capital)",
+        "category": "competitive_advantage",
+        "sentiment": "neutral",
+        "severity": "medium",
+        "shortExplanation": "Accumulated reserves of Rs 225.24 Cr against Rs 532.33 Cr paid-up capital.",
+        "whyInvestorsCare": "Strong reserves support bonus/cash dividends and absorb cyclical shocks without equity dilution.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Balance Sheet Equity",
+        "supportingEvidence": "Reported Balance Sheet Reserves & Share Capital.",
+        "financialImpact": "Enhances book value per share resilience.",
+        "valuationImpact": "Supports Book Value floor.",
+        "confidence": "high",
+        "dateIdentified": "2024-10-23",
+        "factType": "Reported Fact"
+      }
+    ],
+    "moatTrajectory": "Stable",
+    "yoyChanges": [
+      {
+        "id": "SHINE:period-shift",
+        "title": "Financial Shift (Q4 FY 2082/83 → Q1 FY 2083/84)",
+        "category": "yoy_change",
+        "sentiment": "negative",
+        "severity": "medium",
+        "shortExplanation": "EPS 23.52 → 14.85 | ROE 14.75% → 10.36% | NPL 4.93% → 4.71%",
+        "whyInvestorsCare": "Tracks sequential & YoY momentum across profitability, capital return, and asset quality.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Multi-Period Ledger",
+        "supportingEvidence": "Compared Q1 FY 2083/84 vs Q4 FY 2082/83.",
+        "financialImpact": "Updates run-rate earnings base.",
+        "valuationImpact": "Refreshes intrinsic value multiples.",
+        "confidence": "high",
+        "dateIdentified": "2024-10-23",
+        "factType": "Reported Fact"
+      }
+    ],
+    "whatChangedMyMind": [
+      {
+        "id": "SHINE:wcmm-baseline",
+        "topic": "Annual Report Footnotes Needed for Thesis Shift Check",
+        "previousBelief": "Quantitative ShareSansar ratios provide quarterly earnings and balance-sheet baselines.",
+        "newDiscovery": "Shine Resunga Development Bank (SHINE) exhibits stable capitalization and a disciplined loan book, trading slightly above its 180-day moving average. While it provides a dividend cushion compared to current low-interest FD rates, persistent NPL pressure in the development bank sector necessitates a cautious wait-and-see approach. The current valuation offers a reasonable entry for long-term investors if the upcoming quarters show sustained NPL improvement.",
+        "whyItMatters": "Subsidiary profit/loss, contingent liabilities, related-party transactions, and auditor notes live in full Annual Report PDFs.",
+        "thesisImpact": "Mixed / Reassess",
+        "intrinsicValueImpact": "No valuation override applied pending full annual disclosure ingestion.",
+        "fiscalYear": "2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Knowledge Base Baseline",
+        "confidence": "medium",
+        "dateIdentified": "2026-12-08"
+      }
+    ],
+    "valuationImpacts": [
+      {
+        "findingId": "SHINE:elevated-npl",
+        "findingTitle": "Elevated Non-Performing Loans (NPL)",
+        "whatWasDiscovered": "Reported NPL ratio is 4.71%, putting pressure on provisioning and distributable profit.",
+        "whereFound": "ShareSansar (Q1 FY 2083/84) · Key Ratios / Asset Quality",
+        "whyImportant": "Higher loan-loss provisions reduce ROE, dividend capacity, and regulatory CAR headroom.",
+        "sentiment": "negative",
+        "recurrence": "Recurring",
+        "potentialFinancialImpact": "Higher loan-loss provisions reduce ROE, dividend capacity, and regulatory CAR headroom.",
+        "affectedDrivers": [
+          "Margins"
+        ],
+        "changesIntrinsicValue": false,
+        "affectsMarginOfSafety": true,
+        "monitorNext": "Inspect audited notes for Asset Quality / Credit Risk before assuming intrinsic discount.",
+        "speculativeNote": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
+      }
+    ],
+    "whatMarketMightBeMissing": {
+      "mostOverlooked": "Elevated Non-Performing Loans (NPL): Reported NPL ratio is 4.71%, putting pressure on provisioning and distributable profit.",
+      "biggestUpsideCatalyst": "Dividend declaration and AGM outcome",
+      "biggestHiddenRisk": "Reported NPL ratio is 4.71%, putting pressure on provisioning and distributable profit.",
+      "multibaggerPath": "Requires step-change in capital efficiency and verified revenue growth acceleration before qualifying as a compounder.",
+      "permanentImpairmentRisk": "Moderate/Contained based on currently disclosed capital and leverage ratios, pending full annual audit verification.",
+      "pricedInAssessment": "Optimistic growth assumptions appear already priced into current multiples.",
+      "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
+    },
+    "verdict": "High-Quality Business at Fair Value",
+    "verdictRationale": "Overall Intelligence Score 55.3/100 reflects sound business execution, while current pricing (-65.1% MoS) sits within fair-value range.",
+    "verdictAssumptions": [
+      "Discount Rate: 12.0% WACC / 12.0% Cost of Equity (Nepal FD baseline 6.5%).",
+      "Explicit 10-year growth starting at 3.0% tapering to 4.0% terminal.",
+      "Scenario bounds: Bear (-22% stress) vs Bull (+24% upside).",
+      "Cost of Equity (ke): 12.0% (Nepal benchmark FD/risk-free 6.5% + equity risk premium).",
+      "Justified P/B = (ROE 14.8% - g 4.0%) / (ke 12.0% - g) = 1.34x."
+    ],
+    "verdictSources": [
+      "ShareSansar (Q1 FY 2083/84)"
+    ]
+  }
+}

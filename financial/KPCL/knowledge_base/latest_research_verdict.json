@@ -1,0 +1,81 @@
+{
+  "symbol": "KPCL",
+  "updatedAt": "2026-12-08T05:41:44.041Z",
+  "verdict": "High-Quality Business at Fair Value",
+  "verdictRationale": "Overall Intelligence Score 59.6/100 reflects sound business execution, while current pricing (-44.6% MoS) sits within fair-value range.",
+  "intrinsicValueBase": 323.6,
+  "marginOfSafetyPct": -44.6,
+  "intelligence": {
+    "symbol": "KPCL",
+    "latestFiscalYear": "2083/84",
+    "generatedAt": "2026-12-08T05:41:44.041Z",
+    "modelUsed": null,
+    "searchGrounded": false,
+    "majorSurprises": [],
+    "hiddenOpportunities": [],
+    "criticalInformation": [],
+    "redFlags": [],
+    "managementInsights": [],
+    "competitiveAdvantages": [
+      {
+        "id": "KPCL:reserves-cushion",
+        "title": "Reserve Compounding Cushion (0.21x Paid-Up Capital)",
+        "category": "competitive_advantage",
+        "sentiment": "neutral",
+        "severity": "medium",
+        "shortExplanation": "Accumulated reserves of Rs 21.24 Cr against Rs 99.93 Cr paid-up capital.",
+        "whyInvestorsCare": "Strong reserves support bonus/cash dividends and absorb cyclical shocks without equity dilution.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Balance Sheet Equity",
+        "supportingEvidence": "Reported Balance Sheet Reserves & Share Capital.",
+        "financialImpact": "Enhances book value per share resilience.",
+        "valuationImpact": "Supports Book Value floor.",
+        "confidence": "high",
+        "dateIdentified": "2026-11-27",
+        "factType": "Reported Fact"
+      }
+    ],
+    "moatTrajectory": "Stable",
+    "yoyChanges": [],
+    "whatChangedMyMind": [
+      {
+        "id": "KPCL:wcmm-baseline",
+        "topic": "Annual Report Footnotes Needed for Thesis Shift Check",
+        "previousBelief": "Quantitative ShareSansar ratios provide quarterly earnings and balance-sheet baselines.",
+        "newDiscovery": "No full audited Annual Report PDF has been ingested for 2083/84 yet; automated comparative thesis tracking is primed once a report PDF/URL is analyzed.",
+        "whyItMatters": "Subsidiary profit/loss, contingent liabilities, related-party transactions, and auditor notes live in full Annual Report PDFs.",
+        "thesisImpact": "Mixed / Reassess",
+        "intrinsicValueImpact": "No valuation override applied pending full annual disclosure ingestion.",
+        "fiscalYear": "2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Knowledge Base Baseline",
+        "confidence": "medium",
+        "dateIdentified": "2026-12-08"
+      }
+    ],
+    "valuationImpacts": [],
+    "whatMarketMightBeMissing": {
+      "mostOverlooked": "Full audited annual footnotes (contingent claims, subsidiary performance) are not yet reflected in summary ratios.",
+      "biggestUpsideCatalyst": "Capacity expansion, margin improvement, or cash-flow deleveraging.",
+      "biggestHiddenRisk": "Unaudited quarterly disclosures can be revised in audited annual reports or AGM bonus adjustments.",
+      "multibaggerPath": "Requires step-change in capital efficiency and verified revenue growth acceleration before qualifying as a compounder.",
+      "permanentImpairmentRisk": "Moderate/Contained based on currently disclosed capital and leverage ratios, pending full annual audit verification.",
+      "pricedInAssessment": "Optimistic growth assumptions appear already priced into current multiples.",
+      "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
+    },
+    "verdict": "High-Quality Business at Fair Value",
+    "verdictRationale": "Overall Intelligence Score 59.6/100 reflects sound business execution, while current pricing (-44.6% MoS) sits within fair-value range.",
+    "verdictAssumptions": [
+      "Discount Rate: 11.5% WACC / 12.5% Cost of Equity (Nepal FD baseline 6.5%).",
+      "Explicit 10-year growth starting at 7.5% tapering to 4.0% terminal.",
+      "Scenario bounds: Bear (-22% stress) vs Bull (+24% upside).",
+      "Cost of Equity (ke): 12.5% (Nepal benchmark FD/risk-free 6.5% + equity risk premium).",
+      "10Y FCF growth 6.8% tapering to 4.0% terminal at 12.0% discount rate."
+    ],
+    "verdictSources": [
+      "ShareSansar (Q1 FY 2083/84)"
+    ]
+  }
+}

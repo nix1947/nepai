@@ -3,7 +3,7 @@
   "companyName": null,
   "searchUrl": "https://nepsealpha.com/search?q=ANLB",
   "infoUrl": "https://nepsealpha.com/stocks/ANLB/info",
-  "fetchedAt": "2026-12-08T13:24:43.020Z",
+  "fetchedAt": "2026-12-08T21:23:36.269Z",
   "sourceMode": "cloudflare_blocked",
   "sector": null,
   "listedDate": null,
@@ -41,5 +41,5 @@
       "uri": "https://nepsealpha.com/stocks/ANLB/info"
     }
   ],
-  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/ANLB/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/ANLB/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/search?q=ANLB"
+  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/ANLB/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/ANLB/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/search?q=ANLB"
 }

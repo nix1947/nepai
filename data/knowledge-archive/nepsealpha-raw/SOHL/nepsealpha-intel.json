@@ -1,11 +1,11 @@
 {
   "symbol": "SOHL",
-  "companyName": "SOHL",
-  "searchUrl": "https://www.nepsealpha.com/search?q=SOHL",
-  "infoUrl": "https://www.nepsealpha.com/stocks/SOHL/info",
-  "fetchedAt": "2026-12-05T01:16:38.233Z",
+  "companyName": null,
+  "searchUrl": "https://nepsealpha.com/search?q=SOHL",
+  "infoUrl": "https://nepsealpha.com/stocks/SOHL/info",
+  "fetchedAt": "2026-12-08T02:22:37.329Z",
   "sourceMode": "cloudflare_blocked",
-  "sector": "Trading & Others",
+  "sector": null,
   "listedDate": null,
   "sentimentToday": null,
   "ltp": null,
@@ -35,6 +35,11 @@
   "dividendAndCorporateNotes": [],
   "extractedMetrics": null,
   "rawTextExcerpt": null,
-  "citations": [],
-  "warning": "Skipped during ShareSansar-only harvest."
+  "citations": [
+    {
+      "title": "NepseAlpha SOHL",
+      "uri": "https://nepsealpha.com/stocks/SOHL/info"
+    }
+  ],
+  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/SOHL/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/SOHL/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/search?q=SOHL"
 }

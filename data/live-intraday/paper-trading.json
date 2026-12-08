@@ -13,265 +13,34 @@
     "autoCloseOnSlTp": false
   },
   "startingCapitalNpr": 500000,
-  "cashBalanceNpr": 30615.17,
+  "cashBalanceNpr": 430030.12,
   "openPositions": [
     {
-      "id": "pt-1796634764567-rkg-SRLI",
-      "symbol": "SRLI",
-      "companyName": "SRLI",
-      "sector": "Life Insurance",
-      "setupType": "Manual",
-      "confirmationTier": "Manual",
-      "methodId": "pullback_vwap",
-      "methodLabel": "Uptrend VWAP / EMA Pullback",
-      "openedAt": "2026-12-07T09:12:44.567Z",
-      "tradingDate": "2026-12-07",
-      "shares": 130,
-      "entryPrice": 369.4,
-      "execEntryPrice": 369.95,
-      "buyFeesNpr": 205.35,
-      "totalBuyCostNpr": 48299.39,
-      "stopLoss": 357.6,
-      "invalidationLevel": 357.6,
-      "targets": [
-        408.2,
-        440.9
-      ],
-      "notes": "Uptrend VWAP / EMA20 Pullback · Confluence 35/100",
-      "tags": [
-        "pullback_vwap",
-        "5D"
-      ],
-      "tPlus2SettleNote": "Paper T+2 settlement note: long-only equity position subject to NEPSE fees & CGT."
-    },
-    {
-      "id": "pt-1796634763366-ivo-ALICL",
-      "symbol": "ALICL",
-      "companyName": "ALICL",
-      "sector": "Life Insurance",
-      "setupType": "Manual",
-      "confirmationTier": "Manual",
-      "methodId": "pullback_vwap",
-      "methodLabel": "Uptrend VWAP / EMA Pullback",
-      "openedAt": "2026-12-07T09:12:43.366Z",
-      "tradingDate": "2026-12-07",
-      "shares": 110,
-      "entryPrice": 420,
-      "execEntryPrice": 420.63,
-      "buyFeesNpr": 198.51,
-      "totalBuyCostNpr": 46467.81,
-      "stopLoss": 406.6,
-      "invalidationLevel": 406.6,
-      "targets": [
-        464.1,
-        501.2
-      ],
-      "notes": "Uptrend VWAP / EMA20 Pullback · Confluence 38/100",
-      "tags": [
-        "pullback_vwap",
-        "5D"
-      ],
-      "tPlus2SettleNote": "Paper T+2 settlement note: long-only equity position subject to NEPSE fees & CGT."
-    },
-    {
-      "id": "pt-1796634762622-iw2-ICFC",
-      "symbol": "ICFC",
-      "companyName": "ICFC",
+      "id": "pt-1796722752018-eb3-SIFC",
+      "symbol": "SIFC",
+      "companyName": "SIFC",
       "sector": "Finance",
       "setupType": "Manual",
       "confirmationTier": "Manual",
-      "methodId": "breakout_momentum",
-      "methodLabel": "Volume Breakout & Momentum",
-      "openedAt": "2026-12-07T09:12:42.622Z",
-      "tradingDate": "2026-12-07",
-      "shares": 80,
-      "entryPrice": 607,
-      "execEntryPrice": 607.91,
-      "buyFeesNpr": 207.37,
-      "totalBuyCostNpr": 48840.21,
-      "stopLoss": 587.6,
-      "invalidationLevel": 587.6,
+      "methodId": "concentrated_volume",
+      "methodLabel": "Concentrated Volume Accumulation",
+      "openedAt": "2026-12-08T09:39:12.019Z",
+      "tradingDate": "2026-12-08",
+      "shares": 150,
+      "entryPrice": 464,
+      "execEntryPrice": 464.7,
+      "buyFeesNpr": 265.48,
+      "totalBuyCostNpr": 69969.88,
+      "stopLoss": 448.5,
+      "invalidationLevel": 448.5,
       "targets": [
-        670.8,
-        724.5
+        514.7,
+        555.9
       ],
-      "notes": "5D Momentum Setup · Confluence 40/100",
+      "notes": "Concentrated Volume Buy (35% size, 1.2x RVOL) · Confluence 41",
       "tags": [
-        "breakout_momentum",
-        "5D"
-      ],
-      "tPlus2SettleNote": "Paper T+2 settlement note: long-only equity position subject to NEPSE fees & CGT."
-    },
-    {
-      "id": "pt-1796634761646-kgn-SHPC",
-      "symbol": "SHPC",
-      "companyName": "SHPC",
-      "sector": "Trading & Others",
-      "setupType": "Manual",
-      "confirmationTier": "Manual",
-      "methodId": "pullback_vwap",
-      "methodLabel": "Uptrend VWAP / EMA Pullback",
-      "openedAt": "2026-12-07T09:12:41.646Z",
-      "tradingDate": "2026-12-07",
-      "shares": 80,
-      "entryPrice": 568,
-      "execEntryPrice": 568.85,
-      "buyFeesNpr": 195.66,
-      "totalBuyCostNpr": 45703.82,
-      "stopLoss": 549.8,
-      "invalidationLevel": 549.8,
-      "targets": [
-        627.8,
-        678
-      ],
-      "notes": "Uptrend VWAP / EMA20 Pullback · Confluence 48/100",
-      "tags": [
-        "pullback_vwap",
-        "5D"
-      ],
-      "tPlus2SettleNote": "Paper T+2 settlement note: long-only equity position subject to NEPSE fees & CGT."
-    },
-    {
-      "id": "pt-1796634760541-mxi-NMFBS",
-      "symbol": "NMFBS",
-      "companyName": "NMFBS",
-      "sector": "Trading & Others",
-      "setupType": "Manual",
-      "confirmationTier": "Manual",
-      "methodId": "pullback_vwap",
-      "methodLabel": "Uptrend VWAP / EMA Pullback",
-      "openedAt": "2026-12-07T09:12:40.541Z",
-      "tradingDate": "2026-12-07",
-      "shares": 40,
-      "entryPrice": 1204,
-      "execEntryPrice": 1205.81,
-      "buyFeesNpr": 205.87,
-      "totalBuyCostNpr": 48438.11,
-      "stopLoss": 1165.5,
-      "invalidationLevel": 1165.5,
-      "targets": [
-        1330.6,
-        1437
-      ],
-      "notes": "Uptrend VWAP / EMA20 Pullback · Confluence 50/100",
-      "tags": [
-        "pullback_vwap",
-        "5D"
-      ],
-      "tPlus2SettleNote": "Paper T+2 settlement note: long-only equity position subject to NEPSE fees & CGT."
-    },
-    {
-      "id": "pt-1796634760026-85i-PHCL",
-      "symbol": "PHCL",
-      "companyName": "PHCL",
-      "sector": "Trading & Others",
-      "setupType": "Manual",
-      "confirmationTier": "Manual",
-      "methodId": "pullback_vwap",
-      "methodLabel": "Uptrend VWAP / EMA Pullback",
-      "openedAt": "2026-12-07T09:12:40.026Z",
-      "tradingDate": "2026-12-07",
-      "shares": 130,
-      "entryPrice": 381,
-      "execEntryPrice": 381.57,
-      "buyFeesNpr": 211.02,
-      "totalBuyCostNpr": 49815.31,
-      "stopLoss": 367.1,
-      "invalidationLevel": 367.1,
-      "targets": [
-        425.9,
-        460
-      ],
-      "notes": "Uptrend VWAP / EMA20 Pullback · Confluence 55/100",
-      "tags": [
-        "pullback_vwap",
-        "5D"
-      ],
-      "tPlus2SettleNote": "Paper T+2 settlement note: long-only equity position subject to NEPSE fees & CGT."
-    },
-    {
-      "id": "pt-1796634759374-g7a-CIT",
-      "symbol": "CIT",
-      "companyName": "CIT",
-      "sector": "Investment",
-      "setupType": "Manual",
-      "confirmationTier": "Manual",
-      "methodId": "fundamental_breakout",
-      "methodLabel": "Undervalued + Breakout Gem",
-      "openedAt": "2026-12-07T09:12:39.374Z",
-      "tradingDate": "2026-12-07",
-      "shares": 20,
-      "entryPrice": 1708,
-      "execEntryPrice": 1710.56,
-      "buyFeesNpr": 153.29,
-      "totalBuyCostNpr": 34364.53,
-      "stopLoss": 1653.3,
-      "invalidationLevel": 1653.3,
-      "targets": [
-        1887.8,
-        2357
-      ],
-      "notes": "Undervalued Gem + 5D Breakout · Confluence 55/100",
-      "tags": [
-        "fundamental_breakout",
-        "5D"
-      ],
-      "tPlus2SettleNote": "Paper T+2 settlement note: long-only equity position subject to NEPSE fees & CGT."
-    },
-    {
-      "id": "pt-1796634758397-e5c-NIMBPO",
-      "symbol": "NIMBPO",
-      "companyName": "NIMBPO",
-      "sector": "Trading & Others",
-      "setupType": "Manual",
-      "confirmationTier": "Manual",
-      "methodId": "breakout_momentum",
-      "methodLabel": "Volume Breakout & Momentum",
-      "openedAt": "2026-12-07T09:12:38.397Z",
-      "tradingDate": "2026-12-07",
-      "shares": 310,
-      "entryPrice": 160,
-      "execEntryPrice": 160.24,
-      "buyFeesNpr": 211.28,
-      "totalBuyCostNpr": 49885.68,
-      "stopLoss": 154.4,
-      "invalidationLevel": 154.4,
-      "targets": [
-        178.2,
-        192.5
-      ],
-      "notes": "Live Volume Surge & Thrust · Confluence 60/100",
-      "tags": [
-        "breakout_momentum",
-        "5D"
-      ],
-      "tPlus2SettleNote": "Paper T+2 settlement note: long-only equity position subject to NEPSE fees & CGT."
-    },
-    {
-      "id": "pt-1796623583347-RNLI",
-      "symbol": "RNLI",
-      "companyName": "Reliable Nepal Life Insurance Limited",
-      "sector": "Life Insurance",
-      "setupType": "Pullback Opportunity",
-      "confirmationTier": "Early Warning",
-      "openedAt": "2026-12-07T06:06:23.347Z",
-      "tradingDate": "2026-12-07",
-      "shares": 220,
-      "entryPrice": 441.2,
-      "execEntryPrice": 441.86,
-      "buyFeesNpr": 360.37,
-      "totalBuyCostNpr": 97569.97,
-      "stopLoss": 430.2,
-      "invalidationLevel": 428.9,
-      "targets": [
-        458.5,
-        468.4,
-        480.5
-      ],
-      "notes": "Early Warning Pullback Opportunity: Controlled pullback testing VWAP zone (Rs 441.1, spread 0.05%).",
-      "tags": [
-        "Pullback Opportunity",
-        "Early Warning"
+        "concentrated_volume",
+        "20D"
       ],
       "tPlus2SettleNote": "Paper T+2 settlement note: long-only equity position subject to NEPSE fees & CGT."
     }
@@ -279,44 +48,12 @@
   "closedTrades": [],
   "equityHistory": [
     {
-      "timestamp": "2026-12-07T05:58:50.534Z",
+      "timestamp": "2026-12-08T09:21:37.227Z",
       "equityNpr": 500000
     },
     {
-      "timestamp": "2026-12-07T06:06:23.347Z",
-      "equityNpr": 498945.28
-    },
-    {
-      "timestamp": "2026-12-07T09:12:38.398Z",
-      "equityNpr": 498308.81
-    },
-    {
-      "timestamp": "2026-12-07T09:12:39.374Z",
-      "equityNpr": 497900.13
-    },
-    {
-      "timestamp": "2026-12-07T09:12:40.027Z",
-      "equityNpr": 497330.07
-    },
-    {
-      "timestamp": "2026-12-07T09:12:40.541Z",
-      "equityNpr": 496774.39
-    },
-    {
-      "timestamp": "2026-12-07T09:12:41.647Z",
-      "equityNpr": 496247.26
-    },
-    {
-      "timestamp": "2026-12-07T09:12:42.623Z",
-      "equityNpr": 495687.39
-    },
-    {
-      "timestamp": "2026-12-07T09:12:43.367Z",
-      "equityNpr": 495152.29
-    },
-    {
-      "timestamp": "2026-12-07T09:12:44.568Z",
-      "equityNpr": 494598.05
+      "timestamp": "2026-12-08T09:39:12.020Z",
+      "equityNpr": 499260.96
     }
   ]
 }

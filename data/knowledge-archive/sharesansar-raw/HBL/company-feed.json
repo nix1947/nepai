@@ -4,7 +4,7 @@
   "companyName": "Himalayan Bank Limited",
   "sector": "Commercial Bank",
   "sourceUrl": "https://www.sharesansar.com/company/hbl",
-  "lastScrapedAt": "2026-12-08T09:23:33.168Z",
+  "lastScrapedAt": "2026-12-08T09:55:24.329Z",
   "counts": {
     "news": 30,
     "events": 30,
@@ -1243,6 +1243,16 @@
   ],
   "recentPriceHistory": [
     {
+      "date": "2026-12-08",
+      "open": 204.5,
+      "high": 206.8,
+      "low": 202.2,
+      "close": 205.8,
+      "changePct": 0.39,
+      "volume": 60890,
+      "turnover": 12480498.1
+    },
+    {
       "date": "2026-12-07",
       "open": 207,
       "high": 208,
@@ -1481,16 +1491,6 @@
       "changePct": 2.35,
       "volume": 136062,
       "turnover": 27692451.8
-    },
-    {
-      "date": "2026-10-27",
-      "open": 201,
-      "high": 202.7,
-      "low": 200,
-      "close": 200,
-      "changePct": -0.99,
-      "volume": 78790,
-      "turnover": 15791929.4
     }
   ]
 }

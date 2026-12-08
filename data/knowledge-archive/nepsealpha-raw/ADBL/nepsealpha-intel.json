@@ -3,25 +3,25 @@
   "companyName": "Agricultural Development Bank Limited",
   "searchUrl": "https://nepsealpha.com/search?q=ADBL",
   "infoUrl": "https://nepsealpha.com/stocks/ADBL/info",
-  "fetchedAt": "2026-12-07T22:52:25.325Z",
+  "fetchedAt": "2026-12-04T17:58:25.482Z",
   "sourceMode": "jina_reader_html",
   "sector": "Commercial Banks",
   "listedDate": "2010-08-16",
   "sentimentToday": null,
-  "ltp": 358,
-  "changePct": -1.32,
-  "volume": 197409,
-  "asOfDate": "2026-12-07",
-  "marketCapNpr": 51213758342,
+  "ltp": 362.8,
+  "changePct": 0.22,
+  "volume": 438069,
+  "asOfDate": "2026-12-04",
+  "marketCapNpr": 51900423259,
   "paidUpCapitalNpr": 14305519090,
   "week52HighAdj": 363,
   "week52LowAdj": 286.9,
   "epsTtm": 16.82,
   "epsReported": 0.73,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 21.28,
-  "peAvg3to5Yr": 17.12,
-  "pbRatio": 1.54,
+  "peRatioTtm": 21.57,
+  "peAvg3to5Yr": 17.11,
+  "pbRatio": 1.56,
   "pbAvg3to5Yr": 1.39,
   "roeTtmPct": 7.29,
   "bookValueAdj": 232.58,
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B33",
-        "unitsLabel": "599K",
-        "estimatedUnits": 598852
+        "unitsLabel": "582K",
+        "estimatedUnits": 582013
       },
       {
         "brokerId": "B65",
-        "unitsLabel": "476K",
-        "estimatedUnits": 476461
+        "unitsLabel": "475K",
+        "estimatedUnits": 474601
       },
       {
         "brokerId": "B44",
-        "unitsLabel": "264K",
-        "estimatedUnits": 263689
+        "unitsLabel": "218K",
+        "estimatedUnits": 217512
       }
     ],
     "mutualFundHoldingLabel": "1.31M",
@@ -241,66 +241,40 @@
   "recentPriceHistory": [],
   "announcements": [
     {
-      "title": "Resignation of Board member",
-      "url": "https://nepsealpha.com/announcement/resignation-of-board-member-np-news-alert-adbl2026-12-03",
-      "publishedDate": "2026-12-03",
-      "bodyText": null
-    },
-    {
-      "title": "Regarding Change in Board member",
-      "url": "https://nepsealpha.com/announcement/regarding-change-in-board-member-np-news-alert-adbl2026-08-23",
-      "publishedDate": "2026-08-23",
-      "bodyText": null
-    },
-    {
-      "title": "Listing 3.25% Bonus Shares",
-      "url": "https://nepsealpha.com/announcement/listing-325-bonus-shares-np-news-alert-adbl2026-02-18",
-      "publishedDate": "2026-02-18",
-      "bodyText": null
-    },
-    {
-      "title": "Change in Board Member",
-      "url": "https://nepsealpha.com/announcement/change-in-board-member-np-news-alert-adbl2026-05-25",
-      "publishedDate": "2026-05-25",
-      "bodyText": null
-    },
-    {
       "title": "Board Chairman Appointment",
       "url": "https://nepsealpha.com/announcement/board-chairman-appointment-np-news-alert-adbl2026-06-09",
       "publishedDate": "2026-06-09",
       "bodyText": null
     }
   ],
-  "summary": "Agricultural Development Bank Limited (ADBL) · Commercial Banks · LTP Rs 358 (-1.32%) · EPS TTM Rs 16.82 / Reported Rs 0.73 (FY-083-084/Q1) · P/E TTM 21.28x vs 3-5Y Avg 17.12x · P/B 1.54x vs 3-5Y Avg 1.39x · Promoter/Public 51%/49%",
+  "summary": "Agricultural Development Bank Limited (ADBL) · Commercial Banks · LTP Rs 362.8 (+0.22%) · EPS TTM Rs 16.82 / Reported Rs 0.73 (FY-083-084/Q1) · P/E TTM 21.57x vs 3-5Y Avg 17.11x · P/B 1.56x vs 3-5Y Avg 1.39x · Promoter/Public 51%/49%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 16.82 (-33.94% YoY), BVPS Rs 232.58.",
     "083-084/Q1 Cumulative: Net Profit Rs 2.62 Cr (+0% YoY), Revenue Rs 510.51 Cr (-7.11% YoY).",
     "TTM Profitability (083-084/Q1): ROE 7.29%, ROA 0.6%, Net Margin 11.88%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 296.71 · MFI(14) 69.11 · Dividend Yield 3.63%.",
-    "NepseAlpha Valuation: P/E TTM 21.28x (3-5Y Avg 17.12x), P/B 1.54x (3-5Y Avg 1.39x).",
+    "Quant Signals: Graham Number Rs 296.71 · MFI(14) 74.55 · Dividend Yield 3.58%.",
+    "NepseAlpha Valuation: P/E TTM 21.57x (3-5Y Avg 17.11x), P/B 1.56x (3-5Y Avg 1.39x).",
     "52-Week Book-Close Adj Range: Rs 286.9 – Rs 363."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 51% / Public Tradable 49% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B33 (599K), B65 (476K), B44 (264K).",
+    "Top 3 1Y Net Holding Brokers: B33 (582K), B65 (475K), B44 (218K).",
     "Mutual Fund Holding: 1.31M.",
     "Governance: Management Head Mr. Anil Kumar Upadhyay · Registrar NIBL Ace Capital Limited.",
-    "NepseAlpha Announcement (2026-12-03): Resignation of Board member",
-    "NepseAlpha Announcement (2026-08-23): Regarding Change in Board member",
-    "NepseAlpha Announcement (2026-02-18): Listing 3.25% Bonus Shares"
+    "NepseAlpha Announcement (2026-06-09): Board Chairman Appointment"
   ],
   "extractedMetrics": {
-    "ltp": 358,
-    "changePct": -1.32,
-    "marketCapNpr": 51213758342,
+    "ltp": 362.8,
+    "changePct": 0.22,
+    "marketCapNpr": 51900423259,
     "paidUpCapitalNpr": 14305519090,
     "epsTtm": 16.82,
     "epsReported": 0.73,
-    "peRatioTtm": 21.28,
-    "peAvg3to5Yr": 17.12,
-    "pbRatio": 1.54,
+    "peRatioTtm": 21.57,
+    "peAvg3to5Yr": 17.11,
+    "pbRatio": 1.56,
     "pbAvg3to5Yr": 1.39,
     "roeTtmPct": 7.29,
     "bookValueAdj": 232.58,
@@ -313,8 +287,8 @@
     "managementHead": "Mr. Anil Kumar Upadhyay",
     "shareRegistrar": "NIBL Ace Capital Limited",
     "grahamNumber": 296.71,
-    "mfi14": 69.11,
-    "dividendYieldPct": 3.63,
+    "mfi14": 74.55,
+    "dividendYieldPct": 3.58,
     "roaTtmPct": 0.6
   },
   "rawTextExcerpt": "Agricultural Development Bank, Nepal was established in 1968 under the ADBN Act 1967. The Land Reform Savings Corporation was merged with ADBN in 1973. Subsequent amendments to the Act empowered the bank to extend credit to small farmers under group liability and expand the scope of financing to promote cottage industries. The amendments also permitted the bank to engage in commercial banking activities for the mobilization of domestic resources. The bank worked as a premier rural credit institution since its establishment, contributing substantial agricultural credit supply in the country. The bank is also involved in commercial banking operations since 1984, to provide commercial banking services.",
@@ -322,22 +296,6 @@
     {
       "title": "NepseAlpha ADBL",
       "uri": "https://nepsealpha.com/stocks/ADBL/info"
-    },
-    {
-      "title": "Resignation of Board member",
-      "uri": "https://nepsealpha.com/announcement/resignation-of-board-member-np-news-alert-adbl2026-12-03"
-    },
-    {
-      "title": "Regarding Change in Board member",
-      "uri": "https://nepsealpha.com/announcement/regarding-change-in-board-member-np-news-alert-adbl2026-08-23"
-    },
-    {
-      "title": "Listing 3.25% Bonus Shares",
-      "uri": "https://nepsealpha.com/announcement/listing-325-bonus-shares-np-news-alert-adbl2026-02-18"
-    },
-    {
-      "title": "Change in Board Member",
-      "uri": "https://nepsealpha.com/announcement/change-in-board-member-np-news-alert-adbl2026-05-25"
     },
     {
       "title": "Board Chairman Appointment",

@@ -1366,9 +1366,9 @@
     },
     "HIDCLP": {
       "symbol": "HIDCLP",
-      "companyName": "Hydroelectricity Investment and Development Company Limited Promoter Share",
-      "sector": "Hydropower",
-      "sectorGroup": "Hydropower",
+      "companyName": "Hydorelectricity Investment and Development Company Limited Promoter",
+      "sector": "Investment",
+      "sectorGroup": "Other",
       "status": "Failed",
       "latestFiscalYear": null,
       "latestQuarter": null,
@@ -1460,8 +1460,8 @@
       "latestFiscalYear": "2082/83",
       "latestQuarter": "Q3",
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-12-05T14:02:22.448Z",
-      "lastSuccessAt": "2026-12-04T21:00:51.549Z",
+      "lastAttemptAt": "2026-12-08T09:23:21.231Z",
+      "lastSuccessAt": "2026-12-08T09:23:21.226Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
@@ -2657,7 +2657,7 @@
     },
     "NIFRAGED": {
       "symbol": "NIFRAGED",
-      "companyName": "6% Nifra Harit Urja Debenture 2088/89",
+      "companyName": "Nifra Green Energy Debenture 6% - 2088/89",
       "sector": "Hydropower",
       "sectorGroup": "Hydropower",
       "status": "Retrying",
@@ -3045,7 +3045,7 @@
     },
     "PCIL": {
       "symbol": "PCIL",
-      "companyName": "Palpa Cements Industries Limited",
+      "companyName": "Palpa Cement Industries Limited",
       "sector": "Manufacturing & Processing",
       "sectorGroup": "Manufacturing",
       "status": "Retrying",
@@ -3728,7 +3728,7 @@
     },
     "SCBD": {
       "symbol": "SCBD",
-      "companyName": "10.30% Standard Chartered Bank Nepal Limited Debenture",
+      "companyName": "10.30% Standard Chartered Bank Limited Debenture",
       "sector": "Commercial Banks",
       "sectorGroup": "Banking",
       "status": "Pending",
@@ -4003,7 +4003,7 @@
       "latestQuarter": "Q1",
       "latestPublicationDate": null,
       "lastAttemptAt": null,
-      "lastSuccessAt": "2026-11-27T08:31:16.446Z",
+      "lastSuccessAt": "2026-12-08T07:39:22.476Z",
       "nextRetryAt": null,
       "retryCount": 0,
       "lastError": null,
@@ -4537,10 +4537,10 @@
       "latestFiscalYear": null,
       "latestQuarter": null,
       "latestPublicationDate": null,
-      "lastAttemptAt": "2026-12-05T14:02:21.680Z",
+      "lastAttemptAt": "2026-12-08T09:23:21.826Z",
       "lastSuccessAt": null,
       "nextRetryAt": null,
-      "retryCount": 4,
+      "retryCount": 5,
       "lastError": "No parseable fiscal periods found for SYPNL",
       "validationStatus": "Incomplete",
       "dataQualityFlags": [
@@ -5113,8 +5113,46 @@
     },
     "ICFCPO": {
       "symbol": "ICFCPO",
-      "companyName": "ICFC Finance Limited Promoter Share",
+      "companyName": "ICFC Finance Limited Promotor Share",
       "sector": "Finance",
+      "sectorGroup": "Banking",
+      "status": "Retrying",
+      "latestFiscalYear": null,
+      "latestQuarter": null,
+      "latestPublicationDate": null,
+      "lastAttemptAt": "2026-12-08T09:23:22.397Z",
+      "lastSuccessAt": null,
+      "nextRetryAt": "2026-12-08T09:53:22.397Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for ICFCPO",
+      "validationStatus": "Incomplete",
+      "dataQualityFlags": [
+        "incomplete"
+      ]
+    },
+    "MDBPO": {
+      "symbol": "MDBPO",
+      "companyName": "Miteri Development Bank Ltd. Promoter Share",
+      "sector": "Development Banks",
+      "sectorGroup": "Banking",
+      "status": "Retrying",
+      "latestFiscalYear": null,
+      "latestQuarter": null,
+      "latestPublicationDate": null,
+      "lastAttemptAt": "2026-12-08T09:23:22.951Z",
+      "lastSuccessAt": null,
+      "nextRetryAt": "2026-12-08T09:53:22.951Z",
+      "retryCount": 1,
+      "lastError": "No parseable fiscal periods found for MDBPO",
+      "validationStatus": "Incomplete",
+      "dataQualityFlags": [
+        "incomplete"
+      ]
+    },
+    "MLBLPO": {
+      "symbol": "MLBLPO",
+      "companyName": "Mahalxmi Bikas Bank Ltd. Promotor Share",
+      "sector": "Development Banks",
       "sectorGroup": "Banking",
       "status": "Pending",
       "latestFiscalYear": null,
@@ -5132,6 +5170,42 @@
     }
   },
   "logs": [
+    {
+      "id": "1796721802951-ohd7b",
+      "timestamp": "2026-12-08T09:23:22.951Z",
+      "trigger": "manual-batch",
+      "symbol": "MDBPO",
+      "status": "error",
+      "message": "MDBPO fetch failed (attempt 1): No parseable fiscal periods found for MDBPO",
+      "durationMs": 552
+    },
+    {
+      "id": "1796721802397-7qkun",
+      "timestamp": "2026-12-08T09:23:22.397Z",
+      "trigger": "manual-batch",
+      "symbol": "ICFCPO",
+      "status": "error",
+      "message": "ICFCPO fetch failed (attempt 1): No parseable fiscal periods found for ICFCPO",
+      "durationMs": 569
+    },
+    {
+      "id": "1796721801826-kaeqp",
+      "timestamp": "2026-12-08T09:23:21.826Z",
+      "trigger": "manual-batch",
+      "symbol": "SYPNL",
+      "status": "error",
+      "message": "SYPNL fetch failed (attempt 5): No parseable fiscal periods found for SYPNL",
+      "durationMs": 593
+    },
+    {
+      "id": "1796721801231-vx6ze",
+      "timestamp": "2026-12-08T09:23:21.231Z",
+      "trigger": "manual-batch",
+      "symbol": "HRL",
+      "status": "success",
+      "message": "Collected 1 period(s) for HRL (Q3 FY 2082/83) via Quarterly Filing.",
+      "durationMs": 899
+    },
     {
       "id": "1796479360282-ndk3z",
       "timestamp": "2026-12-05T14:02:40.282Z",
@@ -6175,42 +6249,6 @@
       "status": "success",
       "message": "Collected 1 period(s) for AKJCL (Q1 FY 2083/84) via ShareSansar.",
       "durationMs": 622
-    },
-    {
-      "id": "1795767203440-a5rfr",
-      "timestamp": "2026-11-27T08:13:23.440Z",
-      "trigger": "manual-batch",
-      "symbol": "SHPC",
-      "status": "success",
-      "message": "Collected 1 period(s) for SHPC (Q4 FY 2082/83) via ShareSansar.",
-      "durationMs": 833
-    },
-    {
-      "id": "1795767202386-1swvb",
-      "timestamp": "2026-11-27T08:13:22.386Z",
-      "trigger": "manual-batch",
-      "symbol": "LBBL",
-      "status": "success",
-      "message": "Collected 1 period(s) for LBBL (Q1 FY 2083/84) via ShareSansar.",
-      "durationMs": 592
-    },
-    {
-      "id": "1795767201572-rbw9o",
-      "timestamp": "2026-11-27T08:13:21.572Z",
-      "trigger": "manual-batch",
-      "symbol": "NMB",
-      "status": "success",
-      "message": "Collected 1 period(s) for NMB (Q1 FY 2083/84) via ShareSansar.",
-      "durationMs": 575
-    },
-    {
-      "id": "1795767200774-xkvfu",
-      "timestamp": "2026-11-27T08:13:20.774Z",
-      "trigger": "manual-batch",
-      "symbol": "SGHC",
-      "status": "success",
-      "message": "Collected 1 period(s) for SGHC (Q1 FY 2083/84) via ShareSansar.",
-      "durationMs": 537
     }
   ]
 }

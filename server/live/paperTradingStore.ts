@@ -30,6 +30,7 @@ function resolveMethodMeta(
 ): { methodId: TradeDeskMethodId; methodLabel: string } {
   const validIds: TradeDeskMethodId[] = [
     'breakout_momentum',
+    'concentrated_volume',
     'smart_deployer',
     'fundamental_breakout',
     'pullback_vwap',
@@ -447,6 +448,29 @@ export class PaperTradingStore {
     return this.getState(liveStocks);
   }
 
+  public updatePositionRisk(
+    id: string,
+    patch: { stopLoss?: number; targets?: number[]; notes?: string },
+    liveStocks: LiveStockQuantum[] = []
+  ): PaperTradingState {
+    const pos = this.data.openPositions.find((p) => p.id === id);
+    if (!pos) {
+      throw new Error('Open paper position not found.');
+    }
+    if (typeof patch.stopLoss === 'number' && Number.isFinite(patch.stopLoss) && patch.stopLoss > 0) {
+      pos.stopLoss = roundToNepseTick(patch.stopLoss);
+    }
+    if (Array.isArray(patch.targets) && patch.targets.length > 0) {
+      const cleaned = patch.targets.map((t) => roundToNepseTick(Number(t))).filter((t) => t > 0);
+      if (cleaned.length > 0) pos.targets = cleaned;
+    }
+    if (typeof patch.notes === 'string') {
+      pos.notes = patch.notes.slice(0, 600);
+    }
+    this.save();
+    return this.getState(liveStocks);
+  }
+
   public evaluateAgainstLive(
     liveStocks: LiveStockQuantum[],
     forceCheck = false
@@ -614,6 +638,7 @@ export class PaperTradingStore {
 
     const allTrackedMethodIds: TradeDeskMethodId[] = [
       'breakout_momentum',
+      'concentrated_volume',
       'smart_deployer',
       'fundamental_breakout',
       'pullback_vwap',

@@ -30,7 +30,9 @@ import { useWatchlist } from '../hooks/useWatchlist';
 import type { MasterScreenerResponse, MasterScreenerRow } from '../types/fundamental';
 import type { PaperTradingState, RiskManagementConfig } from '../types/liveMarket';
 import {
+  DEFAULT_CUSTOM_POSITIONAL_ALGO,
   TRADE_DESK_METHOD_LABELS,
+  type CustomPositionalAlgoConfig,
   type DeployGoalMode,
   type TradeDeskMethodId,
   type TradeDeskRecommendation,
@@ -149,6 +151,25 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
   const [maxWeightPct, setMaxWeightPct] = useState<number>(25);
   const [minAvgTurnCr, setMinAvgTurnCr] = useState<number>(0.35);
   const [roundLot10, setRoundLot10] = useState<boolean>(true);
+  const [positionalAlgoConfig, setPositionalAlgoConfig] = useState<CustomPositionalAlgoConfig>(() => {
+    try {
+      const saved = window.localStorage.getItem('nepse_custom_positional_algo_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved) as Partial<CustomPositionalAlgoConfig>;
+        return {
+          ...DEFAULT_CUSTOM_POSITIONAL_ALGO,
+          ...parsed,
+          weights: {
+            ...DEFAULT_CUSTOM_POSITIONAL_ALGO.weights,
+            ...(parsed.weights ?? {}),
+          },
+        };
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return DEFAULT_CUSTOM_POSITIONAL_ALGO;
+  });
   const [tradeDeskData, setTradeDeskData] = useState<TradeDeskResponse | null>(null);
   const [loadingTradeDesk, setLoadingTradeDesk] = useState<boolean>(false);
   const [tradeDeskError, setTradeDeskError] = useState<string | null>(null);
@@ -157,6 +178,7 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
   const [paperState, setPaperState] = useState<PaperTradingState | null>(null);
   const [loadingPaper, setLoadingPaper] = useState<boolean>(false);
   const [deployingBasket, setDeployingBasket] = useState<boolean>(false);
+  const [deployingConcentrated, setDeployingConcentrated] = useState<boolean>(false);
 
   // Trade Journal form state
   const [jSymbol, setJSymbol] = useState<string>('');
@@ -199,6 +221,14 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
             minAvgTurnCr,
             roundLot10,
             refreshLive,
+            positionalAlgoConfig,
+            heldHoldings: holdings.map((h) => ({
+              symbol: h.symbol,
+              shares: h.shares,
+              buyPrice: h.buyPrice,
+              stopLoss: h.stopLoss,
+              targetPrice: h.targetPrice,
+            })),
           }),
         });
         const json = await resp.json();
@@ -212,8 +242,17 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
         setLoadingTradeDesk(false);
       }
     },
-    [lookbackDays, deployBudget, deployGoal, maxWeightPct, minAvgTurnCr, roundLot10]
+    [lookbackDays, deployBudget, deployGoal, maxWeightPct, minAvgTurnCr, roundLot10, positionalAlgoConfig, holdings]
   );
+
+  const handleUpdatePositionalAlgoConfig = useCallback((next: CustomPositionalAlgoConfig) => {
+    setPositionalAlgoConfig(next);
+    try {
+      window.localStorage.setItem('nepse_custom_positional_algo_v1', JSON.stringify(next));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, []);
 
   useEffect(() => {
     void fetchPaperState();
@@ -606,6 +645,54 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
     }
   };
 
+  const handleDeployConcentratedBasketToPaper = async (overrideBasket?: TradeDeskRecommendation[]) => {
+    const basket =
+      overrideBasket && overrideBasket.length > 0
+        ? overrideBasket
+        : tradeDeskData?.concentratedVolumeBuys ?? [];
+    if (basket.length === 0) return;
+    setDeployingConcentrated(true);
+    try {
+      const resp = await fetch('/api/live/paper/batch-buy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orders: basket.map((p) => ({
+            symbol: p.symbol,
+            companyName: p.companyName,
+            sector: p.sector,
+            shares: p.plan.suggestedShares,
+            entryPrice: p.plan.idealEntry,
+            stopLoss: p.plan.stopLoss,
+            targets: [p.plan.target1, p.plan.target2],
+            methodId: p.methodId ?? 'concentrated_volume',
+            methodLabel: TRADE_DESK_METHOD_LABELS[p.methodId ?? 'concentrated_volume'],
+            notes: `Positional Algo Basket (${p.positionalPlaybookTag ?? p.setupLabel}, ${p.plan.weightPct.toFixed(0)}% size, ${p.live.rvolN.toFixed(1)}x RVOL) · Confluence ${p.confluenceScore.toFixed(0)}`,
+            tags: ['positional_algo', positionalAlgoConfig.presetId, `${lookbackDays}D`],
+          })),
+        }),
+      });
+      const json = await resp.json();
+      if (!resp.ok) throw new Error(json?.error || 'Concentrated batch paper deployment failed');
+      setPaperState(json.state as PaperTradingState);
+      const skippedNote =
+        Array.isArray(json.skipped) && json.skipped.length > 0
+          ? ` (${json.skipped.length} skipped: ${json.skipped.map((s: { symbol: string; reason: string }) => `${s.symbol}: ${s.reason}`).join('; ')})`
+          : '';
+      setFeedback({
+        kind: json.executed?.length > 0 ? 'ok' : 'err',
+        text: `Deployed ${json.executed?.length ?? 0} scripts to Paper Portfolio${skippedNote}.`,
+      });
+    } catch (err) {
+      setFeedback({
+        kind: 'err',
+        text: err instanceof Error ? err.message : 'Concentrated batch paper buy failed',
+      });
+    } finally {
+      setDeployingConcentrated(false);
+    }
+  };
+
   const handleManualPaperBuy = async (payload: {
     symbol: string;
     shares: number;
@@ -660,6 +747,29 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
       setFeedback({
         kind: 'err',
         text: err instanceof Error ? err.message : 'Failed to close paper position',
+      });
+    }
+  };
+
+  const handleUpdatePaperStopLoss = async (id: string, stopLoss: number, symbol: string) => {
+    try {
+      const resp = await fetch(`/api/live/paper/position/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stopLoss }),
+      });
+      const json = await resp.json();
+      if (!resp.ok) throw new Error(json?.error || 'Stop-loss update failed');
+      setPaperState(json as PaperTradingState);
+      setFeedback({
+        kind: 'ok',
+        text: `Locked trailing profit Stop-Loss for ${symbol} at Rs ${stopLoss.toFixed(1)}.`,
+      });
+      void fetchTradeDesk(false);
+    } catch (err) {
+      setFeedback({
+        kind: 'err',
+        text: err instanceof Error ? err.message : 'Failed to update paper stop-loss',
       });
     }
   };
@@ -999,77 +1109,90 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-5 flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1 max-w-2xl">
-          <div className="flex items-center gap-2">
+      <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-0.5">
+          <div className="flex flex-wrap items-center gap-2">
             <Briefcase className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
             <h2 className="font-display font-bold text-lg text-slate-900 dark:text-slate-100">
               NEPSE Portfolio &amp; Trade Execution Desk
             </h2>
           </div>
-          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Track MeroShare WACC holdings with exact SEBON, broker slab, DP, and CGT net exit math, audit sector and coming-quarter blow-down risks in real time, deploy fresh cash into top-ranked NEPSE setups, and measure closed-trade R-multiple expectancy.
-          </p>
-          <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">
+          <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
             <span>{holdings.length} active holdings</span>
             <span aria-hidden="true">·</span>
-            <span>{journalSummary.openCount} open plans</span>
-            <span aria-hidden="true">·</span>
-            <span>{journalSummary.closedCount} closed trades</span>
+            <span>Paper Equity {paperState ? fmtNpr(paperState.metrics.totalEquityNpr) : 'NPR 1,000,000'}</span>
             {masterData?.marketDate && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="font-mono tabular-nums">Marked to EOD {masterData.marketDate}</span>
+                <span className="font-mono tabular-nums">EOD {masterData.marketDate}</span>
+              </>
+            )}
+            {tradeDeskData?.marketGate && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span
+                  className={`font-mono font-semibold ${
+                    tradeDeskData.marketGate.gateStatus === 'RISK_ON_OPEN'
+                      ? 'text-emerald-600 dark:text-emerald-400'
+                      : tradeDeskData.marketGate.gateStatus === 'DEFENSIVE_HALT'
+                        ? 'text-rose-600 dark:text-rose-400'
+                        : 'text-amber-600 dark:text-amber-400'
+                  }`}
+                >
+                  {tradeDeskData.marketGate.nepseIndexTrend} · Turn Rs {tradeDeskData.marketGate.dailyMarketTurnoverCr.toFixed(1)} Cr · Cap {tradeDeskData.marketGate.maxAllowedConfidencePct}%
+                </span>
               </>
             )}
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 bg-slate-50 dark:bg-slate-950">
-            <span className="whitespace-nowrap">Liquid Cash (NPR)</span>
+        {activeDeskTab !== 'today' && (
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 bg-slate-50 dark:bg-slate-950">
+              <span className="whitespace-nowrap">Liquid Cash (NPR)</span>
+              <input
+                type="number"
+                min={0}
+                step={5000}
+                value={liquidCash}
+                onChange={(e) => setLiquidCash(Number(e.target.value) || 0)}
+                className="w-28 bg-transparent font-mono font-semibold text-right text-slate-900 dark:text-slate-100 focus:outline-none tabular-nums"
+              />
+            </label>
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              disabled={holdings.length === 0}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 whitespace-nowrap shrink-0"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Holdings CSV</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleExportJson}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Backup JSON</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+            >
+              <Upload className="w-3.5 h-3.5" />
+              <span>Restore</span>
+            </button>
             <input
-              type="number"
-              min={0}
-              step={5000}
-              value={liquidCash}
-              onChange={(e) => setLiquidCash(Number(e.target.value) || 0)}
-              className="w-28 bg-transparent font-mono font-semibold text-right text-slate-900 dark:text-slate-100 focus:outline-none tabular-nums"
+              ref={fileInputRef}
+              type="file"
+              accept=".json,application/json"
+              onChange={handleImportJsonFile}
+              className="hidden"
             />
-          </label>
-          <button
-            type="button"
-            onClick={handleExportCsv}
-            disabled={holdings.length === 0}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 whitespace-nowrap shrink-0"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Holdings CSV</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleExportJson}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
-          >
-            <Download className="w-3.5 h-3.5" />
-            <span>Backup JSON</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
-          >
-            <Upload className="w-3.5 h-3.5" />
-            <span>Restore</span>
-          </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".json,application/json"
-            onChange={handleImportJsonFile}
-            className="hidden"
-          />
-        </div>
+          </div>
+        )}
       </div>
 
       {feedback && (
@@ -1091,91 +1214,93 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
         </div>
       )}
 
-      {/* 4 Top Portfolio KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs text-slate-500 dark:text-slate-400">Net Liquidation + Cash</div>
-          <div className="mt-1 text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100">
-            {fmtNpr(portfolioStats.totalEquityPlusCash)}
+      {/* 4 Top Portfolio KPIs (displayed on Portfolio/Deployer/Paper/Journal tabs so Trade Desk stays non-distracted) */}
+      {activeDeskTab !== 'today' && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4">
+            <div className="text-xs text-slate-500 dark:text-slate-400">Net Liquidation + Cash</div>
+            <div className="mt-1 text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100">
+              {fmtNpr(portfolioStats.totalEquityPlusCash)}
+            </div>
+            <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+              Equities {fmtNpr(portfolioStats.totalNetLiquidationEquity)} · Cash {fmtNpr(liquidCash)}
+            </div>
           </div>
-          <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
-            Equities {fmtNpr(portfolioStats.totalNetLiquidationEquity)} · Cash {fmtNpr(liquidCash)}
-          </div>
-        </div>
 
-        <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs text-slate-500 dark:text-slate-400">After-Tax Unrealized P&amp;L</div>
-          <div
-            className={`mt-1 text-xl font-bold font-mono tabular-nums ${
-              portfolioStats.totalNetPnl >= 0
-                ? 'text-emerald-600 dark:text-emerald-400'
-                : 'text-rose-600 dark:text-rose-400'
-            }`}
-          >
-            {fmtNpr(portfolioStats.totalNetPnl)}
-          </div>
-          <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
-            Return {fmtPct(portfolioStats.totalReturnPct)} · Today{' '}
-            <span
-              className={
-                portfolioStats.totalDayChange >= 0
+          <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4">
+            <div className="text-xs text-slate-500 dark:text-slate-400">After-Tax Unrealized P&amp;L</div>
+            <div
+              className={`mt-1 text-xl font-bold font-mono tabular-nums ${
+                portfolioStats.totalNetPnl >= 0
                   ? 'text-emerald-600 dark:text-emerald-400'
                   : 'text-rose-600 dark:text-rose-400'
-              }
+              }`}
             >
-              {fmtNpr(portfolioStats.totalDayChange)}
-            </span>
-          </div>
-        </div>
-
-        <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4">
-          <div className="text-xs text-slate-500 dark:text-slate-400">Fair Value &amp; CGT Tax Edge</div>
-          <div className="mt-1 text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100">
-            {portfolioStats.weightedMosPct !== null ? fmtPct(portfolioStats.weightedMosPct) : '—'} MOS
-          </div>
-          <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
-            Master {portfolioStats.weightedMasterScore !== null ? `${portfolioStats.weightedMasterScore.toFixed(0)}/100` : '—'}
-            {' · '}
-            {portfolioStats.totalPotentialCgtSavings > 0
-              ? `5% LTCG saves ${fmtNpr(portfolioStats.totalPotentialCgtSavings)}`
-              : `${portfolioStats.riskList.filter((r) => r.severity === 'high').length} high alerts`}
-          </div>
-        </div>
-
-        <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4">
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span>Paper Portfolio &amp; Top Method</span>
-            <button
-              type="button"
-              onClick={() => setActiveDeskTab('paper')}
-              className="text-[11px] text-blue-600 dark:text-blue-400 hover:underline font-medium"
-            >
-              Leaderboard →
-            </button>
-          </div>
-          <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100">
-              {paperState ? fmtNpr(paperState.metrics.totalEquityNpr) : 'NPR 1,000,000'}
-            </span>
-            {paperState && (
+              {fmtNpr(portfolioStats.totalNetPnl)}
+            </div>
+            <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+              Return {fmtPct(portfolioStats.totalReturnPct)} · Today{' '}
               <span
-                className={`text-xs font-mono font-semibold tabular-nums ${
-                  paperState.metrics.totalReturnPct >= 0
+                className={
+                  portfolioStats.totalDayChange >= 0
                     ? 'text-emerald-600 dark:text-emerald-400'
                     : 'text-rose-600 dark:text-rose-400'
-                }`}
+                }
               >
-                {fmtPct(paperState.metrics.totalReturnPct)}
+                {fmtNpr(portfolioStats.totalDayChange)}
               </span>
-            )}
+            </div>
           </div>
-          <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 truncate">
-            {paperState?.metrics.bestWorkingMethodId
-              ? `Best: ${TRADE_DESK_METHOD_LABELS[paperState.metrics.bestWorkingMethodId]}`
-              : `${paperState?.openPositions.length ?? 0} open paper · ${paperState?.closedTrades.length ?? 0} closed`}
+
+          <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4">
+            <div className="text-xs text-slate-500 dark:text-slate-400">Fair Value &amp; CGT Tax Edge</div>
+            <div className="mt-1 text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100">
+              {portfolioStats.weightedMosPct !== null ? fmtPct(portfolioStats.weightedMosPct) : '—'} MOS
+            </div>
+            <div className="mt-1 text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+              Master {portfolioStats.weightedMasterScore !== null ? `${portfolioStats.weightedMasterScore.toFixed(0)}/100` : '—'}
+              {' · '}
+              {portfolioStats.totalPotentialCgtSavings > 0
+                ? `5% LTCG saves ${fmtNpr(portfolioStats.totalPotentialCgtSavings)}`
+                : `${portfolioStats.riskList.filter((r) => r.severity === 'high').length} high alerts`}
+            </div>
+          </div>
+
+          <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4">
+            <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+              <span>Paper Portfolio &amp; Top Method</span>
+              <button
+                type="button"
+                onClick={() => setActiveDeskTab('paper')}
+                className="text-[11px] text-blue-600 dark:text-blue-400 hover:underline font-medium"
+              >
+                Leaderboard →
+              </button>
+            </div>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className="text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-slate-100">
+                {paperState ? fmtNpr(paperState.metrics.totalEquityNpr) : 'NPR 1,000,000'}
+              </span>
+              {paperState && (
+                <span
+                  className={`text-xs font-mono font-semibold tabular-nums ${
+                    paperState.metrics.totalReturnPct >= 0
+                      ? 'text-emerald-600 dark:text-emerald-400'
+                      : 'text-rose-600 dark:text-rose-400'
+                  }`}
+                >
+                  {fmtPct(paperState.metrics.totalReturnPct)}
+                </span>
+              )}
+            </div>
+            <div className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 truncate">
+              {paperState?.metrics.bestWorkingMethodId
+                ? `Best: ${TRADE_DESK_METHOD_LABELS[paperState.metrics.bestWorkingMethodId]}`
+                : `${paperState?.openPositions.length ?? 0} open paper · ${paperState?.closedTrades.length ?? 0} closed`}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Segmented Navigation Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1184,13 +1309,13 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
             [
               {
                 id: 'today',
-                label: `Today's Scripts (${tradeDeskData?.todaysTradingScripts.length ?? 0})`,
+                label: 'Trade Desk',
                 icon: Zap,
               },
-              { id: 'deployer', label: 'Smart Capital Deployer', icon: Rocket },
+              { id: 'deployer', label: 'Capital Deployer', icon: Rocket },
               {
                 id: 'paper',
-                label: `Paper & Methods (${paperState?.openPositions.length ?? 0}/${paperState?.closedTrades.length ?? 0})`,
+                label: `Paper Ledger (${paperState?.openPositions.length ?? 0}/${paperState?.closedTrades.length ?? 0})`,
                 icon: Award,
               },
               { id: 'holdings', label: `Holdings (${holdings.length})`, icon: Layers },
@@ -1217,27 +1342,29 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <button
-            type="button"
-            onClick={handleImportWatchlist}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
-          >
-            <Plus className="w-3.5 h-3.5 text-amber-500" />
-            <span>Import Watchlist ({watchlist.length})</span>
-          </button>
-          {holdings.length === 0 && (
+        {activeDeskTab !== 'today' && (
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <button
               type="button"
-              onClick={handleLoadTopStarterPicks}
-              disabled={loadingMaster || rows.length === 0}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium disabled:opacity-50 whitespace-nowrap shrink-0"
+              onClick={handleImportWatchlist}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Load Top 3 Value Picks</span>
+              <Plus className="w-3.5 h-3.5 text-amber-500" />
+              <span>Import Watchlist ({watchlist.length})</span>
             </button>
-          )}
-        </div>
+            {holdings.length === 0 && (
+              <button
+                type="button"
+                onClick={handleLoadTopStarterPicks}
+                disabled={loadingMaster || rows.length === 0}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium disabled:opacity-50 whitespace-nowrap shrink-0"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Load Top 3 Value Picks</span>
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* TAB 0: TODAY'S WINNING TRADE SCRIPTS */}
@@ -1250,8 +1377,14 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
           onLookbackChange={setLookbackDays}
           deployBudget={deployBudget}
           onDeployBudgetChange={setDeployBudget}
+          deployingConcentrated={deployingConcentrated}
+          onDeployConcentratedBasket={handleDeployConcentratedBasketToPaper}
+          positionalAlgoConfig={positionalAlgoConfig}
+          onPositionalAlgoConfigChange={handleUpdatePositionalAlgoConfig}
           onRefresh={(refreshLive) => void fetchTradeDesk(refreshLive)}
           onPaperBuy={(rec, shares) => handlePaperBuyRecommendation(rec, shares)}
+          onClosePaperPosition={handleClosePaperPosition}
+          onUpdatePaperStopLoss={handleUpdatePaperStopLoss}
           onAddHolding={handleAddRecommendationToHoldings}
           onInspectSymbol={onInspectSymbol}
           onInspectInAnalyzer={onInspectInAnalyzer}
@@ -1548,6 +1681,83 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
                 </div>
               </div>
 
+              {/* Portfolio Action Evaluator (HOLD / BUY MORE / PARTIAL SELL / EXIT) vs NEPSE Index & Turnover */}
+              {tradeDeskData?.portfolioEvaluations && tradeDeskData.portfolioEvaluations.length > 0 && (
+                <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 overflow-hidden">
+                  <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                        Index-Aligned Portfolio Action Advisor ({tradeDeskData.portfolioEvaluations.length} Evaluated Positions)
+                      </h3>
+                    </div>
+                    {tradeDeskData.marketGate && (
+                      <span className="text-[11px] font-mono text-slate-500">
+                        {tradeDeskData.marketGate.gateSummary}
+                      </span>
+                    )}
+                  </div>
+                  <div className="divide-y divide-slate-100 dark:divide-slate-800">
+                    {tradeDeskData.portfolioEvaluations.map((ev) => {
+                      const actionTone =
+                        ev.action === 'BUY MORE'
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : ev.action === 'HOLD'
+                            ? 'text-blue-600 dark:text-blue-400'
+                            : ev.action === 'PARTIAL SELL'
+                              ? 'text-amber-600 dark:text-amber-400'
+                              : 'text-rose-600 dark:text-rose-400';
+                      return (
+                        <div
+                          key={`peval-${ev.sourceType}-${ev.symbol}`}
+                          className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs hover:bg-slate-50/60 dark:hover:bg-slate-800/30"
+                        >
+                          <div className="space-y-0.5 min-w-[260px] flex-1">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => onInspectSymbol(ev.symbol)}
+                                className="font-mono font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                              >
+                                {ev.symbol}
+                              </button>
+                              <span className={`font-mono font-bold ${actionTone}`}>
+                                {ev.action}
+                              </span>
+                              <span className="text-[11px] font-mono text-slate-500">
+                                ({ev.confidencePct.toFixed(0)}% Conf · {ev.sourceType === 'paper' ? 'Paper' : 'MeroShare'} · {ev.shares} kitta)
+                              </span>
+                              <span className="text-[11px] text-slate-500">
+                                · {ev.indexTrendAlignment} · {ev.sectorRotationNote}
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-slate-700 dark:text-slate-300">
+                              {ev.suggestedActionNote} {ev.reasons[0] ? `— ${ev.reasons[0]}` : ''}
+                            </div>
+                          </div>
+                          <div className="text-right font-mono tabular-nums text-[11px]">
+                            <div
+                              className={`font-semibold ${
+                                ev.netPnlPct >= 0
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-rose-600 dark:text-rose-400'
+                              }`}
+                            >
+                              LTP Rs {ev.ltp.toFixed(1)} ({fmtPct(ev.netPnlPct)})
+                            </div>
+                            <div className="text-[10px] text-slate-500">
+                              {ev.technicalVerdict}
+                              {ev.suggestedStopLoss ? ` · SL Rs ${ev.suggestedStopLoss.toFixed(1)}` : ''}
+                              {ev.suggestedTarget ? ` · T Rs ${ev.suggestedTarget.toFixed(1)}` : ''}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               {/* Holdings Ledger Table */}
               <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 overflow-hidden">
                 <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
@@ -1576,7 +1786,7 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
                         <th className="py-2.5 px-3 font-medium text-right">Net Market</th>
                         <th className="py-2.5 px-3 font-medium text-right">Net P&amp;L (After Tax)</th>
                         <th className="py-2.5 px-3 font-medium text-right">Fair Val / MOS</th>
-                        <th className="py-2.5 px-3 font-medium">Next Qtr &amp; Risk</th>
+                        <th className="py-2.5 px-3 font-medium">Index Action &amp; Risk</th>
                         <th className="py-2.5 px-3 font-medium text-right">Actions</th>
                       </tr>
                     </thead>
@@ -1584,6 +1794,9 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
                       {enrichedHoldings.map((item) => {
                         const { holding: h, row, ltp } = item;
                         const isClosing = closingHoldingId === h.id;
+                        const heldEval = tradeDeskData?.portfolioEvaluations?.find(
+                          (e) => e.sourceType === 'holding' && e.symbol === h.symbol.toUpperCase()
+                        );
                         return (
                           <tr key={h.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 align-top">
                             <td className="py-2.5 px-3">
@@ -1697,6 +1910,21 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
                               </div>
                             </td>
                             <td className="py-2.5 px-3">
+                              {heldEval && (
+                                <div
+                                  className={`font-mono text-[11px] font-bold ${
+                                    heldEval.action === 'BUY MORE'
+                                      ? 'text-emerald-600 dark:text-emerald-400'
+                                      : heldEval.action === 'HOLD'
+                                        ? 'text-blue-600 dark:text-blue-400'
+                                        : heldEval.action === 'PARTIAL SELL'
+                                          ? 'text-amber-600 dark:text-amber-400'
+                                          : 'text-rose-600 dark:text-rose-400'
+                                  }`}
+                                >
+                                  {heldEval.action} · {heldEval.indexTrendAlignment}
+                                </div>
+                              )}
                               <div className="text-[11px] text-slate-700 dark:text-slate-300">
                                 {row?.comingQuarterOutlook.direction || '—'}
                               </div>

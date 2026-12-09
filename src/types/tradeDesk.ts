@@ -1,5 +1,6 @@
 export type TradeDeskMethodId =
   | 'breakout_momentum'
+  | 'concentrated_volume'
   | 'smart_deployer'
   | 'fundamental_breakout'
   | 'pullback_vwap'
@@ -8,11 +9,84 @@ export type TradeDeskMethodId =
 
 export const TRADE_DESK_METHOD_LABELS: Record<TradeDeskMethodId, string> = {
   breakout_momentum: 'Volume Breakout & Momentum',
+  concentrated_volume: 'Concentrated Volume Accumulation',
   smart_deployer: 'Smart Capital Deployer',
   fundamental_breakout: 'Undervalued + Breakout Gem',
   pullback_vwap: 'Uptrend VWAP / EMA Pullback',
   qtr_blowup_live: 'Qtr Blow-Up + Live Flow',
   manual: 'Manual / Custom Plan',
+};
+
+export type StrategyScannerId =
+  | 'momentum_trading'
+  | 'positional_trading'
+  | 'price_action_trading'
+  | 'swing_trading'
+  | 'todays_hc_price_action'
+  | 'concentrated_price_action'
+  | 'concentrated_positional'
+  | 'concentrated_swing';
+
+export const STRATEGY_SCANNER_META: Record<
+  StrategyScannerId,
+  { label: string; shortLabel: string; description: string; isConcentrated: boolean; defaultHoldPeriod: string }
+> = {
+  momentum_trading: {
+    label: 'Momentum Trading',
+    shortLabel: 'Momentum',
+    description: 'High RVOL, VWAP thrust, accelerating daily turnover, and near/above N-day highs.',
+    isConcentrated: false,
+    defaultHoldPeriod: '2–7 Sessions',
+  },
+  positional_trading: {
+    label: 'Positional Trading',
+    shortLabel: 'Positional',
+    description: 'EMA-aligned higher-low structure with multi-session Floor Sheet Net Accumulation and strong fundamentals.',
+    isConcentrated: false,
+    defaultHoldPeriod: '3–8 Weeks',
+  },
+  price_action_trading: {
+    label: 'Price Action Trading',
+    shortLabel: 'Price Action',
+    description: 'Algorithmic CHoCH/BOS breaks, S/R flips, breakout-retests, DBR/RBR demand bounces, and bullish candlestick triggers.',
+    isConcentrated: false,
+    defaultHoldPeriod: '4–12 Sessions',
+  },
+  swing_trading: {
+    label: 'Swing Trading',
+    shortLabel: 'Swing',
+    description: 'Pullbacks to EMA20/FS-VWAP or support demand zones with clean net Risk:Reward >= 2.0R.',
+    isConcentrated: false,
+    defaultHoldPeriod: '5–15 Sessions',
+  },
+  todays_hc_price_action: {
+    label: "Today's High-Conviction Price Action",
+    shortLabel: "Today's HC PA",
+    description: 'Today’s highest-scoring live tape + algorithmic price action & classical volume breakout convergences.',
+    isConcentrated: false,
+    defaultHoldPeriod: '2–10 Sessions',
+  },
+  concentrated_price_action: {
+    label: 'Concentrated Price Action Trading',
+    shortLabel: 'Conc. PA (3–5)',
+    description: 'Top 3–5 highest-conviction algorithmic price-action + support/retest setups sized with concentrated conviction.',
+    isConcentrated: true,
+    defaultHoldPeriod: '5–14 Sessions',
+  },
+  concentrated_positional: {
+    label: 'Concentrated Positional Trading',
+    shortLabel: 'Conc. Positional (3–5)',
+    description: 'Top 3–5 multi-week positional leaders combining index alignment, accumulation, and fundamental margin of safety.',
+    isConcentrated: true,
+    defaultHoldPeriod: '3–8 Weeks',
+  },
+  concentrated_swing: {
+    label: 'Concentrated Swing Trading',
+    shortLabel: 'Conc. Swing (3–5)',
+    description: 'Top 3–5 swing setups breaking support/consolidation bases or retesting fresh demand zones with R:R focus.',
+    isConcentrated: true,
+    defaultHoldPeriod: '5–15 Sessions',
+  },
 };
 
 export type DeployGoalMode =
@@ -22,11 +96,273 @@ export type DeployGoalMode =
   | 'blowup_qtr'
   | 'fd_yield';
 
+export type PositionalAlgoPresetId =
+  | 'adaptive_pro'
+  | 'consolidated_2_3'
+  | 'stage2_momentum_trend'
+  | 'stealth_smart_money'
+  | 'vwap_ema_pullback'
+  | 'custom';
+
+export type PositionalStopStyle = 'support_swing' | 'tight_atr' | 'trailing_ema';
+
+export type PositionalTrendPlaybookTag =
+  | 'Stage-2 Trend Leader'
+  | 'Tight 2–3% Breakout'
+  | 'Smart-Money Stealth Coil'
+  | 'Uptrend VWAP Pullback'
+  | 'Catalyst Trend Alpha'
+  | 'Custom Strategy Match';
+
+export interface CustomPositionalAlgoConfig {
+  presetId: PositionalAlgoPresetId;
+  minRvol: number;
+  maxConsolidationRangePct: number;
+  nDayMoveMinPct: number;
+  nDayMoveMaxPct: number;
+  minNetRr: number;
+  requireAboveEma20: boolean;
+  requireEmaAligned: boolean;
+  requireLeadingOrNeutralSector: boolean;
+  requireFloorSheetAccum: boolean;
+  avoidOverboughtRsi72: boolean;
+  stopStyle: PositionalStopStyle;
+  targetRrMultiplier: number;
+  weights: {
+    trendStructure: number;
+    volumeBreakout: number;
+    smartMoneyFlow: number;
+    sectorTailwind: number;
+    priceActionPullback: number;
+    fundamentalSafety: number;
+  };
+}
+
+export const DEFAULT_CUSTOM_POSITIONAL_ALGO: CustomPositionalAlgoConfig = {
+  presetId: 'adaptive_pro',
+  minRvol: 1.15,
+  maxConsolidationRangePct: 16,
+  nDayMoveMinPct: -1.0,
+  nDayMoveMaxPct: 12.0,
+  minNetRr: 1.7,
+  requireAboveEma20: true,
+  requireEmaAligned: false,
+  requireLeadingOrNeutralSector: true,
+  requireFloorSheetAccum: false,
+  avoidOverboughtRsi72: true,
+  stopStyle: 'support_swing',
+  targetRrMultiplier: 2.85,
+  weights: {
+    trendStructure: 24,
+    volumeBreakout: 22,
+    smartMoneyFlow: 20,
+    sectorTailwind: 14,
+    priceActionPullback: 12,
+    fundamentalSafety: 8,
+  },
+};
+
+export interface MarketGateSummary {
+  nepseIndexValue: number | null;
+  nepseIndexChangePct: number | null;
+  nepseIndexTrend: 'Bullish Expansion' | 'Uptrend / Constructive' | 'Sideways / Selective' | 'Bearish / Distribution';
+  advancers: number;
+  decliners: number;
+  unchanged: number;
+  breadthRatioPct: number;
+  dailyMarketTurnoverCr: number;
+  avg5dMarketTurnoverCr: number | null;
+  avgNdMarketTurnoverCr: number | null;
+  turnoverVs5dPct: number | null;
+  turnoverVsNdPct: number | null;
+  netFlowTiltPct: number | null;
+  liquidityRegime: 'Expanding High Liquidity' | 'Healthy Balanced Liquidity' | 'Thin / Contracting Liquidity';
+  leadingSectors: Array<{
+    sector: string;
+    avgChangePct: number;
+    turnoverSharePct: number;
+    rotationPhase: string;
+  }>;
+  laggingSectors: Array<{
+    sector: string;
+    avgChangePct: number;
+    turnoverSharePct: number;
+    rotationPhase: string;
+  }>;
+  gateStatus: 'RISK_ON_OPEN' | 'SELECTIVE_CAUTION' | 'DEFENSIVE_HALT';
+  maxAllowedConfidencePct: number;
+  gateSummary: string;
+  gateReasons: string[];
+}
+
+export interface ClassicalVolumeBreakoutRead {
+  triggered: boolean;
+  patternKind:
+    | 'Support Zone Breakout'
+    | 'Accumulation Base Breakout'
+    | 'Consolidation Coil Breakout'
+    | 'None';
+  supportOrBaseLevel: number | null;
+  consolidationRangePct: number | null;
+  breakoutAbovePct: number | null;
+  rvolConfirmed: boolean;
+  turnoverConfirmed: boolean;
+  score: number; // 0..100
+  summary: string;
+}
+
+export interface PriceActionSetupRead {
+  structureTrend: 'Bullish' | 'Bearish' | 'Ranging';
+  lastBreak: 'BOS' | 'CHoCH' | 'MSS' | null;
+  lastBreakDirection: 'bullish' | 'bearish' | null;
+  candlePattern: string | null;
+  patternBias: 'bullish' | 'bearish' | 'neutral' | null;
+  srZoneKind: 'Support' | 'Resistance' | 'Flip' | null;
+  srLevel: number | null;
+  srDistPct: number | null;
+  demandZone: {
+    low: number;
+    high: number;
+    freshness: 'Fresh' | 'Tested' | 'Mitigated';
+    pattern: 'DBR' | 'RBR' | 'DBD' | 'RBD';
+    distPct: number;
+  } | null;
+  supplyZone: {
+    low: number;
+    high: number;
+    freshness: 'Fresh' | 'Tested' | 'Mitigated';
+    pattern: 'DBR' | 'RBR' | 'DBD' | 'RBD';
+    distPct: number;
+  } | null;
+  isBreakoutRetest: boolean;
+  isDemandZoneBounce: boolean;
+  isTrendReversal: boolean;
+  vsaSignal: string | null;
+  score: number; // 0..100
+  summary: string;
+}
+
+export type PortfolioHoldingAction = 'HOLD' | 'BUY MORE' | 'PARTIAL SELL' | 'EXIT';
+
+export interface PortfolioHoldingEvaluation {
+  symbol: string;
+  sourceType: 'holding' | 'paper';
+  shares: number;
+  entryPrice: number;
+  ltp: number;
+  netPnlPct: number;
+  action: PortfolioHoldingAction;
+  confidencePct: number;
+  indexTrendAlignment: 'Aligned Bullish' | 'Neutral / Selective' | 'Counter-Trend Risk';
+  sectorRotationNote: string;
+  technicalVerdict: string;
+  suggestedActionNote: string;
+  suggestedStopLoss: number | null;
+  suggestedTarget: number | null;
+  reasons: string[];
+}
+
 export interface TradeDeskPillarBreakdown {
   liveMomentumPts: number; // 0..25
   breakoutVolumePts: number; // 0..25
   technicalPts: number; // 0..25
   fundamentalPts: number; // 0..25
+}
+
+export type TradingStyleTag = 'POSITION' | 'MOMENTUM' | 'BOTH';
+
+export interface TrendDailyBar {
+  date: string;
+  close: number;
+  changePct: number;
+  turnoverCr: number;
+  fsVwap: number | null;
+  netFlowCr: number | null;
+}
+
+export interface MultiHorizonTrendMetrics {
+  windowDays: number;
+  tradingStyle: TradingStyleTag;
+  trendArchetype:
+    | 'Dual Position + Momentum'
+    | 'Momentum Ignition'
+    | 'Stealth Accumulation'
+    | 'Incremental Climb'
+    | 'Momentum Dump'
+    | 'Positional Distribution'
+    | 'Trend Reversal';
+  windowReturnPct: number | null;
+  ret1dPct: number | null;
+  ret2dPct: number | null;
+  ret3dPct: number | null;
+  ret5dPct: number | null;
+  ret7dPct: number | null;
+  priceUpStreak: number;
+  priceDownStreak: number;
+  higherHighsCount: number;
+  higherLowsCount: number;
+  turnoverIncrementalStreak: number;
+  turnoverTrendPct: number | null; // % acceleration vs prior half/baseline
+  avgWindowTurnoverCr: number;
+  floorSheetVwap1d: number | null;
+  floorSheetVwapWindow: number | null;
+  effectiveVwap: number | null;
+  vwapSource: 'FloorSheet_ND' | 'FloorSheet_1D' | 'Live_Session' | 'None';
+  vwapSpreadPct: number | null;
+  windowNetAccCr: number | null;
+  windowAvgNas: number | null;
+  windowAvgDrs: number | null;
+  dailyBars: TrendDailyBar[];
+}
+
+export interface TopBuyerBrokerRef {
+  brokerId: string;
+  sharePct: number;
+  avgRate: number;
+  netValueCr: number;
+}
+
+export interface ProfitScaleOutPlan {
+  t1Shares: number;
+  t2Shares: number;
+  runnerShares: number;
+  t1LockedNetProfitNpr: number;
+  t2NetProfitNpr: number;
+  totalScaledProfitAtT2Npr: number;
+  trailingStopPrice: number;
+  breakevenMoveNote: string;
+}
+
+export interface TradeProfitEdge {
+  breakevenExitPrice: number;
+  feeHurdlePct: number;
+  netT1Pct: number;
+  netT2Pct: number;
+  profitEfficiencyScore: number; // 0..100 composite of net R:R, fee hurdle, VWAP entry, broker & MOS edge
+  scaleOut: ProfitScaleOutPlan;
+  topBuyerBrokers: TopBuyerBrokerRef[];
+}
+
+export interface ProfitLockAdvisory {
+  symbol: string;
+  sourceType: 'paper' | 'holding';
+  paperPositionId: string | null;
+  shares: number;
+  entryPrice: number;
+  breakevenPrice: number;
+  ltp: number;
+  currentStopLoss: number | null;
+  suggestedTrailingStop: number;
+  lockedProfitAtTrailNpr: number;
+  lockedGainPct: number;
+  unrealizedNetPnlNpr: number;
+  unrealizedNetPnlPct: number;
+  stance: 'RIDE & TRAIL' | 'BOOK 50% + TRAIL' | 'TIGHTEN STOP';
+  nas: number | null;
+  cai: number | null;
+  cdi: number | null;
+  windowNetAccCr: number | null;
+  rationale: string;
 }
 
 export interface TradeDeskRecommendation {
@@ -37,6 +373,8 @@ export interface TradeDeskRecommendation {
   methodLabel: string;
   setupLabel: string;
   confluenceScore: number; // 0..100
+  confidencePct: number; // Strict market-gated calibrated confidence 0..100 (>=90 requires true alignment)
+  expectedHoldingPeriod: string;
   pillars: TradeDeskPillarBreakdown;
   live: {
     ltp: number;
@@ -64,6 +402,8 @@ export interface TradeDeskRecommendation {
   historyN: {
     lookbackDays: number;
     samples: number;
+    nDayRefPrice: number | null;
+    nDayMovePct: number | null;
     prevNDayHigh: number | null;
     prevNDayLow: number | null;
     avgNDayTurnoverCr: number;
@@ -111,6 +451,46 @@ export interface TradeDeskRecommendation {
     netTop5FlowCr: number | null;
     tradingDate: string | null;
   };
+  classicalVolumeBreakout?: ClassicalVolumeBreakoutRead;
+  priceAction?: PriceActionSetupRead;
+  freshBreakoutEdge?: {
+    winProbabilityScore: number;
+    nDayRefPrice: number | null;
+    nDayMovePct: number | null;
+    consolidationDaysUsed: number;
+    consolidationRangePct: number | null;
+    isConsolidated: boolean;
+    isVolumeBreakout: boolean;
+    isFresh2To3PctMove: boolean;
+    sweetSpotBand: 'EXACT_2_3_PCT' | 'NEAR_1_5_4_PCT' | 'OUTSIDE_RANGE';
+    edgeReasons: string[];
+  };
+  sectorAlignmentTag?: 'Leading Sector' | 'Neutral Sector' | 'Lagging Sector';
+  positionalAlgoScore?: number;
+  positionalPlaybookTag?: PositionalTrendPlaybookTag;
+  matchedAlgoCriteria?: string[];
+  strategyMatches?: StrategyScannerId[];
+  trendSignals?: MultiHorizonTrendMetrics;
+  profitEdge?: TradeProfitEdge;
+  phase2?: {
+    cai: number;
+    cdi: number;
+    breakoutReadiness: number;
+    dumpProbability: number;
+    supplyAbsorption: number;
+    accumStreak: number;
+    distStreak: number;
+    earlyBreakoutStage: string;
+    dumpAlertSeverity: string | null;
+  };
+  phase5Intel?: {
+    bullFactsCount: number;
+    bearFactsCount: number;
+    positiveNewsCount: number;
+    negativeNewsCount: number;
+    headlineNote: string | null;
+    corporateActionNote: string | null;
+  };
   plan: {
     entryZoneLow: number;
     entryZoneHigh: number;
@@ -128,6 +508,61 @@ export interface TradeDeskRecommendation {
   };
   reasons: string[];
   riskNotes: string[];
+}
+
+export interface TradeDeskSellItem {
+  symbol: string;
+  companyName: string;
+  sector: string;
+  sellScore: number; // 0..100 urgency
+  actionLabel: 'STRONG SELL / EXIT' | 'PROFIT BOOK / TRIM' | 'DISTRIBUTION WARNING';
+  isUserHolding: boolean;
+  isPaperOpen: boolean;
+  heldShares: number | null;
+  heldAvgPrice: number | null;
+  paperPositionId: string | null;
+  live: {
+    ltp: number;
+    changePct: number;
+    turnoverCr: number;
+    rvolN: number;
+    closePosPct: number;
+    vwapSpreadPct: number | null;
+    divergenceType: string;
+    directionalPressureScore: number;
+  };
+  technical: {
+    rsi14: number | null;
+    ema20: number | null;
+    aboveEma20: boolean;
+    returnNDaysPct: number | null;
+  };
+  floorSheetPhase2: {
+    nas: number | null;
+    drs: number | null;
+    bsi: number | null;
+    cai: number | null;
+    cdi: number | null;
+    dumpProbability: number | null;
+    distStreak: number;
+    dumpAlertSeverity: string | null;
+  };
+  trendSignals?: MultiHorizonTrendMetrics;
+  fundamentalRisk: {
+    verdict: string;
+    marginOfSafetyPct: number | null;
+    comingQuarterDirection: string;
+    lockInOverhangFlag: boolean;
+    regulatoryStanding: string;
+  };
+  phase5BearishNote: string | null;
+  exitPlan: {
+    idealExitZoneLow: number;
+    idealExitZoneHigh: number;
+    hardExitTrigger: number;
+    estimatedNetPnlPct: number | null;
+  };
+  sellReasons: string[];
 }
 
 export interface MethodPerformanceRow {
@@ -174,7 +609,66 @@ export interface TradeDeskResponse {
       rotationPhase: string;
     }>;
   };
+  marketGate?: MarketGateSummary;
+  trendOverview: {
+    lookbackDays: number;
+    floorSheetSessionsUsed: number;
+    floorSheetDatesUsed: string[];
+    momentumBuyCount: number;
+    positionBuyCount: number;
+    bothBuyCount: number;
+    stealthAccumCount: number;
+    momentumSellCount: number;
+    positionSellCount: number;
+    bothSellCount: number;
+  };
+  highConviction90Plus?: TradeDeskRecommendation[];
+  noHighConvictionReason?: string | null;
   todaysTradingScripts: TradeDeskRecommendation[];
+  concentratedVolumeBuys: TradeDeskRecommendation[];
+  concentratedSummary: {
+    totalAllocatedNpr: number;
+    cashReserveNpr: number;
+    stockCount: number;
+    avgConfluenceScore: number;
+    avgRvolN: number;
+    avgNas: number | null;
+    avgCai: number | null;
+    expectedProfitT1Npr: number;
+    maxRiskSlNpr: number;
+  };
+  strategyScanners?: Record<StrategyScannerId, TradeDeskRecommendation[]>;
+  focusedPositionBreakouts?: TradeDeskRecommendation[];
+  fresh2To3Breakouts?: TradeDeskRecommendation[];
+  positionalTrendPicks?: TradeDeskRecommendation[];
+  positionalAlgoSummary?: {
+    activePresetId: PositionalAlgoPresetId;
+    presetLabel: string;
+    appliedConfig: CustomPositionalAlgoConfig;
+    marketTrendAdaptation: string;
+    qualifiedCount: number;
+    avgAlgoScore: number;
+    playbookMix: Record<string, number>;
+  };
+  focusedPositionSummary?: {
+    mode: 'ACTIVE_BREAKOUT' | 'DEFENSIVE_WATCHLIST';
+    qualifiedCount: number;
+    strict2To3Count?: number;
+    leadingSectorsUsed: string[];
+    note: string;
+  };
+  todaysSellScripts: TradeDeskSellItem[];
+  heldSellAlertsCount: number;
+  profitLockAdvisories?: ProfitLockAdvisory[];
+  portfolioEvaluations?: PortfolioHoldingEvaluation[];
+  alphaHighlights?: {
+    vcpCoilCount: number;
+    vwapPullbackCount: number;
+    catalystBlowUpCount: number;
+    topProfitEdgeSymbol: string | null;
+    topProfitEfficiencyScore: number | null;
+    avgNetT1Pct: number | null;
+  };
   smartDeployerBasket: TradeDeskRecommendation[];
   deployerSummary: {
     totalAllocatedNpr: number;

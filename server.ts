@@ -4514,7 +4514,7 @@ async function startServer() {
     try {
       const lookbackDaysRaw = Number(rawParams.lookbackDays ?? 20);
       const lookbackDays = Number.isFinite(lookbackDaysRaw)
-        ? Math.max(5, Math.min(120, Math.round(lookbackDaysRaw)))
+        ? Math.max(1, Math.min(120, Math.round(lookbackDaysRaw)))
         : 20;
       const budgetRaw = Number(rawParams.deployBudgetNpr ?? 200_000);
       const deployBudgetNpr = Number.isFinite(budgetRaw)
@@ -4537,23 +4537,133 @@ async function startServer() {
       const roundLot10 = rawParams.roundLot10 !== false && rawParams.roundLot10 !== 'false';
       const refreshLive = rawParams.refreshLive === true || rawParams.refreshLive === 'true';
 
+      const rawHeld = Array.isArray(rawParams.heldHoldings) ? rawParams.heldHoldings : [];
+      const heldHoldings = rawHeld
+        .filter((h): h is Record<string, unknown> => Boolean(h && typeof h === 'object'))
+        .map((h) => ({
+          symbol: String(h.symbol || '').trim().toUpperCase(),
+          shares: Number(h.shares || 0),
+          buyPrice: Number(h.buyPrice || 0),
+          stopLoss: h.stopLoss !== null && h.stopLoss !== undefined ? Number(h.stopLoss) : null,
+          targetPrice: h.targetPrice !== null && h.targetPrice !== undefined ? Number(h.targetPrice) : null,
+        }))
+        .filter((h) => Boolean(h.symbol) && h.shares > 0);
+
       const liveSnapshot =
         (refreshLive ? await liveEngine.getSnapshot(true).catch(() => null) : null) ??
         liveEngine.getCachedSnapshot() ??
         (await liveEngine.getSnapshot(false).catch(() => null));
       const masterScreener = getCachedMasterScreener(true, 70);
+      const paperPositions = liveEngine.getPaperTradingState().openPositions.map((p) => ({
+        id: p.id,
+        symbol: p.symbol,
+        shares: p.shares,
+        entryPrice: p.entryPrice,
+        stopLoss: p.stopLoss,
+        targets: p.targets,
+      }));
+
+      const rawAlgo =
+        rawParams.positionalAlgoConfig && typeof rawParams.positionalAlgoConfig === 'object'
+          ? (rawParams.positionalAlgoConfig as Record<string, unknown>)
+          : null;
+      const positionalAlgoConfig = rawAlgo
+        ? {
+            presetId:
+              typeof rawAlgo.presetId === 'string'
+                ? (rawAlgo.presetId as Parameters<
+                    typeof buildTradeDeskRecommendations
+                  >[0]['positionalAlgoConfig'] extends infer T
+                    ? T extends { presetId?: infer P }
+                      ? P
+                      : never
+                    : never)
+                : undefined,
+            minRvol:
+              rawAlgo.minRvol !== undefined ? Number(rawAlgo.minRvol) : undefined,
+            maxConsolidationRangePct:
+              rawAlgo.maxConsolidationRangePct !== undefined
+                ? Number(rawAlgo.maxConsolidationRangePct)
+                : undefined,
+            nDayMoveMinPct:
+              rawAlgo.nDayMoveMinPct !== undefined
+                ? Number(rawAlgo.nDayMoveMinPct)
+                : undefined,
+            nDayMoveMaxPct:
+              rawAlgo.nDayMoveMaxPct !== undefined
+                ? Number(rawAlgo.nDayMoveMaxPct)
+                : undefined,
+            minNetRr:
+              rawAlgo.minNetRr !== undefined ? Number(rawAlgo.minNetRr) : undefined,
+            requireAboveEma20:
+              typeof rawAlgo.requireAboveEma20 === 'boolean'
+                ? rawAlgo.requireAboveEma20
+                : undefined,
+            requireEmaAligned:
+              typeof rawAlgo.requireEmaAligned === 'boolean'
+                ? rawAlgo.requireEmaAligned
+                : undefined,
+            requireLeadingOrNeutralSector:
+              typeof rawAlgo.requireLeadingOrNeutralSector === 'boolean'
+                ? rawAlgo.requireLeadingOrNeutralSector
+                : undefined,
+            requireFloorSheetAccum:
+              typeof rawAlgo.requireFloorSheetAccum === 'boolean'
+                ? rawAlgo.requireFloorSheetAccum
+                : undefined,
+            avoidOverboughtRsi72:
+              typeof rawAlgo.avoidOverboughtRsi72 === 'boolean'
+                ? rawAlgo.avoidOverboughtRsi72
+                : undefined,
+            stopStyle:
+              typeof rawAlgo.stopStyle === 'string'
+                ? (rawAlgo.stopStyle as 'support_swing' | 'tight_atr' | 'trailing_ema')
+                : undefined,
+            targetRrMultiplier:
+              rawAlgo.targetRrMultiplier !== undefined
+                ? Number(rawAlgo.targetRrMultiplier)
+                : undefined,
+            weights:
+              rawAlgo.weights && typeof rawAlgo.weights === 'object'
+                ? {
+                    trendStructure: Number(
+                      (rawAlgo.weights as Record<string, unknown>).trendStructure ?? 24
+                    ),
+                    volumeBreakout: Number(
+                      (rawAlgo.weights as Record<string, unknown>).volumeBreakout ?? 22
+                    ),
+                    smartMoneyFlow: Number(
+                      (rawAlgo.weights as Record<string, unknown>).smartMoneyFlow ?? 20
+                    ),
+                    sectorTailwind: Number(
+                      (rawAlgo.weights as Record<string, unknown>).sectorTailwind ?? 14
+                    ),
+                    priceActionPullback: Number(
+                      (rawAlgo.weights as Record<string, unknown>).priceActionPullback ?? 12
+                    ),
+                    fundamentalSafety: Number(
+                      (rawAlgo.weights as Record<string, unknown>).fundamentalSafety ?? 8
+                    ),
+                  }
+                : undefined,
+          }
+        : undefined;
 
       const payload = buildTradeDeskRecommendations({
         marketStore: store,
         liveSnapshot,
         masterScreener,
         floorSheetStore,
+        phase5Archive,
+        heldHoldings,
+        paperPositions,
         lookbackDays,
         deployBudgetNpr,
         deployGoal,
         maxSingleStockPct,
         minAvgTurnCr,
         roundLot10,
+        positionalAlgoConfig,
       });
       res.json(payload);
     } catch (err) {
@@ -4610,6 +4720,26 @@ async function startServer() {
     } catch (err) {
       res.status(404).json({
         error: err instanceof Error ? err.message : 'Trade journal entry not found',
+      });
+    }
+  });
+
+  app.patch('/api/live/paper/position/:id', (req, res) => {
+    try {
+      const snap = liveEngine.getCachedSnapshot();
+      const state = liveEngine.paperStore.updatePositionRisk(
+        String(req.params.id || ''),
+        {
+          stopLoss: req.body?.stopLoss !== undefined ? Number(req.body.stopLoss) : undefined,
+          targets: Array.isArray(req.body?.targets) ? req.body.targets.map(Number) : undefined,
+          notes: typeof req.body?.notes === 'string' ? req.body.notes : undefined,
+        },
+        snap?.stocks ?? []
+      );
+      res.json(state);
+    } catch (err) {
+      res.status(404).json({
+        error: err instanceof Error ? err.message : 'Open paper position not found',
       });
     }
   });

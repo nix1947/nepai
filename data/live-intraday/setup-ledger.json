@@ -1,5 +1,923 @@
 [
   {
+    "id": "2026-12-09-IGI-volume-price-divergence",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "IGI",
+    "signalType": "Volume-Price Divergence",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 58,
+    "entryPrice": 376.8,
+    "stopLoss": 384.3,
+    "target1": 373.6,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 376.8,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-BNT-volume-price-divergence",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "BNT",
+    "signalType": "Volume-Price Divergence",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 59,
+    "entryPrice": 12240,
+    "stopLoss": 12484.8,
+    "target1": 11707,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 12240,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-MHL-volume-price-divergence",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "MHL",
+    "signalType": "Volume-Price Divergence",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 59,
+    "entryPrice": 527,
+    "stopLoss": 537.5,
+    "target1": 525.3,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 527,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-MANDU-volume-price-divergence",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "MANDU",
+    "signalType": "Volume-Price Divergence",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 63,
+    "entryPrice": 857.9,
+    "stopLoss": 875.1,
+    "target1": 847,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 857.9,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-SIGS3-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SIGS3",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 82,
+    "entryPrice": 10.5,
+    "stopLoss": 11.2,
+    "target1": 11,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 10.5,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-EBLD91-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "EBLD91",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 86,
+    "entryPrice": 1213,
+    "stopLoss": 1250,
+    "target1": 1194.9,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 1213,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-NIMBPO-early-breakout",
+    "detectedAt": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NIMBPO",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 64,
+    "entryPrice": 160.1,
+    "stopLoss": 154.7,
+    "target1": 168.7,
+    "mfePct": 0,
+    "maePct": -0.19,
+    "lastObservedPrice": 160.1,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-RNLI-volume-price-divergence",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RNLI",
+    "signalType": "Volume-Price Divergence",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 64,
+    "entryPrice": 441,
+    "stopLoss": 430,
+    "target1": 458.6,
+    "mfePct": 0.84,
+    "maePct": -0.77,
+    "lastObservedPrice": 441,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-PPCL-volume-price-divergence",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "PPCL",
+    "signalType": "Volume-Price Divergence",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 64,
+    "entryPrice": 346,
+    "stopLoss": 337.3,
+    "target1": 359.9,
+    "mfePct": 2.6,
+    "maePct": -0.29,
+    "lastObservedPrice": 346,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-SHIVM-pullback-opportunity",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SHIVM",
+    "signalType": "Pullback Opportunity",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 64,
+    "entryPrice": 664.4,
+    "stopLoss": 647.8,
+    "target1": 691,
+    "mfePct": 3.7,
+    "maePct": -5.18,
+    "lastObservedPrice": 666.9,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-09-ADBL-volume-price-divergence",
+    "detectedAt": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "ADBL",
+    "signalType": "Volume-Price Divergence",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 64,
+    "entryPrice": 364.8,
+    "stopLoss": 355.7,
+    "target1": 379.4,
+    "mfePct": 0.82,
+    "maePct": -0.77,
+    "lastObservedPrice": 364.8,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-MKHL-pullback-opportunity",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "MKHL",
+    "signalType": "Pullback Opportunity",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 65,
+    "entryPrice": 484.2,
+    "stopLoss": 472.1,
+    "target1": 503.6,
+    "mfePct": 0.17,
+    "maePct": -0.81,
+    "lastObservedPrice": 485,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-HEI-volume-price-divergence",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "HEI",
+    "signalType": "Volume-Price Divergence",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 66,
+    "entryPrice": 411.8,
+    "stopLoss": 401.5,
+    "target1": 428.3,
+    "mfePct": 1.75,
+    "maePct": -1.21,
+    "lastObservedPrice": 411.8,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-TRH-pullback-opportunity",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "TRH",
+    "signalType": "Pullback Opportunity",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 67,
+    "entryPrice": 857,
+    "stopLoss": 835.6,
+    "target1": 891.2,
+    "mfePct": 0.35,
+    "maePct": -0.82,
+    "lastObservedPrice": 858,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-PROFL-momentum-continuation",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "PROFL",
+    "signalType": "Momentum Continuation",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 67,
+    "entryPrice": 355.4,
+    "stopLoss": 344.9,
+    "target1": 372.2,
+    "mfePct": 1.89,
+    "maePct": -3.49,
+    "lastObservedPrice": 356.8,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-09-SPL-volume-price-divergence",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SPL",
+    "signalType": "Volume-Price Divergence",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 69,
+    "entryPrice": 516.8,
+    "stopLoss": 499.4,
+    "target1": 544.6,
+    "mfePct": 0.43,
+    "maePct": -1.32,
+    "lastObservedPrice": 518,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-GFCL-momentum-continuation",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "GFCL",
+    "signalType": "Momentum Continuation",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 69,
+    "entryPrice": 558.5,
+    "stopLoss": 544.5,
+    "target1": 580.9,
+    "mfePct": 0.98,
+    "maePct": -1.88,
+    "lastObservedPrice": 559.8,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-SMH-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SMH",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 69,
+    "entryPrice": 580.2,
+    "stopLoss": 565.7,
+    "target1": 603.4,
+    "mfePct": 0.48,
+    "maePct": -1.76,
+    "lastObservedPrice": 582,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-ENL-pullback-opportunity",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "ENL",
+    "signalType": "Pullback Opportunity",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 70,
+    "entryPrice": 483.3,
+    "stopLoss": 471.2,
+    "target1": 502.7,
+    "mfePct": 1.16,
+    "maePct": -1.7,
+    "lastObservedPrice": 483.9,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-BHPL-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "BHPL",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 71,
+    "entryPrice": 416.1,
+    "stopLoss": 402.4,
+    "target1": 438,
+    "mfePct": 0.48,
+    "maePct": -2.43,
+    "lastObservedPrice": 418.1,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-NUBL-volume-price-divergence",
+    "detectedAt": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NUBL",
+    "signalType": "Volume-Price Divergence",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 71,
+    "entryPrice": 603.1,
+    "stopLoss": 588,
+    "target1": 627.3,
+    "mfePct": 0.81,
+    "maePct": -0.68,
+    "lastObservedPrice": 603.1,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-BGWT-pullback-opportunity",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "BGWT",
+    "signalType": "Pullback Opportunity",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 71,
+    "entryPrice": 521.1,
+    "stopLoss": 502.3,
+    "target1": 551.2,
+    "mfePct": 1.71,
+    "maePct": -3.09,
+    "lastObservedPrice": 522.9,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-GRDBL-volume-price-divergence",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "GRDBL",
+    "signalType": "Volume-Price Divergence",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 71,
+    "entryPrice": 860.3,
+    "stopLoss": 833.1,
+    "target1": 903.8,
+    "mfePct": 1.48,
+    "maePct": -2.24,
+    "lastObservedPrice": 862,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-SHPC-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SHPC",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 71,
+    "entryPrice": 570.8,
+    "stopLoss": 556.5,
+    "target1": 593.7,
+    "mfePct": 1.26,
+    "maePct": -5.05,
+    "lastObservedPrice": 573.7,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-09-ICFC-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "ICFC",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 74,
+    "entryPrice": 618,
+    "stopLoss": 602.6,
+    "target1": 642.6,
+    "mfePct": 1.68,
+    "maePct": -1.78,
+    "lastObservedPrice": 618.1,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-SAPIL-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SAPIL",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 75,
+    "entryPrice": 972.5,
+    "stopLoss": 915.1,
+    "target1": 1064.3,
+    "mfePct": 0.5,
+    "maePct": -15.68,
+    "lastObservedPrice": 977.4,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-09-NMBMF-volume-price-divergence",
+    "detectedAt": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NMBMF",
+    "signalType": "Volume-Price Divergence",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 76,
+    "entryPrice": 596.8,
+    "stopLoss": 581.9,
+    "target1": 620.6,
+    "mfePct": 0.37,
+    "maePct": -0.47,
+    "lastObservedPrice": 597,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-SIFC-pullback-opportunity",
+    "detectedAt": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SIFC",
+    "signalType": "Pullback Opportunity",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 82,
+    "entryPrice": 470.2,
+    "stopLoss": 458.4,
+    "target1": 489.1,
+    "mfePct": 1,
+    "maePct": -1.74,
+    "lastObservedPrice": 471,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-RMF2-pullback-opportunity",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RMF2",
+    "signalType": "Pullback Opportunity",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 83,
+    "entryPrice": 9.4,
+    "stopLoss": 9.2,
+    "target1": 9.7,
+    "mfePct": 0.43,
+    "maePct": -0.96,
+    "lastObservedPrice": 9.44,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-RLFL-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RLFL",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 85,
+    "entryPrice": 395.8,
+    "stopLoss": 385.1,
+    "target1": 412.9,
+    "mfePct": 1.06,
+    "maePct": -5.74,
+    "lastObservedPrice": 397.8,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-09-RBBD2088-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RBBD2088",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 86,
+    "entryPrice": 1118,
+    "stopLoss": 1090.1,
+    "target1": 1162.6,
+    "mfePct": 1.07,
+    "maePct": -0.71,
+    "lastObservedPrice": 1118,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-PFL-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "PFL",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 86,
+    "entryPrice": 301.5,
+    "stopLoss": 294,
+    "target1": 313.5,
+    "mfePct": 0.5,
+    "maePct": -3.81,
+    "lastObservedPrice": 303,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-09-NIL-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NIL",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 88,
+    "entryPrice": 529,
+    "stopLoss": 515.8,
+    "target1": 550.1,
+    "mfePct": 0.17,
+    "maePct": -0.76,
+    "lastObservedPrice": 529.8,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-RBCLPO-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RBCLPO",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 89,
+    "entryPrice": 12445.5,
+    "stopLoss": 12134.4,
+    "target1": 12943.3,
+    "mfePct": 0.5,
+    "maePct": -9.78,
+    "lastObservedPrice": 12508,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-09-MPFL-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "MPFL",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 89,
+    "entryPrice": 557.1,
+    "stopLoss": 541.2,
+    "target1": 582.5,
+    "mfePct": 0.5,
+    "maePct": -3.25,
+    "lastObservedPrice": 559.9,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-09-NFS-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NFS",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 89,
+    "entryPrice": 496.6,
+    "stopLoss": 484.2,
+    "target1": 516.4,
+    "mfePct": 0.68,
+    "maePct": -6.14,
+    "lastObservedPrice": 499.1,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-09-RBCL-early-breakout",
+    "detectedAt": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RBCL",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 90,
+    "entryPrice": 15223.5,
+    "stopLoss": 14842.9,
+    "target1": 15832.5,
+    "mfePct": 1.06,
+    "maePct": -6.49,
+    "lastObservedPrice": 15300,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-09-UNHPL-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "UNHPL",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 91,
+    "entryPrice": 378.5,
+    "stopLoss": 366.3,
+    "target1": 398,
+    "mfePct": 3.04,
+    "maePct": -3.57,
+    "lastObservedPrice": 379,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-09-GUFL-early-breakout",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "GUFL",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 96,
+    "entryPrice": 512.5,
+    "stopLoss": 499.7,
+    "target1": 533,
+    "mfePct": 1.07,
+    "maePct": -3.02,
+    "lastObservedPrice": 515,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-09-SPDL-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SPDL",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 68,
+    "entryPrice": 346.4,
+    "stopLoss": 361,
+    "target1": 335,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 346.4,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-SBI-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SBI",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 69,
+    "entryPrice": 428,
+    "stopLoss": 449.1,
+    "target1": 434.7,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 428,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-SKHL-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SKHL",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 70,
+    "entryPrice": 592.7,
+    "stopLoss": 610,
+    "target1": 606.8,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 592.7,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-CREST-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "CREST",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 70,
+    "entryPrice": 889.5,
+    "stopLoss": 949.2,
+    "target1": 931.7,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 889.5,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-BJHL-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "BJHL",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 71,
+    "entryPrice": 474,
+    "stopLoss": 490,
+    "target1": 474.8,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 474,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-NMB-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NMB",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 71,
+    "entryPrice": 280.5,
+    "stopLoss": 290,
+    "target1": 280.3,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 280.5,
+    "outcome": "Pending"
+  },
+  {
+    "id": "2026-12-09-API-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "API",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 72,
+    "entryPrice": 313.6,
+    "stopLoss": 329,
+    "target1": 319.8,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 313.6,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-DHEL-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "DHEL",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 73,
+    "entryPrice": 453.8,
+    "stopLoss": 462.9,
+    "target1": 464,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 453.8,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-SARBTM-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SARBTM",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 74,
+    "entryPrice": 678,
+    "stopLoss": 703,
+    "target1": 734,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 678,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-BEDC-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "BEDC",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 76,
+    "entryPrice": 292,
+    "stopLoss": 298.8,
+    "target1": 301.7,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 292,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-CORBL-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "CORBL",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 78,
+    "entryPrice": 593,
+    "stopLoss": 620,
+    "target1": 637,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 593,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-KBSH-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "KBSH",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 80,
+    "entryPrice": 786,
+    "stopLoss": 818,
+    "target1": 925.3,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 786,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-NWCL-reversal-exit-warning",
+    "detectedAt": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NWCL",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 86,
+    "entryPrice": 387.9,
+    "stopLoss": 413,
+    "target1": 413,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 387.9,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-JBLB-reversal-exit-warning",
+    "detectedAt": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "JBLB",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 86,
+    "entryPrice": 1212,
+    "stopLoss": 1241,
+    "target1": 1253,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 1212,
+    "outcome": "Target 1 Hit"
+  },
+  {
+    "id": "2026-12-09-MKCL-reversal-exit-warning",
+    "detectedAt": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "MKCL",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 91,
+    "entryPrice": 542.1,
+    "stopLoss": 575,
+    "target1": 630.9,
+    "mfePct": 0,
+    "maePct": 0,
+    "lastObservedPrice": 542.1,
+    "outcome": "Target 1 Hit"
+  },
+  {
     "id": "2026-12-07-ILBS-pullback-opportunity",
     "detectedAt": "2026-12-07T09:23:30.179Z",
     "tradingDate": "2026-12-07",
@@ -13,8 +931,8 @@
     "target1": 942.4,
     "mfePct": 2.04,
     "maePct": -2.74,
-    "lastObservedPrice": 889,
-    "outcome": "Pending"
+    "lastObservedPrice": 880,
+    "outcome": "Adverse Drift"
   },
   {
     "id": "2026-12-07-IHL-reversal-exit-warning",
@@ -30,7 +948,7 @@
     "target1": 301.1,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 302,
+    "lastObservedPrice": 304,
     "outcome": "Pending"
   },
   {
@@ -45,10 +963,10 @@
     "entryPrice": 1006.2,
     "stopLoss": 1060,
     "target1": 1002.9,
-    "mfePct": 0,
+    "mfePct": 0.57,
     "maePct": 0,
-    "lastObservedPrice": 1006.2,
-    "outcome": "Pending"
+    "lastObservedPrice": 1000.5,
+    "outcome": "Target 1 Hit"
   },
   {
     "id": "2026-12-07-DHPL-reversal-exit-warning",
@@ -64,7 +982,7 @@
     "target1": 262.5,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 259,
+    "lastObservedPrice": 266.8,
     "outcome": "Target 1 Hit"
   },
   {
@@ -81,7 +999,7 @@
     "target1": 959.4,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 970,
+    "lastObservedPrice": 975,
     "outcome": "Pending"
   },
   {
@@ -98,7 +1016,7 @@
     "target1": 484.3,
     "mfePct": 0.92,
     "maePct": -4.14,
-    "lastObservedPrice": 468,
+    "lastObservedPrice": 463.5,
     "outcome": "Stop Hit"
   },
   {
@@ -115,7 +1033,7 @@
     "target1": 1180.9,
     "mfePct": 1.15,
     "maePct": -6.37,
-    "lastObservedPrice": 1095,
+    "lastObservedPrice": 1057.2,
     "outcome": "Stop Hit"
   },
   {
@@ -130,7 +1048,7 @@
     "entryPrice": 380.1,
     "stopLoss": 370.4,
     "target1": 395.6,
-    "mfePct": 0.47,
+    "mfePct": 1.79,
     "maePct": -1.84,
     "lastObservedPrice": 381.9,
     "outcome": "Pending"
@@ -147,9 +1065,9 @@
     "entryPrice": 9,
     "stopLoss": 8.6,
     "target1": 9.6,
-    "mfePct": 2.22,
+    "mfePct": 5.56,
     "maePct": -2.89,
-    "lastObservedPrice": 9,
+    "lastObservedPrice": 9.06,
     "outcome": "Pending"
   },
   {
@@ -164,9 +1082,9 @@
     "entryPrice": 1233.7,
     "stopLoss": 1195.8,
     "target1": 1294.3,
-    "mfePct": 0.5,
+    "mfePct": 2.13,
     "maePct": -5.14,
-    "lastObservedPrice": 1239.9,
+    "lastObservedPrice": 1230,
     "outcome": "Stop Hit"
   },
   {
@@ -181,10 +1099,10 @@
     "entryPrice": 457.9,
     "stopLoss": 446.5,
     "target1": 476.1,
-    "mfePct": 1.29,
+    "mfePct": 3.71,
     "maePct": -1.73,
-    "lastObservedPrice": 460,
-    "outcome": "Pending"
+    "lastObservedPrice": 471,
+    "outcome": "Favorable Drift"
   },
   {
     "id": "2026-12-07-NHDL-early-breakout",
@@ -198,9 +1116,9 @@
     "entryPrice": 649.2,
     "stopLoss": 633,
     "target1": 675.1,
-    "mfePct": 0.12,
+    "mfePct": 1.51,
     "maePct": -2.62,
-    "lastObservedPrice": 650,
+    "lastObservedPrice": 655,
     "outcome": "Stop Hit"
   },
   {
@@ -215,9 +1133,9 @@
     "entryPrice": 524,
     "stopLoss": 534.5,
     "target1": 534.1,
-    "mfePct": 0,
+    "mfePct": 0.02,
     "maePct": 0,
-    "lastObservedPrice": 524,
+    "lastObservedPrice": 523.9,
     "outcome": "Target 1 Hit"
   },
   {
@@ -234,7 +1152,7 @@
     "target1": 383,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 379,
+    "lastObservedPrice": 397.8,
     "outcome": "Target 1 Hit"
   },
   {
@@ -251,7 +1169,7 @@
     "target1": 1114.3,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 1064,
+    "lastObservedPrice": 1087,
     "outcome": "Target 1 Hit"
   },
   {
@@ -266,10 +1184,10 @@
     "entryPrice": 588,
     "stopLoss": 599.8,
     "target1": 587.9,
-    "mfePct": 0,
+    "mfePct": 1.02,
     "maePct": 0,
-    "lastObservedPrice": 588,
-    "outcome": "Pending"
+    "lastObservedPrice": 582,
+    "outcome": "Target 1 Hit"
   },
   {
     "id": "2026-12-07-SMATA-reversal-exit-warning",
@@ -283,10 +1201,10 @@
     "entryPrice": 593,
     "stopLoss": 612,
     "target1": 590.5,
-    "mfePct": 0,
+    "mfePct": 1.35,
     "maePct": 0,
-    "lastObservedPrice": 593,
-    "outcome": "Pending"
+    "lastObservedPrice": 585,
+    "outcome": "Target 1 Hit"
   },
   {
     "id": "2026-12-07-RBCL-reversal-exit-warning",
@@ -302,7 +1220,7 @@
     "target1": 14033.3,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 13700,
+    "lastObservedPrice": 15300,
     "outcome": "Target 1 Hit"
   },
   {
@@ -319,7 +1237,7 @@
     "target1": 3897.6,
     "mfePct": 1.63,
     "maePct": -1.59,
-    "lastObservedPrice": 3745.9,
+    "lastObservedPrice": 3713,
     "outcome": "Pending"
   },
   {
@@ -336,7 +1254,7 @@
     "target1": 611.4,
     "mfePct": 0.8,
     "maePct": 0,
-    "lastObservedPrice": 607.1,
+    "lastObservedPrice": 617.8,
     "outcome": "Target 1 Hit"
   },
   {
@@ -353,7 +1271,7 @@
     "target1": 256.1,
     "mfePct": 1.54,
     "maePct": -0.49,
-    "lastObservedPrice": 246,
+    "lastObservedPrice": 246.6,
     "outcome": "Pending"
   },
   {
@@ -370,7 +1288,7 @@
     "target1": 583.4,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 584.9,
+    "lastObservedPrice": 579,
     "outcome": "Target 1 Hit"
   },
   {
@@ -385,9 +1303,9 @@
     "entryPrice": 9.1,
     "stopLoss": 8.7,
     "target1": 9.7,
-    "mfePct": 1.1,
+    "mfePct": 4.4,
     "maePct": -3.96,
-    "lastObservedPrice": 9,
+    "lastObservedPrice": 9.06,
     "outcome": "Adverse Drift"
   },
   {
@@ -404,7 +1322,7 @@
     "target1": 545,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 538.8,
+    "lastObservedPrice": 559.8,
     "outcome": "Target 1 Hit"
   },
   {
@@ -421,7 +1339,7 @@
     "target1": 463.9,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 460,
+    "lastObservedPrice": 471,
     "outcome": "Target 1 Hit"
   },
   {
@@ -438,7 +1356,7 @@
     "target1": 1500.6,
     "mfePct": 0.5,
     "maePct": -7.47,
-    "lastObservedPrice": 1450,
+    "lastObservedPrice": 1368,
     "outcome": "Stop Hit"
   },
   {
@@ -455,7 +1373,7 @@
     "target1": 533.8,
     "mfePct": 0.58,
     "maePct": 0,
-    "lastObservedPrice": 523.8,
+    "lastObservedPrice": 518,
     "outcome": "Target 1 Hit"
   },
   {
@@ -472,7 +1390,7 @@
     "target1": 818.8,
     "mfePct": 4.02,
     "maePct": -2.8,
-    "lastObservedPrice": 805,
+    "lastObservedPrice": 797,
     "outcome": "Stop Hit"
   },
   {
@@ -489,7 +1407,7 @@
     "target1": 791.4,
     "mfePct": 0.11,
     "maePct": 0,
-    "lastObservedPrice": 805,
+    "lastObservedPrice": 804,
     "outcome": "Pending"
   },
   {
@@ -504,9 +1422,9 @@
     "entryPrice": 781,
     "stopLoss": 796.6,
     "target1": 807.3,
-    "mfePct": 0,
+    "mfePct": 0.37,
     "maePct": 0,
-    "lastObservedPrice": 785,
+    "lastObservedPrice": 778.1,
     "outcome": "Target 1 Hit"
   },
   {
@@ -523,7 +1441,7 @@
     "target1": 1189.7,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 1219,
+    "lastObservedPrice": 1220,
     "outcome": "Adverse Drift"
   },
   {
@@ -540,7 +1458,7 @@
     "target1": 684.1,
     "mfePct": 1.23,
     "maePct": -2.55,
-    "lastObservedPrice": 666,
+    "lastObservedPrice": 650,
     "outcome": "Stop Hit"
   },
   {
@@ -557,8 +1475,8 @@
     "target1": 626.8,
     "mfePct": 1.8,
     "maePct": -2.91,
-    "lastObservedPrice": 595,
-    "outcome": "Pending"
+    "lastObservedPrice": 586,
+    "outcome": "Adverse Drift"
   },
   {
     "id": "2026-12-07-RBCL-volume-price-divergence",
@@ -572,10 +1490,10 @@
     "entryPrice": 14000,
     "stopLoss": 13650,
     "target1": 14560,
-    "mfePct": 1.42,
+    "mfePct": 9.89,
     "maePct": -2.14,
-    "lastObservedPrice": 13700,
-    "outcome": "Adverse Drift"
+    "lastObservedPrice": 15300,
+    "outcome": "Target 1 Hit"
   },
   {
     "id": "2026-12-07-ANLB-early-breakout",
@@ -591,7 +1509,7 @@
     "target1": 4686.4,
     "mfePct": 0.5,
     "maePct": -4.61,
-    "lastObservedPrice": 4419,
+    "lastObservedPrice": 4415,
     "outcome": "Stop Hit"
   },
   {
@@ -608,8 +1526,8 @@
     "target1": 1834.5,
     "mfePct": 0.97,
     "maePct": -1.92,
-    "lastObservedPrice": 1765,
-    "outcome": "Pending"
+    "lastObservedPrice": 1736,
+    "outcome": "Adverse Drift"
   },
   {
     "id": "2026-12-07-NIMBPO-early-breakout",
@@ -623,9 +1541,9 @@
     "entryPrice": 159.2,
     "stopLoss": 153.1,
     "target1": 169,
-    "mfePct": 0.5,
+    "mfePct": 0.57,
     "maePct": -2.51,
-    "lastObservedPrice": 160,
+    "lastObservedPrice": 160.1,
     "outcome": "Pending"
   },
   {
@@ -642,7 +1560,7 @@
     "target1": 373.6,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 370,
+    "lastObservedPrice": 376.8,
     "outcome": "Target 1 Hit"
   },
   {
@@ -659,7 +1577,7 @@
     "target1": 249.6,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 246,
+    "lastObservedPrice": 246.6,
     "outcome": "Target 1 Hit"
   },
   {
@@ -674,9 +1592,9 @@
     "entryPrice": 607,
     "stopLoss": 635,
     "target1": 595.3,
-    "mfePct": 0,
+    "mfePct": 0.33,
     "maePct": 0,
-    "lastObservedPrice": 616,
+    "lastObservedPrice": 605,
     "outcome": "Adverse Drift"
   },
   {
@@ -692,9 +1610,9 @@
     "stopLoss": 1297.4,
     "target1": 1384,
     "mfePct": 0.7,
-    "maePct": -0.8,
-    "lastObservedPrice": 1325,
-    "outcome": "Pending"
+    "maePct": -1.93,
+    "lastObservedPrice": 1305,
+    "outcome": "Adverse Drift"
   },
   {
     "id": "2026-12-07-JBLB-volume-price-divergence",
@@ -709,9 +1627,9 @@
     "stopLoss": 1216,
     "target1": 1297.1,
     "mfePct": 0.63,
-    "maePct": -0.39,
-    "lastObservedPrice": 1242.4,
-    "outcome": "Pending"
+    "maePct": -3.24,
+    "lastObservedPrice": 1212,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-MANDU-early-breakout",
@@ -726,8 +1644,8 @@
     "stopLoss": 827.9,
     "target1": 900.4,
     "mfePct": 0.49,
-    "maePct": -2.77,
-    "lastObservedPrice": 853,
+    "maePct": -2.87,
+    "lastObservedPrice": 857.9,
     "outcome": "Adverse Drift"
   },
   {
@@ -744,7 +1662,7 @@
     "target1": 337.8,
     "mfePct": 1.49,
     "maePct": 0,
-    "lastObservedPrice": 331,
+    "lastObservedPrice": 334.5,
     "outcome": "Target 1 Hit"
   },
   {
@@ -760,9 +1678,9 @@
     "stopLoss": 1297.1,
     "target1": 1383.7,
     "mfePct": 0.72,
-    "maePct": -0.78,
-    "lastObservedPrice": 1325,
-    "outcome": "Pending"
+    "maePct": -1.91,
+    "lastObservedPrice": 1305,
+    "outcome": "Adverse Drift"
   },
   {
     "id": "2026-12-07-MMF1-early-breakout",
@@ -776,9 +1694,9 @@
     "entryPrice": 9.1,
     "stopLoss": 8.7,
     "target1": 9.7,
-    "mfePct": 1.1,
+    "mfePct": 4.4,
     "maePct": -3.96,
-    "lastObservedPrice": 9,
+    "lastObservedPrice": 9.06,
     "outcome": "Adverse Drift"
   },
   {
@@ -794,9 +1712,9 @@
     "stopLoss": 320.9,
     "target1": 342.2,
     "mfePct": 0.27,
-    "maePct": -1.25,
-    "lastObservedPrice": 326,
-    "outcome": "Adverse Drift"
+    "maePct": -5.35,
+    "lastObservedPrice": 327,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-HLBSL-opening-range-breakout",
@@ -811,9 +1729,9 @@
     "stopLoss": 826.3,
     "target1": 890.5,
     "mfePct": 1.06,
-    "maePct": -2.35,
-    "lastObservedPrice": 847,
-    "outcome": "Favorable Drift"
+    "maePct": -6.82,
+    "lastObservedPrice": 793,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-DLBS-volume-price-divergence",
@@ -829,7 +1747,7 @@
     "target1": 1023.5,
     "mfePct": 0.6,
     "maePct": -4.23,
-    "lastObservedPrice": 970,
+    "lastObservedPrice": 975,
     "outcome": "Stop Hit"
   },
   {
@@ -846,8 +1764,8 @@
     "target1": 960,
     "mfePct": 1.24,
     "maePct": -3.5,
-    "lastObservedPrice": 889,
-    "outcome": "Pending"
+    "lastObservedPrice": 880,
+    "outcome": "Adverse Drift"
   },
   {
     "id": "2026-12-07-FMDBL-opening-range-breakout",
@@ -863,7 +1781,7 @@
     "target1": 689.3,
     "mfePct": 0.5,
     "maePct": -3.26,
-    "lastObservedPrice": 666,
+    "lastObservedPrice": 650,
     "outcome": "Stop Hit"
   },
   {
@@ -879,8 +1797,8 @@
     "stopLoss": 1409.1,
     "target1": 1522.5,
     "mfePct": 0.5,
-    "maePct": -2.46,
-    "lastObservedPrice": 1431,
+    "maePct": -2.6,
+    "lastObservedPrice": 1440,
     "outcome": "Adverse Drift"
   },
   {
@@ -895,9 +1813,9 @@
     "entryPrice": 1143.3,
     "stopLoss": 1107.4,
     "target1": 1200.7,
-    "mfePct": 0.55,
+    "mfePct": 1.72,
     "maePct": -4.57,
-    "lastObservedPrice": 1143.9,
+    "lastObservedPrice": 1150,
     "outcome": "Stop Hit"
   },
   {
@@ -914,7 +1832,7 @@
     "target1": 4581.7,
     "mfePct": 2.79,
     "maePct": -2.44,
-    "lastObservedPrice": 4419,
+    "lastObservedPrice": 4415,
     "outcome": "Favorable Drift"
   },
   {
@@ -931,7 +1849,7 @@
     "target1": 633.1,
     "mfePct": 1.43,
     "maePct": -3.95,
-    "lastObservedPrice": 597,
+    "lastObservedPrice": 588.1,
     "outcome": "Stop Hit"
   },
   {
@@ -947,9 +1865,9 @@
     "stopLoss": 766,
     "target1": 830.7,
     "mfePct": 0.51,
-    "maePct": -2.19,
-    "lastObservedPrice": 790,
-    "outcome": "Adverse Drift"
+    "maePct": -3.27,
+    "lastObservedPrice": 770,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-NFS-reversal-exit-warning",
@@ -965,7 +1883,7 @@
     "target1": 450.1,
     "mfePct": 0.43,
     "maePct": 0,
-    "lastObservedPrice": 436.1,
+    "lastObservedPrice": 499.1,
     "outcome": "Target 1 Hit"
   },
   {
@@ -982,7 +1900,7 @@
     "target1": 1195.5,
     "mfePct": 0.59,
     "maePct": -6.88,
-    "lastObservedPrice": 1095,
+    "lastObservedPrice": 1057.2,
     "outcome": "Stop Hit"
   },
   {
@@ -999,7 +1917,7 @@
     "target1": 833.8,
     "mfePct": 2,
     "maePct": -4.69,
-    "lastObservedPrice": 805,
+    "lastObservedPrice": 797,
     "outcome": "Stop Hit"
   },
   {
@@ -1015,8 +1933,8 @@
     "stopLoss": 827.9,
     "target1": 902,
     "mfePct": 0.42,
-    "maePct": -2.84,
-    "lastObservedPrice": 853,
+    "maePct": -2.94,
+    "lastObservedPrice": 857.9,
     "outcome": "Adverse Drift"
   },
   {
@@ -1033,7 +1951,7 @@
     "target1": 835.5,
     "mfePct": 3.24,
     "maePct": 0,
-    "lastObservedPrice": 853,
+    "lastObservedPrice": 857.9,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1048,9 +1966,9 @@
     "entryPrice": 1217.1,
     "stopLoss": 1179.4,
     "target1": 1277.4,
-    "mfePct": 1.47,
+    "mfePct": 2.62,
     "maePct": -2.39,
-    "lastObservedPrice": 1219,
+    "lastObservedPrice": 1220,
     "outcome": "Adverse Drift"
   },
   {
@@ -1067,7 +1985,7 @@
     "target1": 685.1,
     "mfePct": 1.11,
     "maePct": -2.67,
-    "lastObservedPrice": 666,
+    "lastObservedPrice": 650,
     "outcome": "Stop Hit"
   },
   {
@@ -1084,7 +2002,7 @@
     "target1": 989.2,
     "mfePct": 7.55,
     "maePct": -3.72,
-    "lastObservedPrice": 999,
+    "lastObservedPrice": 960,
     "outcome": "Stop Hit"
   },
   {
@@ -1100,8 +2018,8 @@
     "stopLoss": 11.4,
     "target1": 12.2,
     "mfePct": 1.62,
-    "maePct": 0,
-    "lastObservedPrice": 11.72,
+    "maePct": -0.68,
+    "lastObservedPrice": 11.7,
     "outcome": "Pending"
   },
   {
@@ -1135,7 +2053,7 @@
     "target1": 652.9,
     "mfePct": 3.78,
     "maePct": -3.22,
-    "lastObservedPrice": 616,
+    "lastObservedPrice": 605,
     "outcome": "Adverse Drift"
   },
   {
@@ -1152,8 +2070,8 @@
     "target1": 624.3,
     "mfePct": 2.93,
     "maePct": -2.54,
-    "lastObservedPrice": 597,
-    "outcome": "Favorable Drift"
+    "lastObservedPrice": 588.1,
+    "outcome": "Adverse Drift"
   },
   {
     "id": "2026-12-07-ALBSL-volume-price-divergence",
@@ -1169,7 +2087,7 @@
     "target1": 1060.5,
     "mfePct": 2.83,
     "maePct": 0,
-    "lastObservedPrice": 1065,
+    "lastObservedPrice": 1058.9,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1186,7 +2104,7 @@
     "target1": 963.4,
     "mfePct": 2.01,
     "maePct": -3.27,
-    "lastObservedPrice": 933,
+    "lastObservedPrice": 914,
     "outcome": "Stop Hit"
   },
   {
@@ -1203,7 +2121,7 @@
     "target1": 886.7,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 889,
+    "lastObservedPrice": 880,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1220,7 +2138,7 @@
     "target1": 744.3,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 752,
+    "lastObservedPrice": 760,
     "outcome": "Stop Hit"
   },
   {
@@ -1237,7 +2155,7 @@
     "target1": 584.3,
     "mfePct": 1.55,
     "maePct": 0,
-    "lastObservedPrice": 570,
+    "lastObservedPrice": 572,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1252,9 +2170,9 @@
     "entryPrice": 590,
     "stopLoss": 606,
     "target1": 591,
-    "mfePct": 0,
+    "mfePct": 0.32,
     "maePct": 0,
-    "lastObservedPrice": 597,
+    "lastObservedPrice": 588.1,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1271,7 +2189,7 @@
     "target1": 619.5,
     "mfePct": 1.56,
     "maePct": -1.96,
-    "lastObservedPrice": 601.8,
+    "lastObservedPrice": 600,
     "outcome": "Favorable Drift"
   },
   {
@@ -1286,9 +2204,9 @@
     "entryPrice": 9.1,
     "stopLoss": 8.7,
     "target1": 9.7,
-    "mfePct": 1.1,
+    "mfePct": 4.4,
     "maePct": -3.96,
-    "lastObservedPrice": 9,
+    "lastObservedPrice": 9.06,
     "outcome": "Adverse Drift"
   },
   {
@@ -1305,7 +2223,7 @@
     "target1": 842.8,
     "mfePct": 0.73,
     "maePct": -6.14,
-    "lastObservedPrice": 774.2,
+    "lastObservedPrice": 756,
     "outcome": "Stop Hit"
   },
   {
@@ -1320,10 +2238,10 @@
     "entryPrice": 1320,
     "stopLoss": 1346.4,
     "target1": 1255,
-    "mfePct": 0,
+    "mfePct": 1.14,
     "maePct": 0,
-    "lastObservedPrice": 1325,
-    "outcome": "Adverse Drift"
+    "lastObservedPrice": 1305,
+    "outcome": "Favorable Drift"
   },
   {
     "id": "2026-12-07-BBC-opening-range-breakout",
@@ -1339,7 +2257,7 @@
     "target1": 3951.2,
     "mfePct": 0.53,
     "maePct": -2.66,
-    "lastObservedPrice": 3745.9,
+    "lastObservedPrice": 3713,
     "outcome": "Adverse Drift"
   },
   {
@@ -1354,9 +2272,9 @@
     "entryPrice": 280.8,
     "stopLoss": 273.7,
     "target1": 292.2,
-    "mfePct": 0.39,
+    "mfePct": 1.85,
     "maePct": -5.98,
-    "lastObservedPrice": 279.5,
+    "lastObservedPrice": 281,
     "outcome": "Stop Hit"
   },
   {
@@ -1373,8 +2291,8 @@
     "target1": 623.3,
     "mfePct": 3.1,
     "maePct": -2.38,
-    "lastObservedPrice": 597,
-    "outcome": "Favorable Drift"
+    "lastObservedPrice": 588.1,
+    "outcome": "Adverse Drift"
   },
   {
     "id": "2026-12-07-ALICL-pullback-opportunity",
@@ -1390,7 +2308,7 @@
     "target1": 433.8,
     "mfePct": 0.67,
     "maePct": -0.98,
-    "lastObservedPrice": 420,
+    "lastObservedPrice": 418,
     "outcome": "Pending"
   },
   {
@@ -1405,9 +2323,9 @@
     "entryPrice": 280.5,
     "stopLoss": 273.4,
     "target1": 291.9,
-    "mfePct": 0.5,
+    "mfePct": 1.96,
     "maePct": -5.88,
-    "lastObservedPrice": 279.5,
+    "lastObservedPrice": 281,
     "outcome": "Stop Hit"
   },
   {
@@ -1424,7 +2342,7 @@
     "target1": 1780.3,
     "mfePct": 0.19,
     "maePct": -0.69,
-    "lastObservedPrice": 1704.3,
+    "lastObservedPrice": 1706,
     "outcome": "Pending"
   },
   {
@@ -1441,7 +2359,7 @@
     "target1": 210.4,
     "mfePct": 0.93,
     "maePct": 0,
-    "lastObservedPrice": 204.9,
+    "lastObservedPrice": 207,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1458,7 +2376,7 @@
     "target1": 1028.8,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 1095,
+    "lastObservedPrice": 1057.2,
     "outcome": "Stop Hit"
   },
   {
@@ -1474,9 +2392,9 @@
     "stopLoss": 584.5,
     "target1": 629.7,
     "mfePct": 1.68,
-    "maePct": -2.14,
-    "lastObservedPrice": 593,
-    "outcome": "Adverse Drift"
+    "maePct": -3.8,
+    "lastObservedPrice": 585,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-KMCDB-opening-range-breakout",
@@ -1492,7 +2410,7 @@
     "target1": 790.2,
     "mfePct": 8.1,
     "maePct": -2.59,
-    "lastObservedPrice": 752,
+    "lastObservedPrice": 760,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1507,9 +2425,9 @@
     "entryPrice": 374,
     "stopLoss": 362.3,
     "target1": 392.7,
-    "mfePct": 0.51,
+    "mfePct": 4.28,
     "maePct": -3.74,
-    "lastObservedPrice": 368,
+    "lastObservedPrice": 379,
     "outcome": "Stop Hit"
   },
   {
@@ -1526,7 +2444,7 @@
     "target1": 507.4,
     "mfePct": 3.85,
     "maePct": -2.01,
-    "lastObservedPrice": 492,
+    "lastObservedPrice": 487,
     "outcome": "Favorable Drift"
   },
   {
@@ -1542,8 +2460,8 @@
     "stopLoss": 1407.5,
     "target1": 1506.8,
     "mfePct": 0.99,
-    "maePct": -1.99,
-    "lastObservedPrice": 1431,
+    "maePct": -2.12,
+    "lastObservedPrice": 1440,
     "outcome": "Adverse Drift"
   },
   {
@@ -1560,7 +2478,7 @@
     "target1": 626.7,
     "mfePct": 1.24,
     "maePct": -1.24,
-    "lastObservedPrice": 604,
+    "lastObservedPrice": 603.1,
     "outcome": "Favorable Drift"
   },
   {
@@ -1577,7 +2495,7 @@
     "target1": 1042.7,
     "mfePct": 4.24,
     "maePct": -1.25,
-    "lastObservedPrice": 1027.9,
+    "lastObservedPrice": 1020,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1593,9 +2511,9 @@
     "stopLoss": 509,
     "target1": 542.8,
     "mfePct": 1.53,
-    "maePct": -2.3,
-    "lastObservedPrice": 515,
-    "outcome": "Adverse Drift"
+    "maePct": -3.26,
+    "lastObservedPrice": 522.9,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-JBLB-pullback-opportunity",
@@ -1610,9 +2528,9 @@
     "stopLoss": 1217.5,
     "target1": 1298.6,
     "mfePct": 0.5,
-    "maePct": -0.51,
-    "lastObservedPrice": 1242.4,
-    "outcome": "Pending"
+    "maePct": -3.36,
+    "lastObservedPrice": 1212,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-NMLBBL-opening-range-breakout",
@@ -1628,7 +2546,7 @@
     "target1": 479,
     "mfePct": 5.08,
     "maePct": -1.87,
-    "lastObservedPrice": 470,
+    "lastObservedPrice": 469,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1643,10 +2561,10 @@
     "entryPrice": 365,
     "stopLoss": 355.9,
     "target1": 379.6,
-    "mfePct": 2.99,
+    "mfePct": 6.85,
     "maePct": -1.37,
-    "lastObservedPrice": 368,
-    "outcome": "Favorable Drift"
+    "lastObservedPrice": 379,
+    "outcome": "Target 1 Hit"
   },
   {
     "id": "2026-12-07-MERO-reversal-exit-warning",
@@ -1662,7 +2580,7 @@
     "target1": 584.3,
     "mfePct": 1.76,
     "maePct": 0,
-    "lastObservedPrice": 570,
+    "lastObservedPrice": 572,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1677,9 +2595,9 @@
     "entryPrice": 314.4,
     "stopLoss": 296.1,
     "target1": 343.7,
-    "mfePct": 0.13,
-    "maePct": -4.52,
-    "lastObservedPrice": 314,
+    "mfePct": 0.51,
+    "maePct": -5.12,
+    "lastObservedPrice": 311.2,
     "outcome": "Adverse Drift"
   },
   {
@@ -1695,9 +2613,9 @@
     "stopLoss": 411.2,
     "target1": 440.3,
     "mfePct": 1.09,
-    "maePct": -1.52,
-    "lastObservedPrice": 418,
-    "outcome": "Adverse Drift"
+    "maePct": -4.88,
+    "lastObservedPrice": 418.1,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-HIMSTAR-reversal-exit-warning",
@@ -1713,7 +2631,7 @@
     "target1": 604.3,
     "mfePct": 1.58,
     "maePct": 0,
-    "lastObservedPrice": 579.8,
+    "lastObservedPrice": 575.9,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1730,8 +2648,8 @@
     "target1": 467,
     "mfePct": 0.84,
     "maePct": 0,
-    "lastObservedPrice": 474.9,
-    "outcome": "Favorable Drift"
+    "lastObservedPrice": 483.9,
+    "outcome": "Adverse Drift"
   },
   {
     "id": "2026-12-07-NMLBBL-early-breakout",
@@ -1747,7 +2665,7 @@
     "target1": 478,
     "mfePct": 5.31,
     "maePct": -1.65,
-    "lastObservedPrice": 470,
+    "lastObservedPrice": 469,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1764,7 +2682,7 @@
     "target1": 250,
     "mfePct": 1.08,
     "maePct": -0.25,
-    "lastObservedPrice": 240.6,
+    "lastObservedPrice": 242,
     "outcome": "Pending"
   },
   {
@@ -1780,9 +2698,9 @@
     "stopLoss": 915.6,
     "target1": 976.7,
     "mfePct": 0.63,
-    "maePct": -0.97,
-    "lastObservedPrice": 935,
-    "outcome": "Pending"
+    "maePct": -16.3,
+    "lastObservedPrice": 786,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-KAHL-volume-price-divergence",
@@ -1797,9 +2715,9 @@
     "stopLoss": 390.7,
     "target1": 420.1,
     "mfePct": 1,
-    "maePct": -1.74,
-    "lastObservedPrice": 399.9,
-    "outcome": "Adverse Drift"
+    "maePct": -2.99,
+    "lastObservedPrice": 396,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-ILBS-opening-range-breakout",
@@ -1815,7 +2733,7 @@
     "target1": 966.2,
     "mfePct": 1.23,
     "maePct": -3.51,
-    "lastObservedPrice": 889,
+    "lastObservedPrice": 880,
     "outcome": "Adverse Drift"
   },
   {
@@ -1832,7 +2750,7 @@
     "target1": 1768.1,
     "mfePct": 0.88,
     "maePct": -0.01,
-    "lastObservedPrice": 1704.3,
+    "lastObservedPrice": 1706,
     "outcome": "Favorable Drift"
   },
   {
@@ -1848,9 +2766,9 @@
     "stopLoss": 412.1,
     "target1": 449.8,
     "mfePct": 0.09,
-    "maePct": -2.48,
-    "lastObservedPrice": 418,
-    "outcome": "Adverse Drift"
+    "maePct": -5.81,
+    "lastObservedPrice": 418.1,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-SNORL-volume-price-divergence",
@@ -1864,10 +2782,10 @@
     "entryPrice": 671,
     "stopLoss": 649.1,
     "target1": 706,
-    "mfePct": 1.49,
+    "mfePct": 2.83,
     "maePct": -1.62,
-    "lastObservedPrice": 660.1,
-    "outcome": "Adverse Drift"
+    "lastObservedPrice": 686,
+    "outcome": "Favorable Drift"
   },
   {
     "id": "2026-12-07-NRN-pullback-opportunity",
@@ -1882,8 +2800,8 @@
     "stopLoss": 1324.7,
     "target1": 1413.1,
     "mfePct": 0.46,
-    "maePct": -0.52,
-    "lastObservedPrice": 1353,
+    "maePct": -0.56,
+    "lastObservedPrice": 1351.1,
     "outcome": "Pending"
   },
   {
@@ -1899,9 +2817,9 @@
     "stopLoss": 761.6,
     "target1": 812.3,
     "mfePct": 1.77,
-    "maePct": -0.96,
-    "lastObservedPrice": 790,
-    "outcome": "Favorable Drift"
+    "maePct": -2.06,
+    "lastObservedPrice": 770,
+    "outcome": "Adverse Drift"
   },
   {
     "id": "2026-12-07-UHEWA-pullback-opportunity",
@@ -1915,10 +2833,10 @@
     "entryPrice": 590,
     "stopLoss": 575.3,
     "target1": 613.5,
-    "mfePct": 0.34,
+    "mfePct": 1.36,
     "maePct": -1.68,
-    "lastObservedPrice": 588.7,
-    "outcome": "Adverse Drift"
+    "lastObservedPrice": 596,
+    "outcome": "Favorable Drift"
   },
   {
     "id": "2026-12-07-USLB-opening-range-breakout",
@@ -1934,7 +2852,7 @@
     "target1": 868,
     "mfePct": 10.8,
     "maePct": -2.59,
-    "lastObservedPrice": 865,
+    "lastObservedPrice": 855,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1951,7 +2869,7 @@
     "target1": 599.3,
     "mfePct": 0.17,
     "maePct": 0,
-    "lastObservedPrice": 588.7,
+    "lastObservedPrice": 596,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1966,9 +2884,9 @@
     "entryPrice": 361.4,
     "stopLoss": 352.4,
     "target1": 375.8,
-    "mfePct": 4.01,
+    "mfePct": 7.91,
     "maePct": -0.39,
-    "lastObservedPrice": 368,
+    "lastObservedPrice": 379,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1984,8 +2902,8 @@
     "stopLoss": 406.2,
     "target1": 433.2,
     "mfePct": 0.34,
-    "maePct": -0.86,
-    "lastObservedPrice": 413.1,
+    "maePct": -1.3,
+    "lastObservedPrice": 412,
     "outcome": "Adverse Drift"
   },
   {
@@ -2001,8 +2919,8 @@
     "stopLoss": 522.4,
     "target1": 580.9,
     "mfePct": 2.59,
-    "maePct": -5.47,
-    "lastObservedPrice": 534.5,
+    "maePct": -7.32,
+    "lastObservedPrice": 523,
     "outcome": "Stop Hit"
   },
   {
@@ -2018,9 +2936,9 @@
     "stopLoss": 304.5,
     "target1": 327.4,
     "mfePct": 0.54,
-    "maePct": -1.6,
-    "lastObservedPrice": 311,
-    "outcome": "Adverse Drift"
+    "maePct": -3.89,
+    "lastObservedPrice": 305,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-CORBL-reversal-exit-warning",
@@ -2034,9 +2952,9 @@
     "entryPrice": 618.1,
     "stopLoss": 640,
     "target1": 656.3,
-    "mfePct": 2.6,
+    "mfePct": 4.06,
     "maePct": 0,
-    "lastObservedPrice": 615,
+    "lastObservedPrice": 593,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2051,10 +2969,10 @@
     "entryPrice": 590,
     "stopLoss": 575.3,
     "target1": 613.5,
-    "mfePct": 0.34,
+    "mfePct": 1.36,
     "maePct": -1.68,
-    "lastObservedPrice": 588.7,
-    "outcome": "Adverse Drift"
+    "lastObservedPrice": 596,
+    "outcome": "Favorable Drift"
   },
   {
     "id": "2026-12-07-BPCL-reversal-exit-warning",
@@ -2070,7 +2988,7 @@
     "target1": 673.3,
     "mfePct": 0.3,
     "maePct": 0,
-    "lastObservedPrice": 660,
+    "lastObservedPrice": 665.9,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2087,7 +3005,7 @@
     "target1": 292.6,
     "mfePct": 0.69,
     "maePct": 0,
-    "lastObservedPrice": 288,
+    "lastObservedPrice": 289.1,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2104,7 +3022,7 @@
     "target1": 321.6,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 318.9,
+    "lastObservedPrice": 319.8,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2119,10 +3037,10 @@
     "entryPrice": 569.9,
     "stopLoss": 555.7,
     "target1": 592.6,
-    "mfePct": 0.54,
+    "mfePct": 1.07,
     "maePct": -0.49,
-    "lastObservedPrice": 568,
-    "outcome": "Pending"
+    "lastObservedPrice": 576,
+    "outcome": "Favorable Drift"
   },
   {
     "id": "2026-12-07-SPDL-volume-price-divergence",
@@ -2136,9 +3054,9 @@
     "entryPrice": 350.2,
     "stopLoss": 341.4,
     "target1": 364.3,
-    "mfePct": 0.77,
-    "maePct": -1.34,
-    "lastObservedPrice": 348.9,
+    "mfePct": 3.08,
+    "maePct": -2.06,
+    "lastObservedPrice": 346.4,
     "outcome": "Adverse Drift"
   },
   {
@@ -2153,9 +3071,9 @@
     "entryPrice": 415,
     "stopLoss": 430,
     "target1": 413,
-    "mfePct": 0.72,
+    "mfePct": 1.83,
     "maePct": 0,
-    "lastObservedPrice": 412,
+    "lastObservedPrice": 407.4,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2170,9 +3088,9 @@
     "entryPrice": 398,
     "stopLoss": 406,
     "target1": 407.3,
-    "mfePct": 0.23,
+    "mfePct": 0.5,
     "maePct": 0,
-    "lastObservedPrice": 399.9,
+    "lastObservedPrice": 396,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2188,8 +3106,8 @@
     "stopLoss": 307.2,
     "target1": 327.7,
     "mfePct": 1.24,
-    "maePct": -0.57,
-    "lastObservedPrice": 314.8,
+    "maePct": -1.94,
+    "lastObservedPrice": 314.5,
     "outcome": "Pending"
   },
   {
@@ -2206,7 +3124,7 @@
     "target1": 588.7,
     "mfePct": 0.83,
     "maePct": 0,
-    "lastObservedPrice": 604,
+    "lastObservedPrice": 603.1,
     "outcome": "Adverse Drift"
   },
   {
@@ -2221,9 +3139,9 @@
     "entryPrice": 620,
     "stopLoss": 636.2,
     "target1": 626.3,
-    "mfePct": 2.42,
+    "mfePct": 4.03,
     "maePct": 0,
-    "lastObservedPrice": 605,
+    "lastObservedPrice": 595,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2238,9 +3156,9 @@
     "entryPrice": 440.7,
     "stopLoss": 429.7,
     "target1": 458.3,
-    "mfePct": 0.52,
-    "maePct": -0.14,
-    "lastObservedPrice": 440.3,
+    "mfePct": 0.91,
+    "maePct": -0.7,
+    "lastObservedPrice": 441,
     "outcome": "Pending"
   },
   {
@@ -2255,10 +3173,10 @@
     "entryPrice": 383.3,
     "stopLoss": 373.7,
     "target1": 398.7,
-    "mfePct": 1.49,
-    "maePct": -1.12,
-    "lastObservedPrice": 379,
-    "outcome": "Adverse Drift"
+    "mfePct": 4.36,
+    "maePct": -2.66,
+    "lastObservedPrice": 397.8,
+    "outcome": "Target 1 Hit"
   },
   {
     "id": "2026-12-07-MNBBL-volume-price-divergence",
@@ -2272,9 +3190,9 @@
     "entryPrice": 333.4,
     "stopLoss": 325.1,
     "target1": 346.7,
-    "mfePct": 0.78,
+    "mfePct": 1.98,
     "maePct": -0.99,
-    "lastObservedPrice": 336,
+    "lastObservedPrice": 334,
     "outcome": "Adverse Drift"
   },
   {
@@ -2291,7 +3209,7 @@
     "target1": 244.7,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 240.6,
+    "lastObservedPrice": 242,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2308,7 +3226,7 @@
     "target1": 336.3,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 336,
+    "lastObservedPrice": 334,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2324,8 +3242,8 @@
     "stopLoss": 1321.1,
     "target1": 1409.2,
     "mfePct": 0.74,
-    "maePct": -0.25,
-    "lastObservedPrice": 1353,
+    "maePct": -0.29,
+    "lastObservedPrice": 1351.1,
     "outcome": "Pending"
   },
   {
@@ -2341,9 +3259,9 @@
     "stopLoss": 405.7,
     "target1": 432.7,
     "mfePct": 0.46,
-    "maePct": -0.75,
-    "lastObservedPrice": 413.1,
-    "outcome": "Pending"
+    "maePct": -1.18,
+    "lastObservedPrice": 412,
+    "outcome": "Adverse Drift"
   },
   {
     "id": "2026-12-07-BANDIPUR-reversal-exit-warning",
@@ -2357,9 +3275,9 @@
     "entryPrice": 482,
     "stopLoss": 491.6,
     "target1": 494.7,
-    "mfePct": 2.28,
+    "mfePct": 4.77,
     "maePct": 0,
-    "lastObservedPrice": 472,
+    "lastObservedPrice": 459,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2375,9 +3293,9 @@
     "stopLoss": 450.3,
     "target1": 480.2,
     "mfePct": 0.69,
-    "maePct": -2.3,
-    "lastObservedPrice": 454,
-    "outcome": "Adverse Drift"
+    "maePct": -6.89,
+    "lastObservedPrice": 441,
+    "outcome": "Stop Hit"
   },
   {
     "id": "2026-12-07-SHL-volume-price-divergence",
@@ -2392,9 +3310,9 @@
     "stopLoss": 543.6,
     "target1": 579.7,
     "mfePct": 1.17,
-    "maePct": -0.65,
-    "lastObservedPrice": 558,
-    "outcome": "Pending"
+    "maePct": -1.88,
+    "lastObservedPrice": 562.7,
+    "outcome": "Favorable Drift"
   },
   {
     "id": "2026-12-07-RIDI-reversal-exit-warning",
@@ -2410,7 +3328,7 @@
     "target1": 323.3,
     "mfePct": 0.31,
     "maePct": 0,
-    "lastObservedPrice": 320.9,
+    "lastObservedPrice": 321,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2425,9 +3343,9 @@
     "entryPrice": 250,
     "stopLoss": 255,
     "target1": 259.9,
-    "mfePct": 1.52,
+    "mfePct": 1.6,
     "maePct": 0,
-    "lastObservedPrice": 247.5,
+    "lastObservedPrice": 246,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2444,7 +3362,7 @@
     "target1": 257.6,
     "mfePct": 1.43,
     "maePct": -2.33,
-    "lastObservedPrice": 243.5,
+    "lastObservedPrice": 242.1,
     "outcome": "Adverse Drift"
   },
   {
@@ -2461,7 +3379,7 @@
     "target1": 426.3,
     "mfePct": 2.9,
     "maePct": 0,
-    "lastObservedPrice": 387.2,
+    "lastObservedPrice": 387.9,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2478,7 +3396,7 @@
     "target1": 2817,
     "mfePct": 1.96,
     "maePct": 0,
-    "lastObservedPrice": 2756,
+    "lastObservedPrice": 2764,
     "outcome": "Target 1 Hit"
   },
   {
@@ -5880,566 +6798,5 @@
     "maePct": -2.36,
     "lastObservedPrice": 588,
     "outcome": "Pending"
-  },
-  {
-    "id": "2026-12-01-MDB-pullback-opportunity",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "MDB",
-    "signalType": "Pullback Opportunity",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 75,
-    "entryPrice": 572.5,
-    "stopLoss": 558.2,
-    "target1": 595.4,
-    "mfePct": 0.42,
-    "maePct": -7.07,
-    "lastObservedPrice": 532,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-BUNGAL-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "BUNGAL",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 76,
-    "entryPrice": 475.5,
-    "stopLoss": 460.6,
-    "target1": 499.3,
-    "mfePct": 2.75,
-    "maePct": -2.42,
-    "lastObservedPrice": 465,
-    "outcome": "Adverse Drift"
-  },
-  {
-    "id": "2026-12-01-GUFL-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "GUFL",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 77,
-    "entryPrice": 497.8,
-    "stopLoss": 485.4,
-    "target1": 517.6,
-    "mfePct": 0.44,
-    "maePct": -1.57,
-    "lastObservedPrice": 494.9,
-    "outcome": "Adverse Drift"
-  },
-  {
-    "id": "2026-12-01-NIL-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "NIL",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 77,
-    "entryPrice": 525.8,
-    "stopLoss": 512.7,
-    "target1": 546.8,
-    "mfePct": 2.13,
-    "maePct": -1.67,
-    "lastObservedPrice": 534,
-    "outcome": "Favorable Drift"
-  },
-  {
-    "id": "2026-12-01-KBSH-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "KBSH",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 77,
-    "entryPrice": 899.5,
-    "stopLoss": 877,
-    "target1": 935.5,
-    "mfePct": 6.73,
-    "maePct": -2.83,
-    "lastObservedPrice": 945,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-SPDL-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "SPDL",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 77,
-    "entryPrice": 365.3,
-    "stopLoss": 352.8,
-    "target1": 385.3,
-    "mfePct": 0.74,
-    "maePct": -5.56,
-    "lastObservedPrice": 351,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-NBL-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "NBL",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 77,
-    "entryPrice": 317.6,
-    "stopLoss": 309.7,
-    "target1": 330.2,
-    "mfePct": 2.02,
-    "maePct": -3.02,
-    "lastObservedPrice": 317.7,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-HBL-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "HBL",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 79,
-    "entryPrice": 208.9,
-    "stopLoss": 203.7,
-    "target1": 217.2,
-    "mfePct": 1.01,
-    "maePct": -4.26,
-    "lastObservedPrice": 206.6,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-SINDU-momentum-continuation",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "SINDU",
-    "signalType": "Momentum Continuation",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 80,
-    "entryPrice": 397.1,
-    "stopLoss": 380.8,
-    "target1": 423.2,
-    "mfePct": 13.32,
-    "maePct": -5.57,
-    "lastObservedPrice": 401,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-SIPD-momentum-continuation",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "SIPD",
-    "signalType": "Momentum Continuation",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 80,
-    "entryPrice": 489.5,
-    "stopLoss": 470.8,
-    "target1": 519.4,
-    "mfePct": 14.2,
-    "maePct": -7.25,
-    "lastObservedPrice": 540,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-GVL-pullback-opportunity",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "GVL",
-    "signalType": "Pullback Opportunity",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 80,
-    "entryPrice": 547.8,
-    "stopLoss": 532.8,
-    "target1": 571.8,
-    "mfePct": 2.57,
-    "maePct": -4.14,
-    "lastObservedPrice": 542,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-CREST-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "CREST",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 83,
-    "entryPrice": 1067.6,
-    "stopLoss": 998.2,
-    "target1": 1178.6,
-    "mfePct": 0.51,
-    "maePct": -14.97,
-    "lastObservedPrice": 985.9,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-ADBL-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "ADBL",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 84,
-    "entryPrice": 351.2,
-    "stopLoss": 338.8,
-    "target1": 371,
-    "mfePct": 4.93,
-    "maePct": -2.85,
-    "lastObservedPrice": 360,
-    "outcome": "Favorable Drift"
-  },
-  {
-    "id": "2026-12-01-DOLTI-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "DOLTI",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 86,
-    "entryPrice": 333.3,
-    "stopLoss": 323.2,
-    "target1": 349.5,
-    "mfePct": 0.51,
-    "maePct": -4.89,
-    "lastObservedPrice": 317,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-NIMBPO-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "NIMBPO",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 87,
-    "entryPrice": 161.2,
-    "stopLoss": 154,
-    "target1": 172.7,
-    "mfePct": 4.4,
-    "maePct": -3.47,
-    "lastObservedPrice": 160,
-    "outcome": "Adverse Drift"
-  },
-  {
-    "id": "2026-12-01-BGWT-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "BGWT",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 87,
-    "entryPrice": 537.6,
-    "stopLoss": 521.1,
-    "target1": 564,
-    "mfePct": 1.15,
-    "maePct": -3.65,
-    "lastObservedPrice": 524,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-MHL-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "MHL",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 88,
-    "entryPrice": 533.5,
-    "stopLoss": 519.1,
-    "target1": 556.5,
-    "mfePct": 0.84,
-    "maePct": -2.72,
-    "lastObservedPrice": 521,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-RSML-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "RSML",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 90,
-    "entryPrice": 2782.7,
-    "stopLoss": 2713.1,
-    "target1": 2894.1,
-    "mfePct": 5.29,
-    "maePct": -1.53,
-    "lastObservedPrice": 2830,
-    "outcome": "Target 1 Hit"
-  },
-  {
-    "id": "2026-12-01-BFC-early-breakout",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "BFC",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 96,
-    "entryPrice": 508.2,
-    "stopLoss": 491.3,
-    "target1": 535.2,
-    "mfePct": 0.75,
-    "maePct": -8.11,
-    "lastObservedPrice": 490,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-BENH-reversal-exit-warning",
-    "detectedAt": "2026-12-01T14:02:19.268Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "BENH",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 66,
-    "entryPrice": 741,
-    "stopLoss": 763.9,
-    "target1": 757.3,
-    "mfePct": 5.22,
-    "maePct": 0,
-    "lastObservedPrice": 715,
-    "outcome": "Target 1 Hit"
-  },
-  {
-    "id": "2026-12-01-NHPC-reversal-exit-warning",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "NHPC",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 70,
-    "entryPrice": 251.3,
-    "stopLoss": 260,
-    "target1": 248.3,
-    "mfePct": 0.92,
-    "maePct": 0,
-    "lastObservedPrice": 260,
-    "outcome": "Stop Hit"
-  },
-  {
-    "id": "2026-12-01-NABIL-reversal-exit-warning",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "NABIL",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 70,
-    "entryPrice": 556,
-    "stopLoss": 573,
-    "target1": 551.5,
-    "mfePct": 1.26,
-    "maePct": 0,
-    "lastObservedPrice": 550,
-    "outcome": "Target 1 Hit"
-  },
-  {
-    "id": "2026-12-01-GILB-reversal-exit-warning",
-    "detectedAt": "2026-12-01T14:02:19.268Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "GILB",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 73,
-    "entryPrice": 1005,
-    "stopLoss": 1030,
-    "target1": 1022.4,
-    "mfePct": 0.5,
-    "maePct": 0,
-    "lastObservedPrice": 1000,
-    "outcome": "Target 1 Hit"
-  },
-  {
-    "id": "2026-12-01-KKHC-reversal-exit-warning",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "KKHC",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 73,
-    "entryPrice": 254.8,
-    "stopLoss": 262,
-    "target1": 253.5,
-    "mfePct": 1.1,
-    "maePct": 0,
-    "lastObservedPrice": 252,
-    "outcome": "Target 1 Hit"
-  },
-  {
-    "id": "2026-12-01-GMLI-reversal-exit-warning",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "GMLI",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 74,
-    "entryPrice": 808,
-    "stopLoss": 850,
-    "target1": 826.9,
-    "mfePct": 0.37,
-    "maePct": 0,
-    "lastObservedPrice": 805,
-    "outcome": "Target 1 Hit"
-  },
-  {
-    "id": "2026-12-01-CORBL-reversal-exit-warning",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "CORBL",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 74,
-    "entryPrice": 656.3,
-    "stopLoss": 680,
-    "target1": 666.7,
-    "mfePct": 2.94,
-    "maePct": 0,
-    "lastObservedPrice": 637,
-    "outcome": "Target 1 Hit"
-  },
-  {
-    "id": "2026-12-01-MLBL-reversal-exit-warning",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "MLBL",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 74,
-    "entryPrice": 369,
-    "stopLoss": 378,
-    "target1": 370,
-    "mfePct": 0,
-    "maePct": 0,
-    "lastObservedPrice": 374,
-    "outcome": "Target 1 Hit"
-  },
-  {
-    "id": "2026-12-01-ANLB-reversal-exit-warning",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "ANLB",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 75,
-    "entryPrice": 4594,
-    "stopLoss": 4689,
-    "target1": 4628.2,
-    "mfePct": 1.68,
-    "maePct": 0,
-    "lastObservedPrice": 4517,
-    "outcome": "Target 1 Hit"
-  },
-  {
-    "id": "2026-12-01-SMPDA-reversal-exit-warning",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "SMPDA",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 76,
-    "entryPrice": 675,
-    "stopLoss": 690,
-    "target1": 681.1,
-    "mfePct": 0.74,
-    "maePct": 0,
-    "lastObservedPrice": 670,
-    "outcome": "Target 1 Hit"
-  },
-  {
-    "id": "2026-12-01-SYPNL-reversal-exit-warning",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "SYPNL",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 77,
-    "entryPrice": 1129.8,
-    "stopLoss": 1170,
-    "target1": 1159.9,
-    "mfePct": 0.87,
-    "maePct": 0,
-    "lastObservedPrice": 1120,
-    "outcome": "Target 1 Hit"
-  },
-  {
-    "id": "2026-12-01-RURU-reversal-exit-warning",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "RURU",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 78,
-    "entryPrice": 580,
-    "stopLoss": 606.6,
-    "target1": 590.1,
-    "mfePct": 0,
-    "maePct": 0,
-    "lastObservedPrice": 599.8,
-    "outcome": "Target 1 Hit"
-  },
-  {
-    "id": "2026-12-01-MMKJL-reversal-exit-warning",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "MMKJL",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 79,
-    "entryPrice": 403.2,
-    "stopLoss": 416,
-    "target1": 389.5,
-    "mfePct": 0.55,
-    "maePct": 0,
-    "lastObservedPrice": 401,
-    "outcome": "Pending"
-  },
-  {
-    "id": "2026-12-01-SALICO-reversal-exit-warning",
-    "detectedAt": "2026-12-01T13:45:31.834Z",
-    "tradingDate": "2026-12-01",
-    "symbol": "SALICO",
-    "signalType": "Reversal / Exit Warning",
-    "direction": "Exit / Take-Profit Warning",
-    "confirmationTier": "Confirmed",
-    "confidenceScore": 85,
-    "entryPrice": 482.8,
-    "stopLoss": 505,
-    "target1": 481.8,
-    "mfePct": 0,
-    "maePct": 0,
-    "lastObservedPrice": 489.9,
-    "outcome": "Adverse Drift"
   }
 ]

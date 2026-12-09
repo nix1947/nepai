@@ -3,7 +3,7 @@
   "companyName": "Joshi Hydropower Development Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-09T08:30:44.324Z",
+  "updatedAt": "2026-12-09T10:30:25.256Z",
   "records": [
     {
       "id": "JOSHI:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-12-01T10:30:19.851Z",
+      "collectionDate": "2026-12-09T10:30:25.252Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/joshi",
       "validationStatus": "Verified",
@@ -40,9 +40,11 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 8851530,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
           "value": null,
@@ -55,9 +57,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": -452.48,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q4 FY 2082/83"
         },
         "roePct": {
           "value": 0,
@@ -79,19 +83,25 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": null,
+          "value": 64.93,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "netWorth": {
-          "value": null,
+          "value": 397893580,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Paid-up Capital + Reserves + Retained Earnings",
+          "period": "Q4 FY 2082/83"
         },
         "totalAssets": {
-          "value": null,
+          "value": 397893580,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "totalLiabilities": {
           "value": null,
@@ -99,9 +109,11 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": null,
+          "value": -214916420,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "retainedEarnings": {
           "value": null,
@@ -123,9 +135,11 @@
           "period": "Q4 FY 2082/83"
         },
         "totalDebt": {
-          "value": null,
+          "value": 0,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -147,9 +161,11 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": null,
+          "value": 0,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Total Debt / Net Worth",
+          "period": "Q4 FY 2082/83"
         },
         "operatingCashFlow": {
           "value": null,
@@ -181,9 +197,11 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": null,
+          "value": 0,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q4 FY 2082/83",
+          "source": "ShareSansar"
         },
         "reportedPe": {
           "value": 0,

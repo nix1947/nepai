@@ -3,7 +3,7 @@
   "companyName": "Life Insurance Corporation Nepal Limited",
   "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-12-09T08:30:44.333Z",
+  "updatedAt": "2026-12-09T10:17:02.317Z",
   "records": [
     {
       "id": "LICN:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:15.171Z",
+      "collectionDate": "2026-12-05T03:58:17.021Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/licn",
       "validationStatus": "Verified",
@@ -34,12 +34,14 @@
           "source": "ShareSansar"
         },
         "netProfit": {
-          "value": null,
+          "value": 96968510,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "revenue": {
-          "value": 99.52,
+          "value": 5437356370,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -56,9 +58,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 1.78,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 3.92,
@@ -83,9 +87,9 @@
         "bvps": {
           "value": 180.12,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 9906699820,
@@ -253,7 +257,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 99.52,
+          "value": 5437356370,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",

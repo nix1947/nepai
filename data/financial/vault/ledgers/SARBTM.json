@@ -3,7 +3,7 @@
   "companyName": "Sarbottam Cement Limited",
   "sector": "Manufacturing & Processing",
   "sectorGroup": "Manufacturing",
-  "updatedAt": "2026-11-27T08:56:37.887Z",
+  "updatedAt": "2026-12-09T10:17:02.356Z",
   "records": [
     {
       "id": "SARBTM:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:08.769Z",
+      "collectionDate": "2026-12-05T01:18:57.261Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/sarbtm",
       "validationStatus": "Verified",
@@ -41,9 +41,11 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 2204416.08,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
           "value": null,
@@ -527,7 +529,7 @@
           "section": "General",
           "particulars": "Revenue From Operation",
           "rawValue": "2,204,416.08",
-          "numericValue": 2204416080
+          "numericValue": 2204416.08
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",

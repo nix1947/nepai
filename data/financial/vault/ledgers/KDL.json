@@ -3,7 +3,7 @@
   "companyName": "Kalinchowk Darshan Limited",
   "sector": "Hotels & Tourism",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-09T08:30:44.328Z",
+  "updatedAt": "2026-12-09T10:17:02.311Z",
   "records": [
     {
       "id": "KDL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:02.187Z",
+      "collectionDate": "2026-12-05T03:21:52.942Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/kdl",
       "validationStatus": "Verified",
@@ -40,9 +40,11 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 7923830,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
           "value": null,
@@ -55,9 +57,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": -58.01,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 0,
@@ -79,23 +83,25 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 108496.36,
-          "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
-        },
-        "netWorth": {
-          "value": 683527088000,
+          "value": 108.5,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
           "source": "ShareSansar"
         },
-        "totalAssets": {
-          "value": null,
+        "netWorth": {
+          "value": 683527088,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Corrected 1000x Key Ratios unit distortion against Balance Sheet Equity",
+          "period": "Q1 FY 2083/84"
+        },
+        "totalAssets": {
+          "value": 759505750,
+          "unit": "NPR",
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "totalLiabilities": {
           "value": null,
@@ -103,9 +109,11 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": null,
+          "value": 53527090,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "retainedEarnings": {
           "value": null,
@@ -127,9 +135,11 @@
           "source": "ShareSansar"
         },
         "totalDebt": {
-          "value": null,
+          "value": 33900730,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -151,9 +161,11 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": null,
+          "value": 0.05,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Total Debt / Net Worth",
+          "period": "Q1 FY 2083/84"
         },
         "operatingCashFlow": {
           "value": null,

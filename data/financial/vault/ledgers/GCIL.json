@@ -3,7 +3,7 @@
   "companyName": "Ghorahi Cement Industry Limited",
   "sector": "Manufacturing & Processing",
   "sectorGroup": "Manufacturing",
-  "updatedAt": "2026-12-09T08:30:44.292Z",
+  "updatedAt": "2026-12-09T10:17:02.270Z",
   "records": [
     {
       "id": "GCIL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:30:53.048Z",
+      "collectionDate": "2026-12-05T01:32:09.182Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/gcil",
       "validationStatus": "Verified",
@@ -181,9 +181,11 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": null,
+          "value": 133386720,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPe": {
           "value": 0,

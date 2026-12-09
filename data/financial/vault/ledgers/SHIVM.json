@@ -3,7 +3,7 @@
   "companyName": "Shivam Cements Limited",
   "sector": "Manufacturing & Processing",
   "sectorGroup": "Manufacturing",
-  "updatedAt": "2026-12-09T08:30:44.366Z",
+  "updatedAt": "2026-12-09T10:17:02.368Z",
   "records": [
     {
       "id": "SHIVM:2083/84:Q1",
@@ -16,11 +16,12 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:13:32.873Z",
+      "collectionDate": "2026-12-05T02:04:11.565Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/shivm",
       "validationStatus": "Verified",
       "validationNotes": [
+        "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
       "dataQualityFlags": [],
@@ -84,9 +85,11 @@
           "source": "ShareSansar"
         },
         "netWorth": {
-          "value": null,
+          "value": 10834303050,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Total Assets - Total Liabilities",
+          "period": "Q1 FY 2083/84"
         },
         "totalAssets": {
           "value": 13363531940,
@@ -96,9 +99,11 @@
           "source": "ShareSansar"
         },
         "totalLiabilities": {
-          "value": null,
+          "value": 2529228890,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Long-Term Debt + Current Liabilities",
+          "period": "Q1 FY 2083/84"
         },
         "reserves": {
           "value": null,
@@ -123,9 +128,11 @@
           "provenance": "Unavailable"
         },
         "totalDebt": {
-          "value": null,
+          "value": 63242470,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -147,9 +154,11 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": null,
+          "value": 0.01,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Total Debt / Net Worth",
+          "period": "Q1 FY 2083/84"
         },
         "operatingCashFlow": {
           "value": null,

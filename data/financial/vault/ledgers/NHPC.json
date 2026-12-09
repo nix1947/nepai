@@ -3,7 +3,7 @@
   "companyName": "National Hydro Power Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-09T08:30:44.347Z",
+  "updatedAt": "2026-12-09T10:17:02.336Z",
   "records": [
     {
       "id": "NHPC:2083/84:Q1",
@@ -16,14 +16,17 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:29:48.192Z",
+      "collectionDate": "2026-12-05T01:48:54.493Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/nhpc",
-      "validationStatus": "Verified",
+      "validationStatus": "Discrepancy",
       "validationNotes": [
+        "Balance sheet check mismatch: Assets (314.11 Cr) vs Liabilities + Equity (348.34 Cr).",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [],
+      "dataQualityFlags": [
+        "inconsistent"
+      ],
       "metrics": {
         "eps": {
           "value": 3.1,
@@ -40,9 +43,11 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 61355010,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
           "value": null,
@@ -50,14 +55,18 @@
           "provenance": "Unavailable"
         },
         "ebit": {
-          "value": null,
+          "value": 22261040,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit + Interest Expense (EBIT proxy)",
+          "period": "Q1 FY 2083/84"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 31.12,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 3.22,
@@ -74,34 +83,46 @@
           "source": "ShareSansar"
         },
         "roicPct": {
-          "value": null,
+          "value": 2.13,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
+          "period": "Q1 FY 2083/84"
         },
         "bvps": {
-          "value": null,
+          "value": 96.24,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
-          "value": null,
+          "value": 2374367650,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Paid-up Capital + Reserves + Retained Earnings",
+          "period": "Q1 FY 2083/84"
         },
         "totalAssets": {
-          "value": null,
+          "value": 3141097790,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "totalLiabilities": {
-          "value": null,
+          "value": 1109037630,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Long-Term Debt + Current Liabilities",
+          "period": "Q1 FY 2083/84"
         },
         "reserves": {
-          "value": null,
+          "value": -92795270,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "retainedEarnings": {
           "value": null,
@@ -123,9 +144,11 @@
           "period": "Q1 FY 2083/84"
         },
         "totalDebt": {
-          "value": null,
+          "value": 766730320,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -147,9 +170,11 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": null,
+          "value": 0.32,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Total Debt / Net Worth",
+          "period": "Q1 FY 2083/84"
         },
         "operatingCashFlow": {
           "value": null,
@@ -181,9 +206,11 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": null,
+          "value": 3165600,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPe": {
           "value": 83.88,

@@ -3,7 +3,7 @@
   "companyName": "Reliable Nepal Life Insurance Limited",
   "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-11-27T08:56:37.878Z",
+  "updatedAt": "2026-12-09T10:17:02.351Z",
   "records": [
     {
       "id": "RNLI:2083/84:Q1",
@@ -16,31 +16,32 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:07.171Z",
+      "collectionDate": "2026-12-05T03:41:40.133Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/rnli",
-      "validationStatus": "Incomplete",
+      "validationStatus": "Verified",
       "validationNotes": [
         "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
-        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "incomplete"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": null,
+          "value": 17.63,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netProfit": {
-          "value": null,
+          "value": 229069870,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "revenue": {
-          "value": 95.05,
+          "value": 1770427710,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -57,9 +58,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 12.94,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 11.57,
@@ -82,9 +85,11 @@
           "note": "Industrial ROIC is inapplicable to BFIs/Insurers; ROE & ROA are used instead."
         },
         "bvps": {
-          "value": null,
+          "value": 152.45,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 7922371890,
@@ -198,9 +203,11 @@
           "source": "ShareSansar"
         },
         "reportedPe": {
-          "value": null,
+          "value": 26.03,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 3.01,
@@ -250,7 +257,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 95.05,
+          "value": 1770427710,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",

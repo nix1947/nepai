@@ -3,7 +3,7 @@
   "companyName": null,
   "searchUrl": "https://nepsealpha.com/search?q=APHL",
   "infoUrl": "https://nepsealpha.com/stocks/APHL/info",
-  "fetchedAt": "2026-12-08T21:23:40.137Z",
+  "fetchedAt": "2026-12-05T02:17:16.985Z",
   "sourceMode": "cloudflare_blocked",
   "sector": null,
   "listedDate": null,
@@ -41,5 +41,5 @@
       "uri": "https://nepsealpha.com/stocks/APHL/info"
     }
   ],
-  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/APHL/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/APHL/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/search?q=APHL"
+  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/APHL/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/APHL/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/search?q=APHL | Gemini fallback error: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.co"
 }

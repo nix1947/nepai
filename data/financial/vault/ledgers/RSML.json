@@ -3,7 +3,7 @@
   "companyName": "Reliance Spinning Mills Limited",
   "sector": "Manufacturing & Processing",
   "sectorGroup": "Manufacturing",
-  "updatedAt": "2026-12-09T08:30:44.353Z",
+  "updatedAt": "2026-12-09T10:17:02.351Z",
   "records": [
     {
       "id": "RSML:2083/84:Q1",
@@ -27,9 +27,11 @@
       "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": null,
+          "value": 64.18,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netProfit": {
           "value": 304859860,
@@ -88,9 +90,11 @@
           "period": "Q1 FY 2083/84"
         },
         "bvps": {
-          "value": null,
+          "value": 489.53,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 9301059820,

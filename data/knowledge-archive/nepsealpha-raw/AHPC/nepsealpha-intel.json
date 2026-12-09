@@ -1,11 +1,11 @@
 {
   "symbol": "AHPC",
-  "companyName": null,
-  "searchUrl": "https://nepsealpha.com/search?q=AHPC",
-  "infoUrl": "https://nepsealpha.com/stocks/AHPC/info",
-  "fetchedAt": "2026-12-08T21:23:16.799Z",
+  "companyName": "AHPC",
+  "searchUrl": "https://www.nepsealpha.com/search?q=AHPC",
+  "infoUrl": "https://www.nepsealpha.com/stocks/AHPC/info",
+  "fetchedAt": "2026-12-05T02:03:17.899Z",
   "sourceMode": "cloudflare_blocked",
-  "sector": null,
+  "sector": "Trading & Others",
   "listedDate": null,
   "sentimentToday": null,
   "ltp": null,
@@ -35,11 +35,6 @@
   "dividendAndCorporateNotes": [],
   "extractedMetrics": null,
   "rawTextExcerpt": null,
-  "citations": [
-    {
-      "title": "NepseAlpha AHPC",
-      "uri": "https://nepsealpha.com/stocks/AHPC/info"
-    }
-  ],
-  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/AHPC/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/AHPC/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/search?q=AHPC"
+  "citations": [],
+  "warning": "Skipped during ShareSansar-only harvest."
 }

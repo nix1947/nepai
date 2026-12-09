@@ -3,7 +3,7 @@
   "companyName": "Sun Nepal Life Insurance Company Limited",
   "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-12-09T08:30:44.368Z",
+  "updatedAt": "2026-12-09T10:17:02.381Z",
   "records": [
     {
       "id": "SNLI:2083/84:Q1",
@@ -34,12 +34,14 @@
           "source": "ShareSansar"
         },
         "netProfit": {
-          "value": null,
+          "value": 244923990,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "revenue": {
-          "value": 95.98,
+          "value": 1246481470,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -56,9 +58,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 19.65,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 12.25,
@@ -83,9 +87,9 @@
         "bvps": {
           "value": 151.41,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 7998914370,
@@ -253,7 +257,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 95.98,
+          "value": 1246481470,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -900,7 +904,7 @@
   ],
   "officialSources": [
     {
-      "title": "SNLI ShareSansar Financials",
+      "title": "SNLI Financial Reports — ShareSansar",
       "uri": "https://www.sharesansar.com/company/snli",
       "category": "NEPSE Portal"
     }

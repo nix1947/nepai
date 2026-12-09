@@ -19,5 +19,33 @@
     "uniqueSymbols": 351,
     "uniqueBuyBrokers": 91,
     "uniqueSellBrokers": 91
+  },
+  {
+    "tradingDate": "2026-12-04",
+    "collectedAt": "2026-12-07T07:40:41.464Z",
+    "source": "MeroLagani Fallback",
+    "sourceUrl": "https://merolagani.com/Floorsheet.aspx",
+    "rawRowCount": 39902,
+    "validRowCount": 39888,
+    "duplicateContractCount": 0,
+    "rejectedRowCount": 14,
+    "missingFieldsCount": 14,
+    "missingFieldsNotes": [
+      "Rejected row #30381: missing symbol",
+      "Rejected row #30382: missing symbol",
+      "Rejected row #31079: missing symbol",
+      "Rejected row #31577: missing symbol",
+      "Rejected row #31578: missing symbol",
+      "Rejected row #31579: missing symbol",
+      "Rejected row #32358: missing symbol",
+      "Rejected row #33352: missing symbol"
+    ],
+    "status": "Complete",
+    "totalVolume": 11532029,
+    "totalTurnover": 4457545075.46,
+    "totalTransactions": 39888,
+    "uniqueSymbols": 353,
+    "uniqueBuyBrokers": 90,
+    "uniqueSellBrokers": 91
   }
 ]

@@ -3,26 +3,26 @@
   "companyName": "Nabil Bank Limited",
   "searchUrl": "https://nepsealpha.com/search?q=NABIL",
   "infoUrl": "https://nepsealpha.com/stocks/NABIL/info",
-  "fetchedAt": "2026-12-01T07:39:29.968Z",
+  "fetchedAt": "2026-12-04T21:01:04.454Z",
   "sourceMode": "jina_reader_html",
   "sector": "Commercial Banks",
   "listedDate": "1985-11-24",
   "sentimentToday": null,
-  "ltp": 557.5,
-  "changePct": 0.09,
-  "volume": 80849,
-  "asOfDate": "2026-11-30",
-  "marketCapNpr": 158384896189,
+  "ltp": 549,
+  "changePct": -1.35,
+  "volume": 40921,
+  "asOfDate": "2026-12-04",
+  "marketCapNpr": 155970059207,
   "paidUpCapitalNpr": 28409846850,
   "week52HighAdj": 559,
   "week52LowAdj": 463.81,
   "epsTtm": 28.87,
   "epsReported": 34.54,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 19.31,
-  "peAvg3to5Yr": 24.58,
-  "pbRatio": 2.38,
-  "pbAvg3to5Yr": 2.95,
+  "peRatioTtm": 19.02,
+  "peAvg3to5Yr": 24.51,
+  "pbRatio": 2.35,
+  "pbAvg3to5Yr": 2.94,
   "roeTtmPct": 12.31,
   "bookValueAdj": 233.9,
   "generalInfo": {
@@ -38,25 +38,27 @@
     "publicShares": 113639387,
     "lockedHoldingPct": 0,
     "lockedShares": null,
+    "lockInEndDate": null,
+    "allSharesPublicUnlocked": false,
     "topBrokers1Y": [
       {
         "brokerId": "B52",
-        "unitsLabel": "419K",
-        "estimatedUnits": 419271
+        "unitsLabel": "421K",
+        "estimatedUnits": 421084
       },
       {
         "brokerId": "B75",
-        "unitsLabel": "416K",
-        "estimatedUnits": 415860
+        "unitsLabel": "417K",
+        "estimatedUnits": 417277
       },
       {
         "brokerId": "B66",
-        "unitsLabel": "250K",
-        "estimatedUnits": 249516
+        "unitsLabel": "248K",
+        "estimatedUnits": 247735
       }
     ],
-    "mutualFundHoldingLabel": "2.51M",
-    "mutualFundUnits": 2514106
+    "mutualFundHoldingLabel": "2.61M",
+    "mutualFundUnits": 2612624
   },
   "quarterlyPerformance": [
     {
@@ -269,37 +271,37 @@
       "bodyText": null
     }
   ],
-  "summary": "Nabil Bank Limited (NABIL) · Commercial Banks · LTP Rs 557.5 (+0.09%) · EPS TTM Rs 28.87 / Reported Rs 34.54 (FY-083-084/Q1) · P/E TTM 19.31x vs 3-5Y Avg 24.58x · P/B 2.38x vs 3-5Y Avg 2.95x · Promoter/Public 60%/40%",
+  "summary": "Nabil Bank Limited (NABIL) · Commercial Banks · LTP Rs 549 (-1.35%) · EPS TTM Rs 28.87 / Reported Rs 34.54 (FY-083-084/Q1) · P/E TTM 19.02x vs 3-5Y Avg 24.51x · P/B 2.35x vs 3-5Y Avg 2.94x · Promoter/Public 60%/40%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 28.87 (+20.12% YoY), BVPS Rs 233.90.",
     "083-084/Q1 Cumulative: Net Profit Rs 245.32 Cr (+39.62% YoY), Revenue Rs 950.99 Cr (-2.97% YoY).",
     "TTM Profitability (083-084/Q1): ROE 12.31%, ROA 1.14%, Net Margin 22.01%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 389.79 · MFI(14) 67.81 · Dividend Yield 2.69%.",
-    "NepseAlpha Valuation: P/E TTM 19.31x (3-5Y Avg 24.58x), P/B 2.38x (3-5Y Avg 2.95x).",
+    "Quant Signals: Graham Number Rs 389.79 · MFI(14) 67.88 · Dividend Yield 2.73%.",
+    "NepseAlpha Valuation: P/E TTM 19.02x (3-5Y Avg 24.51x), P/B 2.35x (3-5Y Avg 2.94x).",
     "52-Week Book-Close Adj Range: Rs 463.81 – Rs 559."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 60% / Public Tradable 40% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B52 (419K), B75 (416K), B66 (250K).",
-    "Mutual Fund Holding: 2.51M.",
+    "Top 3 1Y Net Holding Brokers: B52 (421K), B75 (417K), B66 (248K).",
+    "Mutual Fund Holding: 2.61M.",
     "Governance: Management Head Mr. Manoj Kumar Gyawali · Registrar Nabil Investment Banking Limited.",
     "NepseAlpha Announcement (2026-10-27): Regarding the AGM, Appointment of Directors and Statutory Auditor",
     "NepseAlpha Announcement (2026-10-01): Price Adjusted",
     "NepseAlpha Announcement (2026-09-16): Notice Regarding 42nd AGM"
   ],
   "extractedMetrics": {
-    "ltp": 557.5,
-    "changePct": 0.09,
-    "marketCapNpr": 158384896189,
+    "ltp": 549,
+    "changePct": -1.35,
+    "marketCapNpr": 155970059207,
     "paidUpCapitalNpr": 28409846850,
     "epsTtm": 28.87,
     "epsReported": 34.54,
-    "peRatioTtm": 19.31,
-    "peAvg3to5Yr": 24.58,
-    "pbRatio": 2.38,
-    "pbAvg3to5Yr": 2.95,
+    "peRatioTtm": 19.02,
+    "peAvg3to5Yr": 24.51,
+    "pbRatio": 2.35,
+    "pbAvg3to5Yr": 2.94,
     "roeTtmPct": 12.31,
     "bookValueAdj": 233.9,
     "week52HighAdj": 559,
@@ -307,12 +309,12 @@
     "promoterPct": 60,
     "publicPct": 40,
     "lockedPct": 0,
-    "mutualFundUnits": 2514106,
+    "mutualFundUnits": 2612624,
     "managementHead": "Mr. Manoj Kumar Gyawali",
     "shareRegistrar": "Nabil Investment Banking Limited",
     "grahamNumber": 389.79,
-    "mfi14": 67.81,
-    "dividendYieldPct": 2.69,
+    "mfi14": 67.88,
+    "dividendYieldPct": 2.73,
     "roaTtmPct": 1.14
   },
   "rawTextExcerpt": "Truly a pioneer in the Domestic Banking Sector, Nabil Bank’s mission is to become the Bank of 1st choice of all its stakeholders - including all strata of customers of retail, SME, corporate, state-owned enterprises, non-profit entities, multinational development agencies, along with the Bank’s employees and shareholders. The Bank strives to be a one-stop solutions provider by offering a complete line of commercial banking products such as branch banking, treasury, trade, cards, remittance, and investment banking. The expert team of highly skilled professionals provides industry-specific guidance and advisory for efficient financial management, resulting in higher customer profitability.",

@@ -4,7 +4,7 @@
   "companyName": "Api Power Company Limited",
   "sector": "Hydropower",
   "sourceUrl": "https://www.sharesansar.com/company/api",
-  "lastScrapedAt": "2026-12-09T09:56:06.578Z",
+  "lastScrapedAt": "2026-12-05T01:04:42.614Z",
   "counts": {
     "news": 30,
     "events": 30,
@@ -319,18 +319,6 @@
   ],
   "events": [
     {
-      "id": "7a3ff45b51",
-      "category": "event",
-      "title": "वार्षिक साधारण सभा, लाभांश पारित, हकप्रद रद्द तथा लेखापरीक्षकको नियुक्ती सम्बन्धमा [API]",
-      "slug": "varashhaka-sathharanae-sabha-lbhasha-parata-hakaparatha-rathatha-tatha-lkhaparakashhakaka-nayakata-samabnathhama-api-2026-12-07",
-      "url": "https://www.sharesansar.com/eventdetail/varashhaka-sathharanae-sabha-lbhasha-parata-hakaparatha-rathatha-tatha-lkhaparakashhakaka-nayakata-samabnathhama-api-2026-12-07",
-      "publishedDate": "2026-12-07",
-      "bodyText": "वार्षिक साधारण सभा, लाभांश पारित, हकप्रद रद्द तथा लेखापरीक्षकको नियुक्ती सम्बन्धमा [API] https://www.nepalstock.com/api/nots/security/fetchFiles?fileLocation=api_user/2026-12-07/20261207105624_1796621062737.pdf",
-      "attachedFileUrls": [
-        "https://www.nepalstock.com/api/nots/security/fetchFiles?fileLocation=api_user/2026-12-07/20261207105624_1796621062737.pdf"
-      ]
-    },
-    {
       "id": "1100624051",
       "category": "event",
       "title": "23rd AGM of Api Power Company Limited.",
@@ -367,8 +355,10 @@
       "slug": "declaration-of-dividend-for-fy-208283-api-2026-11-05",
       "url": "https://www.sharesansar.com/eventdetail/declaration-of-dividend-for-fy-208283-api-2026-11-05",
       "publishedDate": "2026-11-05",
-      "bodyText": null,
-      "attachedFileUrls": []
+      "bodyText": "Declaration of Dividend for FY 2082/83 [API] Dividend Declaration of API Fiscal Year: 2082-2083 Cash Dividend: 0.2632% Bonus Shares: 5% https://www.nepalstock.com/api/nots/security/fetchFiles?fileLocation=api_user/2026-11-04/Dividend%20Declaration%2082-83_1793789829175.pdf",
+      "attachedFileUrls": [
+        "https://www.nepalstock.com/api/nots/security/fetchFiles?fileLocation=api_user/2026-11-04/Dividend%20Declaration%2082-83_1793789829175.pdf"
+      ]
     },
     {
       "id": "0b587b15d7",
@@ -617,6 +607,16 @@
       "slug": "21st-agm-book-close-postponed-for-fy-208081-api-2024-10-02",
       "url": "https://www.sharesansar.com/eventdetail/21st-agm-book-close-postponed-for-fy-208081-api-2024-10-02",
       "publishedDate": "2024-10-02",
+      "bodyText": null,
+      "attachedFileUrls": []
+    },
+    {
+      "id": "e55d23085d",
+      "category": "event",
+      "title": "Company's Statement Regarding Dividend Declaration for F.Y. 2080-81 [API]",
+      "slug": "companys-statement-regarding-dividend-declaration-for-fy-2080-81-api-2024-09-27",
+      "url": "https://www.sharesansar.com/eventdetail/companys-statement-regarding-dividend-declaration-for-fy-2080-81-api-2024-09-27",
+      "publishedDate": "2024-09-27",
       "bodyText": null,
       "attachedFileUrls": []
     }
@@ -929,6 +929,9 @@
       "bonusSharePct": 5,
       "cashDividendPct": 0.2632,
       "totalDividendPct": 5.2632,
+      "bonusPct": 5,
+      "cashPct": 0.2632,
+      "totalPct": 5.2632,
       "announcementDate": "2026-11-05",
       "distributionDate": null,
       "bookCloseDate": "2026-11-24",
@@ -939,6 +942,9 @@
       "bonusSharePct": 5,
       "cashDividendPct": 0.2632,
       "totalDividendPct": 5.2632,
+      "bonusPct": 5,
+      "cashPct": 0.2632,
+      "totalPct": 5.2632,
       "announcementDate": "2025-12-23",
       "distributionDate": null,
       "bookCloseDate": "2026-01-02",
@@ -949,6 +955,9 @@
       "bonusSharePct": 5,
       "cashDividendPct": 0.2632,
       "totalDividendPct": 5.2632,
+      "bonusPct": 5,
+      "cashPct": 0.2632,
+      "totalPct": 5.2632,
       "announcementDate": "2024-10-16",
       "distributionDate": null,
       "bookCloseDate": "2024-10-18",
@@ -959,6 +968,9 @@
       "bonusSharePct": 7.5,
       "cashDividendPct": 0.3947,
       "totalDividendPct": 7.8947,
+      "bonusPct": 7.5,
+      "cashPct": 0.3947,
+      "totalPct": 7.8947,
       "announcementDate": "2023-01-06",
       "distributionDate": null,
       "bookCloseDate": "2023-02-16",
@@ -969,6 +981,9 @@
       "bonusSharePct": 10.5,
       "cashDividendPct": 0.55,
       "totalDividendPct": 11.05,
+      "bonusPct": 10.5,
+      "cashPct": 0.55,
+      "totalPct": 11.05,
       "announcementDate": "2021-08-17",
       "distributionDate": null,
       "bookCloseDate": "2021-09-03",
@@ -979,6 +994,9 @@
       "bonusSharePct": 9,
       "cashDividendPct": 0,
       "totalDividendPct": 9,
+      "bonusPct": 9,
+      "cashPct": 0,
+      "totalPct": 9,
       "announcementDate": "2020-11-01",
       "distributionDate": null,
       "bookCloseDate": "2020-11-16",
@@ -989,6 +1007,9 @@
       "bonusSharePct": 5,
       "cashDividendPct": 0,
       "totalDividendPct": 5,
+      "bonusPct": 5,
+      "cashPct": 0,
+      "totalPct": 5,
       "announcementDate": "2020-02-28",
       "distributionDate": null,
       "bookCloseDate": "2020-03-14",
@@ -999,6 +1020,9 @@
       "bonusSharePct": 5,
       "cashDividendPct": 0,
       "totalDividendPct": 5,
+      "bonusPct": 5,
+      "cashPct": 0,
+      "totalPct": 5,
       "announcementDate": "2018-12-18",
       "distributionDate": null,
       "bookCloseDate": "2018-12-30",
@@ -1009,6 +1033,9 @@
       "bonusSharePct": 8,
       "cashDividendPct": null,
       "totalDividendPct": 8,
+      "bonusPct": 8,
+      "cashPct": null,
+      "totalPct": 8,
       "announcementDate": null,
       "distributionDate": null,
       "bookCloseDate": "2018-01-05",
@@ -1019,6 +1046,9 @@
       "bonusSharePct": 5,
       "cashDividendPct": null,
       "totalDividendPct": 5,
+      "bonusPct": 5,
+      "cashPct": null,
+      "totalPct": 5,
       "announcementDate": null,
       "distributionDate": null,
       "bookCloseDate": "2016-08-17",
@@ -1027,6 +1057,7 @@
   ],
   "agms": [
     {
+      "agm": "23rd AGM",
       "agmLabel": "23rd AGM",
       "venueTime": "Karki Banquet, Babarmahal, Kathmandu (11:00 AM)",
       "bookCloseDate": "2026-11-24",
@@ -1034,6 +1065,7 @@
       "agenda": "Financial Highlight of 2082/83, Appointment of Auditor, 0.2632% Cash Dividend, 5% Bonus Share, Increment on Capital Structure, Cancellation for the Issuance of 1:0.3 Ratio Right Share, Authority to the Board of Directors, Approval on loan received from Bank and Financial Institutions, Amendment on Articles of association"
     },
     {
+      "agm": "22nd AGM",
       "agmLabel": "22nd AGM",
       "venueTime": "Karki Banquet, Babarmahal, Kathmandu (11:00 AM)",
       "bookCloseDate": "2026-01-02",
@@ -1041,6 +1073,7 @@
       "agenda": "Financial Highlight of 2081/82, Appointment of Auditor, 0.2632% Cash Dividend, 5% Bonus Share, Issuance of 1:0.3 Ratio Right Share, Utilization of Received Right Share Payment to the construction of Marsyangdi Besi Hydropower Project, Increment on Capital Structure, Addendum of Investment on Owner's Equity of Api Holdings Company Limited, Amendment on Memorandum and Articles of association"
     },
     {
+      "agm": "21st AGM",
       "agmLabel": "21st AGM",
       "venueTime": "Hotel Crystal Pashupati, Gaushala, Kathmandu (11:00 AM)",
       "bookCloseDate": "2024-10-18",
@@ -1048,6 +1081,7 @@
       "agenda": "Financial Highlight of 2080/81, Appointment of Auditor, Elelction of Directors, 0.2632% Cash Dividend, 5% Bonus Share, Approval of LoanInvesting in Api Infra Limited Company, a wholly-owned subsidiary, funding Latinath Power Company Limited for a (9.7MW), Investing in Darchula Power Company Limited and Constructiom of Chameliya Hydropower Project (28.3MW) and seeking approval for an investment in Shree Suryakunda Hydro Electric Limited Company for the Upper Tadi Khola hydroelectric project (11 MW), Amendment on Memorandum and Articles of association"
     },
     {
+      "agm": "20th AGM",
       "agmLabel": "20th AGM",
       "venueTime": "Baneshwor Banquet, Thapagaun, Kathmandu (11:00 AM)",
       "bookCloseDate": "2024-01-03",
@@ -1055,6 +1089,7 @@
       "agenda": "Financial Highlight of 2079/80, Appointment of Auditor, Identify New Projects, Development, Promotion, Investment on ongoing construction of Hydro Power Projects"
     },
     {
+      "agm": "19th",
       "agmLabel": "19th",
       "venueTime": "Baneshwor Banquet, Thapagaun, Kathmandu (11:00 AM)",
       "bookCloseDate": "2023-02-16",
@@ -1062,6 +1097,7 @@
       "agenda": "Financial Highlights of 2078/79, Appointment of Auditor, 7.5% Bonus Shares, 1:0.40 rights offering"
     },
     {
+      "agm": "18th AGM",
       "agmLabel": "18th AGM",
       "venueTime": "Central Office, Thapathali, Kathmandu(11:00 AM)",
       "bookCloseDate": "2021-09-03",
@@ -1069,6 +1105,7 @@
       "agenda": "Financial Highlights of 2077/78, Appointment of Auditor, 10.5% Bonus Shares, 0.55% Cash dividend, 1:0.3936 rights offering."
     },
     {
+      "agm": "16th",
       "agmLabel": "16th",
       "venueTime": "Trade Tower Business Center, Thapathali, Kathmandu (11:00 AM)",
       "bookCloseDate": "2020-03-14",
@@ -1076,6 +1113,7 @@
       "agenda": "Financial Highlight 2075/76, Appointment of Auditor, 5% Bonus Share, 0.26% Cash Dividend, Increment of Capital"
     },
     {
+      "agm": "17th",
       "agmLabel": "17th",
       "venueTime": "Trade Tower Business Center, Thapathali, Kathmandu (11:00 AM)",
       "bookCloseDate": "2020-11-16",
@@ -1083,6 +1121,7 @@
       "agenda": "Financial Highlight 2076/77, Appointment of Auditor, 9% Bonus Share, Election of Director, 0.47% Cash Dividend, Increment of Capital"
     },
     {
+      "agm": "15th",
       "agmLabel": "15th",
       "venueTime": "Karki Banquet, Babarmahal (10:00 AM)",
       "bookCloseDate": "2018-12-30",
@@ -1090,6 +1129,7 @@
       "agenda": "Financial Highlight 2074/75, Appointment of Auditor, 5% Bonus Share"
     },
     {
+      "agm": "14th",
       "agmLabel": "14th",
       "venueTime": "Karki Banquet, Babarmahal, Kathmandu (1:00 PM)",
       "bookCloseDate": "2018-01-05",
@@ -1097,6 +1137,7 @@
       "agenda": "Financial Highlight 2073/74, Appointment of Auditor, 8% Bonus Share , 1:2 right share"
     },
     {
+      "agm": "special",
       "agmLabel": "special",
       "venueTime": "Trade Tower Business Center, Thapathali, Kathmandu (1:00 PM)",
       "bookCloseDate": "2017-03-28",
@@ -1104,6 +1145,7 @@
       "agenda": "1:2 right share, Increment of Capital"
     },
     {
+      "agm": "13th",
       "agmLabel": "13th",
       "venueTime": "Trade Tower Business Center, Thapathali, Kathmandu (11:00 AM)",
       "bookCloseDate": "2016-08-17",
@@ -1111,6 +1153,7 @@
       "agenda": "Financial Highlight 2072/73, Appointment of Auditor, 5% Bonus share to its shareholders"
     },
     {
+      "agm": "Special",
       "agmLabel": "Special",
       "venueTime": "2nd Floor, Trade Tower Nepal, Thapathali, Kathmandu (9:00 AM)",
       "bookCloseDate": "2016-03-25",
@@ -1118,6 +1161,7 @@
       "agenda": "1:2 ratio Right Share Issue"
     },
     {
+      "agm": "12th",
       "agmLabel": "12th",
       "venueTime": "Trade Tower Business Center, Thapathali, Kathmandu (11:00 AM)",
       "bookCloseDate": "2015-12-24",
@@ -1128,114 +1172,112 @@
   "rightShares": [
     {
       "ratio": "1: 0.40",
+      "ratioValue": "1: 0.40",
+      "ratioPct": 40,
       "totalUnits": 16533137,
       "issuePrice": 100,
       "openingDate": "2023-08-16",
       "closingDate": "2023-09-05",
       "finalDate": "2023-07-07",
-      "listingDate": "2023-11-10"
+      "bookCloseDate": "2023-07-07",
+      "listingDate": "2023-11-10",
+      "issueManager": "Muktinath Capital Limited",
+      "announcementUrl": null
     },
     {
       "ratio": "1: 0.3936",
+      "ratioValue": "1: 0.3936",
+      "ratioPct": 39.36,
       "totalUnits": 10860000,
       "issuePrice": 100,
       "openingDate": "2022-04-08",
       "closingDate": "2022-04-28",
       "finalDate": "2022-03-28",
-      "listingDate": "2022-07-13"
+      "bookCloseDate": "2022-03-28",
+      "listingDate": "2022-07-13",
+      "issueManager": "Muktinath Capital Ltd.",
+      "announcementUrl": null
     },
     {
       "ratio": "1:0.2938",
+      "ratioValue": "1:0.2938",
+      "ratioPct": 29.38,
       "totalUnits": 5670000,
       "issuePrice": 100,
       "openingDate": "2021-06-03",
       "closingDate": "2021-06-27",
       "finalDate": "2021-05-12",
-      "listingDate": "2021-08-26"
+      "bookCloseDate": "2021-05-12",
+      "listingDate": "2021-08-26",
+      "issueManager": "Muktinath Capital Ltd.",
+      "announcementUrl": null
     },
     {
       "ratio": "1:0.47619047619",
+      "ratioValue": "1:0.47619047619",
+      "ratioPct": 47.62,
       "totalUnits": 5670000,
       "issuePrice": 100,
       "openingDate": "2020-10-30",
       "closingDate": "2020-11-19",
       "finalDate": "2020-03-14",
-      "listingDate": "2021-02-21"
+      "bookCloseDate": "2020-03-14",
+      "listingDate": "2021-02-21",
+      "issueManager": "Siddhartha Capital Limited",
+      "announcementUrl": null
     }
   ],
   "auctions": [
     {
       "shareType": null,
       "totalAuction": 1194934,
+      "totalAuctionUnits": 1194934,
       "totalAllotted": 1194934,
       "openingDate": "2023-10-04",
       "closingDate": "2023-10-11",
       "bidOpeningDate": "2023-10-17",
       "cutOffPrice": "151.10",
-      "issueManager": "Muktinath Capital Limited"
+      "issueManager": "Muktinath Capital Limited",
+      "announcementUrl": null
     },
     {
       "shareType": null,
       "totalAuction": 449328,
+      "totalAuctionUnits": 449328,
       "totalAllotted": 449328,
       "openingDate": "2022-06-01",
       "closingDate": "2022-06-09",
       "bidOpeningDate": "2022-06-15",
       "cutOffPrice": "240.00",
-      "issueManager": "Muktinath Capital Limited"
+      "issueManager": "Muktinath Capital Limited",
+      "announcementUrl": null
     },
     {
       "shareType": null,
       "totalAuction": 215599,
+      "totalAuctionUnits": 215599,
       "totalAllotted": 215599,
       "openingDate": "2021-07-28",
       "closingDate": "2021-08-04",
       "bidOpeningDate": "2021-08-08",
       "cutOffPrice": "481.00",
-      "issueManager": "Muktinatrh Capital Limited"
+      "issueManager": "Muktinatrh Capital Limited",
+      "announcementUrl": null
     },
     {
       "shareType": null,
       "totalAuction": 1346218,
+      "totalAuctionUnits": 1346218,
       "totalAllotted": 1346218,
       "openingDate": "2020-12-21",
       "closingDate": "2020-12-28",
       "bidOpeningDate": "2021-01-03",
       "cutOffPrice": "202.00",
-      "issueManager": "Siddhartha Capital Limited"
+      "issueManager": "Siddhartha Capital Limited",
+      "announcementUrl": null
     }
   ],
   "recentPriceHistory": [
-    {
-      "date": "2026-12-09",
-      "open": 329,
-      "high": 329,
-      "low": 312.5,
-      "close": 313.6,
-      "changePct": -0.19,
-      "volume": 134810,
-      "turnover": 42363928.4
-    },
-    {
-      "date": "2026-12-08",
-      "open": 315.9,
-      "high": 318,
-      "low": 314.1,
-      "close": 314.2,
-      "changePct": -0.41,
-      "volume": 111393,
-      "turnover": 35113961.9
-    },
-    {
-      "date": "2026-12-07",
-      "open": 317,
-      "high": 318.5,
-      "low": 315,
-      "close": 315.5,
-      "changePct": -0.72,
-      "volume": 111821,
-      "turnover": 35342680.5
-    },
     {
       "date": "2026-12-04",
       "open": 318.2,
@@ -1455,6 +1497,36 @@
       "changePct": -0.51,
       "volume": 427889,
       "turnover": 149230564.2
+    },
+    {
+      "date": "2026-10-28",
+      "open": 345,
+      "high": 352,
+      "low": 344,
+      "close": 349.8,
+      "changePct": 1.39,
+      "volume": 550398,
+      "turnover": 191708451.1
+    },
+    {
+      "date": "2026-10-27",
+      "open": 364.3,
+      "high": 364.3,
+      "low": 344.1,
+      "close": 345,
+      "changePct": -0.58,
+      "volume": 431797,
+      "turnover": 149430609.9
+    },
+    {
+      "date": "2026-10-26",
+      "open": 345,
+      "high": 347.8,
+      "low": 343,
+      "close": 347,
+      "changePct": 0.58,
+      "volume": 373198,
+      "turnover": 129220370.5
     }
   ]
 }

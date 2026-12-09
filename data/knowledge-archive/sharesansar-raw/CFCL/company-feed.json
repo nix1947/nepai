@@ -4,7 +4,7 @@
   "companyName": "Central Finance Limited",
   "sector": "Finance",
   "sourceUrl": "https://www.sharesansar.com/company/cfcl",
-  "lastScrapedAt": "2026-12-09T09:55:22.292Z",
+  "lastScrapedAt": "2026-12-05T01:16:32.762Z",
   "counts": {
     "news": 30,
     "events": 30,
@@ -931,6 +931,9 @@
       "bonusSharePct": 0,
       "cashDividendPct": 5,
       "totalDividendPct": 5,
+      "bonusPct": 0,
+      "cashPct": 5,
+      "totalPct": 5,
       "announcementDate": "2022-12-21",
       "distributionDate": null,
       "bookCloseDate": "2023-01-01",
@@ -941,6 +944,9 @@
       "bonusSharePct": 7.7,
       "cashDividendPct": 3.3,
       "totalDividendPct": 11,
+      "bonusPct": 7.7,
+      "cashPct": 3.3,
+      "totalPct": 11,
       "announcementDate": "2021-12-16",
       "distributionDate": null,
       "bookCloseDate": "2022-01-02",
@@ -951,6 +957,9 @@
       "bonusSharePct": 7,
       "cashDividendPct": 3,
       "totalDividendPct": 10,
+      "bonusPct": 7,
+      "cashPct": 3,
+      "totalPct": 10,
       "announcementDate": "2020-12-28",
       "distributionDate": null,
       "bookCloseDate": "2021-01-25",
@@ -961,6 +970,9 @@
       "bonusSharePct": 0,
       "cashDividendPct": 7,
       "totalDividendPct": 7,
+      "bonusPct": 0,
+      "cashPct": 7,
+      "totalPct": 7,
       "announcementDate": "2020-03-04",
       "distributionDate": "2020-03-04",
       "bookCloseDate": "2020-02-11",
@@ -971,6 +983,9 @@
       "bonusSharePct": 0,
       "cashDividendPct": 7,
       "totalDividendPct": 7,
+      "bonusPct": 0,
+      "cashPct": 7,
+      "totalPct": 7,
       "announcementDate": "2019-02-25",
       "distributionDate": null,
       "bookCloseDate": "2019-03-07",
@@ -981,6 +996,9 @@
       "bonusSharePct": 8.77,
       "cashDividendPct": 0,
       "totalDividendPct": 8.77,
+      "bonusPct": 8.77,
+      "cashPct": 0,
+      "totalPct": 8.77,
       "announcementDate": "2018-10-14",
       "distributionDate": null,
       "bookCloseDate": "2018-10-31",
@@ -991,6 +1009,9 @@
       "bonusSharePct": 22.5,
       "cashDividendPct": 1.74,
       "totalDividendPct": 24.24,
+      "bonusPct": 22.5,
+      "cashPct": 1.74,
+      "totalPct": 24.24,
       "announcementDate": null,
       "distributionDate": null,
       "bookCloseDate": "2016-04-11",
@@ -1001,6 +1022,9 @@
       "bonusSharePct": 33,
       "cashDividendPct": 1.74,
       "totalDividendPct": 34.74,
+      "bonusPct": 33,
+      "cashPct": 1.74,
+      "totalPct": 34.74,
       "announcementDate": null,
       "distributionDate": null,
       "bookCloseDate": "2016-01-03",
@@ -1011,6 +1035,9 @@
       "bonusSharePct": 10,
       "cashDividendPct": null,
       "totalDividendPct": 10,
+      "bonusPct": 10,
+      "cashPct": null,
+      "totalPct": 10,
       "announcementDate": null,
       "distributionDate": null,
       "bookCloseDate": "2014-07-03",
@@ -1019,6 +1046,7 @@
   ],
   "agms": [
     {
+      "agm": "29th AGM",
       "agmLabel": "29th AGM",
       "venueTime": "Company's Central Office, Kaandevsthan, Kupondole, Lalitpur (10:30 AM)",
       "bookCloseDate": "2026-01-01",
@@ -1026,6 +1054,7 @@
       "agenda": "Financial Highlights of 2081/82, Appointment of Auditor, Merger/Acquisition related agendas, Endorsing the Due Diligence Audit (DDA), Appointment of Valuators"
     },
     {
+      "agm": "28th AGM",
       "agmLabel": "28th AGM",
       "venueTime": "Company's Head Office, Kaandevsthan, Kupondole, Lalitpur (10:00 AM)",
       "bookCloseDate": "2025-05-05",
@@ -1033,6 +1062,7 @@
       "agenda": "Financial Highlights of 2080/81, Appointment of Auditor"
     },
     {
+      "agm": "27th AGM",
       "agmLabel": "27th AGM",
       "venueTime": "Company's Head Office, Kaandevsthan, Kupondole, Lalitpur (10:00 AM)",
       "bookCloseDate": "2024-03-22",
@@ -1040,6 +1070,7 @@
       "agenda": "Financial Highlights of 2079/80, Appointment of Auditor, Amendment on Memorandum of association"
     },
     {
+      "agm": "26th AGM",
       "agmLabel": "26th AGM",
       "venueTime": "Company's head office, Kupondole (10:00 AM)",
       "bookCloseDate": "2023-01-01",
@@ -1047,6 +1078,7 @@
       "agenda": "Financial Highlights of 2078/79, 5% cash dividend, Appointment of Auditor, Election of Director"
     },
     {
+      "agm": "25th AGM",
       "agmLabel": "25th AGM",
       "venueTime": "Head Office of Central Finance, Kupondole, Lalitpur (11:00 AM)",
       "bookCloseDate": "2022-01-02",
@@ -1054,6 +1086,7 @@
       "agenda": "Financial Highlights of 2077/78, Appointment of Auditor, 3.3% Cash Dividend, 7.7% Bonus shares."
     },
     {
+      "agm": "24th",
       "agmLabel": "24th",
       "venueTime": "Central Finance Limited(New Corporate Building), Kupondole, Lalitpur (11:00 AM)",
       "bookCloseDate": "2021-01-25",
@@ -1061,6 +1094,7 @@
       "agenda": "Financial Highlights of 2076/77, Appointment of Auditor, 3% Cash Dividend, 7% Bonus Share."
     },
     {
+      "agm": "23rd",
       "agmLabel": "23rd",
       "venueTime": "Staff College, Jawalakhel, Lalitpur (11:00 AM)",
       "bookCloseDate": "2020-02-11",
@@ -1068,6 +1102,7 @@
       "agenda": "Financial Highlight 2075/76, Appointment of Auditor, 7% Cash Dividend"
     },
     {
+      "agm": "22nd",
       "agmLabel": "22nd",
       "venueTime": "Staff College, Jawalakhel, Lalitpur (11:00 AM)",
       "bookCloseDate": "2019-03-07",
@@ -1075,6 +1110,7 @@
       "agenda": "Financial Highlight 2074/75, Appointment of Auditor, 7% Cash Dividend"
     },
     {
+      "agm": "21st",
       "agmLabel": "21st",
       "venueTime": "Staff College, Jawalakhel, Lalitpur (11:00 AM)",
       "bookCloseDate": "2018-10-31",
@@ -1082,6 +1118,7 @@
       "agenda": "Financial Highlight 2073/74, Appointment of Auditor, Election of BOD, 8.77% Bonus Share, Merger"
     },
     {
+      "agm": "Special",
       "agmLabel": "Special",
       "venueTime": "Staff College, Jawalakhel, Lalitpur (1:00 PM)",
       "bookCloseDate": "2017-07-17",
@@ -1089,6 +1126,7 @@
       "agenda": "50% Right share Issue, Increment of Capital"
     },
     {
+      "agm": "Special",
       "agmLabel": "Special",
       "venueTime": "Staff College, Jawalakhel, Lalitpur (1:00 PM)",
       "bookCloseDate": "2017-05-28",
@@ -1096,6 +1134,7 @@
       "agenda": "50% Right share Issue, Increment of Capital"
     },
     {
+      "agm": "20th",
       "agmLabel": "20th",
       "venueTime": "Local Development Training Academy, Jawalakhel, Lalitpur (11:00 AM)",
       "bookCloseDate": "2016-04-11",
@@ -1103,6 +1142,7 @@
       "agenda": "Financial Highlight 2072/73, Appointment of Auditor, Merger with Bhaktapur Finance Ltd, 22.5% Bonus Share and 1.74% Cash Dividend"
     },
     {
+      "agm": "Special",
       "agmLabel": "Special",
       "venueTime": "Staff College, Jawalakhel, Lalitpur (10:00 AM)",
       "bookCloseDate": "2016-04-01",
@@ -1110,6 +1150,7 @@
       "agenda": "Merger"
     },
     {
+      "agm": "19th",
       "agmLabel": "19th",
       "venueTime": "Staff College, Jawalakhel, Lalitpur (11:00 AM)",
       "bookCloseDate": "2016-01-03",
@@ -1117,6 +1158,7 @@
       "agenda": "Financial Highlight 2071/72, Appointment of Auditor, 1.74% Cash Dividend and 33% Bonus Share to its Shareholders, Increment of Capital"
     },
     {
+      "agm": "18th",
       "agmLabel": "18th",
       "venueTime": "Staff College, Jawalakhel, Lalitpur (11:00 AM)",
       "bookCloseDate": "2015-06-26",
@@ -1124,6 +1166,7 @@
       "agenda": "Financial Highlight 2070/71, Appointment of Auditor"
     },
     {
+      "agm": "17th",
       "agmLabel": "17th",
       "venueTime": "Staff College, Jawalakhel, Lalitpur (11:00 AM)",
       "bookCloseDate": "2014-07-03",
@@ -1131,6 +1174,7 @@
       "agenda": "Financial Highlight 2069/70, Appointment of Auditor, 10% Bonus Share, 10% Right share issue"
     },
     {
+      "agm": "16th",
       "agmLabel": "16th",
       "venueTime": "Staff College, Jawalakhel, Lalitpur (11:00 AM)",
       "bookCloseDate": "2013-07-09",
@@ -1138,6 +1182,7 @@
       "agenda": "Financial Highlight 2068/69, Appointment of Auditor, Election of BOD"
     },
     {
+      "agm": "15th",
       "agmLabel": "15th",
       "venueTime": "Lalitpur Party Palace, Lalitpur Bishal Bazar, Lalitpur (11:00 AM)",
       "bookCloseDate": "2012-03-30",
@@ -1148,87 +1193,70 @@
   "rightShares": [
     {
       "ratio": "2:1",
+      "ratioValue": "2:1",
+      "ratioPct": 50,
       "totalUnits": 2603314,
       "issuePrice": 100,
       "openingDate": "2018-01-06",
       "closingDate": "2018-02-24",
       "finalDate": "2017-12-19",
-      "listingDate": "2018-06-21"
+      "bookCloseDate": "2017-12-19",
+      "listingDate": "2018-06-21",
+      "issueManager": "NIBL Capital Market Limited",
+      "announcementUrl": null
     }
   ],
   "auctions": [
     {
       "shareType": "Promoter",
       "totalAuction": 456308.73,
+      "totalAuctionUnits": 456308.73,
       "totalAllotted": 216500,
       "openingDate": "2018-09-20",
       "closingDate": "2018-09-28",
       "bidOpeningDate": "2018-10-01",
       "cutOffPrice": "100.00",
-      "issueManager": "NIBL Ace Capital Limited"
+      "issueManager": "NIBL Ace Capital Limited",
+      "announcementUrl": null
     },
     {
       "shareType": "Promoter",
       "totalAuction": 981708.73,
+      "totalAuctionUnits": 981708.73,
       "totalAllotted": null,
       "openingDate": "2018-05-28",
       "closingDate": "2018-06-04",
       "bidOpeningDate": "2018-06-07",
       "cutOffPrice": "100.00",
-      "issueManager": "NIBL Ace Capital Limited"
+      "issueManager": "NIBL Ace Capital Limited",
+      "announcementUrl": null
     },
     {
       "shareType": "Promoter",
       "totalAuction": 981708.73,
+      "totalAuctionUnits": 981708.73,
       "totalAllotted": null,
       "openingDate": "2018-05-02",
       "closingDate": "2018-05-09",
       "bidOpeningDate": "2018-05-16",
       "cutOffPrice": null,
-      "issueManager": "NIBL Ace Capital Limited"
+      "issueManager": "NIBL Ace Capital Limited",
+      "announcementUrl": null
     },
     {
       "shareType": null,
       "totalAuction": 104230.35,
+      "totalAuctionUnits": 104230.35,
       "totalAllotted": null,
       "openingDate": "2018-05-02",
       "closingDate": "2018-05-09",
       "bidOpeningDate": "2018-05-16",
       "cutOffPrice": "111.01",
-      "issueManager": "NIBL Ace Capital Limited"
+      "issueManager": "NIBL Ace Capital Limited",
+      "announcementUrl": null
     }
   ],
   "recentPriceHistory": [
-    {
-      "date": "2026-12-09",
-      "open": 574,
-      "high": 587,
-      "low": 574,
-      "close": 583.9,
-      "changePct": 1.2,
-      "volume": 126213,
-      "turnover": 73678057.1
-    },
-    {
-      "date": "2026-12-08",
-      "open": 572,
-      "high": 577,
-      "low": 572,
-      "close": 577,
-      "changePct": 1.05,
-      "volume": 80759,
-      "turnover": 46473941.7
-    },
-    {
-      "date": "2026-12-07",
-      "open": 569,
-      "high": 572,
-      "low": 567.9,
-      "close": 571,
-      "changePct": 0.19,
-      "volume": 80678,
-      "turnover": 46055072.1
-    },
     {
       "date": "2026-12-04",
       "open": 555.1,
@@ -1448,6 +1476,36 @@
       "changePct": 2.45,
       "volume": 158736,
       "turnover": 92423965.7
+    },
+    {
+      "date": "2026-10-28",
+      "open": 570,
+      "high": 578.8,
+      "low": 570,
+      "close": 571.2,
+      "changePct": -0.83,
+      "volume": 59330,
+      "turnover": 34004316.1
+    },
+    {
+      "date": "2026-10-27",
+      "open": 570,
+      "high": 577,
+      "low": 540,
+      "close": 576,
+      "changePct": 2.24,
+      "volume": 140871,
+      "turnover": 79870461.4
+    },
+    {
+      "date": "2026-10-26",
+      "open": 555,
+      "high": 564.3,
+      "low": 553.4,
+      "close": 563.4,
+      "changePct": -0.11,
+      "volume": 22897,
+      "turnover": 12766012.4
     }
   ]
 }

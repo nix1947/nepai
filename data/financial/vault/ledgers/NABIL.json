@@ -3,7 +3,7 @@
   "companyName": "Nabil Bank Limited",
   "sector": "Commercial Banks",
   "sectorGroup": "Banking",
-  "updatedAt": "2026-12-09T08:30:44.378Z",
+  "updatedAt": "2026-12-09T10:17:02.414Z",
   "records": [
     {
       "id": "NABIL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-01T07:34:22.607Z",
+      "collectionDate": "2026-12-04T04:34:22.054Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/nabil",
       "validationStatus": "Verified",
@@ -295,7 +295,7 @@
           "provenance": "Unavailable"
         }
       },
-      "lineItemsCount": 84,
+      "lineItemsCount": 86,
       "rawLineItems": [
         {
           "tab": "BALANCE SHEET",
@@ -322,8 +322,8 @@
           "tab": "BALANCE SHEET",
           "section": "General",
           "particulars": "Derivative financial instruments",
-          "rawValue": "33,039,789.00",
-          "numericValue": 33039789000
+          "rawValue": "33,236,018.00",
+          "numericValue": 33236018000
         },
         {
           "tab": "BALANCE SHEET",
@@ -429,6 +429,13 @@
           "particulars": "Due to Nepal Rastra Bank",
           "rawValue": "0.00",
           "numericValue": 0
+        },
+        {
+          "tab": "BALANCE SHEET",
+          "section": "General",
+          "particulars": "Derivative financial instruments",
+          "rawValue": "33,039,789.00",
+          "numericValue": 33039789000
         },
         {
           "tab": "BALANCE SHEET",
@@ -735,6 +742,13 @@
           "tab": "PROFIT & LOSS ACCOUNT",
           "section": "General",
           "particulars": "Exchange gains/(losses) (arising from translating financial assets of foreign operation)",
+          "rawValue": "0.00",
+          "numericValue": 0
+        },
+        {
+          "tab": "PROFIT & LOSS ACCOUNT",
+          "section": "General",
+          "particulars": "Income tax relating to above items",
           "rawValue": "0.00",
           "numericValue": 0
         },

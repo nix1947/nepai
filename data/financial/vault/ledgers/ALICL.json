@@ -3,7 +3,7 @@
   "companyName": "Asian Life Insurance Company Limited",
   "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-12-09T08:30:44.252Z",
+  "updatedAt": "2026-12-09T10:17:02.233Z",
   "records": [
     {
       "id": "ALICL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:13.043Z",
+      "collectionDate": "2026-12-04T17:59:02.895Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/alicl",
       "validationStatus": "Verified",
@@ -34,12 +34,14 @@
           "source": "ShareSansar"
         },
         "netProfit": {
-          "value": null,
+          "value": 161345190,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "revenue": {
-          "value": 97.68,
+          "value": 2772237360,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -56,9 +58,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 5.82,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 9.99,
@@ -83,9 +87,9 @@
         "bvps": {
           "value": 123.03,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 6460610390,
@@ -253,7 +257,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 97.68,
+          "value": 2772237360,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",

@@ -3,7 +3,7 @@
   "companyName": "Khani Khola Hydropower Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-08T23:38:52.053Z",
+  "updatedAt": "2026-12-09T08:30:44.329Z",
   "records": [
     {
       "id": "KKHC:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-05T03:20:45.587Z",
+      "collectionDate": "2026-11-27T08:30:58.490Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/kkhc",
       "validationStatus": "Verified",
@@ -40,11 +40,9 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": 68522150,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "operatingProfit": {
           "value": null,
@@ -57,11 +55,9 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": 53.38,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 17.3,
@@ -83,25 +79,19 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 90.78,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netWorth": {
-          "value": 845569940,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Paid-up Capital + Reserves + Retained Earnings",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "totalAssets": {
-          "value": 1440105330,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "totalLiabilities": {
           "value": null,
@@ -109,11 +99,9 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": -85858660,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "retainedEarnings": {
           "value": null,
@@ -135,11 +123,9 @@
           "period": "Q1 FY 2083/84"
         },
         "totalDebt": {
-          "value": 594535380,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -161,11 +147,9 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": 0.7,
+          "value": null,
           "unit": "x",
-          "provenance": "Calculated",
-          "note": "Total Debt / Net Worth",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "operatingCashFlow": {
           "value": null,
@@ -197,11 +181,9 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": 9193250,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPe": {
           "value": 17.06,

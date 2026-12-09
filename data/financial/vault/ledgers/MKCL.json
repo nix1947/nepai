@@ -3,7 +3,7 @@
   "companyName": "Muktinath Krishi Company Limited",
   "sector": "Trading & Others",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-08T23:38:52.068Z",
+  "updatedAt": "2026-11-27T08:56:37.808Z",
   "records": [
     {
       "id": "MKCL:2083/84:Q1",
@@ -16,21 +16,22 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-05T04:24:42.124Z",
+      "collectionDate": "2026-11-27T08:31:31.375Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/mkcl",
-      "validationStatus": "Verified",
+      "validationStatus": "Incomplete",
       "validationNotes": [
+        "Only 1/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [],
+      "dataQualityFlags": [
+        "incomplete"
+      ],
       "metrics": {
         "eps": {
-          "value": 9.69,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netProfit": {
           "value": null,
@@ -38,11 +39,9 @@
           "provenance": "Unavailable"
         },
         "revenue": {
-          "value": 276874.22,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "operatingProfit": {
           "value": null,
@@ -77,11 +76,9 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 106.96,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netWorth": {
           "value": 808644730,
@@ -463,7 +460,7 @@
           "section": "General",
           "particulars": "Revenue from Operation",
           "rawValue": "276,874.22",
-          "numericValue": 276874.22
+          "numericValue": 276874220
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",

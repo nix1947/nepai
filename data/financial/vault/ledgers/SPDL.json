@@ -3,7 +3,7 @@
   "companyName": "Synergy Power Development Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-08T23:38:52.115Z",
+  "updatedAt": "2026-12-09T08:30:44.377Z",
   "records": [
     {
       "id": "SPDL:2083/84:Q1",
@@ -21,7 +21,6 @@
       "sourceUrl": "https://www.sharesansar.com/company/spdl",
       "validationStatus": "Verified",
       "validationNotes": [
-        "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
       "dataQualityFlags": [],
@@ -41,11 +40,9 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": 4898790,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "operatingProfit": {
           "value": null,
@@ -53,18 +50,14 @@
           "provenance": "Unavailable"
         },
         "ebit": {
-          "value": -18310720,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Profit + Interest Expense (EBIT proxy)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": -471.26,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 0,
@@ -81,46 +74,34 @@
           "source": "ShareSansar"
         },
         "roicPct": {
-          "value": -3.23,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 107.52,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netWorth": {
-          "value": 1430988530,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Paid-up Capital + Reserves + Retained Earnings",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "totalAssets": {
-          "value": 1701820450,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "totalLiabilities": {
-          "value": 291071350,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Long-Term Debt + Current Liabilities",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "reserves": {
-          "value": 100139780,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "retainedEarnings": {
           "value": null,
@@ -142,11 +123,9 @@
           "period": "Q1 FY 2083/84"
         },
         "totalDebt": {
-          "value": 270831920,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -168,11 +147,9 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": 0.19,
+          "value": null,
           "unit": "x",
-          "provenance": "Calculated",
-          "note": "Total Debt / Net Worth",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "operatingCashFlow": {
           "value": null,
@@ -204,11 +181,9 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": 4775340,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPe": {
           "value": 0,
@@ -781,11 +756,5 @@
       "lineItemsCount": 0
     }
   ],
-  "officialSources": [
-    {
-      "title": "SPDL Q1 FY 2083/84 ShareSansar Feed",
-      "uri": "https://www.sharesansar.com/company/spdl",
-      "category": "ShareSansar"
-    }
-  ]
+  "officialSources": []
 }

@@ -3,7 +3,7 @@
   "companyName": "Salt Trading Corporation Limited",
   "sector": "Trading & Others",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-08T23:38:52.107Z",
+  "updatedAt": "2026-12-09T08:30:44.371Z",
   "records": [
     {
       "id": "STC:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-12-08T23:38:48.247Z",
+      "collectionDate": "2026-12-01T10:30:14.966Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/stc",
       "validationStatus": "Verified",
@@ -27,11 +27,9 @@
       "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": 38.83,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netProfit": {
           "value": 136979840,
@@ -90,11 +88,9 @@
           "period": "Q4 FY 2082/83"
         },
         "bvps": {
-          "value": 507.67,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netWorth": {
           "value": 1791017230,

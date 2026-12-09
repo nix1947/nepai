@@ -1,47 +1,46 @@
 {
   "symbol": "SALICO",
   "companyName": "Sagarmatha Lumbini Insurance Company Limited",
-  "sector": "Non-Life Insurance",
+  "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-12-08T23:38:52.084Z",
+  "updatedAt": "2026-11-27T08:56:37.883Z",
   "records": [
     {
       "id": "SALICO:2083/84:Q1",
       "symbol": "SALICO",
       "companyName": "Sagarmatha Lumbini Insurance Company Limited",
-      "sector": "Non-Life Insurance",
+      "sector": "Life Insurance",
       "sectorGroup": "Insurance",
       "fiscalYear": "2083/84",
       "quarter": "Q1",
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-05T03:59:18.984Z",
+      "collectionDate": "2026-11-27T08:31:00.134Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/salico",
-      "validationStatus": "Verified",
+      "validationStatus": "Incomplete",
       "validationNotes": [
         "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
+        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [],
+      "dataQualityFlags": [
+        "incomplete"
+      ],
       "metrics": {
         "eps": {
-          "value": -8,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netProfit": {
-          "value": -209832380,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "revenue": {
-          "value": 569383430,
+          "value": 68.88,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -58,11 +57,9 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": -36.85,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 0,
@@ -85,11 +82,9 @@
           "note": "Industrial ROIC is inapplicable to BFIs/Insurers; ROE & ROA are used instead."
         },
         "bvps": {
-          "value": 225.22,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netWorth": {
           "value": 5906810420,
@@ -113,11 +108,9 @@
           "source": "ShareSansar"
         },
         "reserves": {
-          "value": 2550477450,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "retainedEarnings": {
           "value": 167009900,
@@ -205,11 +198,9 @@
           "source": "ShareSansar"
         },
         "reportedPe": {
-          "value": 0,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 1.75,
@@ -259,7 +250,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 569383430,
+          "value": 68.88,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",

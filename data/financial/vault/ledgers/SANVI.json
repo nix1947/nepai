@@ -3,7 +3,7 @@
   "companyName": "Sanvi Energy Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-08T23:38:52.085Z",
+  "updatedAt": "2026-11-27T08:56:37.884Z",
   "records": [
     {
       "id": "SANVI:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-05T04:01:37.737Z",
+      "collectionDate": "2026-11-27T08:31:12.404Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/sanvi",
       "validationStatus": "Verified",
@@ -40,11 +40,9 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": 124688720,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "operatingProfit": {
           "value": null,
@@ -57,11 +55,9 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": 40.8,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 20.71,
@@ -83,25 +79,19 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 111.64,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netWorth": {
-          "value": 982400570,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Paid-up Capital + Reserves + Retained Earnings",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "totalAssets": {
-          "value": 2511544080,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "totalLiabilities": {
           "value": null,
@@ -109,11 +99,9 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": 102400570,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "retainedEarnings": {
           "value": null,
@@ -135,11 +123,9 @@
           "period": "Q1 FY 2083/84"
         },
         "totalDebt": {
-          "value": 1529143510,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -161,11 +147,9 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": 1.56,
+          "value": null,
           "unit": "x",
-          "provenance": "Calculated",
-          "note": "Total Debt / Net Worth",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "operatingCashFlow": {
           "value": null,
@@ -197,18 +181,14 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": 32405110,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPe": {
-          "value": 21.06,
+          "value": null,
           "unit": "x",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPb": {
           "value": 4.36,

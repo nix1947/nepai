@@ -3,7 +3,7 @@
   "companyName": "Bhujung Hydropower Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-08T23:38:52.007Z",
+  "updatedAt": "2026-12-09T08:30:44.265Z",
   "records": [
     {
       "id": "BJHL:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-12-08T23:38:49.511Z",
+      "collectionDate": "2026-12-01T10:30:17.414Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/bjhl",
       "validationStatus": "Verified",
@@ -40,11 +40,9 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": 170084200,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "operatingProfit": {
           "value": null,
@@ -57,11 +55,9 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": -15.28,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q4 FY 2082/83"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 0,
@@ -83,25 +79,19 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 88.95,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netWorth": {
-          "value": 889494630,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Paid-up Capital + Reserves + Retained Earnings",
-          "period": "Q4 FY 2082/83"
+          "provenance": "Unavailable"
         },
         "totalAssets": {
-          "value": 1784715220,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "totalLiabilities": {
           "value": null,
@@ -109,11 +99,9 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": -110505370,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "retainedEarnings": {
           "value": null,
@@ -135,11 +123,9 @@
           "period": "Q4 FY 2082/83"
         },
         "totalDebt": {
-          "value": 895220580,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -161,11 +147,9 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": 1.01,
+          "value": null,
           "unit": "x",
-          "provenance": "Calculated",
-          "note": "Total Debt / Net Worth",
-          "period": "Q4 FY 2082/83"
+          "provenance": "Unavailable"
         },
         "operatingCashFlow": {
           "value": null,
@@ -197,11 +181,9 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": 85635070,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q4 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPe": {
           "value": 0,

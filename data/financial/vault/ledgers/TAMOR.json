@@ -3,7 +3,7 @@
   "companyName": "Sanima Middle Tamor Hydropower Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-08T23:38:52.107Z",
+  "updatedAt": "2026-12-09T09:55:47.660Z",
   "records": [
     {
       "id": "TAMOR:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-05T01:32:22.435Z",
+      "collectionDate": "2026-12-09T09:55:47.660Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/tamor",
       "validationStatus": "Verified",
@@ -40,11 +40,9 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": 744491300,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "operatingProfit": {
           "value": null,
@@ -57,11 +55,9 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": 57.71,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 37.84,
@@ -83,25 +79,19 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 136.28,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netWorth": {
-          "value": 4541546240,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Paid-up Capital + Reserves + Retained Earnings",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "totalAssets": {
-          "value": 13313064770,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "totalLiabilities": {
           "value": null,
@@ -109,11 +99,9 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": 1209049240,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "retainedEarnings": {
           "value": null,
@@ -135,11 +123,9 @@
           "period": "Q1 FY 2083/84"
         },
         "totalDebt": {
-          "value": 8771498530,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -161,11 +147,9 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": 1.93,
+          "value": null,
           "unit": "x",
-          "provenance": "Calculated",
-          "note": "Total Debt / Net Worth",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "operatingCashFlow": {
           "value": null,
@@ -197,11 +181,9 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": 126679770,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPe": {
           "value": 11.15,

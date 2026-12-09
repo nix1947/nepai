@@ -3,7 +3,7 @@
   "companyName": "Nepal Infrastructure Bank Limited",
   "sector": "Investment",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-08T23:38:52.073Z",
+  "updatedAt": "2026-11-27T08:56:37.844Z",
   "records": [
     {
       "id": "NIFRA:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-05T02:03:07.380Z",
+      "collectionDate": "2026-11-27T08:30:55.642Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/nifra",
       "validationStatus": "Verified",
@@ -240,11 +240,9 @@
           "source": "ShareSansar"
         },
         "loans": {
-          "value": 34174796000,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "nplPct": {
           "value": 0.04,

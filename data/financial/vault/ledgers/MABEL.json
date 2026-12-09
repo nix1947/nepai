@@ -3,7 +3,7 @@
   "companyName": "Mabilung Energy Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-08T23:38:52.058Z",
+  "updatedAt": "2026-12-09T08:30:44.335Z",
   "records": [
     {
       "id": "MABEL:2083/84:Q1",
@@ -40,11 +40,9 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": 43672170,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "operatingProfit": {
           "value": null,
@@ -57,11 +55,9 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": 32.82,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 14.19,
@@ -83,25 +79,19 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 104.72,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netWorth": {
-          "value": 404019530,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Paid-up Capital + Reserves + Retained Earnings",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "totalAssets": {
-          "value": 1186149570,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "totalLiabilities": {
           "value": null,
@@ -109,11 +99,9 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": 18195530,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "retainedEarnings": {
           "value": null,
@@ -135,11 +123,9 @@
           "period": "Q1 FY 2083/84"
         },
         "totalDebt": {
-          "value": 782130000,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -161,11 +147,9 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": 1.94,
+          "value": null,
           "unit": "x",
-          "provenance": "Calculated",
-          "note": "Total Debt / Net Worth",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "operatingCashFlow": {
           "value": null,
@@ -197,11 +181,9 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": 13026080,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "reportedPe": {
           "value": 33.65,

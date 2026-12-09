@@ -1,15 +1,15 @@
 {
   "symbol": "HEI",
   "companyName": "Himalayan Everest Insurance Limited",
-  "sector": "Non-Life Insurance",
+  "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-12-08T23:38:52.037Z",
+  "updatedAt": "2026-12-09T08:30:44.302Z",
   "records": [
     {
       "id": "HEI:2083/84:Q1",
       "symbol": "HEI",
       "companyName": "Himalayan Everest Insurance Limited",
-      "sector": "Non-Life Insurance",
+      "sector": "Life Insurance",
       "sectorGroup": "Insurance",
       "fiscalYear": "2083/84",
       "quarter": "Q1",
@@ -34,14 +34,12 @@
           "source": "ShareSansar"
         },
         "netProfit": {
-          "value": -401164180,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "revenue": {
-          "value": 276297210,
+          "value": 35.59,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -58,11 +56,9 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": -145.19,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 0,
@@ -87,9 +83,9 @@
         "bvps": {
           "value": 191.84,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Calculated",
+          "note": "Net Worth / Outstanding Shares",
+          "period": "Q1 FY 2083/84"
         },
         "netWorth": {
           "value": 4796386110,
@@ -113,11 +109,9 @@
           "source": "ShareSansar"
         },
         "reserves": {
-          "value": 2029161180,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "retainedEarnings": {
           "value": -92672150,
@@ -259,7 +253,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 276297210,
+          "value": 35.59,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",

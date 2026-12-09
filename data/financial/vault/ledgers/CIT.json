@@ -3,7 +3,7 @@
   "companyName": "Citizen Investment Trust",
   "sector": "Investment",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-08T23:38:52.013Z",
+  "updatedAt": "2026-12-09T08:30:44.272Z",
   "records": [
     {
       "id": "CIT:2083/84:Q1",
@@ -28,9 +28,9 @@
         "eps": {
           "value": 18.58,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Calculated",
+          "note": "Annualized (4x) Net Profit / Outstanding Shares",
+          "period": "Q1 FY 2083/84"
         },
         "netProfit": {
           "value": 3161160,
@@ -79,18 +79,14 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 5441.19,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "netWorth": {
-          "value": 3703163040,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Paid-up Capital + Reserves + Retained Earnings",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "totalAssets": {
           "value": null,
@@ -103,11 +99,9 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": 3635105060,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "retainedEarnings": {
           "value": null,

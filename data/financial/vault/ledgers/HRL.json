@@ -3,7 +3,7 @@
   "companyName": "Himalayan Reinsurance Limited",
   "sector": "Non-Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-12-08T23:38:52.042Z",
+  "updatedAt": "2026-12-09T09:55:10.523Z",
   "records": [
     {
       "id": "HRL:2082/83:Q3",
@@ -16,7 +16,7 @@
       "periodLabel": "Q3 FY 2082/83",
       "sortKey": 20823,
       "publicationDate": null,
-      "collectionDate": "2026-12-08T23:38:46.181Z",
+      "collectionDate": "2026-12-09T09:55:10.522Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/hrl",
       "validationStatus": "Verified",
@@ -27,21 +27,17 @@
       "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": -0.54,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q3 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netProfit": {
-          "value": -44352830,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q3 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "revenue": {
-          "value": 4039607690,
+          "value": 93.64,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q3 FY 2082/83",
@@ -58,11 +54,9 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": -1.1,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q3 FY 2082/83"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 0,
@@ -87,9 +81,9 @@
         "bvps": {
           "value": 150.18,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q3 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Calculated",
+          "note": "Net Worth / Outstanding Shares",
+          "period": "Q3 FY 2082/83"
         },
         "netWorth": {
           "value": 16321521890,
@@ -113,11 +107,9 @@
           "source": "ShareSansar"
         },
         "reserves": {
-          "value": 2019322230,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q3 FY 2082/83",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "retainedEarnings": {
           "value": 691613990,
@@ -259,7 +251,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 4039607690,
+          "value": 93.64,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q3 FY 2082/83",

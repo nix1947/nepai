@@ -3,7 +3,7 @@
   "companyName": "Himalayan Bank Limited",
   "sector": "Commercial Bank",
   "companyId": "13",
-  "scrapedAt": "2026-12-05T01:04:35.971Z",
+  "scrapedAt": "2026-11-27T08:30:58.065Z",
   "sourceUrl": "https://www.sharesansar.com/company/hbl",
   "periods": [
     "1st Quarter 2083/2084"
@@ -55,10 +55,10 @@
           "isSectionHeader": false,
           "particulars": "Derivative financial instruments",
           "values": [
-            "2,112.44"
+            "258,263.28"
           ],
           "numericValues": [
-            2112.44
+            258263.28
           ]
         },
         {
@@ -224,6 +224,17 @@
           ],
           "numericValues": [
             0
+          ]
+        },
+        {
+          "section": "General",
+          "isSectionHeader": false,
+          "particulars": "Derivative financial instruments",
+          "values": [
+            "2,112.44"
+          ],
+          "numericValues": [
+            2112.44
           ]
         },
         {
@@ -713,6 +724,17 @@
           "section": "General",
           "isSectionHeader": false,
           "particulars": "Exchange gains/(losses) (arising from translating financial assets of foreign operation)",
+          "values": [
+            "0.00"
+          ],
+          "numericValues": [
+            0
+          ]
+        },
+        {
+          "section": "General",
+          "isSectionHeader": false,
+          "particulars": "Income tax relating to above items",
           "values": [
             "0.00"
           ],

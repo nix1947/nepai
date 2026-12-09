@@ -3,7 +3,7 @@
   "companyName": "Hathway Investment Nepal Limited",
   "sector": "Investment",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-08T23:38:52.112Z",
+  "updatedAt": "2026-12-09T08:30:44.374Z",
   "records": [
     {
       "id": "HATHY:2083/84:Q1",
@@ -16,22 +16,23 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-05T01:47:43.237Z",
+      "collectionDate": "2026-11-27T08:13:18.252Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/hathy",
-      "validationStatus": "Verified",
+      "validationStatus": "Incomplete",
       "validationNotes": [
         "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
+        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [],
+      "dataQualityFlags": [
+        "incomplete"
+      ],
       "metrics": {
         "eps": {
-          "value": 5.64,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netProfit": {
           "value": null,
@@ -39,11 +40,9 @@
           "provenance": "Unavailable"
         },
         "revenue": {
-          "value": 10101.1,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "operatingProfit": {
           "value": null,
@@ -415,7 +414,7 @@
           "section": "General",
           "particulars": "Revenue from Operation",
           "rawValue": "10,101.10",
-          "numericValue": 10101.1
+          "numericValue": 10101100
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",
@@ -847,11 +846,5 @@
       "lineItemsCount": 0
     }
   ],
-  "officialSources": [
-    {
-      "title": "HATHY ShareSansar Financials",
-      "uri": "https://www.sharesansar.com/company/hathy",
-      "category": "NEPSE Portal"
-    }
-  ]
+  "officialSources": []
 }

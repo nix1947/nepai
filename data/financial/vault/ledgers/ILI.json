@@ -3,7 +3,7 @@
   "companyName": "IME Life Insurance Company Limited",
   "sector": "Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-12-08T23:38:52.046Z",
+  "updatedAt": "2026-12-09T08:30:44.319Z",
   "records": [
     {
       "id": "ILI:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-05T04:00:24.470Z",
+      "collectionDate": "2026-11-27T08:31:24.694Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/ili",
       "validationStatus": "Verified",
@@ -34,14 +34,12 @@
           "source": "ShareSansar"
         },
         "netProfit": {
-          "value": 141254590,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "revenue": {
-          "value": 2188581990,
+          "value": 97.98,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -58,11 +56,9 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": 6.45,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 8.12,
@@ -87,9 +83,9 @@
         "bvps": {
           "value": 139.18,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Calculated",
+          "note": "Net Worth / Outstanding Shares",
+          "period": "Q1 FY 2083/84"
         },
         "netWorth": {
           "value": 6958807490,
@@ -257,7 +253,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 2188581990,
+          "value": 97.98,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",

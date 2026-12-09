@@ -3,7 +3,7 @@
   "companyName": "NRN Infrastructure and Development Limited",
   "sector": "Investment",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-08T23:38:52.076Z",
+  "updatedAt": "2026-11-27T08:56:37.853Z",
   "records": [
     {
       "id": "NRN:2083/84:Q1",
@@ -16,22 +16,23 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-05T01:32:55.222Z",
+      "collectionDate": "2026-11-27T08:30:57.214Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/nrn",
-      "validationStatus": "Verified",
+      "validationStatus": "Incomplete",
       "validationNotes": [
         "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
+        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [],
+      "dataQualityFlags": [
+        "incomplete"
+      ],
       "metrics": {
         "eps": {
-          "value": -0.25,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netProfit": {
           "value": -4455190,
@@ -46,18 +47,14 @@
           "provenance": "Unavailable"
         },
         "operatingProfit": {
-          "value": -8372.85,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "ebit": {
-          "value": -8372.85,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
           "value": null,
@@ -79,18 +76,14 @@
           "period": "Q1 FY 2083/84"
         },
         "roicPct": {
-          "value": 0,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 179.64,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netWorth": {
           "value": 3230063020,
@@ -585,7 +578,7 @@
           "section": "Expenses",
           "particulars": "Profit from Operations",
           "rawValue": "-8,372.85",
-          "numericValue": -8372.85
+          "numericValue": -8372850
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",

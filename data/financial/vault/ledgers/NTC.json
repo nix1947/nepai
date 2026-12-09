@@ -3,7 +3,7 @@
   "companyName": "Nepal Doorsanchar Company Limited",
   "sector": "Trading & Others",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-08T23:38:52.077Z",
+  "updatedAt": "2026-11-27T08:56:37.854Z",
   "records": [
     {
       "id": "NTC:2083/84:Q1",
@@ -16,14 +16,17 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-05T01:18:30.027Z",
+      "collectionDate": "2026-11-27T08:30:56.546Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/ntc",
-      "validationStatus": "Verified",
+      "validationStatus": "Incomplete",
       "validationNotes": [
+        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [],
+      "dataQualityFlags": [
+        "incomplete"
+      ],
       "metrics": {
         "eps": {
           "value": 40.45,
@@ -77,11 +80,9 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 567.65,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netWorth": {
           "value": 102176811000,

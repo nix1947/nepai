@@ -3,7 +3,7 @@
   "companyName": "Jhapa Energy Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-08T23:38:52.048Z",
+  "updatedAt": "2026-12-09T08:30:44.324Z",
   "records": [
     {
       "id": "JHAPA:2083/84:Q1",
@@ -26,11 +26,9 @@
       "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": 5.86,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Unavailable"
         },
         "netProfit": {
           "value": null,
@@ -85,9 +83,9 @@
         "bvps": {
           "value": 103.41,
           "unit": "NPR",
-          "provenance": "Reported",
-          "period": "Q1 FY 2083/84",
-          "source": "ShareSansar"
+          "provenance": "Calculated",
+          "note": "Net Worth / Outstanding Shares",
+          "period": "Q1 FY 2083/84"
         },
         "netWorth": {
           "value": 393148520,

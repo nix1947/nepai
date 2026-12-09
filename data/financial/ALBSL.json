@@ -3,7 +3,7 @@
   "companyName": "Asha Laghubitta Bittiya Sanstha Limited",
   "sector": "Microfinance",
   "companyId": "670",
-  "scrapedAt": "2026-12-05T03:22:27.722Z",
+  "scrapedAt": "2026-11-27T08:31:04.609Z",
   "sourceUrl": "https://www.sharesansar.com/company/albsl",
   "periods": [
     "1st Quarter 2083/2084"
@@ -219,6 +219,17 @@
           "section": "General",
           "isSectionHeader": false,
           "particulars": "Due to Nepal Rastra Bank",
+          "values": [
+            "0.00"
+          ],
+          "numericValues": [
+            0
+          ]
+        },
+        {
+          "section": "General",
+          "isSectionHeader": false,
+          "particulars": "Derivative financial instruments",
           "values": [
             "0.00"
           ],
@@ -713,6 +724,17 @@
           "section": "General",
           "isSectionHeader": false,
           "particulars": "Exchange gains/(losses) (arising from translating financial assets of foreign operation)",
+          "values": [
+            "0.00"
+          ],
+          "numericValues": [
+            0
+          ]
+        },
+        {
+          "section": "General",
+          "isSectionHeader": false,
+          "particulars": "Income tax relating to above items",
           "values": [
             "0.00"
           ],

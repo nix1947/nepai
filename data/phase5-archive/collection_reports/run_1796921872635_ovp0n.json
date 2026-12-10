@@ -1,0 +1,46 @@
+{
+  "runId": "run_1796921872635_ovp0n",
+  "mode": "incremental",
+  "trigger": "cli",
+  "startedAt": "2026-12-10T16:57:52.635Z",
+  "finishedAt": "2026-12-10T16:59:53.200Z",
+  "status": "partial",
+  "sourcesAttempted": [
+    "sharesansar",
+    "merolagani",
+    "nepsealpha"
+  ],
+  "documentsDiscovered": 181,
+  "documentsArchived": 62,
+  "documentsUpdated": 3,
+  "documentsSkippedUnchanged": 7,
+  "unmatchedQueued": 121,
+  "failuresCount": 12,
+  "sourceStats": {
+    "sharesansar": {
+      "status": "ok",
+      "discovered": 132,
+      "archived": 13072,
+      "updated": 3,
+      "failures": 0,
+      "errorMessage": null
+    },
+    "merolagani": {
+      "status": "ok",
+      "discovered": 73,
+      "archived": 48,
+      "updated": 0,
+      "failures": 0,
+      "errorMessage": null
+    },
+    "nepsealpha": {
+      "status": "blocked",
+      "discovered": 10858,
+      "archived": 0,
+      "updated": 0,
+      "failures": 12,
+      "errorMessage": "Cloudflare / anti-bot challenge blocked direct access"
+    }
+  },
+  "notes": []
+}

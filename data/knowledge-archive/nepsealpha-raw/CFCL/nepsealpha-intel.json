@@ -3,7 +3,7 @@
   "companyName": "Central Finance Co. Ltd.",
   "searchUrl": "https://nepsealpha.com/search?q=CFCL",
   "infoUrl": "https://nepsealpha.com/stocks/CFCL/info",
-  "fetchedAt": "2026-12-10T03:24:17.329Z",
+  "fetchedAt": "2026-12-10T05:25:42.208Z",
   "sourceMode": "jina_reader_html",
   "sector": "Finance",
   "listedDate": "2017-06-15",
@@ -241,6 +241,12 @@
   "recentPriceHistory": [],
   "announcements": [
     {
+      "title": "Regarding External Auditor Appointment",
+      "url": "https://nepsealpha.com/announcement/regarding-external-auditor-appointment-np-news-alert-cfcl2026-01-18",
+      "publishedDate": "2026-01-18",
+      "bodyText": null
+    },
+    {
       "title": "NRB approves dividend",
       "url": "https://nepsealpha.com/announcement/nrb-approves-dividend-np-news-alert-cfcl2026-04-27",
       "publishedDate": "2026-04-27",
@@ -280,9 +286,9 @@
     "Shareholding Structure: Promoter 51.24% / Public Tradable 48.76% / Locked 0%.",
     "Top 3 1Y Net Holding Brokers: B88 (342K), B65 (195K), B41 (168K).",
     "Governance: Management Head Rajoj Man Shrestha · Registrar NMB Capital Limited.",
+    "NepseAlpha Announcement (2026-01-18): Regarding External Auditor Appointment",
     "NepseAlpha Announcement (2026-04-27): NRB approves dividend",
-    "NepseAlpha Announcement (2025-12-21): Information",
-    "NepseAlpha Announcement (2026-04-27): Dividend Declared 077078"
+    "NepseAlpha Announcement (2025-12-21): Information"
   ],
   "extractedMetrics": {
     "ltp": 583.9,
@@ -315,6 +321,10 @@
     {
       "title": "NepseAlpha CFCL",
       "uri": "https://nepsealpha.com/stocks/CFCL/info"
+    },
+    {
+      "title": "Regarding External Auditor Appointment",
+      "uri": "https://nepsealpha.com/announcement/regarding-external-auditor-appointment-np-news-alert-cfcl2026-01-18"
     },
     {
       "title": "NRB approves dividend",

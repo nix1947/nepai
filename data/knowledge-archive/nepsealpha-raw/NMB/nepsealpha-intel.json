@@ -3,7 +3,7 @@
   "companyName": "NMB Bank Limited",
   "searchUrl": "https://nepsealpha.com/search?q=NMB",
   "infoUrl": "https://nepsealpha.com/stocks/NMB/info",
-  "fetchedAt": "2026-12-10T03:23:29.435Z",
+  "fetchedAt": "2026-12-10T05:23:34.463Z",
   "sourceMode": "jina_reader_html",
   "sector": "Commercial Banks",
   "listedDate": "2015-11-16",
@@ -247,6 +247,12 @@
       "bodyText": null
     },
     {
+      "title": "Perpetual Non-Cumulative Preference Share Allotment",
+      "url": "https://nepsealpha.com/announcement/perpetual-non-cumulative-preference-share-allotment-np-news-alert-nmb2026-01-28",
+      "publishedDate": "2026-01-28",
+      "bodyText": null
+    },
+    {
       "title": "Listing 5% Bonus Shares",
       "url": "https://nepsealpha.com/announcement/listing-5-bonus-shares-np-news-alert-nmb2026-06-30",
       "publishedDate": "2026-06-30",
@@ -282,8 +288,8 @@
     "Mutual Fund Holding: 4.93M.",
     "Governance: Management Head Mr. Sunil KC · Registrar NMB Capital Limited.",
     "NepseAlpha Announcement (2025-12-25): Price Adjusted",
-    "NepseAlpha Announcement (2026-06-30): Listing 5% Bonus Shares",
-    "NepseAlpha Announcement (2026-10-09): Dividend Declaration Information"
+    "NepseAlpha Announcement (2026-01-28): Perpetual Non-Cumulative Preference Share Allotment",
+    "NepseAlpha Announcement (2026-06-30): Listing 5% Bonus Shares"
   ],
   "extractedMetrics": {
     "ltp": 280.5,
@@ -320,6 +326,10 @@
     {
       "title": "Price Adjusted",
       "uri": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-nmb2025-12-25"
+    },
+    {
+      "title": "Perpetual Non-Cumulative Preference Share Allotment",
+      "uri": "https://nepsealpha.com/announcement/perpetual-non-cumulative-preference-share-allotment-np-news-alert-nmb2026-01-28"
     },
     {
       "title": "Listing 5% Bonus Shares",

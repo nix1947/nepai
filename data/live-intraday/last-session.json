@@ -1,6 +1,6 @@
 {
   "tradingDate": "2026-12-09",
-  "observedAt": "2026-12-09T10:16:20.981Z",
+  "observedAt": "2026-12-09T10:05:52.614Z",
   "nepseAsOf": "2026-12-09T15:00:00",
   "marketStatus": "CLOSE",
   "sourceName": "Official NEPSE (/api/nots/nepse-data/today-price)",
@@ -179,7 +179,98 @@
       "generatedTime": null
     }
   ],
-  "sectorSummary": [],
+  "sectorSummary": [
+    {
+      "sectorName": "Commercial Banks",
+      "turnover": 615686616.5,
+      "volume": 2032857,
+      "transactions": 4271
+    },
+    {
+      "sectorName": "Corporate Debenture",
+      "turnover": 29142711.5,
+      "volume": 25946,
+      "transactions": 304
+    },
+    {
+      "sectorName": "Development Banks",
+      "turnover": 115845042.7,
+      "volume": 240420,
+      "transactions": 1151
+    },
+    {
+      "sectorName": "Finance",
+      "turnover": 240508074.9,
+      "volume": 474189,
+      "transactions": 2462
+    },
+    {
+      "sectorName": "Hotels And Tourism",
+      "turnover": 70039580.9,
+      "volume": 143421,
+      "transactions": 897
+    },
+    {
+      "sectorName": "Hydro Power",
+      "turnover": 1269245732.2,
+      "volume": 3218855,
+      "transactions": 14009
+    },
+    {
+      "sectorName": "Investment",
+      "turnover": 110303658.1,
+      "volume": 225280,
+      "transactions": 1299
+    },
+    {
+      "sectorName": "Life Insurance",
+      "turnover": 71879449.8,
+      "volume": 155166,
+      "transactions": 1409
+    },
+    {
+      "sectorName": "Manufacturing And Processing",
+      "turnover": 338221259.6,
+      "volume": 390006,
+      "transactions": 3390
+    },
+    {
+      "sectorName": "Microfinance",
+      "turnover": 112794786,
+      "volume": 134859,
+      "transactions": 1604
+    },
+    {
+      "sectorName": "Mutual Fund",
+      "turnover": 8923990.65,
+      "volume": 912746,
+      "transactions": 353
+    },
+    {
+      "sectorName": "Non Life Insurance",
+      "turnover": 66337709.3,
+      "volume": 106565,
+      "transactions": 673
+    },
+    {
+      "sectorName": "Others",
+      "turnover": 118081372.2,
+      "volume": 229454,
+      "transactions": 1903
+    },
+    {
+      "sectorName": "Promoter Share",
+      "turnover": 16431839,
+      "volume": 81677,
+      "transactions": 123
+    },
+    {
+      "sectorName": "Tradings",
+      "turnover": 9259631.5,
+      "volume": 1633,
+      "transactions": 39
+    }
+  ],
   "marketSummary": {
     "totalTurnover": 3192854194.85,
     "totalVolume": 8390074,

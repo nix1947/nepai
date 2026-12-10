@@ -3,7 +3,7 @@
   "companyName": "Nepal Reinsurance Company Limited",
   "searchUrl": "https://nepsealpha.com/search?q=NRIC",
   "infoUrl": "https://nepsealpha.com/stocks/NRIC/info",
-  "fetchedAt": "2026-12-10T03:23:50.817Z",
+  "fetchedAt": "2026-12-10T05:24:21.377Z",
   "sourceMode": "jina_reader_html",
   "sector": "Others",
   "listedDate": "2020-06-10",
@@ -241,6 +241,12 @@
   "recentPriceHistory": [],
   "announcements": [
     {
+      "title": "Resignation of Surendra Paudel",
+      "url": "https://nepsealpha.com/announcement/resignation-of-surendra-paudel-np-news-alert-nric2026-04-29",
+      "publishedDate": "2026-04-29",
+      "bodyText": null
+    },
+    {
       "title": "Resignation of Independent director",
       "url": "https://nepsealpha.com/announcement/resignation-of-independent-director-np-news-alert-nric2026-04-10",
       "publishedDate": "2026-04-10",
@@ -281,9 +287,9 @@
     "Top 3 1Y Net Holding Brokers: B71 (144K), B42 (88K), B20 (71K).",
     "Mutual Fund Holding: 802K.",
     "Governance: Management Head Shankar Kumar Rayamajhee · Registrar RBB Merchant Banking Limited.",
+    "NepseAlpha Announcement (2026-04-29): Resignation of Surendra Paudel",
     "NepseAlpha Announcement (2026-04-10): Resignation of Independent director",
-    "NepseAlpha Announcement (2026-05-20): Resignation of Company Secretary",
-    "NepseAlpha Announcement (2026-02-09): Information Regarding Chairman"
+    "NepseAlpha Announcement (2026-05-20): Resignation of Company Secretary"
   ],
   "extractedMetrics": {
     "ltp": 818.8,
@@ -316,6 +322,10 @@
     {
       "title": "NepseAlpha NRIC",
       "uri": "https://nepsealpha.com/stocks/NRIC/info"
+    },
+    {
+      "title": "Resignation of Surendra Paudel",
+      "uri": "https://nepsealpha.com/announcement/resignation-of-surendra-paudel-np-news-alert-nric2026-04-29"
     },
     {
       "title": "Resignation of Independent director",

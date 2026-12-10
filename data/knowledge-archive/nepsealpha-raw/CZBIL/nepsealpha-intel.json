@@ -1,11 +1,11 @@
 {
   "symbol": "CZBIL",
-  "companyName": "CZBIL",
-  "searchUrl": "https://www.nepsealpha.com/search?q=CZBIL",
-  "infoUrl": "https://www.nepsealpha.com/stocks/CZBIL/info",
-  "fetchedAt": "2026-12-05T01:16:48.787Z",
+  "companyName": null,
+  "searchUrl": "https://nepsealpha.com/search?q=CZBIL",
+  "infoUrl": "https://nepsealpha.com/stocks/CZBIL/info",
+  "fetchedAt": "2026-12-10T03:24:27.465Z",
   "sourceMode": "cloudflare_blocked",
-  "sector": "Commercial Banks",
+  "sector": null,
   "listedDate": null,
   "sentimentToday": null,
   "ltp": null,
@@ -35,6 +35,11 @@
   "dividendAndCorporateNotes": [],
   "extractedMetrics": null,
   "rawTextExcerpt": null,
-  "citations": [],
-  "warning": "Skipped during ShareSansar-only harvest."
+  "citations": [
+    {
+      "title": "NepseAlpha CZBIL",
+      "uri": "https://nepsealpha.com/stocks/CZBIL/info"
+    }
+  ],
+  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/CZBIL/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/CZBIL/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/search?q=CZBIL"
 }

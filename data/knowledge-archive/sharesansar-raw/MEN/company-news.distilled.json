@@ -1,47 +1,60 @@
 {
   "symbol": "MEN",
   "companyName": "Mountain Energy Nepal Limited",
-  "generatedAt": "2026-12-05T01:16:25.836Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "e288aeee079be794fd6f8d863ed925ba63f129c9ba715d86dcba61ff26f886f1",
-  "executiveDigest": "Mountain Energy Nepal Limited (MEN) demonstrated strong financial performance in FY 2082/83, highlighted by a 29.08% surge in annual net profit to Rs. 79.70 crores. The company maintains a consistent dividend policy, recently proposing a 21.05263% total payout, while successfully navigating operational disruptions at its 42 MW Mistri Khola project. Governance underwent a major shift in late 2083 with the appointment of Dolraj Sharma as Chairman and Tika Prasad Upreti as Managing Director. The firm remains supported by steady power generation and reduced finance costs, though external environmental risks to infrastructure remain a factor.",
+  "generatedAt": "2026-12-10T03:24:14.855Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "16bc9a6eb621d1209bb7191dd1fcde6addd205840a0d76a55e29318d46f46d51",
+  "executiveDigest": "Mountain Energy Nepal Limited (MEN) [Hydropower]: EPS TTM Rs 17.77 (Reported Rs 37.47 FY-083-084/Q1), P/E 32.41x, P/B 4.32x, ROE 14.5%. Archived 30 ShareSansar news, 30 events, 30 announcements, 5 dividend records, 8 AGMs, and 5 NepseAlpha alerts. Holdings stand at 0% Promoter / 100% Public (Top brokers: B92 575K, B75 327K, B20 222K; MF: 2.22M).",
   "quarterlyTakeaways": [
-    "FY 2082/83 annual net profit grew 29.08% YoY to Rs. 79.70 crores.",
-    "Q3 FY 2082/83 revenue from electricity sales rose 17.01% to Rs. 1.79 billion.",
-    "EPS increased to Rs. 25.52 in Q4 FY 2082/83 compared to Rs. 23.72 in the previous year.",
-    "Q1 FY 2083/84 net profit reported at Rs. 292.60 million."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 29.26 Cr (-30.91% YoY), Revenue cumulative Rs 46.53 Cr (-27.59% YoY), EPS TTM Rs 17.77.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 10.36% → 14.5%, Net Margin 34.85% → 49.12%, P/E 65x → 31.73x.",
+    "2026-11-20: Mountain Energy Nepal Limited has posted a net profit of Rs 292.60 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-10-13: Mountain Energy Nepal Limited has announced its 13th AGM going to be held on 20th Kartik, 2083 and published its annual financial statement of the fiscal year 2082/83.",
+    "2026-08-11: Mountain Energy Nepal Limited has posted a net profit of Rs 797.04 million and published its 4th quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM 32.41x vs 3-5Y avg 33.04x; P/B 4.32x vs 3-5Y avg 4.8x; ROE TTM 14.5%; Adj BVPS Rs 133.38.",
+    "Ownership & Liquidity Structure: 100% Public Free-Float (Lock-in completed 2023-12-03; 0% locked promoter shares); Top 1Y brokers B92 (575K), B75 (327K), B20 (222K); Mutual Fund 2.22M.",
+    "Corporate Registrar & Leadership: Management Head Mr. Damodar Shrestha; Share Registrar NIBL Ace Capital Limited (https://mountainenergy.com.np/)."
+  ],
   "tailwinds": [
-    "Consistent dividend track record involving both bonus shares and cash components.",
-    "Significant reduction in finance costs contributing to improved operating margins.",
-    "Successful resumption of power transmission from the 42 MW Mistri Khola project after flood-related repairs.",
-    "Stable revenue growth supported by the operational 42 MW Mistri Khola and 5 MW Tadi Khola hydropower projects."
+    "Dividend track record: FY Latest declared 21.0526% total (20% bonus, 1.0526% cash) · Book Close 2026-10-27.",
+    "2024-11-15 Mountain Energy Nepal Posts 15.81% Profit Growth in Q1; Annualized EPS Reaches Rs. 53.97",
+    "2026-11-20 Mountain Energy Nepal Limited has posted a net profit of Rs 292.60 million and published its 1st quarter company analysis of the fiscal year 2083/84. Mountain Energy Nepal Limited has posted a net profit of Rs",
+    "2026-08-11 Mountain Energy Nepal Limited has posted a net profit of Rs 797.04 million and published its 4th quarter company analysis of the fiscal year 2082/83. Mountain Energy Nepal Limited has posted a net profit of Rs",
+    "2026-05-13 Mountain Energy Nepal Limited has posted a net profit of Rs 526.68 million and published its 3rd quarter company analysis of the fiscal year 2082/83. Mountain Energy Nepal Limited has posted a net profit of Rs",
+    "2026-02-09 Mountain Energy Nepal Limited has posted a net profit of Rs 541.44 million and published its 2nd quarter company analysis of the fiscal year 2082/83."
   ],
   "riskFlags": [
-    "Operational vulnerability to extreme weather and river flooding, causing transmission line disruptions.",
-    "Dependency on Nepal Electricity Authority (NEA) infrastructure for power evacuation.",
-    "Dividend distribution is subject to regulatory approval from the Electricity Regulatory Commission."
+    "2026-11-13 Mountain Energy Nepal Appoints Dolraj Sharma as Chairman and Tika Prasad Upreti as Managing Director Mountain Energy Nepal Limited has announced top leadership changes following a board meeting held on Kartik ",
+    "2026-10-26 Reminder! Last Trading Day to Secure Dividend of Two Hydropower Companies Today is the last day to grab the dividend proposed by Mountain Energy Nepal Limited (MEN). The company has called its 13th AGM on 20th",
+    "2026-08-11 Mountain Energy Nepal’s Q4 Profit Surges 29.08% to Rs. 79.70 Crores Mountain Energy Nepal Limited (MEN) has reported a net profit of Rs. 79.70 crores in the fourth quarter of fiscal year 2082/83, registering a",
+    "2026-05-13 Mountain Energy Nepal Reports Rise in Revenue and Profit in Q3 Mountain Energy Nepal Limited has reported strong financial growth in the third quarter of FY 2082/83, with electricity sales revenue increasing b",
+    "2025-12-17 Mountain Energy Nepal Holds 12th AGM, Approves 21.0526% Dividend Mountain Energy Nepal Limited has successfully concluded its 12th Annual General Meeting (AGM) in Kathmandu under the chairmanship of Chairman P",
+    "2025-12-08 Comprehensive Data Compilation on Lock-In Periods of Hydropower Companies Listed on NEPSE A lock-in period refers to a set timeframe during which investors are not allowed to sell or transfer their shares, a r"
   ],
   "upcomingCatalysts": [
-    "Implementation of 20% bonus share distribution approved at the 13th AGM.",
-    "Post-AGM strategic direction under new leadership (Chairman Dolraj Sharma and MD Tika Prasad Upreti).",
-    "Ongoing operational performance monitoring following the 20-day transmission disruption."
+    "AGM Disclosure: 13th AGM on 2026-11-06 (Book Close 2026-10-27).",
+    "2026-10-26 Reminder! Last Trading Day to Secure Dividend of Two Hydropower Companies Today is the last day to grab the dividend proposed by Mountain Energy Nepal Limited (MEN). The company has called ",
+    "2026-10-13 Mountain Energy Nepal Proposes 21.05263% Dividend for FY 2082/83; How much in Bonus shares and Cash? Mountain Energy Nepal Limited (MEN) has proposed a 21.05263% dividend for the fiscal yea",
+    "2026-05-13 Mountain Energy Nepal Reports Rise in Revenue and Profit in Q3 Mountain Energy Nepal Limited has reported strong financial growth in the third quarter of FY 2082/83, with electricity sales ",
+    "2026-03-22 Bonus Shares of Six Companies Listed in NEPSE 70,44,990.10 unit bonus shares of Siddhartha Bank Limited (SBL) have been listed in NEPSE. The company convened it's 24th AGM on Kartik 30, 208",
+    "2025-12-17 Mountain Energy Nepal Holds 12th AGM, Approves 21.0526% Dividend Mountain Energy Nepal Limited has successfully concluded its 12th Annual General Meeting (AGM) in Kathmandu under the chairm"
   ],
-  "regulatoryStanding": "Positive",
+  "regulatoryStanding": "Watch",
   "ratingMention": null,
-  "keyDisclosuresSummary": "The company recently finalized its 13th AGM and underwent significant board-level leadership restructuring in Kartik 2083. Disclosures confirm dividend proposals for FY 2082/83 and the successful restoration of flood-damaged infrastructure.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 29.26 Cr (-30.91% YoY), Revenue cumulative Rs 46.53 Cr (-27.59% YoY), EPS TTM Rs 17.77. Dividend track record: FY Latest declared 21.0526% total (20% bonus, 1.0526% cash) · Book Close 2026-10-27. 2026-11-13 Mountain Energy Nepal Appoints Dolraj Sharma as Chairman and Tika Prasad Upreti as Managing Director Mountain Energy Nepal Limited has announced top leadership changes following a board meeting held on Kartik ",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/MEN/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/men",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

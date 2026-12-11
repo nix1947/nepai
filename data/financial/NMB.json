@@ -3,7 +3,7 @@
   "companyName": "NMB Bank Limited",
   "sector": "Commercial Bank",
   "companyId": "1",
-  "scrapedAt": "2026-12-11T09:55:25.637Z",
+  "scrapedAt": "2026-12-05T01:05:36.806Z",
   "sourceUrl": "https://www.sharesansar.com/company/nmb",
   "periods": [
     "1st Quarter 2083/2084"
@@ -55,10 +55,10 @@
           "isSectionHeader": false,
           "particulars": "Derivative financial instruments",
           "values": [
-            "17,861,500.00"
+            "18,082,794.00"
           ],
           "numericValues": [
-            17861500
+            18082794
           ]
         },
         {
@@ -224,6 +224,17 @@
           ],
           "numericValues": [
             0
+          ]
+        },
+        {
+          "section": "General",
+          "isSectionHeader": false,
+          "particulars": "Derivative financial instruments",
+          "values": [
+            "17,861,500.00"
+          ],
+          "numericValues": [
+            17861500
           ]
         },
         {
@@ -713,6 +724,17 @@
           "section": "General",
           "isSectionHeader": false,
           "particulars": "Exchange gains/(losses) (arising from translating financial assets of foreign operation)",
+          "values": [
+            "0.00"
+          ],
+          "numericValues": [
+            0
+          ]
+        },
+        {
+          "section": "General",
+          "isSectionHeader": false,
+          "particulars": "Income tax relating to above items",
           "values": [
             "0.00"
           ],

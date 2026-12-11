@@ -1,56 +1,5 @@
 [
   {
-    "id": "2026-12-10-MKHC-pullback-opportunity",
-    "detectedAt": "2026-12-10T08:41:14.278Z",
-    "tradingDate": "2026-12-10",
-    "symbol": "MKHC",
-    "signalType": "Pullback Opportunity",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 59,
-    "entryPrice": 261.6,
-    "stopLoss": 255.1,
-    "target1": 272,
-    "mfePct": 0.54,
-    "maePct": -0.84,
-    "lastObservedPrice": 262.7,
-    "outcome": "Pending"
-  },
-  {
-    "id": "2026-12-10-SPC-early-breakout",
-    "detectedAt": "2026-12-10T08:41:14.278Z",
-    "tradingDate": "2026-12-10",
-    "symbol": "SPC",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 63,
-    "entryPrice": 430,
-    "stopLoss": 418.5,
-    "target1": 448.4,
-    "mfePct": 1.09,
-    "maePct": -2.09,
-    "lastObservedPrice": 430,
-    "outcome": "Pending"
-  },
-  {
-    "id": "2026-12-10-RURU-early-breakout",
-    "detectedAt": "2026-12-10T08:41:14.278Z",
-    "tradingDate": "2026-12-10",
-    "symbol": "RURU",
-    "signalType": "Early Breakout",
-    "direction": "Long Setup",
-    "confirmationTier": "Early Warning",
-    "confidenceScore": 75,
-    "entryPrice": 595.5,
-    "stopLoss": 580.6,
-    "target1": 619.3,
-    "mfePct": 0.22,
-    "maePct": -0.74,
-    "lastObservedPrice": 596.5,
-    "outcome": "Pending"
-  },
-  {
     "id": "2026-12-10-SKHL-reversal-exit-warning",
     "detectedAt": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
@@ -62,9 +11,9 @@
     "entryPrice": 598.1,
     "stopLoss": 610.1,
     "target1": 592,
-    "mfePct": 0.02,
+    "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 598,
+    "lastObservedPrice": 598.1,
     "outcome": "Pending"
   },
   {
@@ -81,7 +30,7 @@
     "target1": 261,
     "mfePct": 0.84,
     "maePct": -0.6,
-    "lastObservedPrice": 250,
+    "lastObservedPrice": 251,
     "outcome": "Pending"
   },
   {
@@ -132,7 +81,7 @@
     "target1": 441,
     "mfePct": 0.94,
     "maePct": -1.18,
-    "lastObservedPrice": 425.9,
+    "lastObservedPrice": 425,
     "outcome": "Pending"
   },
   {
@@ -217,7 +166,7 @@
     "target1": 593.3,
     "mfePct": 1.73,
     "maePct": -3.03,
-    "lastObservedPrice": 566.5,
+    "lastObservedPrice": 567,
     "outcome": "Stop Hit"
   },
   {
@@ -302,7 +251,7 @@
     "target1": 508.6,
     "mfePct": 0.96,
     "maePct": -1.45,
-    "lastObservedPrice": 488.2,
+    "lastObservedPrice": 488.1,
     "outcome": "Pending"
   },
   {
@@ -438,7 +387,7 @@
     "target1": 532.3,
     "mfePct": 0.93,
     "maePct": 0,
-    "lastObservedPrice": 531,
+    "lastObservedPrice": 531.2,
     "outcome": "Target 1 Hit"
   },
   {
@@ -472,7 +421,7 @@
     "target1": 346.2,
     "mfePct": 1.5,
     "maePct": -0.21,
-    "lastObservedPrice": 333,
+    "lastObservedPrice": 332.2,
     "outcome": "Pending"
   },
   {
@@ -504,9 +453,9 @@
     "entryPrice": 605,
     "stopLoss": 617.1,
     "target1": 592,
-    "mfePct": 1.16,
+    "mfePct": 1.14,
     "maePct": 0,
-    "lastObservedPrice": 598,
+    "lastObservedPrice": 598.1,
     "outcome": "Favorable Drift"
   },
   {
@@ -523,7 +472,7 @@
     "target1": 433.2,
     "mfePct": 0.84,
     "maePct": -2,
-    "lastObservedPrice": 414.5,
+    "lastObservedPrice": 416,
     "outcome": "Favorable Drift"
   },
   {
@@ -540,7 +489,7 @@
     "target1": 552,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 556.1,
+    "lastObservedPrice": 557,
     "outcome": "Pending"
   },
   {
@@ -591,7 +540,7 @@
     "target1": 291.2,
     "mfePct": 0.68,
     "maePct": -0.71,
-    "lastObservedPrice": 278.3,
+    "lastObservedPrice": 279,
     "outcome": "Pending"
   },
   {
@@ -608,7 +557,7 @@
     "target1": 591.1,
     "mfePct": 2.12,
     "maePct": -2.65,
-    "lastObservedPrice": 566.5,
+    "lastObservedPrice": 567,
     "outcome": "Pending"
   },
   {
@@ -625,7 +574,7 @@
     "target1": 817.5,
     "mfePct": 1.35,
     "maePct": -3.1,
-    "lastObservedPrice": 765.6,
+    "lastObservedPrice": 768,
     "outcome": "Pending"
   },
   {
@@ -642,7 +591,7 @@
     "target1": 1061.3,
     "mfePct": 0.8,
     "maePct": -4.24,
-    "lastObservedPrice": 955,
+    "lastObservedPrice": 958,
     "outcome": "Adverse Drift"
   },
   {
@@ -657,9 +606,9 @@
     "entryPrice": 974,
     "stopLoss": 993.5,
     "target1": 916.1,
-    "mfePct": 1.95,
+    "mfePct": 1.64,
     "maePct": 0,
-    "lastObservedPrice": 955,
+    "lastObservedPrice": 958,
     "outcome": "Favorable Drift"
   },
   {
@@ -744,7 +693,7 @@
     "target1": 607.6,
     "mfePct": 1.16,
     "maePct": -0.55,
-    "lastObservedPrice": 581.2,
+    "lastObservedPrice": 581.1,
     "outcome": "Pending"
   },
   {
@@ -778,7 +727,7 @@
     "target1": 446.2,
     "mfePct": 1.31,
     "maePct": -1.89,
-    "lastObservedPrice": 430,
+    "lastObservedPrice": 429.1,
     "outcome": "Pending"
   },
   {
@@ -829,7 +778,7 @@
     "target1": 222.5,
     "mfePct": 1.4,
     "maePct": -1.87,
-    "lastObservedPrice": 213.7,
+    "lastObservedPrice": 213.5,
     "outcome": "Pending"
   },
   {
@@ -846,7 +795,7 @@
     "target1": 618.5,
     "mfePct": 0.35,
     "maePct": -0.61,
-    "lastObservedPrice": 596.5,
+    "lastObservedPrice": 595,
     "outcome": "Pending"
   },
   {
@@ -897,7 +846,7 @@
     "target1": 818.8,
     "mfePct": 1.41,
     "maePct": -3.04,
-    "lastObservedPrice": 765.6,
+    "lastObservedPrice": 768,
     "outcome": "Pending"
   },
   {
@@ -914,7 +863,7 @@
     "target1": 533.5,
     "mfePct": 2.22,
     "maePct": -0.78,
-    "lastObservedPrice": 511,
+    "lastObservedPrice": 513,
     "outcome": "Pending"
   },
   {
@@ -948,7 +897,7 @@
     "target1": 255.6,
     "mfePct": 1.67,
     "maePct": -2.36,
-    "lastObservedPrice": 247.7,
+    "lastObservedPrice": 248,
     "outcome": "Favorable Drift"
   },
   {
@@ -965,7 +914,7 @@
     "target1": 629.2,
     "mfePct": 1.53,
     "maePct": -2.48,
-    "lastObservedPrice": 597,
+    "lastObservedPrice": 596,
     "outcome": "Pending"
   },
   {
@@ -1101,7 +1050,7 @@
     "target1": 536.8,
     "mfePct": 1.94,
     "maePct": -3.09,
-    "lastObservedPrice": 513.9,
+    "lastObservedPrice": 512,
     "outcome": "Stop Hit"
   },
   {
@@ -1152,7 +1101,7 @@
     "target1": 369.4,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 367.1,
+    "lastObservedPrice": 367.9,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1203,7 +1152,7 @@
     "target1": 187.6,
     "mfePct": 0.16,
     "maePct": 0,
-    "lastObservedPrice": 188.3,
+    "lastObservedPrice": 188.5,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1220,7 +1169,7 @@
     "target1": 393.7,
     "mfePct": 0.2,
     "maePct": 0,
-    "lastObservedPrice": 401,
+    "lastObservedPrice": 400.7,
     "outcome": "Pending"
   },
   {
@@ -1269,9 +1218,9 @@
     "entryPrice": 494.8,
     "stopLoss": 518.7,
     "target1": 494.3,
-    "mfePct": 1.27,
+    "mfePct": 1.15,
     "maePct": 0,
-    "lastObservedPrice": 488.5,
+    "lastObservedPrice": 489.1,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1288,7 +1237,7 @@
     "target1": 396.1,
     "mfePct": 0.4,
     "maePct": 0,
-    "lastObservedPrice": 396.3,
+    "lastObservedPrice": 397.9,
     "outcome": "Pending"
   },
   {
@@ -1322,7 +1271,7 @@
     "target1": 521.3,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 534.5,
+    "lastObservedPrice": 534.4,
     "outcome": "Pending"
   },
   {
@@ -1390,7 +1339,7 @@
     "target1": 495.1,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 510,
+    "lastObservedPrice": 506.1,
     "outcome": "Adverse Drift"
   },
   {
@@ -1424,7 +1373,7 @@
     "target1": 305,
     "mfePct": 0.03,
     "maePct": 0,
-    "lastObservedPrice": 300,
+    "lastObservedPrice": 302,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1575,9 +1524,9 @@
     "entryPrice": 1175,
     "stopLoss": 1265,
     "target1": 1157.3,
-    "mfePct": 0.34,
+    "mfePct": 0.26,
     "maePct": 0,
-    "lastObservedPrice": 1171,
+    "lastObservedPrice": 1172,
     "outcome": "Pending"
   },
   {
@@ -1645,7 +1594,7 @@
     "target1": 525.3,
     "mfePct": 2.07,
     "maePct": 0,
-    "lastObservedPrice": 523,
+    "lastObservedPrice": 516.1,
     "outcome": "Target 1 Hit"
   },
   {
@@ -1917,7 +1866,7 @@
     "target1": 502.7,
     "mfePct": 2.21,
     "maePct": -1.72,
-    "lastObservedPrice": 485.9,
+    "lastObservedPrice": 485,
     "outcome": "Pending"
   },
   {
@@ -1968,7 +1917,7 @@
     "target1": 551.2,
     "mfePct": 1.71,
     "maePct": -3.09,
-    "lastObservedPrice": 524,
+    "lastObservedPrice": 523,
     "outcome": "Pending"
   },
   {
@@ -2002,7 +1951,7 @@
     "target1": 593.7,
     "mfePct": 1.26,
     "maePct": -5.05,
-    "lastObservedPrice": 571.2,
+    "lastObservedPrice": 573,
     "outcome": "Stop Hit"
   },
   {
@@ -2104,7 +2053,7 @@
     "target1": 412.9,
     "mfePct": 2.53,
     "maePct": -5.74,
-    "lastObservedPrice": 396.3,
+    "lastObservedPrice": 397.9,
     "outcome": "Stop Hit"
   },
   {
@@ -2138,7 +2087,7 @@
     "target1": 313.5,
     "mfePct": 2.65,
     "maePct": -3.81,
-    "lastObservedPrice": 300,
+    "lastObservedPrice": 302,
     "outcome": "Stop Hit"
   },
   {
@@ -2206,7 +2155,7 @@
     "target1": 516.4,
     "mfePct": 5.72,
     "maePct": -6.14,
-    "lastObservedPrice": 513.9,
+    "lastObservedPrice": 512,
     "outcome": "Stop Hit"
   },
   {
@@ -2257,7 +2206,7 @@
     "target1": 533,
     "mfePct": 2.32,
     "maePct": -3.02,
-    "lastObservedPrice": 511,
+    "lastObservedPrice": 513,
     "outcome": "Stop Hit"
   },
   {
@@ -2272,9 +2221,9 @@
     "entryPrice": 346.4,
     "stopLoss": 361,
     "target1": 335,
-    "mfePct": 0.12,
+    "mfePct": 0.09,
     "maePct": 0,
-    "lastObservedPrice": 346,
+    "lastObservedPrice": 346.1,
     "outcome": "Pending"
   },
   {
@@ -2308,7 +2257,7 @@
     "target1": 606.8,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 598,
+    "lastObservedPrice": 598.1,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2376,7 +2325,7 @@
     "target1": 319.8,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 315,
+    "lastObservedPrice": 315.5,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2410,7 +2359,7 @@
     "target1": 734,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 680,
+    "lastObservedPrice": 683.6,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2427,7 +2376,7 @@
     "target1": 301.7,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 295,
+    "lastObservedPrice": 293.9,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2444,7 +2393,7 @@
     "target1": 637,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 597,
+    "lastObservedPrice": 596,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2459,9 +2408,9 @@
     "entryPrice": 786,
     "stopLoss": 818,
     "target1": 925.3,
-    "mfePct": 3.18,
+    "mfePct": 3.04,
     "maePct": 0,
-    "lastObservedPrice": 761,
+    "lastObservedPrice": 764,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2512,7 +2461,7 @@
     "target1": 630.9,
     "mfePct": 1.49,
     "maePct": 0,
-    "lastObservedPrice": 534.5,
+    "lastObservedPrice": 534.4,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2629,7 +2578,7 @@
     "entryPrice": 1089.5,
     "stopLoss": 1032.4,
     "target1": 1180.9,
-    "mfePct": 1.26,
+    "mfePct": 1.15,
     "maePct": -6.37,
     "lastObservedPrice": 1050,
     "outcome": "Stop Hit"
@@ -2646,7 +2595,7 @@
     "entryPrice": 380.1,
     "stopLoss": 370.4,
     "target1": 395.6,
-    "mfePct": 1.95,
+    "mfePct": 1.79,
     "maePct": -1.84,
     "lastObservedPrice": 380,
     "outcome": "Pending"
@@ -2680,7 +2629,7 @@
     "entryPrice": 1233.7,
     "stopLoss": 1195.8,
     "target1": 1294.3,
-    "mfePct": 5.28,
+    "mfePct": 2.13,
     "maePct": -5.14,
     "lastObservedPrice": 1235,
     "outcome": "Stop Hit"
@@ -2714,7 +2663,7 @@
     "entryPrice": 649.2,
     "stopLoss": 633,
     "target1": 675.1,
-    "mfePct": 1.66,
+    "mfePct": 1.51,
     "maePct": -2.62,
     "lastObservedPrice": 651,
     "outcome": "Stop Hit"
@@ -2750,7 +2699,7 @@
     "target1": 383,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 396.3,
+    "lastObservedPrice": 397.9,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2767,7 +2716,7 @@
     "target1": 1114.3,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 1080,
+    "lastObservedPrice": 1087,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2801,7 +2750,7 @@
     "target1": 590.5,
     "mfePct": 1.35,
     "maePct": 0,
-    "lastObservedPrice": 590.5,
+    "lastObservedPrice": 593,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2834,7 +2783,7 @@
     "stopLoss": 3624.1,
     "target1": 3897.6,
     "mfePct": 1.63,
-    "maePct": -2.34,
+    "maePct": -1.59,
     "lastObservedPrice": 3757,
     "outcome": "Pending"
   },
@@ -2852,7 +2801,7 @@
     "target1": 611.4,
     "mfePct": 0.8,
     "maePct": 0,
-    "lastObservedPrice": 617,
+    "lastObservedPrice": 615.1,
     "outcome": "Target 1 Hit"
   },
   {
@@ -2867,9 +2816,9 @@
     "entryPrice": 246.2,
     "stopLoss": 240,
     "target1": 256.1,
-    "mfePct": 2.36,
+    "mfePct": 1.54,
     "maePct": -2.52,
-    "lastObservedPrice": 247.7,
+    "lastObservedPrice": 248,
     "outcome": "Stop Hit"
   },
   {
@@ -3175,7 +3124,7 @@
     "target1": 249.6,
     "mfePct": 0,
     "maePct": 0,
-    "lastObservedPrice": 247.7,
+    "lastObservedPrice": 248,
     "outcome": "Target 1 Hit"
   },
   {
@@ -3207,7 +3156,7 @@
     "entryPrice": 1330.7,
     "stopLoss": 1297.4,
     "target1": 1384,
-    "mfePct": 2.5,
+    "mfePct": 1,
     "maePct": -1.93,
     "lastObservedPrice": 1315,
     "outcome": "Adverse Drift"
@@ -3260,7 +3209,7 @@
     "target1": 337.8,
     "mfePct": 1.49,
     "maePct": 0,
-    "lastObservedPrice": 334.6,
+    "lastObservedPrice": 335,
     "outcome": "Target 1 Hit"
   },
   {
@@ -3275,7 +3224,7 @@
     "entryPrice": 1330.4,
     "stopLoss": 1297.1,
     "target1": 1383.7,
-    "mfePct": 2.53,
+    "mfePct": 1.02,
     "maePct": -1.91,
     "lastObservedPrice": 1315,
     "outcome": "Adverse Drift"
@@ -3310,7 +3259,7 @@
     "stopLoss": 320.9,
     "target1": 342.2,
     "mfePct": 0.82,
-    "maePct": -5.89,
+    "maePct": -5.35,
     "lastObservedPrice": 327,
     "outcome": "Stop Hit"
   },
@@ -3326,7 +3275,7 @@
     "entryPrice": 851,
     "stopLoss": 826.3,
     "target1": 890.5,
-    "mfePct": 1.41,
+    "mfePct": 1.06,
     "maePct": -8.93,
     "lastObservedPrice": 793,
     "outcome": "Stop Hit"
@@ -3343,7 +3292,7 @@
     "entryPrice": 984.1,
     "stopLoss": 959.5,
     "target1": 1023.5,
-    "mfePct": 2.53,
+    "mfePct": 0.6,
     "maePct": -4.23,
     "lastObservedPrice": 955.1,
     "outcome": "Stop Hit"
@@ -6798,5 +6747,56 @@
     "maePct": -2.8,
     "lastObservedPrice": 393,
     "outcome": "Adverse Drift"
+  },
+  {
+    "id": "2026-12-03-KBSH-early-breakout",
+    "detectedAt": "2026-12-04T03:59:33.098Z",
+    "tradingDate": "2026-12-03",
+    "symbol": "KBSH",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 89,
+    "entryPrice": 932.3,
+    "stopLoss": 909,
+    "target1": 969.6,
+    "mfePct": 2.97,
+    "maePct": -3.25,
+    "lastObservedPrice": 940,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-03-SINDU-early-breakout",
+    "detectedAt": "2026-12-04T03:59:33.098Z",
+    "tradingDate": "2026-12-03",
+    "symbol": "SINDU",
+    "signalType": "Early Breakout",
+    "direction": "Long Setup",
+    "confirmationTier": "Early Warning",
+    "confidenceScore": 96,
+    "entryPrice": 437.8,
+    "stopLoss": 418.2,
+    "target1": 469.2,
+    "mfePct": 2.79,
+    "maePct": -10.9,
+    "lastObservedPrice": 403,
+    "outcome": "Stop Hit"
+  },
+  {
+    "id": "2026-12-03-PPCL-reversal-exit-warning",
+    "detectedAt": "2026-12-04T03:59:33.098Z",
+    "tradingDate": "2026-12-03",
+    "symbol": "PPCL",
+    "signalType": "Reversal / Exit Warning",
+    "direction": "Exit / Take-Profit Warning",
+    "confirmationTier": "Confirmed",
+    "confidenceScore": 68,
+    "entryPrice": 355,
+    "stopLoss": 374,
+    "target1": 356,
+    "mfePct": 2.48,
+    "maePct": 0,
+    "lastObservedPrice": 349.9,
+    "outcome": "Target 1 Hit"
   }
 ]

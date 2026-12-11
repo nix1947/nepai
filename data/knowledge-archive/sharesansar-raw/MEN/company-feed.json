@@ -4,7 +4,7 @@
   "companyName": "Mountain Energy Nepal Limited",
   "sector": "Hydropower",
   "sourceUrl": "https://www.sharesansar.com/company/men",
-  "lastScrapedAt": "2026-12-10T08:42:57.125Z",
+  "lastScrapedAt": "2026-12-11T09:42:55.259Z",
   "counts": {
     "news": 30,
     "events": 30,
@@ -1064,6 +1064,26 @@
   "auctions": [],
   "recentPriceHistory": [
     {
+      "date": "2026-12-11",
+      "open": 575,
+      "high": 575,
+      "low": 570,
+      "close": 572.1,
+      "changePct": -0.5,
+      "volume": 48362,
+      "turnover": 27639798.4
+    },
+    {
+      "date": "2026-12-10",
+      "open": 576,
+      "high": 581,
+      "low": 570,
+      "close": 575,
+      "changePct": -0.17,
+      "volume": 71108,
+      "turnover": 40689627.2
+    },
+    {
       "date": "2026-12-09",
       "open": 571,
       "high": 576,
@@ -1292,26 +1312,6 @@
       "changePct": -2.03,
       "volume": 83357,
       "turnover": 47941446.4
-    },
-    {
-      "date": "2026-10-30",
-      "open": 594.9,
-      "high": 594.9,
-      "low": 583.5,
-      "close": 585.9,
-      "changePct": -1.05,
-      "volume": 90233,
-      "turnover": 52962086.4
-    },
-    {
-      "date": "2026-10-29",
-      "open": 595,
-      "high": 596.9,
-      "low": 591,
-      "close": 592.1,
-      "changePct": 0.32,
-      "volume": 106020,
-      "turnover": 62947953.1
     }
   ]
 }

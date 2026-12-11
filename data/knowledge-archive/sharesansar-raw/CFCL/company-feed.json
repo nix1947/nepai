@@ -4,7 +4,7 @@
   "companyName": "Central Finance Limited",
   "sector": "Finance",
   "sourceUrl": "https://www.sharesansar.com/company/cfcl",
-  "lastScrapedAt": "2026-12-10T08:43:18.148Z",
+  "lastScrapedAt": "2026-12-11T09:43:46.938Z",
   "counts": {
     "news": 30,
     "events": 30,
@@ -1258,6 +1258,26 @@
   ],
   "recentPriceHistory": [
     {
+      "date": "2026-12-11",
+      "open": 560,
+      "high": 597.4,
+      "low": 560,
+      "close": 572.1,
+      "changePct": -2.21,
+      "volume": 128785,
+      "turnover": 74900717.3
+    },
+    {
+      "date": "2026-12-10",
+      "open": 585,
+      "high": 591,
+      "low": 581,
+      "close": 585,
+      "changePct": 0.19,
+      "volume": 233606,
+      "turnover": 136947623.5
+    },
+    {
       "date": "2026-12-09",
       "open": 574,
       "high": 587,
@@ -1486,26 +1506,6 @@
       "changePct": 0.35,
       "volume": 239786,
       "turnover": 145152240.7
-    },
-    {
-      "date": "2026-10-30",
-      "open": 576,
-      "high": 616.9,
-      "low": 576,
-      "close": 605.9,
-      "changePct": 3.54,
-      "volume": 252566,
-      "turnover": 151792950.9
-    },
-    {
-      "date": "2026-10-29",
-      "open": 565,
-      "high": 587,
-      "low": 565,
-      "close": 585.2,
-      "changePct": 2.45,
-      "volume": 158736,
-      "turnover": 92423965.7
     }
   ]
 }

@@ -1,0 +1,46 @@
+{
+  "runId": "run_1796956703417_eikmu",
+  "mode": "incremental",
+  "trigger": "cli",
+  "startedAt": "2026-12-11T02:38:23.417Z",
+  "finishedAt": "2026-12-11T02:39:27.270Z",
+  "status": "partial",
+  "sourcesAttempted": [
+    "sharesansar",
+    "merolagani",
+    "nepsealpha"
+  ],
+  "documentsDiscovered": 180,
+  "documentsArchived": 9,
+  "documentsUpdated": 20,
+  "documentsSkippedUnchanged": 38,
+  "unmatchedQueued": 125,
+  "failuresCount": 12,
+  "sourceStats": {
+    "sharesansar": {
+      "status": "ok",
+      "discovered": 131,
+      "archived": 13025,
+      "updated": 8,
+      "failures": 0,
+      "errorMessage": null
+    },
+    "merolagani": {
+      "status": "ok",
+      "discovered": 73,
+      "archived": 9,
+      "updated": 12,
+      "failures": 0,
+      "errorMessage": null
+    },
+    "nepsealpha": {
+      "status": "blocked",
+      "discovered": 10825,
+      "archived": 0,
+      "updated": 0,
+      "failures": 12,
+      "errorMessage": "Cloudflare / anti-bot challenge blocked direct access"
+    }
+  },
+  "notes": []
+}

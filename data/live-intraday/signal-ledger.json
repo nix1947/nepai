@@ -1,2333 +1,2702 @@
 [
   {
-    "id": "sig-1796982290589-MKHC",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "MKHC",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 260,
-    "score": 78
-  },
-  {
-    "id": "sig-1796982290589-MFIL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "MFIL",
-    "category": "Weakening Momentum",
-    "entryPrice": 675.9,
-    "score": 70.9
-  },
-  {
-    "id": "sig-1796982290588-HIDCL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "HIDCL",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 242.9,
-    "score": 69.6
-  },
-  {
-    "id": "sig-1796982290587-MSHL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "MSHL",
-    "category": "Weakening Momentum",
-    "entryPrice": 550.8,
-    "score": 70.5
-  },
-  {
-    "id": "sig-1796982290587-AKJCL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "AKJCL",
-    "category": "Weakening Momentum",
-    "entryPrice": 312,
-    "score": 78.1
-  },
-  {
-    "id": "sig-1796982290586-SIPD",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "SIPD",
-    "category": "Weakening Momentum",
-    "entryPrice": 530,
-    "score": 69
-  },
-  {
-    "id": "sig-1796982290586-FOWAD",
-    "timestamp": "2026-12-10T08:37:24.189Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "FOWAD",
-    "category": "Weakening Momentum",
-    "entryPrice": 766.5,
-    "score": 74
-  },
-  {
-    "id": "sig-1796982290585-NIL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "NIL",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 530,
-    "score": 78
-  },
-  {
-    "id": "sig-1796982290585-HFIN",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "HFIN",
-    "category": "Weakening Momentum",
-    "entryPrice": 455.1,
-    "score": 68.9
-  },
-  {
-    "id": "sig-1796982290584-NLG",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "NLG",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 485.9,
-    "score": 76.1
-  },
-  {
-    "id": "sig-1796982290584-SINDU",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "SINDU",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 394.9,
-    "score": 87.8
-  },
-  {
-    "id": "sig-1796982290583-MSLB",
-    "timestamp": "2026-12-10T08:37:24.189Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "MSLB",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 1190,
-    "score": 82.2
-  },
-  {
-    "id": "sig-1796982290582-SAPIL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "SAPIL",
-    "category": "Weakening Momentum",
-    "entryPrice": 862,
-    "score": 77.5
-  },
-  {
-    "id": "sig-1796982290580-RBBD89",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "RBBD89",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 1130,
-    "score": 75.5
-  },
-  {
-    "id": "sig-1796982290580-HDL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "HDL",
-    "category": "Turnover Explosion",
-    "entryPrice": 1290.1,
-    "score": 68
-  },
-  {
-    "id": "sig-1796982290579-SPC",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "SPC",
-    "category": "Weakening Momentum",
-    "entryPrice": 430.1,
-    "score": 83.4
-  },
-  {
-    "id": "sig-1796982290578-BUNGAL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "BUNGAL",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 468.9,
-    "score": 78.8
-  },
-  {
-    "id": "sig-1796982290578-BHCL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "BHCL",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 558.6,
-    "score": 89.3
-  },
-  {
-    "id": "sig-1796982290577-RURU",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "RURU",
-    "category": "Weakening Momentum",
-    "entryPrice": 591,
-    "score": 92.3
-  },
-  {
-    "id": "sig-1796982290577-HIMSTAR",
-    "timestamp": "2026-12-10T08:37:24.189Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "HIMSTAR",
-    "category": "High Relative Turnover",
-    "entryPrice": 612,
-    "score": 71.6
-  },
-  {
-    "id": "sig-1796982290576-SPHL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "SPHL",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 429,
-    "score": 82.3
-  },
-  {
-    "id": "sig-1796982290576-SNORL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "SNORL",
-    "category": "Weakening Momentum",
-    "entryPrice": 728,
-    "score": 78.6
-  },
-  {
-    "id": "sig-1796982290576-JFL",
-    "timestamp": "2026-12-10T08:37:24.189Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "JFL",
-    "category": "High Relative Volume",
-    "entryPrice": 262,
-    "score": 77
-  },
-  {
-    "id": "sig-1796982290575-UNHPL",
-    "timestamp": "2026-12-10T08:37:24.189Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "UNHPL",
-    "category": "High Relative Turnover",
-    "entryPrice": 385,
-    "score": 93.7
-  },
-  {
-    "id": "sig-1796982290575-SMPDA",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "SMPDA",
-    "category": "High Relative Volume",
-    "entryPrice": 686.3,
-    "score": 80.4
-  },
-  {
-    "id": "sig-1796982290574-SICL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "SICL",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 518.9,
-    "score": 79.8
-  },
-  {
-    "id": "sig-1796982290574-LSD92",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "LSD92",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 1200,
-    "score": 100
-  },
-  {
-    "id": "sig-1796982290574-NABBC",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "NABBC",
-    "category": "Selling Pressure Watchlist",
-    "entryPrice": 555,
-    "score": 87.7
-  },
-  {
-    "id": "sig-1796982290573-PCIL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "PCIL",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 510,
-    "score": 86.1
-  },
-  {
-    "id": "sig-1796982290573-PBD93",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "PBD93",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 1160,
-    "score": 100
-  },
-  {
-    "id": "sig-1796982290572-ANLB",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "ANLB",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 4496,
-    "score": 88.1
-  },
-  {
-    "id": "sig-1796982290572-MKHL",
-    "timestamp": "2026-12-10T08:37:24.189Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "MKHL",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 495,
-    "score": 89.6
-  },
-  {
-    "id": "sig-1796982290571-BNT",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "BNT",
-    "category": "Weakening Momentum",
-    "entryPrice": 12620,
-    "score": 87.2
-  },
-  {
-    "id": "sig-1796982290571-USHL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "USHL",
-    "category": "High Relative Volume",
-    "entryPrice": 482.8,
-    "score": 92.9
-  },
-  {
-    "id": "sig-1796982290570-PBD88",
-    "timestamp": "2026-12-10T08:37:24.189Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "PBD88",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 1305,
-    "score": 100
-  },
-  {
-    "id": "sig-1796982290570-HATHY",
-    "timestamp": "2026-12-10T08:37:24.189Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "HATHY",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 422.5,
-    "score": 100
-  },
-  {
-    "id": "sig-1796982290569-NIMBPO",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "NIMBPO",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 161.7,
-    "score": 100
-  },
-  {
-    "id": "sig-1796982290569-CORBL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "CORBL",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 614,
-    "score": 100
-  },
-  {
-    "id": "sig-1796982290569-NFS",
-    "timestamp": "2026-12-10T08:37:24.189Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "NFS",
-    "category": "High Relative Volume",
-    "entryPrice": 499,
-    "score": 97
-  },
-  {
-    "id": "sig-1796982290568-MABEL",
-    "timestamp": "2026-12-11T09:44:50.338Z",
-    "tradingDate": "2026-12-11",
-    "symbol": "MABEL",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 474.9,
-    "score": 100
-  },
-  {
-    "id": "sig-1796891238490-MEPDL",
-    "tradingDate": "2026-12-10",
-    "symbol": "MEPDL",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 569,
-    "score": 73.2,
-    "timestamp": "2026-12-10T08:27:18.291Z"
-  },
-  {
     "id": "sig-1796891440232-RFPL",
+    "timestamp": "2026-12-10T08:23:21.759Z",
     "tradingDate": "2026-12-10",
     "symbol": "RFPL",
     "category": "Weakening Momentum",
     "entryPrice": 381.2,
-    "score": 71,
-    "timestamp": "2026-12-10T08:23:21.759Z"
-  },
-  {
-    "id": "sig-1796891001922-MEPDL",
-    "tradingDate": "2026-12-10",
-    "symbol": "MEPDL",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 568,
-    "score": 72.5,
-    "timestamp": "2026-12-10T08:23:21.759Z"
-  },
-  {
-    "id": "sig-1796891173966-USHEC",
-    "tradingDate": "2026-12-10",
-    "symbol": "USHEC",
-    "category": "High Relative Volume",
-    "entryPrice": 530,
-    "score": 97,
-    "timestamp": "2026-12-10T08:21:19.763Z"
-  },
-  {
-    "id": "sig-1796890879938-USHEC",
-    "tradingDate": "2026-12-10",
-    "symbol": "USHEC",
-    "category": "Selling Pressure Watchlist",
-    "entryPrice": 530,
-    "score": 98.5,
-    "timestamp": "2026-12-10T08:21:19.763Z"
-  },
-  {
-    "id": "sig-1796890831216-BNHC",
-    "tradingDate": "2026-12-10",
-    "symbol": "BNHC",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 260.3,
-    "score": 94.5,
-    "timestamp": "2026-12-10T08:20:31.030Z"
-  },
-  {
-    "id": "sig-1796890959592-KHPL",
-    "tradingDate": "2026-12-10",
-    "symbol": "KHPL",
-    "category": "Weakening Momentum",
-    "entryPrice": 535.5,
-    "score": 84,
-    "timestamp": "2026-12-10T08:19:19.980Z"
-  },
-  {
-    "id": "sig-1796890725195-YMHL",
-    "tradingDate": "2026-12-10",
-    "symbol": "YMHL",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 415.9,
-    "score": 82.4,
-    "timestamp": "2026-12-10T08:18:45.040Z"
-  },
-  {
-    "id": "sig-1796890767883-BNHC",
-    "tradingDate": "2026-12-10",
-    "symbol": "BNHC",
-    "category": "High Relative Turnover",
-    "entryPrice": 256,
-    "score": 87.3,
-    "timestamp": "2026-12-10T08:17:43.318Z"
-  },
-  {
-    "id": "sig-1796890722964-MNBBL",
-    "tradingDate": "2026-12-10",
-    "symbol": "MNBBL",
-    "category": "High Relative Volume",
-    "entryPrice": 332.7,
-    "score": 73,
-    "timestamp": "2026-12-10T08:17:43.318Z"
-  },
-  {
-    "id": "sig-1796890722963-RHGCL",
-    "tradingDate": "2026-12-10",
-    "symbol": "RHGCL",
-    "category": "High Relative Volume",
-    "entryPrice": 250,
-    "score": 74.2,
-    "timestamp": "2026-12-10T08:17:43.318Z"
-  },
-  {
-    "id": "sig-1796890722963-ECL",
-    "tradingDate": "2026-12-10",
-    "symbol": "ECL",
-    "category": "Price Breakout Watchlist",
-    "entryPrice": 974,
-    "score": 72.4,
-    "timestamp": "2026-12-10T08:17:43.318Z"
-  },
-  {
-    "id": "sig-1796890722961-CFCL",
-    "tradingDate": "2026-12-10",
-    "symbol": "CFCL",
-    "category": "High Relative Turnover",
-    "entryPrice": 586,
-    "score": 80.9,
-    "timestamp": "2026-12-10T08:17:43.318Z"
-  },
-  {
-    "id": "sig-1796890722960-RURU",
-    "tradingDate": "2026-12-10",
-    "symbol": "RURU",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 595,
-    "score": 84,
-    "timestamp": "2026-12-10T08:17:43.318Z"
-  },
-  {
-    "id": "sig-1796890722959-BNHC",
-    "tradingDate": "2026-12-10",
-    "symbol": "BNHC",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 256,
-    "score": 87.2,
-    "timestamp": "2026-12-10T08:17:43.318Z"
+    "score": 71
   },
   {
     "id": "sig-1796891346076-IHL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
     "tradingDate": "2026-12-10",
     "symbol": "IHL",
     "category": "High Relative Turnover",
     "entryPrice": 302.9,
-    "score": 89.5,
-    "timestamp": "2026-12-10T08:17:42.086Z"
+    "score": 89.5
   },
   {
-    "id": "sig-1796891238489-STC",
+    "id": "sig-1796891238490-MEPDL",
+    "timestamp": "2026-12-10T08:27:18.291Z",
     "tradingDate": "2026-12-10",
-    "symbol": "STC",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 5830,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796891007796-RURU",
-    "tradingDate": "2026-12-10",
-    "symbol": "RURU",
-    "category": "High Relative Turnover",
-    "entryPrice": 595,
-    "score": 83,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890959592-MBL",
-    "tradingDate": "2026-12-10",
-    "symbol": "MBL",
+    "symbol": "MEPDL",
     "category": "Momentum Reversal Candidate",
-    "entryPrice": 282.9,
-    "score": 69.9,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890879938-PRIN",
-    "tradingDate": "2026-12-10",
-    "symbol": "PRIN",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 605.1,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890809762-MKHL",
-    "tradingDate": "2026-12-10",
-    "symbol": "MKHL",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 499,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890725196-PCIL",
-    "tradingDate": "2026-12-10",
-    "symbol": "PCIL",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 512,
-    "score": 68,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890722966-HATHY",
-    "tradingDate": "2026-12-10",
-    "symbol": "HATHY",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 414.6,
-    "score": 71.9,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890722965-UNHPL",
-    "tradingDate": "2026-12-10",
-    "symbol": "UNHPL",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 383,
-    "score": 72.5,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890722965-HFIN",
-    "tradingDate": "2026-12-10",
-    "symbol": "HFIN",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 456.3,
-    "score": 73.8,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890722964-NABBC",
-    "tradingDate": "2026-12-10",
-    "symbol": "NABBC",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 595,
-    "score": 71.4,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890722962-UAIL",
-    "tradingDate": "2026-12-10",
-    "symbol": "UAIL",
-    "category": "Weakening Momentum",
-    "entryPrice": 359,
-    "score": 73.5,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890722961-SPC",
-    "tradingDate": "2026-12-10",
-    "symbol": "SPC",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 429.1,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890722961-PRIN",
-    "tradingDate": "2026-12-10",
-    "symbol": "PRIN",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 607.7,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890722959-SIPD",
-    "tradingDate": "2026-12-10",
-    "symbol": "SIPD",
-    "category": "High Relative Turnover",
-    "entryPrice": 528.2,
-    "score": 85,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890722957-MLBSL",
-    "tradingDate": "2026-12-10",
-    "symbol": "MLBSL",
-    "category": "High Relative Turnover",
-    "entryPrice": 1011,
-    "score": 93.7,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662328-MLBL",
-    "tradingDate": "2026-12-10",
-    "symbol": "MLBL",
-    "category": "Weakening Momentum",
-    "entryPrice": 367.1,
-    "score": 83.7,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662326-RAWA",
-    "tradingDate": "2026-12-10",
-    "symbol": "RAWA",
-    "category": "Weakening Momentum",
-    "entryPrice": 415.2,
-    "score": 72.5,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662326-UPPER",
-    "tradingDate": "2026-12-10",
-    "symbol": "UPPER",
-    "category": "Weakening Momentum",
-    "entryPrice": 187.9,
-    "score": 80.8,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662325-KBL",
-    "tradingDate": "2026-12-10",
-    "symbol": "KBL",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 236.6,
-    "score": 69.1,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662324-TPKHL",
-    "tradingDate": "2026-12-10",
-    "symbol": "TPKHL",
-    "category": "Weakening Momentum",
-    "entryPrice": 401.5,
-    "score": 70.3,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662323-KDL",
-    "tradingDate": "2026-12-10",
-    "symbol": "KDL",
-    "category": "Weakening Momentum",
-    "entryPrice": 448,
-    "score": 71.2,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662323-SABBL",
-    "tradingDate": "2026-12-10",
-    "symbol": "SABBL",
-    "category": "Weakening Momentum",
-    "entryPrice": 738.1,
-    "score": 77.6,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662322-BHPL",
-    "tradingDate": "2026-12-10",
-    "symbol": "BHPL",
-    "category": "Weakening Momentum",
-    "entryPrice": 417,
-    "score": 69.5,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662322-SIKLES",
-    "tradingDate": "2026-12-10",
-    "symbol": "SIKLES",
-    "category": "Weakening Momentum",
-    "entryPrice": 515.3,
-    "score": 84,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662321-SOPL",
-    "tradingDate": "2026-12-10",
-    "symbol": "SOPL",
-    "category": "Weakening Momentum",
-    "entryPrice": 501.2,
-    "score": 80.4,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662321-SAGAR",
-    "tradingDate": "2026-12-10",
-    "symbol": "SAGAR",
-    "category": "Weakening Momentum",
-    "entryPrice": 1444,
-    "score": 79.5,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662320-PROFL",
-    "tradingDate": "2026-12-10",
-    "symbol": "PROFL",
-    "category": "Weakening Momentum",
-    "entryPrice": 359.2,
-    "score": 75,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662320-RLFL",
-    "tradingDate": "2026-12-10",
-    "symbol": "RLFL",
-    "category": "Weakening Momentum",
-    "entryPrice": 397.9,
-    "score": 83.4,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662319-ALBSL",
-    "tradingDate": "2026-12-10",
-    "symbol": "ALBSL",
-    "category": "Weakening Momentum",
-    "entryPrice": 1037.8,
-    "score": 75.9,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662319-NLG",
-    "tradingDate": "2026-12-10",
-    "symbol": "NLG",
-    "category": "Weakening Momentum",
-    "entryPrice": 481,
-    "score": 71.5,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662318-FOWAD",
-    "tradingDate": "2026-12-10",
-    "symbol": "FOWAD",
-    "category": "Weakening Momentum",
-    "entryPrice": 770,
-    "score": 88.2,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662318-MEL",
-    "tradingDate": "2026-12-10",
-    "symbol": "MEL",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 210,
-    "score": 87.7,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662317-PFL",
-    "tradingDate": "2026-12-10",
-    "symbol": "PFL",
-    "category": "Weakening Momentum",
-    "entryPrice": 300.1,
-    "score": 93.3,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662316-NMIC",
-    "tradingDate": "2026-12-10",
-    "symbol": "NMIC",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 670,
-    "score": 84.6,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662315-KMCDB",
-    "tradingDate": "2026-12-10",
-    "symbol": "KMCDB",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 768,
-    "score": 85.4,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662315-HATHY",
-    "tradingDate": "2026-12-10",
-    "symbol": "HATHY",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 414.6,
-    "score": 86.4,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662314-SPC",
-    "tradingDate": "2026-12-10",
-    "symbol": "SPC",
-    "category": "High Relative Turnover",
-    "entryPrice": 429.1,
-    "score": 78,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662313-RBCL",
-    "tradingDate": "2026-12-10",
-    "symbol": "RBCL",
-    "category": "Selling Pressure Watchlist",
-    "entryPrice": 14571.1,
-    "score": 77.6,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662313-PRIN",
-    "tradingDate": "2026-12-10",
-    "symbol": "PRIN",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 607.7,
-    "score": 90.3,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662312-RURU",
-    "tradingDate": "2026-12-10",
-    "symbol": "RURU",
-    "category": "High Relative Volume",
-    "entryPrice": 595,
-    "score": 73.7,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662312-NIMB",
-    "tradingDate": "2026-12-10",
-    "symbol": "NIMB",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 214,
-    "score": 83.4,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662311-UAIL",
-    "tradingDate": "2026-12-10",
-    "symbol": "UAIL",
-    "category": "High Relative Turnover",
-    "entryPrice": 359,
-    "score": 74.5,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662311-SJLIC",
-    "tradingDate": "2026-12-10",
-    "symbol": "SJLIC",
-    "category": "Weakening Momentum",
-    "entryPrice": 427.2,
-    "score": 93.1,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662310-JFL",
-    "tradingDate": "2026-12-10",
-    "symbol": "JFL",
-    "category": "Weakening Momentum",
-    "entryPrice": 264,
-    "score": 94,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662310-CORBL",
-    "tradingDate": "2026-12-10",
-    "symbol": "CORBL",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 598.5,
-    "score": 84,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662309-GMLI",
-    "tradingDate": "2026-12-10",
-    "symbol": "GMLI",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 790,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662308-MSLB",
-    "tradingDate": "2026-12-10",
-    "symbol": "MSLB",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 1175,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662306-MKHL",
-    "tradingDate": "2026-12-10",
-    "symbol": "MKHL",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 499,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662306-STC",
-    "tradingDate": "2026-12-10",
-    "symbol": "STC",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 5820,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662305-PBD93",
-    "tradingDate": "2026-12-10",
-    "symbol": "PBD93",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 1150,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662305-AKPL",
-    "tradingDate": "2026-12-10",
-    "symbol": "AKPL",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 247,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662304-MLBSL",
-    "tradingDate": "2026-12-10",
-    "symbol": "MLBSL",
-    "category": "High Relative Volume",
-    "entryPrice": 1011,
-    "score": 97,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662304-SINDU",
-    "tradingDate": "2026-12-10",
-    "symbol": "SINDU",
-    "category": "Selling Pressure Watchlist",
-    "entryPrice": 390,
-    "score": 82.5,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662303-IHL",
-    "tradingDate": "2026-12-10",
-    "symbol": "IHL",
-    "category": "High Relative Volume",
-    "entryPrice": 300.4,
-    "score": 89.4,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662303-SIPD",
-    "tradingDate": "2026-12-10",
-    "symbol": "SIPD",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 528.2,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662302-SNORL",
-    "tradingDate": "2026-12-10",
-    "symbol": "SNORL",
-    "category": "Price Breakout Watchlist",
-    "entryPrice": 728,
-    "score": 88.4,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662302-HIMSTAR",
-    "tradingDate": "2026-12-10",
-    "symbol": "HIMSTAR",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 602.3,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
-  },
-  {
-    "id": "sig-1796890662301-RBCLPO",
-    "tradingDate": "2026-12-10",
-    "symbol": "RBCLPO",
-    "category": "Selling Pressure Watchlist",
-    "entryPrice": 12125,
-    "score": 100,
-    "timestamp": "2026-12-10T08:17:42.086Z"
+    "entryPrice": 569,
+    "score": 73.2
   },
   {
     "id": "sig-1796891238490-UAIL",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "UAIL",
     "category": "Potential Breakout Watchlist",
     "entryPrice": 359.9,
-    "score": 75.1,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 75.1
+  },
+  {
+    "id": "sig-1796891238489-STC",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "STC",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 5830,
+    "score": 100
+  },
+  {
+    "id": "sig-1796891173966-USHEC",
+    "timestamp": "2026-12-10T08:21:19.763Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "USHEC",
+    "category": "High Relative Volume",
+    "entryPrice": 530,
+    "score": 97
   },
   {
     "id": "sig-1796891121494-CORBL",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "CORBL",
     "category": "High Relative Volume",
     "entryPrice": 596,
-    "score": 72.9,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 72.9
   },
   {
     "id": "sig-1796891109383-NFS",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "NFS",
     "category": "High Relative Turnover",
     "entryPrice": 515.1,
-    "score": 97,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 97
+  },
+  {
+    "id": "sig-1796891007796-RURU",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "RURU",
+    "category": "High Relative Turnover",
+    "entryPrice": 595,
+    "score": 83
+  },
+  {
+    "id": "sig-1796891001922-MEPDL",
+    "timestamp": "2026-12-10T08:23:21.759Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "MEPDL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 568,
+    "score": 72.5
+  },
+  {
+    "id": "sig-1796890959592-MBL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "MBL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 282.9,
+    "score": 69.9
+  },
+  {
+    "id": "sig-1796890959592-KHPL",
+    "timestamp": "2026-12-10T08:19:19.980Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "KHPL",
+    "category": "Weakening Momentum",
+    "entryPrice": 535.5,
+    "score": 84
+  },
+  {
+    "id": "sig-1796890879938-PRIN",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "PRIN",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 605.1,
+    "score": 100
+  },
+  {
+    "id": "sig-1796890879938-USHEC",
+    "timestamp": "2026-12-10T08:21:19.763Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "USHEC",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 530,
+    "score": 98.5
+  },
+  {
+    "id": "sig-1796890831216-BNHC",
+    "timestamp": "2026-12-10T08:20:31.030Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "BNHC",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 260.3,
+    "score": 94.5
+  },
+  {
+    "id": "sig-1796890809762-MKHL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "MKHL",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 499,
+    "score": 100
+  },
+  {
+    "id": "sig-1796890767883-BNHC",
+    "timestamp": "2026-12-10T08:17:43.318Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "BNHC",
+    "category": "High Relative Turnover",
+    "entryPrice": 256,
+    "score": 87.3
+  },
+  {
+    "id": "sig-1796890725196-PCIL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "PCIL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 512,
+    "score": 68
+  },
+  {
+    "id": "sig-1796890725195-YMHL",
+    "timestamp": "2026-12-10T08:18:45.040Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "YMHL",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 415.9,
+    "score": 82.4
+  },
+  {
+    "id": "sig-1796890722966-HATHY",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "HATHY",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 414.6,
+    "score": 71.9
+  },
+  {
+    "id": "sig-1796890722965-UNHPL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "UNHPL",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 383,
+    "score": 72.5
+  },
+  {
+    "id": "sig-1796890722965-HFIN",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "HFIN",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 456.3,
+    "score": 73.8
+  },
+  {
+    "id": "sig-1796890722964-NABBC",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "NABBC",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 595,
+    "score": 71.4
+  },
+  {
+    "id": "sig-1796890722964-MNBBL",
+    "timestamp": "2026-12-10T08:17:43.318Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "MNBBL",
+    "category": "High Relative Volume",
+    "entryPrice": 332.7,
+    "score": 73
+  },
+  {
+    "id": "sig-1796890722963-RHGCL",
+    "timestamp": "2026-12-10T08:17:43.318Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "RHGCL",
+    "category": "High Relative Volume",
+    "entryPrice": 250,
+    "score": 74.2
+  },
+  {
+    "id": "sig-1796890722963-ECL",
+    "timestamp": "2026-12-10T08:17:43.318Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "ECL",
+    "category": "Price Breakout Watchlist",
+    "entryPrice": 974,
+    "score": 72.4
+  },
+  {
+    "id": "sig-1796890722962-UAIL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "UAIL",
+    "category": "Weakening Momentum",
+    "entryPrice": 359,
+    "score": 73.5
   },
   {
     "id": "sig-1796890722962-GUFL",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "GUFL",
     "category": "High Relative Turnover",
     "entryPrice": 513,
-    "score": 79.9,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 79.9
+  },
+  {
+    "id": "sig-1796890722961-SPC",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "SPC",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 429.1,
+    "score": 100
+  },
+  {
+    "id": "sig-1796890722961-PRIN",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "PRIN",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 607.7,
+    "score": 100
+  },
+  {
+    "id": "sig-1796890722961-CFCL",
+    "timestamp": "2026-12-10T08:17:43.318Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "CFCL",
+    "category": "High Relative Turnover",
+    "entryPrice": 586,
+    "score": 80.9
+  },
+  {
+    "id": "sig-1796890722960-RURU",
+    "timestamp": "2026-12-10T08:17:43.318Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "RURU",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 595,
+    "score": 84
   },
   {
     "id": "sig-1796890722960-MPFL",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "MPFL",
     "category": "High Relative Turnover",
     "entryPrice": 557.5,
-    "score": 87.4,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 87.4
+  },
+  {
+    "id": "sig-1796890722959-BNHC",
+    "timestamp": "2026-12-10T08:17:43.318Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "BNHC",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 256,
+    "score": 87.2
+  },
+  {
+    "id": "sig-1796890722959-SIPD",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "SIPD",
+    "category": "High Relative Turnover",
+    "entryPrice": 528.2,
+    "score": 85
+  },
+  {
+    "id": "sig-1796890722957-MLBSL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "MLBSL",
+    "category": "High Relative Turnover",
+    "entryPrice": 1011,
+    "score": 93.7
+  },
+  {
+    "id": "sig-1796890662328-MLBL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "MLBL",
+    "category": "Weakening Momentum",
+    "entryPrice": 367.1,
+    "score": 83.7
   },
   {
     "id": "sig-1796890662327-SPDL",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "SPDL",
     "category": "Weakening Momentum",
     "entryPrice": 346.1,
-    "score": 84,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 84
+  },
+  {
+    "id": "sig-1796890662326-RAWA",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "RAWA",
+    "category": "Weakening Momentum",
+    "entryPrice": 415.2,
+    "score": 72.5
+  },
+  {
+    "id": "sig-1796890662326-UPPER",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "UPPER",
+    "category": "Weakening Momentum",
+    "entryPrice": 187.9,
+    "score": 80.8
+  },
+  {
+    "id": "sig-1796890662325-KBL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "KBL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 236.6,
+    "score": 69.1
   },
   {
     "id": "sig-1796890662325-BFC",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "BFC",
     "category": "Weakening Momentum",
     "entryPrice": 494.8,
-    "score": 71.5,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 71.5
+  },
+  {
+    "id": "sig-1796890662324-TPKHL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "TPKHL",
+    "category": "Weakening Momentum",
+    "entryPrice": 401.5,
+    "score": 70.3
   },
   {
     "id": "sig-1796890662324-NBL",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "NBL",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 316.3,
-    "score": 68.6,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 68.6
+  },
+  {
+    "id": "sig-1796890662323-KDL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "KDL",
+    "category": "Weakening Momentum",
+    "entryPrice": 448,
+    "score": 71.2
+  },
+  {
+    "id": "sig-1796890662323-SABBL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "SABBL",
+    "category": "Weakening Momentum",
+    "entryPrice": 738.1,
+    "score": 77.6
+  },
+  {
+    "id": "sig-1796890662322-BHPL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "BHPL",
+    "category": "Weakening Momentum",
+    "entryPrice": 417,
+    "score": 69.5
+  },
+  {
+    "id": "sig-1796890662322-SIKLES",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "SIKLES",
+    "category": "Weakening Momentum",
+    "entryPrice": 515.3,
+    "score": 84
+  },
+  {
+    "id": "sig-1796890662321-SOPL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "SOPL",
+    "category": "Weakening Momentum",
+    "entryPrice": 501.2,
+    "score": 80.4
+  },
+  {
+    "id": "sig-1796890662321-SAGAR",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "SAGAR",
+    "category": "Weakening Momentum",
+    "entryPrice": 1444,
+    "score": 79.5
+  },
+  {
+    "id": "sig-1796890662320-PROFL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "PROFL",
+    "category": "Weakening Momentum",
+    "entryPrice": 359.2,
+    "score": 75
+  },
+  {
+    "id": "sig-1796890662320-RLFL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "RLFL",
+    "category": "Weakening Momentum",
+    "entryPrice": 397.9,
+    "score": 83.4
+  },
+  {
+    "id": "sig-1796890662319-ALBSL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "ALBSL",
+    "category": "Weakening Momentum",
+    "entryPrice": 1037.8,
+    "score": 75.9
+  },
+  {
+    "id": "sig-1796890662319-NLG",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "NLG",
+    "category": "Weakening Momentum",
+    "entryPrice": 481,
+    "score": 71.5
+  },
+  {
+    "id": "sig-1796890662318-FOWAD",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "FOWAD",
+    "category": "Weakening Momentum",
+    "entryPrice": 770,
+    "score": 88.2
+  },
+  {
+    "id": "sig-1796890662318-MEL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "MEL",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 210,
+    "score": 87.7
+  },
+  {
+    "id": "sig-1796890662317-PFL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "PFL",
+    "category": "Weakening Momentum",
+    "entryPrice": 300.1,
+    "score": 93.3
   },
   {
     "id": "sig-1796890662316-CFCL",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "CFCL",
     "category": "Turnover Explosion",
     "entryPrice": 584.2,
-    "score": 70.9,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 70.9
+  },
+  {
+    "id": "sig-1796890662316-NMIC",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "NMIC",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 670,
+    "score": 84.6
+  },
+  {
+    "id": "sig-1796890662315-KMCDB",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "KMCDB",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 768,
+    "score": 85.4
+  },
+  {
+    "id": "sig-1796890662315-HATHY",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "HATHY",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 414.6,
+    "score": 86.4
   },
   {
     "id": "sig-1796890662314-JBLB",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "JBLB",
     "category": "High Relative Volume",
     "entryPrice": 1216,
-    "score": 72.4,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 72.4
+  },
+  {
+    "id": "sig-1796890662314-SPC",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "SPC",
+    "category": "High Relative Turnover",
+    "entryPrice": 429.1,
+    "score": 78
+  },
+  {
+    "id": "sig-1796890662313-RBCL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "RBCL",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 14571.1,
+    "score": 77.6
+  },
+  {
+    "id": "sig-1796890662313-PRIN",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "PRIN",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 607.7,
+    "score": 90.3
+  },
+  {
+    "id": "sig-1796890662312-RURU",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "RURU",
+    "category": "High Relative Volume",
+    "entryPrice": 595,
+    "score": 73.7
+  },
+  {
+    "id": "sig-1796890662312-NIMB",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "NIMB",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 214,
+    "score": 83.4
+  },
+  {
+    "id": "sig-1796890662311-UAIL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "UAIL",
+    "category": "High Relative Turnover",
+    "entryPrice": 359,
+    "score": 74.5
+  },
+  {
+    "id": "sig-1796890662311-SJLIC",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "SJLIC",
+    "category": "Weakening Momentum",
+    "entryPrice": 427.2,
+    "score": 93.1
+  },
+  {
+    "id": "sig-1796890662310-JFL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "JFL",
+    "category": "Weakening Momentum",
+    "entryPrice": 264,
+    "score": 94
+  },
+  {
+    "id": "sig-1796890662310-CORBL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "CORBL",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 598.5,
+    "score": 84
+  },
+  {
+    "id": "sig-1796890662309-GMLI",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "GMLI",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 790,
+    "score": 100
   },
   {
     "id": "sig-1796890662309-UNHPL",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "UNHPL",
     "category": "High Relative Turnover",
     "entryPrice": 383,
-    "score": 84.1,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 84.1
   },
   {
     "id": "sig-1796890662308-GUFL",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "GUFL",
     "category": "High Relative Volume",
     "entryPrice": 513,
-    "score": 97,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 97
+  },
+  {
+    "id": "sig-1796890662308-MSLB",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "MSLB",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 1175,
+    "score": 100
   },
   {
     "id": "sig-1796890662307-MPFL",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "MPFL",
     "category": "High Relative Volume",
     "entryPrice": 557.5,
-    "score": 97,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 97
   },
   {
     "id": "sig-1796890662307-NFS",
+    "timestamp": "2026-12-09T10:05:52.614Z",
     "tradingDate": "2026-12-10",
     "symbol": "NFS",
     "category": "Strong Volume Breakout",
     "entryPrice": 515,
-    "score": 100,
-    "timestamp": "2026-12-09T10:05:52.614Z"
+    "score": 100
   },
   {
-    "id": "sig-1796810577050-RURU",
+    "id": "sig-1796890662306-MKHL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "MKHL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 499,
+    "score": 100
+  },
+  {
+    "id": "sig-1796890662306-STC",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "STC",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 5820,
+    "score": 100
+  },
+  {
+    "id": "sig-1796890662305-PBD93",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "PBD93",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 1150,
+    "score": 100
+  },
+  {
+    "id": "sig-1796890662305-AKPL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "AKPL",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 247,
+    "score": 100
+  },
+  {
+    "id": "sig-1796890662304-MLBSL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "MLBSL",
+    "category": "High Relative Volume",
+    "entryPrice": 1011,
+    "score": 97
+  },
+  {
+    "id": "sig-1796890662304-SINDU",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "SINDU",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 390,
+    "score": 82.5
+  },
+  {
+    "id": "sig-1796890662303-IHL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "IHL",
+    "category": "High Relative Volume",
+    "entryPrice": 300.4,
+    "score": 89.4
+  },
+  {
+    "id": "sig-1796890662303-SIPD",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "SIPD",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 528.2,
+    "score": 100
+  },
+  {
+    "id": "sig-1796890662302-SNORL",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "SNORL",
+    "category": "Price Breakout Watchlist",
+    "entryPrice": 728,
+    "score": 88.4
+  },
+  {
+    "id": "sig-1796890662302-HIMSTAR",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "HIMSTAR",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 602.3,
+    "score": 100
+  },
+  {
+    "id": "sig-1796890662301-RBCLPO",
+    "timestamp": "2026-12-10T08:17:42.086Z",
+    "tradingDate": "2026-12-10",
+    "symbol": "RBCLPO",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 12125,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810752662-RURU",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "RURU",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 592,
-    "score": 74.7,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 74.7
   },
   {
-    "id": "sig-1796810577049-BHDC",
+    "id": "sig-1796810752662-BHDC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "BHDC",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 430,
-    "score": 73.5,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 73.5
   },
   {
-    "id": "sig-1796810577049-SMJC",
+    "id": "sig-1796810752662-SMJC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "SMJC",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 423,
-    "score": 72.2,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 72.2
   },
   {
-    "id": "sig-1796810577048-SPDL",
+    "id": "sig-1796810752661-SPDL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "SPDL",
     "category": "Weakening Momentum",
     "entryPrice": 346.4,
-    "score": 72.7,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 72.7
   },
   {
-    "id": "sig-1796810577048-TPC",
+    "id": "sig-1796810752661-TPC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "TPC",
     "category": "Weakening Momentum",
     "entryPrice": 373.4,
-    "score": 74.6,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 74.6
   },
   {
-    "id": "sig-1796810577047-SKHL",
+    "id": "sig-1796810752660-SKHL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "SKHL",
     "category": "Weakening Momentum",
     "entryPrice": 592.7,
-    "score": 81.7,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 81.7
   },
   {
-    "id": "sig-1796810577047-SAGAR",
+    "id": "sig-1796810752659-SAGAR",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "SAGAR",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 1440,
-    "score": 72.8,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 72.8
   },
   {
-    "id": "sig-1796810577047-NBL",
+    "id": "sig-1796810752659-NBL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "NBL",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 314.5,
-    "score": 68.5,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 68.5
   },
   {
-    "id": "sig-1796810577046-CZBIL",
+    "id": "sig-1796810752658-CZBIL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "CZBIL",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 225.9,
-    "score": 78,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 78
   },
   {
-    "id": "sig-1796810577046-NIMB",
+    "id": "sig-1796810752658-NIMB",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "NIMB",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 210.8,
-    "score": 71.3,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 71.3
   },
   {
-    "id": "sig-1796810577045-API",
+    "id": "sig-1796810752658-API",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "API",
     "category": "Weakening Momentum",
     "entryPrice": 313.6,
-    "score": 80,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 80
   },
   {
-    "id": "sig-1796810577045-ECL",
+    "id": "sig-1796810752657-ECL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "ECL",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 928,
-    "score": 78,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 78
   },
   {
-    "id": "sig-1796810577044-CREST",
+    "id": "sig-1796810752656-CREST",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "CREST",
     "category": "Weakening Momentum",
     "entryPrice": 889.5,
-    "score": 69.9,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 69.9
   },
   {
-    "id": "sig-1796810577044-HDL",
+    "id": "sig-1796810752656-HDL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "HDL",
     "category": "Weakening Momentum",
     "entryPrice": 1320,
-    "score": 76.7,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 76.7
   },
   {
-    "id": "sig-1796810577043-CITY",
+    "id": "sig-1796810752655-CITY",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "CITY",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 314,
-    "score": 78,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 78
   },
   {
-    "id": "sig-1796810577043-MFIL",
+    "id": "sig-1796810752655-MFIL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "MFIL",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 675,
-    "score": 78,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 78
   },
   {
-    "id": "sig-1796810577042-BFC",
+    "id": "sig-1796810752654-BFC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "BFC",
     "category": "Weakening Momentum",
     "entryPrice": 494,
-    "score": 69,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 69
   },
   {
-    "id": "sig-1796810577042-SMH",
+    "id": "sig-1796810752654-SMH",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "SMH",
     "category": "Potential Breakout Watchlist",
     "entryPrice": 582,
-    "score": 85.9,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 85.9
   },
   {
-    "id": "sig-1796810577041-BHPL",
+    "id": "sig-1796810752653-BHPL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "BHPL",
     "category": "Potential Breakout Watchlist",
     "entryPrice": 418.1,
-    "score": 89.9,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 89.9
   },
   {
-    "id": "sig-1796810577041-MKHL",
+    "id": "sig-1796810752653-MKHL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "MKHL",
     "category": "Accumulation-Like Activity",
     "entryPrice": 485,
-    "score": 78.5,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 78.5
   },
   {
-    "id": "sig-1796810577041-SNORL",
+    "id": "sig-1796810752652-SNORL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "SNORL",
     "category": "Early Momentum Candidate",
     "entryPrice": 686,
-    "score": 70.1,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 70.1
   },
   {
-    "id": "sig-1796810577040-SHPC",
+    "id": "sig-1796810752652-SHPC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "SHPC",
     "category": "Potential Breakout Watchlist",
     "entryPrice": 573.7,
-    "score": 86.3,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 86.3
   },
   {
-    "id": "sig-1796810577039-PROFL",
+    "id": "sig-1796810752652-PROFL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "PROFL",
     "category": "Early Momentum Candidate",
     "entryPrice": 356.8,
-    "score": 75.6,
-    "timestamp": "2026-12-09T10:02:56.956Z"
+    "score": 75.6
   },
   {
-    "id": "sig-1796810577039-KBSH",
-    "tradingDate": "2026-12-09",
-    "symbol": "KBSH",
-    "category": "Weakening Momentum",
-    "entryPrice": 786,
-    "score": 94,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577038-ULBSL",
-    "tradingDate": "2026-12-09",
-    "symbol": "ULBSL",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 2520,
-    "score": 78,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577038-DHEL",
-    "tradingDate": "2026-12-09",
-    "symbol": "DHEL",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 453.8,
-    "score": 72.4,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577037-BEDC",
-    "tradingDate": "2026-12-09",
-    "symbol": "BEDC",
-    "category": "High Relative Volume",
-    "entryPrice": 292,
-    "score": 71.8,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577037-SPL",
-    "tradingDate": "2026-12-09",
-    "symbol": "SPL",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 518,
-    "score": 84,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577036-GFCL",
-    "tradingDate": "2026-12-09",
-    "symbol": "GFCL",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 559.8,
-    "score": 82.9,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577036-RNLI",
-    "tradingDate": "2026-12-09",
-    "symbol": "RNLI",
-    "category": "High Relative Volume",
-    "entryPrice": 441,
-    "score": 78.2,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577035-HEI",
-    "tradingDate": "2026-12-09",
-    "symbol": "HEI",
-    "category": "High Relative Volume",
-    "entryPrice": 411.8,
-    "score": 75.1,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577035-GRDBL",
-    "tradingDate": "2026-12-09",
-    "symbol": "GRDBL",
-    "category": "High Relative Volume",
-    "entryPrice": 862,
-    "score": 82.2,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577034-SARBTM",
-    "tradingDate": "2026-12-09",
-    "symbol": "SARBTM",
-    "category": "Selling Pressure Watchlist",
-    "entryPrice": 678,
-    "score": 75.6,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577034-CORBL",
-    "tradingDate": "2026-12-09",
-    "symbol": "CORBL",
-    "category": "Weakening Momentum",
-    "entryPrice": 593,
-    "score": 90.3,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577033-SAPIL",
-    "tradingDate": "2026-12-09",
-    "symbol": "SAPIL",
-    "category": "Price Breakout Watchlist",
-    "entryPrice": 977.4,
-    "score": 100,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577032-GMFIL",
-    "tradingDate": "2026-12-09",
-    "symbol": "GMFIL",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 399.1,
-    "score": 100,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810752642-NUBL",
-    "tradingDate": "2026-12-09",
-    "symbol": "NUBL",
-    "category": "High Relative Volume",
-    "entryPrice": 603.1,
-    "score": 94.5,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577032-ICFC",
-    "tradingDate": "2026-12-09",
-    "symbol": "ICFC",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 618.1,
-    "score": 83.5,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577031-NIL",
-    "tradingDate": "2026-12-09",
-    "symbol": "NIL",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 529.8,
-    "score": 99.6,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577030-RMF2",
-    "tradingDate": "2026-12-09",
-    "symbol": "RMF2",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 9.44,
-    "score": 100,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577031-RBBD2088",
-    "tradingDate": "2026-12-09",
-    "symbol": "RBBD2088",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 1118,
-    "score": 100,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577029-RLFL",
-    "tradingDate": "2026-12-09",
-    "symbol": "RLFL",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 397.8,
-    "score": 91.6,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577029-UNHPL",
-    "tradingDate": "2026-12-09",
-    "symbol": "UNHPL",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 379,
-    "score": 100,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577029-PFL",
-    "tradingDate": "2026-12-09",
-    "symbol": "PFL",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 303,
-    "score": 96.4,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577028-RBCLPO",
-    "tradingDate": "2026-12-09",
-    "symbol": "RBCLPO",
-    "category": "Price Breakout Watchlist",
-    "entryPrice": 12508,
-    "score": 100,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577028-PPCL",
-    "tradingDate": "2026-12-09",
-    "symbol": "PPCL",
-    "category": "High Relative Volume",
-    "entryPrice": 346,
-    "score": 97,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577027-GUFL",
-    "tradingDate": "2026-12-09",
-    "symbol": "GUFL",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 515,
-    "score": 100,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577027-MPFL",
-    "tradingDate": "2026-12-09",
-    "symbol": "MPFL",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 559.9,
-    "score": 99.5,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577026-NFS",
-    "tradingDate": "2026-12-09",
-    "symbol": "NFS",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 499.1,
-    "score": 100,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577025-JBLB",
-    "tradingDate": "2026-12-09",
-    "symbol": "JBLB",
-    "category": "Selling Pressure Watchlist",
-    "entryPrice": 1212,
-    "score": 100,
-    "timestamp": "2026-12-09T10:02:56.956Z"
-  },
-  {
-    "id": "sig-1796810577039-NIMBPO",
+    "id": "sig-1796810752651-NIMBPO",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "NIMBPO",
     "category": "Potential Breakout Watchlist",
     "entryPrice": 160.1,
-    "score": 88.2,
-    "timestamp": "2026-12-07T09:28:40.967Z"
+    "score": 88.2
   },
   {
-    "id": "sig-1796810577038-NWCL",
+    "id": "sig-1796810752650-KBSH",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "KBSH",
+    "category": "Weakening Momentum",
+    "entryPrice": 786,
+    "score": 94
+  },
+  {
+    "id": "sig-1796810752650-ULBSL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "ULBSL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 2520,
+    "score": 78
+  },
+  {
+    "id": "sig-1796810752650-DHEL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "DHEL",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 453.8,
+    "score": 72.4
+  },
+  {
+    "id": "sig-1796810752649-NWCL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "NWCL",
     "category": "High Relative Volume",
     "entryPrice": 387.9,
-    "score": 85.2,
-    "timestamp": "2026-12-07T09:28:40.967Z"
+    "score": 85.2
   },
   {
-    "id": "sig-1796810577036-ADBL",
+    "id": "sig-1796810752649-BEDC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "BEDC",
+    "category": "High Relative Volume",
+    "entryPrice": 292,
+    "score": 71.8
+  },
+  {
+    "id": "sig-1796810752648-SPL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SPL",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 518,
+    "score": 84
+  },
+  {
+    "id": "sig-1796810752648-ADBL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "ADBL",
     "category": "Turnover Explosion",
     "entryPrice": 364.8,
-    "score": 81.4,
-    "timestamp": "2026-12-07T09:28:40.967Z"
+    "score": 81.3
   },
   {
-    "id": "sig-1796810577033-SIFC",
+    "id": "sig-1796810752647-GFCL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "GFCL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 559.8,
+    "score": 82.9
+  },
+  {
+    "id": "sig-1796810752647-RNLI",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RNLI",
+    "category": "High Relative Volume",
+    "entryPrice": 441,
+    "score": 78.2
+  },
+  {
+    "id": "sig-1796810752646-HEI",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "HEI",
+    "category": "High Relative Volume",
+    "entryPrice": 411.8,
+    "score": 75.1
+  },
+  {
+    "id": "sig-1796810752646-GRDBL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "GRDBL",
+    "category": "High Relative Volume",
+    "entryPrice": 862,
+    "score": 82.2
+  },
+  {
+    "id": "sig-1796810752645-SARBTM",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SARBTM",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 678,
+    "score": 75.6
+  },
+  {
+    "id": "sig-1796810752645-CORBL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "CORBL",
+    "category": "Weakening Momentum",
+    "entryPrice": 593,
+    "score": 90.3
+  },
+  {
+    "id": "sig-1796810752644-SAPIL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SAPIL",
+    "category": "Price Breakout Watchlist",
+    "entryPrice": 977.4,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810752643-SIFC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "SIFC",
     "category": "Strong Volume Breakout",
     "entryPrice": 471,
-    "score": 100,
-    "timestamp": "2026-12-07T09:28:40.967Z"
+    "score": 100
   },
   {
-    "id": "sig-1796810577033-NMBMF",
+    "id": "sig-1796810752643-NMBMF",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "NMBMF",
     "category": "Strong Volume Breakout",
     "entryPrice": 597,
-    "score": 97.3,
-    "timestamp": "2026-12-07T09:28:40.967Z"
+    "score": 97.3
   },
   {
-    "id": "sig-1796810577026-RBCL",
+    "id": "sig-1796810752642-GMFIL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "GMFIL",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 399.1,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810752642-NUBL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NUBL",
+    "category": "High Relative Volume",
+    "entryPrice": 603.1,
+    "score": 94.5
+  },
+  {
+    "id": "sig-1796810752641-ICFC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "ICFC",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 618.1,
+    "score": 83.5
+  },
+  {
+    "id": "sig-1796810752641-NIL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NIL",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 529.8,
+    "score": 99.6
+  },
+  {
+    "id": "sig-1796810752641-RMF2",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RMF2",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 9.44,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810752640-RBBD2088",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RBBD2088",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 1118,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810752640-RLFL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RLFL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 397.8,
+    "score": 91.6
+  },
+  {
+    "id": "sig-1796810752639-UNHPL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "UNHPL",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 379,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810752639-PFL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "PFL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 303,
+    "score": 96.4
+  },
+  {
+    "id": "sig-1796810752638-RBCLPO",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RBCLPO",
+    "category": "Price Breakout Watchlist",
+    "entryPrice": 12508,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810752637-PPCL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "PPCL",
+    "category": "High Relative Volume",
+    "entryPrice": 346,
+    "score": 97
+  },
+  {
+    "id": "sig-1796810752637-GUFL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "GUFL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 515,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810752636-MPFL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "MPFL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 559.9,
+    "score": 99.5
+  },
+  {
+    "id": "sig-1796810752635-RBCL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "RBCL",
     "category": "Strong Volume Breakout",
     "entryPrice": 15300,
-    "score": 100,
-    "timestamp": "2026-12-07T09:28:40.967Z"
+    "score": 100
   },
   {
-    "id": "sig-1796810577025-MKCL",
+    "id": "sig-1796810752634-NFS",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NFS",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 499.1,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810752634-JBLB",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "JBLB",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 1212,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810752633-MKCL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
     "tradingDate": "2026-12-09",
     "symbol": "MKCL",
     "category": "Selling Pressure Watchlist",
     "entryPrice": 542.1,
-    "score": 100,
-    "timestamp": "2026-12-07T09:28:40.967Z"
+    "score": 100
+  },
+  {
+    "id": "sig-1796810577050-RURU",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RURU",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 592,
+    "score": 74.7
+  },
+  {
+    "id": "sig-1796810577049-BHDC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "BHDC",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 430,
+    "score": 73.5
+  },
+  {
+    "id": "sig-1796810577049-SMJC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SMJC",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 423,
+    "score": 72.2
+  },
+  {
+    "id": "sig-1796810577048-SPDL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SPDL",
+    "category": "Weakening Momentum",
+    "entryPrice": 346.4,
+    "score": 72.7
+  },
+  {
+    "id": "sig-1796810577048-TPC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "TPC",
+    "category": "Weakening Momentum",
+    "entryPrice": 373.4,
+    "score": 74.6
+  },
+  {
+    "id": "sig-1796810577047-SKHL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SKHL",
+    "category": "Weakening Momentum",
+    "entryPrice": 592.7,
+    "score": 81.7
+  },
+  {
+    "id": "sig-1796810577047-SAGAR",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SAGAR",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 1440,
+    "score": 72.8
+  },
+  {
+    "id": "sig-1796810577047-NBL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NBL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 314.5,
+    "score": 68.5
+  },
+  {
+    "id": "sig-1796810577046-CZBIL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "CZBIL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 225.9,
+    "score": 78
+  },
+  {
+    "id": "sig-1796810577046-NIMB",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NIMB",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 210.8,
+    "score": 71.3
+  },
+  {
+    "id": "sig-1796810577045-ECL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "ECL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 928,
+    "score": 78
+  },
+  {
+    "id": "sig-1796810577045-API",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "API",
+    "category": "Weakening Momentum",
+    "entryPrice": 313.6,
+    "score": 80
+  },
+  {
+    "id": "sig-1796810577044-CREST",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "CREST",
+    "category": "Weakening Momentum",
+    "entryPrice": 889.5,
+    "score": 69.9
+  },
+  {
+    "id": "sig-1796810577044-HDL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "HDL",
+    "category": "Weakening Momentum",
+    "entryPrice": 1320,
+    "score": 76.7
+  },
+  {
+    "id": "sig-1796810577043-CITY",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "CITY",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 314,
+    "score": 78
+  },
+  {
+    "id": "sig-1796810577043-MFIL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "MFIL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 675,
+    "score": 78
+  },
+  {
+    "id": "sig-1796810577042-BFC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "BFC",
+    "category": "Weakening Momentum",
+    "entryPrice": 494,
+    "score": 69
+  },
+  {
+    "id": "sig-1796810577042-SMH",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SMH",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 582,
+    "score": 85.9
+  },
+  {
+    "id": "sig-1796810577041-BHPL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "BHPL",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 418.1,
+    "score": 89.9
+  },
+  {
+    "id": "sig-1796810577041-MKHL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "MKHL",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 485,
+    "score": 78.5
+  },
+  {
+    "id": "sig-1796810577041-SNORL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SNORL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 686,
+    "score": 70.1
+  },
+  {
+    "id": "sig-1796810577040-SHPC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SHPC",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 573.7,
+    "score": 86.3
+  },
+  {
+    "id": "sig-1796810577039-PROFL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "PROFL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 356.8,
+    "score": 75.6
+  },
+  {
+    "id": "sig-1796810577039-NIMBPO",
+    "timestamp": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NIMBPO",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 160.1,
+    "score": 88.2
+  },
+  {
+    "id": "sig-1796810577039-KBSH",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "KBSH",
+    "category": "Weakening Momentum",
+    "entryPrice": 786,
+    "score": 94
+  },
+  {
+    "id": "sig-1796810577038-ULBSL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "ULBSL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 2520,
+    "score": 78
+  },
+  {
+    "id": "sig-1796810577038-DHEL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "DHEL",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 453.8,
+    "score": 72.4
+  },
+  {
+    "id": "sig-1796810577038-NWCL",
+    "timestamp": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NWCL",
+    "category": "High Relative Volume",
+    "entryPrice": 387.9,
+    "score": 85.2
+  },
+  {
+    "id": "sig-1796810577037-BEDC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "BEDC",
+    "category": "High Relative Volume",
+    "entryPrice": 292,
+    "score": 71.8
+  },
+  {
+    "id": "sig-1796810577037-SPL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SPL",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 518,
+    "score": 84
+  },
+  {
+    "id": "sig-1796810577036-ADBL",
+    "timestamp": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "ADBL",
+    "category": "Turnover Explosion",
+    "entryPrice": 364.8,
+    "score": 81.4
+  },
+  {
+    "id": "sig-1796810577036-GFCL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "GFCL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 559.8,
+    "score": 82.9
+  },
+  {
+    "id": "sig-1796810577036-RNLI",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RNLI",
+    "category": "High Relative Volume",
+    "entryPrice": 441,
+    "score": 78.2
+  },
+  {
+    "id": "sig-1796810577035-GRDBL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "GRDBL",
+    "category": "High Relative Volume",
+    "entryPrice": 862,
+    "score": 82.2
+  },
+  {
+    "id": "sig-1796810577035-HEI",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "HEI",
+    "category": "High Relative Volume",
+    "entryPrice": 411.8,
+    "score": 75.1
+  },
+  {
+    "id": "sig-1796810577034-SARBTM",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SARBTM",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 678,
+    "score": 75.6
+  },
+  {
+    "id": "sig-1796810577034-CORBL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "CORBL",
+    "category": "Weakening Momentum",
+    "entryPrice": 593,
+    "score": 90.3
+  },
+  {
+    "id": "sig-1796810577033-SAPIL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SAPIL",
+    "category": "Price Breakout Watchlist",
+    "entryPrice": 977.4,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810577033-SIFC",
+    "timestamp": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "SIFC",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 471,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810577033-NMBMF",
+    "timestamp": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NMBMF",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 597,
+    "score": 97.3
+  },
+  {
+    "id": "sig-1796810577032-GMFIL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "GMFIL",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 399.1,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810577032-ICFC",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "ICFC",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 618.1,
+    "score": 83.5
   },
   {
     "id": "sig-1796810577031-NUBL",
+    "timestamp": "2026-12-07T09:28:40.967Z",
     "tradingDate": "2026-12-09",
     "symbol": "NUBL",
     "category": "High Relative Turnover",
     "entryPrice": 603.1,
-    "score": 94.6,
-    "timestamp": "2026-12-07T09:28:40.967Z"
+    "score": 94.6
   },
   {
-    "id": "sig-1796635721358-UNHPL",
-    "tradingDate": "2026-12-07",
+    "id": "sig-1796810577031-NIL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NIL",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 529.8,
+    "score": 99.6
+  },
+  {
+    "id": "sig-1796810577031-RBBD2088",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RBBD2088",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 1118,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810577030-RMF2",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RMF2",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 9.44,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810577029-RLFL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RLFL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 397.8,
+    "score": 91.6
+  },
+  {
+    "id": "sig-1796810577029-UNHPL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
     "symbol": "UNHPL",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 368,
-    "score": 75.8,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721357-OHL",
-    "tradingDate": "2026-12-07",
-    "symbol": "OHL",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 631,
-    "score": 88,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721356-CYCL",
-    "tradingDate": "2026-12-07",
-    "symbol": "CYCL",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 1095,
-    "score": 85.2,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721355-SMATA",
-    "tradingDate": "2026-12-07",
-    "symbol": "SMATA",
-    "category": "Weakening Momentum",
-    "entryPrice": 593,
-    "score": 83.6,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721355-HLBSL",
-    "tradingDate": "2026-12-07",
-    "symbol": "HLBSL",
     "category": "Strong Volume Breakout",
-    "entryPrice": 847,
-    "score": 83.4,
-    "timestamp": "2026-12-07T09:27:41.287Z"
+    "entryPrice": 379,
+    "score": 100
   },
   {
-    "id": "sig-1796635721354-NABBC",
-    "tradingDate": "2026-12-07",
-    "symbol": "NABBC",
-    "category": "Weakening Momentum",
-    "entryPrice": 605,
-    "score": 89.1,
-    "timestamp": "2026-12-07T09:27:41.287Z"
+    "id": "sig-1796810577029-PFL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "PFL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 303,
+    "score": 96.4
   },
   {
-    "id": "sig-1796635721354-CORBL",
-    "tradingDate": "2026-12-07",
-    "symbol": "CORBL",
-    "category": "Selling Pressure Watchlist",
-    "entryPrice": 615,
-    "score": 74.6,
-    "timestamp": "2026-12-07T09:27:41.287Z"
+    "id": "sig-1796810577028-RBCLPO",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "RBCLPO",
+    "category": "Price Breakout Watchlist",
+    "entryPrice": 12508,
+    "score": 100
   },
   {
-    "id": "sig-1796635721353-VLBS",
-    "tradingDate": "2026-12-07",
-    "symbol": "VLBS",
+    "id": "sig-1796810577028-PPCL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "PPCL",
     "category": "High Relative Volume",
-    "entryPrice": 597,
-    "score": 79.3,
-    "timestamp": "2026-12-07T09:27:41.287Z"
+    "entryPrice": 346,
+    "score": 97
   },
   {
-    "id": "sig-1796635721353-BGWT",
-    "tradingDate": "2026-12-07",
-    "symbol": "BGWT",
-    "category": "High Relative Turnover",
+    "id": "sig-1796810577027-GUFL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "GUFL",
+    "category": "Early Momentum Candidate",
     "entryPrice": 515,
-    "score": 76.6,
-    "timestamp": "2026-12-07T09:27:41.287Z"
+    "score": 100
   },
   {
-    "id": "sig-1796635721353-MSLB",
-    "tradingDate": "2026-12-07",
-    "symbol": "MSLB",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 1143.9,
-    "score": 97.4,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721352-NADEP",
-    "tradingDate": "2026-12-07",
-    "symbol": "NADEP",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 616,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721352-APHL",
-    "tradingDate": "2026-12-07",
-    "symbol": "APHL",
-    "category": "Selling Pressure Watchlist",
-    "entryPrice": 525,
-    "score": 77.2,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721351-SMB",
-    "tradingDate": "2026-12-07",
-    "symbol": "SMB",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 1765,
-    "score": 89,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721351-RSDC",
-    "tradingDate": "2026-12-07",
-    "symbol": "RSDC",
+    "id": "sig-1796810577027-MPFL",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "MPFL",
     "category": "Early Momentum Candidate",
-    "entryPrice": 595,
-    "score": 86.5,
-    "timestamp": "2026-12-07T09:27:41.287Z"
+    "entryPrice": 559.9,
+    "score": 99.5
   },
   {
-    "id": "sig-1796635721350-SICL",
-    "tradingDate": "2026-12-07",
-    "symbol": "SICL",
-    "category": "Weakening Momentum",
-    "entryPrice": 512,
-    "score": 86,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721350-JBLB",
-    "tradingDate": "2026-12-07",
-    "symbol": "JBLB",
-    "category": "High Relative Volume",
-    "entryPrice": 1242.4,
-    "score": 80.2,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721349-FOWAD",
-    "tradingDate": "2026-12-07",
-    "symbol": "FOWAD",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 790,
-    "score": 95.2,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721349-CIT",
-    "tradingDate": "2026-12-07",
-    "symbol": "CIT",
-    "category": "High Relative Volume",
-    "entryPrice": 1704.3,
-    "score": 80.2,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721343-SWMF",
-    "tradingDate": "2026-12-07",
-    "symbol": "SWMF",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 601.8,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721343-NUBL",
-    "tradingDate": "2026-12-07",
-    "symbol": "NUBL",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 604,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721342-KMCDB",
-    "tradingDate": "2026-12-07",
-    "symbol": "KMCDB",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 752,
-    "score": 99.3,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721342-NICLBSL",
-    "tradingDate": "2026-12-07",
-    "symbol": "NICLBSL",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 492,
-    "score": 93,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721341-LLBS",
-    "tradingDate": "2026-12-07",
-    "symbol": "LLBS",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 805,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721340-RSML",
-    "tradingDate": "2026-12-07",
-    "symbol": "RSML",
-    "category": "Turnover Explosion",
-    "entryPrice": 2756,
-    "score": 76.6,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721339-MLBBL",
-    "tradingDate": "2026-12-07",
-    "symbol": "MLBBL",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 933,
-    "score": 91.8,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721339-SIPD",
-    "tradingDate": "2026-12-07",
-    "symbol": "SIPD",
-    "category": "High Relative Turnover",
-    "entryPrice": 534.5,
-    "score": 88.7,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721338-NIMBPO",
-    "tradingDate": "2026-12-07",
-    "symbol": "NIMBPO",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 160,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721338-PSF",
-    "tradingDate": "2026-12-07",
-    "symbol": "PSF",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 11.72,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721337-NMBMF",
-    "tradingDate": "2026-12-07",
-    "symbol": "NMBMF",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 597,
-    "score": 94.5,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721337-MMF1",
-    "tradingDate": "2026-12-07",
-    "symbol": "MMF1",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 9,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721336-CBBL",
-    "tradingDate": "2026-12-07",
-    "symbol": "CBBL",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 991,
-    "score": 89.6,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721335-NHDL",
-    "tradingDate": "2026-12-07",
-    "symbol": "NHDL",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 650,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721335-SIFC",
-    "tradingDate": "2026-12-07",
-    "symbol": "SIFC",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 460,
-    "score": 96.4,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721335-NMLBBL",
-    "tradingDate": "2026-12-07",
-    "symbol": "NMLBBL",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 470,
-    "score": 96.9,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721334-SPL",
-    "tradingDate": "2026-12-07",
-    "symbol": "SPL",
-    "category": "High Relative Volume",
-    "entryPrice": 523.8,
-    "score": 94.6,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721333-MLBSL",
-    "tradingDate": "2026-12-07",
-    "symbol": "MLBSL",
-    "category": "Early Momentum Candidate",
-    "entryPrice": 1027.9,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721332-GLBSL",
-    "tradingDate": "2026-12-07",
-    "symbol": "GLBSL",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 1325,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721332-UHEWA",
-    "tradingDate": "2026-12-07",
-    "symbol": "UHEWA",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 588.7,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721331-HDL",
-    "tradingDate": "2026-12-07",
-    "symbol": "HDL",
-    "category": "Turnover Explosion",
-    "entryPrice": 1315,
-    "score": 93,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721330-AVYAN",
-    "tradingDate": "2026-12-07",
-    "symbol": "AVYAN",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 999,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721330-USLB",
-    "tradingDate": "2026-12-07",
-    "symbol": "USLB",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 865,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721329-CREST",
-    "tradingDate": "2026-12-07",
-    "symbol": "CREST",
-    "category": "High Relative Volume",
-    "entryPrice": 920,
-    "score": 95.3,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721329-SLBSL",
-    "tradingDate": "2026-12-07",
-    "symbol": "SLBSL",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 774.2,
-    "score": 95.9,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721328-NIMBD90",
-    "tradingDate": "2026-12-07",
-    "symbol": "NIMBD90",
-    "category": "Strong Volume Breakout",
-    "entryPrice": 1450,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635721327-RBCL",
-    "tradingDate": "2026-12-07",
+    "id": "sig-1796810577026-RBCL",
+    "timestamp": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
     "symbol": "RBCL",
-    "category": "High Relative Volume",
-    "entryPrice": 13700,
-    "score": 93.7,
-    "timestamp": "2026-12-07T09:27:41.287Z"
+    "category": "Strong Volume Breakout",
+    "entryPrice": 15300,
+    "score": 100
   },
   {
-    "id": "sig-1796635721323-MKCL",
-    "tradingDate": "2026-12-07",
+    "id": "sig-1796810577026-NFS",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "NFS",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 499.1,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810577025-JBLB",
+    "timestamp": "2026-12-09T10:02:56.956Z",
+    "tradingDate": "2026-12-09",
+    "symbol": "JBLB",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 1212,
+    "score": 100
+  },
+  {
+    "id": "sig-1796810577025-MKCL",
+    "timestamp": "2026-12-07T09:28:40.967Z",
+    "tradingDate": "2026-12-09",
     "symbol": "MKCL",
-    "category": "Turnover Explosion",
-    "entryPrice": 535.5,
-    "score": 100,
-    "timestamp": "2026-12-07T09:27:41.287Z"
-  },
-  {
-    "id": "sig-1796635224225-USHEC",
-    "tradingDate": "2026-12-07",
-    "symbol": "USHEC",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 535,
-    "score": 78,
-    "timestamp": "2026-12-07T09:20:23.878Z"
-  },
-  {
-    "id": "sig-1796635224224-MNBBL",
-    "tradingDate": "2026-12-07",
-    "symbol": "MNBBL",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 336,
-    "score": 78,
-    "timestamp": "2026-12-07T09:20:23.878Z"
-  },
-  {
-    "id": "sig-1796635224225-MBL",
-    "tradingDate": "2026-12-07",
-    "symbol": "MBL",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 279.5,
-    "score": 71.3,
-    "timestamp": "2026-12-07T09:20:23.878Z"
-  },
-  {
-    "id": "sig-1796635224223-PURE",
-    "tradingDate": "2026-12-07",
-    "symbol": "PURE",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 695,
-    "score": 77.5,
-    "timestamp": "2026-12-07T09:20:23.878Z"
-  },
-  {
-    "id": "sig-1796635224222-SRLI",
-    "tradingDate": "2026-12-07",
-    "symbol": "SRLI",
-    "category": "Momentum Reversal Candidate",
-    "entryPrice": 369.9,
-    "score": 73,
-    "timestamp": "2026-12-07T09:20:23.878Z"
-  },
-  {
-    "id": "sig-1796635224220-PHCL",
-    "tradingDate": "2026-12-07",
-    "symbol": "PHCL",
-    "category": "Potential Breakout Watchlist",
-    "entryPrice": 381.9,
-    "score": 87.2,
-    "timestamp": "2026-12-07T09:20:23.878Z"
-  },
-  {
-    "id": "sig-1796635224221-ANLB",
-    "tradingDate": "2026-12-07",
-    "symbol": "ANLB",
-    "category": "Accumulation-Like Activity",
-    "entryPrice": 4419,
-    "score": 68.9,
-    "timestamp": "2026-12-07T09:20:23.878Z"
-  },
-  {
-    "id": "sig-1796635224219-BANDIPUR",
-    "tradingDate": "2026-12-07",
-    "symbol": "BANDIPUR",
     "category": "Selling Pressure Watchlist",
-    "entryPrice": 472,
-    "score": 69.2,
-    "timestamp": "2026-12-07T09:20:23.878Z"
+    "entryPrice": 542.1,
+    "score": 100
   },
   {
-    "id": "sig-1796635347824-SYPNL",
-    "tradingDate": "2026-12-07",
-    "symbol": "SYPNL",
-    "category": "Selling Pressure Watchlist",
-    "entryPrice": 1064,
-    "score": 76.4,
-    "timestamp": "2026-12-07T09:20:23.878Z"
-  },
-  {
-    "id": "sig-1796635224225-GCIL",
+    "id": "sig-1796635721369-GCIL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "GCIL",
     "category": "Weakening Momentum",
     "entryPrice": 331,
-    "score": 70.9,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 70.9
   },
   {
-    "id": "sig-1796635224224-STC",
+    "id": "sig-1796635721368-USHEC",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "USHEC",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 535,
+    "score": 78
+  },
+  {
+    "id": "sig-1796635721368-STC",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "STC",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 5800,
-    "score": 78,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 78
   },
   {
-    "id": "sig-1796635224226-SONA",
+    "id": "sig-1796635721367-SONA",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "SONA",
     "category": "Weakening Momentum",
     "entryPrice": 418,
-    "score": 73.1,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 73.1
   },
   {
-    "id": "sig-1796635224223-ENL",
+    "id": "sig-1796635721367-ENL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "ENL",
     "category": "Weakening Momentum",
     "entryPrice": 474.9,
-    "score": 70,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 70
   },
   {
-    "id": "sig-1796635224223-NHPC",
+    "id": "sig-1796635721366-MNBBL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "MNBBL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 336,
+    "score": 78
+  },
+  {
+    "id": "sig-1796635721366-NHPC",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "NHPC",
     "category": "Weakening Momentum",
     "entryPrice": 248,
-    "score": 75.8,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 75.8
   },
   {
-    "id": "sig-1796635224223-HATHY",
+    "id": "sig-1796635721365-HATHY",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "HATHY",
     "category": "Weakening Momentum",
     "entryPrice": 412,
-    "score": 80.8,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 80.8
   },
   {
-    "id": "sig-1796635224222-PRVU",
+    "id": "sig-1796635721365-MBL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "MBL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 279.5,
+    "score": 71.3
+  },
+  {
+    "id": "sig-1796635721364-PURE",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "PURE",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 695,
+    "score": 77.5
+  },
+  {
+    "id": "sig-1796635721363-PRVU",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "PRVU",
     "category": "Weakening Momentum",
     "entryPrice": 187.5,
-    "score": 82,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 82
   },
   {
-    "id": "sig-1796635224222-NABIL",
+    "id": "sig-1796635721362-SRLI",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SRLI",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 369.9,
+    "score": 73
+  },
+  {
+    "id": "sig-1796635721361-NABIL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "NABIL",
     "category": "Weakening Momentum",
     "entryPrice": 549.9,
-    "score": 74.3,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 74.3
   },
   {
-    "id": "sig-1796635224221-GBLBS",
+    "id": "sig-1796635721361-GBLBS",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "GBLBS",
     "category": "Weakening Momentum",
     "entryPrice": 607.1,
-    "score": 94,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 94
   },
   {
-    "id": "sig-1796635224224-SPIL",
+    "id": "sig-1796635721360-SPIL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "SPIL",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 584.9,
-    "score": 88,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 88
   },
   {
-    "id": "sig-1796635224220-HLI",
+    "id": "sig-1796635721360-PHCL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "PHCL",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 381.9,
+    "score": 87.2
+  },
+  {
+    "id": "sig-1796635721359-HLI",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "HLI",
     "category": "Weakening Momentum",
     "entryPrice": 288,
-    "score": 70.7,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 70.7
   },
   {
-    "id": "sig-1796635224219-ALBSL",
+    "id": "sig-1796635721359-ANLB",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "ANLB",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 4419,
+    "score": 68.9
+  },
+  {
+    "id": "sig-1796635721358-ALBSL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "ALBSL",
     "category": "Momentum Reversal Candidate",
     "entryPrice": 1065,
-    "score": 69.8,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 69.8
   },
   {
-    "id": "sig-1796635224219-FMDBL",
+    "id": "sig-1796635721358-FMDBL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "FMDBL",
     "category": "Potential Breakout Watchlist",
     "entryPrice": 666,
-    "score": 92.2,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 92.2
   },
   {
-    "id": "sig-1796635224220-BBC",
+    "id": "sig-1796635721358-UNHPL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "UNHPL",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 368,
+    "score": 75.8
+  },
+  {
+    "id": "sig-1796635721357-BANDIPUR",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "BANDIPUR",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 472,
+    "score": 69.2
+  },
+  {
+    "id": "sig-1796635721357-OHL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "OHL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 631,
+    "score": 88
+  },
+  {
+    "id": "sig-1796635721356-CYCL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "CYCL",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 1095,
+    "score": 85.2
+  },
+  {
+    "id": "sig-1796635721356-BBC",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "BBC",
     "category": "Early Momentum Candidate",
     "entryPrice": 3745.9,
-    "score": 77,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 77
   },
   {
-    "id": "sig-1796635224219-SAGAR",
+    "id": "sig-1796635721356-SAGAR",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "SAGAR",
     "category": "High Relative Volume",
     "entryPrice": 1431,
-    "score": 73.5,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 73.5
   },
   {
-    "id": "sig-1796635347823-NWCL",
+    "id": "sig-1796635721355-SMATA",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SMATA",
+    "category": "Weakening Momentum",
+    "entryPrice": 593,
+    "score": 83.6
+  },
+  {
+    "id": "sig-1796635721355-HLBSL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "HLBSL",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 847,
+    "score": 83.4
+  },
+  {
+    "id": "sig-1796635721354-NABBC",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "NABBC",
+    "category": "Weakening Momentum",
+    "entryPrice": 605,
+    "score": 89.1
+  },
+  {
+    "id": "sig-1796635721354-CORBL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "CORBL",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 615,
+    "score": 74.6
+  },
+  {
+    "id": "sig-1796635721353-VLBS",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "VLBS",
+    "category": "High Relative Volume",
+    "entryPrice": 597,
+    "score": 79.3
+  },
+  {
+    "id": "sig-1796635721353-BGWT",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "BGWT",
+    "category": "High Relative Turnover",
+    "entryPrice": 515,
+    "score": 76.6
+  },
+  {
+    "id": "sig-1796635721353-MSLB",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "MSLB",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 1143.9,
+    "score": 97.4
+  },
+  {
+    "id": "sig-1796635721352-NADEP",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "NADEP",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 616,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721352-APHL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "APHL",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 525,
+    "score": 77.2
+  },
+  {
+    "id": "sig-1796635721351-SMB",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SMB",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 1765,
+    "score": 89
+  },
+  {
+    "id": "sig-1796635721351-RSDC",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "RSDC",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 595,
+    "score": 86.5
+  },
+  {
+    "id": "sig-1796635721350-SICL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SICL",
+    "category": "Weakening Momentum",
+    "entryPrice": 512,
+    "score": 86
+  },
+  {
+    "id": "sig-1796635721350-JBLB",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "JBLB",
+    "category": "High Relative Volume",
+    "entryPrice": 1242.4,
+    "score": 80.2
+  },
+  {
+    "id": "sig-1796635721349-FOWAD",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "FOWAD",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 790,
+    "score": 95.2
+  },
+  {
+    "id": "sig-1796635721349-CIT",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "CIT",
+    "category": "High Relative Volume",
+    "entryPrice": 1704.3,
+    "score": 80.2
+  },
+  {
+    "id": "sig-1796635721343-SYPNL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SYPNL",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 1064,
+    "score": 76.4
+  },
+  {
+    "id": "sig-1796635721343-SWMF",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SWMF",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 601.8,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721343-NUBL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "NUBL",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 604,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721342-KMCDB",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "KMCDB",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 752,
+    "score": 99.3
+  },
+  {
+    "id": "sig-1796635721342-NICLBSL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "NICLBSL",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 492,
+    "score": 93
+  },
+  {
+    "id": "sig-1796635721341-LLBS",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "LLBS",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 805,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721340-RSML",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "RSML",
+    "category": "Turnover Explosion",
+    "entryPrice": 2756,
+    "score": 76.6
+  },
+  {
+    "id": "sig-1796635721339-MLBBL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "MLBBL",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 933,
+    "score": 91.8
+  },
+  {
+    "id": "sig-1796635721339-SIPD",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SIPD",
+    "category": "High Relative Turnover",
+    "entryPrice": 534.5,
+    "score": 88.7
+  },
+  {
+    "id": "sig-1796635721338-NIMBPO",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "NIMBPO",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 160,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721338-PSF",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "PSF",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 11.72,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721337-NMBMF",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "NMBMF",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 597,
+    "score": 94.5
+  },
+  {
+    "id": "sig-1796635721337-MMF1",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "MMF1",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 9,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721336-CBBL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "CBBL",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 991,
+    "score": 89.6
+  },
+  {
+    "id": "sig-1796635721335-NHDL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "NHDL",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 650,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721335-SIFC",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SIFC",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 460,
+    "score": 96.4
+  },
+  {
+    "id": "sig-1796635721335-NMLBBL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "NMLBBL",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 470,
+    "score": 96.9
+  },
+  {
+    "id": "sig-1796635721334-SPL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SPL",
+    "category": "High Relative Volume",
+    "entryPrice": 523.8,
+    "score": 94.6
+  },
+  {
+    "id": "sig-1796635721333-MLBSL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "MLBSL",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 1027.9,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721332-GLBSL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "GLBSL",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 1325,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721332-UHEWA",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "UHEWA",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 588.7,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721331-HDL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "HDL",
+    "category": "Turnover Explosion",
+    "entryPrice": 1315,
+    "score": 93
+  },
+  {
+    "id": "sig-1796635721330-AVYAN",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "AVYAN",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 999,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721330-USLB",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "USLB",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 865,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721329-CREST",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "CREST",
+    "category": "High Relative Volume",
+    "entryPrice": 920,
+    "score": 95.3
+  },
+  {
+    "id": "sig-1796635721329-SLBSL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SLBSL",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 774.2,
+    "score": 95.9
+  },
+  {
+    "id": "sig-1796635721328-NIMBD90",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "NIMBD90",
+    "category": "Strong Volume Breakout",
+    "entryPrice": 1450,
+    "score": 100
+  },
+  {
+    "id": "sig-1796635721327-RBCL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "RBCL",
+    "category": "High Relative Volume",
+    "entryPrice": 13700,
+    "score": 93.7
+  },
+  {
+    "id": "sig-1796635721327-NWCL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
     "tradingDate": "2026-12-07",
     "symbol": "NWCL",
     "category": "High Relative Volume",
     "entryPrice": 387.2,
-    "score": 97,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 97
+  },
+  {
+    "id": "sig-1796635721323-MKCL",
+    "timestamp": "2026-12-07T09:27:41.287Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "MKCL",
+    "category": "Turnover Explosion",
+    "entryPrice": 535.5,
+    "score": 100
   },
   {
     "id": "sig-1796635410536-TVCL",
+    "timestamp": "2026-12-07T09:00:56.319Z",
     "tradingDate": "2026-12-07",
     "symbol": "TVCL",
     "category": "Weakening Momentum",
     "entryPrice": 255.5,
-    "score": 77.6,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 77.6
   },
   {
     "id": "sig-1796635410535-BGWT",
+    "timestamp": "2026-12-07T09:00:56.319Z",
     "tradingDate": "2026-12-07",
     "symbol": "BGWT",
     "category": "High Relative Volume",
     "entryPrice": 515,
-    "score": 76.4,
-    "timestamp": "2026-12-07T09:00:56.319Z"
+    "score": 76.4
+  },
+  {
+    "id": "sig-1796635347824-SYPNL",
+    "timestamp": "2026-12-07T09:20:23.878Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SYPNL",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 1064,
+    "score": 76.4
+  },
+  {
+    "id": "sig-1796635347823-NWCL",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "NWCL",
+    "category": "High Relative Volume",
+    "entryPrice": 387.2,
+    "score": 97
+  },
+  {
+    "id": "sig-1796635224226-SONA",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SONA",
+    "category": "Weakening Momentum",
+    "entryPrice": 418,
+    "score": 73.1
+  },
+  {
+    "id": "sig-1796635224225-GCIL",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "GCIL",
+    "category": "Weakening Momentum",
+    "entryPrice": 331,
+    "score": 70.9
+  },
+  {
+    "id": "sig-1796635224225-USHEC",
+    "timestamp": "2026-12-07T09:20:23.878Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "USHEC",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 535,
+    "score": 78
+  },
+  {
+    "id": "sig-1796635224225-MBL",
+    "timestamp": "2026-12-07T09:20:23.878Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "MBL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 279.5,
+    "score": 71.3
+  },
+  {
+    "id": "sig-1796635224224-STC",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "STC",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 5800,
+    "score": 78
+  },
+  {
+    "id": "sig-1796635224224-SPIL",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SPIL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 584.9,
+    "score": 88
+  },
+  {
+    "id": "sig-1796635224224-MNBBL",
+    "timestamp": "2026-12-07T09:20:23.878Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "MNBBL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 336,
+    "score": 78
+  },
+  {
+    "id": "sig-1796635224223-ENL",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "ENL",
+    "category": "Weakening Momentum",
+    "entryPrice": 474.9,
+    "score": 70
+  },
+  {
+    "id": "sig-1796635224223-NHPC",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "NHPC",
+    "category": "Weakening Momentum",
+    "entryPrice": 248,
+    "score": 75.8
+  },
+  {
+    "id": "sig-1796635224223-HATHY",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "HATHY",
+    "category": "Weakening Momentum",
+    "entryPrice": 412,
+    "score": 80.8
+  },
+  {
+    "id": "sig-1796635224223-PURE",
+    "timestamp": "2026-12-07T09:20:23.878Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "PURE",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 695,
+    "score": 77.5
+  },
+  {
+    "id": "sig-1796635224222-SRLI",
+    "timestamp": "2026-12-07T09:20:23.878Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SRLI",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 369.9,
+    "score": 73
+  },
+  {
+    "id": "sig-1796635224222-PRVU",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "PRVU",
+    "category": "Weakening Momentum",
+    "entryPrice": 187.5,
+    "score": 82
+  },
+  {
+    "id": "sig-1796635224222-NABIL",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "NABIL",
+    "category": "Weakening Momentum",
+    "entryPrice": 549.9,
+    "score": 74.3
+  },
+  {
+    "id": "sig-1796635224221-ANLB",
+    "timestamp": "2026-12-07T09:20:23.878Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "ANLB",
+    "category": "Accumulation-Like Activity",
+    "entryPrice": 4419,
+    "score": 68.9
+  },
+  {
+    "id": "sig-1796635224221-GBLBS",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "GBLBS",
+    "category": "Weakening Momentum",
+    "entryPrice": 607.1,
+    "score": 94
+  },
+  {
+    "id": "sig-1796635224220-HLI",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "HLI",
+    "category": "Weakening Momentum",
+    "entryPrice": 288,
+    "score": 70.7
+  },
+  {
+    "id": "sig-1796635224220-PHCL",
+    "timestamp": "2026-12-07T09:20:23.878Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "PHCL",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 381.9,
+    "score": 87.2
+  },
+  {
+    "id": "sig-1796635224220-BBC",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "BBC",
+    "category": "Early Momentum Candidate",
+    "entryPrice": 3745.9,
+    "score": 77
+  },
+  {
+    "id": "sig-1796635224219-SAGAR",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "SAGAR",
+    "category": "High Relative Volume",
+    "entryPrice": 1431,
+    "score": 73.5
+  },
+  {
+    "id": "sig-1796635224219-FMDBL",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "FMDBL",
+    "category": "Potential Breakout Watchlist",
+    "entryPrice": 666,
+    "score": 92.2
+  },
+  {
+    "id": "sig-1796635224219-ALBSL",
+    "timestamp": "2026-12-07T09:00:56.319Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "ALBSL",
+    "category": "Momentum Reversal Candidate",
+    "entryPrice": 1065,
+    "score": 69.8
+  },
+  {
+    "id": "sig-1796635224219-BANDIPUR",
+    "timestamp": "2026-12-07T09:20:23.878Z",
+    "tradingDate": "2026-12-07",
+    "symbol": "BANDIPUR",
+    "category": "Selling Pressure Watchlist",
+    "entryPrice": 472,
+    "score": 69.2
   }
 ]

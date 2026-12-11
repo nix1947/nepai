@@ -3,7 +3,7 @@
   "companyName": "Agricultural Development Bank Limited",
   "sector": "Commercial Banks",
   "sectorGroup": "Banking",
-  "updatedAt": "2026-12-11T15:13:47.623Z",
+  "updatedAt": "2026-12-11T18:21:07.993Z",
   "records": [
     {
       "id": "ADBL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-04T17:58:28.246Z",
+      "collectionDate": "2026-12-11T18:21:07.991Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/adbl",
       "validationStatus": "Verified",
@@ -902,5 +902,11 @@
       ]
     }
   ],
-  "officialSources": []
+  "officialSources": [
+    {
+      "title": "ADBL ShareSansar Financials",
+      "uri": "https://www.sharesansar.com/company/adbl",
+      "category": "NEPSE Portal"
+    }
+  ]
 }

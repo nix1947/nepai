@@ -3,26 +3,26 @@
   "companyName": "Aatmanirbhar Laghubitta Bittiya Sanstha Limited",
   "searchUrl": "https://nepsealpha.com/search?q=ANLB",
   "infoUrl": "https://nepsealpha.com/stocks/ANLB/info",
-  "fetchedAt": "2026-12-04T17:59:04.040Z",
+  "fetchedAt": "2026-12-11T18:22:01.231Z",
   "sourceMode": "jina_reader_html",
   "sector": "Microfinance",
   "listedDate": "2023-04-30",
   "sentimentToday": null,
-  "ltp": 4382.5,
-  "changePct": -2.98,
-  "volume": 356,
-  "asOfDate": "2026-12-04",
-  "marketCapNpr": 3922653001,
+  "ltp": 4496,
+  "changePct": 0.02,
+  "volume": 949,
+  "asOfDate": "2026-12-11",
+  "marketCapNpr": 4024243672,
   "paidUpCapitalNpr": 89507199,
   "week52HighAdj": 7200,
   "week52LowAdj": 4382.5,
   "epsTtm": 80.75,
   "epsReported": 95.37,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 54.27,
-  "peAvg3to5Yr": 152.73,
-  "pbRatio": 11.48,
-  "pbAvg3to5Yr": 10.95,
+  "peRatioTtm": 55.68,
+  "peAvg3to5Yr": 152.14,
+  "pbRatio": 11.78,
+  "pbAvg3to5Yr": 10.96,
   "roeTtmPct": 21.27,
   "bookValueAdj": 381.79,
   "generalInfo": {
@@ -44,17 +44,17 @@
       {
         "brokerId": "B62",
         "unitsLabel": "10K",
-        "estimatedUnits": 10271
+        "estimatedUnits": 10282
+      },
+      {
+        "brokerId": "B60",
+        "unitsLabel": "3K",
+        "estimatedUnits": 2506
       },
       {
         "brokerId": "B69",
         "unitsLabel": "2K",
         "estimatedUnits": 1822
-      },
-      {
-        "brokerId": "B60",
-        "unitsLabel": "1K",
-        "estimatedUnits": 1387
       }
     ],
     "mutualFundHoldingLabel": null,
@@ -253,35 +253,35 @@
       "bodyText": null
     }
   ],
-  "summary": "Aatmanirbhar Laghubitta Bittiya Sanstha Limited (ANLB) · Microfinance · LTP Rs 4382.5 (-2.98%) · EPS TTM Rs 80.75 / Reported Rs 95.37 (FY-083-084/Q1) · P/E TTM 54.27x vs 3-5Y Avg 152.73x · P/B 11.48x vs 3-5Y Avg 10.95x · Promoter/Public 67.37%/32.63%",
+  "summary": "Aatmanirbhar Laghubitta Bittiya Sanstha Limited (ANLB) · Microfinance · LTP Rs 4496 (+0.02%) · EPS TTM Rs 80.75 / Reported Rs 95.37 (FY-083-084/Q1) · P/E TTM 55.68x vs 3-5Y Avg 152.14x · P/B 11.78x vs 3-5Y Avg 10.96x · Promoter/Public 67.37%/32.63%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 80.75 (+19.4% YoY), BVPS Rs 381.79.",
     "083-084/Q1 Cumulative: Net Profit Rs 2.13 Cr (+86.14% YoY), Revenue Rs 6.96 Cr (+26.86% YoY).",
     "TTM Profitability (083-084/Q1): ROE 21.27%, ROA 3.52%, Net Margin 29.19%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 832.85 · MFI(14) 1.95 · Dividend Yield 0.34%.",
-    "NepseAlpha Valuation: P/E TTM 54.27x (3-5Y Avg 152.73x), P/B 11.48x (3-5Y Avg 10.95x).",
+    "Quant Signals: Graham Number Rs 832.85 · MFI(14) 22.46 · Dividend Yield 0.33%.",
+    "NepseAlpha Valuation: P/E TTM 55.68x (3-5Y Avg 152.14x), P/B 11.78x (3-5Y Avg 10.96x).",
     "52-Week Book-Close Adj Range: Rs 4382.5 – Rs 7200."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 67.37% / Public Tradable 32.63% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B62 (10K), B69 (2K), B60 (1K).",
+    "Top 3 1Y Net Holding Brokers: B62 (10K), B60 (3K), B69 (2K).",
     "Governance: Management Head Shogat Bir Chaudhari · Registrar BOK Capital Limited.",
     "NepseAlpha Announcement (2026-04-10): Price Adjusted",
     "NepseAlpha Announcement (2026-09-18): Listing 14.25% Bonus Shares"
   ],
   "extractedMetrics": {
-    "ltp": 4382.5,
-    "changePct": -2.98,
-    "marketCapNpr": 3922653001,
+    "ltp": 4496,
+    "changePct": 0.02,
+    "marketCapNpr": 4024243672,
     "paidUpCapitalNpr": 89507199,
     "epsTtm": 80.75,
     "epsReported": 95.37,
-    "peRatioTtm": 54.27,
-    "peAvg3to5Yr": 152.73,
-    "pbRatio": 11.48,
-    "pbAvg3to5Yr": 10.95,
+    "peRatioTtm": 55.68,
+    "peAvg3to5Yr": 152.14,
+    "pbRatio": 11.78,
+    "pbAvg3to5Yr": 10.96,
     "roeTtmPct": 21.27,
     "bookValueAdj": 381.79,
     "week52HighAdj": 7200,
@@ -293,8 +293,8 @@
     "managementHead": "Shogat Bir Chaudhari",
     "shareRegistrar": "BOK Capital Limited",
     "grahamNumber": 832.85,
-    "mfi14": 1.95,
-    "dividendYieldPct": 0.34,
+    "mfi14": 22.46,
+    "dividendYieldPct": 0.33,
     "roaTtmPct": 3.52
   },
   "rawTextExcerpt": "On November 29, 2018, Aatmanirbhar Laghubitta Bittiya Sanstha Limited (Aatmanirbhar LBS) was founded under the supervision of Nepal's Ministry of Industry and Commerce Supplies. It functions as a class \"D\" bank in the Lumbini province, having been approved by Nepal Rastra Bank. Its headquarters are located in the Dang district's Ghorahi-Sub-Metropolis-15. It serves the Dang, Banke, and Bardiya districts through 21 branches. Aatmanirbhar LBS was founded by Gramin Mahila Utthan Kendra (Rural Women Development Center-RWDC), which was originally intended to be a non-governmental organization to promote the development of rural women. In 2060 BS, the organization received a license from Nepal Rastra Bank to operate as a financial intermediary institution. Its main objectives were to organize savings groups and provide microloans to low-income households using group collateral. It eventually developed into an independent provider of microfinance services, and in 2019 (2075 BS), under Aatmanirbhar LBS, it was formally recognized as a distinct banking organization. With the goal of empowering people through micro-entrepreneurship and microloans that improve living conditions and livelihoods, the company aims to uplift impoverished rural communities.",

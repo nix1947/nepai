@@ -1,40 +1,152 @@
 {
   "symbol": "BENH",
-  "companyName": "BENH",
-  "searchUrl": "https://www.nepsealpha.com/search?q=BENH",
-  "infoUrl": "https://www.nepsealpha.com/stocks/BENH/info",
-  "fetchedAt": "2026-12-05T01:19:28.389Z",
-  "sourceMode": "cloudflare_blocked",
-  "sector": "Trading & Others",
-  "listedDate": null,
+  "companyName": "Beni Hydropower Project Limited",
+  "searchUrl": "https://nepsealpha.com/search?q=BENH",
+  "infoUrl": "https://nepsealpha.com/stocks/BENH/info",
+  "fetchedAt": "2026-12-11T06:02:07.364Z",
+  "sourceMode": "jina_reader_html",
+  "sector": "Hydro Power",
+  "listedDate": "2026-10-13",
   "sentimentToday": null,
-  "ltp": null,
-  "changePct": null,
-  "volume": null,
-  "asOfDate": null,
-  "marketCapNpr": null,
-  "paidUpCapitalNpr": null,
-  "week52HighAdj": null,
-  "week52LowAdj": null,
-  "epsTtm": null,
-  "epsReported": null,
-  "epsReportedPeriod": null,
-  "peRatioTtm": null,
-  "peAvg3to5Yr": null,
-  "pbRatio": null,
-  "pbAvg3to5Yr": null,
-  "roeTtmPct": null,
-  "bookValueAdj": null,
-  "generalInfo": null,
-  "quarterlyPerformance": [],
+  "ltp": 680.2,
+  "changePct": -2.55,
+  "volume": 36274,
+  "asOfDate": "2026-12-10",
+  "marketCapNpr": 7074080000,
+  "paidUpCapitalNpr": 1040000000,
+  "week52HighAdj": 873,
+  "week52LowAdj": 313.9,
+  "epsTtm": 41.46,
+  "epsReported": 42.55,
+  "epsReportedPeriod": "FY-083-084/Q1",
+  "peRatioTtm": 16.41,
+  "peAvg3to5Yr": 17.98,
+  "pbRatio": 5.66,
+  "pbAvg3to5Yr": 6.35,
+  "roeTtmPct": 35.39,
+  "bookValueAdj": 120.23,
+  "generalInfo": {
+    "shareRegistrar": "Prabhu Capital Limited",
+    "website": "https://benihydro.com.np/",
+    "email": "info.benihydro@gmail.com",
+    "contactNo": "01-4523075 / 4511153",
+    "headOffice": "Hadigaon, Kathmandu",
+    "managementHead": null,
+    "promoterHoldingPct": 80,
+    "promoterShares": 8320000,
+    "publicHoldingPct": 9.99,
+    "publicShares": 1038960,
+    "lockedHoldingPct": 10.01,
+    "lockedShares": null,
+    "lockInEndDate": "2029-09-21",
+    "allSharesPublicUnlocked": false,
+    "topBrokers1Y": [
+      {
+        "brokerId": "B48",
+        "unitsLabel": "78K",
+        "estimatedUnits": 77894
+      },
+      {
+        "brokerId": "B95",
+        "unitsLabel": "16K",
+        "estimatedUnits": 15526
+      },
+      {
+        "brokerId": "B33",
+        "unitsLabel": "11K",
+        "estimatedUnits": 10790
+      }
+    ],
+    "mutualFundHoldingLabel": "49K",
+    "mutualFundUnits": 48543
+  },
+  "quarterlyPerformance": [
+    {
+      "period": "083-084/Q1",
+      "peRatio": null,
+      "pbRatio": null,
+      "psRatio": null,
+      "roeTtmPct": 35.39,
+      "roaTtmPct": 11.83,
+      "netMarginTtmPct": 50.99,
+      "assetTurnoverTtmPct": 23.2,
+      "epsTtm": 42.55,
+      "epsTtmYoyPct": 0,
+      "bvps": 120.23,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": 11.06,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 21.7,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": 44.25,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 86.79,
+      "revenueTtmYoyPct": 0
+    }
+  ],
   "recentPriceHistory": [],
-  "announcements": [],
-  "summary": null,
-  "quarterlySignals": [],
-  "valuationAndTechnicalNotes": [],
-  "dividendAndCorporateNotes": [],
-  "extractedMetrics": null,
-  "rawTextExcerpt": null,
-  "citations": [],
-  "warning": "Skipped during ShareSansar-only harvest."
+  "announcements": [
+    {
+      "title": "Listing IPO Share",
+      "url": "https://nepsealpha.com/announcement/listing-ipo-share-np-news-alert-benh2026-10-27",
+      "publishedDate": "2026-10-27",
+      "bodyText": null
+    }
+  ],
+  "summary": "Beni Hydropower Project Limited (BENH) · Hydro Power · LTP Rs 680.2 (-2.55%) · EPS TTM Rs 41.46 / Reported Rs 42.55 (FY-083-084/Q1) · P/E TTM 16.41x vs 3-5Y Avg 17.98x · P/B 5.66x vs 3-5Y Avg 6.35x · Promoter/Public 80%/9.99%",
+  "quarterlySignals": [
+    "NepseAlpha 083-084/Q1: EPS TTM Rs 42.55 (+0% YoY), BVPS Rs 120.23.",
+    "083-084/Q1 Cumulative: Net Profit Rs 11.06 Cr (+0% YoY), Revenue Rs 21.7 Cr (+0% YoY).",
+    "TTM Profitability (083-084/Q1): ROE 35.39%, ROA 11.83%, Net Margin 50.99%."
+  ],
+  "valuationAndTechnicalNotes": [
+    "Quant Signals: Graham Number Rs 334.91 · MFI(14) 35.91 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 16.41x (3-5Y Avg 17.98x), P/B 5.66x (3-5Y Avg 6.35x).",
+    "52-Week Book-Close Adj Range: Rs 313.9 – Rs 873."
+  ],
+  "dividendAndCorporateNotes": [
+    "Shareholding Structure: Promoter 80% / Public Tradable 9.99% / Locked 10.01%.",
+    "Top 3 1Y Net Holding Brokers: B48 (78K), B95 (16K), B33 (11K).",
+    "Mutual Fund Holding: 49K.",
+    "Governance: Management Head — · Registrar Prabhu Capital Limited.",
+    "NepseAlpha Announcement (2026-10-27): Listing IPO Share"
+  ],
+  "extractedMetrics": {
+    "ltp": 680.2,
+    "changePct": -2.55,
+    "marketCapNpr": 7074080000,
+    "paidUpCapitalNpr": 1040000000,
+    "epsTtm": 41.46,
+    "epsReported": 42.55,
+    "peRatioTtm": 16.41,
+    "peAvg3to5Yr": 17.98,
+    "pbRatio": 5.66,
+    "pbAvg3to5Yr": 6.35,
+    "roeTtmPct": 35.39,
+    "bookValueAdj": 120.23,
+    "week52HighAdj": 873,
+    "week52LowAdj": 313.9,
+    "promoterPct": 80,
+    "publicPct": 9.99,
+    "lockedPct": 10.01,
+    "mutualFundUnits": 48543,
+    "managementHead": null,
+    "shareRegistrar": "Prabhu Capital Limited",
+    "grahamNumber": 334.91,
+    "mfi14": 35.91,
+    "dividendYieldPct": 0,
+    "roaTtmPct": 11.83
+  },
+  "rawTextExcerpt": "Beni Hydropower Project Ltd. is a public limited hydropower developer (originally registered as a private limited company) headquartered in Hadigaun, Kathmandu. The company was officially registered on 2063/07/24 (Kartik 07, 2063 BS) under Company Registration No. 42320/063-064.Its flagship development is the 19.8 MW Upper Solu Hydropower Project, a Run-of-River (RoR) scheme situated along the Solu Khola in Dudhkunda Municipality (formerly Beni/Salleri VDC), Solukhumbu District. The project successfully began commercial operations on Ashad 01, 2080 BS.",
+  "citations": [
+    {
+      "title": "NepseAlpha BENH",
+      "uri": "https://nepsealpha.com/stocks/BENH/info"
+    },
+    {
+      "title": "Listing IPO Share",
+      "uri": "https://nepsealpha.com/announcement/listing-ipo-share-np-news-alert-benh2026-10-27"
+    }
+  ],
+  "warning": null
 }

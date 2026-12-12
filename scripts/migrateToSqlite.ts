@@ -15,6 +15,7 @@ import {
   normalizeShareSansarSnapshot,
 } from '../server/fundamental/fundamentalVault.ts';
 import { MarketStore, isValidDateStr } from '../server/marketStore.ts';
+import { Phase5ArchiveStore } from '../server/phase5/archiveStore.ts';
 import { getAppDb, countTableRows, closeAppDb } from '../server/db/bootstrap.ts';
 import { createRepositories } from '../server/db/repositories/index.ts';
 import type { StoredCompactIntradayTick, StoredPaperData } from '../server/db/repositories/liveTradingRepository.ts';
@@ -72,6 +73,8 @@ export interface MigrationReport {
   valuationCompaniesImported: number;
   valuationFyRecordsImported: number;
   regulatoryArchiveDocsImported: number;
+  phase5CompaniesImported: number;
+  phase5SourceDocsImported: number;
   intradayTicksImported: number;
   paperTradingImported: boolean;
   auditsImported: number;
@@ -794,6 +797,19 @@ export function migrateAllToSqlite(options?: {
     }
   }
 
+  // 10. Phase 5 Unified Archive (import legacy phase5-intel.sqlite if present, else hydrate if empty)
+  const phase5Store = new Phase5ArchiveStore(dataDir);
+  phase5Store.init();
+  const phase5Before = phase5Store.getDashboardCounts();
+  if (phase5Before.companiesTracked === 0 && csvDates.length > 0) {
+    phase5Store.hydrateFromExistingRepository({
+      store: marketStore,
+      vault,
+      kb: null,
+    });
+  }
+  const phase5After = phase5Store.getDashboardCounts();
+
   db.checkpointWal();
 
   const report: MigrationReport = {
@@ -813,6 +829,8 @@ export function migrateAllToSqlite(options?: {
     valuationCompaniesImported,
     valuationFyRecordsImported,
     regulatoryArchiveDocsImported,
+    phase5CompaniesImported: phase5After.companiesTracked,
+    phase5SourceDocsImported: phase5After.totalSourceDocuments,
     intradayTicksImported,
     paperTradingImported,
     auditsImported,
@@ -844,6 +862,11 @@ export function migrateAllToSqlite(options?: {
       dbIntradayTicks: countTableRows(db, 'intraday_ticks'),
       dbRegDocs: countTableRows(db, 'regulatory_archive_docs'),
       dbValCompanies: countTableRows(db, 'valuation_company_metadata'),
+      dbPhase5Companies: countTableRows(db, 'phase5_companies'),
+      dbPhase5SourceDocs: countTableRows(db, 'phase5_source_documents'),
+      dbPhase5News: countTableRows(db, 'phase5_company_news'),
+      dbPhase5Statements: countTableRows(db, 'phase5_financial_statements'),
+      dbPhase5CorporateActions: countTableRows(db, 'phase5_corporate_actions'),
     });
 
     if (csvDates.length > 0 && dbDates < csvDates.length) {

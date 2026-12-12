@@ -2,6 +2,8 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { DatabaseSync } from 'node:sqlite';
+import { closeAppDb, getAppDb } from '../db/bootstrap.ts';
+import { resolveDbPathForDataDir, type SqliteDatabase } from '../db/sqliteAdapter.ts';
 import type {
   CompanyIntelDetailResponse,
   SectorGroup,
@@ -68,18 +70,20 @@ export class Phase5ArchiveStore {
   public readonly dataDir: string;
   public readonly archiveRootDir: string;
   public readonly sqliteDbPath: string;
-  private db: DatabaseSync | null = null;
+  public readonly legacySqliteDbPath: string;
+  private db: SqliteDatabase | null = null;
   private initialized = false;
+  private dirsEnsured = false;
 
   constructor(dataDir: string) {
     this.dataDir = path.resolve(dataDir);
     this.archiveRootDir = resolveSafeArchivePath(this.dataDir, 'phase5-archive');
-    this.sqliteDbPath = resolveSafeArchivePath(this.archiveRootDir, 'phase5-intel.sqlite');
+    this.sqliteDbPath = resolveDbPathForDataDir(this.dataDir);
+    this.legacySqliteDbPath = resolveSafeArchivePath(this.archiveRootDir, 'phase5-intel.sqlite');
   }
 
-  public init(): void {
-    if (this.initialized && this.db) return;
-
+  private ensureArchiveDirs(): void {
+    if (this.dirsEnsured) return;
     const baseDirs = [
       this.archiveRootDir,
       resolveSafeArchivePath(this.archiveRootDir, 'sources', 'nepsealpha'),
@@ -96,240 +100,17 @@ export class Phase5ArchiveStore {
     for (const dir of baseDirs) {
       if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
     }
+    this.dirsEnsured = true;
+  }
 
-    const db = new DatabaseSync(this.sqliteDbPath);
-    db.exec(`
-      PRAGMA journal_mode = WAL;
-      PRAGMA synchronous = NORMAL;
-      PRAGMA busy_timeout = 15000;
+  public init(): void {
+    if (this.initialized && this.db) return;
 
-      CREATE TABLE IF NOT EXISTS companies (
-        symbol TEXT PRIMARY KEY,
-        company_name TEXT NOT NULL,
-        sector TEXT NOT NULL,
-        sector_group TEXT NOT NULL,
-        listed_status TEXT NOT NULL DEFAULT 'Active',
-        earliest_record_date TEXT,
-        latest_record_date TEXT,
-        updated_at TEXT NOT NULL
-      );
-
-      CREATE TABLE IF NOT EXISTS company_aliases (
-        alias_normalized TEXT PRIMARY KEY,
-        alias_raw TEXT NOT NULL,
-        symbol TEXT NOT NULL,
-        confidence REAL NOT NULL DEFAULT 1.0,
-        source TEXT NOT NULL,
-        verified_by_human INTEGER NOT NULL DEFAULT 0,
-        created_at TEXT NOT NULL
-      );
-      CREATE INDEX IF NOT EXISTS idx_alias_symbol ON company_aliases(symbol);
-
-      CREATE TABLE IF NOT EXISTS source_documents (
-        doc_id TEXT PRIMARY KEY,
-        source_portal TEXT NOT NULL,
-        category TEXT NOT NULL,
-        symbol TEXT,
-        company_name TEXT,
-        match_confidence REAL NOT NULL DEFAULT 0,
-        match_status TEXT NOT NULL,
-        source_url TEXT NOT NULL,
-        title TEXT NOT NULL,
-        published_date_ad TEXT,
-        fiscal_year TEXT,
-        quarter TEXT,
-        content_hash TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT 'active',
-        raw_file_path TEXT,
-        extracted_text_path TEXT,
-        extracted_table_path TEXT,
-        attachment_urls_json TEXT NOT NULL DEFAULT '[]',
-        version_number INTEGER NOT NULL DEFAULT 1,
-        first_seen_at TEXT NOT NULL,
-        last_checked_at TEXT NOT NULL,
-        last_changed_at TEXT NOT NULL
-      );
-      CREATE INDEX IF NOT EXISTS idx_sdoc_symbol ON source_documents(symbol);
-      CREATE INDEX IF NOT EXISTS idx_sdoc_url ON source_documents(source_url);
-      CREATE INDEX IF NOT EXISTS idx_sdoc_portal ON source_documents(source_portal);
-
-      CREATE TABLE IF NOT EXISTS document_versions (
-        version_id TEXT PRIMARY KEY,
-        doc_id TEXT NOT NULL,
-        version_number INTEGER NOT NULL,
-        content_hash TEXT NOT NULL,
-        status TEXT NOT NULL,
-        snapshot_path TEXT,
-        change_summary TEXT NOT NULL,
-        recorded_at TEXT NOT NULL
-      );
-      CREATE INDEX IF NOT EXISTS idx_dver_doc ON document_versions(doc_id);
-
-      CREATE TABLE IF NOT EXISTS company_news (
-        news_id TEXT PRIMARY KEY,
-        doc_id TEXT NOT NULL,
-        symbol TEXT NOT NULL,
-        source_portal TEXT NOT NULL,
-        category TEXT NOT NULL,
-        title TEXT NOT NULL,
-        published_date_ad TEXT,
-        source_url TEXT NOT NULL,
-        summary TEXT NOT NULL,
-        provenance TEXT NOT NULL,
-        importance_score INTEGER NOT NULL DEFAULT 50,
-        sentiment_bias TEXT NOT NULL DEFAULT 'Neutral',
-        tags_json TEXT NOT NULL DEFAULT '[]',
-        attachment_urls_json TEXT NOT NULL DEFAULT '[]',
-        content_hash TEXT NOT NULL,
-        recorded_at TEXT NOT NULL
-      );
-      CREATE INDEX IF NOT EXISTS idx_news_symbol ON company_news(symbol);
-      CREATE INDEX IF NOT EXISTS idx_news_date ON company_news(published_date_ad);
-
-      CREATE TABLE IF NOT EXISTS financial_statements (
-        statement_id TEXT PRIMARY KEY,
-        symbol TEXT NOT NULL,
-        source_portal TEXT NOT NULL,
-        fiscal_year TEXT NOT NULL,
-        quarter TEXT NOT NULL,
-        period_label TEXT NOT NULL,
-        statement_scope TEXT NOT NULL DEFAULT 'Unknown',
-        period_basis TEXT NOT NULL DEFAULT 'Unknown',
-        extraction_method TEXT NOT NULL DEFAULT 'Reported',
-        restated INTEGER NOT NULL DEFAULT 0,
-        version_number INTEGER NOT NULL DEFAULT 1,
-        publication_date TEXT,
-        source_url TEXT,
-        content_hash TEXT NOT NULL,
-        metrics_json TEXT NOT NULL,
-        notes_json TEXT NOT NULL DEFAULT '[]',
-        recorded_at TEXT NOT NULL
-      );
-      CREATE INDEX IF NOT EXISTS idx_fstmt_symbol ON financial_statements(symbol);
-
-      CREATE TABLE IF NOT EXISTS corporate_actions (
-        action_id TEXT PRIMARY KEY,
-        symbol TEXT NOT NULL,
-        source_portal TEXT NOT NULL,
-        action_type TEXT NOT NULL,
-        fiscal_year TEXT,
-        announced_date_ad TEXT,
-        book_closure_date_ad TEXT,
-        meeting_date_ad TEXT,
-        bonus_pct REAL,
-        cash_pct REAL,
-        right_ratio_pct REAL,
-        issue_units REAL,
-        headline TEXT NOT NULL,
-        source_url TEXT,
-        provenance TEXT NOT NULL,
-        content_hash TEXT NOT NULL,
-        recorded_at TEXT NOT NULL
-      );
-      CREATE INDEX IF NOT EXISTS idx_cact_symbol ON corporate_actions(symbol);
-
-      CREATE TABLE IF NOT EXISTS knowledge_facts (
-        fact_id TEXT PRIMARY KEY,
-        symbol TEXT NOT NULL,
-        topic TEXT NOT NULL,
-        statement TEXT NOT NULL,
-        provenance TEXT NOT NULL,
-        confidence INTEGER NOT NULL DEFAULT 75,
-        source_portal TEXT NOT NULL,
-        source_url TEXT,
-        doc_id TEXT,
-        as_of_date TEXT,
-        recorded_at TEXT NOT NULL
-      );
-      CREATE INDEX IF NOT EXISTS idx_kfact_symbol ON knowledge_facts(symbol);
-
-      CREATE TABLE IF NOT EXISTS unmatched_queue (
-        queue_id TEXT PRIMARY KEY,
-        source_portal TEXT NOT NULL,
-        category TEXT NOT NULL,
-        source_url TEXT NOT NULL,
-        title TEXT NOT NULL,
-        detected_company_name TEXT,
-        candidate_symbols_json TEXT NOT NULL DEFAULT '[]',
-        reason TEXT NOT NULL,
-        published_date_ad TEXT,
-        excerpt TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT 'pending',
-        resolved_symbol TEXT,
-        created_at TEXT NOT NULL,
-        resolved_at TEXT
-      );
-      CREATE INDEX IF NOT EXISTS idx_unmatched_status ON unmatched_queue(status);
-
-      CREATE TABLE IF NOT EXISTS collection_runs (
-        run_id TEXT PRIMARY KEY,
-        mode TEXT NOT NULL,
-        trigger TEXT NOT NULL,
-        started_at TEXT NOT NULL,
-        finished_at TEXT,
-        status TEXT NOT NULL,
-        sources_attempted_json TEXT NOT NULL,
-        documents_discovered INTEGER NOT NULL DEFAULT 0,
-        documents_archived INTEGER NOT NULL DEFAULT 0,
-        documents_updated INTEGER NOT NULL DEFAULT 0,
-        documents_skipped_unchanged INTEGER NOT NULL DEFAULT 0,
-        unmatched_queued INTEGER NOT NULL DEFAULT 0,
-        failures_count INTEGER NOT NULL DEFAULT 0,
-        source_stats_json TEXT NOT NULL DEFAULT '{}',
-        notes_json TEXT NOT NULL DEFAULT '[]'
-      );
-
-      CREATE TABLE IF NOT EXISTS source_cursors (
-        cursor_key TEXT PRIMARY KEY,
-        source_portal TEXT NOT NULL,
-        section TEXT NOT NULL,
-        last_page INTEGER NOT NULL DEFAULT 0,
-        last_url TEXT,
-        completed INTEGER NOT NULL DEFAULT 0,
-        updated_at TEXT NOT NULL
-      );
-
-      CREATE TABLE IF NOT EXISTS source_health (
-        source_portal TEXT PRIMARY KEY,
-        base_url TEXT NOT NULL,
-        last_run_at TEXT,
-        last_success_at TEXT,
-        status TEXT NOT NULL DEFAULT 'Idle',
-        total_documents INTEGER NOT NULL DEFAULT 0,
-        total_failures INTEGER NOT NULL DEFAULT 0,
-        consecutive_failures INTEGER NOT NULL DEFAULT 0,
-        backoff_until TEXT,
-        last_http_status INTEGER,
-        last_error TEXT,
-        cursor_page INTEGER NOT NULL DEFAULT 0,
-        cursor_completed INTEGER NOT NULL DEFAULT 0
-      );
-
-      CREATE TABLE IF NOT EXISTS event_studies (
-        study_id TEXT PRIMARY KEY,
-        symbol TEXT NOT NULL,
-        event_category TEXT NOT NULL,
-        title TEXT NOT NULL,
-        event_date_ad TEXT NOT NULL,
-        baseline_anchor_date TEXT,
-        first_reaction_session TEXT,
-        source_portal TEXT NOT NULL,
-        source_url TEXT,
-        horizons_json TEXT NOT NULL,
-        strictly_causal_verified INTEGER NOT NULL DEFAULT 1,
-        updated_at TEXT NOT NULL
-      );
-      CREATE INDEX IF NOT EXISTS idx_estudy_symbol ON event_studies(symbol);
-
-      CREATE TABLE IF NOT EXISTS sync_watermarks (
-        entity_key TEXT PRIMARY KEY,
-        mtime_ms REAL NOT NULL,
-        synced_at TEXT NOT NULL
-      );
-    `);
+    const db = getAppDb(this.dataDir);
+    this.importLegacyPhase5SqliteIfNeeded(db);
 
     const insertHealth = db.prepare(`
-      INSERT OR IGNORE INTO source_health (source_portal, base_url, status)
+      INSERT OR IGNORE INTO phase5_source_health (source_portal, base_url, status)
       VALUES (?, ?, 'Idle')
     `);
     for (const [portal, baseUrl] of Object.entries(PORTAL_META)) {
@@ -338,7 +119,7 @@ export class Phase5ArchiveStore {
 
     // Recover any collection runs left in 'running' state by an interrupted server restart
     db.prepare(
-      `UPDATE collection_runs
+      `UPDATE phase5_collection_runs
        SET status = 'partial', finished_at = COALESCE(finished_at, ?)
        WHERE status = 'running'`
     ).run(new Date().toISOString());
@@ -347,20 +128,138 @@ export class Phase5ArchiveStore {
     this.initialized = true;
   }
 
-  private getDb(): DatabaseSync {
+  private importLegacyPhase5SqliteIfNeeded(db: SqliteDatabase): void {
+    if (!fs.existsSync(this.legacySqliteDbPath)) return;
+    if (db.getMetaValue<boolean>('phase5_legacy_imported')) return;
+
+    let legacy: DatabaseSync | null = null;
+    try {
+      legacy = new DatabaseSync(this.legacySqliteDbPath, { readOnly: true });
+      const existingTables = new Set(
+        (legacy.prepare(`SELECT name FROM sqlite_master WHERE type = 'table'`).all() as Array<{ name: string }>).map(
+          (r) => r.name
+        )
+      );
+
+      const copyTable = (oldName: string, newName: string, cols: string[], replaceOnConflict = false) => {
+        if (!existingTables.has(oldName)) return;
+        const rows = legacy!.prepare(`SELECT ${cols.join(', ')} FROM ${oldName}`).all() as Array<
+          Record<string, unknown>
+        >;
+        if (rows.length === 0) return;
+        const placeholders = cols.map(() => '?').join(', ');
+        const verb = replaceOnConflict ? 'INSERT OR REPLACE' : 'INSERT OR IGNORE';
+        const insertStmt = db.prepare(`${verb} INTO ${newName} (${cols.join(', ')}) VALUES (${placeholders})`);
+        for (const r of rows) {
+          insertStmt.run(...cols.map((c) => (r[c] === undefined ? null : (r[c] as string | number | null))));
+        }
+      };
+
+      db.transaction(() => {
+        copyTable('companies', 'phase5_companies', [
+          'symbol', 'company_name', 'sector', 'sector_group', 'listed_status',
+          'earliest_record_date', 'latest_record_date', 'updated_at',
+        ]);
+        copyTable('company_aliases', 'phase5_company_aliases', [
+          'alias_normalized', 'alias_raw', 'symbol', 'confidence', 'source',
+          'verified_by_human', 'created_at',
+        ]);
+        copyTable('source_documents', 'phase5_source_documents', [
+          'doc_id', 'source_portal', 'category', 'symbol', 'company_name',
+          'match_confidence', 'match_status', 'source_url', 'title', 'published_date_ad',
+          'fiscal_year', 'quarter', 'content_hash', 'status', 'raw_file_path',
+          'extracted_text_path', 'extracted_table_path', 'attachment_urls_json',
+          'version_number', 'first_seen_at', 'last_checked_at', 'last_changed_at',
+        ]);
+        copyTable('document_versions', 'phase5_document_versions', [
+          'version_id', 'doc_id', 'version_number', 'content_hash', 'status',
+          'snapshot_path', 'change_summary', 'recorded_at',
+        ]);
+        copyTable('company_news', 'phase5_company_news', [
+          'news_id', 'doc_id', 'symbol', 'source_portal', 'category', 'title',
+          'published_date_ad', 'source_url', 'summary', 'provenance',
+          'importance_score', 'sentiment_bias', 'tags_json', 'attachment_urls_json',
+          'content_hash', 'recorded_at',
+        ]);
+        copyTable('financial_statements', 'phase5_financial_statements', [
+          'statement_id', 'symbol', 'source_portal', 'fiscal_year', 'quarter',
+          'period_label', 'statement_scope', 'period_basis', 'extraction_method',
+          'restated', 'version_number', 'publication_date', 'source_url',
+          'content_hash', 'metrics_json', 'notes_json', 'recorded_at',
+        ]);
+        copyTable('corporate_actions', 'phase5_corporate_actions', [
+          'action_id', 'symbol', 'source_portal', 'action_type', 'fiscal_year',
+          'announced_date_ad', 'book_closure_date_ad', 'meeting_date_ad',
+          'bonus_pct', 'cash_pct', 'right_ratio_pct', 'issue_units',
+          'headline', 'source_url', 'provenance', 'content_hash', 'recorded_at',
+        ]);
+        copyTable('knowledge_facts', 'phase5_knowledge_facts', [
+          'fact_id', 'symbol', 'topic', 'statement', 'provenance', 'confidence',
+          'source_portal', 'source_url', 'doc_id', 'as_of_date', 'recorded_at',
+        ]);
+        copyTable('unmatched_queue', 'phase5_unmatched_queue', [
+          'queue_id', 'source_portal', 'category', 'source_url', 'title',
+          'detected_company_name', 'candidate_symbols_json', 'reason',
+          'published_date_ad', 'excerpt', 'status', 'resolved_symbol',
+          'created_at', 'resolved_at',
+        ]);
+        copyTable('collection_runs', 'phase5_collection_runs', [
+          'run_id', 'mode', 'trigger', 'started_at', 'finished_at', 'status',
+          'sources_attempted_json', 'documents_discovered', 'documents_archived',
+          'documents_updated', 'documents_skipped_unchanged', 'unmatched_queued',
+          'failures_count', 'source_stats_json', 'notes_json',
+        ]);
+        copyTable('source_cursors', 'phase5_source_cursors', [
+          'cursor_key', 'source_portal', 'section', 'last_page',
+          'last_url', 'completed', 'updated_at',
+        ]);
+        copyTable(
+          'source_health',
+          'phase5_source_health',
+          [
+            'source_portal', 'base_url', 'last_run_at', 'last_success_at', 'status',
+            'total_documents', 'total_failures', 'consecutive_failures',
+            'backoff_until', 'last_http_status', 'last_error',
+            'cursor_page', 'cursor_completed',
+          ],
+          true
+        );
+        copyTable('event_studies', 'phase5_event_studies', [
+          'study_id', 'symbol', 'event_category', 'title', 'event_date_ad',
+          'baseline_anchor_date', 'first_reaction_session', 'source_portal',
+          'source_url', 'horizons_json', 'strictly_causal_verified', 'updated_at',
+        ]);
+        copyTable('sync_watermarks', 'phase5_sync_watermarks', [
+          'entity_key', 'mtime_ms', 'synced_at',
+        ]);
+        db.setMetaValue('phase5_legacy_imported', true);
+      });
+    } catch {
+      // Ignore unreadable legacy SQLite file; unified tables start cleanly
+    } finally {
+      try {
+        legacy?.close();
+      } catch {
+        // ignore close error
+      }
+    }
+  }
+
+  private getDb(): SqliteDatabase {
     this.init();
     return this.db!;
   }
 
   public close(): void {
     if (this.db) {
-      this.db.close();
+      closeAppDb(this.dataDir);
       this.db = null;
       this.initialized = false;
     }
   }
 
   public ensureCompanyFolders(symbol: string): string {
+    this.ensureArchiveDirs();
     const clean = sanitizeSymbolForPath(symbol);
     const companyRoot = resolveSafeArchivePath(this.archiveRootDir, 'companies', clean);
     const subdirs = [
@@ -399,7 +298,7 @@ export class Phase5ArchiveStore {
     const now = new Date().toISOString();
 
     const existing = db
-      .prepare('SELECT earliest_record_date, latest_record_date FROM companies WHERE symbol = ?')
+      .prepare('SELECT earliest_record_date, latest_record_date FROM phase5_companies WHERE symbol = ?')
       .get(sym) as { earliest_record_date: string | null; latest_record_date: string | null } | undefined;
 
     let earliest = existing?.earliest_record_date ?? null;
@@ -411,14 +310,14 @@ export class Phase5ArchiveStore {
     }
 
     db.prepare(`
-      INSERT INTO companies (
+      INSERT INTO phase5_companies (
         symbol, company_name, sector, sector_group, listed_status,
         earliest_record_date, latest_record_date, updated_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(symbol) DO UPDATE SET
-        company_name = CASE WHEN length(excluded.company_name) > length(companies.company_name) OR companies.company_name = companies.symbol THEN excluded.company_name ELSE companies.company_name END,
-        sector = CASE WHEN excluded.sector != 'Unclassified' THEN excluded.sector ELSE companies.sector END,
-        sector_group = CASE WHEN excluded.sector_group != 'Others' THEN excluded.sector_group ELSE companies.sector_group END,
+        company_name = CASE WHEN length(excluded.company_name) > length(phase5_companies.company_name) OR phase5_companies.company_name = phase5_companies.symbol THEN excluded.company_name ELSE phase5_companies.company_name END,
+        sector = CASE WHEN excluded.sector != 'Unclassified' THEN excluded.sector ELSE phase5_companies.sector END,
+        sector_group = CASE WHEN excluded.sector_group != 'Others' THEN excluded.sector_group ELSE phase5_companies.sector_group END,
         earliest_record_date = excluded.earliest_record_date,
         latest_record_date = excluded.latest_record_date,
         updated_at = excluded.updated_at
@@ -428,13 +327,13 @@ export class Phase5ArchiveStore {
   public upsertAlias(alias: Phase5AliasRecord): void {
     const db = this.getDb();
     db.prepare(`
-      INSERT INTO company_aliases (
+      INSERT INTO phase5_company_aliases (
         alias_normalized, alias_raw, symbol, confidence, source, verified_by_human, created_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(alias_normalized) DO UPDATE SET
-        symbol = CASE WHEN excluded.verified_by_human >= company_aliases.verified_by_human AND excluded.confidence >= company_aliases.confidence THEN excluded.symbol ELSE company_aliases.symbol END,
-        confidence = MAX(company_aliases.confidence, excluded.confidence),
-        verified_by_human = MAX(company_aliases.verified_by_human, excluded.verified_by_human)
+        symbol = CASE WHEN excluded.verified_by_human >= phase5_company_aliases.verified_by_human AND excluded.confidence >= phase5_company_aliases.confidence THEN excluded.symbol ELSE phase5_company_aliases.symbol END,
+        confidence = MAX(phase5_company_aliases.confidence, excluded.confidence),
+        verified_by_human = MAX(phase5_company_aliases.verified_by_human, excluded.verified_by_human)
     `).run(
       alias.aliasNormalized,
       alias.aliasRaw,
@@ -449,7 +348,7 @@ export class Phase5ArchiveStore {
   public getAllAliases(): Phase5AliasRecord[] {
     const db = this.getDb();
     const rows = db
-      .prepare('SELECT alias_normalized, alias_raw, symbol, confidence, source, verified_by_human, created_at FROM company_aliases')
+      .prepare('SELECT alias_normalized, alias_raw, symbol, confidence, source, verified_by_human, created_at FROM phase5_company_aliases')
       .all() as Array<{
       alias_normalized: string;
       alias_raw: string;
@@ -507,10 +406,12 @@ export class Phase5ArchiveStore {
         companyName: params.companyName || cleanSymbol,
         recordDate: params.publishedDateAd,
       });
+    } else {
+      this.ensureArchiveDirs();
     }
 
     const existing = db
-      .prepare('SELECT * FROM source_documents WHERE doc_id = ?')
+      .prepare('SELECT * FROM phase5_source_documents WHERE doc_id = ?')
       .get(docId) as
       | {
           doc_id: string;
@@ -528,7 +429,7 @@ export class Phase5ArchiveStore {
     const targetStatus: Phase5DocumentStatus = params.status || 'active';
 
     if (existing && existing.content_hash === contentHash && existing.status === targetStatus) {
-      db.prepare('UPDATE source_documents SET last_checked_at = ? WHERE doc_id = ?').run(now, docId);
+      db.prepare('UPDATE phase5_source_documents SET last_checked_at = ? WHERE doc_id = ?').run(now, docId);
       const updated = this.getSourceDocumentById(docId)!;
       return { doc: updated, outcome: 'unchanged' };
     }
@@ -622,26 +523,26 @@ export class Phase5ArchiveStore {
     const relTable = extractedTablePath ? path.relative(this.dataDir, extractedTablePath) : null;
 
     db.prepare(`
-      INSERT INTO source_documents (
+      INSERT INTO phase5_source_documents (
         doc_id, source_portal, category, symbol, company_name, match_confidence, match_status,
         source_url, title, published_date_ad, fiscal_year, quarter, content_hash, status,
         raw_file_path, extracted_text_path, extracted_table_path, attachment_urls_json,
         version_number, first_seen_at, last_checked_at, last_changed_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(doc_id) DO UPDATE SET
-        symbol = COALESCE(excluded.symbol, source_documents.symbol),
-        company_name = COALESCE(excluded.company_name, source_documents.company_name),
-        match_confidence = MAX(source_documents.match_confidence, excluded.match_confidence),
+        symbol = COALESCE(excluded.symbol, phase5_source_documents.symbol),
+        company_name = COALESCE(excluded.company_name, phase5_source_documents.company_name),
+        match_confidence = MAX(phase5_source_documents.match_confidence, excluded.match_confidence),
         match_status = excluded.match_status,
         title = excluded.title,
-        published_date_ad = COALESCE(excluded.published_date_ad, source_documents.published_date_ad),
-        fiscal_year = COALESCE(excluded.fiscal_year, source_documents.fiscal_year),
-        quarter = COALESCE(excluded.quarter, source_documents.quarter),
+        published_date_ad = COALESCE(excluded.published_date_ad, phase5_source_documents.published_date_ad),
+        fiscal_year = COALESCE(excluded.fiscal_year, phase5_source_documents.fiscal_year),
+        quarter = COALESCE(excluded.quarter, phase5_source_documents.quarter),
         content_hash = excluded.content_hash,
         status = excluded.status,
         raw_file_path = excluded.raw_file_path,
-        extracted_text_path = COALESCE(excluded.extracted_text_path, source_documents.extracted_text_path),
-        extracted_table_path = COALESCE(excluded.extracted_table_path, source_documents.extracted_table_path),
+        extracted_text_path = COALESCE(excluded.extracted_text_path, phase5_source_documents.extracted_text_path),
+        extracted_table_path = COALESCE(excluded.extracted_table_path, phase5_source_documents.extracted_table_path),
         attachment_urls_json = excluded.attachment_urls_json,
         version_number = excluded.version_number,
         last_checked_at = excluded.last_checked_at,
@@ -673,7 +574,7 @@ export class Phase5ArchiveStore {
 
     const versionId = `${docId}_v${nextVersion}`;
     db.prepare(`
-      INSERT OR REPLACE INTO document_versions (
+      INSERT OR REPLACE INTO phase5_document_versions (
         version_id, doc_id, version_number, content_hash, status, snapshot_path, change_summary, recorded_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `).run(
@@ -697,13 +598,13 @@ export class Phase5ArchiveStore {
 
   public markDocumentStatus(docId: string, status: Phase5DocumentStatus, reason: string): void {
     const db = this.getDb();
-    const row = db.prepare('SELECT version_number, content_hash, raw_file_path FROM source_documents WHERE doc_id = ?').get(docId) as
+    const row = db.prepare('SELECT version_number, content_hash, raw_file_path FROM phase5_source_documents WHERE doc_id = ?').get(docId) as
       | { version_number: number; content_hash: string; raw_file_path: string | null }
       | undefined;
     if (!row) return;
     const now = new Date().toISOString();
     const nextVer = row.version_number + 1;
-    db.prepare('UPDATE source_documents SET status = ?, version_number = ?, last_checked_at = ?, last_changed_at = ? WHERE doc_id = ?').run(
+    db.prepare('UPDATE phase5_source_documents SET status = ?, version_number = ?, last_checked_at = ?, last_changed_at = ? WHERE doc_id = ?').run(
       status,
       nextVer,
       now,
@@ -711,7 +612,7 @@ export class Phase5ArchiveStore {
       docId
     );
     db.prepare(`
-      INSERT OR REPLACE INTO document_versions (
+      INSERT OR REPLACE INTO phase5_document_versions (
         version_id, doc_id, version_number, content_hash, status, snapshot_path, change_summary, recorded_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     `).run(`${docId}_v${nextVer}`, docId, nextVer, row.content_hash, status, row.raw_file_path, reason, now);
@@ -719,14 +620,14 @@ export class Phase5ArchiveStore {
 
   public getSourceDocumentById(docId: string): Phase5SourceDocument | null {
     const db = this.getDb();
-    const r = db.prepare('SELECT * FROM source_documents WHERE doc_id = ?').get(docId) as Record<string, unknown> | undefined;
+    const r = db.prepare('SELECT * FROM phase5_source_documents WHERE doc_id = ?').get(docId) as Record<string, unknown> | undefined;
     return r ? this.mapSourceDocumentRow(r) : null;
   }
 
   public getDocumentVersions(docId: string): Phase5DocumentVersion[] {
     const db = this.getDb();
     const rows = db
-      .prepare('SELECT * FROM document_versions WHERE doc_id = ? ORDER BY version_number DESC')
+      .prepare('SELECT * FROM phase5_document_versions WHERE doc_id = ? ORDER BY version_number DESC')
       .all(docId) as Array<Record<string, unknown>>;
     return rows.map((r) => ({
       versionId: String(r.version_id),
@@ -788,15 +689,15 @@ export class Phase5ArchiveStore {
     });
 
     db.prepare(`
-      INSERT INTO company_news (
+      INSERT INTO phase5_company_news (
         news_id, doc_id, symbol, source_portal, category, title, published_date_ad,
         source_url, summary, provenance, importance_score, sentiment_bias,
         tags_json, attachment_urls_json, content_hash, recorded_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(news_id) DO UPDATE SET
-        summary = CASE WHEN length(excluded.summary) > length(company_news.summary) THEN excluded.summary ELSE company_news.summary END,
-        published_date_ad = COALESCE(excluded.published_date_ad, company_news.published_date_ad),
-        importance_score = MAX(company_news.importance_score, excluded.importance_score),
+        summary = CASE WHEN length(excluded.summary) > length(phase5_company_news.summary) THEN excluded.summary ELSE phase5_company_news.summary END,
+        published_date_ad = COALESCE(excluded.published_date_ad, phase5_company_news.published_date_ad),
+        importance_score = MAX(phase5_company_news.importance_score, excluded.importance_score),
         sentiment_bias = excluded.sentiment_bias,
         tags_json = excluded.tags_json,
         attachment_urls_json = excluded.attachment_urls_json,
@@ -839,12 +740,12 @@ export class Phase5ArchiveStore {
 
     const priorCountRow = db
       .prepare(
-        `SELECT COUNT(*) AS cnt FROM financial_statements WHERE symbol = ? AND fiscal_year = ? AND quarter = ? AND statement_scope = ?`
+        `SELECT COUNT(*) AS cnt FROM phase5_financial_statements WHERE symbol = ? AND fiscal_year = ? AND quarter = ? AND statement_scope = ?`
       )
       .get(sym, stmt.fiscalYear, stmt.quarter, stmt.statementScope) as { cnt: number };
 
     const existsExact = db
-      .prepare('SELECT version_number FROM financial_statements WHERE statement_id = ?')
+      .prepare('SELECT version_number FROM phase5_financial_statements WHERE statement_id = ?')
       .get(statementId) as { version_number: number } | undefined;
 
     const versionNumber = existsExact ? existsExact.version_number : (priorCountRow?.cnt || 0) + 1;
@@ -857,14 +758,14 @@ export class Phase5ArchiveStore {
     });
 
     db.prepare(`
-      INSERT INTO financial_statements (
+      INSERT INTO phase5_financial_statements (
         statement_id, symbol, source_portal, fiscal_year, quarter, period_label,
         statement_scope, period_basis, extraction_method, restated, version_number,
         publication_date, source_url, content_hash, metrics_json, notes_json, recorded_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(statement_id) DO UPDATE SET
-        publication_date = COALESCE(excluded.publication_date, financial_statements.publication_date),
-        source_url = COALESCE(excluded.source_url, financial_statements.source_url),
+        publication_date = COALESCE(excluded.publication_date, phase5_financial_statements.publication_date),
+        source_url = COALESCE(excluded.source_url, phase5_financial_statements.source_url),
         metrics_json = excluded.metrics_json,
         notes_json = excluded.notes_json
     `).run(
@@ -914,20 +815,20 @@ export class Phase5ArchiveStore {
     });
 
     db.prepare(`
-      INSERT INTO corporate_actions (
+      INSERT INTO phase5_corporate_actions (
         action_id, symbol, source_portal, action_type, fiscal_year,
         announced_date_ad, book_closure_date_ad, meeting_date_ad,
         bonus_pct, cash_pct, right_ratio_pct, issue_units,
         headline, source_url, provenance, content_hash, recorded_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(action_id) DO UPDATE SET
-        book_closure_date_ad = COALESCE(excluded.book_closure_date_ad, corporate_actions.book_closure_date_ad),
-        meeting_date_ad = COALESCE(excluded.meeting_date_ad, corporate_actions.meeting_date_ad),
-        bonus_pct = COALESCE(excluded.bonus_pct, corporate_actions.bonus_pct),
-        cash_pct = COALESCE(excluded.cash_pct, corporate_actions.cash_pct),
-        right_ratio_pct = COALESCE(excluded.right_ratio_pct, corporate_actions.right_ratio_pct),
-        issue_units = COALESCE(excluded.issue_units, corporate_actions.issue_units),
-        source_url = COALESCE(excluded.source_url, corporate_actions.source_url)
+        book_closure_date_ad = COALESCE(excluded.book_closure_date_ad, phase5_corporate_actions.book_closure_date_ad),
+        meeting_date_ad = COALESCE(excluded.meeting_date_ad, phase5_corporate_actions.meeting_date_ad),
+        bonus_pct = COALESCE(excluded.bonus_pct, phase5_corporate_actions.bonus_pct),
+        cash_pct = COALESCE(excluded.cash_pct, phase5_corporate_actions.cash_pct),
+        right_ratio_pct = COALESCE(excluded.right_ratio_pct, phase5_corporate_actions.right_ratio_pct),
+        issue_units = COALESCE(excluded.issue_units, phase5_corporate_actions.issue_units),
+        source_url = COALESCE(excluded.source_url, phase5_corporate_actions.source_url)
     `).run(
       actionId,
       sym,
@@ -965,14 +866,14 @@ export class Phase5ArchiveStore {
     const factId = sha256Text(`${sym}::${fact.topic}::${fact.provenance}::${fact.statement}`).slice(0, 24);
 
     db.prepare(`
-      INSERT INTO knowledge_facts (
+      INSERT INTO phase5_knowledge_facts (
         fact_id, symbol, topic, statement, provenance, confidence,
         source_portal, source_url, doc_id, as_of_date, recorded_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(fact_id) DO UPDATE SET
-        confidence = MAX(knowledge_facts.confidence, excluded.confidence),
-        as_of_date = COALESCE(excluded.as_of_date, knowledge_facts.as_of_date),
-        source_url = COALESCE(excluded.source_url, knowledge_facts.source_url)
+        confidence = MAX(phase5_knowledge_facts.confidence, excluded.confidence),
+        as_of_date = COALESCE(excluded.as_of_date, phase5_knowledge_facts.as_of_date),
+        source_url = COALESCE(excluded.source_url, phase5_knowledge_facts.source_url)
     `).run(
       factId,
       sym,
@@ -1003,7 +904,7 @@ export class Phase5ArchiveStore {
     const queueId = sha256Text(`${item.sourcePortal}::${item.sourceUrl}::${item.title}`).slice(0, 24);
 
     db.prepare(`
-      INSERT INTO unmatched_queue (
+      INSERT INTO phase5_unmatched_queue (
         queue_id, source_portal, category, source_url, title, detected_company_name,
         candidate_symbols_json, reason, published_date_ad, excerpt, status, created_at
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)
@@ -1041,7 +942,7 @@ export class Phase5ArchiveStore {
     saveAlias = true
   ): Phase5UnmatchedQueueItem | null {
     const db = this.getDb();
-    const row = db.prepare('SELECT * FROM unmatched_queue WHERE queue_id = ?').get(queueId) as
+    const row = db.prepare('SELECT * FROM phase5_unmatched_queue WHERE queue_id = ?').get(queueId) as
       | Record<string, unknown>
       | undefined;
     if (!row) return null;
@@ -1049,7 +950,7 @@ export class Phase5ArchiveStore {
     const now = new Date().toISOString();
     const cleanSymbol = action === 'resolved' && symbol ? sanitizeSymbolForPath(symbol) : null;
 
-    db.prepare('UPDATE unmatched_queue SET status = ?, resolved_symbol = ?, resolved_at = ? WHERE queue_id = ?').run(
+    db.prepare('UPDATE phase5_unmatched_queue SET status = ?, resolved_symbol = ?, resolved_at = ? WHERE queue_id = ?').run(
       action,
       cleanSymbol,
       now,
@@ -1080,11 +981,11 @@ export class Phase5ArchiveStore {
       // Attach linked source_document if present
       const docId = sha256Text(`${String(row.source_portal)}::${String(row.source_url)}`).slice(0, 24);
       db.prepare(
-        `UPDATE source_documents SET symbol = ?, match_confidence = 1.0, match_status = 'matched' WHERE doc_id = ?`
+        `UPDATE phase5_source_documents SET symbol = ?, match_confidence = 1.0, match_status = 'matched' WHERE doc_id = ?`
       ).run(cleanSymbol, docId);
     }
 
-    const updated = db.prepare('SELECT * FROM unmatched_queue WHERE queue_id = ?').get(queueId) as Record<
+    const updated = db.prepare('SELECT * FROM phase5_unmatched_queue WHERE queue_id = ?').get(queueId) as Record<
       string,
       unknown
     >;
@@ -1124,7 +1025,7 @@ export class Phase5ArchiveStore {
     const db = this.getDb();
     const key = `${sourcePortal}::${section}`;
     const r = db
-      .prepare('SELECT last_page, last_url, completed FROM source_cursors WHERE cursor_key = ?')
+      .prepare('SELECT last_page, last_url, completed FROM phase5_source_cursors WHERE cursor_key = ?')
       .get(key) as { last_page: number; last_url: string | null; completed: number } | undefined;
     if (!r) return { lastPage: 0, lastUrl: null, completed: false };
     return {
@@ -1144,11 +1045,11 @@ export class Phase5ArchiveStore {
     const db = this.getDb();
     const key = `${sourcePortal}::${section}`;
     db.prepare(`
-      INSERT INTO source_cursors (cursor_key, source_portal, section, last_page, last_url, completed, updated_at)
+      INSERT INTO phase5_source_cursors (cursor_key, source_portal, section, last_page, last_url, completed, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(cursor_key) DO UPDATE SET
         last_page = excluded.last_page,
-        last_url = COALESCE(excluded.last_url, source_cursors.last_url),
+        last_url = COALESCE(excluded.last_url, phase5_source_cursors.last_url),
         completed = excluded.completed,
         updated_at = excluded.updated_at
     `).run(key, sourcePortal, section, lastPage, lastUrl, completed ? 1 : 0, new Date().toISOString());
@@ -1166,11 +1067,11 @@ export class Phase5ArchiveStore {
     const db = this.getDb();
     const now = new Date().toISOString();
     const cur = db
-      .prepare('SELECT total_failures, consecutive_failures FROM source_health WHERE source_portal = ?')
+      .prepare('SELECT total_failures, consecutive_failures FROM phase5_source_health WHERE source_portal = ?')
       .get(params.sourcePortal) as { total_failures: number; consecutive_failures: number } | undefined;
 
     const totalDocsRow = db
-      .prepare('SELECT COUNT(*) AS cnt FROM source_documents WHERE source_portal = ?')
+      .prepare('SELECT COUNT(*) AS cnt FROM phase5_source_documents WHERE source_portal = ?')
       .get(params.sourcePortal) as { cnt: number };
 
     const nextConsecutive = params.success ? 0 : (cur?.consecutive_failures || 0) + 1;
@@ -1182,7 +1083,7 @@ export class Phase5ArchiveStore {
       params.status || (params.success ? 'Healthy' : nextConsecutive >= 3 ? 'Blocked' : 'Degraded');
 
     db.prepare(`
-      UPDATE source_health SET
+      UPDATE phase5_source_health SET
         last_run_at = ?,
         last_success_at = CASE WHEN ? = 1 THEN ? ELSE last_success_at END,
         status = ?,
@@ -1238,7 +1139,7 @@ export class Phase5ArchiveStore {
       notes: [],
     };
     db.prepare(`
-      INSERT INTO collection_runs (
+      INSERT INTO phase5_collection_runs (
         run_id, mode, trigger, started_at, status, sources_attempted_json, source_stats_json, notes_json
       ) VALUES (?, ?, ?, ?, 'running', ?, '{}', '[]')
     `).run(runId, mode, trigger, now, JSON.stringify(sources));
@@ -1249,7 +1150,7 @@ export class Phase5ArchiveStore {
     const db = this.getDb();
     const finishedAt = run.finishedAt || new Date().toISOString();
     db.prepare(`
-      UPDATE collection_runs SET
+      UPDATE phase5_collection_runs SET
         finished_at = ?,
         status = ?,
         documents_discovered = ?,
@@ -1276,6 +1177,7 @@ export class Phase5ArchiveStore {
     );
 
     // Also persist markdown/json audit report in collection_reports/
+    this.ensureArchiveDirs();
     const reportPath = resolveSafeArchivePath(
       this.archiveRootDir,
       'collection_reports',
@@ -1288,7 +1190,7 @@ export class Phase5ArchiveStore {
     const db = this.getDb();
     const now = new Date().toISOString();
     const stmt = db.prepare(`
-      INSERT INTO event_studies (
+      INSERT INTO phase5_event_studies (
         study_id, symbol, event_category, title, event_date_ad,
         baseline_anchor_date, first_reaction_session, source_portal,
         source_url, horizons_json, strictly_causal_verified, updated_at
@@ -1322,7 +1224,7 @@ export class Phase5ArchiveStore {
     const sym = sanitizeSymbolForPath(symbol);
     const rows = db
       .prepare(
-        `SELECT * FROM company_news WHERE symbol = ? ORDER BY COALESCE(published_date_ad, recorded_at) DESC LIMIT ?`
+        `SELECT * FROM phase5_company_news WHERE symbol = ? ORDER BY COALESCE(published_date_ad, recorded_at) DESC LIMIT ?`
       )
       .all(sym, limit) as Array<Record<string, unknown>>;
     return rows.map((r) => {
@@ -1361,7 +1263,7 @@ export class Phase5ArchiveStore {
     const sym = sanitizeSymbolForPath(symbol);
     const rows = db
       .prepare(
-        `SELECT * FROM corporate_actions WHERE symbol = ? ORDER BY COALESCE(announced_date_ad, book_closure_date_ad, meeting_date_ad, recorded_at) DESC`
+        `SELECT * FROM phase5_corporate_actions WHERE symbol = ? ORDER BY COALESCE(announced_date_ad, book_closure_date_ad, meeting_date_ad, recorded_at) DESC`
       )
       .all(sym) as Array<Record<string, unknown>>;
     return rows.map((r) => ({
@@ -1391,7 +1293,7 @@ export class Phase5ArchiveStore {
     const sym = sanitizeSymbolForPath(symbol);
     const rows = db
       .prepare(
-        `SELECT * FROM financial_statements WHERE symbol = ? ORDER BY fiscal_year DESC, quarter DESC, version_number DESC`
+        `SELECT * FROM phase5_financial_statements WHERE symbol = ? ORDER BY fiscal_year DESC, quarter DESC, version_number DESC`
       )
       .all(sym) as Array<Record<string, unknown>>;
     return rows.map((r) => {
@@ -1430,7 +1332,7 @@ export class Phase5ArchiveStore {
     const db = this.getDb();
     const sym = sanitizeSymbolForPath(symbol);
     const rows = db
-      .prepare('SELECT * FROM knowledge_facts WHERE symbol = ? ORDER BY confidence DESC, recorded_at DESC')
+      .prepare('SELECT * FROM phase5_knowledge_facts WHERE symbol = ? ORDER BY confidence DESC, recorded_at DESC')
       .all(sym) as Array<Record<string, unknown>>;
     return rows.map((r) => ({
       factId: String(r.fact_id),
@@ -1452,7 +1354,7 @@ export class Phase5ArchiveStore {
     const sym = sanitizeSymbolForPath(symbol);
     const rows = db
       .prepare(
-        `SELECT * FROM source_documents WHERE symbol = ? ORDER BY COALESCE(published_date_ad, last_changed_at) DESC LIMIT ?`
+        `SELECT * FROM phase5_source_documents WHERE symbol = ? ORDER BY COALESCE(published_date_ad, last_changed_at) DESC LIMIT ?`
       )
       .all(sym, limit) as Array<Record<string, unknown>>;
     return rows.map((r) => this.mapSourceDocumentRow(r));
@@ -1461,13 +1363,13 @@ export class Phase5ArchiveStore {
   public getCompanyCoverage(symbol: string): Phase5CompanyRecord | null {
     const db = this.getDb();
     const sym = sanitizeSymbolForPath(symbol);
-    const co = db.prepare('SELECT * FROM companies WHERE symbol = ?').get(sym) as
+    const co = db.prepare('SELECT * FROM phase5_companies WHERE symbol = ?').get(sym) as
       | Record<string, unknown>
       | undefined;
     if (!co) return null;
 
     const docCounts = db
-      .prepare('SELECT source_portal, COUNT(*) AS cnt FROM source_documents WHERE symbol = ? GROUP BY source_portal')
+      .prepare('SELECT source_portal, COUNT(*) AS cnt FROM phase5_source_documents WHERE symbol = ? GROUP BY source_portal')
       .all(sym) as Array<{ source_portal: string; cnt: number }>;
     const coverage: Record<Phase5SourcePortal, number> = {
       nepsealpha: 0,
@@ -1482,18 +1384,18 @@ export class Phase5ArchiveStore {
       totalDocs += d.cnt;
     }
 
-    const newsCnt = (db.prepare('SELECT COUNT(*) AS cnt FROM company_news WHERE symbol = ?').get(sym) as { cnt: number })
+    const newsCnt = (db.prepare('SELECT COUNT(*) AS cnt FROM phase5_company_news WHERE symbol = ?').get(sym) as { cnt: number })
       .cnt;
     const stmtCnt = (
       db
-        .prepare('SELECT COUNT(DISTINCT period_label) AS cnt FROM financial_statements WHERE symbol = ?')
+        .prepare('SELECT COUNT(DISTINCT period_label) AS cnt FROM phase5_financial_statements WHERE symbol = ?')
         .get(sym) as { cnt: number }
     ).cnt;
     const actCnt = (
-      db.prepare('SELECT COUNT(*) AS cnt FROM corporate_actions WHERE symbol = ?').get(sym) as { cnt: number }
+      db.prepare('SELECT COUNT(*) AS cnt FROM phase5_corporate_actions WHERE symbol = ?').get(sym) as { cnt: number }
     ).cnt;
     const factCnt = (
-      db.prepare('SELECT COUNT(*) AS cnt FROM knowledge_facts WHERE symbol = ?').get(sym) as { cnt: number }
+      db.prepare('SELECT COUNT(*) AS cnt FROM phase5_knowledge_facts WHERE symbol = ?').get(sym) as { cnt: number }
     ).cnt;
 
     return {
@@ -1516,7 +1418,7 @@ export class Phase5ArchiveStore {
 
   public getAllCompanies(): Phase5CompanyRecord[] {
     const db = this.getDb();
-    const rows = db.prepare('SELECT symbol FROM companies ORDER BY symbol ASC').all() as Array<{ symbol: string }>;
+    const rows = db.prepare('SELECT symbol FROM phase5_companies ORDER BY symbol ASC').all() as Array<{ symbol: string }>;
     return rows
       .map((r) => this.getCompanyCoverage(r.symbol))
       .filter((c): c is Phase5CompanyRecord => Boolean(c));
@@ -1524,13 +1426,13 @@ export class Phase5ArchiveStore {
 
   public getSourceHealth(): Phase5SourceHealth[] {
     const db = this.getDb();
-    const rows = db.prepare('SELECT * FROM source_health ORDER BY source_portal ASC').all() as Array<
+    const rows = db.prepare('SELECT * FROM phase5_source_health ORDER BY source_portal ASC').all() as Array<
       Record<string, unknown>
     >;
     return rows.map((r) => {
       const portal = String(r.source_portal) as Phase5SourcePortal;
       const cnt = (
-        db.prepare('SELECT COUNT(*) AS cnt FROM source_documents WHERE source_portal = ?').get(portal) as {
+        db.prepare('SELECT COUNT(*) AS cnt FROM phase5_source_documents WHERE source_portal = ?').get(portal) as {
           cnt: number;
         }
       ).cnt;
@@ -1556,7 +1458,7 @@ export class Phase5ArchiveStore {
   public getRecentRuns(limit = 20): Phase5CollectionRun[] {
     const db = this.getDb();
     const rows = db
-      .prepare('SELECT * FROM collection_runs ORDER BY started_at DESC LIMIT ?')
+      .prepare('SELECT * FROM phase5_collection_runs ORDER BY started_at DESC LIMIT ?')
       .all(limit) as Array<Record<string, unknown>>;
     return rows.map((r) => ({
       runId: String(r.run_id),
@@ -1582,10 +1484,10 @@ export class Phase5ArchiveStore {
     const rows =
       statusFilter === 'pending'
         ? (db
-            .prepare(`SELECT * FROM unmatched_queue WHERE status = 'pending' ORDER BY created_at DESC LIMIT ?`)
+            .prepare(`SELECT * FROM phase5_unmatched_queue WHERE status = 'pending' ORDER BY created_at DESC LIMIT ?`)
             .all(limit) as Array<Record<string, unknown>>)
         : (db
-            .prepare(`SELECT * FROM unmatched_queue ORDER BY created_at DESC LIMIT ?`)
+            .prepare(`SELECT * FROM phase5_unmatched_queue ORDER BY created_at DESC LIMIT ?`)
             .all(limit) as Array<Record<string, unknown>>);
     return rows.map((r) => this.mapUnmatchedRow(r));
   }
@@ -1594,17 +1496,17 @@ export class Phase5ArchiveStore {
     const db = this.getDb();
     const q = (sql: string) => (db.prepare(sql).get() as { cnt: number }).cnt;
     return {
-      companiesTracked: q('SELECT COUNT(*) AS cnt FROM companies'),
-      companiesWithDocuments: q('SELECT COUNT(DISTINCT symbol) AS cnt FROM source_documents WHERE symbol IS NOT NULL'),
-      companiesWithFinancials: q('SELECT COUNT(DISTINCT symbol) AS cnt FROM financial_statements'),
-      totalSourceDocuments: q('SELECT COUNT(*) AS cnt FROM source_documents'),
-      totalDocumentVersions: q('SELECT COUNT(*) AS cnt FROM document_versions'),
-      totalNewsItems: q('SELECT COUNT(*) AS cnt FROM company_news'),
-      totalFinancialStatements: q('SELECT COUNT(*) AS cnt FROM financial_statements'),
-      totalCorporateActions: q('SELECT COUNT(*) AS cnt FROM corporate_actions'),
-      totalKnowledgeFacts: q('SELECT COUNT(*) AS cnt FROM knowledge_facts'),
-      totalEventStudies: q('SELECT COUNT(*) AS cnt FROM event_studies'),
-      pendingUnmatchedCount: q(`SELECT COUNT(*) AS cnt FROM unmatched_queue WHERE status = 'pending'`),
+      companiesTracked: q('SELECT COUNT(*) AS cnt FROM phase5_companies'),
+      companiesWithDocuments: q('SELECT COUNT(DISTINCT symbol) AS cnt FROM phase5_source_documents WHERE symbol IS NOT NULL'),
+      companiesWithFinancials: q('SELECT COUNT(DISTINCT symbol) AS cnt FROM phase5_financial_statements'),
+      totalSourceDocuments: q('SELECT COUNT(*) AS cnt FROM phase5_source_documents'),
+      totalDocumentVersions: q('SELECT COUNT(*) AS cnt FROM phase5_document_versions'),
+      totalNewsItems: q('SELECT COUNT(*) AS cnt FROM phase5_company_news'),
+      totalFinancialStatements: q('SELECT COUNT(*) AS cnt FROM phase5_financial_statements'),
+      totalCorporateActions: q('SELECT COUNT(*) AS cnt FROM phase5_corporate_actions'),
+      totalKnowledgeFacts: q('SELECT COUNT(*) AS cnt FROM phase5_knowledge_facts'),
+      totalEventStudies: q('SELECT COUNT(*) AS cnt FROM phase5_event_studies'),
+      pendingUnmatchedCount: q(`SELECT COUNT(*) AS cnt FROM phase5_unmatched_queue WHERE status = 'pending'`),
     };
   }
 
@@ -1628,8 +1530,7 @@ export class Phase5ArchiveStore {
     let newsSynced = 0;
 
     const db = this.getDb();
-    db.exec('BEGIN IMMEDIATE');
-    try {
+    db.transaction(() => {
 
     // 1. Sync active listed symbols from MarketStore
     const dates = params.store.getDates();
@@ -1880,15 +1781,7 @@ export class Phase5ArchiveStore {
       }
     }
 
-      db.exec('COMMIT');
-    } catch (err) {
-      try {
-        db.exec('ROLLBACK');
-      } catch {
-        // ignore rollback error
-      }
-      throw err;
-    }
+    });
 
     return { companiesSynced, statementsSynced, actionsSynced, newsSynced };
   }
@@ -1925,13 +1818,13 @@ export class Phase5ArchiveStore {
     const indexedLedgerSymbols = new Set<string>();
     if (incrementalStartup) {
       const docRows = db
-        .prepare(`SELECT DISTINCT symbol, source_portal FROM source_documents WHERE symbol IS NOT NULL`)
+        .prepare(`SELECT DISTINCT symbol, source_portal FROM phase5_source_documents WHERE symbol IS NOT NULL`)
         .all() as Array<{ symbol: string; source_portal: string }>;
       for (const r of docRows) {
         indexedPairs.add(`${r.symbol}:${r.source_portal}`);
       }
       const finRows = db
-        .prepare(`SELECT DISTINCT symbol FROM financial_statements`)
+        .prepare(`SELECT DISTINCT symbol FROM phase5_financial_statements`)
         .all() as Array<{ symbol: string }>;
       for (const r of finRows) {
         indexedLedgerSymbols.add(r.symbol);
@@ -1943,8 +1836,7 @@ export class Phase5ArchiveStore {
     const latestDate = dates[dates.length - 1];
     if (latestDate) {
       const dayRows = params.store.getDayPrices(latestDate, false);
-      db.exec('BEGIN IMMEDIATE');
-      try {
+      db.transaction(() => {
         for (const row of dayRows) {
           try {
             const sym = sanitizeSymbolForPath(row.symbol);
@@ -1957,15 +1849,7 @@ export class Phase5ArchiveStore {
             // ignore malformed symbols
           }
         }
-        db.exec('COMMIT');
-      } catch (err) {
-        try {
-          db.exec('ROLLBACK');
-        } catch {
-          // ignore
-        }
-        throw err;
-      }
+      });
       await yieldTick();
     }
 
@@ -1973,8 +1857,7 @@ export class Phase5ArchiveStore {
     const allLedgers = params.vault.getAllLedgers();
     for (let i = 0; i < allLedgers.length; i += 20) {
       const batch = allLedgers.slice(i, i + 20);
-      db.exec('BEGIN IMMEDIATE');
-      try {
+      db.transaction(() => {
         for (const ledger of batch) {
           if (incrementalStartup && indexedLedgerSymbols.has(ledger.symbol.toUpperCase())) {
             continue;
@@ -1982,15 +1865,7 @@ export class Phase5ArchiveStore {
           this.syncLedgerToArchive(ledger);
           statementsSynced += ledger.records.length;
         }
-        db.exec('COMMIT');
-      } catch (err) {
-        try {
-          db.exec('ROLLBACK');
-        } catch {
-          // ignore
-        }
-        throw err;
-      }
+      });
       await yieldTick();
     }
 
@@ -1999,8 +1874,7 @@ export class Phase5ArchiveStore {
       const kbData = params.kb.queryKnowledgeBase();
       for (let i = 0; i < kbData.corporateActions.length; i += 50) {
         const batch = kbData.corporateActions.slice(i, i + 50);
-        db.exec('BEGIN IMMEDIATE');
-        try {
+        db.transaction(() => {
           for (const act of batch) {
             try {
               const mappedType: Phase5CorporateActionRecord['actionType'] =
@@ -2037,28 +1911,20 @@ export class Phase5ArchiveStore {
               // skip invalid symbol entries
             }
           }
-          db.exec('COMMIT');
-        } catch (err) {
-          try {
-            db.exec('ROLLBACK');
-          } catch {
-            // ignore
-          }
-          throw err;
-        }
+        });
         await yieldTick();
       }
     }
 
     // 4. Sync existing CompanyIntel archives (3 companies per event-loop tick)
     const ssRawDir = resolveSafeArchivePath(this.dataDir, 'knowledge-archive', 'sharesansar-raw');
-    if (fs.existsSync(ssRawDir) && params.getCompanyIntel) {
+    const getCompanyIntel = params.getCompanyIntel;
+    if (fs.existsSync(ssRawDir) && getCompanyIntel) {
       const dirs = fs.readdirSync(ssRawDir, { withFileTypes: true }).filter((e) => e.isDirectory());
       for (let i = 0; i < dirs.length; i += 3) {
         const batch = dirs.slice(i, i + 3);
         let touched = false;
-        db.exec('BEGIN IMMEDIATE');
-        try {
+        db.transaction(() => {
           for (const entry of batch) {
             try {
               const sym = sanitizeSymbolForPath(entry.name);
@@ -2067,7 +1933,7 @@ export class Phase5ArchiveStore {
               if (incrementalStartup && hasSs) {
                 continue;
               }
-              const intel = params.getCompanyIntel(sym);
+              const intel = getCompanyIntel(sym);
               if (!intel) continue;
               touched = true;
               const synced = this.ingestCompanyIntelObject(sym, intel, {
@@ -2080,15 +1946,7 @@ export class Phase5ArchiveStore {
               // ignore single archive error
             }
           }
-          db.exec('COMMIT');
-        } catch (err) {
-          try {
-            db.exec('ROLLBACK');
-          } catch {
-            // ignore
-          }
-          throw err;
-        }
+        });
         if (touched) {
           await yieldTick();
         }
@@ -2101,7 +1959,7 @@ export class Phase5ArchiveStore {
   public getAllWatermarks(): Map<string, number> {
     const db = this.getDb();
     const rows = db
-      .prepare(`SELECT entity_key, mtime_ms FROM sync_watermarks`)
+      .prepare(`SELECT entity_key, mtime_ms FROM phase5_sync_watermarks`)
       .all() as Array<{ entity_key: string; mtime_ms: number }>;
     const map = new Map<string, number>();
     for (const row of rows) {
@@ -2113,7 +1971,7 @@ export class Phase5ArchiveStore {
   public setWatermark(entityKey: string, mtimeMs: number): void {
     const db = this.getDb();
     db.prepare(
-      `INSERT INTO sync_watermarks (entity_key, mtime_ms, synced_at)
+      `INSERT INTO phase5_sync_watermarks (entity_key, mtime_ms, synced_at)
        VALUES (?, ?, ?)
        ON CONFLICT(entity_key) DO UPDATE SET
          mtime_ms = excluded.mtime_ms,
@@ -2125,7 +1983,7 @@ export class Phase5ArchiveStore {
     const db = this.getDb();
     const row = db
       .prepare(
-        `SELECT 1 AS ok FROM source_documents WHERE symbol = ? AND source_portal = ? LIMIT 1`
+        `SELECT 1 AS ok FROM phase5_source_documents WHERE symbol = ? AND source_portal = ? LIMIT 1`
       )
       .get(sanitizeSymbolForPath(symbol), portal) as { ok: number } | undefined;
     return Boolean(row?.ok);
@@ -2134,14 +1992,14 @@ export class Phase5ArchiveStore {
   public hasIndexedFinancials(symbol: string): boolean {
     const db = this.getDb();
     const row = db
-      .prepare(`SELECT 1 AS ok FROM financial_statements WHERE symbol = ? LIMIT 1`)
+      .prepare(`SELECT 1 AS ok FROM phase5_financial_statements WHERE symbol = ? LIMIT 1`)
       .get(sanitizeSymbolForPath(symbol)) as { ok: number } | undefined;
     return Boolean(row?.ok);
   }
 
   public hasAnyCompanies(): boolean {
     const db = this.getDb();
-    const row = db.prepare(`SELECT 1 AS ok FROM companies LIMIT 1`).get() as { ok: number } | undefined;
+    const row = db.prepare(`SELECT 1 AS ok FROM phase5_companies LIMIT 1`).get() as { ok: number } | undefined;
     return Boolean(row?.ok);
   }
 
@@ -2149,8 +2007,7 @@ export class Phase5ArchiveStore {
     if (rows.length === 0) return 0;
     const db = this.getDb();
     let count = 0;
-    db.exec('BEGIN IMMEDIATE');
-    try {
+    db.transaction(() => {
       for (const row of rows) {
         try {
           const sym = sanitizeSymbolForPath(row.symbol);
@@ -2163,15 +2020,7 @@ export class Phase5ArchiveStore {
           // ignore malformed symbols
         }
       }
-      db.exec('COMMIT');
-    } catch (err) {
-      try {
-        db.exec('ROLLBACK');
-      } catch {
-        // ignore
-      }
-      throw err;
-    }
+    });
     return count;
   }
 
@@ -2179,21 +2028,12 @@ export class Phase5ArchiveStore {
     if (ledgers.length === 0) return 0;
     const db = this.getDb();
     let statementsSynced = 0;
-    db.exec('BEGIN IMMEDIATE');
-    try {
+    db.transaction(() => {
       for (const ledger of ledgers) {
         this.syncLedgerToArchive(ledger);
         statementsSynced += ledger.records.length;
       }
-      db.exec('COMMIT');
-    } catch (err) {
-      try {
-        db.exec('ROLLBACK');
-      } catch {
-        // ignore
-      }
-      throw err;
-    }
+    });
     return statementsSynced;
   }
 
@@ -2203,22 +2043,12 @@ export class Phase5ArchiveStore {
   ): { newsSynced: number; actionsSynced: number } {
     const sym = sanitizeSymbolForPath(symbol);
     const db = this.getDb();
-    db.exec('BEGIN IMMEDIATE');
-    try {
-      const out = this.ingestCompanyIntelObject(sym, intel, {
+    return db.transaction(() => {
+      return this.ingestCompanyIntelObject(sym, intel, {
         skipShareSansar: false,
         skipNepseAlpha: false,
       });
-      db.exec('COMMIT');
-      return out;
-    } catch (err) {
-      try {
-        db.exec('ROLLBACK');
-      } catch {
-        // ignore
-      }
-      throw err;
-    }
+    });
   }
 
   private ingestCompanyIntelObject(
@@ -2429,10 +2259,6 @@ export class Phase5ArchiveStore {
 
   public checkpointWal(): void {
     if (!this.db) return;
-    try {
-      this.db.exec('PRAGMA wal_checkpoint(TRUNCATE);');
-    } catch {
-      // Ignore if locked or already checkpointed
-    }
+    this.db.checkpointWal();
   }
 }

@@ -55,6 +55,20 @@ const ALLOWED_COUNT_TABLES = new Set([
   'paper_approval_queue',
   'portfolio_audit_logs',
   'daily_ai_market_briefs',
+  'phase5_companies',
+  'phase5_company_aliases',
+  'phase5_source_documents',
+  'phase5_document_versions',
+  'phase5_company_news',
+  'phase5_financial_statements',
+  'phase5_corporate_actions',
+  'phase5_knowledge_facts',
+  'phase5_unmatched_queue',
+  'phase5_collection_runs',
+  'phase5_source_cursors',
+  'phase5_source_health',
+  'phase5_event_studies',
+  'phase5_sync_watermarks',
 ]);
 
 export function getAppDb(dataDir: string): SqliteDatabase {

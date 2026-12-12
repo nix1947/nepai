@@ -62,10 +62,10 @@ jobs:
   pull-quarterly-fundamentals:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout data-archive branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: data-archive
           fetch-depth: 0
 
       - name: Setup Node.js
@@ -113,27 +113,57 @@ jobs:
           echo "Running: $KB_CMD"
           $KB_CMD
 
-      - name: Commit and push updated financial statements, vault ledgers & Regulatory KB
+      - name: Commit and push updated financial statements, vault ledgers & Regulatory KB to data-archive
+        id: archive_push
         run: |
-          BRANCH="${{ github.event.repository.default_branch }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if git status --porcelain -- 'data/financial/*.json' 'data/financial/*.csv' 'data/financial/vault/ledgers/*.json' 'data/financial/vault/quarterly_metrics.csv' 'data/financial/vault/regulatory-kb.json' 'data/financial/vault/annual-report-ai-cache.json' | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
             git add data/financial
             git commit -m "chore(fundamentals): quarterly financial reports & regulatory knowledge base"
             git checkout -- . 2>/dev/null || true
             rm -f package-lock.json
             for attempt in 1 2 3 4; do
-              if git push origin HEAD:"$BRANCH"; then
+              if git push origin HEAD:data-archive; then
                 exit 0
               fi
               git rebase --abort 2>/dev/null || true
-              git fetch origin "$BRANCH"
-              git rebase -X ours "origin/$BRANCH"
+              git fetch origin data-archive
+              git rebase -X ours origin/data-archive
             done
-            git push origin HEAD:"$BRANCH"
+            git push origin HEAD:data-archive
           else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             git checkout -- data/financial/vault/monitor-state.json 2>/dev/null || true
             echo "No new quarterly financial statement or KB updates to commit."
           fi
+
+      - name: Build & sync unified nepse.sqlite.gz bundle to main
+        if: steps.archive_push.outputs.changed == 'true'
+        run: |
+          npx tsx scripts/sync-sqlite-bundle.ts
+          TMP_WT=$(mktemp -d)
+          git fetch origin main
+          git worktree add "$TMP_WT/main" origin/main
+          cp data/nepse.sqlite.gz "$TMP_WT/main/data/nepse.sqlite.gz"
+          cp data/nepse.sqlite.gz.sha256 "$TMP_WT/main/data/nepse.sqlite.gz.sha256"
+          cd "$TMP_WT/main"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/nepse.sqlite.gz data/nepse.sqlite.gz.sha256
+          if git diff --staged --quiet; then
+            echo "main SQLite bundle already up to date."
+            exit 0
+          fi
+          git commit -m "chore(db): sync unified nepse.sqlite.gz from quarterly fundamentals"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            git reset --soft origin/main
+            git commit -m "chore(db): sync unified nepse.sqlite.gz from quarterly fundamentals" || true
+          done
+          git push origin HEAD:main

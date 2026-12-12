@@ -59,7 +59,7 @@ const DEFAULT_CONFIG: SchedulerConfig = {
   retryDelayMinutes: 20,
   sourceMode: 'both',
   githubRepo: 'nix1947/nepai',
-  githubBranch: 'main',
+  githubBranch: 'data-archive',
   githubDataPath: 'data',
   pushToGitHub: true,
   crawlKbDaily: true,

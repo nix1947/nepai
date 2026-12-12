@@ -209,6 +209,12 @@ export class RegulatoryIntelligenceService {
       return this.cachedPayload;
     }
     const disk = this.readDiskCache();
+    // On code-only main branch (no raw regulatory-archive/ on disk), return pre-populated SQLite cache cleanly
+    if (!fs.existsSync(this.registryPath) && disk && Array.isArray(disk.documents) && disk.documents.length > 0) {
+      this.cachedPayload = disk;
+      this.cachedRegistrySig = sig;
+      return disk;
+    }
     const reg = this.readSourceRegistry();
     if (disk && disk.registryUpdatedAt === reg.updated_at && disk.documentCount === Object.keys(reg.documents).length) {
       this.cachedPayload = disk;

@@ -54,10 +54,10 @@ jobs:
   phase5-archive-sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout data-archive branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: data-archive
           fetch-depth: 0
 
       - name: Setup Node.js
@@ -67,6 +67,9 @@ jobs:
 
       - name: Install dependencies
         run: npm install --no-package-lock --legacy-peer-deps --no-audit --no-fund
+
+      - name: Ensure baseline unified SQLite is hydrated before incremental harvest
+        run: npx tsx scripts/migrateToSqlite.ts
 
       - name: Run Phase 5 Multi-Source Company Intelligence Harvester
         env:
@@ -93,24 +96,54 @@ jobs:
           echo "Executing: $CMD"
           $CMD
 
-      - name: Commit and push permanent Phase 5 Archive updates
+      - name: Commit and push permanent Phase 5 Archive updates to data-archive
+        id: archive_push
         run: |
-          BRANCH="${{ github.event.repository.default_branch }}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if git status --porcelain -- 'data/phase5-archive/**' 'data/financial/**' 'data/knowledge-archive/**' | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
             git add data/phase5-archive data/financial data/knowledge-archive
             git commit -m "chore(phase5): twice-daily company intelligence & permanent archive sync"
             for attempt in 1 2 3 4; do
-              if git push origin HEAD:"$BRANCH"; then
+              if git push origin HEAD:data-archive; then
                 exit 0
               fi
               git rebase --abort 2>/dev/null || true
-              git fetch origin "$BRANCH"
-              git rebase -X ours "origin/$BRANCH"
+              git fetch origin data-archive
+              git rebase -X ours origin/data-archive
             done
-            git push origin HEAD:"$BRANCH"
+            git push origin HEAD:data-archive
           else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No new Phase 5 archive changes to commit."
           fi
+
+      - name: Compress unified nepse.sqlite & sync bundle to main
+        if: steps.archive_push.outputs.changed == 'true'
+        run: |
+          npx tsx scripts/sync-sqlite-bundle.ts --compress-only
+          TMP_WT=$(mktemp -d)
+          git fetch origin main
+          git worktree add "$TMP_WT/main" origin/main
+          cp data/nepse.sqlite.gz "$TMP_WT/main/data/nepse.sqlite.gz"
+          cp data/nepse.sqlite.gz.sha256 "$TMP_WT/main/data/nepse.sqlite.gz.sha256"
+          cd "$TMP_WT/main"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/nepse.sqlite.gz data/nepse.sqlite.gz.sha256
+          if git diff --staged --quiet; then
+            echo "main SQLite bundle already up to date."
+            exit 0
+          fi
+          git commit -m "chore(db): sync unified nepse.sqlite.gz from Phase 5 intelligence monitor"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            git reset --soft origin/main
+            git commit -m "chore(db): sync unified nepse.sqlite.gz from Phase 5 intelligence monitor" || true
+          done
+          git push origin HEAD:main

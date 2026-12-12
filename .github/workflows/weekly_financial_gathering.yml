@@ -45,10 +45,10 @@ jobs:
   weekly-knowledge-gathering:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout data-archive branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: data-archive
           fetch-depth: 0
 
       - name: Setup Python
@@ -58,10 +58,16 @@ jobs:
           cache: 'pip'
           cache-dependency-path: 'scripts/requirements-valuation.txt'
 
-      - name: Install Python dependencies
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Python & Node dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r scripts/requirements-valuation.txt
+          npm install --no-package-lock --legacy-peer-deps --no-audit --no-fund
 
       - name: Execute Weekly Knowledge Gathering (Staging Queue Only)
         id: gather
@@ -124,16 +130,54 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-      - name: Commit Staged Discoveries (Preserving Distilled KB)
+      - name: Commit Staged Discoveries to data-archive (Preserving Distilled KB)
+        id: archive_push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if git status --porcelain -- 'financial/staging/' | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
             git add financial/staging/
             git commit -m "chore(valuation): weekly knowledge gathering staging sync"
-            git pull --rebase origin "${{ github.event.repository.default_branch }}" || true
-            git push origin "HEAD:${{ github.event.repository.default_branch }}"
+            for attempt in 1 2 3 4; do
+              if git push origin HEAD:data-archive; then
+                exit 0
+              fi
+              git rebase --abort 2>/dev/null || true
+              git fetch origin data-archive
+              git rebase -X ours origin/data-archive
+            done
+            git push origin HEAD:data-archive
           else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No new staging discoveries to commit."
           fi
+
+      - name: Build & sync unified nepse.sqlite.gz bundle to main
+        if: steps.archive_push.outputs.changed == 'true'
+        run: |
+          npx tsx scripts/sync-sqlite-bundle.ts
+          TMP_WT=$(mktemp -d)
+          git fetch origin main
+          git worktree add "$TMP_WT/main" origin/main
+          cp data/nepse.sqlite.gz "$TMP_WT/main/data/nepse.sqlite.gz"
+          cp data/nepse.sqlite.gz.sha256 "$TMP_WT/main/data/nepse.sqlite.gz.sha256"
+          cd "$TMP_WT/main"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/nepse.sqlite.gz data/nepse.sqlite.gz.sha256
+          if git diff --staged --quiet; then
+            echo "main SQLite bundle already up to date."
+            exit 0
+          fi
+          git commit -m "chore(db): sync unified nepse.sqlite.gz from weekly gathering"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            git reset --soft origin/main
+            git commit -m "chore(db): sync unified nepse.sqlite.gz from weekly gathering" || true
+          done
+          git push origin HEAD:main

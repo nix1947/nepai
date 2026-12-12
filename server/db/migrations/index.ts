@@ -2,10 +2,12 @@ import type { SqliteDatabase } from '../sqliteAdapter.ts';
 import type { MigrationDefinition } from '../types.ts';
 import { migration001InitialSchema } from './001_initial_schema.ts';
 import { migration002TradeDeskIntelligence } from './002_trade_desk_intelligence.ts';
+import { migration003Phase5UnifiedSchema } from './003_phase5_unified_schema.ts';
 
 export const ALL_MIGRATIONS: MigrationDefinition[] = [
   migration001InitialSchema,
   migration002TradeDeskIntelligence,
+  migration003Phase5UnifiedSchema,
 ];
 
 export function runMigrations(db: SqliteDatabase): {

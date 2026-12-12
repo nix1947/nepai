@@ -50,7 +50,7 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
   const [retryDelayMinutes, setRetryDelayMinutes] = useState(20);
   const [sourceMode, setSourceMode] = useState<SchedulerSourceMode>('github');
   const [githubRepo, setGithubRepo] = useState('nix1947/nepai');
-  const [githubBranch, setGithubBranch] = useState('main');
+  const [githubBranch, setGithubBranch] = useState('data-archive');
   const [githubDataPath, setGithubDataPath] = useState('data');
   const [pushToGitHub, setPushToGitHub] = useState(true);
   const [crawlKbDaily, setCrawlKbDaily] = useState(true);
@@ -118,7 +118,7 @@ export const SchedulerView: React.FC<SchedulerViewProps> = ({ onDataChanged }) =
         setRetryDelayMinutes(data.config.retryDelayMinutes);
         setSourceMode(data.config.sourceMode || 'sharesansar');
         setGithubRepo(data.config.githubRepo || '');
-        setGithubBranch(data.config.githubBranch || 'main');
+        setGithubBranch(data.config.githubBranch || 'data-archive');
         setGithubDataPath(data.config.githubDataPath || 'data');
         setPushToGitHub(Boolean(data.config.pushToGitHub ?? true));
         setCrawlKbDaily(Boolean(data.config.crawlKbDaily ?? true));

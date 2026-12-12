@@ -1,7 +1,49 @@
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
+import zlib from 'zlib';
 import { DatabaseSync, type StatementSync } from 'node:sqlite';
 import type { DbAdapter, DbPrimitive, DbRow, DbRunResult, DbStatement } from './types.ts';
+
+function sha256File(filePath: string): string {
+  return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+}
+
+function ensureSqliteBootstrappedFromGz(resolvedDb: string): void {
+  const gzPath = `${resolvedDb}.gz`;
+  if (!fs.existsSync(gzPath)) return;
+  const markerPath = `${resolvedDb}.gz.sha256`;
+  const dbExists = fs.existsSync(resolvedDb);
+
+  let shouldExtract = !dbExists;
+  let currentSha: string | null = null;
+  if (dbExists && fs.existsSync(markerPath)) {
+    const savedSha = fs.readFileSync(markerPath, 'utf8').trim();
+    currentSha = sha256File(gzPath);
+    if (savedSha !== currentSha) {
+      const gzMtime = fs.statSync(gzPath).mtimeMs;
+      const dbMtime = fs.statSync(resolvedDb).mtimeMs;
+      if (gzMtime > dbMtime) {
+        shouldExtract = true;
+      }
+    }
+  }
+
+  if (!shouldExtract) return;
+
+  const sha = currentSha ?? sha256File(gzPath);
+  const decompressed = zlib.gunzipSync(fs.readFileSync(gzPath));
+  const tmpPath = `${resolvedDb}.extract.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tmpPath, decompressed);
+  for (const suffix of ['-wal', '-shm']) {
+    const sidecar = `${resolvedDb}${suffix}`;
+    if (fs.existsSync(sidecar)) {
+      fs.rmSync(sidecar, { force: true });
+    }
+  }
+  fs.renameSync(tmpPath, resolvedDb);
+  fs.writeFileSync(markerPath, `${sha}\n`, 'utf8');
+}
 
 class SqliteStatementWrapper implements DbStatement {
   private readonly stmt: StatementSync;
@@ -50,6 +92,7 @@ export class SqliteDatabase implements DbAdapter {
     if (!resolvedDb.startsWith(this.dataDir + path.sep)) {
       throw new Error(`Unsafe SQLite path rejected: ${resolvedDb}`);
     }
+    ensureSqliteBootstrappedFromGz(resolvedDb);
     this.location = resolvedDb;
     this.db = new DatabaseSync(resolvedDb);
     this.configurePragmas();

@@ -16,8 +16,12 @@ import { createEmptyMetrics, FundamentalVault } from '../server/fundamental/fund
 import { IntradayStore } from '../server/live/intradayStore.ts';
 import { PaperTradingStore } from '../server/live/paperTradingStore.ts';
 import { MarketStore } from '../server/marketStore.ts';
+import { Phase5ArchiveStore } from '../server/phase5/archiveStore.ts';
 import type { QuarterlyStatementRecord } from '../src/types/fundamental.ts';
 import type { PriceRow } from '../src/types/market.ts';
+import crypto from 'node:crypto';
+import zlib from 'node:zlib';
+import { DatabaseSync } from 'node:sqlite';
 
 function makeTempDir(prefix = 'nepse-sqlite-test-'): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -88,7 +92,7 @@ test('SQLite schema migration is idempotent and configures WAL + schema_migratio
     const db = getAppDb(tmpDir);
     const secondRun = runMigrations(db);
     assert.deepEqual(secondRun.appliedThisRun, []);
-    assert.equal(secondRun.currentVersion, 2);
+    assert.equal(secondRun.currentVersion, 3);
 
     const migRow = db.get<{ version: number; name: string }>(
       'SELECT version, name FROM schema_migrations WHERE version = 1'
@@ -101,6 +105,12 @@ test('SQLite schema migration is idempotent and configures WAL + schema_migratio
     );
     assert.equal(migRow2?.version, 2);
     assert.equal(migRow2?.name, 'trade_desk_intelligence_and_multi_portfolio');
+
+    const migRow3 = db.get<{ version: number; name: string }>(
+      'SELECT version, name FROM schema_migrations WHERE version = 3'
+    );
+    assert.equal(migRow3?.version, 3);
+    assert.equal(migRow3?.name, 'phase5_unified_archive_schema');
 
     const journalRow = db.get<{ journal_mode: string }>('PRAGMA journal_mode');
     assert.equal(String(journalRow?.journal_mode || '').toLowerCase(), 'wal');
@@ -282,6 +292,68 @@ test('LiveTrading and CacheScheduler repositories persist cleanly and path trave
       () => writeCsvBackup(tmpDir, path.resolve(tmpDir, '..', 'evil.csv'), ['a'], [['1']]),
       /Unsafe path outside boundary/
     );
+  } finally {
+    closeAllAppDbs();
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('Phase5ArchiveStore shares unified nepse.sqlite, imports legacy phase5-intel.sqlite, and supports .gz bootstrap', () => {
+  const tmpDir = makeTempDir();
+  try {
+    // Seed a legacy standalone phase5-intel.sqlite file to verify one-time automatic import
+    const legacyDir = path.join(tmpDir, 'phase5-archive');
+    fs.mkdirSync(legacyDir, { recursive: true });
+    const legacyPath = path.join(legacyDir, 'phase5-intel.sqlite');
+    const legacyDb = new DatabaseSync(legacyPath);
+    legacyDb.exec(`
+      CREATE TABLE companies (
+        symbol TEXT PRIMARY KEY,
+        company_name TEXT NOT NULL,
+        sector TEXT NOT NULL,
+        sector_group TEXT NOT NULL,
+        listed_status TEXT NOT NULL,
+        earliest_record_date TEXT,
+        latest_record_date TEXT,
+        updated_at TEXT NOT NULL
+      );
+    `);
+    legacyDb
+      .prepare(
+        `INSERT INTO companies (symbol, company_name, sector, sector_group, listed_status, updated_at)
+         VALUES ('NABIL', 'Nabil Bank Limited', 'Commercial Banks', 'Banking', 'Active', ?)`
+      )
+      .run(new Date().toISOString());
+    legacyDb.close();
+
+    const archive = new Phase5ArchiveStore(tmpDir);
+    archive.init();
+    assert.equal(archive.sqliteDbPath, path.join(tmpDir, 'nepse.sqlite'));
+    assert.equal(archive.getAllCompanies().length, 1);
+    assert.equal(archive.getAllCompanies()[0].symbol, 'NABIL');
+
+    archive.upsertCompany({ symbol: 'SCB', companyName: 'Standard Chartered Bank Nepal Limited' });
+    archive.checkpointWal();
+    closeAllAppDbs();
+
+    // Compress unified nepse.sqlite -> nepse.sqlite.gz, remove raw nepse.sqlite, verify clean auto-extract
+    const gzBytes = zlib.gzipSync(fs.readFileSync(path.join(tmpDir, 'nepse.sqlite')));
+    const gzPath = path.join(tmpDir, 'nepse.sqlite.gz');
+    fs.writeFileSync(gzPath, gzBytes);
+    fs.writeFileSync(
+      path.join(tmpDir, 'nepse.sqlite.gz.sha256'),
+      crypto.createHash('sha256').update(gzBytes).digest('hex') + '\n',
+      'utf8'
+    );
+    fs.rmSync(path.join(tmpDir, 'nepse.sqlite'), { force: true });
+    fs.rmSync(path.join(tmpDir, 'nepse.sqlite-wal'), { force: true });
+    fs.rmSync(path.join(tmpDir, 'nepse.sqlite-shm'), { force: true });
+
+    const archiveReopened = new Phase5ArchiveStore(tmpDir);
+    archiveReopened.init();
+    const syms = archiveReopened.getAllCompanies().map((c) => c.symbol);
+    assert.ok(syms.includes('NABIL'));
+    assert.ok(syms.includes('SCB'));
   } finally {
     closeAllAppDbs();
     fs.rmSync(tmpDir, { recursive: true, force: true });

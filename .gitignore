@@ -6,7 +6,16 @@ coverage/
 *.log
 .env*
 !.env.example
-*.sqlite*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite.extract.*
+data/*
+!data/nepse.sqlite.gz
+!data/nepse.sqlite.gz.sha256
+regulatory-archive/
+financial/
 __pycache__/
 *.pyc
 .aistudio/

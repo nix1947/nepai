@@ -1,11 +1,11 @@
 {
   "symbol": "HIDCLP",
-  "companyName": "HIDCLP",
-  "searchUrl": "https://www.nepsealpha.com/search?q=HIDCLP",
-  "infoUrl": "https://www.nepsealpha.com/stocks/HIDCLP/info",
-  "fetchedAt": "2026-12-05T01:18:01.785Z",
+  "companyName": null,
+  "searchUrl": "https://nepsealpha.com/search?q=HIDCLP",
+  "infoUrl": "https://nepsealpha.com/stocks/HIDCLP/info",
+  "fetchedAt": "2026-12-12T06:00:41.580Z",
   "sourceMode": "cloudflare_blocked",
-  "sector": "Investment",
+  "sector": null,
   "listedDate": null,
   "sentimentToday": null,
   "ltp": null,
@@ -35,6 +35,11 @@
   "dividendAndCorporateNotes": [],
   "extractedMetrics": null,
   "rawTextExcerpt": null,
-  "citations": [],
-  "warning": "Skipped during ShareSansar-only harvest."
+  "citations": [
+    {
+      "title": "NepseAlpha HIDCLP",
+      "uri": "https://nepsealpha.com/stocks/HIDCLP/info"
+    }
+  ],
+  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/HIDCLP/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/HIDCLP/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/search?q=HIDCLP"
 }

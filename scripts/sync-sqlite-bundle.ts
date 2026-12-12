@@ -76,6 +76,11 @@ export function syncUnifiedSqliteBundle(options?: {
   fs.writeFileSync(tmpSha, `${sha256}\n`, 'utf8');
   fs.renameSync(tmpSha, sha256Path);
 
+  const extractedMarkerPath = `${dbPath}.extracted.sha256`;
+  const tmpExtracted = `${extractedMarkerPath}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tmpExtracted, `${sha256}\n`, 'utf8');
+  fs.renameSync(tmpExtracted, extractedMarkerPath);
+
   return {
     dbPath,
     gzPath,

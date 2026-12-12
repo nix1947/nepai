@@ -177,7 +177,14 @@ export class MarketStore {
   constructor(dataDir: string) {
     this.dataDir = path.resolve(dataDir);
     if (!fs.existsSync(this.dataDir)) {
-      fs.mkdirSync(this.dataDir, { recursive: true });
+      try {
+        fs.mkdirSync(this.dataDir, { recursive: true });
+      } catch (err) {
+        const code = (err as NodeJS.ErrnoException)?.code;
+        if (code !== 'EROFS' && code !== 'EACCES' && code !== 'EPERM' && code !== 'EIO') {
+          throw err;
+        }
+      }
     }
     this.db = getAppDb(this.dataDir);
     this.repo = new MarketRepository(this.db);

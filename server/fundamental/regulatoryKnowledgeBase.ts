@@ -392,7 +392,14 @@ export class RegulatoryKnowledgeBase {
     this.dataDir = dataDir;
     const vaultDir = path.join(dataDir, 'financial', 'vault');
     if (!fs.existsSync(vaultDir)) {
-      fs.mkdirSync(vaultDir, { recursive: true });
+      try {
+        fs.mkdirSync(vaultDir, { recursive: true });
+      } catch (err) {
+        const code = (err as NodeJS.ErrnoException)?.code;
+        if (code !== 'EROFS' && code !== 'EACCES' && code !== 'EPERM' && code !== 'EIO') {
+          throw err;
+        }
+      }
     }
     this.kbPath = path.join(vaultDir, 'regulatory-kb.json');
     this.corporateCsvPath = path.join(vaultDir, 'corporate-actions-kb.csv');

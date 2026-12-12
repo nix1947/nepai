@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import zlib from 'zlib';
 import { DatabaseSync, type StatementSync } from 'node:sqlite';
@@ -9,40 +10,121 @@ function sha256File(filePath: string): string {
   return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
 }
 
-function ensureSqliteBootstrappedFromGz(resolvedDb: string): void {
-  const gzPath = `${resolvedDb}.gz`;
-  if (!fs.existsSync(gzPath)) return;
-  const markerPath = `${resolvedDb}.gz.sha256`;
-  const dbExists = fs.existsSync(resolvedDb);
+function isDirectoryWritable(dirPath: string): boolean {
+  try {
+    if (!fs.existsSync(dirPath)) {
+      fs.mkdirSync(dirPath, { recursive: true });
+    }
+    const probe = path.join(dirPath, `.sqlite-probe.${process.pid}.${Date.now()}.tmp`);
+    fs.writeFileSync(probe, '');
+    fs.unlinkSync(probe);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
-  let shouldExtract = !dbExists;
-  let currentSha: string | null = null;
-  if (dbExists && fs.existsSync(markerPath)) {
-    const savedSha = fs.readFileSync(markerPath, 'utf8').trim();
-    currentSha = sha256File(gzPath);
-    if (savedSha !== currentSha) {
-      const gzMtime = fs.statSync(gzPath).mtimeMs;
-      const dbMtime = fs.statSync(resolvedDb).mtimeMs;
-      if (gzMtime > dbMtime) {
-        shouldExtract = true;
+function resolveFallbackRuntimeDir(sourceDataDir: string): string {
+  const override = (process.env.NEPSE_SQLITE_RUNTIME_DIR || '').trim();
+  if (override) {
+    return path.resolve(override);
+  }
+  const hash = crypto.createHash('sha1').update(path.resolve(sourceDataDir)).digest('hex').slice(0, 12);
+  return path.join(os.tmpdir(), 'nepse-sqlite-runtime', hash);
+}
+
+function isSqliteIoOrReadonlyError(err: unknown): boolean {
+  const e = err as { errcode?: number; code?: string; message?: string } | null;
+  const errcode = typeof e?.errcode === 'number' ? e.errcode : null;
+  if (errcode !== null) {
+    const baseCode = errcode & 0xff;
+    // SQLITE_READONLY (8), SQLITE_IOERR (10), SQLITE_CANTOPEN (14), extended 2570/776/etc.
+    if (baseCode === 8 || baseCode === 10 || baseCode === 14) {
+      return true;
+    }
+  }
+  const code = String(e?.code || '');
+  const msg = String(e?.message || err || '').toLowerCase();
+  if (code === 'EROFS' || code === 'EACCES' || code === 'EPERM' || code === 'EIO') {
+    return true;
+  }
+  return (
+    code === 'ERR_SQLITE_ERROR' ||
+    msg.includes('disk i/o error') ||
+    msg.includes('readonly database') ||
+    msg.includes('read-only file system') ||
+    msg.includes('unable to open database file')
+  );
+}
+
+function gunzipFileToTemp(gzPath: string, tmpPath: string): void {
+  const decompressed = zlib.gunzipSync(fs.readFileSync(gzPath));
+  fs.writeFileSync(tmpPath, decompressed);
+}
+
+function removeWalSidecars(dbPath: string): void {
+  for (const suffix of ['-wal', '-shm', '-journal']) {
+    const sidecar = `${dbPath}${suffix}`;
+    try {
+      if (fs.existsSync(sidecar)) {
+        fs.rmSync(sidecar, { force: true });
+      }
+    } catch {
+      // ignore cleanup failures
+    }
+  }
+}
+
+function ensureSqliteBootstrapped(sourceDbPath: string, targetDbPath: string): void {
+  const gzPath = `${sourceDbPath}.gz`;
+  const extractedMarkerPath = `${targetDbPath}.extracted.sha256`;
+  const targetExists = fs.existsSync(targetDbPath);
+
+  if (fs.existsSync(gzPath)) {
+    let shouldExtract = !targetExists;
+    let currentSha: string | null = null;
+
+    if (targetExists) {
+      currentSha = sha256File(gzPath);
+      const savedSha = fs.existsSync(extractedMarkerPath)
+        ? fs.readFileSync(extractedMarkerPath, 'utf8').trim()
+        : null;
+      if (savedSha !== currentSha) {
+        const gzMtime = fs.statSync(gzPath).mtimeMs;
+        const dbMtime = fs.statSync(targetDbPath).mtimeMs;
+        if (targetDbPath !== sourceDbPath || gzMtime > dbMtime) {
+          shouldExtract = true;
+        }
       }
     }
+
+    if (!shouldExtract) return;
+
+    const sha = currentSha ?? sha256File(gzPath);
+    const tmpPath = `${targetDbPath}.extract.${process.pid}.${Date.now()}.tmp`;
+    gunzipFileToTemp(gzPath, tmpPath);
+    removeWalSidecars(targetDbPath);
+    fs.renameSync(tmpPath, targetDbPath);
+    fs.writeFileSync(extractedMarkerPath, `${sha}\n`, 'utf8');
+    return;
   }
 
-  if (!shouldExtract) return;
-
-  const sha = currentSha ?? sha256File(gzPath);
-  const decompressed = zlib.gunzipSync(fs.readFileSync(gzPath));
-  const tmpPath = `${resolvedDb}.extract.${process.pid}.${Date.now()}.tmp`;
-  fs.writeFileSync(tmpPath, decompressed);
-  for (const suffix of ['-wal', '-shm']) {
-    const sidecar = `${resolvedDb}${suffix}`;
-    if (fs.existsSync(sidecar)) {
-      fs.rmSync(sidecar, { force: true });
+  // Fallback copy if bundle only contains uncompressed .sqlite on a non-WAL/read-only mount
+  if (targetDbPath !== sourceDbPath && fs.existsSync(sourceDbPath)) {
+    let shouldCopy = !targetExists;
+    if (targetExists) {
+      const srcMtime = fs.statSync(sourceDbPath).mtimeMs;
+      const dstMtime = fs.statSync(targetDbPath).mtimeMs;
+      if (srcMtime > dstMtime) {
+        shouldCopy = true;
+      }
     }
+    if (!shouldCopy) return;
+    const tmpPath = `${targetDbPath}.copy.${process.pid}.${Date.now()}.tmp`;
+    fs.copyFileSync(sourceDbPath, tmpPath);
+    removeWalSidecars(targetDbPath);
+    fs.renameSync(tmpPath, targetDbPath);
   }
-  fs.renameSync(tmpPath, resolvedDb);
-  fs.writeFileSync(markerPath, `${sha}\n`, 'utf8');
 }
 
 class SqliteStatementWrapper implements DbStatement {
@@ -85,32 +167,108 @@ export class SqliteDatabase implements DbAdapter {
 
   constructor(dataDir: string, dbFileName = 'nepse.sqlite') {
     this.dataDir = path.resolve(dataDir);
-    if (!fs.existsSync(this.dataDir)) {
-      fs.mkdirSync(this.dataDir, { recursive: true });
+    const bundleDbPath = path.resolve(this.dataDir, dbFileName);
+    if (!bundleDbPath.startsWith(this.dataDir + path.sep)) {
+      throw new Error(`Unsafe SQLite path rejected: ${bundleDbPath}`);
     }
-    const resolvedDb = path.resolve(this.dataDir, dbFileName);
-    if (!resolvedDb.startsWith(this.dataDir + path.sep)) {
-      throw new Error(`Unsafe SQLite path rejected: ${resolvedDb}`);
+
+    const runtimeOverride = (process.env.NEPSE_SQLITE_RUNTIME_DIR || '').trim();
+    if (runtimeOverride) {
+      const targetPath = path.resolve(runtimeOverride, dbFileName);
+      this.db = this.openAndConfigureDb(targetPath, bundleDbPath, false);
+      this.location = targetPath;
+      return;
     }
-    ensureSqliteBootstrappedFromGz(resolvedDb);
-    this.location = resolvedDb;
-    this.db = new DatabaseSync(resolvedDb);
-    this.configurePragmas();
+
+    if (isDirectoryWritable(this.dataDir)) {
+      try {
+        this.db = this.openAndConfigureDb(bundleDbPath, bundleDbPath, true);
+        this.location = bundleDbPath;
+        return;
+      } catch (err) {
+        if (!isSqliteIoOrReadonlyError(err)) {
+          throw err;
+        }
+        const msg = err instanceof Error ? err.message : String(err);
+        console.warn(
+          `[sqlite] Primary path ${bundleDbPath} hit storage/I/O constraint (${msg}); falling back to writable runtime temp directory.`
+        );
+      }
+    } else {
+      console.warn(
+        `[sqlite] Data directory ${this.dataDir} is read-only or unavailable; falling back to writable runtime temp directory.`
+      );
+    }
+
+    const fallbackDir = resolveFallbackRuntimeDir(this.dataDir);
+    const fallbackDbPath = path.resolve(fallbackDir, dbFileName);
+    this.db = this.openAndConfigureDb(fallbackDbPath, bundleDbPath, false);
+    this.location = fallbackDbPath;
   }
 
-  private configurePragmas(): void {
+  private openAndConfigureDb(
+    targetDbPath: string,
+    bundleDbPath: string,
+    allowWalRethrow: boolean
+  ): DatabaseSync {
+    fs.mkdirSync(path.dirname(targetDbPath), { recursive: true });
+    ensureSqliteBootstrapped(bundleDbPath, targetDbPath);
+    const db = new DatabaseSync(targetDbPath);
+    try {
+      this.configurePragmas(db, allowWalRethrow);
+      db.prepare('SELECT 1 AS ok').get();
+      return db;
+    } catch (err) {
+      try {
+        db.close();
+      } catch {
+        // ignore close error during fallback
+      }
+      throw err;
+    }
+  }
+
+  private configurePragmas(db: DatabaseSync, allowWalRethrow: boolean): void {
     const isRender = process.env.RENDER === 'true';
+    const isBun = typeof (process.versions as Record<string, string | undefined>)?.bun === 'string';
     const cacheSize = isRender ? -16000 : -64000;
     const mmapSize = isRender ? 33554432 : 268435456;
-    this.db.exec(`
-      PRAGMA journal_mode = WAL;
-      PRAGMA synchronous = NORMAL;
-      PRAGMA foreign_keys = ON;
-      PRAGMA cache_size = ${cacheSize};
-      PRAGMA temp_store = MEMORY;
-      PRAGMA mmap_size = ${mmapSize};
-      PRAGMA busy_timeout = 10000;
-    `);
+
+    try {
+      db.exec('PRAGMA journal_mode = WAL;');
+    } catch (err) {
+      if (allowWalRethrow && isSqliteIoOrReadonlyError(err)) {
+        throw err;
+      }
+      try {
+        db.exec('PRAGMA journal_mode = DELETE;');
+      } catch {
+        // continue with default journal mode if directory/filesystem restricts changes
+      }
+    }
+
+    const safePragmas = [
+      'PRAGMA busy_timeout = 10000;',
+      'PRAGMA synchronous = NORMAL;',
+      'PRAGMA foreign_keys = ON;',
+      `PRAGMA cache_size = ${cacheSize};`,
+      'PRAGMA temp_store = MEMORY;',
+    ];
+    for (const pragma of safePragmas) {
+      try {
+        db.exec(pragma);
+      } catch {
+        // ignore unsupported pragmas on constrained filesystems
+      }
+    }
+
+    if (!isBun) {
+      try {
+        db.exec(`PRAGMA mmap_size = ${mmapSize};`);
+      } catch {
+        // ignore unsupported mmap on constrained container mounts
+      }
+    }
   }
 
   public isMigrated(): boolean {

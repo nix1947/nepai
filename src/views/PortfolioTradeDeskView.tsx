@@ -1,10 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Activity,
   AlertTriangle,
   Award,
+  BarChart2,
   Briefcase,
   CandlestickChart,
   CheckCircle2,
+  Compass,
   Crosshair,
   Download,
   Layers,
@@ -28,9 +31,12 @@ import {
 } from '../hooks/usePortfolioDesk';
 import { useWatchlist } from '../hooks/useWatchlist';
 import type { MasterScreenerResponse, MasterScreenerRow } from '../types/fundamental';
-import type { PaperTradingState, RiskManagementConfig } from '../types/liveMarket';
+import type {
+  LiveDailyMarketReport,
+  PaperTradingState,
+  RiskManagementConfig,
+} from '../types/liveMarket';
 import {
-  DEFAULT_CUSTOM_POSITIONAL_ALGO,
   TRADE_DESK_METHOD_LABELS,
   type CustomPositionalAlgoConfig,
   type DeployGoalMode,
@@ -38,13 +44,33 @@ import {
   type TradeDeskRecommendation,
   type TradeDeskResponse,
 } from '../types/tradeDesk';
+import type {
+  LiveRecommendationItem,
+  MultiPortfolioDashboardResponse,
+  NDayFloorsheetResponse,
+  PaperPortfolioProfileId,
+  PortfolioRiskBenchmarkReport,
+  RecommendationTabId,
+  TradeDeskIntelligenceResponse,
+} from '../types/tradeDeskIntel';
 import { MethodPerformancePanel } from '../components/portfolio/MethodPerformancePanel';
 import { TodayTradeScriptsPanel } from '../components/portfolio/TodayTradeScriptsPanel';
+import { LiveRecommendationsTabsPanel } from '../components/portfolio/LiveRecommendationsTabsPanel';
+import { FloorsheetIntelNDayPanel } from '../components/portfolio/FloorsheetIntelNDayPanel';
+import { MultiPortfolioPaperPanel } from '../components/portfolio/MultiPortfolioPaperPanel';
+import { StrategyBacktestAndRadarPanel } from '../components/portfolio/StrategyBacktestAndRadarPanel';
+import { PortfolioRiskBenchmarkCard } from '../components/portfolio/PortfolioRiskBenchmarkCard';
 import {
   calcNepseBuyCost,
   calcNepseSellProceeds,
   solvePriceForNetProceeds,
 } from '../utils/nepseFees';
+import {
+  buildTradeDeskCacheKey,
+  readInstantCache,
+  readSavedPositionalAlgoConfig,
+  writeInstantCache,
+} from '../utils/clientCache';
 
 interface PortfolioTradeDeskViewProps {
   masterData: MasterScreenerResponse | null;
@@ -55,7 +81,16 @@ interface PortfolioTradeDeskViewProps {
   onInspectInScreener: (symbol: string) => void;
 }
 
-type DeskTab = 'today' | 'deployer' | 'paper' | 'holdings' | 'journal';
+type DeskTab =
+  | 'recommendations'
+  | 'today'
+  | 'floorsheet_nd'
+  | 'multi_paper'
+  | 'backtest_radar'
+  | 'deployer'
+  | 'paper'
+  | 'holdings'
+  | 'journal';
 type DeployGoal = DeployGoalMode;
 
 const SETUP_TAGS: TradeSetupTag[] = [
@@ -125,6 +160,7 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
   const { watchlist, addSymbol: addToWatchlist } = useWatchlist();
 
   const [activeDeskTab, setActiveDeskTab] = useState<DeskTab>('today');
+  const [showMoreTools, setShowMoreTools] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -151,31 +187,48 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
   const [maxWeightPct, setMaxWeightPct] = useState<number>(25);
   const [minAvgTurnCr, setMinAvgTurnCr] = useState<number>(0.35);
   const [roundLot10, setRoundLot10] = useState<boolean>(true);
-  const [positionalAlgoConfig, setPositionalAlgoConfig] = useState<CustomPositionalAlgoConfig>(() => {
-    try {
-      const saved = window.localStorage.getItem('nepse_custom_positional_algo_v1');
-      if (saved) {
-        const parsed = JSON.parse(saved) as Partial<CustomPositionalAlgoConfig>;
-        return {
-          ...DEFAULT_CUSTOM_POSITIONAL_ALGO,
-          ...parsed,
-          weights: {
-            ...DEFAULT_CUSTOM_POSITIONAL_ALGO.weights,
-            ...(parsed.weights ?? {}),
-          },
-        };
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return DEFAULT_CUSTOM_POSITIONAL_ALGO;
-  });
-  const [tradeDeskData, setTradeDeskData] = useState<TradeDeskResponse | null>(null);
+  const [positionalAlgoConfig, setPositionalAlgoConfig] = useState<CustomPositionalAlgoConfig>(() =>
+    readSavedPositionalAlgoConfig()
+  );
+
+  const heldHoldingsPayload = useMemo(
+    () =>
+      holdings.map((h) => ({
+        symbol: h.symbol,
+        shares: h.shares,
+        buyPrice: h.buyPrice,
+        stopLoss: h.stopLoss,
+        targetPrice: h.targetPrice,
+      })),
+    [holdings]
+  );
+
+  const tradeDeskCacheKey = useMemo(
+    () =>
+      buildTradeDeskCacheKey({
+        lookbackDays,
+        deployBudget,
+        deployGoal,
+        maxWeightPct,
+        minAvgTurnCr,
+        roundLot10,
+        positionalAlgoConfig,
+        holdingsKey: JSON.stringify(heldHoldingsPayload),
+      }),
+    [lookbackDays, deployBudget, deployGoal, maxWeightPct, minAvgTurnCr, roundLot10, positionalAlgoConfig, heldHoldingsPayload]
+  );
+
+  const [tradeDeskData, setTradeDeskData] = useState<TradeDeskResponse | null>(() =>
+    readInstantCache<TradeDeskResponse>(tradeDeskCacheKey, 600_000)
+  );
   const [loadingTradeDesk, setLoadingTradeDesk] = useState<boolean>(false);
   const [tradeDeskError, setTradeDeskError] = useState<string | null>(null);
+  const hasFetchedDeskRef = useRef<boolean>(false);
 
   // Server-persisted Paper Portfolio & Method Tracker state
-  const [paperState, setPaperState] = useState<PaperTradingState | null>(null);
+  const [paperState, setPaperState] = useState<PaperTradingState | null>(() =>
+    readInstantCache<PaperTradingState>('nepse_paper_state_v1', 600_000)
+  );
   const [loadingPaper, setLoadingPaper] = useState<boolean>(false);
   const [deployingBasket, setDeployingBasket] = useState<boolean>(false);
   const [deployingConcentrated, setDeployingConcentrated] = useState<boolean>(false);
@@ -193,11 +246,15 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
   const [jRulesOk, setJRulesOk] = useState<boolean>(true);
 
   const fetchPaperState = useCallback(async () => {
-    setLoadingPaper(true);
+    const cached = readInstantCache<PaperTradingState>('nepse_paper_state_v1', 600_000);
+    if (!cached) setLoadingPaper(true);
     try {
       const resp = await fetch('/api/live/paper');
       const data = (await resp.json()) as PaperTradingState;
-      if (resp.ok) setPaperState(data);
+      if (resp.ok) {
+        setPaperState(data);
+        writeInstantCache('nepse_paper_state_v1', data);
+      }
     } catch {
       // ignore transient network errors
     } finally {
@@ -207,7 +264,13 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
 
   const fetchTradeDesk = useCallback(
     async (refreshLive = false) => {
-      setLoadingTradeDesk(true);
+      const cached = !refreshLive ? readInstantCache<TradeDeskResponse>(tradeDeskCacheKey, 600_000) : null;
+      if (cached) {
+        setTradeDeskData(cached);
+        setLoadingTradeDesk(false);
+      } else {
+        setLoadingTradeDesk(true);
+      }
       setTradeDeskError(null);
       try {
         const resp = await fetch('/api/trade-desk/recommendations', {
@@ -222,27 +285,23 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
             roundLot10,
             refreshLive,
             positionalAlgoConfig,
-            heldHoldings: holdings.map((h) => ({
-              symbol: h.symbol,
-              shares: h.shares,
-              buyPrice: h.buyPrice,
-              stopLoss: h.stopLoss,
-              targetPrice: h.targetPrice,
-            })),
+            heldHoldings: heldHoldingsPayload,
           }),
         });
         const json = await resp.json();
         if (!resp.ok) {
           throw new Error(json?.error || 'Failed to compute Trade Desk recommendations');
         }
-        setTradeDeskData(json as TradeDeskResponse);
+        const typed = json as TradeDeskResponse;
+        setTradeDeskData(typed);
+        writeInstantCache(tradeDeskCacheKey, typed);
       } catch (err) {
         setTradeDeskError(err instanceof Error ? err.message : 'Failed to load live + N-day recommendations');
       } finally {
         setLoadingTradeDesk(false);
       }
     },
-    [lookbackDays, deployBudget, deployGoal, maxWeightPct, minAvgTurnCr, roundLot10, positionalAlgoConfig, holdings]
+    [lookbackDays, deployBudget, deployGoal, maxWeightPct, minAvgTurnCr, roundLot10, positionalAlgoConfig, heldHoldingsPayload, tradeDeskCacheKey]
   );
 
   const handleUpdatePositionalAlgoConfig = useCallback((next: CustomPositionalAlgoConfig) => {
@@ -254,16 +313,189 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
     }
   }, []);
 
-  useEffect(() => {
-    void fetchPaperState();
-  }, [fetchPaperState]);
+  // Upgraded Intelligence, N-Day Floorsheet, Multi-Portfolio, Risk & AI Brief state
+  const [intelWindowDays, setIntelWindowDays] = useState<number>(20);
+  const [intelData, setIntelData] = useState<TradeDeskIntelligenceResponse | null>(null);
+  const [loadingIntel, setLoadingIntel] = useState<boolean>(false);
+  const [intelError, setIntelError] = useState<string | null>(null);
+
+  const [nDayFsData, setNDayFsData] = useState<NDayFloorsheetResponse | null>(null);
+  const [loadingNDayFs, setLoadingNDayFs] = useState<boolean>(false);
+  const [nDayFsError, setNDayFsError] = useState<string | null>(null);
+
+  const [activePaperProfileId, setActivePaperProfileId] =
+    useState<PaperPortfolioProfileId>('manual_approval');
+  const [multiPortfolioDash, setMultiPortfolioDash] =
+    useState<MultiPortfolioDashboardResponse | null>(null);
+  const [activePaperProfileState, setActivePaperProfileState] =
+    useState<PaperTradingState | null>(null);
+  const [loadingMultiPaper, setLoadingMultiPaper] = useState<boolean>(false);
+
+  const [aiDailyReport, setAiDailyReport] = useState<LiveDailyMarketReport | null>(null);
+  const [loadingAiReport, setLoadingAiReport] = useState<boolean>(false);
+
+  const [holdingsRiskReport, setHoldingsRiskReport] =
+    useState<PortfolioRiskBenchmarkReport | null>(null);
+  const [loadingRiskReport, setLoadingRiskReport] = useState<boolean>(false);
+
+  const fetchIntel = useCallback(
+    async (refreshLive = false) => {
+      setLoadingIntel(true);
+      setIntelError(null);
+      try {
+        const resp = await fetch('/api/trade-desk/intelligence', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            floorsheetWindowDays: intelWindowDays,
+            budgetNpr: deployBudget,
+            refreshLive,
+          }),
+        });
+        const json = await resp.json();
+        if (!resp.ok) throw new Error(json?.error || 'Failed to compute Trade Desk Intelligence');
+        setIntelData(json as TradeDeskIntelligenceResponse);
+      } catch (err) {
+        setIntelError(err instanceof Error ? err.message : 'Failed to load live recommendations');
+      } finally {
+        setLoadingIntel(false);
+      }
+    },
+    [intelWindowDays, deployBudget]
+  );
+
+  const fetchNDayFloorsheet = useCallback(async (days: number) => {
+    setLoadingNDayFs(true);
+    setNDayFsError(null);
+    try {
+      const resp = await fetch(`/api/trade-desk/floorsheet-nday?windowDays=${days}`);
+      const json = await resp.json();
+      if (!resp.ok) throw new Error(json?.error || 'Failed to load N-day floorsheet intelligence');
+      setNDayFsData(json as NDayFloorsheetResponse);
+    } catch (err) {
+      setNDayFsError(err instanceof Error ? err.message : 'Failed to load N-day floorsheet');
+    } finally {
+      setLoadingNDayFs(false);
+    }
+  }, []);
+
+  const fetchMultiPortfolios = useCallback(async (acctId: PaperPortfolioProfileId) => {
+    setLoadingMultiPaper(true);
+    try {
+      const [dashResp, acctResp] = await Promise.all([
+        fetch(`/api/paper-portfolios?activeAccountId=${encodeURIComponent(acctId)}`),
+        fetch(`/api/paper-portfolios/${encodeURIComponent(acctId)}`),
+      ]);
+      if (dashResp.ok) {
+        setMultiPortfolioDash((await dashResp.json()) as MultiPortfolioDashboardResponse);
+      }
+      if (acctResp.ok) {
+        const acctJson = (await acctResp.json()) as { state: PaperTradingState };
+        setActivePaperProfileState(acctJson.state);
+      }
+    } catch {
+      // ignore transient network errors
+    } finally {
+      setLoadingMultiPaper(false);
+    }
+  }, []);
+
+  const fetchLatestAiBrief = useCallback(async () => {
+    try {
+      const resp = await fetch('/api/live/ai-daily-report/latest');
+      if (resp.ok) {
+        const json = (await resp.json()) as { report: LiveDailyMarketReport | null };
+        if (json.report) setAiDailyReport(json.report);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleGenerateAiBrief = useCallback(async () => {
+    setLoadingAiReport(true);
+    try {
+      const resp = await fetch('/api/live/ai-daily-report', { method: 'POST' });
+      const json = await resp.json();
+      if (!resp.ok) throw new Error(json?.error || 'Failed to generate AI Daily Brief');
+      setAiDailyReport(json as LiveDailyMarketReport);
+      setFeedback({ kind: 'ok', text: 'Generated & saved AI Daily Market Summary Brief in SQLite.' });
+    } catch (err) {
+      setFeedback({
+        kind: 'err',
+        text: err instanceof Error ? err.message : 'AI Daily Brief generation failed',
+      });
+    } finally {
+      setLoadingAiReport(false);
+    }
+  }, []);
+
+  const fetchHoldingsRiskReport = useCallback(async () => {
+    setLoadingRiskReport(true);
+    try {
+      const resp = await fetch('/api/portfolio/risk-benchmark', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          portfolioType: 'real_holdings',
+          liquidCashNpr: liquidCash,
+          holdings: heldHoldingsPayload,
+        }),
+      });
+      if (resp.ok) {
+        setHoldingsRiskReport((await resp.json()) as PortfolioRiskBenchmarkReport);
+      }
+    } catch {
+      // ignore
+    } finally {
+      setLoadingRiskReport(false);
+    }
+  }, [heldHoldingsPayload, liquidCash]);
 
   useEffect(() => {
+    void fetchPaperState();
+    void fetchLatestAiBrief();
+  }, [fetchPaperState, fetchLatestAiBrief]);
+
+  useEffect(() => {
+    if (activeDeskTab === 'recommendations' || activeDeskTab === 'backtest_radar') {
+      void fetchIntel(false);
+    }
+  }, [activeDeskTab, fetchIntel]);
+
+  useEffect(() => {
+    if (activeDeskTab === 'floorsheet_nd') {
+      void fetchNDayFloorsheet(intelWindowDays);
+    }
+  }, [activeDeskTab, intelWindowDays, fetchNDayFloorsheet]);
+
+  useEffect(() => {
+    if (activeDeskTab === 'multi_paper') {
+      void fetchMultiPortfolios(activePaperProfileId);
+    }
+  }, [activeDeskTab, activePaperProfileId, fetchMultiPortfolios]);
+
+  useEffect(() => {
+    if (activeDeskTab === 'holdings' && holdings.length > 0) {
+      void fetchHoldingsRiskReport();
+    }
+  }, [activeDeskTab, holdings.length, fetchHoldingsRiskReport]);
+
+  useEffect(() => {
+    if (!hasFetchedDeskRef.current) {
+      hasFetchedDeskRef.current = true;
+      void fetchTradeDesk(false);
+      return;
+    }
+    const cached = readInstantCache<TradeDeskResponse>(tradeDeskCacheKey, 600_000);
+    if (cached) {
+      setTradeDeskData(cached);
+    }
     const timer = window.setTimeout(() => {
       void fetchTradeDesk(false);
-    }, 180);
+    }, 100);
     return () => window.clearTimeout(timer);
-  }, [fetchTradeDesk]);
+  }, [fetchTradeDesk, tradeDeskCacheKey]);
 
   const rows = masterData?.rows ?? [];
   const rowMap = useMemo(() => {
@@ -846,6 +1078,133 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
     });
   };
 
+  const handleAddIntelRecToHoldings = (rec: LiveRecommendationItem) => {
+    const shares = Math.max(10, rec.tradePlan.suggestedShares || 10);
+    addHolding({
+      symbol: rec.symbol,
+      shares,
+      buyPrice: rec.tradePlan.idealEntry || rec.ltp,
+      holdingTerm: 'short',
+      stopLoss: rec.tradePlan.stopLoss,
+      targetPrice: rec.tradePlan.target1,
+      notes: `${rec.primaryTab} · Score ${rec.scores.consolidatedOpportunityScore}`,
+    });
+    setFeedback({
+      kind: 'ok',
+      text: `Added ${shares} kitta ${rec.symbol} @ Rs ${(rec.tradePlan.idealEntry || rec.ltp).toFixed(1)} to Real MeroShare Holdings.`,
+    });
+  };
+
+  const handleStageToQueue = async (
+    rec: LiveRecommendationItem,
+    tabId: RecommendationTabId,
+    accountId: PaperPortfolioProfileId
+  ) => {
+    const resp = await fetch('/api/paper-portfolios/queue/stage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ accountId, tabId, recommendation: rec }),
+    });
+    const json = await resp.json();
+    if (!resp.ok) throw new Error(json?.error || 'Failed to stage signal');
+    if (activeDeskTab === 'multi_paper') {
+      await fetchMultiPortfolios(activePaperProfileId);
+    }
+  };
+
+  const handleDirectPaperBuyIntel = async (
+    rec: LiveRecommendationItem,
+    accountId: PaperPortfolioProfileId
+  ) => {
+    const resp = await fetch(`/api/paper-portfolios/${encodeURIComponent(accountId)}/buy`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        symbol: rec.symbol,
+        companyName: rec.companyName,
+        sector: rec.sector,
+        shares: Math.max(10, rec.tradePlan.suggestedShares || 10),
+        entryPrice: rec.tradePlan.idealEntry || rec.ltp,
+        stopLoss: rec.tradePlan.stopLoss,
+        targets: [rec.tradePlan.target1, rec.tradePlan.target2],
+        notes: `[${rec.primaryTab}] Score ${rec.scores.consolidatedOpportunityScore} — ${rec.explanation}`,
+        tags: [rec.primaryTab, rec.breakoutClassification],
+      }),
+    });
+    const json = await resp.json();
+    if (!resp.ok) throw new Error(json?.error || 'Paper buy failed');
+    await fetchPaperState();
+    await fetchMultiPortfolios(accountId);
+  };
+
+  const handleUpdateMultiAccountConfig = async (
+    accountId: PaperPortfolioProfileId,
+    patch: { autoExecute?: boolean; requireApproval?: boolean; resetAccount?: boolean; accountCapitalNpr?: number }
+  ) => {
+    const resp = await fetch(`/api/paper-portfolios/${encodeURIComponent(accountId)}/config`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch),
+    });
+    const json = await resp.json();
+    if (!resp.ok) throw new Error(json?.error || 'Config update failed');
+    await fetchMultiPortfolios(accountId);
+  };
+
+  const handleApproveQueueItem = async (queueId: string, note?: string) => {
+    const resp = await fetch(`/api/paper-portfolios/queue/${encodeURIComponent(queueId)}/approve`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decisionNote: note }),
+    });
+    const json = await resp.json();
+    if (!resp.ok) throw new Error(json?.error || 'Approval failed');
+    await fetchMultiPortfolios(activePaperProfileId);
+    await fetchPaperState();
+  };
+
+  const handleRejectQueueItem = async (queueId: string, note?: string) => {
+    const resp = await fetch(`/api/paper-portfolios/queue/${encodeURIComponent(queueId)}/reject`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decisionNote: note }),
+    });
+    const json = await resp.json();
+    if (!resp.ok) throw new Error(json?.error || 'Reject failed');
+    await fetchMultiPortfolios(activePaperProfileId);
+  };
+
+  const handleAutoExecuteTopSignals = async () => {
+    const resp = await fetch('/api/paper-portfolios/auto-execute', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ maxNewTrades: 3 }),
+    });
+    const json = await resp.json();
+    if (!resp.ok) throw new Error(json?.error || 'Auto-execute sweep failed');
+    await fetchMultiPortfolios(activePaperProfileId);
+    await fetchPaperState();
+  };
+
+  const handleCloseMultiPaperPosition = async (
+    accountId: PaperPortfolioProfileId,
+    posId: string,
+    exitPrice?: number
+  ) => {
+    const resp = await fetch(
+      `/api/paper-portfolios/${encodeURIComponent(accountId)}/close/${encodeURIComponent(posId)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ exitPrice }),
+      }
+    );
+    const json = await resp.json();
+    if (!resp.ok) throw new Error(json?.error || 'Close position failed');
+    await fetchMultiPortfolios(accountId);
+    await fetchPaperState();
+  };
+
   const handleSelectHoldingSymbol = (sym: string) => {
     const clean = sym.toUpperCase();
     setNewSymbol(clean);
@@ -1146,7 +1505,7 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
           </div>
         </div>
 
-        {activeDeskTab !== 'today' && (
+        {(activeDeskTab === 'holdings' || activeDeskTab === 'journal') && (
           <div className="flex flex-wrap items-center gap-2">
             <label className="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1.5 bg-slate-50 dark:bg-slate-950">
               <span className="whitespace-nowrap">Liquid Cash (NPR)</span>
@@ -1214,8 +1573,11 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
         </div>
       )}
 
-      {/* 4 Top Portfolio KPIs (displayed on Portfolio/Deployer/Paper/Journal tabs so Trade Desk stays non-distracted) */}
-      {activeDeskTab !== 'today' && (
+      {/* 4 Top Portfolio KPIs (displayed strictly on Portfolio / Paper / Journal tabs so Trade Desk stays completely noise-free) */}
+      {(activeDeskTab === 'holdings' ||
+        activeDeskTab === 'paper' ||
+        activeDeskTab === 'deployer' ||
+        activeDeskTab === 'journal') && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4">
             <div className="text-xs text-slate-500 dark:text-slate-400">Net Liquidation + Cash</div>
@@ -1302,70 +1664,187 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
         </div>
       )}
 
-      {/* Segmented Navigation Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap p-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-800 text-xs gap-0.5">
-          {(
-            [
-              {
-                id: 'today',
-                label: 'Trade Desk',
-                icon: Zap,
-              },
-              { id: 'deployer', label: 'Capital Deployer', icon: Rocket },
-              {
-                id: 'paper',
-                label: `Paper Ledger (${paperState?.openPositions.length ?? 0}/${paperState?.closedTrades.length ?? 0})`,
-                icon: Award,
-              },
-              { id: 'holdings', label: `Holdings (${holdings.length})`, icon: Layers },
-              { id: 'journal', label: `Journal (${journal.length})`, icon: Scale },
-            ] as Array<{ id: DeskTab; label: string; icon: React.ComponentType<{ className?: string }> }>
-          ).map((t) => {
-            const Icon = t.icon;
-            const active = activeDeskTab === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setActiveDeskTab(t.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium whitespace-nowrap shrink-0 transition-colors ${
-                  active
-                    ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{t.label}</span>
-              </button>
-            );
-          })}
-        </div>
+      {/* Clean Primary Navigation (4 core workspaces + quiet More Tools drawer) */}
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap p-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-800 text-xs gap-0.5">
+              {(
+                [
+                  { id: 'today', label: 'Trade Desk (Max 5)', icon: Zap },
+                  { id: 'holdings', label: `Holdings (${holdings.length})`, icon: ShieldCheck },
+                  {
+                    id: 'paper',
+                    label: `Paper (${paperState?.openPositions.length ?? 0}/${paperState?.closedTrades.length ?? 0})`,
+                    icon: Award,
+                  },
+                  { id: 'journal', label: `Journal (${journal.length})`, icon: Scale },
+                ] as Array<{ id: DeskTab; label: string; icon: React.ComponentType<{ className?: string }> }>
+              ).map((t) => {
+                const Icon = t.icon;
+                const active = activeDeskTab === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setActiveDeskTab(t.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium whitespace-nowrap shrink-0 transition-colors ${
+                      active
+                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{t.label}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-        {activeDeskTab !== 'today' && (
-          <div className="flex flex-wrap items-center gap-2 text-xs">
             <button
               type="button"
-              onClick={handleImportWatchlist}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+              onClick={() => setShowMoreTools((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                showMoreTools ||
+                activeDeskTab === 'recommendations' ||
+                activeDeskTab === 'floorsheet_nd' ||
+                activeDeskTab === 'multi_paper' ||
+                activeDeskTab === 'backtest_radar' ||
+                activeDeskTab === 'deployer'
+                  ? 'border-blue-300 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300'
+                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+              }`}
             >
-              <Plus className="w-3.5 h-3.5 text-amber-500" />
-              <span>Import Watchlist ({watchlist.length})</span>
+              <Compass className="w-3.5 h-3.5" />
+              <span>{showMoreTools ? 'Hide Extra Tools' : 'More Tools'}</span>
             </button>
-            {holdings.length === 0 && (
+          </div>
+
+          {activeDeskTab === 'holdings' && (
+            <div className="flex flex-wrap items-center gap-2 text-xs">
               <button
                 type="button"
-                onClick={handleLoadTopStarterPicks}
-                disabled={loadingMaster || rows.length === 0}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium disabled:opacity-50 whitespace-nowrap shrink-0"
+                onClick={handleImportWatchlist}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Load Top 3 Value Picks</span>
+                <Plus className="w-3.5 h-3.5 text-amber-500" />
+                <span>Import Watchlist ({watchlist.length})</span>
               </button>
-            )}
+              {holdings.length === 0 && (
+                <button
+                  type="button"
+                  onClick={handleLoadTopStarterPicks}
+                  disabled={loadingMaster || rows.length === 0}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-medium disabled:opacity-50 whitespace-nowrap shrink-0"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Load Top 3 Value Picks</span>
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        {(showMoreTools ||
+          activeDeskTab === 'recommendations' ||
+          activeDeskTab === 'floorsheet_nd' ||
+          activeDeskTab === 'multi_paper' ||
+          activeDeskTab === 'backtest_radar' ||
+          activeDeskTab === 'deployer') && (
+          <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
+            {(
+              [
+                { id: 'recommendations', label: 'Signal Tabs', icon: TrendingUp },
+                { id: 'floorsheet_nd', label: `Floorsheet (${intelWindowDays}D)`, icon: Layers },
+                { id: 'multi_paper', label: 'Multi-Paper Lab', icon: Briefcase },
+                { id: 'backtest_radar', label: 'Backtest & Radar', icon: Crosshair },
+                { id: 'deployer', label: 'Capital Deployer', icon: Rocket },
+              ] as Array<{ id: DeskTab; label: string; icon: React.ComponentType<{ className?: string }> }>
+            ).map((t) => {
+              const Icon = t.icon;
+              const active = activeDeskTab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setActiveDeskTab(t.id)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border font-medium whitespace-nowrap shrink-0 transition-colors ${
+                    active
+                      ? 'border-blue-500 bg-blue-600 text-white'
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{t.label}</span>
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
+
+      {/* NEW: LIVE RECOMMENDATIONS 11-TAB CENTER */}
+      {activeDeskTab === 'recommendations' && (
+        <LiveRecommendationsTabsPanel
+          intel={intelData}
+          loading={loadingIntel}
+          error={intelError}
+          windowDays={intelWindowDays}
+          onWindowDaysChange={setIntelWindowDays}
+          budgetNpr={deployBudget}
+          onBudgetChange={setDeployBudget}
+          onRefresh={(refreshLive) => void fetchIntel(refreshLive)}
+          selectedPaperAccountId={activePaperProfileId}
+          onStageToQueue={handleStageToQueue}
+          onDirectPaperBuy={handleDirectPaperBuyIntel}
+          onAddHolding={handleAddIntelRecToHoldings}
+          onInspectSymbol={onInspectSymbol}
+          onInspectInAnalyzer={onInspectInAnalyzer}
+          onOpenValuation={onOpenValuation}
+        />
+      )}
+
+      {/* NEW: N-DAY FLOORSHEET BROKER INTELLIGENCE */}
+      {activeDeskTab === 'floorsheet_nd' && (
+        <FloorsheetIntelNDayPanel
+          data={nDayFsData}
+          loading={loadingNDayFs}
+          error={nDayFsError}
+          windowDays={intelWindowDays}
+          onWindowDaysChange={setIntelWindowDays}
+          onRefresh={() => void fetchNDayFloorsheet(intelWindowDays)}
+          onInspectSymbol={onInspectSymbol}
+        />
+      )}
+
+      {/* NEW: MULTI-PORTFOLIO VIRTUAL PAPER SANDBOX (8 ACCOUNTS) */}
+      {activeDeskTab === 'multi_paper' && (
+        <MultiPortfolioPaperPanel
+          dashboard={multiPortfolioDash}
+          activeState={activePaperProfileState}
+          activeAccountId={activePaperProfileId}
+          loading={loadingMultiPaper}
+          onSelectAccount={(acctId) => setActivePaperProfileId(acctId)}
+          onRefresh={() => void fetchMultiPortfolios(activePaperProfileId)}
+          onUpdateAccountConfig={handleUpdateMultiAccountConfig}
+          onApproveQueue={handleApproveQueueItem}
+          onRejectQueue={handleRejectQueueItem}
+          onAutoExecuteTopSignals={handleAutoExecuteTopSignals}
+          onClosePosition={handleCloseMultiPaperPosition}
+          onInspectSymbol={onInspectSymbol}
+        />
+      )}
+
+      {/* NEW: QUANT SCANNERS, WALK-FORWARD BACKTESTER & SAVED AI DAILY BRIEF */}
+      {activeDeskTab === 'backtest_radar' && (
+        <StrategyBacktestAndRadarPanel
+          intel={intelData}
+          aiReport={aiDailyReport}
+          loadingAiReport={loadingAiReport}
+          onGenerateAiReport={handleGenerateAiBrief}
+          onInspectSymbol={onInspectSymbol}
+        />
+      )}
 
       {/* TAB 0: TODAY'S WINNING TRADE SCRIPTS */}
       {activeDeskTab === 'today' && (
@@ -2035,6 +2514,12 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
                   </table>
                 </div>
               </div>
+              <PortfolioRiskBenchmarkCard
+                report={holdingsRiskReport}
+                loading={loadingRiskReport}
+                onRefresh={() => void fetchHoldingsRiskReport()}
+                onInspectSymbol={onInspectSymbol}
+              />
             </>
           )}
         </div>

@@ -7,6 +7,7 @@ import {
   PostFyResearchMonitor,
   runInitialCompanyResearch,
 } from '../server/valuation/reportPipeline.ts';
+import { closeAllAppDbs } from '../server/db/bootstrap.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,6 +25,7 @@ async function main() {
   const runGemini = args.includes('--gemini');
   const benchmarkFd = Number(process.env.VALUATION_BENCHMARK_FD_PCT || '6.5');
 
+  try {
   const store = new MarketStore(DATA_DIR);
   const vault = new FundamentalVault(DATA_DIR);
   const kb = new KnowledgeBaseManager(PROJECT_ROOT);
@@ -68,6 +70,9 @@ async function main() {
   );
   for (const log of result.recentLogs.slice(0, 10)) {
     console.log(`  [${log.status.toUpperCase()}] ${log.symbol} - ${log.action}: ${log.message}`);
+  }
+  } finally {
+    closeAllAppDbs();
   }
 }
 

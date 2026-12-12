@@ -825,8 +825,12 @@ export class RegulatoryIntelligenceHub {
   }
 
   private hydratePortalCache(): void {
-    const raw = readJsonSafe<Record<string, CachedAgencyFeed>>(this.portalCachePath);
+    const fromDb = this.kb.repo.getRegistryState<Record<string, CachedAgencyFeed>>('regulatory_portal_cache');
+    const raw = fromDb ?? readJsonSafe<Record<string, CachedAgencyFeed>>(this.portalCachePath);
     if (!raw) return;
+    if (!fromDb) {
+      this.kb.repo.setRegistryState('regulatory_portal_cache', raw);
+    }
     for (const [key, val] of Object.entries(raw)) {
       if (val && typeof val === 'object' && Array.isArray(val.rows)) {
         this.portalCache.set(key as RegulatoryAgencyId, val);
@@ -839,21 +843,31 @@ export class RegulatoryIntelligenceHub {
     for (const [k, v] of this.portalCache.entries()) {
       obj[k] = v;
     }
+    this.kb.repo.setRegistryState('regulatory_portal_cache', obj);
     writeJsonAtomic(this.portalCachePath, obj);
   }
 
   public getRegulatoryIndex(): RegulatoryIndexEntry[] {
-    return readJsonSafe<RegulatoryIndexEntry[]>(this.indexPath) ?? [];
+    const fromDb = this.kb.repo.getRegistryState<RegulatoryIndexEntry[]>('regulatory_ratings_index');
+    if (Array.isArray(fromDb)) return fromDb;
+    const disk = readJsonSafe<RegulatoryIndexEntry[]>(this.indexPath) ?? [];
+    if (disk.length > 0) this.kb.repo.setRegistryState('regulatory_ratings_index', disk);
+    return disk;
   }
 
   public getCompanyRegulatoryProfile(symbolInput: string): CompanyRegulatoryProfile | null {
     const sym = sanitizeSymbol(symbolInput);
+    const fromDb = this.kb.repo.getRegistryState<CompanyRegulatoryProfile>(`regulatory_profile:${sym}`);
+    if (fromDb) return fromDb;
     const p = this.kb.safeSubPath(sym, 'REGULATORY/regulatory_profile.json');
-    return readJsonSafe<CompanyRegulatoryProfile>(p);
+    const disk = readJsonSafe<CompanyRegulatoryProfile>(p);
+    if (disk) this.kb.repo.setRegistryState(`regulatory_profile:${sym}`, disk);
+    return disk;
   }
 
   public saveCompanyRegulatoryProfile(profile: CompanyRegulatoryProfile): void {
     const sym = sanitizeSymbol(profile.symbol);
+    this.kb.repo.setRegistryState(`regulatory_profile:${sym}`, profile);
     // Write strictly into financial/<SYMBOL>/REGULATORY/ — never touches FY_* folders
     const jsonPath = this.kb.safeSubPath(sym, 'REGULATORY/regulatory_profile.json');
     const mdPath = this.kb.safeSubPath(sym, 'REGULATORY/regulatory_summary.md');
@@ -898,6 +912,7 @@ export class RegulatoryIntelligenceHub {
     };
     idx.push(nextEntry);
     idx.sort((a, b) => (b.regulatoryScore ?? -1) - (a.regulatoryScore ?? -1));
+    this.kb.repo.setRegistryState('regulatory_ratings_index', idx);
     writeJsonAtomic(this.indexPath, idx);
   }
 

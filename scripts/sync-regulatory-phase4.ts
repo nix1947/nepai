@@ -4,12 +4,14 @@ import { RegulatoryKnowledgeBase } from '../server/fundamental/regulatoryKnowled
 import { MarketStore } from '../server/marketStore.ts';
 import { distillDocumentWithGemini } from '../server/regulatory/regulatoryDistillerAndScorer.ts';
 import { RegulatoryIntelligenceService } from '../server/regulatory/regulatoryIntelligenceService.ts';
+import { closeAllAppDbs } from '../server/db/bootstrap.ts';
 
 async function main() {
   const projectRoot = process.cwd();
   const dataDir = path.join(projectRoot, 'data');
   const useAi = !process.argv.includes('--ai=false') && Boolean((process.env.GEMINI_API_KEY || '').trim());
 
+  try {
   const store = new MarketStore(dataDir);
 
   const vault = new FundamentalVault(dataDir);
@@ -61,6 +63,9 @@ async function main() {
       2
     )
   );
+  } finally {
+    closeAllAppDbs();
+  }
 }
 
 main().catch((err) => {

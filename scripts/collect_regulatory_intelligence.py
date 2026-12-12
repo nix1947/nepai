@@ -9,18 +9,29 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
 from scripts.regulatory_collector.adapters import ADAPTER_REGISTRY
 from scripts.regulatory_collector.archive_manager import RegulatoryArchiveManager
 from scripts.regulatory_collector.dates_and_sanitize import get_nepal_now, get_nepal_today_str
 from scripts.regulatory_collector.pdf_and_http import SafeRegulatoryFetcher
+from sqlite_backup_sync import (  # noqa: E402
+    checkpoint_db,
+    resolve_db_path,
+    upsert_regulatory_daily_report,
+    upsert_regulatory_run_history,
+    upsert_state_json,
+)
 
 
 def run_collection(
@@ -123,6 +134,19 @@ def run_collection(
         "dry_run": dry_run,
     }
     manager.save_run_metadata(registry, processed, run_summary, dry_run=dry_run)
+    if not dry_run:
+        env_data = os.environ.get("NEPSE_DATA", "").strip()
+        data_dir = Path(env_data).resolve() if env_data else (archive_root.resolve().parent / "data")
+        db_path = resolve_db_path(data_dir)
+        if json_path.exists():
+            try:
+                report_obj = json.loads(json_path.read_text(encoding="utf-8"))
+                upsert_regulatory_daily_report(db_path, report_obj)
+            except Exception:
+                pass
+        upsert_regulatory_run_history(db_path, run_summary)
+        upsert_state_json(db_path, "reg_raw_source_registry", registry)
+        checkpoint_db(db_path)
     return run_summary
 
 

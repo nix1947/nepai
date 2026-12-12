@@ -3,7 +3,10 @@ import crypto from 'crypto';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import zlib from 'zlib';
 import { promisify } from 'util';
+import { getAppDb, getAppDbForProjectRoot } from './db/bootstrap.ts';
+import { FloorSheetRepository } from './db/repositories/floorSheetRepository.ts';
 import { isValidDateStr, MarketStore } from './marketStore.ts';
 
 const execFileAsync = promisify(execFileCb);
@@ -158,7 +161,7 @@ function collectProjectFiles(
       } else if (entry.isFile()) {
         if (ignoredFiles.has(entry.name)) continue;
         if (entry.name.startsWith('.env') && entry.name !== '.env.example') continue;
-        if (entry.name.endsWith('.log')) continue;
+        if (entry.name.endsWith('.log') || /\.sqlite(-wal|-shm|-journal)?$/i.test(entry.name)) continue;
         const stat = fs.statSync(full);
         if (stat.size > 25 * 1024 * 1024) continue; // skip oversized artifacts
         const buf = fs.readFileSync(full);
@@ -227,6 +230,7 @@ async function forcePushProjectWithGitCli(opts: {
       'public/assets/aistudio/',
       'data/floorsheet/raw/',
       'data/scheduler.json',
+      '*.sqlite',
       '*.sqlite-wal',
       '*.sqlite-shm',
       '*.sqlite-journal',
@@ -381,6 +385,11 @@ export async function pushProjectToGitHub(
   }
 
   if (opts.force) {
+    try {
+      getAppDbForProjectRoot(projectRoot).checkpointWal();
+    } catch {
+      // ignore if DB not initialized yet
+    }
     const token = process.env.GITHUB_TOKEN?.trim();
     if (!token) {
       throw new Error('GITHUB_TOKEN is not configured in server Secrets.');
@@ -404,6 +413,11 @@ export async function pushProjectToGitHub(
     };
   }
 
+  try {
+    getAppDbForProjectRoot(projectRoot).checkpointWal();
+  } catch {
+    // ignore if DB not initialized yet
+  }
   const files = collectProjectFiles(projectRoot);
   if (files.length === 0) {
     throw new Error('No project files found to push.');
@@ -862,6 +876,17 @@ export async function syncFromGitHub(
               fs.writeFileSync(tmp, buf);
               fs.renameSync(tmp, target);
               fetchedFiles++;
+              try {
+                const rawJson = item.name.endsWith('.gz')
+                  ? zlib.gunzipSync(buf).toString('utf8')
+                  : buf.toString('utf8');
+                const parsed = JSON.parse(rawJson);
+                if (parsed?.validation && Array.isArray(parsed.contracts) && parsed.contracts.length > 0) {
+                  new FloorSheetRepository(getAppDb(store.dataDir)).upsertSession(parsed);
+                }
+              } catch {
+                // ignore malformed floorsheet ingestion
+              }
             }
           }
         }
@@ -911,6 +936,15 @@ export async function syncFromGitHub(
               fs.writeFileSync(tmp, buf);
               fs.renameSync(tmp, target);
               fetchedFiles++;
+              try {
+                const rawJson = zlib.gunzipSync(buf).toString('utf8');
+                const parsed = JSON.parse(rawJson);
+                if (parsed && Array.isArray(parsed.rows) && parsed.businessDate) {
+                  store.repo.saveTodayPriceSnapshot(parsed);
+                }
+              } catch {
+                // ignore malformed today-price archive ingestion
+              }
             }
           }
         }
@@ -1007,7 +1041,14 @@ export function collectDataFiles(
           walk(full);
         } else if (entry.isFile()) {
           if (ignoredFiles.has(entry.name)) continue;
-          if (entry.name.startsWith('.env') || entry.name.endsWith('.log') || entry.name.endsWith('.tmp')) continue;
+          if (
+            entry.name.startsWith('.env') ||
+            entry.name.endsWith('.log') ||
+            entry.name.endsWith('.tmp') ||
+            /\.sqlite(-wal|-shm|-journal)?$/i.test(entry.name)
+          ) {
+            continue;
+          }
           const stat = fs.statSync(full);
           if (stat.size > 25 * 1024 * 1024) continue;
           const buf = fs.readFileSync(full);
@@ -1055,6 +1096,11 @@ export async function pushDataDirectoryToGitHub(
   commitMessage?: string
 ): Promise<GitHubPushDataResult> {
   return enqueueDataPush(async () => {
+    try {
+      getAppDb(dataDir).checkpointWal();
+    } catch {
+      // ignore if DB not initialized
+    }
     const headers = authHeaders(true);
     const { owner, repoName, branch, cleanPath } = validateGitHubConfig(cfg);
     const siblingRegArchive = path.resolve(dataDir, '..', 'regulatory-archive');

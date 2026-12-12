@@ -1157,6 +1157,15 @@ export class PostFyResearchMonitor {
 
   private loadState(): void {
     try {
+      const fromDb = this.kb.repo.getRegistryState<{
+        lastRunAt?: string | null;
+        recentLogs?: PostFyMonitorResponse['recentLogs'];
+      }>('post_fy_monitor_state');
+      if (fromDb) {
+        this.lastRunAt = fromDb.lastRunAt ?? null;
+        this.recentLogs = Array.isArray(fromDb.recentLogs) ? fromDb.recentLogs : [];
+        return;
+      }
       if (!fs.existsSync(this.statePath)) return;
       const parsed = JSON.parse(fs.readFileSync(this.statePath, 'utf8')) as {
         lastRunAt?: string | null;
@@ -1164,6 +1173,10 @@ export class PostFyResearchMonitor {
       };
       this.lastRunAt = parsed.lastRunAt ?? null;
       this.recentLogs = Array.isArray(parsed.recentLogs) ? parsed.recentLogs : [];
+      this.kb.repo.setRegistryState('post_fy_monitor_state', {
+        lastRunAt: this.lastRunAt,
+        recentLogs: this.recentLogs.slice(0, 60),
+      });
     } catch {
       // ignore
     }
@@ -1171,9 +1184,11 @@ export class PostFyResearchMonitor {
 
   private saveState(): void {
     try {
+      const payload = { lastRunAt: this.lastRunAt, recentLogs: this.recentLogs.slice(0, 60) };
+      this.kb.repo.setRegistryState('post_fy_monitor_state', payload);
       fs.writeFileSync(
         this.statePath,
-        JSON.stringify({ lastRunAt: this.lastRunAt, recentLogs: this.recentLogs.slice(0, 60) }, null, 2),
+        JSON.stringify(payload, null, 2),
         'utf8'
       );
     } catch {
@@ -1182,18 +1197,24 @@ export class PostFyResearchMonitor {
   }
 
   public getStatus(store: MarketStore, vault: FundamentalVault): PostFyMonitorResponse {
-    let entries: PostFyMonitorEntry[] = [];
-    const entriesPath = path.join(this.kb.indexDir, 'post_fy_monitor_entries.json');
-    if (fs.existsSync(entriesPath)) {
-      try {
-        entries = JSON.parse(fs.readFileSync(entriesPath, 'utf8')) as PostFyMonitorEntry[];
-      } catch {
-        entries = [];
-      }
-    } else {
-      this.kb.rebuildIndexes(store, vault, { seedTopN: 20 });
+    let entries: PostFyMonitorEntry[] =
+      this.kb.repo.getRegistryState<PostFyMonitorEntry[]>('post_fy_monitor_entries') ?? [];
+    if (entries.length === 0) {
+      const entriesPath = path.join(this.kb.indexDir, 'post_fy_monitor_entries.json');
       if (fs.existsSync(entriesPath)) {
-        entries = JSON.parse(fs.readFileSync(entriesPath, 'utf8')) as PostFyMonitorEntry[];
+        try {
+          entries = JSON.parse(fs.readFileSync(entriesPath, 'utf8')) as PostFyMonitorEntry[];
+          if (entries.length > 0) this.kb.repo.setRegistryState('post_fy_monitor_entries', entries);
+        } catch {
+          entries = [];
+        }
+      } else {
+        this.kb.rebuildIndexes(store, vault, { seedTopN: 20 });
+        entries =
+          this.kb.repo.getRegistryState<PostFyMonitorEntry[]>('post_fy_monitor_entries') ??
+          (fs.existsSync(entriesPath)
+            ? (JSON.parse(fs.readFileSync(entriesPath, 'utf8')) as PostFyMonitorEntry[])
+            : []);
       }
     }
 

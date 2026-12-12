@@ -56,34 +56,17 @@ function toCr(v: number | null | undefined): number | null {
   return v !== null && v !== undefined && Number.isFinite(v) ? round2(v / 1e7) : null;
 }
 
-function cachePathFor(vault: FundamentalVault): string {
-  return path.join(vault.vaultDir, 'annual-deep-dive-cache.json');
-}
+import { loadDeepDiveCacheForVault, saveDeepDiveCacheForVault } from './fundamentalVault.ts';
 
 function loadDeepDiveCache(vault: FundamentalVault): Record<string, AnnualReportAiDeepDive> {
-  try {
-    const file = cachePathFor(vault);
-    if (!fs.existsSync(file)) return {};
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-      return parsed as Record<string, AnnualReportAiDeepDive>;
-    }
-    return {};
-  } catch {
-    return {};
-  }
+  return loadDeepDiveCacheForVault<Record<string, AnnualReportAiDeepDive>>(vault);
 }
 
 function saveDeepDiveCache(
   vault: FundamentalVault,
   cache: Record<string, AnnualReportAiDeepDive>
 ): void {
-  try {
-    if (!fs.existsSync(vault.vaultDir)) fs.mkdirSync(vault.vaultDir, { recursive: true });
-    fs.writeFileSync(cachePathFor(vault), JSON.stringify(cache, null, 2), 'utf8');
-  } catch {
-    // ignore disk cache write failure
-  }
+  saveDeepDiveCacheForVault(vault, cache);
 }
 
 function getAiClient(): GoogleGenAI {
@@ -2291,6 +2274,8 @@ export function getValuationUniverseSummary(
     benchmarkFdRatePct?: number;
     annualWeightPct?: number;
     monitorStatusMap?: Map<string, ReportMonitorStatus>;
+    preEvaluated?: ReturnType<typeof evaluateScreenerUniverse>;
+    kbMap?: Map<string, CompanyKnowledgeBaseEntry>;
   } = {}
 ): ValuationUniverseResponse {
   const equityOnly = opts.equityOnly !== false;
@@ -2305,12 +2290,15 @@ export function getValuationUniverseSummary(
     )
   );
 
-  const evaluated = evaluateScreenerUniverse(store, vault, {
-    equityOnly,
-    benchmarkFdRatePct,
-    annualWeightPct,
-    monitorStatusMap: opts.monitorStatusMap,
-  });
+  const evaluated =
+    opts.preEvaluated ??
+    evaluateScreenerUniverse(store, vault, {
+      equityOnly,
+      benchmarkFdRatePct,
+      annualWeightPct,
+      monitorStatusMap: opts.monitorStatusMap,
+      kbMap: opts.kbMap,
+    });
 
   const aiCache = loadDeepDiveCache(vault);
   const candidates: ValuationUniverseCandidate[] = [];
@@ -2323,7 +2311,7 @@ export function getValuationUniverseSummary(
     const detail = evaluated.bySymbol.get(row.symbol);
     if (!detail) continue;
 
-    const kbEntry = kb.getCompanyEntry(row.symbol);
+    const kbEntry = opts.kbMap ? opts.kbMap.get(row.symbol) ?? null : kb.getCompanyEntry(row.symbol);
     const cfg = getSectorThresholds(row.sectorGroup);
     const baseKePct = Math.max(10.5, benchmarkFdRatePct + 5.5, cfg.defaultCostOfEquityPct);
     const creditRatingImpact = computeCreditRatingImpact(kbEntry, baseKePct);

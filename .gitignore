@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+*.sqlite*
+__pycache__/
+*.pyc
+.aistudio/
+public/assets/aistudio/

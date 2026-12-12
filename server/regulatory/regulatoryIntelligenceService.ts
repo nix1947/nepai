@@ -15,6 +15,9 @@ import type {
   RegulatoryOverviewResponse,
   RegulatoryRunHistoryItem,
 } from '../../src/types/regulatory.ts';
+import { getAppDb } from '../db/bootstrap.ts';
+import { KnowledgeValuationRepository } from '../db/repositories/knowledgeValuationRepository.ts';
+import { resolveDataDirForProjectRoot } from '../db/sqliteAdapter.ts';
 import type { FundamentalVault } from '../fundamental/fundamentalVault.ts';
 import type { RegulatoryKnowledgeBase } from '../fundamental/regulatoryKnowledgeBase.ts';
 import type { MarketStore } from '../marketStore.ts';
@@ -46,6 +49,7 @@ export class RegulatoryIntelligenceService {
   private readonly runHistoryPath: string;
   private readonly distilledCachePath: string;
   private readonly projectRoot: string;
+  public readonly repo: KnowledgeValuationRepository;
   private cachedPayload: PersistedDistilledCache | null = null;
   private cachedRegistrySig: string | null = null;
   private syncInFlight: Promise<unknown> | null = null;
@@ -56,6 +60,7 @@ export class RegulatoryIntelligenceService {
     this.registryPath = path.join(this.archiveRoot, 'metadata', 'source-registry.json');
     this.runHistoryPath = path.join(this.archiveRoot, 'metadata', 'daily-run-history.json');
     this.distilledCachePath = path.join(this.archiveRoot, 'metadata', 'distilled-intelligence.json');
+    this.repo = new KnowledgeValuationRepository(getAppDb(resolveDataDirForProjectRoot(projectRoot)));
   }
 
   private getRegistrySignature(): string {
@@ -84,15 +89,33 @@ export class RegulatoryIntelligenceService {
   }
 
   private readDiskCache(): PersistedDistilledCache | null {
+    const fromDb = this.repo.getRegistryState<PersistedDistilledCache>('phase4_distilled_cache');
+    if (fromDb && Array.isArray(fromDb.documents)) return fromDb;
     if (!fs.existsSync(this.distilledCachePath)) return null;
     try {
-      return JSON.parse(fs.readFileSync(this.distilledCachePath, 'utf8')) as PersistedDistilledCache;
+      const disk = JSON.parse(fs.readFileSync(this.distilledCachePath, 'utf8')) as PersistedDistilledCache;
+      if (disk && Array.isArray(disk.documents)) {
+        this.repo.setRegistryState('phase4_distilled_cache', disk);
+      }
+      return disk;
     } catch {
       return null;
     }
   }
 
   private writeDiskCache(payload: PersistedDistilledCache): void {
+    this.repo.setRegistryState('phase4_distilled_cache', payload);
+    this.repo.upsertRegulatoryArchiveDocs(
+      payload.documents.map((doc) => ({
+        docId: doc.docId,
+        agencyCode: doc.agencyCode,
+        publishedDateAd: doc.publishedDateAd ?? null,
+        marketImpactScore: doc.scores?.marketImpactScore ?? null,
+        title: doc.englishTitle || doc.title || doc.docId,
+        payload: doc as unknown as Record<string, unknown>,
+        updatedAt: doc.lastUpdatedAt || payload.generatedAt,
+      }))
+    );
     const dir = path.dirname(this.distilledCachePath);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
     const tmp = `${this.distilledCachePath}.tmp`;
@@ -196,6 +219,26 @@ export class RegulatoryIntelligenceService {
   }
 
   public getDailyReports(limit = 14): RegulatoryDailyReportSummary[] {
+    const fromDb = this.repo.listRegulatoryDailyReports(limit);
+    if (fromDb.length > 0) {
+      return fromDb.map((r) => {
+        const p = r.payload as Record<string, unknown>;
+        return {
+          reportDate: r.reportDate,
+          generatedAt: r.generatedAt,
+          headline: r.headline || String(p.headline || ''),
+          noMaterialChange: Boolean(p.no_material_change ?? p.noMaterialChange),
+          newCount: Number(p.new_count ?? p.newCount ?? 0),
+          updatedCount: Number(p.updated_count ?? p.updatedCount ?? 0),
+          newDocIds: Array.isArray(p.new_doc_ids) ? (p.new_doc_ids as string[]) : (Array.isArray(p.newDocIds) ? (p.newDocIds as string[]) : []),
+          updatedDocIds: Array.isArray(p.updated_doc_ids) ? (p.updated_doc_ids as string[]) : (Array.isArray(p.updatedDocIds) ? (p.updatedDocIds as string[]) : []),
+          sourceStats: (p.source_stats ?? p.sourceStats ?? {}) as RegulatoryDailyReportSummary['sourceStats'],
+          tlsNotes: Array.isArray(p.tls_notes) ? (p.tls_notes as string[]) : (Array.isArray(p.tlsNotes) ? (p.tlsNotes as string[]) : []),
+          markdownSummary: r.markdownContent || String(p.markdown_summary ?? p.markdownSummary ?? ''),
+        };
+      });
+    }
+
     const reportsRoot = path.join(this.archiveRoot, 'daily-reports');
     if (!fs.existsSync(reportsRoot)) return [];
     const foundFiles: string[] = [];
@@ -214,7 +257,7 @@ export class RegulatoryIntelligenceService {
     for (const f of foundFiles) {
       try {
         const raw = JSON.parse(fs.readFileSync(f, 'utf8'));
-        parsed.push({
+        const item: RegulatoryDailyReportSummary = {
           reportDate: raw.report_date,
           generatedAt: raw.generated_at,
           headline: raw.headline,
@@ -226,6 +269,14 @@ export class RegulatoryIntelligenceService {
           sourceStats: raw.source_stats || {},
           tlsNotes: raw.tls_notes || [],
           markdownSummary: raw.markdown_summary || '',
+        };
+        parsed.push(item);
+        this.repo.upsertRegulatoryDailyReport({
+          reportDate: item.reportDate,
+          generatedAt: item.generatedAt,
+          headline: item.headline ?? null,
+          markdownContent: item.markdownSummary ?? null,
+          payload: raw as Record<string, unknown>,
         });
       } catch {
         // skip corrupt report
@@ -236,10 +287,23 @@ export class RegulatoryIntelligenceService {
   }
 
   public getRunHistory(limit = 20): RegulatoryRunHistoryItem[] {
+    const fromDb = this.repo.listRegulatoryRunHistory<RegulatoryRunHistoryItem>(limit);
+    if (fromDb.length > 0) return fromDb;
     if (!fs.existsSync(this.runHistoryPath)) return [];
     try {
       const arr = JSON.parse(fs.readFileSync(this.runHistoryPath, 'utf8'));
-      return Array.isArray(arr) ? (arr as RegulatoryRunHistoryItem[]).slice(0, limit) : [];
+      const list = Array.isArray(arr) ? (arr as RegulatoryRunHistoryItem[]) : [];
+      if (list.length > 0) {
+        this.repo.upsertRegulatoryRunHistory(
+          list.map((item, idx) => ({
+            runId: `run-${item.report_date || 'unknown'}-${idx}`,
+            reportDate: item.report_date || new Date().toISOString().slice(0, 10),
+            startedAt: item.started_at || new Date().toISOString(),
+            payload: item,
+          }))
+        );
+      }
+      return list.slice(0, limit);
     } catch {
       return [];
     }

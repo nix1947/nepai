@@ -6,6 +6,7 @@ import type { SchedulerLogEntry } from '../../src/types/market.ts';
 import { getNepalDateStr } from '../fundamental/regulatoryKnowledgeBase.ts';
 import type { MarketStore } from '../marketStore.ts';
 import type { FloorSheetScraper } from './floorSheetScraper.ts';
+import { ensureSessionComputedSummaries } from './floorSheetAnalytics.ts';
 import type { FloorSheetStore } from './floorSheetStore.ts';
 import type { MarketMemoryEngine } from './phase2PatternDnaAndMemory.ts';
 import type { Phase2AlertsEngine } from './phase2SignalsAndAlerts.ts';
@@ -69,10 +70,10 @@ export async function syncFloorSheetArchiveFirst(params: {
   // serve directly from local disk without hitting NEPSE or fallback portals again.
   const archiveCheckDate = businessDate ?? todayNpt;
   if (!force && archiveCheckDate) {
-    const archived = floorSheetStore.loadSession(archiveCheckDate);
-    if (archived && archived.validation.status === 'Complete' && archived.contracts.length > 0) {
+    const archivedVal = floorSheetStore.repo.getSessionValidation(archiveCheckDate);
+    if (archivedVal && archivedVal.status === 'Complete' && archivedVal.totalTransactions > 0) {
       let eodStatus = marketStore.hasDate(archiveCheckDate)
-        ? `Archived EOD ${archiveCheckDate}.csv loaded (${marketStore.getDayPrices(archiveCheckDate, false).length} rows).`
+        ? `Archived EOD ${archiveCheckDate} ready in SQLite (${marketStore.getDayPrices(archiveCheckDate, false).length} rows).`
         : 'Archived floor sheet ready locally.';
 
       // Only pull EOD if specifically missing for an explicit businessDate and not skipped
@@ -93,20 +94,20 @@ export async function syncFloorSheetArchiveFirst(params: {
       recordLogFn?.({
         trigger,
         status: 'skipped',
-        tradingDate: archived.validation.tradingDate,
-        rowsSaved: archived.contracts.length,
+        tradingDate: archivedVal.tradingDate,
+        rowsSaved: archivedVal.totalTransactions,
         durationMs: 0,
-        message: `Floor sheet ${archived.validation.tradingDate} served from permanent local archive (${archived.contracts.length} contracts).`,
+        message: `Floor sheet ${archivedVal.tradingDate} served from permanent local SQLite archive (${archivedVal.totalTransactions} contracts).`,
       });
 
       return {
         synced: true,
         fromArchive: true,
         skippedDuplicate: true,
-        tradingDate: archived.validation.tradingDate,
-        contractsCount: archived.contracts.length,
-        source: archived.validation.source,
-        validationStatus: archived.validation.status,
+        tradingDate: archivedVal.tradingDate,
+        contractsCount: archivedVal.totalTransactions,
+        source: archivedVal.source,
+        validationStatus: archivedVal.status,
         eodStatus,
         availableDates: floorSheetStore.getAvailableDates(),
       };
@@ -135,28 +136,28 @@ export async function syncFloorSheetArchiveFirst(params: {
 
   // Re-check local archive after EOD resolves NEPSE's active business date (e.g., holiday/latest prior day)
   if (!force && resolvedEodDate) {
-    const archivedAfterEod = floorSheetStore.loadSession(resolvedEodDate);
+    const archivedAfterEodVal = floorSheetStore.repo.getSessionValidation(resolvedEodDate);
     if (
-      archivedAfterEod &&
-      archivedAfterEod.validation.status === 'Complete' &&
-      archivedAfterEod.contracts.length > 0
+      archivedAfterEodVal &&
+      archivedAfterEodVal.status === 'Complete' &&
+      archivedAfterEodVal.totalTransactions > 0
     ) {
       recordLogFn?.({
         trigger,
         status: 'skipped',
-        tradingDate: archivedAfterEod.validation.tradingDate,
-        rowsSaved: archivedAfterEod.contracts.length,
+        tradingDate: archivedAfterEodVal.tradingDate,
+        rowsSaved: archivedAfterEodVal.totalTransactions,
         durationMs: 0,
-        message: `Floor sheet ${archivedAfterEod.validation.tradingDate} already permanently archived (${archivedAfterEod.contracts.length} contracts).`,
+        message: `Floor sheet ${archivedAfterEodVal.tradingDate} already permanently archived (${archivedAfterEodVal.totalTransactions} contracts).`,
       });
       return {
         synced: true,
         fromArchive: true,
         skippedDuplicate: true,
-        tradingDate: archivedAfterEod.validation.tradingDate,
-        contractsCount: archivedAfterEod.contracts.length,
-        source: archivedAfterEod.validation.source,
-        validationStatus: archivedAfterEod.validation.status,
+        tradingDate: archivedAfterEodVal.tradingDate,
+        contractsCount: archivedAfterEodVal.totalTransactions,
+        source: archivedAfterEodVal.source,
+        validationStatus: archivedAfterEodVal.status,
         eodStatus: eodMessage,
         availableDates: floorSheetStore.getAvailableDates(),
       };
@@ -213,6 +214,15 @@ export async function syncFloorSheetArchiveFirst(params: {
   });
 
   if (!saveOut.skippedDuplicate) {
+    try {
+      ensureSessionComputedSummaries({
+        floorSheetStore,
+        marketStore,
+        dates: [saveOut.tradingDate],
+      });
+    } catch {
+      // non-fatal summary precomputation
+    }
     try {
       marketMemoryEngine?.syncAndEvaluate(marketStore, saveOut.tradingDate);
       phase2AlertsEngine?.evaluateAndStoreAlerts({

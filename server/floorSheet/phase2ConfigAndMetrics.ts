@@ -353,77 +353,90 @@ export interface Phase2ComputedUniverse {
   stockBySymbol: Map<string, Phase2StockAnalysisRow>;
 }
 
+const phase2UniverseMemoByStore = new WeakMap<
+  FloorSheetStore,
+  Map<string, Phase2ComputedUniverse | null>
+>();
+
 export function buildPhase2StockUniverse(params: {
   floorSheetStore: FloorSheetStore;
   marketStore: MarketStore;
   date?: string;
   configOverrides?: Partial<Phase2DetectionConfig>;
 }): Phase2ComputedUniverse | null {
+  const config = sanitizePhase2Config(params.configOverrides);
+  const availDates = params.floorSheetStore.getAvailableDates();
+  const marketDates = params.marketStore.getDates();
+  const marketLatest = marketDates.length > 0 ? marketDates[marketDates.length - 1] : '';
+  const memoKey = `${params.floorSheetStore.cacheVersion}|${availDates.join(',')}|${marketDates.length}|${marketLatest}|${params.date ?? ''}|${JSON.stringify(config)}`;
+
+  let storeMap = phase2UniverseMemoByStore.get(params.floorSheetStore);
+  if (!storeMap) {
+    storeMap = new Map();
+    phase2UniverseMemoByStore.set(params.floorSheetStore, storeMap);
+  }
+  if (storeMap.has(memoKey)) {
+    return storeMap.get(memoKey) ?? null;
+  }
+
   const loaded = loadOrderedFloorSheetSessions({
     floorSheetStore: params.floorSheetStore,
     marketStore: params.marketStore,
     targetDate: params.date,
     maxSessions: 20,
   });
-  if (!loaded || loaded.sessions.length === 0) return null;
+  if (!loaded || loaded.sessions.length === 0) {
+    if (storeMap.size >= 8) storeMap.clear();
+    storeMap.set(memoKey, null);
+    return null;
+  }
 
-  const config = sanitizePhase2Config(params.configOverrides);
   const latestSession = loaded.sessions[loaded.sessions.length - 1];
   const tradingDate = latestSession.tradingDate;
 
-  // Build contract self-cross stats & broker per-symbol net maps cleanly per session
-  const sessionStockContractsMeta = loaded.sessions.map((sess) => {
-    const scMap = new Map<string, number>();
-    const totalMap = new Map<string, number>();
+  // Batch-load recent 45 EOD sessions in ONE SQLite pass for all symbols & dates
+  const marketWindow = params.marketStore.repo.getRecentWindowPrices(tradingDate, 45, false);
+  const eodMapByDate = new Map<string, Map<string, PriceRow>>();
+  for (const [d, rows] of marketWindow.byDate.entries()) {
+    eodMapByDate.set(d, new Map(rows.map((r) => [r.symbol.toUpperCase(), r])));
+  }
+
+  // Collect per-symbol timeline up to 20 sessions using precomputed brokerPositions (zero raw contracts)
+  const pointsBySymbol = new Map<string, StockSessionPoint[]>();
+  for (const sess of loaded.sessions) {
+    const eodMap = eodMapByDate.get(sess.tradingDate) ?? new Map<string, PriceRow>();
+
     const brokerNetBySym = new Map<string, Map<string, number>>();
     const brokerTurnBySym = new Map<string, Map<string, number>>();
+    for (const b of sess.brokerPositions) {
+      for (const p of b.positions) {
+        let netM = brokerNetBySym.get(p.symbol);
+        if (!netM) {
+          netM = new Map();
+          brokerNetBySym.set(p.symbol, netM);
+        }
+        netM.set(b.brokerId, p.netValue);
 
-    for (const c of sess.session.contracts) {
-      totalMap.set(c.symbol, (totalMap.get(c.symbol) ?? 0) + 1);
-      if (c.buyerBrokerId === c.sellerBrokerId) {
-        scMap.set(c.symbol, (scMap.get(c.symbol) ?? 0) + 1);
+        let turnM = brokerTurnBySym.get(p.symbol);
+        if (!turnM) {
+          turnM = new Map();
+          brokerTurnBySym.set(p.symbol, turnM);
+        }
+        turnM.set(b.brokerId, p.buyValue + p.sellValue);
       }
-
-      let netM = brokerNetBySym.get(c.symbol);
-      if (!netM) {
-        netM = new Map();
-        brokerNetBySym.set(c.symbol, netM);
-      }
-      netM.set(c.buyerBrokerId, (netM.get(c.buyerBrokerId) ?? 0) + c.amount);
-      netM.set(c.sellerBrokerId, (netM.get(c.sellerBrokerId) ?? 0) - c.amount);
-
-      let turnM = brokerTurnBySym.get(c.symbol);
-      if (!turnM) {
-        turnM = new Map();
-        brokerTurnBySym.set(c.symbol, turnM);
-      }
-      turnM.set(c.buyerBrokerId, (turnM.get(c.buyerBrokerId) ?? 0) + c.amount);
-      turnM.set(c.sellerBrokerId, (turnM.get(c.sellerBrokerId) ?? 0) + c.amount);
     }
-    return { scMap, totalMap, brokerNetBySym, brokerTurnBySym };
-  });
-
-  // Collect per-symbol timeline up to 20 sessions
-  const pointsBySymbol = new Map<string, StockSessionPoint[]>();
-  for (let si = 0; si < loaded.sessions.length; si++) {
-    const sess = loaded.sessions[si];
-    const meta = sessionStockContractsMeta[si];
-    const eodRows = params.marketStore.hasDate(sess.tradingDate)
-      ? params.marketStore.getDayPrices(sess.tradingDate, false)
-      : [];
-    const eodMap = new Map(eodRows.map((r) => [r.symbol.toUpperCase(), r]));
 
     for (const row of sess.stocks) {
-      const scCount = meta.scMap.get(row.symbol) ?? 0;
-      const totCount = meta.totalMap.get(row.symbol) ?? row.txCount;
+      const scCount = row.matchingStats?.selfMatchTxCount ?? 0;
+      const totCount = row.txCount;
       const arr = pointsBySymbol.get(row.symbol) ?? [];
       arr.push({
         date: sess.tradingDate,
         summary: row,
         eodRow: eodMap.get(row.symbol) ?? null,
         selfCrossRatio: totCount > 0 ? scCount / totCount : 0,
-        brokerNetByBroker: meta.brokerNetBySym.get(row.symbol) ?? new Map(),
-        brokerTurnByBroker: meta.brokerTurnBySym.get(row.symbol) ?? new Map(),
+        brokerNetByBroker: brokerNetBySym.get(row.symbol) ?? new Map(),
+        brokerTurnByBroker: brokerTurnBySym.get(row.symbol) ?? new Map(),
       });
       pointsBySymbol.set(row.symbol, arr);
     }
@@ -447,7 +460,7 @@ export function buildPhase2StockUniverse(params: {
     const w5 = windows[5];
     const w10 = windows[10];
 
-    const eodHist = params.marketStore.getSymbolHistory(symbol, tradingDate, 30);
+    const eodHist = (marketWindow.bySymbol.get(symbol) ?? []).slice(-30);
     const latestEod = eodHist[eodHist.length - 1] ?? null;
     const ltp = latestSummary.ltp ?? latestEod?.ltp ?? latestEod?.close ?? null;
     const changePct = latestSummary.changePct ?? latestEod?.diff_pct ?? null;
@@ -956,7 +969,7 @@ export function buildPhase2StockUniverse(params: {
       b.totalValue - a.totalValue
   );
 
-  return {
+  const out: Phase2ComputedUniverse = {
     tradingDate,
     availableDates: loaded.availableDates,
     sessionsAnalyzed: loaded.sessions.length,
@@ -965,6 +978,9 @@ export function buildPhase2StockUniverse(params: {
     stocks: analyzed,
     stockBySymbol,
   };
+  if (storeMap.size >= 8) storeMap.clear();
+  storeMap.set(memoKey, out);
+  return out;
 }
 
 function w20StreakSafe(

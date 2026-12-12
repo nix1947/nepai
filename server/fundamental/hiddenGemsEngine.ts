@@ -62,6 +62,8 @@ export interface HiddenGemsQueryOptions {
   investmentGradeOnly?: boolean;
   excludeAlertsAndLockIn?: boolean;
   requireAnnualReport?: boolean;
+  preEvaluated?: ReturnType<typeof evaluateScreenerUniverse>;
+  kbMap?: Map<string, CompanyKnowledgeBaseEntry>;
 }
 
 export function evaluateHiddenGems(
@@ -82,12 +84,15 @@ export function evaluateHiddenGems(
     )
   );
 
-  const evaluated = evaluateScreenerUniverse(store, vault, {
-    equityOnly,
-    monitorStatusMap: opts.monitorStatusMap,
-    benchmarkFdRatePct,
-    annualWeightPct,
-  });
+  const evaluated =
+    opts.preEvaluated ??
+    evaluateScreenerUniverse(store, vault, {
+      equityOnly,
+      monitorStatusMap: opts.monitorStatusMap,
+      benchmarkFdRatePct,
+      annualWeightPct,
+      kbMap: opts.kbMap,
+    });
 
   // Compute cross-sectional turnover ranking from latest NEPSE session
   const turnoverRanked = [...evaluated.rows]
@@ -97,7 +102,7 @@ export function evaluateHiddenGems(
   turnoverRanked.forEach((r, idx) => turnoverRankMap.set(r.symbol, idx + 1));
   const totalRankedByTurnover = turnoverRanked.length;
 
-  const kbMap = kb.getAllCompanyEntries();
+  const kbMap = opts.kbMap ?? kb.getAllCompanyEntries();
   const kbSummary = kb.getSummary();
   const kbResp = kb.queryKnowledgeBase();
 

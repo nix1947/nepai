@@ -76,6 +76,25 @@ export class PaperTradingStore {
 
   private load(): PersistedPaperData {
     try {
+      const fromDb = this.intradayStore.repo.loadPaperAccount('default');
+      if (fromDb) {
+        return {
+          riskConfig: {
+            ...DEFAULT_RISK_CONFIG,
+            ...(fromDb.riskConfig || {}),
+            accountCapitalNpr: fromDb.startingCapitalNpr || DEFAULT_RISK_CONFIG.accountCapitalNpr,
+          },
+          startingCapitalNpr: fromDb.startingCapitalNpr,
+          cashBalanceNpr: fromDb.cashBalanceNpr,
+          openPositions: Array.isArray(fromDb.openPositions) ? fromDb.openPositions : [],
+          closedTrades: Array.isArray(fromDb.closedTrades) ? fromDb.closedTrades : [],
+          equityHistory:
+            Array.isArray(fromDb.equityHistory) && fromDb.equityHistory.length > 0
+              ? fromDb.equityHistory
+              : [{ timestamp: new Date().toISOString(), equityNpr: fromDb.startingCapitalNpr }],
+        };
+      }
+
       const fp = this.intradayStore.safeResolve('paper-trading.json');
       if (fs.existsSync(fp)) {
         const parsed = JSON.parse(fs.readFileSync(fp, 'utf8')) as Partial<PersistedPaperData>;
@@ -83,7 +102,7 @@ export class PaperTradingStore {
           typeof parsed.startingCapitalNpr === 'number' && parsed.startingCapitalNpr > 0
             ? parsed.startingCapitalNpr
             : DEFAULT_RISK_CONFIG.accountCapitalNpr;
-        return {
+        const normalized: PersistedPaperData = {
           riskConfig: { ...DEFAULT_RISK_CONFIG, ...(parsed.riskConfig || {}), accountCapitalNpr: startCap },
           startingCapitalNpr: startCap,
           cashBalanceNpr:
@@ -94,6 +113,8 @@ export class PaperTradingStore {
             ? parsed.equityHistory
             : [{ timestamp: new Date().toISOString(), equityNpr: startCap }],
         };
+        this.intradayStore.repo.savePaperAccount(normalized, 'default');
+        return normalized;
       }
     } catch {
       // fallback to clean initial portfolio
@@ -112,10 +133,15 @@ export class PaperTradingStore {
 
   private save(): void {
     try {
+      this.intradayStore.repo.savePaperAccount(this.data, 'default');
+    } catch {
+      // ignore SQLite write error
+    }
+    try {
       const fp = this.intradayStore.safeResolve('paper-trading.json');
       fs.writeFileSync(fp, JSON.stringify(this.data, null, 2), 'utf8');
     } catch {
-      // ignore disk write issues
+      // ignore disk backup write issues
     }
   }
 

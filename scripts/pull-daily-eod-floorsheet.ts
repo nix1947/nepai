@@ -7,6 +7,7 @@ import { isValidDateStr, MarketStore } from '../server/marketStore.ts';
 import { MarketMemoryEngine } from '../server/floorSheet/phase2PatternDnaAndMemory.ts';
 import { Phase2AlertsEngine } from '../server/floorSheet/phase2SignalsAndAlerts.ts';
 import { ShareSansarClient } from '../server/scraper.ts';
+import { closeAllAppDbs } from '../server/db/bootstrap.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -123,6 +124,7 @@ async function main() {
     `[Daily Collector] Target=${expectedDate} (Kathmandu ${nptToday} ${timeStr} ${weekday}) · waitBudget=${effectiveWaitMinutes}m · force=${args.force} · gzip=${args.gzipArchive}${isOffDay ? ' · mode=off-day-catchup' : isMorningCatchUp ? ' · mode=morning-catchup' : ''}`
   );
 
+  try {
   do {
     attempt++;
     const nowNpt = getKathmanduNow();
@@ -361,6 +363,9 @@ async function main() {
     } catch (p2Err) {
       console.warn('[Phase 2] Non-fatal post-collection indexing error:', p2Err);
     }
+  }
+  } finally {
+    closeAllAppDbs();
   }
 }
 

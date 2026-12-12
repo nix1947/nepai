@@ -8,6 +8,10 @@ import type {
   FloorSheetSessionFile,
   FloorSheetSessionValidation,
 } from '../../src/types/floorSheet.ts';
+import type { SchedulerLogEntry } from '../../src/types/market.ts';
+import { countTableRows, getAppDb } from '../db/bootstrap.ts';
+import type { SqliteDatabase } from '../db/sqliteAdapter.ts';
+import { FloorSheetRepository } from '../db/repositories/floorSheetRepository.ts';
 
 const VALID_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const VALID_SYMBOL_RE = /^[A-Z0-9._-]{1,20}$/;
@@ -347,13 +351,33 @@ export function parseFloorSheetUploadPayload(
 }
 
 export class FloorSheetStore {
+  public readonly dataDir: string;
   public readonly floorSheetDir: string;
   public readonly rawDir: string;
+  public readonly db: SqliteDatabase;
+  public readonly repo: FloorSheetRepository;
+  private cachedVersion = -1;
   private readonly sessionCache = new Map<string, FloorSheetSessionFile>();
 
   constructor(dataDir: string) {
-    this.floorSheetDir = path.resolve(dataDir, 'floorsheet');
+    this.dataDir = path.resolve(dataDir);
+    this.floorSheetDir = path.resolve(this.dataDir, 'floorsheet');
     this.rawDir = this.safeResolve('raw');
+    this.db = getAppDb(this.dataDir);
+    this.repo = new FloorSheetRepository(this.db);
+    this.bootstrapLegacyIfEmpty();
+  }
+
+  public get cacheVersion(): number {
+    return this.repo.getMetaVersion();
+  }
+
+  private ensureFreshCache(): void {
+    const v = this.repo.getMetaVersion();
+    if (v !== this.cachedVersion) {
+      this.cachedVersion = v;
+      this.sessionCache.clear();
+    }
   }
 
   private safeResolve(...segments: string[]): string {
@@ -399,40 +423,7 @@ export class FloorSheetStore {
     fs.renameSync(tmp, targetPath);
   }
 
-  public getAvailableDates(): string[] {
-    if (!fs.existsSync(this.floorSheetDir)) return [];
-    const seen = new Set<string>();
-    for (const f of fs.readdirSync(this.floorSheetDir)) {
-      if (/^\d{4}-\d{2}-\d{2}\.json(\.gz)?$/.test(f)) {
-        const d = f.slice(0, 10);
-        if (isValidFloorSheetDate(d)) seen.add(d);
-      }
-    }
-    return Array.from(seen).sort();
-  }
-
-  public hasDate(dateStr: string): boolean {
-    if (!isValidFloorSheetDate(dateStr)) return false;
-    try {
-      return (
-        fs.existsSync(this.safeResolve(`${dateStr}.json`)) ||
-        fs.existsSync(this.safeResolve(`${dateStr}.json.gz`))
-      );
-    } catch {
-      return false;
-    }
-  }
-
-  public hasCompleteSession(dateStr: string): boolean {
-    const sess = this.loadSession(dateStr);
-    return Boolean(sess && sess.validation.status === 'Complete' && sess.contracts.length > 0);
-  }
-
-  public loadSession(dateStr: string): FloorSheetSessionFile | null {
-    if (!isValidFloorSheetDate(dateStr)) return null;
-    const cached = this.sessionCache.get(dateStr);
-    if (cached) return cached;
-
+  private readLegacySessionFile(dateStr: string): FloorSheetSessionFile | null {
     try {
       const jsonPath = this.safeResolve(`${dateStr}.json`);
       const gzPath = this.safeResolve(`${dateStr}.json.gz`);
@@ -455,7 +446,6 @@ export class FloorSheetStore {
       };
       if (!parsed || !Array.isArray(parsed.contracts)) return null;
       if (parsed.validation) {
-        this.sessionCache.set(dateStr, parsed);
         return parsed;
       }
       if (
@@ -477,7 +467,6 @@ export class FloorSheetStore {
           }
         );
         if (normalized.validation.status === 'Complete' && normalized.contracts.length > 0) {
-          this.sessionCache.set(dateStr, normalized);
           return normalized;
         }
       }
@@ -485,6 +474,90 @@ export class FloorSheetStore {
     } catch {
       return null;
     }
+  }
+
+  private bootstrapLegacyIfEmpty(): void {
+    if (countTableRows(this.db, 'floorsheet_sessions') === 0 && fs.existsSync(this.floorSheetDir)) {
+      const seen = new Set<string>();
+      for (const f of fs.readdirSync(this.floorSheetDir)) {
+        if (/^\d{4}-\d{2}-\d{2}\.json(\.gz)?$/.test(f)) {
+          const d = f.slice(0, 10);
+          if (isValidFloorSheetDate(d)) seen.add(d);
+        }
+      }
+      const dates = Array.from(seen).sort();
+      let imported = 0;
+      for (const d of dates) {
+        const sess = this.readLegacySessionFile(d);
+        if (sess && sess.contracts.length > 0) {
+          this.repo.upsertSession(sess, { skipBump: true });
+          imported++;
+        }
+      }
+      if (imported > 0) {
+        this.db.bumpMetaVersion('floorsheet');
+      }
+    }
+
+    if (
+      countTableRows(this.db, 'floorsheet_collection_logs') === 0 &&
+      fs.existsSync(this.floorSheetDir)
+    ) {
+      try {
+        const logPath = this.safeResolve('collection-log.json');
+        if (fs.existsSync(logPath)) {
+          const parsed = JSON.parse(fs.readFileSync(logPath, 'utf8'));
+          if (Array.isArray(parsed)) {
+            for (const entry of parsed) {
+              if (entry && typeof entry === 'object') {
+                this.repo.appendCollectionLog(entry);
+              }
+            }
+          }
+        }
+      } catch {
+        // non-fatal legacy log import
+      }
+    }
+  }
+
+  public getAvailableDates(): string[] {
+    return this.repo.getAvailableDates();
+  }
+
+  public hasDate(dateStr: string): boolean {
+    if (!isValidFloorSheetDate(dateStr)) return false;
+    return this.repo.hasDate(dateStr);
+  }
+
+  public hasCompleteSession(dateStr: string): boolean {
+    if (!isValidFloorSheetDate(dateStr)) return false;
+    return this.repo.hasCompleteSession(dateStr);
+  }
+
+  public loadSession(dateStr: string): FloorSheetSessionFile | null {
+    if (!isValidFloorSheetDate(dateStr)) return null;
+    this.ensureFreshCache();
+    const cached = this.sessionCache.get(dateStr);
+    if (cached) return cached;
+
+    const fromDb = this.repo.loadSession(dateStr);
+    if (fromDb) {
+      if (this.sessionCache.size >= 8) {
+        const firstKey = this.sessionCache.keys().next().value;
+        if (firstKey) this.sessionCache.delete(firstKey);
+      }
+      this.sessionCache.set(dateStr, fromDb);
+      return fromDb;
+    }
+
+    const legacy = this.readLegacySessionFile(dateStr);
+    if (legacy) {
+      this.repo.upsertSession(legacy);
+      this.sessionCache.set(dateStr, legacy);
+      return legacy;
+    }
+    return null;
   }
 
   public saveRawSnapshot(
@@ -558,20 +631,28 @@ export class FloorSheetStore {
     }
 
     this.ensureDirs();
-    const existing = this.loadSession(dateStr);
-    if (
-      options?.skipIfCompleteWithSameOrMore &&
-      existing &&
-      existing.validation.status === 'Complete' &&
-      existing.contracts.length >= session.contracts.length
-    ) {
-      return {
-        saved: false,
-        tradingDate: dateStr,
-        contractsCount: existing.contracts.length,
-        skippedDuplicate: true,
-        rawArchive: null,
-      };
+    if (options?.skipIfCompleteWithSameOrMore) {
+      let existingVal = this.repo.getSessionValidation(dateStr);
+      if (!existingVal) {
+        const legacy = this.readLegacySessionFile(dateStr);
+        if (legacy) {
+          this.repo.upsertSession(legacy);
+          existingVal = legacy.validation;
+        }
+      }
+      if (
+        existingVal &&
+        existingVal.status === 'Complete' &&
+        existingVal.validRowCount >= session.contracts.length
+      ) {
+        return {
+          saved: false,
+          tradingDate: dateStr,
+          contractsCount: existingVal.validRowCount,
+          skippedDuplicate: true,
+          rawArchive: null,
+        };
+      }
     }
 
     let rawArchive: FloorSheetRawArchiveMeta | null = null;
@@ -598,7 +679,9 @@ export class FloorSheetStore {
         fs.unlinkSync(gzPath);
       }
     }
+    this.repo.upsertSession(session);
     this.sessionCache.set(dateStr, session);
+    this.cachedVersion = this.repo.getMetaVersion();
     this.rebuildIndex();
 
     return {
@@ -610,30 +693,40 @@ export class FloorSheetStore {
     };
   }
 
-  public getIndexSummaries(): FloorSheetSessionValidation[] {
-    const indexPath = this.safeResolve('_index.json');
-    if (fs.existsSync(indexPath)) {
-      try {
-        const parsed = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
-        if (Array.isArray(parsed)) {
-          return parsed as FloorSheetSessionValidation[];
-        }
-      } catch {
-        // rebuild below
-      }
+  public queryContractsPaginated(params: {
+    tradingDate: string;
+    symbol?: string;
+    brokerId?: string;
+    minAmount?: number;
+    sortBy?: string;
+    sortDir?: 'asc' | 'desc';
+    limit?: number;
+    offset?: number;
+  }) {
+    return this.repo.queryContractsPaginated(params);
+  }
+
+  public getCollectionLogs(limit = 50): SchedulerLogEntry[] {
+    return this.repo.getCollectionLogs(limit);
+  }
+
+  public appendCollectionLog(
+    entry: SchedulerLogEntry & {
+      source?: string;
+      businessDate?: string | null;
+      targetDate?: string | null;
+      contractsSaved?: number;
     }
-    return this.rebuildIndex();
+  ): void {
+    this.repo.appendCollectionLog(entry);
+  }
+
+  public getIndexSummaries(): FloorSheetSessionValidation[] {
+    return this.repo.getAllSessionValidations();
   }
 
   public rebuildIndex(): FloorSheetSessionValidation[] {
-    const dates = this.getAvailableDates();
-    const summaries: FloorSheetSessionValidation[] = [];
-    for (const d of dates) {
-      const sess = this.loadSession(d);
-      if (sess?.validation) {
-        summaries.push(sess.validation);
-      }
-    }
+    const summaries = this.repo.getAllSessionValidations();
     if (fs.existsSync(this.floorSheetDir)) {
       this.atomicWrite(this.safeResolve('_index.json'), JSON.stringify(summaries, null, 2));
     }

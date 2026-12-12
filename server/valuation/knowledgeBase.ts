@@ -36,6 +36,9 @@ import type {
   VersionHistoryEntry,
 } from '../../src/types/valuation.ts';
 import type { MarketStore } from '../marketStore.ts';
+import { getAppDb } from '../db/bootstrap.ts';
+import { KnowledgeValuationRepository } from '../db/repositories/knowledgeValuationRepository.ts';
+import { resolveDataDirForProjectRoot } from '../db/sqliteAdapter.ts';
 import { FundamentalVault } from '../fundamental/fundamentalVault.ts';
 import { evaluateScreenerUniverse } from '../fundamental/investorScoringEngine.ts';
 import { getActiveNepalFiscalQuarter } from '../fundamental/nepalCalendar.ts';
@@ -151,6 +154,8 @@ export class KnowledgeBaseManager {
   public readonly indexDir: string;
   public readonly archiveDir: string;
   public readonly stagingDir: string;
+  public readonly dataDir: string;
+  public readonly repo: KnowledgeValuationRepository;
 
   constructor(projectRoot: string) {
     const customDir = (process.env.NEPSE_FINANCIAL_DIR || '').trim();
@@ -160,6 +165,11 @@ export class KnowledgeBaseManager {
     this.indexDir = path.resolve(this.rootDir, 'index');
     this.archiveDir = path.resolve(this.rootDir, 'archive');
     this.stagingDir = path.resolve(this.rootDir, 'staging');
+    const envData = (process.env.NEPSE_DATA || '').trim();
+    this.dataDir = envData
+      ? path.resolve(envData)
+      : resolveDataDirForProjectRoot(projectRoot);
+    this.repo = new KnowledgeValuationRepository(getAppDb(this.dataDir));
     this.ensureRootDirs();
   }
 
@@ -197,15 +207,24 @@ export class KnowledgeBaseManager {
   }
 
   public hasCompanyKnowledgeBase(symbolInput: string): boolean {
-    const metaPath = this.safeSubPath(symbolInput, 'metadata.json');
+    const sym = sanitizeSymbol(symbolInput);
+    if (this.repo.hasCompanyMetadata(sym)) return true;
+    const metaPath = this.safeSubPath(sym, 'metadata.json');
     return fs.existsSync(metaPath);
   }
 
   public getCompanyMetadata(symbolInput: string): KnowledgeBaseCompanyMetadata | null {
     try {
-      return readJsonSafe<KnowledgeBaseCompanyMetadata>(
-        this.safeSubPath(symbolInput, 'metadata.json')
+      const sym = sanitizeSymbol(symbolInput);
+      const fromDb = this.repo.getCompanyMetadata(sym);
+      if (fromDb) return fromDb;
+      const disk = readJsonSafe<KnowledgeBaseCompanyMetadata>(
+        this.safeSubPath(sym, 'metadata.json')
       );
+      if (disk) {
+        this.repo.upsertCompanyMetadata(disk);
+      }
+      return disk;
     } catch {
       return null;
     }
@@ -213,8 +232,17 @@ export class KnowledgeBaseManager {
 
   public getCompanyIntelligence(symbolInput: string): AnnualReportIntelligenceRecord | null {
     try {
-      const p = this.safeSubPath(symbolInput, 'knowledge_base/latest_research_verdict.json');
-      const parsed = readJsonSafe<{ intelligence?: AnnualReportIntelligenceRecord }>(p);
+      const sym = sanitizeSymbol(symbolInput);
+      let parsed = this.repo.getRegistryState<{ intelligence?: AnnualReportIntelligenceRecord }>(
+        `latest_verdict:${sym}`
+      );
+      if (!parsed) {
+        const p = this.safeSubPath(sym, 'knowledge_base/latest_research_verdict.json');
+        parsed = readJsonSafe<{ intelligence?: AnnualReportIntelligenceRecord }>(p);
+        if (parsed) {
+          this.repo.setRegistryState(`latest_verdict:${sym}`, parsed);
+        }
+      }
       const intel = parsed?.intelligence ?? null;
       if (!intel || typeof intel !== 'object') return null;
       // Validate required fields so corrupt/incomplete files never break ValuationView
@@ -234,8 +262,19 @@ export class KnowledgeBaseManager {
 
   public getCompanyValuationHistory(symbolInput: string): ValuationHistorySnapshot[] {
     try {
-      const p = this.safeSubPath(symbolInput, 'knowledge_base/valuation_history.json');
-      return readJsonSafe<ValuationHistorySnapshot[]>(p) ?? [];
+      const sym = sanitizeSymbol(symbolInput);
+      const fromDb = this.repo.getValuationHistory(sym, 40);
+      if (fromDb.length > 0) return fromDb;
+      const p = this.safeSubPath(sym, 'knowledge_base/valuation_history.json');
+      const disk = readJsonSafe<ValuationHistorySnapshot[]>(p) ?? [];
+      if (disk.length > 0) {
+        this.repo.db.transaction(() => {
+          for (const snap of disk) {
+            this.repo.upsertValuationSnapshot(sym, `${snap.date}:${snap.fiscalYear}`, snap);
+          }
+        });
+      }
+      return disk;
     } catch {
       return [];
     }
@@ -307,21 +346,27 @@ export class KnowledgeBaseManager {
   }
 
   public getReportRegistry(): ReportRegistryEntry[] {
-    return (
-      readJsonSafe<ReportRegistryEntry[]>(path.join(this.indexDir, 'report_registry.json')) ?? []
-    );
+    const fromDb = this.repo.getRegistryState<ReportRegistryEntry[]>('report_registry');
+    if (Array.isArray(fromDb)) return fromDb;
+    const disk = readJsonSafe<ReportRegistryEntry[]>(path.join(this.indexDir, 'report_registry.json')) ?? [];
+    if (disk.length > 0) this.repo.setRegistryState('report_registry', disk);
+    return disk;
   }
 
   public getCompanyRegistry(): CompanyRegistryEntry[] {
-    return (
-      readJsonSafe<CompanyRegistryEntry[]>(path.join(this.indexDir, 'company_registry.json')) ?? []
-    );
+    const fromDb = this.repo.getRegistryState<CompanyRegistryEntry[]>('company_registry');
+    if (Array.isArray(fromDb)) return fromDb;
+    const disk = readJsonSafe<CompanyRegistryEntry[]>(path.join(this.indexDir, 'company_registry.json')) ?? [];
+    if (disk.length > 0) this.repo.setRegistryState('company_registry', disk);
+    return disk;
   }
 
   public getScreeningIndex(): ScreeningIndexEntry[] {
-    return (
-      readJsonSafe<ScreeningIndexEntry[]>(path.join(this.indexDir, 'screening_index.json')) ?? []
-    );
+    const fromDb = this.repo.getRegistryState<ScreeningIndexEntry[]>('screening_index');
+    if (Array.isArray(fromDb)) return fromDb;
+    const disk = readJsonSafe<ScreeningIndexEntry[]>(path.join(this.indexDir, 'screening_index.json')) ?? [];
+    if (disk.length > 0) this.repo.setRegistryState('screening_index', disk);
+    return disk;
   }
 
   public appendReportToRegistry(entry: ReportRegistryEntry, archiveMeta?: ArchiveManifestEntry): boolean {
@@ -331,13 +376,18 @@ export class KnowledgeBaseManager {
       return false; // Duplicate already tracked
     }
     existing.unshift(entry);
+    this.repo.setRegistryState('report_registry', existing);
     writeJsonAtomic(regPath, existing);
 
     if (archiveMeta) {
       const manifestPath = path.join(this.archiveDir, 'manifest.json');
-      const manifest = readJsonSafe<ArchiveManifestEntry[]>(manifestPath) ?? [];
+      const manifest =
+        this.repo.getRegistryState<ArchiveManifestEntry[]>('archive_manifest') ??
+        readJsonSafe<ArchiveManifestEntry[]>(manifestPath) ??
+        [];
       if (!manifest.some((m) => m.contentHash === archiveMeta.contentHash && m.symbol === archiveMeta.symbol)) {
         manifest.unshift(archiveMeta);
+        this.repo.setRegistryState('archive_manifest', manifest);
         writeJsonAtomic(manifestPath, manifest);
       }
     }
@@ -674,7 +724,9 @@ export class KnowledgeBaseManager {
     filteredHist.unshift(nextSnap);
     writeJsonAtomic(path.join(kbDir, 'valuation_history.json'), filteredHist.slice(0, 40));
 
-    writeJsonAtomic(path.join(kbDir, 'latest_research_verdict.json'), {
+    this.repo.upsertValuationSnapshot(sym, `${today}:${input.fiscalYear}`, nextSnap);
+
+    const verdictPayload = {
       symbol: sym,
       updatedAt: new Date().toISOString(),
       verdict: input.intelligence.verdict,
@@ -682,7 +734,9 @@ export class KnowledgeBaseManager {
       intrinsicValueBase: input.valuation.intrinsicValueBase,
       marginOfSafetyPct: input.valuation.marginOfSafetyPct,
       intelligence: input.intelligence,
-    });
+    };
+    this.repo.setRegistryState(`latest_verdict:${sym}`, verdictPayload);
+    writeJsonAtomic(path.join(kbDir, 'latest_research_verdict.json'), verdictPayload);
 
     writeTextAtomic(
       path.join(kbDir, 'cumulative_business_analysis.md'),
@@ -783,6 +837,7 @@ export class KnowledgeBaseManager {
       versionHistory: [versionEntry, ...prevHistory].slice(0, 50),
     };
     writeJsonAtomic(path.join(symDir, 'metadata.json'), updatedMeta);
+    this.repo.upsertCompanyMetadata(updatedMeta);
 
     return updatedMeta;
   }
@@ -794,8 +849,9 @@ export class KnowledgeBaseManager {
     verdict: ValuationResearchVerdict,
     valuation: ComprehensiveValuationResult
   ): void {
-    const p = this.safeSubPath(symbolInput, 'knowledge_base/valuation_history.json');
-    const hist = this.getCompanyValuationHistory(symbolInput);
+    const sym = sanitizeSymbol(symbolInput);
+    const p = this.safeSubPath(sym, 'knowledge_base/valuation_history.json');
+    const hist = this.getCompanyValuationHistory(sym);
     const today = new Date().toISOString().slice(0, 10);
     const idx = hist.findIndex((h) => h.date === today && h.fiscalYear === fiscalYear);
     const snap: ValuationHistorySnapshot = {
@@ -809,6 +865,7 @@ export class KnowledgeBaseManager {
     };
     if (idx >= 0) hist[idx] = snap;
     else hist.unshift(snap);
+    this.repo.upsertValuationSnapshot(sym, `${today}:${fiscalYear}`, snap);
     writeJsonAtomic(p, hist.slice(0, 40));
   }
 
@@ -1090,6 +1147,8 @@ export class KnowledgeBaseManager {
       return (b.gemConvictionScore ?? b.scores.overallScore) - (a.gemConvictionScore ?? a.scores.overallScore);
     });
 
+    this.repo.setRegistryState('company_registry', companyRegistry);
+    this.repo.setRegistryState('screening_index', screeningIndex);
     writeJsonAtomic(path.join(this.indexDir, 'company_registry.json'), companyRegistry);
     writeJsonAtomic(path.join(this.indexDir, 'screening_index.json'), screeningIndex);
     if (!fs.existsSync(path.join(this.indexDir, 'report_registry.json'))) {
@@ -1119,6 +1178,7 @@ export class KnowledgeBaseManager {
         lastError: null,
       };
     });
+    this.repo.setRegistryState('post_fy_monitor_entries', monitorEntries);
     writeJsonAtomic(path.join(this.indexDir, 'post_fy_monitor_entries.json'), monitorEntries);
 
     return {
@@ -1135,9 +1195,18 @@ export class KnowledgeBaseManager {
     const queuePath = path.join(this.stagingDir, 'discovery_registry.json');
     const failedPath = path.join(this.stagingDir, 'failed_jobs.json');
 
-    const rawStatus = readJsonSafe<Partial<PipelineExecutionStatus>>(statusPath) ?? {};
-    const queue = readJsonSafe<DiscoveryQueueEntry[]>(queuePath) ?? [];
-    const failedJobs = readJsonSafe<FailedDistillationJob[]>(failedPath) ?? [];
+    const rawStatus =
+      this.repo.getRegistryState<Partial<PipelineExecutionStatus>>('execution_status') ??
+      readJsonSafe<Partial<PipelineExecutionStatus>>(statusPath) ??
+      {};
+    const queue =
+      this.repo.getRegistryState<DiscoveryQueueEntry[]>('discovery_registry') ??
+      readJsonSafe<DiscoveryQueueEntry[]>(queuePath) ??
+      [];
+    const failedJobs =
+      this.repo.getRegistryState<FailedDistillationJob[]>('failed_jobs') ??
+      readJsonSafe<FailedDistillationJob[]>(failedPath) ??
+      [];
 
     const queueSummary = {
       totalStaged: queue.length,
@@ -1209,14 +1278,19 @@ export class KnowledgeBaseManager {
 
   public acknowledgeAlert(alertId: string): PipelineExecutionStatus {
     const statusPath = path.join(this.stagingDir, 'execution_status.json');
-    const rawStatus = readJsonSafe<Record<string, unknown>>(statusPath) ?? {};
+    const rawStatus =
+      this.repo.getRegistryState<Record<string, unknown>>('execution_status') ??
+      readJsonSafe<Record<string, unknown>>(statusPath) ??
+      {};
     const alerts = Array.isArray(rawStatus.alerts)
       ? (rawStatus.alerts as AutomationAlertItem[])
       : [];
     const updated = alerts.map((a) =>
       a.id === alertId ? { ...a, acknowledged: true } : a
     );
-    writeJsonAtomic(statusPath, { ...rawStatus, alerts: updated });
+    const nextPayload = { ...rawStatus, alerts: updated };
+    this.repo.setRegistryState('execution_status', nextPayload);
+    writeJsonAtomic(statusPath, nextPayload);
     return this.getPipelineExecutionStatus();
   }
 
@@ -1224,7 +1298,10 @@ export class KnowledgeBaseManager {
     settings: Partial<AutomationNotificationSettings>
   ): PipelineExecutionStatus {
     const statusPath = path.join(this.stagingDir, 'execution_status.json');
-    const rawStatus = readJsonSafe<Record<string, unknown>>(statusPath) ?? {};
+    const rawStatus =
+      this.repo.getRegistryState<Record<string, unknown>>('execution_status') ??
+      readJsonSafe<Record<string, unknown>>(statusPath) ??
+      {};
     const current = (rawStatus.notificationSettings || {}) as Partial<AutomationNotificationSettings>;
     const next: AutomationNotificationSettings = {
       notifyCriticalRisks:
@@ -1236,7 +1313,9 @@ export class KnowledgeBaseManager {
           ? settings.notifyMajorDiscoveries
           : current.notifyMajorDiscoveries ?? true,
     };
-    writeJsonAtomic(statusPath, { ...rawStatus, notificationSettings: next });
+    const nextPayload = { ...rawStatus, notificationSettings: next };
+    this.repo.setRegistryState('execution_status', nextPayload);
+    writeJsonAtomic(statusPath, nextPayload);
     return this.getPipelineExecutionStatus();
   }
 }

@@ -281,3 +281,178 @@ export function computeTechnicalIndicators(bars: AnalyzerBar[]): TechnicalIndica
     },
   };
 }
+
+export interface WilderAdxResult {
+  adx14: number | null;
+  plusDi14: number | null;
+  minusDi14: number | null;
+  trendStrengthLabel: 'Strong Trend' | 'Emerging Trend' | 'Range / Weak Trend' | 'Unavailable';
+}
+
+export function calcWilderAdx(bars: AnalyzerBar[], period = 14): WilderAdxResult {
+  if (bars.length < period * 2 + 1) {
+    return {
+      adx14: null,
+      plusDi14: null,
+      minusDi14: null,
+      trendStrengthLabel: 'Unavailable',
+    };
+  }
+
+  const trList: number[] = [];
+  const plusDmList: number[] = [];
+  const minusDmList: number[] = [];
+
+  for (let i = 1; i < bars.length; i++) {
+    const cur = bars[i];
+    const prev = bars[i - 1];
+    const upMove = cur.high - prev.high;
+    const downMove = prev.low - cur.low;
+    const plusDm = upMove > downMove && upMove > 0 ? upMove : 0;
+    const minusDm = downMove > upMove && downMove > 0 ? downMove : 0;
+    const tr = Math.max(
+      cur.high - cur.low,
+      Math.abs(cur.high - prev.close),
+      Math.abs(cur.low - prev.close)
+    );
+    trList.push(tr);
+    plusDmList.push(plusDm);
+    minusDmList.push(minusDm);
+  }
+
+  if (trList.length < period * 2) {
+    return {
+      adx14: null,
+      plusDi14: null,
+      minusDi14: null,
+      trendStrengthLabel: 'Unavailable',
+    };
+  }
+
+  let smoothTr = 0;
+  let smoothPlusDm = 0;
+  let smoothMinusDm = 0;
+  for (let i = 0; i < period; i++) {
+    smoothTr += trList[i];
+    smoothPlusDm += plusDmList[i];
+    smoothMinusDm += minusDmList[i];
+  }
+
+  const dxValues: number[] = [];
+  let latestPlusDi = 0;
+  let latestMinusDi = 0;
+
+  for (let i = period; i < trList.length; i++) {
+    smoothTr = smoothTr - smoothTr / period + trList[i];
+    smoothPlusDm = smoothPlusDm - smoothPlusDm / period + plusDmList[i];
+    smoothMinusDm = smoothMinusDm - smoothMinusDm / period + minusDmList[i];
+
+    const plusDi = smoothTr > 0 ? (smoothPlusDm / smoothTr) * 100 : 0;
+    const minusDi = smoothTr > 0 ? (smoothMinusDm / smoothTr) * 100 : 0;
+    const diSum = plusDi + minusDi;
+    const dx = diSum > 0 ? (Math.abs(plusDi - minusDi) / diSum) * 100 : 0;
+    dxValues.push(dx);
+    latestPlusDi = plusDi;
+    latestMinusDi = minusDi;
+  }
+
+  if (dxValues.length < period) {
+    return {
+      adx14: null,
+      plusDi14: round2(latestPlusDi),
+      minusDi14: round2(latestMinusDi),
+      trendStrengthLabel: 'Unavailable',
+    };
+  }
+
+  let adx = dxValues.slice(0, period).reduce((a, b) => a + b, 0) / period;
+  for (let i = period; i < dxValues.length; i++) {
+    adx = (adx * (period - 1) + dxValues[i]) / period;
+  }
+
+  const adxRounded = round2(adx);
+  const label: WilderAdxResult['trendStrengthLabel'] =
+    adxRounded >= 28 ? 'Strong Trend' : adxRounded >= 20 ? 'Emerging Trend' : 'Range / Weak Trend';
+
+  return {
+    adx14: adxRounded,
+    plusDi14: round2(latestPlusDi),
+    minusDi14: round2(latestMinusDi),
+    trendStrengthLabel: label,
+  };
+}
+
+export interface VolatilityAndDryUpResult {
+  atr14: number | null;
+  atrPct: number | null;
+  volatilityContractionRatio: number | null; // ATR5 / ATR20 (< 0.85 means tight coil)
+  priorDryUpRatio: number | null; // avg(vol[-4..-2]) / avg(vol[-20..-1])
+  volumeDryUpThenExpand: boolean;
+}
+
+export function calcVolatilityAndDryUp(bars: AnalyzerBar[]): VolatilityAndDryUpResult {
+  if (bars.length < 10) {
+    return {
+      atr14: null,
+      atrPct: null,
+      volatilityContractionRatio: null,
+      priorDryUpRatio: null,
+      volumeDryUpThenExpand: false,
+    };
+  }
+
+  const trs: number[] = [];
+  for (let i = 1; i < bars.length; i++) {
+    const cur = bars[i];
+    const prevC = bars[i - 1].close;
+    trs.push(
+      Math.max(cur.high - cur.low, Math.abs(cur.high - prevC), Math.abs(cur.low - prevC))
+    );
+  }
+
+  const tail14 = trs.slice(-14);
+  const atr14 = tail14.length > 0 ? round2(tail14.reduce((a, b) => a + b, 0) / tail14.length) : null;
+  const lastClose = bars[bars.length - 1]?.close ?? 0;
+  const atrPct = atr14 !== null && lastClose > 0 ? round2((atr14 / lastClose) * 100) : null;
+
+  let volatilityContractionRatio: number | null = null;
+  if (trs.length >= 20) {
+    const atr5 = trs.slice(-5).reduce((a, b) => a + b, 0) / 5;
+    const atr20 = trs.slice(-20).reduce((a, b) => a + b, 0) / 20;
+    if (atr20 > 0) {
+      volatilityContractionRatio = round2(atr5 / atr20);
+    }
+  }
+
+  let priorDryUpRatio: number | null = null;
+  let volumeDryUpThenExpand = false;
+  if (bars.length >= 16) {
+    const priorWindow = bars.slice(-21, -1);
+    const avgBaseVol =
+      priorWindow.length > 0
+        ? priorWindow.reduce((s, b) => s + b.volume, 0) / priorWindow.length
+        : 0;
+    const quietSlice = bars.slice(-4, -1);
+    const avgQuietVol =
+      quietSlice.length > 0
+        ? quietSlice.reduce((s, b) => s + b.volume, 0) / quietSlice.length
+        : 0;
+    const latestVol = bars[bars.length - 1]?.volume ?? 0;
+    if (avgBaseVol > 0) {
+      priorDryUpRatio = round2(avgQuietVol / avgBaseVol);
+      const expansionMult = latestVol / avgBaseVol;
+      volumeDryUpThenExpand =
+        priorDryUpRatio <= 0.78 &&
+        expansionMult >= 1.35 &&
+        bars[bars.length - 1].close >= bars[bars.length - 1].open;
+    }
+  }
+
+  return {
+    atr14,
+    atrPct,
+    volatilityContractionRatio,
+    priorDryUpRatio,
+    volumeDryUpThenExpand,
+  };
+}

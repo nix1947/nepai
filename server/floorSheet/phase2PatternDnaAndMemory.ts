@@ -80,11 +80,31 @@ function buildFeatureArchive(
   });
   if (!loaded || loaded.sessions.length === 0) return [];
 
+  const marketWindow = marketStore.repo.getRecentWindowPrices(
+    upToDate,
+    maxSessions + 30,
+    false
+  );
+  const equityWindow = marketStore.repo.getRecentWindowPrices(
+    upToDate,
+    maxSessions + 5,
+    true
+  );
+
   const features: PatternFeatureVec[] = [];
   const rollingNasBySym = new Map<string, number[]>();
 
   for (const sess of loaded.sessions) {
-    const regime = getMarketRegimeOnDate(marketStore, sess.tradingDate);
+    const eqRows = equityWindow.byDate.get(sess.tradingDate) ?? [];
+    let regime: 'Bullish' | 'Neutral' | 'Bearish' = 'Neutral';
+    if (eqRows.length > 0) {
+      const adv = eqRows.filter((r) => r.diff > 0).length;
+      const dec = eqRows.filter((r) => r.diff < 0).length;
+      const ratio = adv / Math.max(adv + dec, 1);
+      if (ratio >= 0.56) regime = 'Bullish';
+      else if (ratio <= 0.44) regime = 'Bearish';
+    }
+
     for (const stock of sess.stocks) {
       const nasArr = rollingNasBySym.get(stock.symbol) ?? [];
       nasArr.push(stock.metrics.nas);
@@ -92,7 +112,8 @@ function buildFeatureArchive(
       rollingNasBySym.set(stock.symbol, nasArr);
       const continuousAccum5 = nasArr.reduce((a, b) => a + b, 0) / nasArr.length;
 
-      const hist = marketStore.getSymbolHistory(stock.symbol, sess.tradingDate, 22);
+      const fullSymHist = marketWindow.bySymbol.get(stock.symbol) ?? [];
+      const hist = fullSymHist.filter((r) => r.date <= sess.tradingDate).slice(-22);
       const last = hist[hist.length - 1];
       const base5 = hist.length >= 6 ? hist[hist.length - 6] : hist[0];
       const priceReturn5d =
@@ -160,25 +181,29 @@ function measureForwardWindow(params: {
   horizonDays: number;
   maxObservableDate: string;
   allMarketDates: string[];
+  histCache?: Map<string, ReturnType<MarketStore['getSymbolHistory']>>;
 }): { retPct: number; mfePct: number; maePct: number } | null {
-  const { marketStore, symbol, entryDate, horizonDays, maxObservableDate, allMarketDates } = params;
+  const { marketStore, symbol, entryDate, horizonDays, maxObservableDate, allMarketDates, histCache } = params;
   const idx = allMarketDates.indexOf(entryDate);
   if (idx === -1 || idx + horizonDays >= allMarketDates.length) return null;
 
   const endDate = allMarketDates[idx + horizonDays];
   if (endDate > maxObservableDate) return null;
 
-  const sliceDates = allMarketDates.slice(idx, idx + horizonDays + 1);
-  const hist = marketStore.getSymbolHistory(symbol, endDate, sliceDates.length + 5);
-  const entryRow = hist.find((r) => r.date === entryDate);
+  let fullHist = histCache?.get(symbol);
+  if (!fullHist) {
+    fullHist = marketStore.getSymbolHistory(symbol, maxObservableDate);
+    histCache?.set(symbol, fullHist);
+  }
+  const entryRow = fullHist.find((r) => r.date === entryDate);
   if (!entryRow || entryRow.close <= 0) return null;
 
-  const exitRow = hist.find((r) => r.date === endDate);
+  const exitRow = fullHist.find((r) => r.date === endDate);
   if (!exitRow || exitRow.close <= 0) return null;
 
   let maxHigh = entryRow.close;
   let minLow = entryRow.close;
-  for (const r of hist) {
+  for (const r of fullHist) {
     if (r.date > entryDate && r.date <= endDate) {
       if (r.high > 0) maxHigh = Math.max(maxHigh, r.high);
       if (r.low > 0) minLow = Math.min(minLow, r.low);
@@ -227,6 +252,7 @@ export function evaluatePatternDnaForStock(params: {
     fwd20: { retPct: number; mfePct: number; maePct: number } | null;
   }> = [];
 
+  const histCache = new Map<string, ReturnType<MarketStore['getSymbolHistory']>>();
   for (const cand of archive) {
     if (cand.date >= tradingDate) continue;
     const sim = computeSimilarity(currentVec, cand);
@@ -234,11 +260,11 @@ export function evaluatePatternDnaForStock(params: {
     scoredMatches.push({
       vec: cand,
       similarityPct: sim,
-      fwd1: measureForwardWindow({ marketStore: params.marketStore, symbol: cand.symbol, entryDate: cand.date, horizonDays: 1, maxObservableDate: tradingDate, allMarketDates }),
-      fwd3: measureForwardWindow({ marketStore: params.marketStore, symbol: cand.symbol, entryDate: cand.date, horizonDays: 3, maxObservableDate: tradingDate, allMarketDates }),
-      fwd5: measureForwardWindow({ marketStore: params.marketStore, symbol: cand.symbol, entryDate: cand.date, horizonDays: 5, maxObservableDate: tradingDate, allMarketDates }),
-      fwd10: measureForwardWindow({ marketStore: params.marketStore, symbol: cand.symbol, entryDate: cand.date, horizonDays: 10, maxObservableDate: tradingDate, allMarketDates }),
-      fwd20: measureForwardWindow({ marketStore: params.marketStore, symbol: cand.symbol, entryDate: cand.date, horizonDays: 20, maxObservableDate: tradingDate, allMarketDates }),
+      fwd1: measureForwardWindow({ marketStore: params.marketStore, symbol: cand.symbol, entryDate: cand.date, horizonDays: 1, maxObservableDate: tradingDate, allMarketDates, histCache }),
+      fwd3: measureForwardWindow({ marketStore: params.marketStore, symbol: cand.symbol, entryDate: cand.date, horizonDays: 3, maxObservableDate: tradingDate, allMarketDates, histCache }),
+      fwd5: measureForwardWindow({ marketStore: params.marketStore, symbol: cand.symbol, entryDate: cand.date, horizonDays: 5, maxObservableDate: tradingDate, allMarketDates, histCache }),
+      fwd10: measureForwardWindow({ marketStore: params.marketStore, symbol: cand.symbol, entryDate: cand.date, horizonDays: 10, maxObservableDate: tradingDate, allMarketDates, histCache }),
+      fwd20: measureForwardWindow({ marketStore: params.marketStore, symbol: cand.symbol, entryDate: cand.date, horizonDays: 20, maxObservableDate: tradingDate, allMarketDates, histCache }),
     });
   }
 
@@ -487,6 +513,10 @@ export class MarketMemoryEngine {
   }
 
   private loadFile(): StoredMemoryFile {
+    const fromDb = this.floorSheetStore.repo.getMarketMemory<StoredMemoryFile>('default');
+    if (fromDb && Array.isArray(fromDb.snapshots)) {
+      return fromDb;
+    }
     if (!fs.existsSync(this.filePath)) {
       return { version: 1, updatedAt: new Date().toISOString(), snapshots: [] };
     }
@@ -495,6 +525,7 @@ export class MarketMemoryEngine {
       if (!parsed || !Array.isArray(parsed.snapshots)) {
         return { version: 1, updatedAt: new Date().toISOString(), snapshots: [] };
       }
+      this.floorSheetStore.repo.saveMarketMemory(parsed, 'default');
       return parsed;
     } catch {
       return { version: 1, updatedAt: new Date().toISOString(), snapshots: [] };
@@ -502,6 +533,7 @@ export class MarketMemoryEngine {
   }
 
   private saveFile(data: StoredMemoryFile): void {
+    this.floorSheetStore.repo.saveMarketMemory(data, 'default');
     const dir = path.dirname(this.filePath);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
     const tmp = `${this.filePath}.${process.pid}.${Date.now()}.tmp`;
@@ -567,13 +599,16 @@ export class MarketMemoryEngine {
       }
     }
 
-    // Measure realized forward outcomes across MarketStore
+    // Measure realized forward outcomes across MarketStore using shared history cache
     const allMarketDates = marketStore.getDates();
     const latestMarketDate = allMarketDates[allMarketDates.length - 1] ?? '';
+    const histCache = new Map<string, ReturnType<MarketStore['getSymbolHistory']>>();
 
     for (const snap of file.snapshots) {
       if (!snap.entryClose || snap.entryClose <= 0) {
-        const row = marketStore.getSymbolHistory(snap.symbol, snap.date, 1).find((r) => r.date === snap.date);
+        const symRows = histCache.get(snap.symbol) ?? marketStore.getSymbolHistory(snap.symbol, latestMarketDate || snap.date);
+        histCache.set(snap.symbol, symRows);
+        const row = symRows.find((r) => r.date === snap.date);
         if (row && row.close > 0) snap.entryClose = row.close;
       }
       if (!snap.entryClose || snap.entryClose <= 0 || !latestMarketDate) continue;
@@ -585,6 +620,7 @@ export class MarketMemoryEngine {
         horizonDays: 5,
         maxObservableDate: latestMarketDate,
         allMarketDates,
+        histCache,
       });
       const f10 = measureForwardWindow({
         marketStore,
@@ -593,6 +629,7 @@ export class MarketMemoryEngine {
         horizonDays: 10,
         maxObservableDate: latestMarketDate,
         allMarketDates,
+        histCache,
       });
       const f20 = measureForwardWindow({
         marketStore,
@@ -601,6 +638,7 @@ export class MarketMemoryEngine {
         horizonDays: 20,
         maxObservableDate: latestMarketDate,
         allMarketDates,
+        histCache,
       });
 
       if (f5) {

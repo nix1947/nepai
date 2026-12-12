@@ -10,6 +10,7 @@ import {
   type FloorSheetContract,
   type FloorSheetDashboardResponse,
   type FloorSheetSessionFile,
+  type FloorSheetSessionValidation,
   type FloorSheetUnusualAlert,
   type MetricFormulaDoc,
   type SectorBrokerFlowRow,
@@ -22,6 +23,11 @@ import {
   type StockFloorSheetTradeSizeProxy,
   type StockRepeatedBrokerParticipation,
 } from '../../src/types/floorSheet.ts';
+import type { PriceRow } from '../../src/types/market.ts';
+import type {
+  FloorSheetRepository,
+  StoredBrokerSessionSummaryRow,
+} from '../db/repositories/floorSheetRepository.ts';
 import type { MarketStore } from '../marketStore.ts';
 import { getNepseSector } from '../sectors.ts';
 import type { FloorSheetStore } from './floorSheetStore.ts';
@@ -342,17 +348,21 @@ export function buildBrokerMapForSession(contracts: FloorSheetContract[]): Map<s
   return map;
 }
 
-export function computeBrokersForSession(
+function buildBrokersWithPositions(
   session: FloorSheetSessionFile,
   prevSession: FloorSheetSessionFile | null,
   config: BrokerClassificationConfig,
   options?: { sessionCount?: number }
-): BrokerIntelligenceRow[] {
+): {
+  rows: BrokerIntelligenceRow[];
+  positionsByBroker: Map<string, BrokerStockPosition[]>;
+} {
   const sessionCount = Math.max(1, options?.sessionCount ?? 1);
   const curMap = buildBrokerMapForSession(session.contracts);
   const prevMap = prevSession ? buildBrokerMapForSession(prevSession.contracts) : null;
 
   const rows: BrokerIntelligenceRow[] = [];
+  const positionsByBroker = new Map<string, BrokerStockPosition[]>();
   for (const [brokerId, acc] of curMap.entries()) {
     const totalTurnover = round2(acc.buyValue + acc.sellValue);
     const netQty = acc.buyQty - acc.sellQty;
@@ -388,6 +398,8 @@ export function computeBrokersForSession(
         netImbalancePct: sTurn > 0 ? round2((sNetVal / sTurn) * 100) : null,
       });
     }
+    positions.sort((a, b) => Math.abs(b.netValue) - Math.abs(a.netValue));
+    positionsByBroker.set(brokerId, positions);
 
     const topBoughtStocks = [...positions]
       .filter((p) => p.buyValue > 0)
@@ -448,6 +460,89 @@ export function computeBrokersForSession(
     });
   }
 
+  rows.sort((a, b) => Math.abs(b.netValue) - Math.abs(a.netValue));
+  return { rows, positionsByBroker };
+}
+
+export function computeBrokersForSession(
+  session: FloorSheetSessionFile,
+  prevSession: FloorSheetSessionFile | null,
+  config: BrokerClassificationConfig,
+  options?: { sessionCount?: number }
+): BrokerIntelligenceRow[] {
+  return buildBrokersWithPositions(session, prevSession, config, options).rows;
+}
+
+export function convertStoredBrokersToIntelligenceRows(
+  stored: StoredBrokerSessionSummaryRow[],
+  prevStored: StoredBrokerSessionSummaryRow[] | null,
+  config: BrokerClassificationConfig,
+  sessionCount = 1,
+  sessionsActiveByBroker?: Map<string, number>
+): BrokerIntelligenceRow[] {
+  const prevMap = prevStored ? new Map(prevStored.map((b) => [b.brokerId, b])) : null;
+  const rows: BrokerIntelligenceRow[] = [];
+
+  for (const b of stored) {
+    const totalTurnover = round2(b.totalTurnover);
+    const netValue = round2(b.netValue);
+    const avgTxSize = b.txCount > 0 ? round2(totalTurnover / b.txCount) : 0;
+    const buySellRatio = b.sellValue > 0 ? round2(b.buyValue / b.sellValue) : null;
+    const netAccumulationRatio = totalTurnover > 0 ? round4(netValue / totalTurnover) : 0;
+
+    const { classification, rationale } = classifyBrokerActivity({
+      netValue: sessionCount > 1 ? netValue / sessionCount : netValue,
+      netAccumulationRatio,
+      totalTurnover: sessionCount > 1 ? totalTurnover / sessionCount : totalTurnover,
+      txCount: b.txCount,
+      config,
+    });
+
+    const prev = prevMap?.get(b.brokerId);
+    const prevSessionNetValue = prev ? round2(prev.netValue) : null;
+    const prevTurnover = prev ? prev.totalTurnover : null;
+    const netValueDeltaVsPrev =
+      prevSessionNetValue !== null ? round2(netValue - prevSessionNetValue) : null;
+    const activityShiftPct =
+      prevTurnover !== null && prevTurnover > 0
+        ? round2(((totalTurnover - prevTurnover) / prevTurnover) * 100)
+        : null;
+
+    rows.push({
+      brokerId: b.brokerId,
+      tradingDate: b.tradingDate,
+      buyQty: b.buyQty,
+      buyValue: round2(b.buyValue),
+      sellQty: b.sellQty,
+      sellValue: round2(b.sellValue),
+      netQty: b.netQty,
+      netValue,
+      totalTurnover,
+      txCount: b.txCount,
+      securitiesTradedCount: b.securitiesTradedCount,
+      avgTxSize,
+      buySellRatio,
+      netAccumulationRatio,
+      classification,
+      classificationRationale:
+        sessionCount > 1
+          ? `${sessionCount}d daily avg vs thresholds — ${rationale}`
+          : rationale,
+      topBoughtStocks: b.topBoughtStocks,
+      topSoldStocks: b.topSoldStocks,
+      prevSessionNetValue,
+      netValueDeltaVsPrev,
+      activityShiftPct,
+      matchingStats: {
+        selfMatchTxCount: b.selfMatchTxCount,
+        selfMatchQty: b.selfMatchQty,
+        selfMatchValue: round2(b.selfMatchValue),
+        matchedTurnoverPct: b.matchedTurnoverPct,
+        sessionsActive: sessionsActiveByBroker?.get(b.brokerId) ?? 1,
+      },
+    });
+  }
+
   return rows.sort((a, b) => Math.abs(b.netValue) - Math.abs(a.netValue));
 }
 
@@ -481,11 +576,16 @@ export function computeSingleSessionStockSummaries(params: {
     arr.push(c);
   }
 
-  // Price map from MarketStore for this date or latest available EOD prior to/at date
+  // Batch-load price map & recent 22-day histories for all symbols in ONE SQLite pass
   const dayRows = store.hasDate(tradingDate)
     ? store.getDayPrices(tradingDate, false)
     : [];
   const dayPriceMap = new Map(dayRows.map((r) => [r.symbol.toUpperCase(), r]));
+  const batchHistBySymbol = store.repo.getMultiSymbolHistory(
+    Array.from(bySymbol.keys()),
+    tradingDate,
+    25
+  );
 
   const rows: StockFloorSheetSummaryRow[] = [];
   const largeContractsBySymbol = new Map<string, FloorSheetContract[]>();
@@ -680,9 +780,7 @@ export function computeSingleSessionStockSummaries(params: {
     }
 
     // Historical MarketStore context (volume, close, changePct, turnover baseline)
-    const symHist = store
-      .getSymbolHistory(symbol)
-      .filter((r) => r.date <= tradingDate);
+    const symHist = (batchHistBySymbol.get(symbol) ?? []).filter((r) => r.date <= tradingDate);
     const priceRow = dayPriceMap.get(symbol) ?? symHist[symHist.length - 1] ?? null;
     const ltp = priceRow ? round2(priceRow.ltp || priceRow.close) : contracts[contracts.length - 1].rate;
     const changePct = priceRow?.diff_pct ?? null;
@@ -930,6 +1028,101 @@ export function computeSingleSessionStockSummaries(params: {
   return { rows, largeContractsBySymbol, repeatedBrokersBySymbol };
 }
 
+export function ensureSessionComputedSummaries(params: {
+  floorSheetStore: FloorSheetStore;
+  marketStore: MarketStore;
+  dates: string[];
+}): {
+  stockByDate: Map<string, ReturnType<FloorSheetRepository['getStockSummariesForDate']>>;
+  brokerByDate: Map<string, StoredBrokerSessionSummaryRow[]>;
+  validationsByDate: Map<string, FloorSheetSessionValidation>;
+} {
+  const cleanDates = Array.from(new Set(params.dates)).sort();
+  const repo = params.floorSheetStore.repo;
+
+  const missingDates = cleanDates.filter(
+    (d) => !repo.hasComputedStockSummaries(d) || !repo.hasComputedBrokerSummaries(d)
+  );
+
+  if (missingDates.length > 0) {
+    const allDates = params.floorSheetStore.getAvailableDates();
+    const firstMissingIdx = Math.max(0, allDates.indexOf(missingDates[0]));
+    const contextStart = Math.max(0, firstMissingIdx - 5);
+    const computeRange = allDates.slice(contextStart, allDates.indexOf(missingDates[missingDates.length - 1]) + 1);
+
+    const priorSessionsBySymbol = new Map<string, Array<{ nas: number; bsi: number }>>();
+    let prevMetricsBySymbol: Map<string, { top5BuyerPct: number; buyerHHI: number }> | undefined;
+    const missingSet = new Set(missingDates);
+    const existingSeed = repo.getStockSummariesForDates(
+      computeRange.filter((d) => !missingSet.has(d))
+    );
+
+    for (const d of computeRange) {
+      if (!missingSet.has(d)) {
+        const cached = existingSeed.get(d);
+        if (cached && cached.rows.length > 0) {
+          const nextMap = new Map<string, { top5BuyerPct: number; buyerHHI: number }>();
+          for (const r of cached.rows) {
+            nextMap.set(r.symbol, {
+              top5BuyerPct: r.concentration.top5BuyerPct,
+              buyerHHI: r.concentration.buyerHHI,
+            });
+            const arr = priorSessionsBySymbol.get(r.symbol) ?? [];
+            arr.push({ nas: r.metrics.nas, bsi: r.metrics.bsi });
+            priorSessionsBySymbol.set(r.symbol, arr);
+          }
+          prevMetricsBySymbol = nextMap;
+          continue;
+        }
+      }
+
+      const sess = params.floorSheetStore.loadSession(d);
+      if (!sess) continue;
+
+      const stockComputed = computeSingleSessionStockSummaries({
+        session: sess,
+        prevSessionMetricsBySymbol: prevMetricsBySymbol,
+        priorSessionsBySymbol,
+        store: params.marketStore,
+      });
+      const brokerComputed = buildBrokersWithPositions(
+        sess,
+        null,
+        DEFAULT_BROKER_CLASSIFICATION_CONFIG
+      );
+
+      repo.saveSessionComputedSummaries({
+        tradingDate: d,
+        stockRows: stockComputed.rows,
+        largeContractsBySymbol: stockComputed.largeContractsBySymbol,
+        repeatedBrokersBySymbol: stockComputed.repeatedBrokersBySymbol,
+        brokerRows: brokerComputed.rows,
+        positionsByBroker: brokerComputed.positionsByBroker,
+      });
+
+      const nextMap = new Map<string, { top5BuyerPct: number; buyerHHI: number }>();
+      for (const r of stockComputed.rows) {
+        nextMap.set(r.symbol, {
+          top5BuyerPct: r.concentration.top5BuyerPct,
+          buyerHHI: r.concentration.buyerHHI,
+        });
+        const arr = priorSessionsBySymbol.get(r.symbol) ?? [];
+        arr.push({ nas: r.metrics.nas, bsi: r.metrics.bsi });
+        priorSessionsBySymbol.set(r.symbol, arr);
+      }
+      prevMetricsBySymbol = nextMap;
+    }
+  }
+
+  const stockByDate = repo.getStockSummariesForDates(cleanDates);
+  const brokerByDate = repo.getBrokerSummariesForDates(cleanDates);
+  const validationsByDate = new Map<string, FloorSheetSessionValidation>();
+  for (const val of repo.getAllSessionValidations()) {
+    validationsByDate.set(val.tradingDate, val);
+  }
+  return { stockByDate, brokerByDate, validationsByDate };
+}
+
 export interface ComputedFloorSheetContext {
   tradingDate: string;
   availableDates: string[];
@@ -940,6 +1133,7 @@ export interface ComputedFloorSheetContext {
   repeatedBrokersBySymbol: Map<string, StockRepeatedBrokerParticipation[]>;
   historicalBySymbol: Map<string, StockFloorSheetHistoryPoint[]>;
   classificationConfig: BrokerClassificationConfig;
+  brokerPositionsById?: Map<string, BrokerStockPosition[]>;
 }
 
 export function buildFloorSheetSessionContext(params: {
@@ -960,35 +1154,25 @@ export function buildFloorSheetSessionContext(params: {
   const windowDates = availableDates.slice(Math.max(0, targetIdx - 5), targetIdx + 1);
   const classificationConfig = sanitizeBrokerConfig(params.brokerConfig);
 
-  const priorSessionsBySymbol = new Map<string, Array<{ nas: number; bsi: number }>>();
+  const { stockByDate, brokerByDate, validationsByDate } = ensureSessionComputedSummaries({
+    floorSheetStore: params.floorSheetStore,
+    marketStore: params.marketStore,
+    dates: windowDates,
+  });
+
+  const targetVal = validationsByDate.get(targetDate) ?? params.floorSheetStore.repo.getSessionValidation(targetDate);
+  const targetStockBucket = stockByDate.get(targetDate);
+  const targetBrokersStored = brokerByDate.get(targetDate);
+  if (!targetVal || !targetStockBucket) return null;
+
+  const prevDate = targetIdx > 0 ? availableDates[targetIdx - 1] : null;
+  const prevBrokersStored = prevDate ? (brokerByDate.get(prevDate) ?? null) : null;
+
   const historicalBySymbol = new Map<string, StockFloorSheetHistoryPoint[]>();
-  let prevMetricsBySymbol: Map<string, { top5BuyerPct: number; buyerHHI: number }> | undefined;
-  let prevSessionFile: FloorSheetSessionFile | null = null;
-  let targetResult: ReturnType<typeof computeSingleSessionStockSummaries> | null = null;
-  let targetSessionFile: FloorSheetSessionFile | null = null;
-
   for (const d of windowDates) {
-    const sess = params.floorSheetStore.loadSession(d);
-    if (!sess) continue;
-
-    const computed = computeSingleSessionStockSummaries({
-      session: sess,
-      prevSessionMetricsBySymbol: prevMetricsBySymbol,
-      priorSessionsBySymbol,
-      store: params.marketStore,
-    });
-
-    const nextPrevMap = new Map<string, { top5BuyerPct: number; buyerHHI: number }>();
-    for (const r of computed.rows) {
-      nextPrevMap.set(r.symbol, {
-        top5BuyerPct: r.concentration.top5BuyerPct,
-        buyerHHI: r.concentration.buyerHHI,
-      });
-
-      const arr = priorSessionsBySymbol.get(r.symbol) ?? [];
-      arr.push({ nas: r.metrics.nas, bsi: r.metrics.bsi });
-      priorSessionsBySymbol.set(r.symbol, arr);
-
+    const bucket = stockByDate.get(d);
+    if (!bucket) continue;
+    for (const r of bucket.rows) {
       const histArr = historicalBySymbol.get(r.symbol) ?? [];
       histArr.push({
         date: d,
@@ -1007,35 +1191,690 @@ export function buildFloorSheetSessionContext(params: {
       });
       historicalBySymbol.set(r.symbol, histArr);
     }
-
-    if (d === targetDate) {
-      targetResult = computed;
-      targetSessionFile = sess;
-    } else {
-      prevSessionFile = sess;
-    }
-    prevMetricsBySymbol = nextPrevMap;
   }
 
-  if (!targetResult || !targetSessionFile) return null;
-
-  const brokers = computeBrokersForSession(
-    targetSessionFile,
-    prevSessionFile,
-    classificationConfig
+  const brokers = convertStoredBrokersToIntelligenceRows(
+    targetBrokersStored ?? [],
+    prevBrokersStored,
+    classificationConfig,
+    1
   );
+  const brokerPositionsById = new Map<string, BrokerStockPosition[]>();
+  for (const b of targetBrokersStored ?? []) {
+    brokerPositionsById.set(b.brokerId, b.positions);
+  }
 
   return {
     tradingDate: targetDate,
     availableDates,
-    session: targetSessionFile,
+    session: {
+      version: 1,
+      validation: targetVal,
+      contracts: [],
+    },
     brokers,
-    stocks: targetResult.rows,
-    largeContractsBySymbol: targetResult.largeContractsBySymbol,
-    repeatedBrokersBySymbol: targetResult.repeatedBrokersBySymbol,
+    stocks: targetStockBucket.rows,
+    largeContractsBySymbol: targetStockBucket.largeContractsBySymbol,
+    repeatedBrokersBySymbol: targetStockBucket.repeatedBrokersBySymbol,
     historicalBySymbol,
     classificationConfig,
+    brokerPositionsById,
   };
+}
+
+const dashboardMemoByStore = new WeakMap<
+  FloorSheetStore,
+  Map<string, FloorSheetDashboardResponse>
+>();
+
+const orderedSessionsMemoByStore = new WeakMap<
+  FloorSheetStore,
+  Map<
+    string,
+    {
+      targetDate: string;
+      availableDates: string[];
+      classificationConfig: BrokerClassificationConfig;
+      sessions: OrderedFloorSheetSessionData[];
+    } | null
+  >
+>();
+
+function getMarketFingerprint(marketStore: MarketStore): string {
+  const dates = marketStore.getDates();
+  const latest = dates.length > 0 ? dates[dates.length - 1] : '';
+  return `${dates.length}|${latest}`;
+}
+
+function aggregateWindowBrokersFromStored(
+  dates: string[],
+  brokerByDate: Map<string, StoredBrokerSessionSummaryRow[]>,
+  targetDate: string,
+  config: BrokerClassificationConfig
+): BrokerIntelligenceRow[] {
+  const sessionCount = Math.max(1, dates.length);
+  const agg = new Map<
+    string,
+    {
+      buyQty: number;
+      buyValue: number;
+      sellQty: number;
+      sellValue: number;
+      txCount: number;
+      selfMatchTxCount: number;
+      selfMatchQty: number;
+      selfMatchValue: number;
+      sessionsActive: number;
+      stocks: Map<
+        string,
+        { buyQty: number; buyValue: number; sellQty: number; sellValue: number; txCount: number }
+      >;
+    }
+  >();
+
+  for (const d of dates) {
+    const list = brokerByDate.get(d) ?? [];
+    for (const b of list) {
+      let cur = agg.get(b.brokerId);
+      if (!cur) {
+        cur = {
+          buyQty: 0,
+          buyValue: 0,
+          sellQty: 0,
+          sellValue: 0,
+          txCount: 0,
+          selfMatchTxCount: 0,
+          selfMatchQty: 0,
+          selfMatchValue: 0,
+          sessionsActive: 0,
+          stocks: new Map(),
+        };
+        agg.set(b.brokerId, cur);
+      }
+      cur.buyQty += b.buyQty;
+      cur.buyValue += b.buyValue;
+      cur.sellQty += b.sellQty;
+      cur.sellValue += b.sellValue;
+      cur.txCount += b.txCount;
+      cur.selfMatchTxCount += b.selfMatchTxCount;
+      cur.selfMatchQty += b.selfMatchQty;
+      cur.selfMatchValue += b.selfMatchValue;
+      cur.sessionsActive += 1;
+
+      for (const p of b.positions) {
+        const s = cur.stocks.get(p.symbol) ?? {
+          buyQty: 0,
+          buyValue: 0,
+          sellQty: 0,
+          sellValue: 0,
+          txCount: 0,
+        };
+        s.buyQty += p.buyQty;
+        s.buyValue += p.buyValue;
+        s.sellQty += p.sellQty;
+        s.sellValue += p.sellValue;
+        s.txCount += p.txCount;
+        cur.stocks.set(p.symbol, s);
+      }
+    }
+  }
+
+  const storedAgg: StoredBrokerSessionSummaryRow[] = [];
+  const sessionsActiveMap = new Map<string, number>();
+  for (const [brokerId, cur] of agg.entries()) {
+    sessionsActiveMap.set(brokerId, cur.sessionsActive);
+    const totalTurnover = round2(cur.buyValue + cur.sellValue);
+    const netValue = round2(cur.buyValue - cur.sellValue);
+    const positions: BrokerStockPosition[] = [];
+    for (const [symbol, s] of cur.stocks.entries()) {
+      const turn = s.buyValue + s.sellValue;
+      const netVal = round2(s.buyValue - s.sellValue);
+      positions.push({
+        symbol,
+        buyQty: s.buyQty,
+        buyValue: round2(s.buyValue),
+        sellQty: s.sellQty,
+        sellValue: round2(s.sellValue),
+        netQty: s.buyQty - s.sellQty,
+        netValue: netVal,
+        txCount: s.txCount,
+        avgBuyPrice: s.buyQty > 0 ? round2(s.buyValue / s.buyQty) : null,
+        avgSellPrice: s.sellQty > 0 ? round2(s.sellValue / s.sellQty) : null,
+        netImbalancePct: turn > 0 ? round2((netVal / turn) * 100) : null,
+      });
+    }
+    const topBoughtStocks = [...positions]
+      .filter((p) => p.buyValue > 0)
+      .sort((a, b) => b.netValue - a.netValue || b.buyValue - a.buyValue)
+      .slice(0, 5);
+    const topSoldStocks = [...positions]
+      .filter((p) => p.sellValue > 0)
+      .sort((a, b) => a.netValue - b.netValue || b.sellValue - a.sellValue)
+      .slice(0, 5);
+    const matchedTurnoverPct =
+      totalTurnover > 0
+        ? round2(((2 * Math.min(cur.buyValue, cur.sellValue)) / totalTurnover) * 100)
+        : 0;
+
+    storedAgg.push({
+      tradingDate: targetDate,
+      brokerId,
+      buyQty: cur.buyQty,
+      buyValue: round2(cur.buyValue),
+      sellQty: cur.sellQty,
+      sellValue: round2(cur.sellValue),
+      netQty: cur.buyQty - cur.sellQty,
+      netValue,
+      totalTurnover,
+      txCount: cur.txCount,
+      securitiesTradedCount: cur.stocks.size,
+      selfMatchTxCount: cur.selfMatchTxCount,
+      selfMatchQty: cur.selfMatchQty,
+      selfMatchValue: round2(cur.selfMatchValue),
+      matchedTurnoverPct,
+      positions,
+      topBoughtStocks,
+      topSoldStocks,
+    });
+  }
+
+  return convertStoredBrokersToIntelligenceRows(
+    storedAgg,
+    null,
+    config,
+    sessionCount,
+    sessionsActiveMap
+  );
+}
+
+function aggregateWindowStocksFromStored(params: {
+  windowDates: string[];
+  preContextDates: string[];
+  stockByDate: Map<string, ReturnType<FloorSheetRepository['getStockSummariesForDate']>>;
+  brokerByDate: Map<string, StoredBrokerSessionSummaryRow[]>;
+  marketStore: MarketStore;
+  targetDate: string;
+}): {
+  rows: StockFloorSheetSummaryRow[];
+  largeContractsBySymbol: Map<string, FloorSheetContract[]>;
+  repeatedBrokersBySymbol: Map<string, StockRepeatedBrokerParticipation[]>;
+} {
+  const { windowDates, preContextDates, stockByDate, brokerByDate, marketStore, targetDate } = params;
+  const sessionCount = Math.max(1, windowDates.length);
+
+  const priorSessionsBySymbol = new Map<string, Array<{ nas: number; bsi: number }>>();
+  for (const d of preContextDates) {
+    const bucket = stockByDate.get(d);
+    if (!bucket) continue;
+    for (const r of bucket.rows) {
+      const arr = priorSessionsBySymbol.get(r.symbol) ?? [];
+      arr.push({ nas: r.metrics.nas, bsi: r.metrics.bsi });
+      priorSessionsBySymbol.set(r.symbol, arr);
+    }
+  }
+
+  const sessionDayCountsBySymbol = new Map<
+    string,
+    { sessionsActive: number; netAccumDays: number; netDistDays: number }
+  >();
+  const stockAgg = new Map<
+    string,
+    {
+      totalQty: number;
+      totalValue: number;
+      txCount: number;
+      selfMatchTxCount: number;
+      selfMatchQty: number;
+      selfMatchValue: number;
+      weightedLargeBlockValue: number;
+      weightedSmallTicketValue: number;
+      maxContractValue: number;
+      largeContracts: FloorSheetContract[];
+      topMatchingBrokers: Map<string, { txCount: number; qty: number; value: number }>;
+      latestRow: StockFloorSheetSummaryRow;
+    }
+  >();
+
+  for (const d of windowDates) {
+    const bucket = stockByDate.get(d);
+    if (!bucket) continue;
+    for (const r of bucket.rows) {
+      const cnt = sessionDayCountsBySymbol.get(r.symbol) ?? {
+        sessionsActive: 0,
+        netAccumDays: 0,
+        netDistDays: 0,
+      };
+      cnt.sessionsActive += 1;
+      if (r.metrics.nas >= 55 && r.metrics.bsi > 4) cnt.netAccumDays += 1;
+      if (r.metrics.drs >= 55 && r.metrics.bsi < -4) cnt.netDistDays += 1;
+      sessionDayCountsBySymbol.set(r.symbol, cnt);
+
+      const arr = priorSessionsBySymbol.get(r.symbol) ?? [];
+      arr.push({ nas: r.metrics.nas, bsi: r.metrics.bsi });
+      priorSessionsBySymbol.set(r.symbol, arr);
+
+      const lcs = bucket.largeContractsBySymbol.get(r.symbol) ?? [];
+      let cur = stockAgg.get(r.symbol);
+      if (!cur) {
+        cur = {
+          totalQty: 0,
+          totalValue: 0,
+          txCount: 0,
+          selfMatchTxCount: 0,
+          selfMatchQty: 0,
+          selfMatchValue: 0,
+          weightedLargeBlockValue: 0,
+          weightedSmallTicketValue: 0,
+          maxContractValue: 0,
+          largeContracts: [],
+          topMatchingBrokers: new Map(),
+          latestRow: r,
+        };
+        stockAgg.set(r.symbol, cur);
+      }
+      cur.totalQty += r.totalQty;
+      cur.totalValue += r.totalValue;
+      cur.txCount += r.txCount;
+      cur.selfMatchTxCount += r.matchingStats?.selfMatchTxCount ?? 0;
+      cur.selfMatchQty += r.matchingStats?.selfMatchQty ?? 0;
+      cur.selfMatchValue += r.matchingStats?.selfMatchValue ?? 0;
+      cur.weightedLargeBlockValue += (r.tradeSizeProxy.largeBlockValuePct / 100) * r.totalValue;
+      cur.weightedSmallTicketValue += (r.tradeSizeProxy.smallTicketValuePct / 100) * r.totalValue;
+      for (const lc of lcs) {
+        if (lc.amount > cur.maxContractValue) cur.maxContractValue = lc.amount;
+        cur.largeContracts.push(lc);
+      }
+      for (const mb of r.matchingStats?.topMatchingBrokers ?? []) {
+        const m = cur.topMatchingBrokers.get(mb.brokerId) ?? { txCount: 0, qty: 0, value: 0 };
+        m.txCount += mb.txCount;
+        m.qty += mb.qty;
+        m.value += mb.value;
+        cur.topMatchingBrokers.set(mb.brokerId, m);
+      }
+      cur.latestRow = r;
+    }
+  }
+
+  // Build broker-per-symbol aggregates cleanly from stored broker positions
+  const brokerStatsBySymbol = new Map<
+    string,
+    Map<
+      string,
+      { buyQty: number; buyVal: number; sellQty: number; sellVal: number; txCount: number }
+    >
+  >();
+  for (const d of windowDates) {
+    for (const b of brokerByDate.get(d) ?? []) {
+      for (const p of b.positions) {
+        let symMap = brokerStatsBySymbol.get(p.symbol);
+        if (!symMap) {
+          symMap = new Map();
+          brokerStatsBySymbol.set(p.symbol, symMap);
+        }
+        const entry = symMap.get(b.brokerId) ?? {
+          buyQty: 0,
+          buyVal: 0,
+          sellQty: 0,
+          sellVal: 0,
+          txCount: 0,
+        };
+        entry.buyQty += p.buyQty;
+        entry.buyVal += p.buyValue;
+        entry.sellQty += p.sellQty;
+        entry.sellVal += p.sellValue;
+        entry.txCount += p.txCount;
+        symMap.set(b.brokerId, entry);
+      }
+    }
+  }
+
+  const allSymbols = Array.from(stockAgg.keys());
+  const dayRows = marketStore.hasDate(targetDate) ? marketStore.getDayPrices(targetDate, false) : [];
+  const dayPriceMap = new Map(dayRows.map((r) => [r.symbol.toUpperCase(), r]));
+  const batchHist = marketStore.repo.getMultiSymbolHistory(allSymbols, targetDate, 25);
+
+  const rows: StockFloorSheetSummaryRow[] = [];
+  const largeContractsBySymbol = new Map<string, FloorSheetContract[]>();
+  const repeatedBrokersBySymbol = new Map<string, StockRepeatedBrokerParticipation[]>();
+
+  for (const [symbol, cur] of stockAgg.entries()) {
+    const totalValue = cur.totalValue;
+    const totalQty = cur.totalQty;
+    const txCount = cur.txCount;
+    if (totalValue <= 0 || txCount === 0) continue;
+
+    const brokerMap = brokerStatsBySymbol.get(symbol) ?? new Map();
+    const buySorted: StockBrokerParticipant[] = [];
+    const sellSorted: StockBrokerParticipant[] = [];
+    let grossAccumulatingBrokersValue = 0;
+    let grossDistributingBrokersValue = 0;
+    let twoWayChurnValue = 0;
+    const repeatedList: StockRepeatedBrokerParticipation[] = [];
+
+    for (const [brokerId, info] of brokerMap.entries()) {
+      const netVal = info.buyVal - info.sellVal;
+      if (netVal > 0) grossAccumulatingBrokersValue += netVal;
+      else if (netVal < 0) grossDistributingBrokersValue += Math.abs(netVal);
+      twoWayChurnValue += Math.min(info.buyVal, info.sellVal);
+
+      if (info.buyVal > 0) {
+        buySorted.push({
+          brokerId,
+          qty: info.buyQty,
+          value: round2(info.buyVal),
+          sharePct: round2((info.buyVal / totalValue) * 100),
+          txCount: info.txCount,
+          avgRate: info.buyQty > 0 ? round2(info.buyVal / info.buyQty) : 0,
+          netValue: round2(netVal),
+        });
+      }
+      if (info.sellVal > 0) {
+        sellSorted.push({
+          brokerId,
+          qty: info.sellQty,
+          value: round2(info.sellVal),
+          sharePct: round2((info.sellVal / totalValue) * 100),
+          txCount: info.txCount,
+          avgRate: info.sellQty > 0 ? round2(info.sellVal / info.sellQty) : 0,
+          netValue: round2(netVal),
+        });
+      }
+
+      const shareOfStockPct = round2(((info.buyVal + info.sellVal) / (2 * totalValue)) * 100);
+      if (info.txCount >= 3 || shareOfStockPct >= 15) {
+        repeatedList.push({
+          brokerId,
+          side:
+            info.buyVal > info.sellVal * 1.5
+              ? 'Buy'
+              : info.sellVal > info.buyVal * 1.5
+                ? 'Sell'
+                : 'Both',
+          txCount: info.txCount,
+          shareOfStockPct,
+          netValue: round2(netVal),
+          buyValue: round2(info.buyVal),
+          sellValue: round2(info.sellVal),
+        });
+      }
+    }
+
+    buySorted.sort((a, b) => b.value - a.value);
+    sellSorted.sort((a, b) => b.value - a.value);
+    repeatedList.sort((a, b) => Math.abs(b.netValue) - Math.abs(a.netValue));
+
+    const top3BuyerPct = round2(buySorted.slice(0, 3).reduce((s, b) => s + b.sharePct, 0));
+    const top5BuyerPct = round2(buySorted.slice(0, 5).reduce((s, b) => s + b.sharePct, 0));
+    const top10BuyerPct = round2(buySorted.slice(0, 10).reduce((s, b) => s + b.sharePct, 0));
+    const top3SellerPct = round2(sellSorted.slice(0, 3).reduce((s, b) => s + b.sharePct, 0));
+    const top5SellerPct = round2(sellSorted.slice(0, 5).reduce((s, b) => s + b.sharePct, 0));
+    const top10SellerPct = round2(sellSorted.slice(0, 10).reduce((s, b) => s + b.sharePct, 0));
+
+    const buyerHHI = Math.round(buySorted.reduce((s, b) => s + b.sharePct * b.sharePct, 0));
+    const sellerHHI = Math.round(sellSorted.reduce((s, b) => s + b.sharePct * b.sharePct, 0));
+
+    const top5BuyerValue = buySorted.slice(0, 5).reduce((s, b) => s + b.value, 0);
+    const top5SellerValue = sellSorted.slice(0, 5).reduce((s, b) => s + b.value, 0);
+    const netTop5FlowValue = round2(top5BuyerValue - top5SellerValue);
+    const netBuyingConcentrationPct = round2((netTop5FlowValue / totalValue) * 100);
+
+    let concentrationFlag: StockConcentrationMetrics['concentrationFlag'] = 'Balanced';
+    if (top5BuyerPct >= 62 && top5SellerPct >= 62) {
+      concentrationFlag = 'Elevated Bilateral Concentration';
+    } else if (top5BuyerPct - top5SellerPct >= 14 || (buyerHHI >= 2200 && buyerHHI > sellerHHI * 1.3)) {
+      concentrationFlag = 'High Buyer Concentration';
+    } else if (top5SellerPct - top5BuyerPct >= 14 || (sellerHHI >= 2200 && sellerHHI > buyerHHI * 1.3)) {
+      concentrationFlag = 'High Seller Concentration';
+    }
+
+    const symHist = (batchHist.get(symbol) ?? []).filter((r) => r.date <= targetDate);
+    const priceRow = dayPriceMap.get(symbol) ?? symHist[symHist.length - 1] ?? null;
+    const ltp = priceRow ? round2(priceRow.ltp || priceRow.close) : cur.latestRow.ltp;
+    const changePct = priceRow?.diff_pct ?? cur.latestRow.changePct ?? null;
+    const companyName = priceRow?.name || cur.latestRow.companyName || symbol;
+    const sector = getNepseSector(symbol, companyName);
+
+    const prior20 = symHist.filter((r) => r.date < targetDate).slice(-20);
+    const avgVol20 =
+      prior20.length >= 3
+        ? prior20.reduce((s, r) => s + r.volume, 0) / prior20.length
+        : null;
+    const avgTurnover20 =
+      prior20.length >= 3
+        ? prior20.reduce((s, r) => s + r.turnover, 0) / prior20.length
+        : null;
+    const volMult20 = avgVol20 && avgVol20 > 0 ? totalQty / (avgVol20 * sessionCount) : 1.0;
+    const rtoMult20 = avgTurnover20 && avgTurnover20 > 0 ? totalValue / (avgTurnover20 * sessionCount) : 1.0;
+
+    const activeBuyBrokers = buySorted.length;
+    const activeSellBrokers = sellSorted.length;
+    const brokerCountDispersion =
+      activeBuyBrokers + activeSellBrokers > 0
+        ? (activeSellBrokers - activeBuyBrokers) / (activeBuyBrokers + activeSellBrokers)
+        : 0;
+
+    const bnf = netTop5FlowValue;
+    const bnfNormalized = round2(clip((bnf / totalValue) * 200, -100, 100));
+    const bsi = round2(
+      clip((top5BuyerPct - top5SellerPct) * 1.4 + brokerCountDispersion * 45, -100, 100)
+    );
+    const bci = round2(
+      clip(
+        0.55 * (Math.max(buyerHHI, sellerHHI) / 100) +
+          0.45 * Math.max(top5BuyerPct, top5SellerPct),
+        0,
+        100
+      )
+    );
+
+    const largeBlockValuePct = round2((cur.weightedLargeBlockValue / totalValue) * 100);
+    const smallTicketValuePct = round2((cur.weightedSmallTicketValue / totalValue) * 100);
+    const largeBuyerConcentrationPct = top3BuyerPct;
+    const smap = round2(
+      clip(
+        0.45 * largeBlockValuePct +
+          0.3 * largeBuyerConcentrationPct +
+          0.25 * clip(top3BuyerPct, 0, 100),
+        0,
+        100
+      )
+    );
+
+    const priceResilienceAdj =
+      changePct === null
+        ? 0
+        : changePct >= 1.5
+          ? 7
+          : changePct >= 0
+            ? 3
+            : changePct <= -2.5
+              ? -8
+              : -3;
+    const nas = round2(
+      clip(50 + 0.35 * bsi + 0.15 * (largeBlockValuePct - 35) + priceResilienceAdj, 0, 100)
+    );
+
+    const priorSymPts = priorSessionsBySymbol.get(symbol) ?? [];
+    let aps: number | null = null;
+    if (priorSymPts.length >= 2) {
+      const windowPts = priorSymPts.slice(-5);
+      const posFrac =
+        windowPts.filter((p) => p.nas >= 55 && p.bsi > 4).length / windowPts.length;
+      const avgScaledNas =
+        windowPts.reduce((s, p) => s + clip(p.nas, 0, 100), 0) / windowPts.length;
+      aps = round2(clip(posFrac * 60 + avgScaledNas * 0.4, 0, 100));
+    }
+
+    const vwbf = round2(clip(bnfNormalized * clip(volMult20, 0.5, 1.8), -100, 100));
+    const rtoScore = clip((rtoMult20 - 1) * 28, 0, 35);
+    const hhiAnomaly = clip((Math.max(buyerHHI, sellerHHI) - 1200) / 80, 0, 25);
+    const singleContractSharePct = (cur.maxContractValue / totalValue) * 100;
+    const blockAnomaly = clip(singleContractSharePct * 1.5, 0, 25);
+    const repMaxShare = repeatedList[0]?.shareOfStockPct ?? 0;
+    const repAnomaly = clip((repMaxShare - 15) * 0.6, 0, 15);
+    const uas = round2(clip(rtoScore + hhiAnomaly + blockAnomaly + repAnomaly, 0, 100));
+
+    const closePosPct =
+      priceRow && priceRow.high > priceRow.low
+        ? ((priceRow.close - priceRow.low) / (priceRow.high - priceRow.low)) * 100
+        : 50;
+    const weakCloseAndChurnPenalty =
+      (closePosPct < 35 ? 10 : 0) +
+      (changePct !== null && changePct < -1.5 ? 8 : 0) +
+      (volMult20 >= 1.5 && changePct !== null && changePct <= 0 ? 7 : 0);
+    const drs = round2(
+      clip(
+        50 - 0.35 * bsi + 0.25 * (top5SellerPct - 35) + weakCloseAndChurnPenalty,
+        0,
+        100
+      )
+    );
+
+    let pvbcBase = 50;
+    if (changePct !== null) {
+      if (changePct > 0.5 && bsi > 8 && volMult20 >= 1.1) {
+        pvbcBase = 72 + clip(bsi * 0.2, 0, 16) + clip((volMult20 - 1) * 12, 0, 12);
+      } else if (changePct < -0.5 && bsi < -8 && volMult20 >= 1.1) {
+        pvbcBase = 24 - clip(Math.abs(bsi) * 0.15, 0, 14);
+      } else if (changePct <= 0.3 && bsi > 15) {
+        pvbcBase = 58 + clip(bsi * 0.12, 0, 12);
+      } else if (changePct > 1.5 && bsi < -8) {
+        pvbcBase = 32;
+      } else {
+        pvbcBase = 50 + bsi * 0.2;
+      }
+    } else {
+      pvbcBase = 50 + bsi * 0.22;
+    }
+    const pvbc = round2(clip(pvbcBase, 0, 100));
+
+    const avgTradeSizeNpr = totalValue / txCount;
+    const largeBlockThresholdNpr = Math.max(250_000, round2(avgTradeSizeNpr * 2.5));
+    const topMatchingBrokers = Array.from(cur.topMatchingBrokers.entries())
+      .map(([brokerId, d]) => ({
+        brokerId,
+        txCount: d.txCount,
+        qty: d.qty,
+        value: round2(d.value),
+      }))
+      .sort((a, b) => b.value - a.value)
+      .slice(0, 5);
+
+    const unusualFlags: string[] = [];
+    if (top5BuyerPct >= 65) unusualFlags.push(`High Buyer Conc. (${top5BuyerPct.toFixed(0)}%)`);
+    if (top5SellerPct >= 65) unusualFlags.push(`High Seller Conc. (${top5SellerPct.toFixed(0)}%)`);
+    if (singleContractSharePct >= 12 && cur.maxContractValue >= 500_000) {
+      unusualFlags.push(`Large Single Block (${singleContractSharePct.toFixed(1)}% of stock turnover)`);
+    }
+    if (cur.selfMatchTxCount >= 3 || cur.selfMatchTxCount / txCount >= 0.15) {
+      unusualFlags.push(`Same-Broker Match (${cur.selfMatchTxCount} tx)`);
+    }
+    if (repeatedList.some((r) => r.shareOfStockPct >= 25)) {
+      const topRep = repeatedList.find((r) => r.shareOfStockPct >= 25)!;
+      unusualFlags.push(`Broker ${topRep.brokerId} ${topRep.shareOfStockPct.toFixed(0)}% Share`);
+    }
+    if (uas >= 65) unusualFlags.push(`High UAS (${uas.toFixed(0)}/100)`);
+    if (drs >= 70) unusualFlags.push(`Elevated DRS (${drs.toFixed(0)}/100)`);
+
+    const liqTag =
+      totalValue >= 20_000_000
+        ? 'High liquidity'
+        : totalValue >= 3_000_000
+          ? 'Moderate liquidity'
+          : 'Thin liquidity — concentration can overstate conviction';
+    const contextualInterpretation = `${concentrationFlag}: Top 5 Buyers hold ${top5BuyerPct.toFixed(1)}% (HHI ${buyerHHI}) vs Top 5 Sellers ${top5SellerPct.toFixed(1)}% (HHI ${sellerHHI}). ${liqTag}${changePct !== null ? `; EOD ${changePct >= 0 ? '+' : ''}${changePct.toFixed(2)}%` : ''}.`;
+    const proxyLabel: StockFloorSheetTradeSizeProxy['proxyLabel'] =
+      largeBlockValuePct >= 50
+        ? 'Large-Ticket / Block Dominant'
+        : smallTicketValuePct >= 50
+          ? 'Small-Ticket / Retail Dominant'
+          : 'Mixed Size Flow';
+
+    const dayCounts = sessionDayCountsBySymbol.get(symbol) ?? {
+      sessionsActive: 1,
+      netAccumDays: 0,
+      netDistDays: 0,
+    };
+
+    rows.push({
+      symbol,
+      companyName,
+      sector,
+      tradingDate: targetDate,
+      ltp,
+      changePct,
+      totalQty,
+      totalValue: round2(totalValue),
+      txCount,
+      activeBuyBrokers,
+      activeSellBrokers,
+      netTop5FlowValue,
+      grossAccumulatingBrokersValue: round2(grossAccumulatingBrokersValue),
+      grossDistributingBrokersValue: round2(grossDistributingBrokersValue),
+      topBuyBrokers: buySorted.slice(0, 5),
+      topSellBrokers: sellSorted.slice(0, 5),
+      tradeSizeProxy: {
+        largeBlockThresholdNpr,
+        largeBlockValuePct,
+        smallTicketValuePct,
+        avgTradeSizeNpr: round2(avgTradeSizeNpr),
+        largeBuyerConcentrationPct,
+        proxyLabel,
+        disclaimer:
+          'Trade-size & broker-concentration proxy only; NEPSE public floor sheets do not reveal underlying client or institutional identity.',
+      },
+      concentration: {
+        top3BuyerPct,
+        top5BuyerPct,
+        top10BuyerPct,
+        top3SellerPct,
+        top5SellerPct,
+        top10SellerPct,
+        buyerHHI,
+        sellerHHI,
+        netBuyingConcentrationPct,
+        deltaTop5BuyerPctVsPrev: null,
+        deltaBuyerHhiVsPrev: null,
+        concentrationFlag,
+        contextualInterpretation,
+      },
+      metrics: {
+        bnf,
+        bnfNormalized,
+        nas,
+        bsi,
+        bci,
+        smap,
+        aps,
+        vwbf,
+        uas,
+        drs,
+        pvbc,
+      },
+      unusualFlags,
+      matchingStats: {
+        selfMatchTxCount: cur.selfMatchTxCount,
+        selfMatchQty: cur.selfMatchQty,
+        selfMatchValue: round2(cur.selfMatchValue),
+        selfMatchPct: totalValue > 0 ? round2((cur.selfMatchValue / totalValue) * 100) : 0,
+        twoWayChurnValue: round2(twoWayChurnValue),
+        twoWayChurnPct: totalValue > 0 ? round2((twoWayChurnValue / totalValue) * 100) : 0,
+        topMatchingBrokers,
+        sessionsActive: dayCounts.sessionsActive,
+        netAccumDays: dayCounts.netAccumDays,
+        netDistDays: dayCounts.netDistDays,
+      },
+    });
+
+    largeContractsBySymbol.set(
+      symbol,
+      cur.largeContracts.sort((a, b) => b.amount - a.amount).slice(0, 20)
+    );
+    repeatedBrokersBySymbol.set(symbol, repeatedList.slice(0, 12));
+  }
+
+  rows.sort((a, b) => b.totalValue - a.totalValue);
+  return { rows, largeContractsBySymbol, repeatedBrokersBySymbol };
 }
 
 export function buildFloorSheetDashboard(params: {
@@ -1052,6 +1891,15 @@ export function buildFloorSheetDashboard(params: {
       ? Math.max(1, Math.min(250, Math.round(params.days)))
       : 1;
 
+  const dashKey = `${params.floorSheetStore.cacheVersion}|${availableDates.join(',')}|${getMarketFingerprint(params.marketStore)}|${params.date ?? ''}|${requestedDays}|${JSON.stringify(classificationConfig)}`;
+  let storeDashMap = dashboardMemoByStore.get(params.floorSheetStore);
+  if (!storeDashMap) {
+    storeDashMap = new Map();
+    dashboardMemoByStore.set(params.floorSheetStore, storeDashMap);
+  }
+  const dashHit = storeDashMap.get(dashKey);
+  if (dashHit) return dashHit;
+
   let ctx: ComputedFloorSheetContext | null = null;
   let historicalWindow: FloorSheetDashboardResponse['historicalWindow'] | undefined;
 
@@ -1065,136 +1913,95 @@ export function buildFloorSheetDashboard(params: {
     const preContextStart = Math.max(0, targetIdx - requestedDays + 1 - 5);
     const preContextDates = availableDates.slice(preContextStart, Math.max(0, targetIdx - requestedDays + 1));
 
-    const priorSessionsBySymbol = new Map<string, Array<{ nas: number; bsi: number }>>();
-    let prevMetricsBySymbol: Map<string, { top5BuyerPct: number; buyerHHI: number }> | undefined;
+    const { stockByDate, brokerByDate, validationsByDate } = ensureSessionComputedSummaries({
+      floorSheetStore: params.floorSheetStore,
+      marketStore: params.marketStore,
+      dates: [...preContextDates, ...windowDates],
+    });
 
-    for (const d of preContextDates) {
-      const preSess = params.floorSheetStore.loadSession(d);
-      if (!preSess) continue;
-      const preComp = computeSingleSessionStockSummaries({
-        session: preSess,
-        prevSessionMetricsBySymbol: prevMetricsBySymbol,
-        priorSessionsBySymbol,
-        store: params.marketStore,
-      });
-      const nextMap = new Map<string, { top5BuyerPct: number; buyerHHI: number }>();
-      for (const r of preComp.rows) {
-        nextMap.set(r.symbol, {
-          top5BuyerPct: r.concentration.top5BuyerPct,
-          buyerHHI: r.concentration.buyerHHI,
-        });
-        const arr = priorSessionsBySymbol.get(r.symbol) ?? [];
-        arr.push({ nas: r.metrics.nas, bsi: r.metrics.bsi });
-        priorSessionsBySymbol.set(r.symbol, arr);
-      }
-      prevMetricsBySymbol = nextMap;
-    }
+    const loadedDates = windowDates.filter((d) => validationsByDate.has(d) && stockByDate.has(d));
 
-    const combinedContracts: FloorSheetContract[] = [];
-    const loadedSessions: FloorSheetSessionFile[] = [];
-    const sessionDayCountsBySymbol = new Map<
-      string,
-      { sessionsActive: number; netAccumDays: number; netDistDays: number }
-    >();
-    let totalRaw = 0;
-    let totalDup = 0;
-    let totalRej = 0;
-    let totalMissing = 0;
-    const loadedDates: string[] = [];
-
-    for (const d of windowDates) {
-      const sess = params.floorSheetStore.loadSession(d);
-      if (!sess) continue;
-      loadedSessions.push(sess);
-      loadedDates.push(d);
-      totalRaw += sess.validation.rawRowCount;
-      totalDup += sess.validation.duplicateContractCount;
-      totalRej += sess.validation.rejectedRowCount;
-      totalMissing += sess.validation.missingFieldsCount;
-      for (const c of sess.contracts) {
-        combinedContracts.push(c);
-      }
-
-      const dayComp = computeSingleSessionStockSummaries({
-        session: sess,
-        prevSessionMetricsBySymbol: prevMetricsBySymbol,
-        priorSessionsBySymbol,
-        store: params.marketStore,
-      });
-      const nextMap = new Map<string, { top5BuyerPct: number; buyerHHI: number }>();
-      for (const r of dayComp.rows) {
-        nextMap.set(r.symbol, {
-          top5BuyerPct: r.concentration.top5BuyerPct,
-          buyerHHI: r.concentration.buyerHHI,
-        });
-        const arr = priorSessionsBySymbol.get(r.symbol) ?? [];
-        arr.push({ nas: r.metrics.nas, bsi: r.metrics.bsi });
-        priorSessionsBySymbol.set(r.symbol, arr);
-
-        const cnt = sessionDayCountsBySymbol.get(r.symbol) ?? {
-          sessionsActive: 0,
-          netAccumDays: 0,
-          netDistDays: 0,
-        };
-        cnt.sessionsActive += 1;
-        if (r.metrics.nas >= 55 && r.metrics.bsi > 4) cnt.netAccumDays += 1;
-        if (r.metrics.drs >= 55 && r.metrics.bsi < -4) cnt.netDistDays += 1;
-        sessionDayCountsBySymbol.set(r.symbol, cnt);
-      }
-      prevMetricsBySymbol = nextMap;
-    }
-
-    if (loadedSessions.length === 1) {
+    if (loadedDates.length === 1) {
       ctx = buildFloorSheetSessionContext({ ...params, date: loadedDates[0] });
-    } else if (loadedSessions.length > 1) {
-      const latestSess = loadedSessions[loadedSessions.length - 1];
-      const totalVol = combinedContracts.reduce((s, c) => s + c.quantity, 0);
-      const totalTurn = round2(combinedContracts.reduce((s, c) => s + c.amount, 0));
-      const aggBuyBrokers = new Set(combinedContracts.map((c) => c.buyerBrokerId));
-      const aggSellBrokers = new Set(combinedContracts.map((c) => c.sellerBrokerId));
-      const aggSymbols = new Set(combinedContracts.map((c) => c.symbol));
-      const aggSession: FloorSheetSessionFile = {
-        version: 1,
-        validation: {
-          tradingDate: targetDate,
-          collectedAt: latestSess.validation.collectedAt,
-          source: latestSess.validation.source,
-          sourceUrl: latestSess.validation.sourceUrl,
-          rawRowCount: totalRaw,
-          validRowCount: combinedContracts.length,
-          duplicateContractCount: totalDup,
-          rejectedRowCount: totalRej,
-          missingFieldsCount: totalMissing,
-          missingFieldsNotes: [
-            `Aggregated across ${loadedDates.length} trading days (${loadedDates[0]} to ${loadedDates[loadedDates.length - 1]}).`,
-          ],
-          status: loadedSessions.every((s) => s.validation.status === 'Complete') ? 'Complete' : 'Partial',
-          totalVolume: totalVol,
-          totalTurnover: totalTurn,
-          totalTransactions: combinedContracts.length,
-          uniqueSymbols: aggSymbols.size,
-          uniqueBuyBrokers: aggBuyBrokers.size,
-          uniqueSellBrokers: aggSellBrokers.size,
-        },
-        contracts: combinedContracts,
+    } else if (loadedDates.length > 1) {
+      let totalRaw = 0;
+      let totalDup = 0;
+      let totalRej = 0;
+      let totalMissing = 0;
+      let totalVol = 0;
+      let totalTurn = 0;
+      let totalTx = 0;
+      let allComplete = true;
+      let latestVal = validationsByDate.get(loadedDates[loadedDates.length - 1])!;
+      const aggBrokersSet = new Set<string>();
+      const aggSymbolsSet = new Set<string>();
+
+      for (const d of loadedDates) {
+        const val = validationsByDate.get(d)!;
+        totalRaw += val.rawRowCount;
+        totalDup += val.duplicateContractCount;
+        totalRej += val.rejectedRowCount;
+        totalMissing += val.missingFieldsCount;
+        totalVol += val.totalVolume;
+        totalTurn += val.totalTurnover;
+        totalTx += val.totalTransactions;
+        if (val.status !== 'Complete') allComplete = false;
+        latestVal = val;
+
+        for (const r of stockByDate.get(d)?.rows ?? []) {
+          aggSymbolsSet.add(r.symbol);
+        }
+        for (const b of brokerByDate.get(d) ?? []) {
+          aggBrokersSet.add(b.brokerId);
+        }
+      }
+
+      const aggValidation: FloorSheetSessionValidation = {
+        tradingDate: targetDate,
+        collectedAt: latestVal.collectedAt,
+        source: latestVal.source,
+        sourceUrl: latestVal.sourceUrl,
+        rawRowCount: totalRaw,
+        validRowCount: totalTx,
+        duplicateContractCount: totalDup,
+        rejectedRowCount: totalRej,
+        missingFieldsCount: totalMissing,
+        missingFieldsNotes: [
+          `Aggregated across ${loadedDates.length} trading days (${loadedDates[0]} to ${loadedDates[loadedDates.length - 1]}).`,
+        ],
+        status: allComplete ? 'Complete' : 'Partial',
+        totalVolume: totalVol,
+        totalTurnover: round2(totalTurn),
+        totalTransactions: totalTx,
+        uniqueSymbols: aggSymbolsSet.size,
+        uniqueBuyBrokers: aggBrokersSet.size,
+        uniqueSellBrokers: aggBrokersSet.size,
       };
 
-      const aggStocks = computeSingleSessionStockSummaries({
-        session: aggSession,
-        priorSessionsBySymbol,
-        store: params.marketStore,
-        sessionCount: loadedDates.length,
-        sessionDayCountsBySymbol,
+      const aggStocks = aggregateWindowStocksFromStored({
+        windowDates: loadedDates,
+        preContextDates,
+        stockByDate,
+        brokerByDate,
+        marketStore: params.marketStore,
+        targetDate,
       });
 
-      const aggBrokers = computeBrokersForSession(aggSession, null, classificationConfig, {
-        sessionCount: loadedDates.length,
-      });
+      const aggBrokers = aggregateWindowBrokersFromStored(
+        loadedDates,
+        brokerByDate,
+        targetDate,
+        classificationConfig
+      );
 
       ctx = {
         tradingDate: targetDate,
         availableDates,
-        session: aggSession,
+        session: {
+          version: 1,
+          validation: aggValidation,
+          contracts: [],
+        },
         brokers: aggBrokers,
         stocks: aggStocks.rows,
         largeContractsBySymbol: aggStocks.largeContractsBySymbol,
@@ -1261,7 +2068,7 @@ export function buildFloorSheetDashboard(params: {
   }
 
   if (!ctx) {
-    return {
+    const emptyDash: FloorSheetDashboardResponse = {
       tradingDate: null,
       availableDates,
       validation: null,
@@ -1289,6 +2096,9 @@ export function buildFloorSheetDashboard(params: {
       dataAvailabilityNote:
         'No floor sheet snapshots archived under data/floorsheet/ yet. Run Sync Official Floor Sheet or import a NEPSE floor sheet CSV/JSON export to initialize broker analytics.',
     };
+    if (storeDashMap.size >= 8) storeDashMap.clear();
+    storeDashMap.set(dashKey, emptyDash);
+    return emptyDash;
   }
 
   const strongAccumBrokers = ctx.brokers.filter(
@@ -1405,7 +2215,7 @@ export function buildFloorSheetDashboard(params: {
     })
     .sort((a, b) => b.totalValue - a.totalValue);
 
-  return {
+  const dashOut: FloorSheetDashboardResponse = {
     tradingDate: ctx.tradingDate,
     availableDates: ctx.availableDates,
     validation: ctx.session.validation,
@@ -1438,6 +2248,9 @@ export function buildFloorSheetDashboard(params: {
           ? `Showing all ${historicalWindow.actualDays} archived trading session(s) (${historicalWindow.startDate} → ${historicalWindow.endDate}) out of ${historicalWindow.requestedDays} requested.`
           : null,
   };
+  if (storeDashMap.size >= 8) storeDashMap.clear();
+  storeDashMap.set(dashKey, dashOut);
+  return dashOut;
 }
 
 export function buildBrokerListResponse(params: {
@@ -1498,86 +2311,45 @@ export function buildBrokerProfileResponse(params: {
   if (!current) return null;
 
   const targetIdx = ctx.availableDates.indexOf(ctx.tradingDate);
-  // Load ALL archived sessions up to targetDate forever (no 14-day cap)
   const histDates = ctx.availableDates.slice(0, targetIdx + 1);
+  ensureSessionComputedSummaries({
+    floorSheetStore: params.floorSheetStore,
+    marketStore: params.marketStore,
+    dates: histDates,
+  });
+
+  const storedHistory = params.floorSheetStore.repo.getBrokerHistory(cleanId, ctx.tradingDate);
   const history: BrokerSessionHistoryPoint[] = [];
 
-  for (const d of histDates) {
-    const sess = params.floorSheetStore.loadSession(d);
-    if (!sess) continue;
-    let buyQty = 0;
-    let buyValue = 0;
-    let sellQty = 0;
-    let sellValue = 0;
-    const txIds = new Set<string>();
-    const syms = new Set<string>();
-
-    for (const c of sess.contracts) {
-      if (c.buyerBrokerId === cleanId) {
-        buyQty += c.quantity;
-        buyValue += c.amount;
-        txIds.add(c.contractId);
-        syms.add(c.symbol);
-      }
-      if (c.sellerBrokerId === cleanId) {
-        sellQty += c.quantity;
-        sellValue += c.amount;
-        txIds.add(c.contractId);
-        syms.add(c.symbol);
-      }
-    }
-
-    const txCount = txIds.size;
-    if (txCount === 0) continue;
-    const totalTurnover = round2(buyValue + sellValue);
-    const netValue = round2(buyValue - sellValue);
+  for (const r of storedHistory) {
+    if (r.txCount === 0) continue;
+    const totalTurnover = round2(r.totalTurnover);
+    const netValue = round2(r.netValue);
     const netAccumulationRatio = totalTurnover > 0 ? round4(netValue / totalTurnover) : 0;
     const { classification } = classifyBrokerActivity({
       netValue,
       netAccumulationRatio,
       totalTurnover,
-      txCount,
+      txCount: r.txCount,
       config: ctx.classificationConfig,
     });
-
     history.push({
-      date: d,
-      buyQty,
-      buyValue: round2(buyValue),
-      sellQty,
-      sellValue: round2(sellValue),
-      netQty: buyQty - sellQty,
+      date: r.tradingDate,
+      buyQty: r.buyQty,
+      buyValue: round2(r.buyValue),
+      sellQty: r.sellQty,
+      sellValue: round2(r.sellValue),
+      netQty: r.netQty,
       netValue,
-      txCount,
-      securitiesTradedCount: syms.size,
+      txCount: r.txCount,
+      securitiesTradedCount: r.securitiesTradedCount,
       classification,
     });
   }
 
-  // Recompute full positions for target session for this broker
-  const brokerMap = buildBrokerMapForSession(ctx.session.contracts);
-  const acc = brokerMap.get(cleanId);
-  const positions: BrokerStockPosition[] = [];
-  if (acc) {
-    for (const [symbol, s] of acc.stocks.entries()) {
-      const turn = s.buyValue + s.sellValue;
-      const netVal = round2(s.buyValue - s.sellValue);
-      positions.push({
-        symbol,
-        buyQty: s.buyQty,
-        buyValue: round2(s.buyValue),
-        sellQty: s.sellQty,
-        sellValue: round2(s.sellValue),
-        netQty: s.buyQty - s.sellQty,
-        netValue: netVal,
-        txCount: s.txIds.size,
-        avgBuyPrice: s.buyQty > 0 ? round2(s.buyValue / s.buyQty) : null,
-        avgSellPrice: s.sellQty > 0 ? round2(s.sellValue / s.sellQty) : null,
-        netImbalancePct: turn > 0 ? round2((netVal / turn) * 100) : null,
-      });
-    }
-    positions.sort((a, b) => Math.abs(b.netValue) - Math.abs(a.netValue));
-  }
+  const positions = [...(ctx.brokerPositionsById?.get(cleanId) ?? [])].sort(
+    (a, b) => Math.abs(b.netValue) - Math.abs(a.netValue)
+  );
 
   return {
     brokerId: cleanId,
@@ -1603,48 +2375,30 @@ export function buildStockFloorSheetDetail(params: {
   const stock = ctx.stocks.find((s) => s.symbol === sym);
   if (!stock) return null;
 
-  // Build full multi-day / all-time historical trend for this symbol from all archived sessions forever
   const targetIdx = ctx.availableDates.indexOf(ctx.tradingDate);
   const allDatesUpToTarget = ctx.availableDates.slice(0, targetIdx + 1);
-  const historicalTrends: StockFloorSheetHistoryPoint[] = [];
-  const priorSessionsBySymbol = new Map<string, Array<{ nas: number; bsi: number }>>();
-  let prevMetricsBySymbol: Map<string, { top5BuyerPct: number; buyerHHI: number }> | undefined;
+  ensureSessionComputedSummaries({
+    floorSheetStore: params.floorSheetStore,
+    marketStore: params.marketStore,
+    dates: allDatesUpToTarget,
+  });
 
-  for (const d of allDatesUpToTarget) {
-    const sess = params.floorSheetStore.loadSession(d);
-    if (!sess) continue;
-    const computed = computeSingleSessionStockSummaries({
-      session: sess,
-      prevSessionMetricsBySymbol: prevMetricsBySymbol,
-      priorSessionsBySymbol,
-      store: params.marketStore,
-      symbolFilter: sym,
-    });
-    const r = computed.rows[0];
-    if (!r) continue;
-    prevMetricsBySymbol = new Map([
-      [sym, { top5BuyerPct: r.concentration.top5BuyerPct, buyerHHI: r.concentration.buyerHHI }],
-    ]);
-    const arr = priorSessionsBySymbol.get(sym) ?? [];
-    arr.push({ nas: r.metrics.nas, bsi: r.metrics.bsi });
-    priorSessionsBySymbol.set(sym, arr);
-
-    historicalTrends.push({
-      date: d,
-      totalQty: r.totalQty,
-      totalValue: r.totalValue,
-      txCount: r.txCount,
-      close: r.ltp,
-      changePct: r.changePct,
-      nas: r.metrics.nas,
-      bsi: r.metrics.bsi,
-      bci: r.metrics.bci,
-      drs: r.metrics.drs,
-      top5BuyerPct: r.concentration.top5BuyerPct,
-      top5SellerPct: r.concentration.top5SellerPct,
-      netTop5FlowValue: r.netTop5FlowValue,
-    });
-  }
+  const rows = params.floorSheetStore.repo.getStockSummariesForSymbol(sym, ctx.tradingDate);
+  const historicalTrends: StockFloorSheetHistoryPoint[] = rows.map((r) => ({
+    date: r.tradingDate,
+    totalQty: r.totalQty,
+    totalValue: r.totalValue,
+    txCount: r.txCount,
+    close: r.ltp,
+    changePct: r.changePct,
+    nas: r.metrics.nas,
+    bsi: r.metrics.bsi,
+    bci: r.metrics.bci,
+    drs: r.metrics.drs,
+    top5BuyerPct: r.concentration.top5BuyerPct,
+    top5SellerPct: r.concentration.top5SellerPct,
+    netTop5FlowValue: r.netTop5FlowValue,
+  }));
 
   return {
     tradingDate: ctx.tradingDate,
@@ -1659,17 +2413,19 @@ export function buildStockFloorSheetDetail(params: {
 
 export interface OrderedFloorSheetSessionData {
   tradingDate: string;
+  validation: FloorSheetSessionValidation;
   session: FloorSheetSessionFile;
   stocks: StockFloorSheetSummaryRow[];
   stockBySymbol: Map<string, StockFloorSheetSummaryRow>;
   brokers: BrokerIntelligenceRow[];
+  brokerPositions: StoredBrokerSessionSummaryRow[];
   repeatedBrokersBySymbol: Map<string, StockRepeatedBrokerParticipation[]>;
 }
 
 /**
  * Loads up to `maxSessions` ordered trading sessions ending at `targetDate` (inclusive),
  * counting strictly trading sessions archived in FloorSheetStore (never calendar days),
- * and preserving causal prior-session APS & delta context.
+ * using precomputed SQLite summaries for instant retrieval.
  */
 export function loadOrderedFloorSheetSessions(params: {
   floorSheetStore: FloorSheetStore;
@@ -1696,56 +2452,73 @@ export function loadOrderedFloorSheetSessions(params: {
   const sliceDates = availableDates.slice(Math.max(0, targetIdx - maxSessions + 1), targetIdx + 1);
   const classificationConfig = sanitizeBrokerConfig(params.brokerConfig);
 
-  const priorSessionsBySymbol = new Map<string, Array<{ nas: number; bsi: number }>>();
-  let prevMetricsBySymbol: Map<string, { top5BuyerPct: number; buyerHHI: number }> | undefined;
-  let prevSessionFile: FloorSheetSessionFile | null = null;
+  const memoKey = `${params.floorSheetStore.cacheVersion}|${availableDates.join(',')}|${getMarketFingerprint(params.marketStore)}|${targetDate}|${maxSessions}|${JSON.stringify(classificationConfig)}`;
+  let storeOrdMap = orderedSessionsMemoByStore.get(params.floorSheetStore);
+  if (!storeOrdMap) {
+    storeOrdMap = new Map();
+    orderedSessionsMemoByStore.set(params.floorSheetStore, storeOrdMap);
+  }
+  if (storeOrdMap.has(memoKey)) {
+    return storeOrdMap.get(memoKey) ?? null;
+  }
+
+  const prevBeforeSlice =
+    Math.max(0, targetIdx - maxSessions + 1) > 0
+      ? [availableDates[Math.max(0, targetIdx - maxSessions + 1) - 1]]
+      : [];
+  const { stockByDate, brokerByDate, validationsByDate } = ensureSessionComputedSummaries({
+    floorSheetStore: params.floorSheetStore,
+    marketStore: params.marketStore,
+    dates: [...prevBeforeSlice, ...sliceDates],
+  });
+
   const sessions: OrderedFloorSheetSessionData[] = [];
+  let prevStoredBrokers: StoredBrokerSessionSummaryRow[] | null =
+    prevBeforeSlice.length > 0 ? (brokerByDate.get(prevBeforeSlice[0]) ?? null) : null;
 
   for (const d of sliceDates) {
-    const sess = params.floorSheetStore.loadSession(d);
-    if (!sess) continue;
-
-    const computed = computeSingleSessionStockSummaries({
-      session: sess,
-      prevSessionMetricsBySymbol: prevMetricsBySymbol,
-      priorSessionsBySymbol,
-      store: params.marketStore,
-    });
-
-    const brokers = computeBrokersForSession(sess, prevSessionFile, classificationConfig);
-    const nextPrevMap = new Map<string, { top5BuyerPct: number; buyerHHI: number }>();
+    const val = validationsByDate.get(d);
+    const stockBucket = stockByDate.get(d);
+    if (!val || !stockBucket) continue;
+    const storedBrokers = brokerByDate.get(d) ?? [];
+    const brokers = convertStoredBrokersToIntelligenceRows(
+      storedBrokers,
+      prevStoredBrokers,
+      classificationConfig,
+      1
+    );
     const stockBySymbol = new Map<string, StockFloorSheetSummaryRow>();
-
-    for (const r of computed.rows) {
+    for (const r of stockBucket.rows) {
       stockBySymbol.set(r.symbol, r);
-      nextPrevMap.set(r.symbol, {
-        top5BuyerPct: r.concentration.top5BuyerPct,
-        buyerHHI: r.concentration.buyerHHI,
-      });
-      const arr = priorSessionsBySymbol.get(r.symbol) ?? [];
-      arr.push({ nas: r.metrics.nas, bsi: r.metrics.bsi });
-      priorSessionsBySymbol.set(r.symbol, arr);
     }
 
     sessions.push({
       tradingDate: d,
-      session: sess,
-      stocks: computed.rows,
+      validation: val,
+      session: { version: 1, validation: val, contracts: [] },
+      stocks: stockBucket.rows,
       stockBySymbol,
       brokers,
-      repeatedBrokersBySymbol: computed.repeatedBrokersBySymbol,
+      brokerPositions: storedBrokers,
+      repeatedBrokersBySymbol: stockBucket.repeatedBrokersBySymbol,
     });
 
-    prevMetricsBySymbol = nextPrevMap;
-    prevSessionFile = sess;
+    prevStoredBrokers = storedBrokers;
   }
 
-  if (sessions.length === 0) return null;
-  return {
+  if (sessions.length === 0) {
+    if (storeOrdMap.size >= 8) storeOrdMap.clear();
+    storeOrdMap.set(memoKey, null);
+    return null;
+  }
+  const out = {
     targetDate,
     availableDates,
     classificationConfig,
     sessions,
   };
+  if (storeOrdMap.size >= 8) storeOrdMap.clear();
+  storeOrdMap.set(memoKey, out);
+  return out;
 }
 

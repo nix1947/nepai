@@ -25,6 +25,11 @@ import {
   saveMacroSnapshot,
 } from './riskEngine.ts';
 import { getNepalDateStr } from './fundamental/regulatoryKnowledgeBase.ts';
+import { getAppDb } from './db/bootstrap.ts';
+import {
+  CacheSchedulerRepository,
+  type ResearchCacheEntryRow,
+} from './db/repositories/cacheSchedulerRepository.ts';
 import { getNepseSector } from './sectors.ts';
 
 const PRIMARY_MODEL = 'gemini-4-hydrogen';
@@ -45,20 +50,70 @@ const stockCache = new Map<string, CacheEntry<StockResearchResponse>>();
 let diskLoaded = false;
 let searchQuotaCooldownUntil = 0;
 
+function getResearchCacheRepo(): CacheSchedulerRepository {
+  return new CacheSchedulerRepository(getAppDb(path.dirname(DISK_CACHE_PATH)));
+}
+
 function loadDiskCache(): void {
   if (diskLoaded) return;
   diskLoaded = true;
   try {
+    const repo = getResearchCacheRepo();
+    const dbRows = repo.loadResearchCacheEntries();
+    if (dbRows.length > 0) {
+      for (const r of dbRows) {
+        if (!r.data) continue;
+        const entry: CacheEntry<unknown> = {
+          expiresAt: r.expiresAt,
+          savedAt: r.savedAt,
+          searchedDate: r.searchedDate ?? undefined,
+          data: r.data,
+        };
+        if (r.kind === 'macro') {
+          macroCache.set(r.cacheKey, entry as CacheEntry<MacroResearchResponse>);
+        } else {
+          stockCache.set(r.cacheKey, entry as CacheEntry<StockResearchResponse>);
+        }
+      }
+      return;
+    }
+
     if (!fs.existsSync(DISK_CACHE_PATH)) return;
     const raw = JSON.parse(fs.readFileSync(DISK_CACHE_PATH, 'utf8')) as {
       macro?: Record<string, CacheEntry<MacroResearchResponse>>;
       stock?: Record<string, CacheEntry<StockResearchResponse>>;
     };
+    const batch: ResearchCacheEntryRow[] = [];
     for (const [k, v] of Object.entries(raw.macro || {})) {
-      if (v && v.data) macroCache.set(k, v);
+      if (v && v.data) {
+        macroCache.set(k, v);
+        batch.push({
+          cacheKey: k,
+          kind: 'macro',
+          symbol: null,
+          searchedDate: v.searchedDate ?? null,
+          expiresAt: v.expiresAt,
+          savedAt: v.savedAt,
+          data: v.data,
+        });
+      }
     }
     for (const [k, v] of Object.entries(raw.stock || {})) {
-      if (v && v.data) stockCache.set(k, v);
+      if (v && v.data) {
+        stockCache.set(k, v);
+        batch.push({
+          cacheKey: k,
+          kind: 'stock',
+          symbol: v.data.symbol ?? null,
+          searchedDate: v.searchedDate ?? null,
+          expiresAt: v.expiresAt,
+          savedAt: v.savedAt,
+          data: v.data,
+        });
+      }
+    }
+    if (batch.length > 0) {
+      repo.upsertResearchCacheBatch(batch);
     }
   } catch {
     // ignore corrupt cache file
@@ -66,6 +121,37 @@ function loadDiskCache(): void {
 }
 
 function saveDiskCache(): void {
+  try {
+    const repo = getResearchCacheRepo();
+    const batch: ResearchCacheEntryRow[] = [];
+    for (const [k, v] of macroCache.entries()) {
+      batch.push({
+        cacheKey: k,
+        kind: 'macro',
+        symbol: null,
+        searchedDate: v.searchedDate ?? null,
+        expiresAt: v.expiresAt,
+        savedAt: v.savedAt,
+        data: v.data,
+      });
+    }
+    for (const [k, v] of stockCache.entries()) {
+      batch.push({
+        cacheKey: k,
+        kind: 'stock',
+        symbol: v.data?.symbol ?? null,
+        searchedDate: v.searchedDate ?? null,
+        expiresAt: v.expiresAt,
+        savedAt: v.savedAt,
+        data: v.data,
+      });
+    }
+    if (batch.length > 0) {
+      repo.upsertResearchCacheBatch(batch);
+    }
+  } catch {
+    // ignore SQLite write issues
+  }
   try {
     const dir = path.dirname(DISK_CACHE_PATH);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -83,7 +169,7 @@ function saveDiskCache(): void {
       'utf8'
     );
   } catch {
-    // ignore cache write issues
+    // ignore backup write issues
   }
 }
 

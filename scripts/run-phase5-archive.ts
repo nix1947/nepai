@@ -9,6 +9,7 @@ import { Phase5ArchiveStore } from '../server/phase5/archiveStore.ts';
 import { Phase5EntityResolver } from '../server/phase5/entityResolver.ts';
 import { Phase5MultiSourceHarvester } from '../server/phase5/multiSourceHarvester.ts';
 import { extractAndPersistCompanyKnowledgeFacts } from '../server/phase5/knowledgeExtractor.ts';
+import { closeAllAppDbs } from '../server/db/bootstrap.ts';
 import type { Phase5SourcePortal } from '../src/types/phase5.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -48,6 +49,7 @@ async function main() {
   const kb = new RegulatoryKnowledgeBase(DATA_DIR);
   const companyIntel = new CompanyIntelService(DATA_DIR);
   const archive = new Phase5ArchiveStore(DATA_DIR);
+  try {
   const resolver = new Phase5EntityResolver(archive);
   const harvester = new Phase5MultiSourceHarvester(archive, resolver);
 
@@ -80,7 +82,10 @@ async function main() {
   }
 
   console.log(JSON.stringify({ run, totals: archive.getDashboardCounts(), sourceHealth: archive.getSourceHealth() }, null, 2));
-  archive.close();
+  } finally {
+    archive.close();
+    closeAllAppDbs();
+  }
 }
 
 main().catch((err) => {

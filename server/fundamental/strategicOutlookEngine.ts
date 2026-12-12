@@ -18,7 +18,7 @@ import type {
 } from '../../src/types/fundamental.ts';
 import type { MarketStore } from '../marketStore.ts';
 import { loadAllFundamentalAudits } from '../riskEngine.ts';
-import { FundamentalVault } from './fundamentalVault.ts';
+import { FundamentalVault, loadDeepDiveCacheForVault } from './fundamentalVault.ts';
 import { evaluateScreenerUniverse } from './investorScoringEngine.ts';
 import {
   extractStartBsYear,
@@ -68,16 +68,7 @@ function mean(vals: number[]): number | null {
 }
 
 function loadRawCache(vault: FundamentalVault): DeepDiveCacheShape {
-  try {
-    const file = path.join(vault.vaultDir, 'annual-deep-dive-cache.json');
-    if (!fs.existsSync(file)) return {};
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-      ? (parsed as DeepDiveCacheShape)
-      : {};
-  } catch {
-    return {};
-  }
+  return loadDeepDiveCacheForVault<DeepDiveCacheShape>(vault);
 }
 
 function isFyDistillation(v: unknown): v is AnnualReportAiFyDistillation {

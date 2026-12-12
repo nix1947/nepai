@@ -252,13 +252,23 @@ export class FundamentalMonitorService {
 
   private loadState(): PersistedMonitorState {
     try {
+      const fromDb = this.vault.repo.getMonitorState<Partial<PersistedMonitorState>>('monitor_state');
+      if (fromDb) {
+        return {
+          config: { ...DEFAULT_MONITOR_CONFIG, ...(fromDb.config || {}) },
+          entries: fromDb.entries || {},
+          logs: Array.isArray(fromDb.logs) ? fromDb.logs.slice(0, 120) : [],
+        };
+      }
       if (fs.existsSync(this.statePath)) {
         const raw = JSON.parse(fs.readFileSync(this.statePath, 'utf8')) as Partial<PersistedMonitorState>;
-        return {
+        const seeded: PersistedMonitorState = {
           config: { ...DEFAULT_MONITOR_CONFIG, ...(raw.config || {}) },
           entries: raw.entries || {},
           logs: Array.isArray(raw.logs) ? raw.logs.slice(0, 120) : [],
         };
+        this.vault.repo.setMonitorState('monitor_state', seeded);
+        return seeded;
       }
     } catch {
       // use defaults
@@ -281,6 +291,7 @@ export class FundamentalMonitorService {
         entries: obj,
         logs: this.logs.slice(0, 120),
       };
+      this.vault.repo.setMonitorState('monitor_state', payload);
       fs.writeFileSync(this.statePath, JSON.stringify(payload, null, 2), 'utf8');
     } catch {
       // ignore persistence errors

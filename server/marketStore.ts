@@ -32,6 +32,10 @@ import type {
   TurnoverSignalType,
   WeeklyTopRow,
 } from '../src/types/market.ts';
+import { getAppDb, countTableRows } from './db/bootstrap.ts';
+import type { SqliteDatabase } from './db/sqliteAdapter.ts';
+import { MarketRepository, type DailySymbolIndicatorRow } from './db/repositories/marketRepository.ts';
+import { writeTextFileAtomic } from './db/backupCsv.ts';
 import { getNepseSector } from './sectors.ts';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -158,16 +162,110 @@ function clip(val: number, min: number, max: number): number {
 
 export class MarketStore {
   public readonly dataDir: string;
-  private byDate = new Map<string, PriceRow[]>();
-  private bySymbol = new Map<string, PriceRow[]>();
-  private sortedDates: string[] = [];
+  private readonly db: SqliteDatabase;
+  public readonly repo: MarketRepository;
+
+  // Version-keyed caches (automatically invalidated whenever SQLite market version bumps)
+  private cachedMetaVersion = -1;
+  private cachedDates: string[] | null = null;
+  private cachedAggregates: DailyAggregate[] | null = null;
+  private dayCache = new Map<string, PriceRow[]>();
+  private symbolCache = new Map<string, PriceRow[]>();
+  private pulseCache = new Map<string, MarketPulseResponse>();
+  private homepageCache = new Map<string, HomepagePulseResponse>();
 
   constructor(dataDir: string) {
     this.dataDir = path.resolve(dataDir);
     if (!fs.existsSync(this.dataDir)) {
       fs.mkdirSync(this.dataDir, { recursive: true });
     }
-    this.reloadAll();
+    this.db = getAppDb(this.dataDir);
+    this.repo = new MarketRepository(this.db);
+    this.bootstrapLegacyIfEmpty();
+  }
+
+  private ensureFreshCaches(): void {
+    const v = this.repo.getMetaVersion();
+    if (v !== this.cachedMetaVersion) {
+      this.cachedMetaVersion = v;
+      this.cachedDates = null;
+      this.cachedAggregates = null;
+      this.dayCache.clear();
+      this.symbolCache.clear();
+      this.pulseCache.clear();
+      this.homepageCache.clear();
+    }
+  }
+
+  private invalidateCaches(): void {
+    this.cachedMetaVersion = -1;
+    this.cachedDates = null;
+    this.cachedAggregates = null;
+    this.dayCache.clear();
+    this.symbolCache.clear();
+    this.pulseCache.clear();
+    this.homepageCache.clear();
+  }
+
+  private bootstrapLegacyIfEmpty(): number {
+    if (countTableRows(this.db, 'daily_prices') === 0) {
+      return this.importCsvDirectory(false);
+    }
+    return 0;
+  }
+
+  private importCsvDirectory(onlyMissing: boolean): number {
+    if (!fs.existsSync(this.dataDir)) return 0;
+    const files = fs.readdirSync(this.dataDir).filter((f) => f.endsWith('.csv')).sort();
+    const existingDates = onlyMissing ? new Set(this.repo.getAvailableDates()) : new Set<string>();
+    let totalRows = 0;
+    const importedDates: string[] = [];
+
+    for (const file of files) {
+      const stem = file.slice(0, -4);
+      if (!isValidDateStr(stem)) continue;
+      if (onlyMissing && existingDates.has(stem)) continue;
+      const fullPath = this.safeFilePath(stem);
+      const raw = fs.readFileSync(fullPath, 'utf-8');
+      const rows = this.parseCsvContent(raw, stem);
+      if (rows.length > 0) {
+        this.repo.upsertDayPrices(stem, rows, { skipIndicatorUpdate: true, skipBump: true });
+        totalRows += rows.length;
+        importedDates.push(stem);
+      }
+    }
+
+    if (importedDates.length > 0) {
+      this.repo.recomputeAllIndicators();
+      this.db.bumpMetaVersion('market');
+      this.invalidateCaches();
+    }
+
+    // Bootstrap today-price archives if empty
+    if (countTableRows(this.db, 'today_price_snapshots') === 0) {
+      const tpDir = path.resolve(this.dataDir, 'today-price');
+      if (fs.existsSync(tpDir)) {
+        for (const f of fs.readdirSync(tpDir).filter((x) => x.endsWith('.json.gz'))) {
+          const d = f.slice(0, -8);
+          if (!isValidDateStr(d)) continue;
+          const loaded = this.readLegacyTodayPriceArchive(d);
+          if (loaded) {
+            this.repo.saveTodayPriceSnapshot({
+              businessDate: loaded.businessDate || d,
+              fetchedAt: loaded.fetchedAt || new Date().toISOString(),
+              source: loaded.source || 'nepse_official',
+              sourceUrl: null,
+              marketStatus: loaded.marketStatus || 'CLOSE',
+              totalMarketCapNpr: null,
+              rowCount: loaded.rows.length,
+              rows: loaded.rows,
+            });
+          }
+        }
+      }
+    }
+
+    return totalRows;
   }
 
   private safeFilePath(dateStr: string): string {
@@ -194,6 +292,7 @@ export class MarketStore {
   }
 
   public hasTodayPriceArchive(dateStr: string): boolean {
+    if (this.repo.hasTodayPriceSnapshot(dateStr)) return true;
     try {
       return fs.existsSync(this.safeTodayPricePath(dateStr));
     } catch {
@@ -216,24 +315,28 @@ export class MarketStore {
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
+    const fetchedAt = new Date().toISOString();
+    const normalizedRows = rows.map((r) => ({ ...r, date: dateStr }));
     const payload = {
       businessDate: dateStr,
-      fetchedAt: new Date().toISOString(),
+      fetchedAt,
       source: meta?.source || 'nepse_official',
       sourceUrl: meta?.sourceUrl ?? 'https://nepalstock.com.np/today-price',
       marketStatus: meta?.marketStatus || 'CLOSE',
       totalMarketCapNpr: meta?.totalMarketCapNpr ?? null,
-      rowCount: rows.length,
-      rows: rows.map((r) => ({ ...r, date: dateStr })),
+      rowCount: normalizedRows.length,
+      rows: normalizedRows,
     };
     const compressed = zlib.gzipSync(Buffer.from(JSON.stringify(payload), 'utf8'), { level: 9 });
     const tmpPath = `${targetPath}.${process.pid}.${Date.now()}.tmp`;
     fs.writeFileSync(tmpPath, compressed);
     fs.renameSync(tmpPath, targetPath);
+
+    this.repo.saveTodayPriceSnapshot(payload);
     return targetPath;
   }
 
-  public loadTodayPriceArchive(dateStr: string): {
+  private readLegacyTodayPriceArchive(dateStr: string): {
     businessDate: string;
     fetchedAt: string;
     source: string;
@@ -253,45 +356,22 @@ export class MarketStore {
     }
   }
 
-  public reloadAll(): number {
-    this.byDate.clear();
-    this.bySymbol.clear();
-    this.sortedDates = [];
-
-    if (!fs.existsSync(this.dataDir)) return 0;
-    const files = fs.readdirSync(this.dataDir).filter((f) => f.endsWith('.csv')).sort();
-    let totalRows = 0;
-
-    for (const file of files) {
-      const stem = file.slice(0, -4);
-      if (!isValidDateStr(stem)) continue;
-      const fullPath = this.safeFilePath(stem);
-      const raw = fs.readFileSync(fullPath, 'utf-8');
-      const rows = this.parseCsvContent(raw, stem);
-      if (rows.length > 0) {
-        this.byDate.set(stem, rows);
-        totalRows += rows.length;
-      }
-    }
-
-    this.rebuildIndexes();
-    return totalRows;
+  public loadTodayPriceArchive(dateStr: string): {
+    businessDate: string;
+    fetchedAt: string;
+    source: string;
+    marketStatus: string;
+    rowCount: number;
+    rows: PriceRow[];
+  } | null {
+    const dbSnap = this.repo.loadTodayPriceSnapshot(dateStr);
+    if (dbSnap) return dbSnap;
+    return this.readLegacyTodayPriceArchive(dateStr);
   }
 
-  private rebuildIndexes(): void {
-    this.sortedDates = Array.from(this.byDate.keys()).sort();
-    this.bySymbol.clear();
-    for (const d of this.sortedDates) {
-      const rows = this.byDate.get(d) || [];
-      for (const r of rows) {
-        let list = this.bySymbol.get(r.symbol);
-        if (!list) {
-          list = [];
-          this.bySymbol.set(r.symbol, list);
-        }
-        list.push(r);
-      }
-    }
+  public reloadAll(): number {
+    this.invalidateCaches();
+    return this.importCsvDirectory(true);
   }
 
   public parseCsvContent(raw: string, dateStr: string): PriceRow[] {
@@ -411,9 +491,10 @@ export class MarketStore {
     if (!isValidDateStr(dateStr)) {
       throw new Error(`Invalid trading date: ${dateStr}`);
     }
+    const normalized = rows.map((r) => ({ ...r, date: dateStr }));
     const filePath = this.safeFilePath(dateStr);
     const lines = [CSV_HEADERS.join(',')];
-    for (const r of rows) {
+    for (const r of normalized) {
       lines.push(
         [
           r.symbol,
@@ -445,14 +526,15 @@ export class MarketStore {
           .join(',')
       );
     }
-    fs.writeFileSync(filePath, lines.join('\n') + '\n', 'utf-8');
-    this.byDate.set(dateStr, rows.map((r) => ({ ...r, date: dateStr })));
-    this.rebuildIndexes();
-    return rows.length;
+    writeTextFileAtomic(this.dataDir, filePath, lines.join('\n') + '\n');
+    const count = this.repo.upsertDayPrices(dateStr, normalized);
+    this.invalidateCaches();
+    return count;
   }
 
   public hasDate(dateStr: string): boolean {
-    return this.byDate.has(dateStr);
+    if (!isValidDateStr(dateStr)) return false;
+    return this.getDates().includes(dateStr);
   }
 
   public deleteDate(dateStr: string): boolean {
@@ -460,46 +542,57 @@ export class MarketStore {
     if (fs.existsSync(filePath)) {
       fs.unlinkSync(filePath);
     }
-    const existed = this.byDate.delete(dateStr);
-    this.rebuildIndexes();
+    const existed = this.repo.deleteDate(dateStr);
+    this.invalidateCaches();
     return existed;
   }
 
   public getDates(): string[] {
-    return [...this.sortedDates];
+    this.ensureFreshCaches();
+    if (!this.cachedDates) {
+      this.cachedDates = this.repo.getAvailableDates();
+    }
+    return [...this.cachedDates];
   }
 
   public getDailyAggregates(): DailyAggregate[] {
-    return this.sortedDates.map((d) => {
-      const rows = this.byDate.get(d) || [];
-      let turnover = 0;
-      let volume = 0;
-      let advancers = 0;
-      let decliners = 0;
-      let unchanged = 0;
-      for (const r of rows) {
-        turnover += r.turnover || 0;
-        volume += r.volume || 0;
-        if (r.diff > 0) advancers++;
-        else if (r.diff < 0) decliners++;
-        else unchanged++;
-      }
-      return {
-        date: d,
-        turnover,
-        volume,
-        companies: rows.length,
-        advancers,
-        decliners,
-        unchanged,
-      };
-    });
+    this.ensureFreshCaches();
+    if (!this.cachedAggregates) {
+      this.cachedAggregates = this.repo.getDailyAggregates();
+    }
+    return this.cachedAggregates;
   }
 
   public getDayPrices(day: string, equityOnly = false): PriceRow[] {
-    const rows = this.byDate.get(day) || [];
-    if (!equityOnly) return rows;
-    return rows.filter((r) => !DIGIT_RE.test(r.symbol) && (r.close || 0) >= 50);
+    if (!isValidDateStr(day)) return [];
+    this.ensureFreshCaches();
+    const cacheKey = `${day}|${equityOnly ? '1' : '0'}`;
+    const hit = this.dayCache.get(cacheKey);
+    if (hit) return hit;
+
+    const rows = this.repo.getDayPrices(day, equityOnly);
+    if (this.dayCache.size >= 40) {
+      const firstKey = this.dayCache.keys().next().value;
+      if (firstKey) this.dayCache.delete(firstKey);
+    }
+    this.dayCache.set(cacheKey, rows);
+    return rows;
+  }
+
+  public queryDailyPricesPaginated(params: {
+    tradingDate: string;
+    equityOnly?: boolean;
+    search?: string;
+    sortBy?: string;
+    sortDir?: 'asc' | 'desc';
+    limit?: number;
+    offset?: number;
+  }) {
+    return this.repo.queryDailyPricesPaginated(params);
+  }
+
+  public getDayIndicators(tradingDate: string): Map<string, DailySymbolIndicatorRow> {
+    return this.repo.getDayIndicators(tradingDate);
   }
 
   public getSymbols(day: string, equityOnly = false): SymbolInfo[] {
@@ -511,18 +604,27 @@ export class MarketStore {
   }
 
   public getSymbolHistory(symbol: string, end?: string, days?: number): PriceRow[] {
-    const rows = this.bySymbol.get(symbol.toUpperCase()) || [];
-    const filtered = end && isValidDateStr(end) ? rows.filter((r) => r.date <= end) : rows;
-    if (days && days > 0) {
-      return filtered.slice(-days);
+    const sym = symbol.trim().toUpperCase();
+    if (!sym) return [];
+    this.ensureFreshCaches();
+    const validEnd = end && isValidDateStr(end) ? end : '';
+    const cacheKey = `${sym}|${validEnd}|${days ?? ''}`;
+    const hit = this.symbolCache.get(cacheKey);
+    if (hit) return hit;
+
+    const rows = this.repo.getSymbolHistory(sym, validEnd || undefined, days);
+    if (this.symbolCache.size >= 400) {
+      const firstKey = this.symbolCache.keys().next().value;
+      if (firstKey) this.symbolCache.delete(firstKey);
     }
-    return filtered;
+    this.symbolCache.set(cacheKey, rows);
+    return rows;
   }
 
   public rangeSummary(start: string, end: string, equityOnly = false): RangeSummaryRow[] {
     if (!isValidDateStr(start) || !isValidDateStr(end)) return [];
-    const datesInRange = this.sortedDates.filter((d) => d >= start && d <= end);
-    if (datesInRange.length === 0) return [];
+    const rangeRows = this.repo.getPricesByDateRange(start, end, false);
+    if (rangeRows.length === 0) return [];
 
     interface Acc {
       symbol: string;
@@ -538,34 +640,31 @@ export class MarketStore {
     }
 
     const map = new Map<string, Acc>();
-    for (const d of datesInRange) {
-      const rows = this.byDate.get(d) || [];
-      for (const r of rows) {
-        let acc = map.get(r.symbol);
-        if (!acc) {
-          acc = {
-            symbol: r.symbol,
-            name: r.name,
-            turnover: 0,
-            volume: 0,
-            trans: 0,
-            days_traded: 0,
-            up_days: 0,
-            down_days: 0,
-            firstRow: r,
-            lastRow: r,
-          };
-          map.set(r.symbol, acc);
-        }
-        if (r.name && r.name > acc.name) acc.name = r.name;
-        acc.turnover += r.turnover || 0;
-        acc.volume += r.volume || 0;
-        acc.trans += r.trans || 0;
-        acc.days_traded += 1;
-        if (r.diff > 0) acc.up_days += 1;
-        else if (r.diff < 0) acc.down_days += 1;
-        acc.lastRow = r;
+    for (const r of rangeRows) {
+      let acc = map.get(r.symbol);
+      if (!acc) {
+        acc = {
+          symbol: r.symbol,
+          name: r.name,
+          turnover: 0,
+          volume: 0,
+          trans: 0,
+          days_traded: 0,
+          up_days: 0,
+          down_days: 0,
+          firstRow: r,
+          lastRow: r,
+        };
+        map.set(r.symbol, acc);
       }
+      if (r.name && r.name > acc.name) acc.name = r.name;
+      acc.turnover += r.turnover || 0;
+      acc.volume += r.volume || 0;
+      acc.trans += r.trans || 0;
+      acc.days_traded += 1;
+      if (r.diff > 0) acc.up_days += 1;
+      else if (r.diff < 0) acc.down_days += 1;
+      acc.lastRow = r;
     }
 
     const result: RangeSummaryRow[] = [];
@@ -635,11 +734,12 @@ export class MarketStore {
   ): TopTurnoverAnalyticsResponse {
     const cleanN = Math.max(2, Math.min(250, Math.round(nDays)));
     const currentAll = this.rangeSummary(start, end, equityOnly);
-    const datesInRange = this.sortedDates.filter((d) => d >= start && d <= end);
+    const allDates = this.getDates();
+    const datesInRange = allDates.filter((d) => d >= start && d <= end);
     const spanLen = Math.max(1, datesInRange.length);
 
     // Find immediately preceding equivalent-length window
-    const startIdx = this.sortedDates.findIndex((d) => d >= start);
+    const startIdx = allDates.findIndex((d) => d >= start);
     let prevStart: string | null = null;
     let prevEnd: string | null = null;
     const prevMap = new Map<string, RangeSummaryRow>();
@@ -648,17 +748,22 @@ export class MarketStore {
     if (startIdx > 0) {
       const prevEndIdx = startIdx - 1;
       const prevStartIdx = Math.max(0, prevEndIdx - spanLen + 1);
-      prevStart = this.sortedDates[prevStartIdx];
-      prevEnd = this.sortedDates[prevEndIdx];
+      prevStart = allDates[prevStartIdx];
+      prevEnd = allDates[prevEndIdx];
       const prevRows = this.rangeSummary(prevStart, prevEnd, equityOnly);
       prevMarketTotalTurnover = prevRows.reduce((s, r) => s + r.turnover, 0);
       for (const pr of prevRows) prevMap.set(pr.symbol, pr);
     }
 
     const marketTotalTurnover = currentAll.reduce((s, r) => s + r.turnover, 0);
+    const histMap = this.repo.getMultiSymbolHistory(
+      currentAll.map((r) => r.symbol),
+      end,
+      Math.max(cleanN, 20)
+    );
 
     const enhancedAll: TopTurnoverEnhancedRow[] = currentAll.map((r) => {
-      const fullHist = (this.bySymbol.get(r.symbol) || []).filter((h) => h.date <= end);
+      const fullHist = histMap.get(r.symbol) || [];
       const rollSlice = fullHist.slice(-cleanN);
       const sparkSlice = fullHist.slice(-Math.min(Math.max(cleanN, 12), 20));
       const lastRow = fullHist[fullHist.length - 1];
@@ -954,18 +1059,12 @@ export class MarketStore {
     days: number,
     equityOnly: boolean
   ): { map: Map<string, PriceRow[]>; lastDate: string | null } {
-    let ds = this.sortedDates;
-    if (end && isValidDateStr(end)) {
-      ds = ds.filter((d) => d <= end);
-    }
-    ds = ds.slice(-days);
-    if (ds.length === 0) return { map: new Map(), lastDate: null };
-    const firstDate = ds[0];
-    const lastDate = ds[ds.length - 1];
+    const { dates, bySymbol } = this.repo.getRecentWindowPrices(end, days, false);
+    if (dates.length === 0) return { map: new Map(), lastDate: null };
+    const lastDate = dates[dates.length - 1];
 
     const out = new Map<string, PriceRow[]>();
-    for (const [sym, fullRows] of this.bySymbol.entries()) {
-      const g = fullRows.filter((r) => r.date >= firstDate && r.date <= lastDate);
+    for (const [sym, g] of bySymbol.entries()) {
       if (g.length === 0 || g[g.length - 1].date !== lastDate) continue;
       if (equityOnly) {
         if (DIGIT_RE.test(sym) || mean(g.map((x) => x.close)) < 50) continue;
@@ -1542,7 +1641,13 @@ export class MarketStore {
     const endDate = opts?.end && isValidDateStr(opts.end) ? opts.end : day;
     const nDays = Math.max(2, Math.min(250, Math.round(opts?.nDays ?? 20)));
 
-    const datesInWindow = this.sortedDates.filter((d) => d >= startDate && d <= endDate);
+    this.ensureFreshCaches();
+    const cacheKey = `${day}|${equityOnly ? '1' : '0'}|${startDate}|${endDate}|${nDays}`;
+    const cached = this.pulseCache.get(cacheKey);
+    if (cached) return cached;
+
+    const allDates = this.getDates();
+    const datesInWindow = allDates.filter((d) => d >= startDate && d <= endDate);
     const activeDates = datesInWindow.length > 0 ? datesInWindow : [day];
     const windowDays = activeDates.length;
     const anchorEnd = activeDates[activeDates.length - 1];
@@ -1563,30 +1668,33 @@ export class MarketStore {
         vwapWeightedSum: number;
       }
       const accMap = new Map<string, WindowAcc>();
-      for (const d of activeDates) {
-        for (const r of this.getDayPrices(d, equityOnly)) {
-          let acc = accMap.get(r.symbol);
-          if (!acc) {
-            acc = {
-              first: r,
-              last: r,
-              high: r.high,
-              low: r.low,
-              volume: 0,
-              turnover: 0,
-              trans: 0,
-              vwapWeightedSum: 0,
-            };
-            accMap.set(r.symbol, acc);
-          }
-          acc.last = r;
-          if (r.high > acc.high) acc.high = r.high;
-          if (r.low > 0 && (acc.low <= 0 || r.low < acc.low)) acc.low = r.low;
-          acc.volume += r.volume || 0;
-          acc.turnover += r.turnover || 0;
-          acc.trans += r.trans || 0;
-          if (r.vwap && r.volume) acc.vwapWeightedSum += r.vwap * r.volume;
+      const windowPriceRows = this.repo.getPricesByDateRange(
+        activeDates[0],
+        activeDates[activeDates.length - 1],
+        equityOnly
+      );
+      for (const r of windowPriceRows) {
+        let acc = accMap.get(r.symbol);
+        if (!acc) {
+          acc = {
+            first: r,
+            last: r,
+            high: r.high,
+            low: r.low,
+            volume: 0,
+            turnover: 0,
+            trans: 0,
+            vwapWeightedSum: 0,
+          };
+          accMap.set(r.symbol, acc);
         }
+        acc.last = r;
+        if (r.high > acc.high) acc.high = r.high;
+        if (r.low > 0 && (acc.low <= 0 || r.low < acc.low)) acc.low = r.low;
+        acc.volume += r.volume || 0;
+        acc.turnover += r.turnover || 0;
+        acc.trans += r.trans || 0;
+        if (r.vwap && r.volume) acc.vwapWeightedSum += r.vwap * r.volume;
       }
 
       baseRows = Array.from(accMap.values()).map((acc) => {
@@ -1615,18 +1723,26 @@ export class MarketStore {
       });
     }
 
-    // Rolling N-day baseline dates ending at anchorEnd
-    const endIdx = this.sortedDates.indexOf(anchorEnd);
+    // Rolling N-day baseline dates ending at anchorEnd in one SQLite range scan
+    const endIdx = allDates.indexOf(anchorEnd);
     const nWindowDates =
-      endIdx >= 0 ? this.sortedDates.slice(Math.max(0, endIdx - nDays + 1), endIdx + 1) : [anchorEnd];
+      endIdx >= 0 ? allDates.slice(Math.max(0, endIdx - nDays + 1), endIdx + 1) : [anchorEnd];
 
     const symAvgTurnN = new Map<string, number>();
     const symAvgVolN = new Map<string, number>();
     const sectorTurnN = new Map<string, number>();
     let totalMarketTurnN = 0;
 
-    for (const d of nWindowDates) {
-      for (const r of this.getDayPrices(d, equityOnly)) {
+    if (nWindowDates.length > 0) {
+      const baselineRows =
+        nWindowDates.length === 1
+          ? this.getDayPrices(nWindowDates[0], equityOnly)
+          : this.repo.getPricesByDateRange(
+              nWindowDates[0],
+              nWindowDates[nWindowDates.length - 1],
+              equityOnly
+            );
+      for (const r of baselineRows) {
         symAvgTurnN.set(r.symbol, (symAvgTurnN.get(r.symbol) || 0) + (r.turnover || 0));
         symAvgVolN.set(r.symbol, (symAvgVolN.get(r.symbol) || 0) + (r.volume || 0));
         const sec = getNepseSector(r.symbol, r.name);
@@ -1884,7 +2000,13 @@ export class MarketStore {
       },
     };
 
-    return { summary, sectors, rows: enriched };
+    const outPulse: MarketPulseResponse = { summary, sectors, rows: enriched };
+    if (this.pulseCache.size >= 24) {
+      const firstKey = this.pulseCache.keys().next().value;
+      if (firstKey) this.pulseCache.delete(firstKey);
+    }
+    this.pulseCache.set(cacheKey, outPulse);
+    return outPulse;
   }
 
   public getOpportunityRadar(
@@ -1893,7 +2015,8 @@ export class MarketStore {
     equityOnly = true
   ): OpportunityRadarResponse {
     const cleanN = Math.max(5, Math.min(250, Math.round(nDays)));
-    const targetDay = day && isValidDateStr(day) ? day : this.sortedDates[this.sortedDates.length - 1];
+    const allDates = this.getDates();
+    const targetDay = day && isValidDateStr(day) ? day : allDates[allDates.length - 1];
     if (!targetDay) {
       return {
         date: '',
@@ -1908,10 +2031,11 @@ export class MarketStore {
     }
 
     const pulse = this.getMarketPulse(targetDay, equityOnly, { nDays: cleanN });
+    const recentWin = this.repo.getRecentWindowPrices(targetDay, Math.max(cleanN, 22), false);
     const points: RadarPoint[] = [];
 
     for (const row of pulse.rows) {
-      const fullHist = (this.bySymbol.get(row.symbol) || []).filter((h) => h.date <= targetDay);
+      const fullHist = recentWin.bySymbol.get(row.symbol) || [];
       if (fullHist.length < Math.min(5, cleanN)) continue;
 
       const windowRows = fullHist.slice(-cleanN);
@@ -2017,7 +2141,7 @@ export class MarketStore {
     const marketRet5List: number[] = [];
 
     for (const row of pulse.rows) {
-      const fullHist = (this.bySymbol.get(row.symbol) || []).filter((h) => h.date <= targetDay);
+      const fullHist = recentWin.bySymbol.get(row.symbol) || [];
       if (fullHist.length < 5) continue;
 
       const last = fullHist[fullHist.length - 1];
@@ -2172,7 +2296,8 @@ export class MarketStore {
     end?: string
   ): StockComparisonResponse {
     const cleanN = Math.max(2, Math.min(250, Math.round(nDays)));
-    const anchorEnd = end && isValidDateStr(end) ? end : this.sortedDates[this.sortedDates.length - 1];
+    const allDates = this.getDates();
+    const anchorEnd = end && isValidDateStr(end) ? end : allDates[allDates.length - 1];
     const cleanSyms = Array.from(
       new Set(
         symbols
@@ -2181,16 +2306,16 @@ export class MarketStore {
       )
     ).slice(0, 5);
 
-    const endIdx = anchorEnd ? this.sortedDates.indexOf(anchorEnd) : this.sortedDates.length - 1;
+    const endIdx = anchorEnd ? allDates.indexOf(anchorEnd) : allDates.length - 1;
     const alignedDates =
-      endIdx >= 0 ? this.sortedDates.slice(Math.max(0, endIdx - cleanN + 1), endIdx + 1) : [];
+      endIdx >= 0 ? allDates.slice(Math.max(0, endIdx - cleanN + 1), endIdx + 1) : [];
 
+    const histMap = this.repo.getMultiSymbolHistory(cleanSyms, anchorEnd, cleanN);
     const stocks: CompareStockSummary[] = [];
 
     for (const sym of cleanSyms) {
-      const fullHist = (this.bySymbol.get(sym) || []).filter((h) => !anchorEnd || h.date <= anchorEnd);
-      if (fullHist.length === 0) continue;
-      const slice = fullHist.slice(-cleanN);
+      const slice = histMap.get(sym) || [];
+      if (slice.length === 0) continue;
       const last = slice[slice.length - 1];
       const first = slice[0];
       const basePrice = first.prev_close > 0 ? first.prev_close : first.close;
@@ -2239,13 +2364,25 @@ export class MarketStore {
     equityOnly = true
   ): HomepagePulseResponse | null {
     const cleanN = Math.max(5, Math.min(250, Math.round(nDays)));
+    this.ensureFreshCaches();
+    const allDates = this.getDates();
     const targetDay =
-      day && isValidDateStr(day) ? day : this.sortedDates[this.sortedDates.length - 1];
+      day && isValidDateStr(day) ? day : allDates[allDates.length - 1];
     if (!targetDay) return null;
 
-    const endIdx = this.sortedDates.indexOf(targetDay);
-    const prevDate = endIdx > 0 ? this.sortedDates[endIdx - 1] : null;
+    const homeCacheKey = `${targetDay}|${cleanN}|${equityOnly ? '1' : '0'}`;
+    const homeHit = this.homepageCache.get(homeCacheKey);
+    if (homeHit) return homeHit;
+
+    const endIdx = allDates.indexOf(targetDay);
+    const prevDate = endIdx > 0 ? allDates[endIdx - 1] : null;
     const pulse = this.getMarketPulse(targetDay, equityOnly, { nDays: cleanN });
+
+    const recentWindow = this.repo.getRecentWindowPrices(
+      targetDay,
+      Math.max(cleanN + 1, 22),
+      equityOnly
+    );
 
     const prevMap = new Map<string, PriceRow>();
     let prevTurnover: number | null = null;
@@ -2255,7 +2392,7 @@ export class MarketStore {
     const prevSectorVol = new Map<string, number>();
 
     if (prevDate) {
-      const prevRows = this.getDayPrices(prevDate, equityOnly);
+      const prevRows = recentWindow.byDate.get(prevDate) ?? this.getDayPrices(prevDate, equityOnly);
       prevTurnover = 0;
       prevVolume = 0;
       prevTrades = 0;
@@ -2276,10 +2413,10 @@ export class MarketStore {
     // Equity-consistent rolling window history strip (last 14 sessions up to targetDay)
     const histStartIdx = endIdx >= 0 ? Math.max(0, endIdx - Math.max(cleanN, 14) + 1) : 0;
     const rollingDates =
-      endIdx >= 0 ? this.sortedDates.slice(histStartIdx, endIdx + 1) : [targetDay];
+      endIdx >= 0 ? allDates.slice(histStartIdx, endIdx + 1) : [targetDay];
 
     const dailyEqTotals = rollingDates.map((d) => {
-      const rows = this.getDayPrices(d, equityOnly);
+      const rows = recentWindow.byDate.get(d) ?? this.getDayPrices(d, equityOnly);
       let turnover = 0;
       let volume = 0;
       let advancers = 0;
@@ -2336,7 +2473,7 @@ export class MarketStore {
     const getActiveStats = (r: MarketPulseRow) => {
       const hit = activeStatsCache.get(r.symbol);
       if (hit) return hit;
-      const hist = (this.bySymbol.get(r.symbol) || []).filter((h) => h.date <= targetDay);
+      const hist = recentWindow.bySymbol.get(r.symbol) || [];
       const priorWindow = hist.slice(-(cleanN + 1), -1);
       const prior20 = hist.slice(-21, -1);
       const prior20High = prior20.length > 0 ? Math.max(...prior20.map((h) => h.high)) : null;
@@ -2563,7 +2700,7 @@ export class MarketStore {
       if (r.turnover < minUnusualTurn * 0.6) continue;
       const stats = getActiveStats(r);
       if (stats.activeDays < 4) continue;
-      const fullHist = (this.bySymbol.get(r.symbol) || []).filter((h) => h.date <= targetDay);
+      const fullHist = recentWindow.bySymbol.get(r.symbol) || [];
       const windowSlice = fullHist.slice(-cleanN);
       const priorWindow = windowSlice.slice(0, -1);
       const avgTx = r.avg_trade_size;
@@ -2811,7 +2948,7 @@ export class MarketStore {
       });
     }
 
-    return {
+    const homeOut: HomepagePulseResponse = {
       summary: {
         date: targetDay,
         prevDate,
@@ -2867,5 +3004,11 @@ export class MarketStore {
       stockHeatmap,
       wowInsights: wowInsights.slice(0, 4),
     };
+    if (this.homepageCache.size >= 12) {
+      const firstKey = this.homepageCache.keys().next().value;
+      if (firstKey) this.homepageCache.delete(firstKey);
+    }
+    this.homepageCache.set(homeCacheKey, homeOut);
+    return homeOut;
   }
 }

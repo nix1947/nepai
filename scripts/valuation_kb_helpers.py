@@ -21,6 +21,12 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from sqlite_backup_sync import (  # noqa: E402
+    read_state_prefer_newer_file,
+    resolve_db_path,
+    upsert_state_json,
+)
+
 try:
     from zoneinfo import ZoneInfo
 
@@ -296,7 +302,8 @@ def default_execution_status() -> Dict[str, Any]:
 
 def load_execution_status(paths: Dict[str, Path]) -> Dict[str, Any]:
     status_path = paths["staging"] / "execution_status.json"
-    data = read_json_safe(status_path)
+    db_path = resolve_db_path(paths["data"])
+    data = read_state_prefer_newer_file(db_path, "execution_status", status_path)
     base = default_execution_status()
     if isinstance(data, dict):
         for key in (
@@ -332,6 +339,7 @@ def save_execution_status(
     queue: Optional[List[Dict[str, Any]]] = None,
     failed_jobs: Optional[List[Dict[str, Any]]] = None,
 ) -> None:
+    db_path = resolve_db_path(paths["data"])
     if queue is not None:
         status["queueSummary"] = compute_queue_summary(queue)
         status["recentQueueItems"] = queue[:40]
@@ -340,6 +348,11 @@ def save_execution_status(
     status["alerts"] = (status.get("alerts") or [])[:50]
     status["history"] = (status.get("history") or [])[:40]
     write_json_atomic(paths["staging"] / "execution_status.json", status)
+    upsert_state_json(db_path, "execution_status", status)
+    if queue is not None:
+        upsert_state_json(db_path, "discovery_registry", queue)
+    if failed_jobs is not None:
+        upsert_state_json(db_path, "failed_jobs", failed_jobs)
 
 
 def call_gemini_json(

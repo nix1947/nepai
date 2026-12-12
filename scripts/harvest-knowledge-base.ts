@@ -9,6 +9,7 @@ import {
   RegulatoryKnowledgeBase,
 } from '../server/fundamental/regulatoryKnowledgeBase.ts';
 import { CompanyIntelService } from '../server/fundamental/companyIntelService.ts';
+import { closeAllAppDbs } from '../server/db/bootstrap.ts';
 import type { RegulatoryAgency } from '../src/types/fundamental.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -90,6 +91,7 @@ function parseArgs(argv: string[]): CliArgs {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  try {
   const store = new MarketStore(DATA_DIR);
   const vault = new FundamentalVault(DATA_DIR);
   vault.initIfNeeded();
@@ -220,6 +222,9 @@ async function main() {
   console.log(
     `[kb-crawl] Done. totalNotices=${finalSummary.totalNotices} | totalCompaniesIndexed=${finalSummary.totalCompaniesIndexed}`
   );
+  } finally {
+    closeAllAppDbs();
+  }
 }
 
 main().catch((err) => {

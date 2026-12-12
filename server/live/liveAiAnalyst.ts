@@ -195,7 +195,7 @@ Strict Evidence, Execution & Epistemic Rules:
   const prompt = `CURRENT NEPSE SURVEILLANCE & TRADE SETUP DATA:\n${contextText}\n\nTRADER QUESTION:\n${cleanQ}`;
 
   let lastErr: unknown = null;
-  for (const model of [PRIMARY_MODEL, FALLBACK_MODEL, TERTIARY_MODEL]) {
+  for (const model of [PRIMARY_MODEL, FALLBACK_MODEL]) {
     try {
       const response = await ai.models.generateContent({
         model,
@@ -275,7 +275,7 @@ Strict Rules:
   const prompt = `Generate a concise, high-signal institutional NEPSE Daily Market Report from this snapshot:\n\n${contextText}`;
 
   let lastErr: unknown = null;
-  for (const model of [PRIMARY_MODEL, FALLBACK_MODEL, TERTIARY_MODEL]) {
+  for (const model of [PRIMARY_MODEL, FALLBACK_MODEL]) {
     try {
       const response = await ai.models.generateContent({
         model,

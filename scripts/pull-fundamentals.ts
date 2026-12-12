@@ -7,6 +7,7 @@ import {
   getUpcomingNepalFiscalQuarter,
 } from '../server/fundamental/nepalCalendar.ts';
 import { MarketStore } from '../server/marketStore.ts';
+import { closeAllAppDbs } from '../server/db/bootstrap.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -39,6 +40,7 @@ async function main() {
     ? Math.max(1, Math.min(4, Math.round(concurrencyArg)))
     : 3;
 
+  try {
   const store = new MarketStore(DATA_DIR);
   const vault = new FundamentalVault(DATA_DIR);
   const monitor = new FundamentalMonitorService(store, vault, { enableCron: false });
@@ -161,6 +163,9 @@ async function main() {
     `[Fundamental Pull] Finished: ${ok} populated, ${skippedExisting + skippedInRun} skipped (already existed), ${fail} unavailable/failed.`
   );
   console.log(`[Fundamental Pull] Consolidated multi-quarter CSV updated: ${csvOut}`);
+  } finally {
+    closeAllAppDbs();
+  }
 }
 
 main().catch((err) => {

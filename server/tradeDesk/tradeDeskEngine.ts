@@ -85,6 +85,16 @@ interface SymbolNDayStats {
   atrPct: number | null;
   nearestSupport: number | null;
   nearestResistance: number | null;
+  macroLow: number | null;
+  macroHigh: number | null;
+  baseFloorPrice: number | null;
+  baseCeilingPrice: number | null;
+  baseBoxRangePct: number | null;
+  baseMedianVol: number | null;
+  recentPriorClusterDays: number;
+  recentPriorMaxVol: number;
+  ema20SlopePct: number | null;
+  baseTouchCount: number;
 }
 
 interface Phase5IntelSummary {
@@ -105,6 +115,9 @@ interface FloorSheetDayMetric {
   nas: number;
   drs: number;
   bsi: number;
+  accumBuyVal: number;
+  accumBuyQty: number;
+  topBuyers: TopBuyerBrokerRef[];
 }
 
 function calcAtr14FromBars(bars: AnalyzerBar[]): number | null {
@@ -126,14 +139,71 @@ function calcAtr14FromBars(bars: AnalyzerBar[]): number | null {
   return round2(tail.reduce((a, b) => a + b, 0) / tail.length);
 }
 
+const histStatsMemoByStore = new WeakMap<
+  MarketStore,
+  Map<string, Map<string, SymbolNDayStats>>
+>();
+
+const fsDeskPrepMemoByStore = new WeakMap<
+  FloorSheetStore,
+  Map<
+    string,
+    {
+      floorMap: Map<
+        string,
+        {
+          nas: number;
+          drs: number;
+          bsi: number;
+          netTop5FlowCr: number;
+          tradingDate: string;
+          fsVwap: number | null;
+          topBuyers: TopBuyerBrokerRef[];
+        }
+      >;
+      phase2Map: Map<string, Phase2StockAnalysisRow>;
+      fsHistoryBySymDate: Map<string, Map<string, FloorSheetDayMetric>>;
+      fsOrderedBySym: Map<string, FloorSheetDayMetric[]>;
+      floorSheetDatesUsed: string[];
+    }
+  >
+>();
+
+const phase5MemoByArchive = new WeakMap<
+  Phase5ArchiveStore,
+  { expiresAt: number; cache: Map<string, Phase5IntelSummary> }
+>();
+
+const classicalPaMemoByStore = new WeakMap<
+  MarketStore,
+  Map<
+    string,
+    {
+      classicalVolumeBreakout: ClassicalVolumeBreakoutRead;
+      priceAction: PriceActionSetupRead;
+      consolidationDaysUsed: number;
+    }
+  >
+>();
+
 function computeHistoricalNDayStats(
   store: MarketStore,
   tradingDate: string,
   lookbackDays: number
 ): Map<string, SymbolNDayStats> {
   const allDates = store.getDates();
+  const lastAllDate = allDates.length > 0 ? allDates[allDates.length - 1] : '';
+  const memoKey = `${tradingDate}|${lookbackDays}|${allDates.length}|${lastAllDate}`;
+  let storeMap = histStatsMemoByStore.get(store);
+  if (!storeMap) {
+    storeMap = new Map();
+    histStatsMemoByStore.set(store, storeMap);
+  }
+  const hit = storeMap.get(memoKey);
+  if (hit) return hit;
+
   const priorDates = allDates.filter((d) => d < tradingDate);
-  const fetchDates = priorDates.slice(-Math.max(65, lookbackDays + 10));
+  const fetchDates = priorDates.slice(-Math.max(180, lookbackDays + 20));
   const barsBySym = new Map<string, AnalyzerBar[]>();
 
   for (const d of fetchDates) {
@@ -234,6 +304,65 @@ function computeHistoricalNDayStats(
       prevNDayHigh,
     ].filter((v): v is number => v !== null && v >= lastClose * 0.99);
 
+    const w52Lows = allBars.map((b) => b.w52_low).filter((v): v is number => typeof v === 'number' && v > 0);
+    const w52Highs = allBars.map((b) => b.w52_high).filter((v): v is number => typeof v === 'number' && v > 0);
+    const macroLow = round2(
+      Math.min(...allBars.map((b) => b.low), ...(w52Lows.length > 0 ? [Math.min(...w52Lows)] : []))
+    );
+    const macroHigh = round2(
+      Math.max(...allBars.map((b) => b.high), ...(w52Highs.length > 0 ? [Math.max(...w52Highs)] : []))
+    );
+
+    const preBreakoutBars = allBars.length >= 14 ? allBars.slice(0, -3) : allBars;
+    let quietBaseSlice = preBreakoutBars.slice(-Math.min(20, preBreakoutBars.length));
+    for (const candidateLen of [75, 55, 40, 30, 20]) {
+      if (preBreakoutBars.length < candidateLen && candidateLen !== 20) continue;
+      const cand = preBreakoutBars.slice(-Math.min(candidateLen, preBreakoutBars.length));
+      if (cand.length < 5) continue;
+      const cLo = Math.min(...cand.map((b) => b.low));
+      const cHi = Math.max(...cand.map((b) => b.high));
+      const cRng = cLo > 0 ? ((cHi - cLo) / cLo) * 100 : 999;
+      if (cRng <= 24) {
+        quietBaseSlice = cand;
+        break;
+      }
+    }
+    const baseFloorPrice =
+      quietBaseSlice.length >= 5 ? round2(Math.min(...quietBaseSlice.map((b) => b.low))) : null;
+    const baseCeilingPrice =
+      quietBaseSlice.length >= 5 ? round2(Math.max(...quietBaseSlice.map((b) => b.high))) : null;
+    const baseBoxRangePct =
+      baseFloorPrice && baseCeilingPrice && baseFloorPrice > 0
+        ? round2(((baseCeilingPrice - baseFloorPrice) / baseFloorPrice) * 100)
+        : null;
+    const baseVolsSorted = quietBaseSlice
+      .map((b) => b.volume)
+      .filter((v) => v > 0)
+      .sort((a, b) => a - b);
+    const baseMedianVol =
+      baseVolsSorted.length > 0 ? baseVolsSorted[Math.floor(baseVolsSorted.length / 2)] : null;
+    const baseTouchCount =
+      baseFloorPrice && baseFloorPrice > 0
+        ? quietBaseSlice.filter((b) => b.low <= baseFloorPrice * 1.045).length
+        : 0;
+    const recentPrior4 = allBars.slice(-4);
+    const recentPriorMaxVol =
+      recentPrior4.length > 0 ? Math.max(...recentPrior4.map((b) => b.volume)) : 0;
+    const recentPriorClusterDays =
+      baseMedianVol && baseMedianVol > 0
+        ? recentPrior4.filter(
+            (b) => b.volume >= baseMedianVol * 1.45 && b.close >= b.open * 0.992
+          ).length
+        : 0;
+
+    const ema20Series = bundle.ema20;
+    const ema20Now = ema20Series.length > 0 ? ema20Series[ema20Series.length - 1].value : null;
+    const ema20Prev5 = ema20Series.length >= 6 ? ema20Series[ema20Series.length - 6].value : null;
+    const ema20SlopePct =
+      ema20Now !== null && ema20Prev5 !== null && ema20Prev5 > 0
+        ? round2(((ema20Now - ema20Prev5) / ema20Prev5) * 100)
+        : null;
+
     out.set(symbol, {
       samples,
       priorBars: allBars,
@@ -257,9 +386,21 @@ function computeHistoricalNDayStats(
         resistanceCandidates.length > 0
           ? roundToNepseTick(Math.min(...resistanceCandidates))
           : null,
+      macroLow,
+      macroHigh,
+      baseFloorPrice,
+      baseCeilingPrice,
+      baseBoxRangePct,
+      baseMedianVol,
+      recentPriorClusterDays,
+      recentPriorMaxVol,
+      ema20SlopePct,
+      baseTouchCount,
     });
   }
 
+  if (storeMap.size >= 8) storeMap.clear();
+  storeMap.set(memoKey, out);
   return out;
 }
 
@@ -619,13 +760,20 @@ function analyzeClassicalAndPriceAction(params: {
       recentCandles[recentCandles.length - 1] ??
       null;
 
-    // Nearest S/R Zone
+    // Nearest S/R Zone (prefer nearest Support/Flip zone below LTP when identifying support anchor)
     const sortedSr = [...pa.srZones].sort(
       (a, b) => Math.abs(params.ltp - a.mid) - Math.abs(params.ltp - b.mid)
     );
     const topSr = sortedSr[0] ?? null;
+    const supportSr =
+      [...pa.srZones]
+        .filter((z) => z.kind !== 'Resistance' && z.mid <= params.ltp * 1.015)
+        .sort((a, b) => Math.abs(params.ltp - a.mid) - Math.abs(params.ltp - b.mid))[0] ?? null;
+    const effectiveSr = supportSr ?? topSr;
     const srDistPct =
-      topSr && topSr.mid > 0 ? round2(((params.ltp - topSr.mid) / topSr.mid) * 100) : null;
+      effectiveSr && effectiveSr.mid > 0
+        ? round2(((params.ltp - effectiveSr.mid) / effectiveSr.mid) * 100)
+        : null;
 
     // Nearest Demand Zone below or around LTP
     const demandCandidates = sdZones
@@ -717,8 +865,8 @@ function analyzeClassicalAndPriceAction(params: {
       lastBreakDirection: lastBreak?.direction ?? null,
       candlePattern: bullCandle?.pattern ?? null,
       patternBias: bullCandle?.direction ?? null,
-      srZoneKind: topSr?.kind ?? null,
-      srLevel: topSr?.mid ?? null,
+      srZoneKind: effectiveSr?.kind ?? null,
+      srLevel: effectiveSr?.mid ?? null,
       srDistPct,
       demandZone,
       supplyZone,
@@ -752,10 +900,14 @@ function analyzeClassicalAndPriceAction(params: {
     const baseRangePct =
       baseLow > 0 ? round2(((baseHigh - baseLow) / baseLow) * 100) : 99;
 
-    const nearRecentBars = stamped.slice(Math.max(0, n - 6), n - 1);
-    const supportAnchor = priceAction.demandZone?.high ?? priceAction.srLevel ?? baseLow;
+    const nearRecentBars = stamped.slice(Math.max(0, n - 7), n - 1);
+    const supportAnchor =
+      priceAction.demandZone?.high ??
+      (priceAction.srZoneKind !== 'Resistance' ? priceAction.srLevel : null) ??
+      baseLow;
     const testedSupportBase =
-      nearRecentBars.some((b) => b.low <= supportAnchor * 1.035) ||
+      nearRecentBars.some((b) => b.low <= supportAnchor * 1.032 && b.close >= supportAnchor * 0.97) ||
+      lastBar.low <= supportAnchor * 1.028 ||
       priceAction.isDemandZoneBounce ||
       priceAction.isBreakoutRetest;
 
@@ -771,11 +923,17 @@ function analyzeClassicalAndPriceAction(params: {
       params.ltp >= baseHigh * 0.985 &&
       lastBar.close > lastBar.open &&
       params.rvolN >= 1.5;
+    const prevDayBar = n >= 2 ? stamped[n - 2] : null;
+    const lastBarGainPct =
+      prevDayBar && prevDayBar.close > 0
+        ? ((lastBar.close - prevDayBar.close) / prevDayBar.close) * 100
+        : 0;
     const surgingOffSupport =
       testedSupportBase &&
-      params.ltp >= supportAnchor * 1.012 &&
-      lastBar.close > lastBar.open &&
-      params.closePosPct >= 58;
+      params.ltp >= supportAnchor * 1.008 &&
+      params.ltp <= supportAnchor * 1.065 &&
+      (lastBar.close > lastBar.open || lastBarGainPct >= 0.5) &&
+      params.closePosPct >= 56;
 
     const triggered =
       rvolConfirmed &&
@@ -785,7 +943,7 @@ function analyzeClassicalAndPriceAction(params: {
 
     let patternKind: ClassicalVolumeBreakoutRead['patternKind'] = 'None';
     if (triggered) {
-      if (testedSupportBase && !clearedBaseCeiling) {
+      if (surgingOffSupport && !clearedBaseCeiling) {
         patternKind = 'Support Zone Breakout';
       } else if (
         (params.cai !== null && params.cai >= 56) ||
@@ -984,8 +1142,10 @@ export function buildTradeDeskRecommendations(params: {
     }
   }
 
-  // Latest Floor Sheet + Phase 2 12-Metric Institutional Engine + Multi-Session FS VWAP & Net Acc
-  const floorMap = new Map<
+  const marketDatesNow = params.marketStore.getDates();
+  const marketFingerprint = `${marketDatesNow.length}|${marketDatesNow[marketDatesNow.length - 1] ?? ''}`;
+
+  let floorMap = new Map<
     string,
     {
       nas: number;
@@ -998,80 +1158,146 @@ export function buildTradeDeskRecommendations(params: {
     }
   >();
   let phase2Map = new Map<string, Phase2StockAnalysisRow>();
-  // symbol -> date -> FloorSheetDayMetric
-  const fsHistoryBySymDate = new Map<string, Map<string, FloorSheetDayMetric>>();
-  // symbol -> chronological list of FloorSheetDayMetric (most recent up to 20 sessions)
-  const fsOrderedBySym = new Map<string, FloorSheetDayMetric[]>();
+  let fsHistoryBySymDate = new Map<string, Map<string, FloorSheetDayMetric>>();
+  let fsOrderedBySym = new Map<string, FloorSheetDayMetric[]>();
   let floorSheetDatesUsed: string[] = [];
 
-  if (params.floorSheetStore && params.floorSheetStore.getAvailableDates().length > 0) {
-    try {
-      const fsDash = buildFloorSheetDashboard({
-        floorSheetStore: params.floorSheetStore,
-        marketStore: params.marketStore,
-      });
-      if (fsDash.tradingDate) {
-        for (const s of fsDash.allStocks) {
-          floorMap.set(s.symbol.toUpperCase(), {
-            nas: s.metrics.nas,
-            drs: s.metrics.drs,
-            bsi: s.metrics.bsi,
-            netTop5FlowCr: round2(s.netTop5FlowValue / 1e7),
-            tradingDate: fsDash.tradingDate,
-            fsVwap: s.totalQty > 0 ? round2(s.totalValue / s.totalQty) : null,
-            topBuyers: (s.topBuyBrokers || []).slice(0, 3).map((b) => ({
-              brokerId: b.brokerId,
-              sharePct: round2(b.sharePct),
-              avgRate: round2(b.avgRate),
-              netValueCr: round2(b.netValue / 1e7),
-            })),
+  if (params.floorSheetStore) {
+    const availFsDates = params.floorSheetStore.getAvailableDates();
+    if (availFsDates.length > 0) {
+      const fsPrepKey = `${params.floorSheetStore.cacheVersion}|${availFsDates.join(',')}|${marketFingerprint}|${lookbackDays}`;
+      let fsPrepMap = fsDeskPrepMemoByStore.get(params.floorSheetStore);
+      if (!fsPrepMap) {
+        fsPrepMap = new Map();
+        fsDeskPrepMemoByStore.set(params.floorSheetStore, fsPrepMap);
+      }
+      const fsPrepHit = fsPrepMap.get(fsPrepKey);
+      if (fsPrepHit) {
+        floorMap = fsPrepHit.floorMap;
+        phase2Map = fsPrepHit.phase2Map;
+        fsHistoryBySymDate = fsPrepHit.fsHistoryBySymDate;
+        fsOrderedBySym = fsPrepHit.fsOrderedBySym;
+        floorSheetDatesUsed = fsPrepHit.floorSheetDatesUsed;
+      } else {
+        try {
+          const fsDash = buildFloorSheetDashboard({
+            floorSheetStore: params.floorSheetStore,
+            marketStore: params.marketStore,
           });
-        }
-      }
-    } catch {
-      // non-fatal
-    }
-
-    try {
-      const p2 = buildPhase2StockUniverse({
-        floorSheetStore: params.floorSheetStore,
-        marketStore: params.marketStore,
-      });
-      if (p2?.stockBySymbol) {
-        phase2Map = p2.stockBySymbol;
-      }
-      if (p2?.sessions && p2.sessions.length > 0) {
-        const slicedSessions = p2.sessions.slice(-Math.min(lookbackDays, p2.sessions.length));
-        floorSheetDatesUsed = slicedSessions.map((ss) => ss.tradingDate);
-        for (const sess of slicedSessions) {
-          for (const row of sess.stocks) {
-            const sym = row.symbol.toUpperCase();
-            if (row.totalQty <= 0) continue;
-            const metric: FloorSheetDayMetric = {
-              fsVwap: round2(row.totalValue / row.totalQty),
-              totalValue: row.totalValue,
-              totalQty: row.totalQty,
-              netFlowCr: round2(row.netTop5FlowValue / 1e7),
-              nas: row.metrics.nas,
-              drs: row.metrics.drs,
-              bsi: row.metrics.bsi,
-            };
-            const dMap = fsHistoryBySymDate.get(sym) ?? new Map<string, FloorSheetDayMetric>();
-            dMap.set(sess.tradingDate, metric);
-            fsHistoryBySymDate.set(sym, dMap);
-
-            const ord = fsOrderedBySym.get(sym) ?? [];
-            ord.push(metric);
-            fsOrderedBySym.set(sym, ord);
+          if (fsDash.tradingDate) {
+            for (const s of fsDash.allStocks) {
+              floorMap.set(s.symbol.toUpperCase(), {
+                nas: s.metrics.nas,
+                drs: s.metrics.drs,
+                bsi: s.metrics.bsi,
+                netTop5FlowCr: round2(s.netTop5FlowValue / 1e7),
+                tradingDate: fsDash.tradingDate,
+                fsVwap: s.totalQty > 0 ? round2(s.totalValue / s.totalQty) : null,
+                topBuyers: (s.topBuyBrokers || []).slice(0, 3).map((b) => ({
+                  brokerId: b.brokerId,
+                  sharePct: round2(b.sharePct),
+                  avgRate: round2(b.avgRate),
+                  netValueCr: round2(b.netValue / 1e7),
+                })),
+              });
+            }
           }
+        } catch {
+          // non-fatal
         }
+
+        try {
+          const p2 = buildPhase2StockUniverse({
+            floorSheetStore: params.floorSheetStore,
+            marketStore: params.marketStore,
+          });
+          if (p2?.stockBySymbol) {
+            phase2Map = p2.stockBySymbol;
+          }
+          if (p2?.sessions && p2.sessions.length > 0) {
+            const slicedSessions = p2.sessions.slice(-Math.min(lookbackDays, p2.sessions.length));
+            floorSheetDatesUsed = slicedSessions.map((ss) => ss.tradingDate);
+            for (const sess of slicedSessions) {
+              for (const row of sess.stocks) {
+                const sym = row.symbol.toUpperCase();
+                if (row.totalQty <= 0) continue;
+                let dayAccumVal = 0;
+                let dayAccumQty = 0;
+                const dayBuyRefs: TopBuyerBrokerRef[] = [];
+                for (const b of row.topBuyBrokers || []) {
+                  if (b.netValue > 0 && b.avgRate > 0 && b.qty > 0) {
+                    dayAccumVal += b.value;
+                    dayAccumQty += b.qty;
+                  }
+                  if (dayBuyRefs.length < 3) {
+                    dayBuyRefs.push({
+                      brokerId: b.brokerId,
+                      sharePct: round2(b.sharePct),
+                      avgRate: round2(b.avgRate),
+                      netValueCr: round2(b.netValue / 1e7),
+                    });
+                  }
+                }
+                const metric: FloorSheetDayMetric = {
+                  fsVwap: round2(row.totalValue / row.totalQty),
+                  totalValue: row.totalValue,
+                  totalQty: row.totalQty,
+                  netFlowCr: round2(row.netTop5FlowValue / 1e7),
+                  nas: row.metrics.nas,
+                  drs: row.metrics.drs,
+                  bsi: row.metrics.bsi,
+                  accumBuyVal: dayAccumVal,
+                  accumBuyQty: dayAccumQty,
+                  topBuyers: dayBuyRefs,
+                };
+                const dMap = fsHistoryBySymDate.get(sym) ?? new Map<string, FloorSheetDayMetric>();
+                dMap.set(sess.tradingDate, metric);
+                fsHistoryBySymDate.set(sym, dMap);
+
+                const ord = fsOrderedBySym.get(sym) ?? [];
+                ord.push(metric);
+                fsOrderedBySym.set(sym, ord);
+              }
+            }
+          }
+        } catch {
+          // non-fatal
+        }
+
+        if (fsPrepMap.size >= 8) fsPrepMap.clear();
+        fsPrepMap.set(fsPrepKey, {
+          floorMap,
+          phase2Map,
+          fsHistoryBySymDate,
+          fsOrderedBySym,
+          floorSheetDatesUsed,
+        });
       }
-    } catch {
-      // non-fatal
     }
   }
 
-  const phase5Cache = new Map<string, Phase5IntelSummary>();
+  let phase5Cache: Map<string, Phase5IntelSummary>;
+  if (params.phase5Archive) {
+    const now = Date.now();
+    const existingP5 = phase5MemoByArchive.get(params.phase5Archive);
+    if (existingP5 && existingP5.expiresAt > now) {
+      phase5Cache = existingP5.cache;
+    } else {
+      phase5Cache = new Map<string, Phase5IntelSummary>();
+      phase5MemoByArchive.set(params.phase5Archive, {
+        expiresAt: now + 60_000,
+        cache: phase5Cache,
+      });
+    }
+  } else {
+    phase5Cache = new Map<string, Phase5IntelSummary>();
+  }
+
+  let classicalPaMap = classicalPaMemoByStore.get(params.marketStore);
+  if (!classicalPaMap) {
+    classicalPaMap = new Map();
+    classicalPaMemoByStore.set(params.marketStore, classicalPaMap);
+  }
 
   // Step 0: Evaluate Macro NEPSE Market Gate BEFORE any BUY evaluation
   const marketGate = buildMarketGateSummary({
@@ -1374,6 +1600,9 @@ export function buildTradeDeskRecommendations(params: {
     let windowNetAccCr: number | null = null;
     let windowAvgNas: number | null = null;
     let windowAvgDrs: number | null = null;
+    let windowBrokerAccumWap: number | null = null;
+    let windowBrokerAccumSource: 'Broker Accum Avg' | 'Floorsheet VWAP' | 'Consolidation VWAP' | null = null;
+    let topAccumBrokersNote: string | null = null;
 
     if (fsDaysList.length > 0) {
       const sumVal = fsDaysList.reduce((acc, d) => acc + d.totalValue, 0);
@@ -1382,10 +1611,66 @@ export function buildTradeDeskRecommendations(params: {
       windowNetAccCr = round2(fsDaysList.reduce((acc, d) => acc + d.netFlowCr, 0));
       windowAvgNas = round2(fsDaysList.reduce((acc, d) => acc + d.nas, 0) / fsDaysList.length);
       windowAvgDrs = round2(fsDaysList.reduce((acc, d) => acc + d.drs, 0) / fsDaysList.length);
+
+      const sumAccumVal = fsDaysList.reduce((acc, d) => acc + d.accumBuyVal, 0);
+      const sumAccumQty = fsDaysList.reduce((acc, d) => acc + d.accumBuyQty, 0);
+      if (sumAccumQty > 0) {
+        windowBrokerAccumWap = round2(sumAccumVal / sumAccumQty);
+        windowBrokerAccumSource = 'Broker Accum Avg';
+      } else if (floorSheetVwapWindow !== null) {
+        windowBrokerAccumWap = floorSheetVwapWindow;
+        windowBrokerAccumSource = 'Floorsheet VWAP';
+      }
+
+      const bAgg = new Map<string, number>();
+      for (const d of fsDaysList) {
+        for (const b of d.topBuyers) {
+          if (b.netValueCr > 0) {
+            bAgg.set(b.brokerId, (bAgg.get(b.brokerId) ?? 0) + b.netValueCr);
+          }
+        }
+      }
+      const topB = Array.from(bAgg.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3);
+      if (topB.length > 0) {
+        topAccumBrokersNote = topB
+          .map(([id, cr]) => `#${id} (+${cr.toFixed(2)}Cr)`)
+          .join(', ');
+      }
     } else if (fsEdge) {
       windowNetAccCr = fsEdge.netTop5FlowCr;
       windowAvgNas = round2(fsEdge.nas);
       windowAvgDrs = round2(fsEdge.drs);
+      const posBuyers = (fsEdge.topBuyers || []).filter((b) => b.netValueCr > 0 && b.avgRate > 0);
+      if (posBuyers.length > 0) {
+        const wSum = posBuyers.reduce((acc, b) => acc + b.avgRate * b.netValueCr, 0);
+        const wWeight = posBuyers.reduce((acc, b) => acc + b.netValueCr, 0);
+        windowBrokerAccumWap = wWeight > 0 ? round2(wSum / wWeight) : fsEdge.fsVwap;
+        windowBrokerAccumSource = 'Broker Accum Avg';
+        topAccumBrokersNote = posBuyers
+          .slice(0, 3)
+          .map((b) => `#${b.brokerId} (+${b.netValueCr.toFixed(2)}Cr)`)
+          .join(', ');
+      } else if (fsEdge.fsVwap) {
+        windowBrokerAccumWap = fsEdge.fsVwap;
+        windowBrokerAccumSource = 'Floorsheet VWAP';
+      }
+    }
+
+    if (windowBrokerAccumWap === null && hist && hist.priorBars.length >= 5) {
+      let turnSum = 0;
+      let volSum = 0;
+      for (const pb of hist.priorBars.slice(-20)) {
+        if (pb.volume > 0 && pb.turnover > 0) {
+          turnSum += pb.turnover;
+          volSum += pb.volume;
+        }
+      }
+      if (volSum > 0) {
+        windowBrokerAccumWap = round2(turnSum / volSum);
+        windowBrokerAccumSource = 'Consolidation VWAP';
+      }
     }
 
     const effectiveVwap: number | null =
@@ -1534,8 +1819,23 @@ export function buildTradeDeskRecommendations(params: {
       isPaperOpen ||
       (s.volume > 0 && s.turnoverCr >= 0.04) ||
       fullSeries.length >= 12;
-    const { classicalVolumeBreakout, priceAction, consolidationDaysUsed } = shouldAnalyzePa
-      ? analyzeClassicalAndPriceAction({
+    const paBreakoutCleared = Boolean(
+      (hist?.prevNDayHigh && s.ltp > hist.prevNDayHigh) || s.breakoutStage === 'Breaking Out'
+    );
+    const paCai = p2Row?.metrics12.continuousAccumIndex ?? null;
+    const paNas = fsEdge?.nas ?? null;
+    let paResult: {
+      classicalVolumeBreakout: ClassicalVolumeBreakoutRead;
+      priceAction: PriceActionSetupRead;
+      consolidationDaysUsed: number;
+    };
+    if (shouldAnalyzePa) {
+      const paKey = `${marketFingerprint}|${tradingDate}|${lookbackDays}|${s.symbol}|${s.ltp}|${s.high}|${s.low}|${s.volume}|${s.turnoverCr}|${s.closePosPct}|${paBreakoutCleared ? 1 : 0}|${paCai ?? ''}|${paNas ?? ''}`;
+      const paHit = classicalPaMap.get(paKey);
+      if (paHit) {
+        paResult = paHit;
+      } else {
+        paResult = analyzeClassicalAndPriceAction({
           fullSeries,
           lookbackDays,
           ltp: s.ltp,
@@ -1543,45 +1843,49 @@ export function buildTradeDeskRecommendations(params: {
           rtoN,
           turnoverCr: s.turnoverCr,
           closePosPct: s.closePosPct,
-          breakoutCleared: Boolean(
-            (hist?.prevNDayHigh && s.ltp > hist.prevNDayHigh) || s.breakoutStage === 'Breaking Out'
-          ),
+          breakoutCleared: paBreakoutCleared,
           vcpTightnessNote: hist?.vcpTightnessNote ?? null,
-          cai: p2Row?.metrics12.continuousAccumIndex ?? null,
-          nas: fsEdge?.nas ?? null,
-        })
-      : {
-          consolidationDaysUsed: Math.max(5, Math.min(lookbackDays, 30)),
-          classicalVolumeBreakout: {
-            triggered: false,
-            patternKind: 'None' as const,
-            supportOrBaseLevel: null,
-            consolidationRangePct: null,
-            breakoutAbovePct: null,
-            rvolConfirmed: false,
-            turnoverConfirmed: false,
-            score: 0,
-            summary: 'Insufficient volume/liquidity.',
-          },
-          priceAction: {
-            structureTrend: 'Ranging' as const,
-            lastBreak: null,
-            lastBreakDirection: null,
-            candlePattern: null,
-            patternBias: null,
-            srZoneKind: null,
-            srLevel: null,
-            srDistPct: null,
-            demandZone: null,
-            supplyZone: null,
-            isBreakoutRetest: false,
-            isDemandZoneBounce: false,
-            isTrendReversal: false,
-            vsaSignal: null,
-            score: 0,
-            summary: 'Insufficient history.',
-          },
-        };
+          cai: paCai,
+          nas: paNas,
+        });
+        if (classicalPaMap.size >= 1600) classicalPaMap.clear();
+        classicalPaMap.set(paKey, paResult);
+      }
+    } else {
+      paResult = {
+        consolidationDaysUsed: Math.max(5, Math.min(lookbackDays, 30)),
+        classicalVolumeBreakout: {
+          triggered: false,
+          patternKind: 'None' as const,
+          supportOrBaseLevel: null,
+          consolidationRangePct: null,
+          breakoutAbovePct: null,
+          rvolConfirmed: false,
+          turnoverConfirmed: false,
+          score: 0,
+          summary: 'Insufficient volume/liquidity.',
+        },
+        priceAction: {
+          structureTrend: 'Ranging' as const,
+          lastBreak: null,
+          lastBreakDirection: null,
+          candlePattern: null,
+          patternBias: null,
+          srZoneKind: null,
+          srLevel: null,
+          srDistPct: null,
+          demandZone: null,
+          supplyZone: null,
+          isBreakoutRetest: false,
+          isDemandZoneBounce: false,
+          isTrendReversal: false,
+          vsaSignal: null,
+          score: 0,
+          summary: 'Insufficient history.',
+        },
+      };
+    }
+    const { classicalVolumeBreakout, priceAction, consolidationDaysUsed } = paResult;
 
     let emittedSellItem: TradeDeskSellItem | null = null;
     let emittedProfitLock: ProfitLockAdvisory | null = null;
@@ -2314,66 +2618,267 @@ export function buildTradeDeskRecommendations(params: {
             : '4–12 Sessions';
 
     // -------------------------------------------------------------------------
-    // High-Win-Chance Consolidated Positional + 2–3% N-Day Move Breakout Edge
+    // High-Win-Chance Consolidated Positional + Support-Line + 2–3% Accum Breakout Edge
     // -------------------------------------------------------------------------
     const baseRangePctVal = classicalVolumeBreakout.consolidationRangePct;
+    const isLongBase = consolidationDaysUsed >= 12 || (hist?.samples ?? 0) >= 15;
     const isConsolidated =
-      (baseRangePctVal !== null && baseRangePctVal <= 14.5) ||
-      Boolean(hist?.vcpTightnessNote);
+      ((baseRangePctVal !== null && baseRangePctVal <= 15.0) ||
+        Boolean(hist?.vcpTightnessNote)) &&
+      isLongBase;
+
+    // Resolve horizontal support line / demand zone underneath LTP
+    let supportLinePrice: number | null = null;
+    let supportLineSource:
+      | 'S/R Support'
+      | 'Demand Zone'
+      | 'S/R Flip'
+      | 'EMA20/Base Support'
+      | null = null;
+    if (priceAction.demandZone && priceAction.demandZone.high <= s.ltp * 1.01) {
+      supportLinePrice = round2(priceAction.demandZone.high);
+      supportLineSource = 'Demand Zone';
+    } else if (
+      priceAction.srZoneKind &&
+      priceAction.srZoneKind !== 'Resistance' &&
+      priceAction.srLevel &&
+      priceAction.srLevel <= s.ltp * 1.01
+    ) {
+      supportLinePrice = round2(priceAction.srLevel);
+      supportLineSource = priceAction.srZoneKind === 'Flip' ? 'S/R Flip' : 'S/R Support';
+    } else if (hist?.nearestSupport && hist.nearestSupport <= s.ltp * 1.01) {
+      supportLinePrice = round2(hist.nearestSupport);
+      supportLineSource = 'S/R Support';
+    } else if (
+      classicalVolumeBreakout.supportOrBaseLevel &&
+      classicalVolumeBreakout.supportOrBaseLevel <= s.ltp * 1.01
+    ) {
+      supportLinePrice = round2(classicalVolumeBreakout.supportOrBaseLevel);
+      supportLineSource = 'EMA20/Base Support';
+    } else if (ema20 && s.ltp >= ema20 && ema20 >= s.ltp * 0.94) {
+      supportLinePrice = round2(ema20);
+      supportLineSource = 'EMA20/Base Support';
+    }
+
+    const distFromSupportPct =
+      supportLinePrice && supportLinePrice > 0
+        ? round2(((s.ltp - supportLinePrice) / supportLinePrice) * 100)
+        : null;
+
+    const testedSupportZone =
+      supportLinePrice !== null &&
+      (classicalVolumeBreakout.patternKind === 'Support Zone Breakout' ||
+        priceAction.isDemandZoneBounce ||
+        priceAction.isBreakoutRetest ||
+        s.low <= supportLinePrice * 1.032 ||
+        (hist?.prevNDayLow !== null &&
+          hist?.prevNDayLow !== undefined &&
+          hist.prevNDayLow <= supportLinePrice * 1.032));
+
+    const isSupportLineBreakout =
+      testedSupportZone &&
+      distFromSupportPct !== null &&
+      distFromSupportPct >= 0.7 &&
+      distFromSupportPct <= 5.5 &&
+      rvolN >= 1.35 &&
+      s.turnoverCr >= 0.2 &&
+      s.changePct >= 0.4 &&
+      s.closePosPct >= 55;
+
     const isVolumeBreakout =
       classicalVolumeBreakout.triggered ||
+      isSupportLineBreakout ||
       (rvolN >= 1.35 &&
         s.turnoverCr >= 0.2 &&
-        s.closePosPct >= 54 &&
+        s.closePosPct >= 55 &&
         (breakoutCleared ||
           (classicalVolumeBreakout.breakoutAbovePct !== null &&
             classicalVolumeBreakout.breakoutAbovePct >= -1.5)));
+
+    // Bottom Base Consolidation + Clustered Volume Ignition + Stage-2 Trend Start (BPCL/SAHAS/SBL/CEDB/SHL archetype)
+    const macroLow = hist?.macroLow ?? null;
+    const macroHigh = hist?.macroHigh ?? null;
+    const baseFloorPrice = hist?.baseFloorPrice ?? supportLinePrice;
+    const baseCeilingPrice = hist?.baseCeilingPrice ?? prevNDayHigh ?? null;
+    const baseBoxRangePct = hist?.baseBoxRangePct ?? baseRangePctVal;
+    const macroPositionPct =
+      macroLow !== null && macroHigh !== null && macroHigh > macroLow && baseFloorPrice !== null
+        ? round2(clamp(((baseFloorPrice - macroLow) / (macroHigh - macroLow)) * 100, 0, 100))
+        : macroLow !== null && macroHigh !== null && macroHigh > macroLow
+          ? round2(clamp(((s.ltp - macroLow) / (macroHigh - macroLow)) * 100, 0, 100))
+          : null;
+    const baseMedianVol = hist?.baseMedianVol ?? null;
+    const volClusterSurgeRatio =
+      baseMedianVol && baseMedianVol > 0
+        ? round2(Math.max(s.volume, hist?.recentPriorMaxVol ?? 0) / baseMedianVol)
+        : null;
+    const todayClusterBar =
+      baseMedianVol && baseMedianVol > 0 && s.volume >= baseMedianVol * 1.45 && s.closePosPct >= 52
+        ? 1
+        : 0;
+    const volumeClusterDays = (hist?.recentPriorClusterDays ?? 0) + todayClusterBar;
+    const inBottomZone =
+      macroPositionPct !== null
+        ? macroPositionPct <= 54
+        : Boolean(priceAction.isDemandZoneBounce || isSupportLineBreakout);
+    const flatBottomBox =
+      (baseBoxRangePct !== null && baseBoxRangePct <= 26) || isConsolidated;
+    const emergingFromBase =
+      baseCeilingPrice !== null && baseCeilingPrice > 0
+        ? s.ltp >= baseCeilingPrice * 0.985 &&
+          (baseFloorPrice === null || s.ltp <= baseFloorPrice * 1.24)
+        : Boolean(breakoutCleared || isSupportLineBreakout);
+    const isTrendStart =
+      (aboveEma20 || (ema20 !== null && s.ltp >= ema20 * 0.992)) &&
+      ((hist?.ema20SlopePct ?? 0) >= -0.3 ||
+        emaAligned ||
+        priceAction.lastBreakDirection === 'bullish' ||
+        priceAction.isTrendReversal) &&
+      (ema50 === null ||
+        ema20 === null ||
+        ema20 >= ema50 * 0.90 ||
+        s.ltp >= ema50 * 0.975);
+    const cdiPreCheck = p2Row?.metrics12.continuousDistIndex ?? 0;
+    const hasMultiWeekBase = (hist?.priorBars.length ?? 0) >= 26 && (hist?.baseTouchCount ?? 0) >= 3;
+    const isBottomBaseBreakout =
+      hasMultiWeekBase &&
+      inBottomZone &&
+      flatBottomBox &&
+      emergingFromBase &&
+      ((volClusterSurgeRatio ?? 0) >= 1.65 || (volumeClusterDays >= 2 && rvolN >= 1.3)) &&
+      rvolN >= 1.25 &&
+      s.turnoverCr >= 0.2 &&
+      s.closePosPct >= 54 &&
+      s.changePct >= 0.2 &&
+      isTrendStart &&
+      cdiPreCheck < 58 &&
+      !p2Row?.dumpAlert.active;
+
+    let bottomPts = 0;
+    if (macroPositionPct !== null) {
+      if (macroPositionPct <= 25) bottomPts += 28;
+      else if (macroPositionPct <= 40) bottomPts += 22;
+      else if (macroPositionPct <= 54) bottomPts += 14;
+    }
+    if (baseBoxRangePct !== null) {
+      if (baseBoxRangePct <= 12) bottomPts += 22;
+      else if (baseBoxRangePct <= 18) bottomPts += 17;
+      else if (baseBoxRangePct <= 26) bottomPts += 11;
+    }
+    if ((hist?.baseTouchCount ?? 0) >= 4) bottomPts += 8;
+    else if ((hist?.baseTouchCount ?? 0) >= 2) bottomPts += 5;
+    if ((volClusterSurgeRatio ?? 0) >= 2.5) bottomPts += 20;
+    else if ((volClusterSurgeRatio ?? 0) >= 1.65) bottomPts += 14;
+    if (volumeClusterDays >= 2) bottomPts += 8;
+    if (isTrendStart) bottomPts += 10;
+    if (emergingFromBase) bottomPts += 6;
+    const bottomBreakoutScore = round2(clamp(bottomPts, 0, 100));
+
+    const bottomPhaseLabel:
+      | 'Bottom Base Trend Start'
+      | 'Support Re-Accumulation Breakout'
+      | 'Higher-Low Stage-2 Ignition'
+      | null = isBottomBaseBreakout
+      ? (macroPositionPct ?? 50) <= 35
+        ? 'Bottom Base Trend Start'
+        : isSupportLineBreakout
+          ? 'Support Re-Accumulation Breakout'
+          : 'Higher-Low Stage-2 Ignition'
+      : null;
+
+    const setupArchetype:
+      | 'Bottom Base + Support Breakout'
+      | 'Bottom Base Trend Start'
+      | 'Consolidation + Support Breakout'
+      | 'Support Line Volume Breakout'
+      | 'Consolidation Volume Breakout'
+      | null =
+      isBottomBaseBreakout && isSupportLineBreakout
+        ? 'Bottom Base + Support Breakout'
+        : isBottomBaseBreakout
+          ? 'Bottom Base Trend Start'
+          : isConsolidated && isSupportLineBreakout
+            ? 'Consolidation + Support Breakout'
+            : isSupportLineBreakout
+              ? 'Support Line Volume Breakout'
+              : isConsolidated && isVolumeBreakout
+                ? 'Consolidation Volume Breakout'
+                : null;
+
+    const distFromAccumPct =
+      windowBrokerAccumWap && windowBrokerAccumWap > 0
+        ? round2(((s.ltp - windowBrokerAccumWap) / windowBrokerAccumWap) * 100)
+        : null;
+    const effectiveMovePct = distFromAccumPct ?? distFromSupportPct ?? nDayMovePct;
+    const isAccum2To3PctZone =
+      distFromAccumPct !== null && distFromAccumPct >= 1.4 && distFromAccumPct <= 3.5;
+    const isLeadingSector = secPositive || (secInLead && (secRot?.avgChangePct ?? 0) >= 0);
+
     const sweetSpotBand: 'EXACT_2_3_PCT' | 'NEAR_1_5_4_PCT' | 'OUTSIDE_RANGE' =
-      nDayMovePct !== null && nDayMovePct >= 1.8 && nDayMovePct <= 3.3
+      effectiveMovePct !== null && effectiveMovePct >= 1.5 && effectiveMovePct <= 3.5
         ? 'EXACT_2_3_PCT'
-        : nDayMovePct !== null &&
-            ((nDayMovePct >= 1.2 && nDayMovePct < 1.8) ||
-              (nDayMovePct > 3.3 && nDayMovePct <= 4.3))
+        : effectiveMovePct !== null &&
+            ((effectiveMovePct >= 0.6 && effectiveMovePct < 1.5) ||
+              (effectiveMovePct > 3.5 && effectiveMovePct <= 4.8))
           ? 'NEAR_1_5_4_PCT'
           : 'OUTSIDE_RANGE';
     const isFresh2To3PctMove =
       sweetSpotBand === 'EXACT_2_3_PCT' || sweetSpotBand === 'NEAR_1_5_4_PCT';
 
+    const cdiVal = p2Row?.metrics12.continuousDistIndex ?? 0;
+    const caiVal = p2Row?.metrics12.continuousAccumIndex ?? 50;
+    const isLargeBrokerAccum =
+      ((windowNetAccCr ?? 0) >= 0.2 || caiVal >= 58 || (fsEdge?.nas ?? 0) >= 56 || (windowAvgNas ?? 0) >= 12) &&
+      cdiVal < 54 &&
+      !p2Row?.dumpAlert.active;
+
     let winPts = 0;
     const edgeReasons: string[] = [];
 
-    // A. Tight consolidation base (0..22)
+    // A. Long tight consolidation base OR validated Support Line structure (0..22)
     if (baseRangePctVal !== null) {
       if (baseRangePctVal <= 7.0) winPts += 20;
       else if (baseRangePctVal <= 10.0) winPts += 17;
       else if (baseRangePctVal <= 13.5) winPts += 13;
       else if (baseRangePctVal <= 16.0) winPts += 8;
+      else if (isSupportLineBreakout) winPts += 12;
       else winPts += 2;
     } else if (hist?.vcpTightnessNote) {
+      winPts += 14;
+    } else if (isSupportLineBreakout) {
       winPts += 14;
     }
     if (hist?.vcpTightnessNote) {
       winPts += 3;
-      edgeReasons.push(`Tight VCP coil (${hist.vcpTightnessNote})`);
-    } else if (baseRangePctVal !== null && baseRangePctVal <= 14) {
-      edgeReasons.push(`${consolidationDaysUsed}D tight consolidation (${baseRangePctVal.toFixed(1)}% range)`);
+      edgeReasons.push(`Tight ${consolidationDaysUsed}D VCP coil (${hist.vcpTightnessNote})`);
+    } else if (baseRangePctVal !== null && baseRangePctVal <= 15) {
+      edgeReasons.push(`${consolidationDaysUsed}D consolidation (${baseRangePctVal.toFixed(1)}% range)`);
+    }
+    if (isSupportLineBreakout && supportLinePrice !== null && distFromSupportPct !== null) {
+      winPts += distFromSupportPct >= 1.2 && distFromSupportPct <= 3.8 ? 8 : 5;
+      edgeReasons.push(
+        `Support line volume breakout (${supportLineSource ?? 'Support'} Rs ${supportLinePrice.toFixed(1)} -> LTP Rs ${s.ltp.toFixed(1)}, +${distFromSupportPct.toFixed(2)}% on ${rvolN.toFixed(2)}x RVOL)`
+      );
     }
 
-    // B. N-Day Anchor Price -> LTP 2–3% Fresh Expansion Window (0..24)
-    if (sweetSpotBand === 'EXACT_2_3_PCT' && nDayRefPrice !== null && nDayMovePct !== null) {
-      winPts += 24;
+    // B. Current Price ~2–3% Above Broker / Consolidation Accumulation Price (0..25)
+    if (sweetSpotBand === 'EXACT_2_3_PCT' && windowBrokerAccumWap !== null && distFromAccumPct !== null) {
+      winPts += 25;
+      edgeReasons.push(
+        `2–3% above ${windowBrokerAccumSource ?? 'Accum'}: Rs ${windowBrokerAccumWap.toFixed(1)} -> LTP Rs ${s.ltp.toFixed(1)} (+${distFromAccumPct.toFixed(2)}%)`
+      );
+    } else if (sweetSpotBand === 'NEAR_1_5_4_PCT' && windowBrokerAccumWap !== null && distFromAccumPct !== null) {
+      winPts += 15;
+      edgeReasons.push(
+        `Near accum price (${windowBrokerAccumSource ?? 'Accum'} Rs ${windowBrokerAccumWap.toFixed(1)} -> LTP ${distFromAccumPct >= 0 ? '+' : ''}${distFromAccumPct.toFixed(2)}%)`
+      );
+    } else if (sweetSpotBand === 'EXACT_2_3_PCT' && nDayRefPrice !== null && nDayMovePct !== null) {
+      winPts += 22;
       edgeReasons.push(
         `Fresh 2–3% sweet-spot move: ${lookbackDays}D price Rs ${nDayRefPrice.toFixed(1)} -> LTP Rs ${s.ltp.toFixed(1)} (+${nDayMovePct.toFixed(2)}%)`
       );
-    } else if (sweetSpotBand === 'NEAR_1_5_4_PCT' && nDayRefPrice !== null && nDayMovePct !== null) {
-      winPts += 14;
-      edgeReasons.push(
-        `Early breakout move: ${lookbackDays}D price Rs ${nDayRefPrice.toFixed(1)} -> LTP Rs ${s.ltp.toFixed(1)} (+${nDayMovePct.toFixed(2)}%)`
-      );
-    } else if (nDayMovePct !== null && nDayMovePct > 4.3 && nDayMovePct <= 7.0) {
-      winPts += 5;
-    } else if (nDayMovePct !== null && nDayMovePct > 9.0) {
-      winPts -= 6;
+    } else if ((effectiveMovePct ?? 0) > 6.5) {
+      winPts -= 8;
     }
 
     // C. Volume Breakout + VWAP Hold (0..22)
@@ -2382,7 +2887,7 @@ export function buildTradeDeskRecommendations(params: {
       edgeReasons.push(`${classicalVolumeBreakout.patternKind} on ${rvolN.toFixed(2)}x RVOL`);
     } else if (isVolumeBreakout) {
       winPts += 6;
-      edgeReasons.push(`Volume surge ${rvolN.toFixed(2)}x RVOL clearing base resistance`);
+      edgeReasons.push(`Volume breakout ${rvolN.toFixed(2)}x RVOL clearing base/support`);
     }
     if (rvolN >= 2.2) winPts += 7;
     else if (rvolN >= 1.6) winPts += 5.5;
@@ -2390,31 +2895,41 @@ export function buildTradeDeskRecommendations(params: {
     if (s.closePosPct >= 66 && (!effectiveVwap || s.ltp >= effectiveVwap)) winPts += 5;
     else if (s.closePosPct >= 54) winPts += 2.5;
 
-    // D. Institutional Floor Sheet Accumulation (0..14)
-    const cdiVal = p2Row?.metrics12.continuousDistIndex ?? 0;
-    const caiVal = p2Row?.metrics12.continuousAccumIndex ?? 50;
-    if ((windowNetAccCr ?? 0) > 0 || caiVal >= 58 || (fsEdge?.nas ?? 0) >= 58) {
-      winPts += 11;
+    // D. Large Broker Floor Sheet Accumulation (0..15)
+    if (isLargeBrokerAccum) {
+      winPts += 12;
       const instDetail =
         windowNetAccCr !== null && windowNetAccCr > 0
           ? `Net +${windowNetAccCr.toFixed(2)} Cr`
           : `CAI ${caiVal.toFixed(0)} / NAS ${(fsEdge?.nas ?? 0).toFixed(0)}`;
-      edgeReasons.push(`Smart-money accumulation (${instDetail})`);
+      edgeReasons.push(
+        `Broker accumulation (${instDetail}${topAccumBrokersNote ? ` · ${topAccumBrokersNote}` : ''})`
+      );
     } else if ((fsEdge?.nas ?? 0) >= 52) {
       winPts += 6;
     }
     if (cdiVal < 50 && !p2Row?.dumpAlert.active) winPts += 3;
-    else if (cdiVal >= 56) winPts -= 8;
+    else if (cdiVal >= 56) winPts -= 9;
 
-    // E. Trend Alignment, Sector & Risk:Reward (0..18)
-    if (aboveEma20 && emaAligned) winPts += 6;
+    // E. Leading Sector, Trend Alignment & Risk:Reward (0..18)
+    if (aboveEma20 && emaAligned) winPts += 5;
     else if (aboveEma20) winPts += 3;
-    if (rsi14 !== null && rsi14 >= 48 && rsi14 <= 66) winPts += 4;
-    if (priceAction.score >= 58) winPts += 4;
-    if (!priceAction.supplyZone || priceAction.supplyZone.distPct >= 5.0) winPts += 2;
+    if (rsi14 !== null && rsi14 >= 48 && rsi14 <= 66) winPts += 3;
+    if (priceAction.score >= 58) winPts += 3;
     if ((netRr ?? 0) >= 2.0) winPts += 2;
-    if (secPositive) winPts += 4;
-    else if ((secRot?.avgChangePct ?? 0) < -0.45) winPts -= 5;
+    if (isLeadingSector) {
+      winPts += 6;
+      edgeReasons.push(`Leading Sector (${s.sector})`);
+    } else if ((secRot?.avgChangePct ?? 0) < -0.45) {
+      winPts -= 8;
+    }
+
+    if (isBottomBaseBreakout) {
+      winPts += bottomBreakoutScore >= 75 ? 10 : 7;
+      edgeReasons.push(
+        `${bottomPhaseLabel ?? 'Bottom Base Trend Start'}: ${macroPositionPct !== null ? `${macroPositionPct.toFixed(0)}% macro zone · ` : ''}Base Rs ${baseFloorPrice?.toFixed(0) ?? '—'}–${baseCeilingPrice?.toFixed(0) ?? '—'} (${baseBoxRangePct?.toFixed(1) ?? '—'}% box) with ${volClusterSurgeRatio?.toFixed(1) ?? rvolN.toFixed(1)}x base vol cluster (${volumeClusterDays}d)`
+      );
+    }
 
     const winProbabilityScore = round2(clamp(winPts, 0, 95));
 
@@ -2528,11 +3043,33 @@ export function buildTradeDeskRecommendations(params: {
         winProbabilityScore,
         nDayRefPrice,
         nDayMovePct,
+        brokerAccumPrice: windowBrokerAccumWap,
+        brokerAccumSource: windowBrokerAccumSource,
+        distFromAccumPct,
+        topAccumBrokersNote,
         consolidationDaysUsed,
         consolidationRangePct: baseRangePctVal,
         isConsolidated,
         isVolumeBreakout,
         isFresh2To3PctMove,
+        isAccum2To3PctZone,
+        isLargeBrokerAccum,
+        isLeadingSector,
+        isSupportLineBreakout,
+        supportLinePrice,
+        supportLineSource,
+        distFromSupportPct,
+        setupArchetype,
+        isBottomBaseBreakout,
+        isTrendStart,
+        bottomBreakoutScore,
+        macroPositionPct,
+        baseFloorPrice,
+        baseCeilingPrice,
+        baseBoxRangePct,
+        volClusterSurgeRatio,
+        volumeClusterDays,
+        bottomPhaseLabel,
         sweetSpotBand,
         edgeReasons,
       },
@@ -3201,6 +3738,123 @@ export function buildTradeDeskRecommendations(params: {
   const fresh2To3Breakouts = sizeConcentratedGroup(
     strictFresh2To3Pool.slice(0, 5),
     '3–8 Weeks',
+    5
+  );
+
+  // Precision Max-5 Sniper Pool:
+  // Long Consolidation OR Support-Line Volume Breakout + Leading Sector + Large Broker Accumulation + LTP ~2–3% above Accumulation/Support Price
+  const sniperTier1 = candidates.filter((c) => {
+    const fe = c.freshBreakoutEdge;
+    if (!fe) return false;
+    const nearSupportSweet =
+      Boolean(fe.isSupportLineBreakout) &&
+      (fe.distFromSupportPct ?? 99) >= 1.0 &&
+      (fe.distFromSupportPct ?? 99) <= 3.8;
+    const isBottomStage2 =
+      Boolean(fe.isBottomBaseBreakout) &&
+      (fe.bottomBreakoutScore ?? 0) >= 65;
+    return (
+      (fe.isConsolidated || Boolean(fe.isSupportLineBreakout) || Boolean(fe.isBottomBaseBreakout)) &&
+      fe.isVolumeBreakout &&
+      fe.isLeadingSector &&
+      fe.isLargeBrokerAccum &&
+      (fe.isFresh2To3PctMove || nearSupportSweet || isBottomStage2) &&
+      (c.technical.aboveEma20 || Boolean(fe.isSupportLineBreakout) || Boolean(fe.isTrendStart)) &&
+      (c.plan.netRr ?? 0) >= 1.65
+    );
+  });
+  const sniperTier2 = candidates.filter((c) => {
+    const fe = c.freshBreakoutEdge;
+    if (!fe) return false;
+    const effDist = fe.distFromAccumPct ?? fe.distFromSupportPct ?? fe.nDayMovePct ?? 99;
+    const bottomStage2Relaxed =
+      Boolean(fe.isBottomBaseBreakout) && (fe.bottomBreakoutScore ?? 0) >= 60 && effDist <= 9.0;
+    return (
+      (fe.isConsolidated || Boolean(fe.isSupportLineBreakout) || Boolean(fe.isBottomBaseBreakout)) &&
+      (fe.isVolumeBreakout || Boolean(fe.isBottomBaseBreakout)) &&
+      c.sectorAlignmentTag !== 'Lagging Sector' &&
+      (fe.isLargeBrokerAccum || (c.floorSheetEdge.nas ?? 0) >= 52 || bottomStage2Relaxed) &&
+      ((effDist >= 0.4 && effDist <= 5.5) || bottomStage2Relaxed) &&
+      (c.technical.aboveEma20 || Boolean(fe.isSupportLineBreakout) || Boolean(fe.isTrendStart)) &&
+      (c.plan.netRr ?? 0) >= 1.65
+    );
+  });
+  const sniperCombined = new Map<string, TradeDeskRecommendation>();
+  const rankSniper = (a: TradeDeskRecommendation, b: TradeDeskRecommendation) =>
+    (b.freshBreakoutEdge?.isAccum2To3PctZone ? 1 : 0) -
+      (a.freshBreakoutEdge?.isAccum2To3PctZone ? 1 : 0) ||
+    (b.freshBreakoutEdge?.isBottomBaseBreakout ? 1 : 0) -
+      (a.freshBreakoutEdge?.isBottomBaseBreakout ? 1 : 0) ||
+    (b.freshBreakoutEdge?.isLeadingSector ? 1 : 0) -
+      (a.freshBreakoutEdge?.isLeadingSector ? 1 : 0) ||
+    (b.freshBreakoutEdge?.winProbabilityScore ?? 0) -
+      (a.freshBreakoutEdge?.winProbabilityScore ?? 0) ||
+    b.confidencePct - a.confidencePct;
+
+  for (const item of [...sniperTier1].sort(rankSniper)) {
+    if (sniperCombined.size >= 5) break;
+    sniperCombined.set(item.symbol, item);
+  }
+  for (const item of [...sniperTier2].sort(rankSniper)) {
+    if (sniperCombined.size >= 5) break;
+    if (!sniperCombined.has(item.symbol)) sniperCombined.set(item.symbol, item);
+  }
+  for (const item of focusedPositionBreakouts) {
+    if (sniperCombined.size >= 5) break;
+    if (
+      !sniperCombined.has(item.symbol) &&
+      item.sectorAlignmentTag !== 'Lagging Sector' &&
+      (item.freshBreakoutEdge?.isConsolidated ||
+        item.freshBreakoutEdge?.isSupportLineBreakout ||
+        item.freshBreakoutEdge?.isBottomBaseBreakout) &&
+      item.freshBreakoutEdge?.isVolumeBreakout
+    ) {
+      sniperCombined.set(item.symbol, item);
+    }
+  }
+  const precisionTop5Breakouts = sizeConcentratedGroup(
+    Array.from(sniperCombined.values()).slice(0, 5),
+    '3–8 Weeks',
+    5
+  );
+
+  const supportLinePool = [...candidates]
+    .filter((c) => {
+      const fe = c.freshBreakoutEdge;
+      return (
+        Boolean(fe?.isSupportLineBreakout) &&
+        Boolean(fe?.isVolumeBreakout) &&
+        c.sectorAlignmentTag !== 'Lagging Sector' &&
+        (c.plan.netRr ?? 0) >= 1.6
+      );
+    })
+    .sort(rankSniper)
+    .slice(0, 5);
+  const supportLineTop5Breakouts = sizeConcentratedGroup(
+    supportLinePool,
+    '5–15 Sessions',
+    5
+  );
+
+  const bottomBasePool = [...candidates]
+    .filter((c) => {
+      const fe = c.freshBreakoutEdge;
+      return (
+        Boolean(fe?.isBottomBaseBreakout) &&
+        c.sectorAlignmentTag !== 'Lagging Sector' &&
+        (c.plan.netRr ?? 0) >= 1.6
+      );
+    })
+    .sort(
+      (a, b) =>
+        (b.freshBreakoutEdge?.bottomBreakoutScore ?? 0) -
+          (a.freshBreakoutEdge?.bottomBreakoutScore ?? 0) ||
+        rankSniper(a, b)
+    )
+    .slice(0, 5);
+  const bottomBaseTop5Breakouts = sizeConcentratedGroup(
+    bottomBasePool,
+    '4–12 Weeks',
     5
   );
 
@@ -4078,6 +4732,9 @@ export function buildTradeDeskRecommendations(params: {
     strategyScanners,
     focusedPositionBreakouts,
     fresh2To3Breakouts,
+    precisionTop5Breakouts,
+    supportLineTop5Breakouts,
+    bottomBaseTop5Breakouts,
     positionalTrendPicks,
     positionalAlgoSummary,
     focusedPositionSummary,

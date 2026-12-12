@@ -5,6 +5,7 @@ import { execFile } from 'child_process';
 import { promisify } from 'util';
 import { fileURLToPath } from 'url';
 import { dispatchGitHubWorkflow, getGitHubAccount, pushProjectToGitHub } from './server/githubSync.ts';
+import { closeAllAppDbs, getAppDb } from './server/db/bootstrap.ts';
 import { isValidDateStr, MarketStore } from './server/marketStore.ts';
 import {
   auditCohortStocks,
@@ -109,7 +110,28 @@ import {
 } from './server/live/liveAiAnalyst.ts';
 import { buildLiveChartWorkbench } from './server/live/chartWorkbench.ts';
 import { buildTradeDeskRecommendations } from './server/tradeDesk/tradeDeskEngine.ts';
-import type { DeployGoalMode } from './src/types/tradeDesk.ts';
+import { buildTradeDeskIntelligence } from './server/tradeDesk/liveRecommendationsEngine.ts';
+import { buildPortfolioRiskAndBenchmarkReport } from './server/tradeDesk/portfolioRiskEngine.ts';
+import { buildNDayFloorsheetUniverse } from './server/floorSheet/nDayFloorsheetEngine.ts';
+import { TradeDeskIntelRepository } from './server/db/repositories/tradeDeskIntelRepository.ts';
+import { MultiPortfolioPaperManager } from './server/live/multiPortfolioManager.ts';
+import {
+  compareAdvancedStrategies,
+  runAdvancedWalkForwardBacktest,
+} from './server/live/advancedBacktester.ts';
+import type {
+  LiveRecommendationItem,
+  PaperPortfolioProfileId,
+  RecommendationTabId,
+} from './src/types/tradeDeskIntel.ts';
+import { DEFAULT_CUSTOM_POSITIONAL_ALGO, type DeployGoalMode } from './src/types/tradeDesk.ts';
+import {
+  apiGzipMiddleware,
+  SerializedResponseCache,
+  sendSerializedEntry,
+  serializeResponseEntry,
+  type SerializedResponseEntry,
+} from './server/http/fastJsonCache.ts';
 import { KnowledgeBaseManager } from './server/valuation/knowledgeBase.ts';
 import { RegulatoryIntelligenceHub } from './server/valuation/regulatoryHub.ts';
 import {
@@ -266,6 +288,7 @@ async function startServer() {
   const httpServer = http.createServer(app);
 
   app.use(express.json({ limit: '25mb' }));
+  app.use(apiGzipMiddleware());
 
   let serverReady = false;
   let activeViteMiddleware: express.RequestHandler | null = null;
@@ -375,15 +398,24 @@ async function startServer() {
   const phase5Harvester = new Phase5MultiSourceHarvester(phase5Archive, phase5Resolver);
 
   let alphaSetupsCache: { key: string; expiresAt: number; payload: ReturnType<typeof buildKnowledgeFusionAlphaSetups> } | null = null;
-  let metaCache: { latestDate: string | null; totalDays: number; payload: { dates: string[]; daily: ReturnType<MarketStore['getDailyAggregates']>; totalDays: number } } | null = null;
-  const homepagePulseCache = new Map<string, { expiresAt: number; payload: NonNullable<ReturnType<MarketStore['getHomepageCommand']>> }>();
-  const masterScreenerCache = new Map<string, { expiresAt: number; payload: ReturnType<typeof computeMasterScreener> }>();
+  let metaCache: { latestDate: string | null; totalDays: number; payload: { dates: string[]; daily: ReturnType<MarketStore['getDailyAggregates']>; totalDays: number }; serialized: SerializedResponseEntry } | null = null;
+  const homepagePulseCache = new Map<string, { expiresAt: number; payload: NonNullable<ReturnType<MarketStore['getHomepageCommand']>>; serialized: SerializedResponseEntry }>();
+  const masterScreenerCache = new Map<string, { expiresAt: number; payload: ReturnType<typeof computeMasterScreener>; serialized: SerializedResponseEntry }>();
+  const tradeDeskResponseCache = new SerializedResponseCache(24);
+  const intelResponseCache = new SerializedResponseCache(16);
+  const appDb = getAppDb(DATA_DIR);
+  const tradeDeskIntelRepo = new TradeDeskIntelRepository(appDb);
+  const multiPortfolioManager = new MultiPortfolioPaperManager(appDb, liveEngine);
+  let schedulerStatusCache: { serialized: SerializedResponseEntry } | null = null;
 
   const invalidatePrimaryReadCaches = () => {
     metaCache = null;
     homepagePulseCache.clear();
     masterScreenerCache.clear();
     alphaSetupsCache = null;
+    tradeDeskResponseCache.clear();
+    intelResponseCache.clear();
+    schedulerStatusCache = null;
   };
 
   // On-demand browse-time archive sync (never scans or watches archive files on startup or in background)
@@ -398,6 +430,7 @@ async function startServer() {
     onArchiveUpdated: () => {
       alphaSetupsCache = null;
       masterScreenerCache.clear();
+      tradeDeskResponseCache.clear();
     },
     browseCheckTtlMs: 60_000,
     itemDelayMs: 50,
@@ -777,11 +810,11 @@ async function startServer() {
     return 6.5;
   }
 
-  function getCachedMeta() {
+  function getCachedMetaEntry() {
     const dates = store.getDates();
     const latestDate = dates[dates.length - 1] ?? null;
     if (metaCache && metaCache.latestDate === latestDate && metaCache.totalDays === dates.length) {
-      return metaCache.payload;
+      return metaCache;
     }
     const daily = store.getDailyAggregates();
     const payload = {
@@ -789,38 +822,44 @@ async function startServer() {
       daily,
       totalDays: dates.length,
     };
-    metaCache = { latestDate, totalDays: dates.length, payload };
-    return payload;
+    metaCache = {
+      latestDate,
+      totalDays: dates.length,
+      payload,
+      serialized: serializeResponseEntry(payload, 86_400_000),
+    };
+    return metaCache;
   }
 
-  function getCachedHomepagePulse(day: string, nDays: number, equityOnly: boolean) {
+  function getCachedHomepagePulseEntry(day: string, nDays: number, equityOnly: boolean) {
     const cacheKey = `${day}|${nDays}|${equityOnly}`;
     const now = Date.now();
     const hit = homepagePulseCache.get(cacheKey);
     if (hit && hit.expiresAt > now) {
-      return hit.payload;
+      return hit;
     }
     const payload = store.getHomepageCommand(day, nDays, equityOnly);
-    if (payload) {
-      if (homepagePulseCache.size >= 24) {
-        homepagePulseCache.clear();
-      }
-      homepagePulseCache.set(cacheKey, {
-        expiresAt: now + 60_000,
-        payload,
-      });
+    if (!payload) return null;
+    if (homepagePulseCache.size >= 24) {
+      homepagePulseCache.clear();
     }
-    return payload;
+    const entry = {
+      expiresAt: now + 300_000,
+      payload,
+      serialized: serializeResponseEntry(payload, 300_000),
+    };
+    homepagePulseCache.set(cacheKey, entry);
+    return entry;
   }
 
-  function getCachedMasterScreener(equityOnly: boolean, annualWeightPct: number) {
+  function getCachedMasterScreenerEntry(equityOnly: boolean, annualWeightPct: number) {
     const latestDate = store.getDates().at(-1) ?? 'none';
     const fdRate = parseBenchmarkFdRate();
     const cacheKey = `${latestDate}|${equityOnly}|${annualWeightPct}|${fdRate}`;
     const now = Date.now();
     const hit = masterScreenerCache.get(cacheKey);
     if (hit && hit.expiresAt > now) {
-      return hit.payload;
+      return hit;
     }
     fundamentalMonitor.syncEntriesFromMarketAndVault(equityOnly);
     const regProfileMap = regulatoryIntelligence.getCompanyProfileMap(
@@ -838,16 +877,22 @@ async function startServer() {
     if (masterScreenerCache.size >= 12) {
       masterScreenerCache.clear();
     }
-    masterScreenerCache.set(cacheKey, {
-      expiresAt: now + 60_000,
+    const entry = {
+      expiresAt: now + 300_000,
       payload,
-    });
-    return payload;
+      serialized: serializeResponseEntry(payload, 300_000),
+    };
+    masterScreenerCache.set(cacheKey, entry);
+    return entry;
+  }
+
+  function getCachedMasterScreener(equityOnly: boolean, annualWeightPct: number) {
+    return getCachedMasterScreenerEntry(equityOnly, annualWeightPct).payload;
   }
 
   // ---------------------------------------------------------------- Market Data Routes
-  app.get('/api/meta', (_req, res) => {
-    res.json(getCachedMeta());
+  app.get('/api/meta', (req, res) => {
+    sendSerializedEntry(req, res, getCachedMetaEntry().serialized);
   });
 
   app.get('/api/day/:date', (req, res) => {
@@ -896,12 +941,12 @@ async function startServer() {
     }
     const nDays = req.query.nDays ? Math.max(5, Math.min(250, Number(req.query.nDays))) : 20;
     const equityOnly = req.query.equityOnly !== 'false';
-    const payload = getCachedHomepagePulse(day, nDays, equityOnly);
-    if (!payload) {
+    const entry = getCachedHomepagePulseEntry(day, nDays, equityOnly);
+    if (!entry) {
       res.status(404).json({ error: 'No trading data available for homepage command' });
       return;
     }
-    res.json(payload);
+    sendSerializedEntry(req, res, entry.serialized);
   });
 
   app.get('/api/top-turnover-analytics', (req, res) => {
@@ -1046,6 +1091,40 @@ async function startServer() {
       params: cleanParams,
     });
     res.json({ rows });
+  });
+
+  app.get('/api/prices/paginated', (req, res) => {
+    try {
+      const dates = store.getDates();
+      const tradingDate =
+        typeof req.query.date === 'string' && isValidDateStr(req.query.date)
+          ? req.query.date
+          : dates[dates.length - 1];
+      if (!tradingDate) {
+        res.status(404).json({ error: 'No trading day loaded' });
+        return;
+      }
+      const equityOnly = req.query.equityOnly !== 'false';
+      const search = typeof req.query.search === 'string' ? req.query.search : '';
+      const sortBy = typeof req.query.sortBy === 'string' ? req.query.sortBy : 'turnover';
+      const sortDir = req.query.sortDir === 'asc' ? 'asc' : 'desc';
+      const limit = req.query.limit !== undefined ? Number(req.query.limit) : 50;
+      const offset = req.query.offset !== undefined ? Number(req.query.offset) : 0;
+      const result = store.repo.queryDailyPricesPaginated({
+        tradingDate,
+        equityOnly,
+        search,
+        sortBy,
+        sortDir,
+        limit: Number.isFinite(limit) ? limit : 50,
+        offset: Number.isFinite(offset) ? offset : 0,
+      });
+      res.json({ tradingDate, ...result });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to query paginated prices',
+      });
+    }
   });
 
   // ---------------------------------------------------------------- Quantitative Statistical Advantage Engine Routes
@@ -2452,10 +2531,46 @@ async function startServer() {
         ? Math.max(0, Math.min(100, Math.round(annualWeightRaw)))
         : 70;
 
-      res.json(getCachedMasterScreener(equityOnly, annualWeightPct));
+      sendSerializedEntry(req, res, getCachedMasterScreenerEntry(equityOnly, annualWeightPct).serialized);
     } catch (err) {
       res.status(500).json({
         error: err instanceof Error ? err.message : 'Failed to compute master screener',
+      });
+    }
+  });
+
+  app.get('/api/fundamentals/statements/paginated', (req, res) => {
+    try {
+      const symbol =
+        typeof req.query.symbol === 'string' && req.query.symbol.trim()
+          ? req.query.symbol.trim().toUpperCase()
+          : undefined;
+      if (symbol && !isValidSymbol(symbol)) {
+        res.status(400).json({ error: 'Invalid ticker symbol' });
+        return;
+      }
+      const fiscalYear =
+        typeof req.query.fiscalYear === 'string' && req.query.fiscalYear.trim()
+          ? req.query.fiscalYear.trim()
+          : undefined;
+      const quarter =
+        typeof req.query.quarter === 'string' && req.query.quarter.trim()
+          ? req.query.quarter.trim()
+          : undefined;
+      const page = req.query.page !== undefined ? Number(req.query.page) : 1;
+      const limit = req.query.limit !== undefined ? Number(req.query.limit) : 50;
+      res.json(
+        fundamentalVault.queryStatementsPaginated({
+          symbol,
+          fiscalYear,
+          quarter,
+          page: Number.isFinite(page) ? page : 1,
+          limit: Number.isFinite(limit) ? limit : 50,
+        })
+      );
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to query paginated statements',
       });
     }
   });
@@ -3789,16 +3904,25 @@ async function startServer() {
   });
 
   // ---------------------------------------------------------------- ShareSansar & Scheduler Routes
-  app.get('/api/scheduler/status', (_req, res) => {
-    res.json({
+  app.get('/api/scheduler/status', (req, res) => {
+    const cached = schedulerStatusCache;
+    if (cached && cached.serialized.expiresAt > Date.now()) {
+      sendSerializedEntry(req, res, cached.serialized);
+      return;
+    }
+    const payload = {
       ...scheduler.getStatus(),
       backfill: scheduler.getBackfillStatus(),
-    });
+    };
+    const serialized = serializeResponseEntry(payload, 5_000);
+    schedulerStatusCache = { serialized };
+    sendSerializedEntry(req, res, serialized);
   });
 
   app.put('/api/scheduler/config', (req, res) => {
     try {
       const config = scheduler.updateConfig(req.body ?? {});
+      schedulerStatusCache = null;
       res.json({
         config,
         nextRunIso: scheduler.computeNextRunIso(),
@@ -4292,6 +4416,7 @@ async function startServer() {
         setupAccuracy: setupsResp.setupAccuracy,
         paperState,
       });
+      tradeDeskIntelRepo.saveDailyAiBrief(report);
       res.json(report);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'AI Daily Market Report failed';
@@ -4302,6 +4427,17 @@ async function startServer() {
             ? 429
             : 500;
       res.status(status).json({ error: msg });
+    }
+  });
+
+  app.get('/api/live/ai-daily-report/latest', (_req, res) => {
+    try {
+      const latest = tradeDeskIntelRepo.getLatestDailyAiBrief();
+      res.json({ report: latest });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load latest AI daily brief',
+      });
     }
   });
 
@@ -4363,6 +4499,7 @@ async function startServer() {
     try {
       const liveStocks = liveEngine.getCachedSnapshot()?.stocks ?? [];
       const state = liveEngine.paperStore.updateConfig(req.body || {}, liveStocks);
+      tradeDeskResponseCache.clear();
       res.json(state);
     } catch (err) {
       res.status(400).json({
@@ -4428,6 +4565,7 @@ async function startServer() {
         },
         snap?.stocks ?? []
       );
+      tradeDeskResponseCache.clear();
       res.json(result);
     } catch (err) {
       res.status(400).json({
@@ -4474,6 +4612,7 @@ async function startServer() {
       }
 
       const result = liveEngine.paperStore.executeBatchBuy(normalizedOrders, snap?.stocks ?? []);
+      tradeDeskResponseCache.clear();
       res.json(result);
     } catch (err) {
       res.status(400).json({
@@ -4509,6 +4648,7 @@ async function startServer() {
 
   const handleTradeDeskRecommendations = async (
     rawParams: Record<string, unknown>,
+    req: express.Request,
     res: express.Response
   ) => {
     try {
@@ -4649,6 +4789,33 @@ async function startServer() {
           }
         : undefined;
 
+      const fsDates = floorSheetStore.getAvailableDates();
+      const cacheKey = JSON.stringify([
+        liveSnapshot?.summary.tradingDate ?? masterScreener.marketDate ?? '',
+        liveSnapshot?.summary.observedAt ?? '',
+        masterScreener.generatedAt ?? '',
+        fsDates.length,
+        fsDates[fsDates.length - 1] ?? '',
+        floorSheetStore.cacheVersion,
+        lookbackDays,
+        deployBudgetNpr,
+        deployGoal,
+        maxSingleStockPct,
+        minAvgTurnCr,
+        roundLot10,
+        heldHoldings,
+        paperPositions,
+        positionalAlgoConfig ?? null,
+      ]);
+
+      if (!refreshLive) {
+        const hit = tradeDeskResponseCache.get(cacheKey);
+        if (hit) {
+          sendSerializedEntry(req, res, hit);
+          return;
+        }
+      }
+
       const payload = buildTradeDeskRecommendations({
         marketStore: store,
         liveSnapshot,
@@ -4665,7 +4832,8 @@ async function startServer() {
         roundLot10,
         positionalAlgoConfig,
       });
-      res.json(payload);
+      const entry = tradeDeskResponseCache.set(cacheKey, payload, 300_000);
+      sendSerializedEntry(req, res, entry);
     } catch (err) {
       res.status(500).json({
         error: err instanceof Error ? err.message : 'Failed to build Trade Desk recommendations',
@@ -4674,11 +4842,399 @@ async function startServer() {
   };
 
   app.get('/api/trade-desk/recommendations', (req, res) => {
-    void handleTradeDeskRecommendations(req.query as Record<string, unknown>, res);
+    void handleTradeDeskRecommendations(req.query as Record<string, unknown>, req, res);
   });
 
   app.post('/api/trade-desk/recommendations', (req, res) => {
-    void handleTradeDeskRecommendations((req.body || {}) as Record<string, unknown>, res);
+    void handleTradeDeskRecommendations((req.body || {}) as Record<string, unknown>, req, res);
+  });
+
+  // ---------------------------------------------------------------- Upgraded Trade Desk Intelligence, N-Day Floorsheet, Multi-Portfolio & Risk Routes
+  const VALID_PORTFOLIO_IDS = new Set<PaperPortfolioProfileId>([
+    'auto_signal',
+    'manual_approval',
+    'breakout_strategy',
+    'floorsheet_accum',
+    'momentum_strategy',
+    'fundamental_growth',
+    'experimental',
+    'default',
+  ]);
+
+  const parsePortfolioId = (raw: unknown): PaperPortfolioProfileId => {
+    const clean = String(raw || 'default').trim() as PaperPortfolioProfileId;
+    return VALID_PORTFOLIO_IDS.has(clean) ? clean : 'default';
+  };
+
+  const handleTradeDeskIntelligence = async (
+    rawParams: Record<string, unknown>,
+    req: express.Request,
+    res: express.Response
+  ) => {
+    try {
+      const floorsheetWindowDaysRaw = Number(
+        rawParams.floorsheetWindowDays ?? rawParams.windowDays ?? 20
+      );
+      const floorsheetWindowDays = Number.isFinite(floorsheetWindowDaysRaw)
+        ? Math.max(5, Math.min(90, Math.round(floorsheetWindowDaysRaw)))
+        : 20;
+      const budgetRaw = Number(rawParams.budgetNpr ?? rawParams.deployBudgetNpr ?? 200_000);
+      const budgetNpr = Number.isFinite(budgetRaw)
+        ? Math.max(25_000, Math.round(budgetRaw))
+        : 200_000;
+      const refreshLive = rawParams.refreshLive === true || rawParams.refreshLive === 'true';
+
+      const liveSnapshot =
+        (refreshLive ? await liveEngine.getSnapshot(true).catch(() => null) : null) ??
+        liveEngine.getCachedSnapshot() ??
+        (await liveEngine.getSnapshot(false).catch(() => null));
+      const masterScreener = getCachedMasterScreener(true, 70);
+      const fsDates = floorSheetStore.getAvailableDates();
+
+      const cacheKey = JSON.stringify([
+        liveSnapshot?.summary.tradingDate ?? masterScreener.marketDate ?? '',
+        liveSnapshot?.summary.observedAt ?? '',
+        masterScreener.generatedAt ?? '',
+        fsDates.length,
+        fsDates[fsDates.length - 1] ?? '',
+        floorSheetStore.cacheVersion,
+        floorsheetWindowDays,
+        budgetNpr,
+      ]);
+
+      if (!refreshLive) {
+        const hit = intelResponseCache.get(cacheKey);
+        if (hit) {
+          sendSerializedEntry(req, res, hit);
+          return;
+        }
+      }
+
+      const payload = buildTradeDeskIntelligence({
+        marketStore: store,
+        floorSheetStore,
+        liveSnapshot,
+        masterScreener,
+        intelRepo: tradeDeskIntelRepo,
+        floorsheetWindowDays,
+        budgetNpr,
+      });
+
+      const entry = intelResponseCache.set(cacheKey, payload, 180_000);
+      sendSerializedEntry(req, res, entry);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build Trade Desk intelligence',
+      });
+    }
+  };
+
+  app.get('/api/trade-desk/intelligence', (req, res) => {
+    void handleTradeDeskIntelligence(req.query as Record<string, unknown>, req, res);
+  });
+
+  app.post('/api/trade-desk/intelligence', (req, res) => {
+    void handleTradeDeskIntelligence((req.body || {}) as Record<string, unknown>, req, res);
+  });
+
+  app.get('/api/trade-desk/floorsheet-nday', (req, res) => {
+    try {
+      const windowRaw = Number(req.query.windowDays ?? 20);
+      const windowDays = Number.isFinite(windowRaw)
+        ? Math.max(1, Math.min(90, Math.round(windowRaw)))
+        : 20;
+      const endDate =
+        typeof req.query.endDate === 'string' && isValidDateStr(req.query.endDate.trim())
+          ? req.query.endDate.trim()
+          : undefined;
+      const result = buildNDayFloorsheetUniverse({
+        floorSheetStore,
+        marketStore: store,
+        windowDays,
+        endDate,
+      });
+      res.json(result.response);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to build N-day floorsheet intelligence',
+      });
+    }
+  });
+
+  app.get('/api/paper-portfolios', (req, res) => {
+    try {
+      const activeAccountId = parsePortfolioId(req.query.activeAccountId);
+      const liveStocks = liveEngine.getCachedSnapshot()?.stocks ?? [];
+      res.json(multiPortfolioManager.getDashboard(activeAccountId, liveStocks));
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load multi-portfolio paper accounts',
+      });
+    }
+  });
+
+  app.get('/api/paper-portfolios/:id', (req, res) => {
+    try {
+      const accountId = parsePortfolioId(req.params.id);
+      const liveStocks = liveEngine.getCachedSnapshot()?.stocks ?? [];
+      res.json({
+        accountId,
+        state: multiPortfolioManager.getAccountState(accountId, liveStocks),
+      });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load paper account state',
+      });
+    }
+  });
+
+  app.post('/api/paper-portfolios/:id/config', (req, res) => {
+    try {
+      const accountId = parsePortfolioId(req.params.id);
+      const liveStocks = liveEngine.getCachedSnapshot()?.stocks ?? [];
+      const result = multiPortfolioManager.updateAccountConfig(
+        accountId,
+        (req.body || {}) as Record<string, unknown>,
+        liveStocks
+      );
+      intelResponseCache.clear();
+      res.json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to update paper account config',
+      });
+    }
+  });
+
+  app.post('/api/paper-portfolios/:id/buy', async (req, res) => {
+    const symbol = String(req.body?.symbol || '').trim().toUpperCase();
+    if (!isValidSymbol(symbol)) {
+      res.status(400).json({ error: 'Invalid ticker symbol' });
+      return;
+    }
+    try {
+      const accountId = parsePortfolioId(req.params.id);
+      const snap =
+        liveEngine.getCachedSnapshot() ?? (await liveEngine.getSnapshot(false).catch(() => null));
+      const result = multiPortfolioManager.executeBuy(
+        accountId,
+        {
+          symbol,
+          companyName: typeof req.body?.companyName === 'string' ? req.body.companyName : undefined,
+          sector: typeof req.body?.sector === 'string' ? req.body.sector : undefined,
+          shares: Number(req.body?.shares),
+          entryPrice: Number(req.body?.entryPrice),
+          stopLoss: Number(req.body?.stopLoss),
+          targets: Array.isArray(req.body?.targets)
+            ? req.body.targets.map((n: unknown) => Number(n))
+            : undefined,
+          methodId: typeof req.body?.methodId === 'string' ? req.body.methodId : undefined,
+          methodLabel:
+            typeof req.body?.methodLabel === 'string' ? req.body.methodLabel : undefined,
+          notes: typeof req.body?.notes === 'string' ? req.body.notes : undefined,
+          tags: Array.isArray(req.body?.tags) ? req.body.tags.map(String) : undefined,
+          tradingDate: snap?.summary.tradingDate,
+        },
+        snap?.stocks ?? []
+      );
+      tradeDeskResponseCache.clear();
+      res.json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to execute paper order',
+      });
+    }
+  });
+
+  app.post('/api/paper-portfolios/:id/close/:posId', (req, res) => {
+    try {
+      const accountId = parsePortfolioId(req.params.id);
+      const posId = String(req.params.posId || '').trim();
+      const liveStocks = liveEngine.getCachedSnapshot()?.stocks ?? [];
+      const result = multiPortfolioManager.closePosition(
+        accountId,
+        posId,
+        {
+          exitPrice: req.body?.exitPrice !== undefined ? Number(req.body.exitPrice) : undefined,
+          exitReason: req.body?.exitReason,
+          lessonNotes:
+            typeof req.body?.lessonNotes === 'string' ? req.body.lessonNotes : undefined,
+        },
+        liveStocks
+      );
+      tradeDeskResponseCache.clear();
+      res.json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to close paper position',
+      });
+    }
+  });
+
+  app.post('/api/paper-portfolios/queue/stage', (req, res) => {
+    try {
+      const accountId = parsePortfolioId(req.body?.accountId ?? 'manual_approval');
+      const rec = req.body?.recommendation as LiveRecommendationItem | undefined;
+      if (!rec || !rec.symbol || !isValidSymbol(rec.symbol)) {
+        res.status(400).json({ error: 'Valid recommendation object with symbol is required.' });
+        return;
+      }
+      const tabId = (typeof req.body?.tabId === 'string'
+        ? req.body.tabId
+        : rec.primaryTab || 'top_picks') as RecommendationTabId;
+      const queued = multiPortfolioManager.stageRecommendation({
+        accountId,
+        rec,
+        tabId,
+      });
+      res.json({ queued });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to stage recommendation to approval queue',
+      });
+    }
+  });
+
+  app.post('/api/paper-portfolios/queue/:queueId/approve', async (req, res) => {
+    try {
+      const queueId = String(req.params.queueId || '').trim();
+      const decisionNote =
+        typeof req.body?.decisionNote === 'string' ? req.body.decisionNote : undefined;
+      const snap =
+        liveEngine.getCachedSnapshot() ?? (await liveEngine.getSnapshot(false).catch(() => null));
+      const result = multiPortfolioManager.approveQueueItem(
+        queueId,
+        decisionNote,
+        snap?.stocks ?? []
+      );
+      intelResponseCache.clear();
+      tradeDeskResponseCache.clear();
+      res.json(result);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to approve queued setup',
+      });
+    }
+  });
+
+  app.post('/api/paper-portfolios/queue/:queueId/reject', (req, res) => {
+    try {
+      const queueId = String(req.params.queueId || '').trim();
+      const decisionNote =
+        typeof req.body?.decisionNote === 'string' ? req.body.decisionNote : undefined;
+      const item = multiPortfolioManager.rejectQueueItem(queueId, decisionNote);
+      intelResponseCache.clear();
+      res.json({ item });
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to reject queued setup',
+      });
+    }
+  });
+
+  app.post('/api/paper-portfolios/auto-execute', async (req, res) => {
+    try {
+      const snap =
+        liveEngine.getCachedSnapshot() ?? (await liveEngine.getSnapshot(false).catch(() => null));
+      const masterScreener = getCachedMasterScreener(true, 70);
+      const intel = buildTradeDeskIntelligence({
+        marketStore: store,
+        floorSheetStore,
+        liveSnapshot: snap,
+        masterScreener,
+        intelRepo: tradeDeskIntelRepo,
+        floorsheetWindowDays: 20,
+        budgetNpr: 200_000,
+      });
+      const result = multiPortfolioManager.autoExecuteTopSignals({
+        recommendations: intel.allRanked,
+        liveStocks: snap?.stocks ?? [],
+        maxNewTrades: Number(req.body?.maxNewTrades ?? 3),
+        tradingDate: intel.tradingDate,
+      });
+      intelResponseCache.clear();
+      tradeDeskResponseCache.clear();
+      res.json(result);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Auto-execution sweep failed',
+      });
+    }
+  });
+
+  app.post('/api/backtest/advanced', (req, res) => {
+    try {
+      const mode = req.body?.mode === 'compare' ? 'compare' : 'single';
+      if (mode === 'compare') {
+        res.json(compareAdvancedStrategies(store, req.body || {}, floorSheetStore));
+        return;
+      }
+      res.json(runAdvancedWalkForwardBacktest(store, req.body || {}, floorSheetStore));
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Advanced walk-forward backtest failed',
+      });
+    }
+  });
+
+  app.post('/api/portfolio/risk-benchmark', async (req, res) => {
+    try {
+      const portfolioType =
+        req.body?.portfolioType === 'paper_portfolio' ? 'paper_portfolio' : 'real_holdings';
+      const snap =
+        liveEngine.getCachedSnapshot() ?? (await liveEngine.getSnapshot(false).catch(() => null));
+      const liveStocks = snap?.stocks ?? [];
+
+      const paperState =
+        portfolioType === 'paper_portfolio'
+          ? multiPortfolioManager.getAccountState(parsePortfolioId(req.body?.accountId), liveStocks)
+          : liveEngine.getPaperTradingState();
+
+      const holdings =
+        portfolioType === 'paper_portfolio'
+          ? paperState.openPositions.map((p) => ({
+              symbol: p.symbol,
+              companyName: p.companyName,
+              sector: p.sector,
+              shares: p.shares,
+              buyPrice: p.entryPrice,
+              stopLoss: p.stopLoss,
+              targetPrice: p.targets[0] ?? null,
+            }))
+          : (Array.isArray(req.body?.holdings) ? req.body.holdings : []).map(
+              (h: Record<string, unknown>) => ({
+                symbol: String(h?.symbol || '').trim().toUpperCase(),
+                companyName: typeof h?.companyName === 'string' ? h.companyName : undefined,
+                sector: typeof h?.sector === 'string' ? h.sector : undefined,
+                shares: Number(h?.shares || 0),
+                buyPrice: Number(h?.buyPrice || 0),
+                stopLoss: h?.stopLoss !== undefined ? Number(h.stopLoss) : null,
+                targetPrice: h?.targetPrice !== undefined ? Number(h.targetPrice) : null,
+              })
+            );
+
+      const defaultPaperSymbols = liveEngine.getPaperTradingState().openPositions.map((p) => p.symbol);
+      const report = buildPortfolioRiskAndBenchmarkReport({
+        portfolioType,
+        accountLabel:
+          portfolioType === 'paper_portfolio'
+            ? `Paper Account (${parsePortfolioId(req.body?.accountId)})`
+            : 'MeroShare / TMS Real Holdings',
+        holdings,
+        liquidCashNpr:
+          portfolioType === 'paper_portfolio'
+            ? paperState.cashBalanceNpr
+            : Number(req.body?.liquidCashNpr ?? 0),
+        marketStore: store,
+        liveSnapshot: snap,
+        openPaperSymbols: defaultPaperSymbols,
+      });
+      res.json(report);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to evaluate portfolio risk benchmark',
+      });
+    }
   });
 
   app.post('/api/live/paper/close/:id', (req, res) => {
@@ -4695,6 +5251,7 @@ async function startServer() {
         },
         snap?.stocks ?? []
       );
+      tradeDeskResponseCache.clear();
       res.json(result);
     } catch (err) {
       res.status(400).json({
@@ -5077,6 +5634,56 @@ async function startServer() {
     } catch (err) {
       res.status(400).json({
         error: err instanceof Error ? err.message : 'Invalid floor sheet import payload',
+      });
+    }
+  });
+
+  app.get('/api/floorsheet/contracts', (req, res) => {
+    try {
+      const dates = floorSheetStore.getAvailableDates();
+      const tradingDate =
+        typeof req.query.date === 'string' && isValidDateStr(req.query.date)
+          ? req.query.date
+          : dates[dates.length - 1];
+      if (!tradingDate) {
+        res.status(404).json({ error: 'No floor sheet trading date archived' });
+        return;
+      }
+      const symbol =
+        typeof req.query.symbol === 'string' && req.query.symbol.trim()
+          ? req.query.symbol.trim().toUpperCase()
+          : undefined;
+      if (symbol && !isValidSymbol(symbol)) {
+        res.status(400).json({ error: 'Invalid ticker symbol' });
+        return;
+      }
+      const brokerId =
+        typeof req.query.brokerId === 'string' && req.query.brokerId.trim()
+          ? req.query.brokerId.trim()
+          : undefined;
+      const minAmount =
+        req.query.minAmount !== undefined && Number.isFinite(Number(req.query.minAmount))
+          ? Number(req.query.minAmount)
+          : undefined;
+      const sortBy = typeof req.query.sortBy === 'string' ? req.query.sortBy : 'amount';
+      const sortDir = req.query.sortDir === 'asc' ? 'asc' : 'desc';
+      const limit = req.query.limit !== undefined ? Number(req.query.limit) : 50;
+      const offset = req.query.offset !== undefined ? Number(req.query.offset) : 0;
+
+      const result = floorSheetStore.queryContractsPaginated({
+        tradingDate,
+        symbol,
+        brokerId,
+        minAmount,
+        sortBy,
+        sortDir,
+        limit: Number.isFinite(limit) ? limit : 50,
+        offset: Number.isFinite(offset) ? offset : 0,
+      });
+      res.json({ tradingDate, ...result });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to query floor sheet contracts',
       });
     }
   });
@@ -6038,6 +6645,7 @@ async function startServer() {
 
   const shutdownWatcher = () => {
     backgroundArchiveWatcher.stop();
+    closeAllAppDbs();
   };
   process.once('SIGINT', shutdownWatcher);
   process.once('SIGTERM', shutdownWatcher);
@@ -6045,16 +6653,72 @@ async function startServer() {
   serverReady = true;
   resolveServerReady();
 
-  // Pre-warm initial homepage caches asynchronously after readiness so first browser requests hit warm RAM
-  setTimeout(() => {
+  // Pre-warm initial homepage & Trade Desk caches asynchronously using yields so early HTTP hits never stall
+  const yieldTick = () => new Promise<void>((r) => setImmediate(r));
+  setTimeout(async () => {
     try {
       const latestDay = store.getDates().at(-1);
-      if (latestDay) {
-        getCachedMeta();
-        getCachedHomepagePulse(latestDay, 14, true);
-        getCachedHomepagePulse(latestDay, 20, true);
-        getCachedMasterScreener(true, 70);
-      }
+      if (!latestDay) return;
+      getCachedMetaEntry();
+      await yieldTick();
+      getCachedHomepagePulseEntry(latestDay, 14, true);
+      getCachedHomepagePulseEntry(latestDay, 20, true);
+      await yieldTick();
+      const masterScreener = getCachedMasterScreener(true, 70);
+      await yieldTick();
+
+      const liveSnapshot = liveEngine.getCachedSnapshot();
+      const paperPositions = liveEngine.getPaperTradingState().openPositions.map((p) => ({
+        id: p.id,
+        symbol: p.symbol,
+        shares: p.shares,
+        entryPrice: p.entryPrice,
+        stopLoss: p.stopLoss,
+        targets: p.targets,
+      }));
+      const fsDates = floorSheetStore.getAvailableDates();
+      const defaultPayload = buildTradeDeskRecommendations({
+        marketStore: store,
+        liveSnapshot,
+        masterScreener,
+        floorSheetStore,
+        phase5Archive,
+        heldHoldings: [],
+        paperPositions,
+        lookbackDays: 20,
+        deployBudgetNpr: 200_000,
+        deployGoal: 'balanced',
+        maxSingleStockPct: 25,
+        minAvgTurnCr: 0.35,
+        roundLot10: true,
+        positionalAlgoConfig: DEFAULT_CUSTOM_POSITIONAL_ALGO,
+      });
+      const baseWarmParts = [
+        liveSnapshot?.summary.tradingDate ?? masterScreener.marketDate ?? '',
+        liveSnapshot?.summary.observedAt ?? '',
+        masterScreener.generatedAt ?? '',
+        fsDates.length,
+        fsDates[fsDates.length - 1] ?? '',
+        floorSheetStore.cacheVersion,
+        20,
+        200_000,
+        'balanced',
+        25,
+        0.35,
+        true,
+        [],
+        paperPositions,
+      ];
+      tradeDeskResponseCache.set(
+        JSON.stringify([...baseWarmParts, DEFAULT_CUSTOM_POSITIONAL_ALGO]),
+        defaultPayload,
+        300_000
+      );
+      tradeDeskResponseCache.set(
+        JSON.stringify([...baseWarmParts, null]),
+        defaultPayload,
+        300_000
+      );
     } catch {
       // Non-fatal prewarm
     }

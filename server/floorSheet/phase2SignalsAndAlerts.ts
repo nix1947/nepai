@@ -144,6 +144,11 @@ export function buildPhase2Recommendations(params: {
       : []
   );
 
+  const recMarketWindow = params.marketStore.repo.getRecentWindowPrices(
+    universe.tradingDate,
+    25,
+    false
+  );
   const nowIso = new Date().toISOString();
   const recommendations: Phase2Recommendation[] = [];
 
@@ -152,7 +157,7 @@ export function buildPhase2Recommendations(params: {
       continue;
     }
 
-    const hist = params.marketStore.getSymbolHistory(row.symbol, universe.tradingDate, 22);
+    const hist = (recMarketWindow.bySymbol.get(row.symbol) ?? []).slice(-22);
     const eodLast = hist[hist.length - 1] ?? null;
     const avgRangePct =
       hist.length >= 3
@@ -500,22 +505,25 @@ export class Phase2AlertsEngine {
     this.filePath = resolved;
   }
 
-  private loadFile(): StoredAlertsFile {
-    if (!fs.existsSync(this.filePath)) {
-      return { version: 1, updatedAt: new Date().toISOString(), alerts: [] };
-    }
+  private bootstrapLegacyIfEmpty(): void {
+    const existing = this.floorSheetStore.repo.getAlerts<Phase2AlertEvent>('phase2', 1);
+    if (existing.length > 0 || !fs.existsSync(this.filePath)) return;
     try {
       const parsed = JSON.parse(fs.readFileSync(this.filePath, 'utf8')) as StoredAlertsFile;
-      if (!parsed || !Array.isArray(parsed.alerts)) {
-        return { version: 1, updatedAt: new Date().toISOString(), alerts: [] };
+      if (parsed && Array.isArray(parsed.alerts) && parsed.alerts.length > 0) {
+        this.floorSheetStore.repo.replaceAlerts('phase2', parsed.alerts);
       }
-      return parsed;
     } catch {
-      return { version: 1, updatedAt: new Date().toISOString(), alerts: [] };
+      // ignore invalid legacy alerts file
     }
   }
 
-  private saveFile(data: StoredAlertsFile): void {
+  private saveFileBackup(alerts: Phase2AlertEvent[]): void {
+    const data: StoredAlertsFile = {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      alerts,
+    };
     const dir = path.dirname(this.filePath);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
     const tmp = `${this.filePath}.${process.pid}.${Date.now()}.tmp`;
@@ -524,10 +532,8 @@ export class Phase2AlertsEngine {
   }
 
   public getAlertHistory(limit = 200): Phase2AlertEvent[] {
-    const file = this.loadFile();
-    return [...file.alerts]
-      .sort((a, b) => b.tradingDate.localeCompare(a.tradingDate) || b.createdAt.localeCompare(a.createdAt))
-      .slice(0, limit);
+    this.bootstrapLegacyIfEmpty();
+    return this.floorSheetStore.repo.getAlerts<Phase2AlertEvent>('phase2', limit);
   }
 
   public evaluateAndStoreAlerts(params: {
@@ -540,13 +546,13 @@ export class Phase2AlertsEngine {
     alertsForDate: Phase2AlertEvent[];
     history: Phase2AlertEvent[];
   } {
+    this.bootstrapLegacyIfEmpty();
     const universe = buildPhase2StockUniverse({
       floorSheetStore: this.floorSheetStore,
       marketStore: params.marketStore,
       date: params.date,
       configOverrides: params.configOverrides,
     });
-    const file = this.loadFile();
     if (!universe) {
       return {
         tradingDate: null,
@@ -557,9 +563,17 @@ export class Phase2AlertsEngine {
     }
 
     const cfg = sanitizePhase2Config(params.configOverrides);
-    const existingKeys = new Set(file.alerts.map((a) => a.dedupKey));
+    const existingAll = this.floorSheetStore.repo.getAlerts<Phase2AlertEvent>('phase2', 500);
+    const existingKeys = new Set(existingAll.map((a) => a.dedupKey));
     const alertsForDate: Phase2AlertEvent[] = [];
+    const newAlerts: Phase2AlertEvent[] = [];
     let newlyAddedCount = 0;
+
+    const alertMarketWindow = params.marketStore.repo.getRecentWindowPrices(
+      universe.tradingDate,
+      5,
+      false
+    );
 
     const pushAlert = (
       row: Phase2StockAnalysisRow,
@@ -586,7 +600,7 @@ export class Phase2AlertsEngine {
       alertsForDate.push(ev);
       if (!existingKeys.has(dedupKey)) {
         existingKeys.add(dedupKey);
-        file.alerts.push(ev);
+        newAlerts.push(ev);
         newlyAddedCount++;
       }
     };
@@ -594,7 +608,7 @@ export class Phase2AlertsEngine {
     for (const row of universe.stocks) {
       const m = row.metrics12;
       const c = row.sessionSummary.concentration;
-      const hist = params.marketStore.getSymbolHistory(row.symbol, universe.tradingDate, 3);
+      const hist = (alertMarketWindow.bySymbol.get(row.symbol) ?? []).slice(-3);
       const lastEod = hist[hist.length - 1] ?? null;
       const closePos =
         lastEod && lastEod.high > lastEod.low
@@ -760,9 +774,8 @@ export class Phase2AlertsEngine {
     }
 
     if (newlyAddedCount > 0) {
-      file.updatedAt = new Date().toISOString();
-      file.alerts.sort((a, b) => a.tradingDate.localeCompare(b.tradingDate));
-      this.saveFile(file);
+      this.floorSheetStore.repo.upsertAlerts('phase2', newAlerts);
+      this.saveFileBackup(this.floorSheetStore.repo.getAlerts<Phase2AlertEvent>('phase2', 500));
     }
 
     const sevRank = (s: Phase2AlertEvent['severity']) =>

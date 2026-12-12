@@ -457,11 +457,43 @@ export interface TradeDeskRecommendation {
     winProbabilityScore: number;
     nDayRefPrice: number | null;
     nDayMovePct: number | null;
+    brokerAccumPrice: number | null;
+    brokerAccumSource: 'Broker Accum Avg' | 'Floorsheet VWAP' | 'Consolidation VWAP' | null;
+    distFromAccumPct: number | null;
+    topAccumBrokersNote: string | null;
     consolidationDaysUsed: number;
     consolidationRangePct: number | null;
     isConsolidated: boolean;
     isVolumeBreakout: boolean;
     isFresh2To3PctMove: boolean;
+    isAccum2To3PctZone: boolean;
+    isLargeBrokerAccum: boolean;
+    isLeadingSector: boolean;
+    isSupportLineBreakout?: boolean;
+    supportLinePrice?: number | null;
+    supportLineSource?: 'S/R Support' | 'Demand Zone' | 'S/R Flip' | 'EMA20/Base Support' | null;
+    distFromSupportPct?: number | null;
+    setupArchetype?:
+      | 'Bottom Base + Support Breakout'
+      | 'Bottom Base Trend Start'
+      | 'Consolidation + Support Breakout'
+      | 'Support Line Volume Breakout'
+      | 'Consolidation Volume Breakout'
+      | null;
+    isBottomBaseBreakout?: boolean;
+    isTrendStart?: boolean;
+    bottomBreakoutScore?: number;
+    macroPositionPct?: number | null;
+    baseFloorPrice?: number | null;
+    baseCeilingPrice?: number | null;
+    baseBoxRangePct?: number | null;
+    volClusterSurgeRatio?: number | null;
+    volumeClusterDays?: number;
+    bottomPhaseLabel?:
+      | 'Bottom Base Trend Start'
+      | 'Support Re-Accumulation Breakout'
+      | 'Higher-Low Stage-2 Ignition'
+      | null;
     sweetSpotBand: 'EXACT_2_3_PCT' | 'NEAR_1_5_4_PCT' | 'OUTSIDE_RANGE';
     edgeReasons: string[];
   };
@@ -640,6 +672,9 @@ export interface TradeDeskResponse {
   strategyScanners?: Record<StrategyScannerId, TradeDeskRecommendation[]>;
   focusedPositionBreakouts?: TradeDeskRecommendation[];
   fresh2To3Breakouts?: TradeDeskRecommendation[];
+  precisionTop5Breakouts?: TradeDeskRecommendation[];
+  supportLineTop5Breakouts?: TradeDeskRecommendation[];
+  bottomBaseTop5Breakouts?: TradeDeskRecommendation[];
   positionalTrendPicks?: TradeDeskRecommendation[];
   positionalAlgoSummary?: {
     activePresetId: PositionalAlgoPresetId;

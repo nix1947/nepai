@@ -2,10 +2,13 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { MarketStore } from '../server/marketStore.ts';
 import { ShareSansarClient } from '../server/scraper.ts';
+import { closeAllAppDbs } from '../server/db/bootstrap.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const dataDir = path.resolve(__dirname, '..', 'data');
+const dataDir = process.env.NEPSE_DATA
+  ? path.resolve(process.env.NEPSE_DATA)
+  : path.resolve(__dirname, '..', 'data');
 
 function getKathmanduToday(): { dateStr: string; weekday: string } {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -30,29 +33,33 @@ async function main() {
   const isOffDay = weekday === 'Sat' || weekday === 'Sun';
 
   const store = new MarketStore(dataDir);
-  const scraper = new ShareSansarClient();
-  const res = await scraper.fetchLatestOrHoliday();
+  try {
+    const scraper = new ShareSansarClient();
+    const res = await scraper.fetchLatestOrHoliday();
 
-  if (res.status === 'no_data') {
-    console.log(`[Holiday / No Data] ${res.reason}. Skipping CSV write cleanly.`);
-    return;
-  }
-
-  if (store.hasDate(res.date)) {
-    if (isOffDay) {
-      console.log(
-        `[Off Day / Up To Date] NEPSE closed on ${weekday} (${todayNpt} NPT) and latest feed (${res.date}) is already archived.`
-      );
-    } else {
-      console.log(
-        `[Existing] data/${res.date}.csv is already present; preserving existing settled closing prices.`
-      );
+    if (res.status === 'no_data') {
+      console.log(`[Holiday / No Data] ${res.reason}. Skipping CSV write cleanly.`);
+      return;
     }
-    return;
-  }
 
-  const saved = store.saveDayRows(res.date, res.rows);
-  console.log(`Saved ${saved} rows to data/${res.date}.csv`);
+    if (store.hasDate(res.date)) {
+      if (isOffDay) {
+        console.log(
+          `[Off Day / Up To Date] NEPSE closed on ${weekday} (${todayNpt} NPT) and latest feed (${res.date}) is already archived.`
+        );
+      } else {
+        console.log(
+          `[Existing] data/${res.date}.csv is already present; preserving existing settled closing prices.`
+        );
+      }
+      return;
+    }
+
+    const saved = store.saveDayRows(res.date, res.rows);
+    console.log(`Saved ${saved} rows to data/${res.date}.csv and SQLite`);
+  } finally {
+    closeAllAppDbs();
+  }
 }
 
 main().catch((err) => {

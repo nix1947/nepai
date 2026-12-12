@@ -52,134 +52,165 @@ import { useCompareList, useWatchlist } from './hooks/useWatchlist';
 import type { MasterScreenerResponse } from './types/fundamental';
 import type { DailyAggregate, SchedulerStatus, SymbolInfo } from './types/market';
 import { formatTimeUntil } from './utils/format';
+import {
+  prefetchTradeDeskAndPaper,
+  readInstantCache,
+  writeInstantCache,
+} from './utils/clientCache';
 import { evaluateWatchlistAlerts } from './utils/plainEnglish';
 import { TodayBriefingView } from './views/TodayBriefingView';
 
-const CommandPaletteModal = lazy(() =>
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  loader: () => Promise<{ default: T }>
+): React.LazyExoticComponent<T> {
+  return lazy(async () => {
+    try {
+      return await loader();
+    } catch (firstErr) {
+      await new Promise((r) => setTimeout(r, 350));
+      try {
+        return await loader();
+      } catch (secondErr) {
+        try {
+          const lastReload = Number(window.sessionStorage.getItem('nepse_lazy_reload_at') || '0');
+          if (!lastReload || Date.now() - lastReload > 15_000) {
+            window.sessionStorage.setItem('nepse_lazy_reload_at', String(Date.now()));
+            window.location.reload();
+          }
+        } catch {
+          // ignore storage errors
+        }
+        throw secondErr ?? firstErr;
+      }
+    }
+  });
+}
+
+const CommandPaletteModal = lazyWithRetry(() =>
   import('./components/CommandPaletteModal').then((m) => ({ default: m.CommandPaletteModal }))
 );
-const CompareStocksDrawer = lazy(() =>
+const CompareStocksDrawer = lazyWithRetry(() =>
   import('./components/CompareStocksDrawer').then((m) => ({ default: m.CompareStocksDrawer }))
 );
-const OnboardingGuideModal = lazy(() =>
+const OnboardingGuideModal = lazyWithRetry(() =>
   import('./components/OnboardingGuideModal').then((m) => ({ default: m.OnboardingGuideModal }))
 );
-const OnboardingResumeBar = lazy(() =>
+const OnboardingResumeBar = lazyWithRetry(() =>
   import('./components/OnboardingGuideModal').then((m) => ({ default: m.OnboardingResumeBar }))
 );
-const WatchlistAlertsDrawer = lazy(() =>
+const WatchlistAlertsDrawer = lazyWithRetry(() =>
   import('./components/WatchlistAlertsDrawer').then((m) => ({ default: m.WatchlistAlertsDrawer }))
 );
 
-const AlgorithmsView = lazy(() =>
+const AlgorithmsView = lazyWithRetry(() =>
   import('./views/AlgorithmsView').then((m) => ({ default: m.AlgorithmsView }))
 );
-const AnalyzerView = lazy(() =>
+const AnalyzerView = lazyWithRetry(() =>
   import('./views/AnalyzerView').then((m) => ({ default: m.AnalyzerView }))
 );
-const AnnualReportView = lazy(() =>
+const AnnualReportView = lazyWithRetry(() =>
   import('./views/AnnualReportView').then((m) => ({ default: m.AnnualReportView }))
 );
-const CatalystCalendarView = lazy(() =>
+const CatalystCalendarView = lazyWithRetry(() =>
   import('./views/CatalystCalendarView').then((m) => ({ default: m.CatalystCalendarView }))
 );
-const FinancialsVaultView = lazy(() =>
+const FinancialsVaultView = lazyWithRetry(() =>
   import('./views/FinancialsVaultView').then((m) => ({ default: m.FinancialsVaultView }))
 );
-const FundamentalScreenerView = lazy(() =>
+const FundamentalScreenerView = lazyWithRetry(() =>
   import('./views/FundamentalScreenerView').then((m) => ({ default: m.FundamentalScreenerView }))
 );
-const MacroRisksView = lazy(() =>
+const MacroRisksView = lazyWithRetry(() =>
   import('./views/MacroRisksView').then((m) => ({ default: m.MacroRisksView }))
 );
-const MarketPulseView = lazy(() =>
+const MarketPulseView = lazyWithRetry(() =>
   import('./views/MarketPulseView').then((m) => ({ default: m.MarketPulseView }))
 );
-const MasterScreenerView = lazy(() =>
+const MasterScreenerView = lazyWithRetry(() =>
   import('./views/MasterScreenerView').then((m) => ({ default: m.MasterScreenerView }))
 );
-const OpportunityRadarView = lazy(() =>
+const OpportunityRadarView = lazyWithRetry(() =>
   import('./views/OpportunityRadarView').then((m) => ({ default: m.OpportunityRadarView }))
 );
-const OverviewView = lazy(() =>
+const OverviewView = lazyWithRetry(() =>
   import('./views/OverviewView').then((m) => ({ default: m.OverviewView }))
 );
-const PortfolioTradeDeskView = lazy(() =>
+const PortfolioTradeDeskView = lazyWithRetry(() =>
   import('./views/PortfolioTradeDeskView').then((m) => ({ default: m.PortfolioTradeDeskView }))
 );
-const FundamentallyRiskyView = lazy(() =>
+const FundamentallyRiskyView = lazyWithRetry(() =>
   import('./views/RiskIntelligenceViews').then((m) => ({ default: m.FundamentallyRiskyView }))
 );
-const TechnicallyRiskyView = lazy(() =>
+const TechnicallyRiskyView = lazyWithRetry(() =>
   import('./views/RiskIntelligenceViews').then((m) => ({ default: m.TechnicallyRiskyView }))
 );
-const CompositeDoNotBuyView = lazy(() =>
+const CompositeDoNotBuyView = lazyWithRetry(() =>
   import('./views/RiskIntelligenceViews').then((m) => ({ default: m.CompositeDoNotBuyView }))
 );
-const MarketOpportunityVsRiskView = lazy(() =>
+const MarketOpportunityVsRiskView = lazyWithRetry(() =>
   import('./views/RiskIntelligenceViews').then((m) => ({ default: m.MarketOpportunityVsRiskView }))
 );
-const ScannersView = lazy(() =>
+const ScannersView = lazyWithRetry(() =>
   import('./views/ScannersView').then((m) => ({ default: m.ScannersView }))
 );
-const SchedulerView = lazy(() =>
+const SchedulerView = lazyWithRetry(() =>
   import('./views/SchedulerView').then((m) => ({ default: m.SchedulerView }))
 );
-const SectorRotationView = lazy(() =>
+const SectorRotationView = lazyWithRetry(() =>
   import('./views/SectorRotationView').then((m) => ({ default: m.SectorRotationView }))
 );
-const SettingsView = lazy(() =>
+const SettingsView = lazyWithRetry(() =>
   import('./views/SettingsView').then((m) => ({ default: m.SettingsView }))
 );
-const SignalScorecardView = lazy(() =>
+const SignalScorecardView = lazyWithRetry(() =>
   import('./views/SignalScorecardView').then((m) => ({ default: m.SignalScorecardView }))
 );
-const StockExplorerView = lazy(() =>
+const StockExplorerView = lazyWithRetry(() =>
   import('./views/StockExplorerView').then((m) => ({ default: m.StockExplorerView }))
 );
-const StrategicOutlookView = lazy(() =>
+const StrategicOutlookView = lazyWithRetry(() =>
   import('./views/StrategicOutlookView').then((m) => ({ default: m.StrategicOutlookView }))
 );
-const LiveMarketView = lazy(() =>
+const LiveMarketView = lazyWithRetry(() =>
   import('./views/LiveMarketView').then((m) => ({ default: m.LiveMarketView }))
 );
-const TopTurnoverView = lazy(() =>
+const TopTurnoverView = lazyWithRetry(() =>
   import('./views/TopTurnoverView').then((m) => ({ default: m.TopTurnoverView }))
 );
-const TurnoverDirectionView = lazy(() =>
+const TurnoverDirectionView = lazyWithRetry(() =>
   import('./views/TurnoverDirectionView').then((m) => ({ default: m.TurnoverDirectionView }))
 );
-const ValuationView = lazy(() =>
+const ValuationView = lazyWithRetry(() =>
   import('./views/ValuationView').then((m) => ({ default: m.ValuationView }))
 );
-const FloorSheetDashboardView = lazy(() =>
+const FloorSheetDashboardView = lazyWithRetry(() =>
   import('./views/FloorSheetDashboardView').then((m) => ({ default: m.FloorSheetDashboardView }))
 );
-const BrokerIntelligenceView = lazy(() =>
+const BrokerIntelligenceView = lazyWithRetry(() =>
   import('./views/BrokerIntelligenceView').then((m) => ({ default: m.BrokerIntelligenceView }))
 );
-const StockFloorSheetView = lazy(() =>
+const StockFloorSheetView = lazyWithRetry(() =>
   import('./views/StockFloorSheetView').then((m) => ({ default: m.StockFloorSheetView }))
 );
-const TradingIntelligenceView = lazy(() =>
+const TradingIntelligenceView = lazyWithRetry(() =>
   import('./views/TradingIntelligenceView').then((m) => ({ default: m.TradingIntelligenceView }))
 );
-const TradeOpportunityRadarView = lazy(() =>
+const TradeOpportunityRadarView = lazyWithRetry(() =>
   import('./views/TradeOpportunityRadarView').then((m) => ({ default: m.TradeOpportunityRadarView }))
 );
-const MarketMemoryAndDnaView = lazy(() =>
+const MarketMemoryAndDnaView = lazyWithRetry(() =>
   import('./views/MarketMemoryAndDnaView').then((m) => ({ default: m.MarketMemoryAndDnaView }))
 );
-const MarketWidePhase2View = lazy(() =>
+const MarketWidePhase2View = lazyWithRetry(() =>
   import('./views/MarketWidePhase2View').then((m) => ({ default: m.MarketWidePhase2View }))
 );
-const RegulatoryIntelligenceView = lazy(() =>
+const RegulatoryIntelligenceView = lazyWithRetry(() =>
   import('./views/RegulatoryIntelligenceView').then((m) => ({ default: m.RegulatoryIntelligenceView }))
 );
-const CompanyArchiveDashboardView = lazy(() =>
+const CompanyArchiveDashboardView = lazyWithRetry(() =>
   import('./views/CompanyArchiveDashboardView').then((m) => ({ default: m.CompanyArchiveDashboardView }))
 );
-const KnowledgeFusionSetupsView = lazy(() =>
+const KnowledgeFusionSetupsView = lazyWithRetry(() =>
   import('./views/KnowledgeFusionSetupsView').then((m) => ({ default: m.KnowledgeFusionSetupsView }))
 );
 
@@ -329,9 +360,21 @@ export default function App() {
     system: false,
   });
 
-  const [dates, setDates] = useState<string[]>([]);
-  const [daily, setDaily] = useState<DailyAggregate[]>([]);
-  const [schedulerStatus, setSchedulerStatus] = useState<SchedulerStatus | null>(null);
+  const [initialMetaBoot] = useState<{
+    dates: string[];
+    daily: DailyAggregate[];
+    sched: SchedulerStatus | null;
+  } | null>(() =>
+    readInstantCache<{ dates: string[]; daily: DailyAggregate[]; sched: SchedulerStatus | null }>(
+      'nepse_app_meta_v1',
+      900_000
+    )
+  );
+  const [dates, setDates] = useState<string[]>(() => initialMetaBoot?.dates ?? []);
+  const [daily, setDaily] = useState<DailyAggregate[]>(() => initialMetaBoot?.daily ?? []);
+  const [schedulerStatus, setSchedulerStatus] = useState<SchedulerStatus | null>(
+    () => initialMetaBoot?.sched ?? null
+  );
   const [equityOnly, setEquityOnly] = useState<boolean>(true);
   const [explorerSymbol, setExplorerSymbol] = useState<string | null>(null);
   const [valuationSymbol, setValuationSymbol] = useState<string | null>(null);
@@ -351,15 +394,21 @@ export default function App() {
   const [navHistory, setNavHistory] = useState<
     Array<{ tab: NavTab; explorerSymbol: string | null; quantSymbol: string | null }>
   >([]);
-  const [loadingMeta, setLoadingMeta] = useState<boolean>(true);
+  const [loadingMeta, setLoadingMeta] = useState<boolean>(() => !initialMetaBoot);
   const [pulling, setPulling] = useState<boolean>(false);
   const [toast, setToast] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [darkMode, setDarkMode] = useState<boolean>(false);
-  const [allSymbols, setAllSymbols] = useState<SymbolInfo[]>([]);
+  const [allSymbols, setAllSymbols] = useState<SymbolInfo[]>(
+    () => readInstantCache<SymbolInfo[]>('nepse_symbols_v1', 900_000) ?? []
+  );
 
-  const [masterData, setMasterData] = useState<MasterScreenerResponse | null>(null);
-  const [loadingMaster, setLoadingMaster] = useState<boolean>(true);
+  const [masterData, setMasterData] = useState<MasterScreenerResponse | null>(() =>
+    readInstantCache<MasterScreenerResponse>('nepse_master_true_70_v1', 900_000)
+  );
+  const [loadingMaster, setLoadingMaster] = useState<boolean>(
+    () => !readInstantCache<MasterScreenerResponse>('nepse_master_true_70_v1', 900_000)
+  );
 
   const [paletteOpen, setPaletteOpen] = useState<boolean>(false);
   const [watchlistOpen, setWatchlistOpen] = useState<boolean>(false);
@@ -408,9 +457,16 @@ export default function App() {
       }
       const meta = await metaRes.json();
       const sched = await schedRes.json();
-      setDates(meta.dates || []);
-      setDaily(meta.daily || []);
+      const nextDates = meta.dates || [];
+      const nextDaily = meta.daily || [];
+      setDates(nextDates);
+      setDaily(nextDaily);
       setSchedulerStatus(sched);
+      writeInstantCache('nepse_app_meta_v1', {
+        dates: nextDates,
+        daily: nextDaily,
+        sched,
+      });
       setLoadingMeta(false);
     } catch (err) {
       if (attempt < 2) {
@@ -428,12 +484,20 @@ export default function App() {
   }, []);
 
   const loadMasterData = useCallback(async () => {
-    setLoadingMaster(true);
+    const cacheKey = `nepse_master_${equityOnly}_70_v1`;
+    const cached = readInstantCache<MasterScreenerResponse>(cacheKey, 900_000);
+    if (cached) {
+      setMasterData(cached);
+      setLoadingMaster(false);
+    } else {
+      setLoadingMaster(true);
+    }
     try {
       const res = await fetch(`/api/master-screener?equityOnly=${equityOnly}&annualWeightPct=70`);
       if (res.ok) {
         const body = (await res.json()) as MasterScreenerResponse;
         setMasterData(body);
+        writeInstantCache(cacheKey, body);
       }
     } catch {
       // Non-fatal; individual views can also fetch their own datasets
@@ -451,11 +515,24 @@ export default function App() {
   }, [loadMasterData]);
 
   useEffect(() => {
+    // Prefetch Portfolio & Trade Desk JS chunk + API data in background after initial paint
+    const timer = window.setTimeout(() => {
+      void import('./views/PortfolioTradeDeskView');
+      void prefetchTradeDeskAndPaper();
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
     const latest = dates[dates.length - 1];
     if (!latest) return;
     fetch(`/api/symbols?day=${encodeURIComponent(latest)}&equityOnly=${equityOnly}`)
       .then((r) => r.json())
-      .then((d) => setAllSymbols(d.symbols || []))
+      .then((d) => {
+        const syms = d.symbols || [];
+        setAllSymbols(syms);
+        if (equityOnly) writeInstantCache('nepse_symbols_v1', syms);
+      })
       .catch(() => null);
   }, [dates, equityOnly]);
 

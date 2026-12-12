@@ -94,34 +94,18 @@ function fmtX(v: number | null | undefined): string {
   return `${v.toFixed(2)}x`;
 }
 
-function cachePathFor(vault: FundamentalVault): string {
-  return path.join(vault.vaultDir, 'annual-deep-dive-cache.json');
-}
+import { loadDeepDiveCacheForVault, saveDeepDiveCacheForVault } from './fundamentalVault.ts';
 
 interface DeepDiveCacheShape {
   [key: string]: AnnualReportAiDeepDive | AnnualReportAiFyDistillation;
 }
 
 function loadRawCache(vault: FundamentalVault): DeepDiveCacheShape {
-  try {
-    const file = cachePathFor(vault);
-    if (!fs.existsSync(file)) return {};
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-      ? (parsed as DeepDiveCacheShape)
-      : {};
-  } catch {
-    return {};
-  }
+  return loadDeepDiveCacheForVault<DeepDiveCacheShape>(vault);
 }
 
 function saveRawCache(vault: FundamentalVault, cache: DeepDiveCacheShape): void {
-  try {
-    if (!fs.existsSync(vault.vaultDir)) fs.mkdirSync(vault.vaultDir, { recursive: true });
-    fs.writeFileSync(cachePathFor(vault), JSON.stringify(cache, null, 2), 'utf8');
-  } catch {
-    // ignore disk cache write failure
-  }
+  saveDeepDiveCacheForVault(vault, cache);
 }
 
 function isFyDistillation(v: unknown): v is AnnualReportAiFyDistillation {

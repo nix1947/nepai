@@ -16,11 +16,15 @@ import type {
   ShareSansarArchiveScrapeResponse,
 } from '../../src/types/fundamental.ts';
 import type { MarketStore } from '../marketStore.ts';
+import { getAppDb } from '../db/bootstrap.ts';
+import { FundamentalsRepository } from '../db/repositories/fundamentalsRepository.ts';
 import { scrapeHistoricalQuartersFromShareSansar } from '../financialScraper.ts';
 import { getNepseSector } from '../sectors.ts';
 import {
   FundamentalVault,
   ingestShareSansarHistoricalBackfill,
+  loadDeepDiveCacheForVault,
+  saveDeepDiveCacheForVault,
 } from './fundamentalVault.ts';
 import {
   classifySectorGroup,
@@ -210,12 +214,43 @@ function getLiveIntelCachePath(dataDir: string): string {
 }
 
 function loadManifest(dataDir: string): Record<string, KnowledgeArchiveDocument> {
+  const repo = new FundamentalsRepository(getAppDb(dataDir));
+  const dbRows = repo.listKnowledgeArchiveManifest();
+  if (dbRows.length > 0) {
+    const out: Record<string, KnowledgeArchiveDocument> = {};
+    for (const r of dbRows) {
+      out[r.docId] = {
+        ...(r.payload as unknown as KnowledgeArchiveDocument),
+        docId: r.docId,
+        symbol: r.symbol,
+        docType: r.docType as ArchiveDocumentType,
+        title: r.title,
+        sourceUrl: r.sourceUrl ?? '',
+        sha256: r.sha256 ?? '',
+        archivedAt: r.archivedAt,
+      };
+    }
+    return out;
+  }
   try {
     const p = getManifestPath(dataDir);
     if (!fs.existsSync(p)) return {};
     const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
     if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-      return parsed as Record<string, KnowledgeArchiveDocument>;
+      const map = parsed as Record<string, KnowledgeArchiveDocument>;
+      repo.upsertKnowledgeArchiveManifest(
+        Object.values(map).map((doc) => ({
+          docId: doc.docId,
+          symbol: doc.symbol,
+          docType: doc.docType,
+          title: doc.title,
+          sourceUrl: doc.sourceUrl ?? null,
+          sha256: doc.sha256 ?? null,
+          archivedAt: doc.archivedAt,
+          payload: doc as unknown as Record<string, unknown>,
+        }))
+      );
+      return map;
     }
     return {};
   } catch {
@@ -224,6 +259,19 @@ function loadManifest(dataDir: string): Record<string, KnowledgeArchiveDocument>
 }
 
 function saveManifest(dataDir: string, manifest: Record<string, KnowledgeArchiveDocument>): void {
+  const repo = new FundamentalsRepository(getAppDb(dataDir));
+  repo.upsertKnowledgeArchiveManifest(
+    Object.values(manifest).map((doc) => ({
+      docId: doc.docId,
+      symbol: doc.symbol,
+      docType: doc.docType,
+      title: doc.title,
+      sourceUrl: doc.sourceUrl ?? null,
+      sha256: doc.sha256 ?? null,
+      archivedAt: doc.archivedAt,
+      payload: doc as unknown as Record<string, unknown>,
+    }))
+  );
   const root = getArchiveRoot(dataDir);
   if (!fs.existsSync(root)) fs.mkdirSync(root, { recursive: true });
   fs.writeFileSync(getManifestPath(dataDir), JSON.stringify(manifest, null, 2), 'utf8');
@@ -283,32 +331,14 @@ export async function extractPdfTextSafe(buffer: Buffer): Promise<string> {
 }
 
 function loadDeepDiveCache(vault: FundamentalVault): Record<string, AnnualReportAiFyDistillation | unknown> {
-  try {
-    const file = path.join(vault.vaultDir, 'annual-deep-dive-cache.json');
-    if (!fs.existsSync(file)) return {};
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-      ? (parsed as Record<string, AnnualReportAiFyDistillation | unknown>)
-      : {};
-  } catch {
-    return {};
-  }
+  return loadDeepDiveCacheForVault(vault);
 }
 
 function saveDeepDiveCache(
   vault: FundamentalVault,
   cache: Record<string, AnnualReportAiFyDistillation | unknown>
 ): void {
-  try {
-    if (!fs.existsSync(vault.vaultDir)) fs.mkdirSync(vault.vaultDir, { recursive: true });
-    fs.writeFileSync(
-      path.join(vault.vaultDir, 'annual-deep-dive-cache.json'),
-      JSON.stringify(cache, null, 2),
-      'utf8'
-    );
-  } catch {
-    // ignore disk cache write failure
-  }
+  saveDeepDiveCacheForVault(vault, cache);
 }
 
 function getAiClient(): GoogleGenAI | null {
@@ -1982,13 +2012,20 @@ interface LivePolicyCacheMap {
 }
 
 function loadLivePolicyCache(dataDir: string): LivePolicyCacheMap {
+  const repo = new FundamentalsRepository(getAppDb(dataDir));
+  const fromDb = repo.getArchiveMisc<LivePolicyCacheMap>('live_policy_intel');
+  if (fromDb && typeof fromDb === 'object' && !Array.isArray(fromDb)) {
+    return fromDb;
+  }
   try {
     const p = getLiveIntelCachePath(dataDir);
     if (!fs.existsSync(p)) return {};
     const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-      ? (parsed as LivePolicyCacheMap)
-      : {};
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      repo.setArchiveMisc('live_policy_intel', parsed);
+      return parsed as LivePolicyCacheMap;
+    }
+    return {};
   } catch {
     return {};
   }
@@ -1996,6 +2033,8 @@ function loadLivePolicyCache(dataDir: string): LivePolicyCacheMap {
 
 function saveLivePolicyCache(dataDir: string, cache: LivePolicyCacheMap): void {
   try {
+    const repo = new FundamentalsRepository(getAppDb(dataDir));
+    repo.setArchiveMisc('live_policy_intel', cache);
     const p = getLiveIntelCachePath(dataDir);
     const dir = path.dirname(p);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });

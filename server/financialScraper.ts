@@ -1,6 +1,8 @@
 import * as cheerio from 'cheerio';
 import fs from 'fs';
 import path from 'path';
+import { getAppDb } from './db/bootstrap.ts';
+import { FundamentalsRepository } from './db/repositories/fundamentalsRepository.ts';
 import { computePeriodSortKey, parseNepalPeriodLabel } from './fundamental/nepalCalendar.ts';
 
 export interface FinancialTableRow {
@@ -502,10 +504,35 @@ export async function scrapeCompanyFinancials(
   const jsonPath = safeFinancialFilePath(finDir, pageSymbol, 'json');
   const csvPath = safeFinancialFilePath(finDir, pageSymbol, 'csv');
 
+  const repo = new FundamentalsRepository(getAppDb(dataDir));
+  repo.upsertFinancialSnapshot(snapshot);
   fs.writeFileSync(jsonPath, JSON.stringify(snapshot, null, 2), 'utf8');
   fs.writeFileSync(csvPath, buildFinancialCsv(snapshot), 'utf8');
 
   return snapshot;
+}
+
+function getRepoAndSeedIfEmpty(dataDir: string): FundamentalsRepository {
+  const repo = new FundamentalsRepository(getAppDb(dataDir));
+  if (repo.countFinancialSnapshots() === 0) {
+    const finDir = ensureFinancialDir(dataDir);
+    if (fs.existsSync(finDir)) {
+      const files = fs.readdirSync(finDir).filter((f) => f.endsWith('.json')).sort();
+      for (const file of files) {
+        try {
+          const parsed = JSON.parse(
+            fs.readFileSync(path.join(finDir, file), 'utf8')
+          ) as CompanyFinancialSnapshot;
+          if (parsed?.symbol && Array.isArray(parsed.tabs)) {
+            repo.upsertFinancialSnapshot(parsed);
+          }
+        } catch {
+          // skip corrupt json
+        }
+      }
+    }
+  }
+  return repo;
 }
 
 export function getSavedFinancials(
@@ -514,11 +541,19 @@ export function getSavedFinancials(
 ): CompanyFinancialSnapshot | null {
   const clean = symbol.trim().toUpperCase();
   if (!isValidSymbol(clean)) return null;
+  const repo = getRepoAndSeedIfEmpty(dataDir);
+  const fromDb = repo.getFinancialSnapshot(clean);
+  if (fromDb) return fromDb;
+
   const finDir = ensureFinancialDir(dataDir);
   const jsonPath = safeFinancialFilePath(finDir, clean, 'json');
   if (!fs.existsSync(jsonPath)) return null;
   try {
-    return JSON.parse(fs.readFileSync(jsonPath, 'utf8')) as CompanyFinancialSnapshot;
+    const parsed = JSON.parse(fs.readFileSync(jsonPath, 'utf8')) as CompanyFinancialSnapshot;
+    if (parsed?.symbol && Array.isArray(parsed.tabs)) {
+      repo.upsertFinancialSnapshot(parsed);
+    }
+    return parsed;
   } catch {
     return null;
   }
@@ -529,34 +564,16 @@ export function getSavedFinancialCsvPath(dataDir: string, symbol: string): strin
   if (!isValidSymbol(clean)) return null;
   const finDir = ensureFinancialDir(dataDir);
   const csvPath = safeFinancialFilePath(finDir, clean, 'csv');
-  return fs.existsSync(csvPath) ? csvPath : null;
+  if (fs.existsSync(csvPath)) return csvPath;
+  const fromDb = getSavedFinancials(dataDir, clean);
+  if (!fromDb) return null;
+  fs.writeFileSync(csvPath, buildFinancialCsv(fromDb), 'utf8');
+  return csvPath;
 }
 
 export function listSavedFinancials(dataDir: string): SavedFinancialIndexItem[] {
-  const finDir = ensureFinancialDir(dataDir);
-  const files = fs.readdirSync(finDir).filter((f) => f.endsWith('.json')).sort();
-  const list: SavedFinancialIndexItem[] = [];
-
-  for (const file of files) {
-    try {
-      const parsed = JSON.parse(
-        fs.readFileSync(path.join(finDir, file), 'utf8')
-      ) as CompanyFinancialSnapshot;
-      list.push({
-        symbol: parsed.symbol,
-        companyName: parsed.companyName,
-        sector: parsed.sector,
-        scrapedAt: parsed.scrapedAt,
-        periods: parsed.periods ?? [],
-        tabTitles: (parsed.tabs ?? []).map((t) => t.title),
-        jsonFile: `data/financial/${parsed.symbol}.json`,
-        csvFile: `data/financial/${parsed.symbol}.csv`,
-      });
-    } catch {
-      // skip corrupt json
-    }
-  }
-  return list;
+  const repo = getRepoAndSeedIfEmpty(dataDir);
+  return repo.listFinancialIndex();
 }
 
 export async function scrapeBatchFinancials(
@@ -1044,6 +1061,8 @@ export async function scrapeHistoricalQuartersFromShareSansar(
   }
 
   if (workingSnapshot) {
+    const repo = new FundamentalsRepository(getAppDb(dataDir));
+    repo.upsertFinancialSnapshot(workingSnapshot);
     const finDir = ensureFinancialDir(dataDir);
     const jsonPath = safeFinancialFilePath(finDir, pageSymbol, 'json');
     const csvPath = safeFinancialFilePath(finDir, pageSymbol, 'csv');

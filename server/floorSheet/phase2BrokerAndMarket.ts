@@ -8,10 +8,7 @@ import type {
   Phase2DetectionConfig,
 } from '../../src/types/phase2.ts';
 import type { MarketStore } from '../marketStore.ts';
-import {
-  buildBrokerMapForSession,
-  loadOrderedFloorSheetSessions,
-} from './floorSheetAnalytics.ts';
+import { loadOrderedFloorSheetSessions } from './floorSheetAnalytics.ts';
 import type { FloorSheetStore } from './floorSheetStore.ts';
 import {
   buildPhase2StockUniverse,
@@ -98,10 +95,10 @@ export function buildBrokerFingerprints(params: {
   >();
 
   for (const sess of loaded.sessions) {
-    const brokerMap = buildBrokerMapForSession(sess.session.contracts);
     const rowById = new Map(sess.brokers.map((b) => [b.brokerId, b]));
 
-    for (const [bId, acc] of brokerMap.entries()) {
+    for (const acc of sess.brokerPositions) {
+      const bId = acc.brokerId;
       if (cleanFilterId && bId !== cleanFilterId) continue;
 
       const row = rowById.get(bId);
@@ -129,7 +126,8 @@ export function buildBrokerFingerprints(params: {
         perBrokerStocks.set(bId, symMap);
       }
 
-      for (const [sym, st] of acc.stocks.entries()) {
+      for (const st of acc.positions) {
+        const sym = st.symbol;
         const symNet = st.buyValue - st.sellValue;
         const cur = symMap.get(sym) ?? {
           sessions: 0,
@@ -171,12 +169,32 @@ export function buildBrokerFingerprints(params: {
     }
   }
 
+  // Batch-load recent window from SQLite for causal forward 5D return lookups
+  const marketWindow = params.marketStore.repo.getRecentWindowPrices(
+    loaded.targetDate,
+    Math.max(40, totalSessions + 15),
+    false
+  );
+  const priceBySymDate = new Map<string, Map<string, number>>();
+  for (const [sym, rows] of marketWindow.bySymbol.entries()) {
+    const m = new Map<string, number>();
+    for (const r of rows) m.set(r.date, r.close);
+    priceBySymDate.set(sym, m);
+  }
+
   // Forward 5D return lookup helper strictly from MarketStore dates <= targetDate
   const forward5dReturn = (symbol: string, entryDate: string): number | null => {
     const idx = allDatesInMarket.indexOf(entryDate);
     if (idx === -1 || idx + 5 >= allDatesInMarket.length) return null;
     const exitDate = allDatesInMarket[idx + 5];
     if (exitDate > loaded.targetDate) return null;
+    const symMap = priceBySymDate.get(symbol);
+    const entryClose = symMap?.get(entryDate);
+    const exitClose = symMap?.get(exitDate);
+    if (entryClose !== undefined && exitClose !== undefined) {
+      if (entryClose <= 0 || exitClose <= 0) return null;
+      return round2(((exitClose - entryClose) / entryClose) * 100);
+    }
     const hist = params.marketStore.getSymbolHistory(symbol, exitDate, 10);
     const entryRow = hist.find((r) => r.date === entryDate);
     const exitRow = hist.find((r) => r.date === exitDate);

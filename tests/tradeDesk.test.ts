@@ -10,6 +10,7 @@ import { computeMasterScreener } from '../server/fundamental/masterScreenerEngin
 import { FundamentalVault } from '../server/fundamental/fundamentalVault.ts';
 import { RegulatoryKnowledgeBase } from '../server/fundamental/regulatoryKnowledgeBase.ts';
 import { MarketStore } from '../server/marketStore.ts';
+import { classifyConsolidatedBreakout } from '../server/tradeDesk/breakoutDetectionEngine.ts';
 import { buildTradeDeskRecommendations } from '../server/tradeDesk/tradeDeskEngine.ts';
 import type { MasterScreenerResponse, MasterScreenerRow } from '../src/types/fundamental.ts';
 import type { LiveStockQuantum, LiveTerminalSnapshot } from '../src/types/liveMarket.ts';
@@ -1571,5 +1572,811 @@ test('Adaptive knowledge-based and Custom Positional Trend Algorithms rank, adap
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('precisionTop5Breakouts caps at max 5 scripts and prioritizes leading-sector volume breakouts 2-3% above broker accumulation price', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    const floorSheetStore = new FloorSheetStore(tmpDir);
+    const vault = new FundamentalVault(tmpDir);
+    const regKb = new RegulatoryKnowledgeBase(tmpDir);
+
+    const symbols = ['SNIP1', 'SNIP2', 'SNIP3', 'SNIP4', 'SNIP5', 'SNIP6', 'EXT99'];
+    // Seed 20 trading sessions of tight consolidation around Rs 500
+    for (let i = 0; i < 20; i++) {
+      const date = `2026-11-${String(i + 1).padStart(2, '0')}`;
+      marketStore.saveDayRows(
+        date,
+        symbols.map((sym, idx) =>
+          makePriceRow(date, sym, {
+            open: sym === 'EXT99' ? 400 + i * 5 : 498 + (idx % 2),
+            high: sym === 'EXT99' ? 406 + i * 5 : 504,
+            low: sym === 'EXT99' ? 396 + i * 5 : 495,
+            close: sym === 'EXT99' ? 403 + i * 5 : 500,
+            ltp: sym === 'EXT99' ? 403 + i * 5 : 500,
+            volume: 42_000,
+            turnover: 21_000_000,
+          })
+        )
+      );
+    }
+
+    // Seed 3 floorsheet sessions where broker #58 & #49 accumulate SNIP1..SNIP6 near Rs 500
+    const fsDates = ['2026-11-18', '2026-11-19', '2026-11-20'];
+    const sellers = ['11', '12', '13', '14', '15', '16'];
+    fsDates.forEach((date) => {
+      const contracts: Array<{
+        contractId: string;
+        symbol: string;
+        buyerBrokerId: string;
+        sellerBrokerId: string;
+        quantity: number;
+        rate: number;
+        amount: number;
+        tradingDate: string;
+      }> = [];
+      symbols.forEach((sym) => {
+        const rate = sym === 'EXT99' ? 470 : 500;
+        sellers.forEach((brk, rIdx) => {
+          contracts.push({
+            contractId: `${date}-${sym}-${rIdx}`,
+            symbol: sym,
+            buyerBrokerId: rIdx < 4 ? '58' : '49',
+            sellerBrokerId: brk,
+            quantity: 2500,
+            rate,
+            amount: 2500 * rate,
+            tradingDate: date,
+          });
+        });
+      });
+      floorSheetStore.saveSession(
+        normalizeAndValidateFloorSheetRows(contracts, {
+          tradingDate: date,
+          source: 'NEPSE Official',
+          sourceUrl: null,
+        })
+      );
+    });
+
+    const baseScreener = computeMasterScreener(marketStore, vault, regKb, {
+      equityOnly: false,
+      benchmarkFdRatePct: 6.5,
+      annualWeightPct: 70,
+    });
+    const baseRow = baseScreener.rows[0];
+    const masterScreener: MasterScreenerResponse = {
+      ...baseScreener,
+      marketDate: '2026-12-01',
+      rows: symbols.map((sym, idx) => {
+        const ltp = sym === 'EXT99' ? 540 : 512.5 + idx * 0.5;
+        return {
+          ...baseRow,
+          symbol: sym,
+          companyName: `${sym} Hydro Ltd`,
+          sector: 'Hydropower',
+          ltp,
+          changePct: 2.8,
+          hasFundamentalData: true,
+          masterScore: 79 - idx,
+          valuation: {
+            ...baseRow.valuation,
+            compositeFairValue: ltp * 1.25,
+            marginOfSafetyPct: 20,
+            fdSpreadPct: 2.3,
+          },
+          fundamentals: {
+            ...baseRow.fundamentals,
+            overallScore: 80 - idx,
+            verdict: 'BUY',
+            lockInOverhangFlag: false,
+            regulatoryStanding: 'Clean',
+            roePct: 18,
+          },
+        };
+      }),
+    };
+
+    const liveSnapshot: LiveTerminalSnapshot = {
+      summary: {
+        tradingDate: '2026-12-01',
+        observedAt: '2026-12-01T08:45:00.000Z',
+        nepseAsOf: '14:30:00',
+        marketStatus: 'OPEN',
+        dataMode: 'LIVE',
+        sourceName: 'TestFeed',
+        sourceLatencyMs: 20,
+        pollIntervalMs: 15000,
+        sessionProgressPct: 80,
+        timeNormalized: false,
+        baselineHorizon: '20d',
+        baselineWindowLabel: '20D',
+        nepseIndex: {
+          id: 58,
+          name: 'NEPSE Index',
+          currentValue: 2720,
+          change: 24,
+          perChange: 0.89,
+          high: 2725,
+          low: 2694,
+          previousClose: 2696,
+        },
+        sensitiveIndex: null,
+        floatIndex: null,
+        sensitiveFloatIndex: null,
+        sectorIndices: [],
+        totalTurnover: 4_500_000_000,
+        totalVolume: 8_800_000,
+        totalTransactions: 43_000,
+        totalScripsTraded: 285,
+        advancers: 172,
+        decliners: 52,
+        unchanged: 16,
+        adRatio: 3.3,
+        breadthPct: 77,
+        buyingPressurePct: 68,
+        sellingPressurePct: 20,
+        neutralPressurePct: 12,
+        sentimentScore: 75,
+        sentimentLabel: 'Bullish',
+        sentimentExplanation: 'Leading sector accumulation',
+        fiveMinuteShiftSummary: 'Clean volume breakout',
+        unavailableLimitations: [],
+        lastError: null,
+      },
+      stocks: symbols.map((sym, idx) => {
+        const ltp = sym === 'EXT99' ? 540 : 512.5 + idx * 0.5;
+        return makeStockQuantum(sym, {
+          ltp,
+          open: sym === 'EXT99' ? 525 : 501,
+          high: ltp + 1,
+          low: sym === 'EXT99' ? 522 : 500,
+          prevClose: sym === 'EXT99' ? 498 : 500,
+          changePct: sym === 'EXT99' ? 8.4 : 2.5 + idx * 0.1,
+          closePosPct: 92,
+          vwap: ltp - 3,
+          vwapSpreadPct: 0.6,
+          volume: 140_000 - idx * 4_000,
+          turnover: (140_000 - idx * 4_000) * (ltp - 3),
+          rvol: 3.1 - idx * 0.1,
+          rto: 3.0 - idx * 0.1,
+          breakoutWatch: {
+            stage: 'Breaking Out',
+            high20d: 504,
+            high60d: 520,
+            distTo20dHighPct: 1.6,
+            distToIntradayHighPct: 0.2,
+            volumeConfirmed: true,
+            note: 'Volume breakout from coil',
+          },
+        });
+      }),
+      categoryCounts: {
+        all: symbols.length,
+        early_momentum: 6,
+        volume_breakouts: 6,
+        turnover_explosion: 6,
+        price_breakout: 6,
+        accumulation_like: 6,
+        selling_pressure: 0,
+        high_rvol: 7,
+        high_rto: 7,
+        momentum_reversal: 0,
+        unusual_activity: 6,
+        potential_breakout: 0,
+        weakening_momentum: 0,
+      },
+      sectorRotations: [
+        {
+          sector: 'Hydropower',
+          currentSharePct: 35,
+          avg5dSharePct: 27,
+          avg20dSharePct: 24,
+          shareDelta5dPct: 8,
+          shareDelta20dPct: 11,
+          indexChangePct: 1.8,
+          avgChangePct: 2.1,
+          breadthRatio: 0.82,
+          turnover: 1_500_000_000,
+          rotationPhase: 'Rotating In (Leading)',
+          topLeaders: [{ symbol: 'SNIP1', changePct: 2.5, rvol: 3.1, turnover: 70_000_000 }],
+        },
+      ],
+      dataQuality: {
+        activeSource: 'TestFeed',
+        fallbackActive: false,
+        fallbackReason: null,
+        lastSuccessAt: '2026-12-01T08:45:00.000Z',
+        pollLatencyMs: 20,
+        avgLatencyMs: 20,
+        totalPolls: 1,
+        failedPolls: 0,
+        consecutiveFailures: 0,
+        uptimePct: 100,
+        stocksTotal: symbols.length,
+        stocksWithVolume: symbols.length,
+        missingVwapCount: 0,
+        missingTxCount: 0,
+        staleQuoteCount: 0,
+        inconsistentCount: 0,
+        recentPolls: [],
+      },
+      pulses: [],
+      alerts: [],
+      rules: [],
+    };
+
+    const res = buildTradeDeskRecommendations({
+      marketStore,
+      floorSheetStore,
+      liveSnapshot,
+      masterScreener,
+      lookbackDays: 20,
+      deployBudgetNpr: 200_000,
+    });
+
+    assert.ok(res.precisionTop5Breakouts);
+    assert.ok(res.precisionTop5Breakouts.length >= 1);
+    assert.ok(res.precisionTop5Breakouts.length <= 5, 'Should strictly cap precisionTop5Breakouts at <= 5');
+    assert.equal(res.precisionTop5Breakouts.some((x) => x.symbol === 'EXT99'), false);
+
+    const topPick = res.precisionTop5Breakouts[0];
+    assert.equal(topPick.freshBreakoutEdge?.brokerAccumSource, 'Broker Accum Avg');
+    assert.equal(topPick.freshBreakoutEdge?.brokerAccumPrice, 500);
+    assert.ok(
+      (topPick.freshBreakoutEdge?.distFromAccumPct ?? 0) >= 2 &&
+        (topPick.freshBreakoutEdge?.distFromAccumPct ?? 0) <= 3.5
+    );
+    assert.equal(topPick.freshBreakoutEdge?.isAccum2To3PctZone, true);
+    assert.equal(topPick.freshBreakoutEdge?.isLargeBrokerAccum, true);
+    assert.equal(topPick.freshBreakoutEdge?.isLeadingSector, true);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('supportLineTop5Breakouts & precisionTop5Breakouts detect high-volume support-line breakouts even without flat <15% coil', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    const floorSheetStore = new FloorSheetStore(tmpDir);
+    const vault = new FundamentalVault(tmpDir);
+    const regKb = new RegulatoryKnowledgeBase(tmpDir);
+
+    // Seed 24 sessions for SUPBO: swings up to 595 (~19% range), then pulls back and tests support around Rs 500 for 5 days
+    for (let i = 0; i < 24; i++) {
+      const date = `2026-11-${String(i + 1).padStart(2, '0')}`;
+      let close = 502;
+      let high = 508;
+      let low = 498;
+      if (i < 12) {
+        close = 505 + i * 7.5; // climbs to 587
+        high = close + 6;
+        low = close - 5;
+      } else if (i < 18) {
+        close = 580 - (i - 12) * 14; // pulls back cleanly to ~510
+        high = close + 5;
+        low = close - 5;
+      } else {
+        // Tests horizontal support around Rs 498-502 for 6 days
+        close = 501 + (i % 2);
+        high = 506;
+        low = 498;
+      }
+      marketStore.saveDayRows(date, [
+        makePriceRow(date, 'SUPBO', {
+          open: close - 2,
+          high,
+          low,
+          close,
+          ltp: close,
+          volume: 40_000,
+          turnover: 20_500_000,
+        }),
+      ]);
+    }
+
+    // Seed 3 floorsheet sessions of broker #58 accumulating SUPBO near Rs 501
+    const fsDates = ['2026-11-22', '2026-11-23', '2026-11-24'];
+    const sellers = ['11', '12', '13', '14', '15', '16'];
+    fsDates.forEach((date) => {
+      const contracts = sellers.map((brk, idx) => ({
+        contractId: `${date}-SUPBO-${idx}`,
+        symbol: 'SUPBO',
+        buyerBrokerId: idx < 4 ? '58' : '49',
+        sellerBrokerId: brk,
+        quantity: 2200,
+        rate: 501,
+        amount: 2200 * 501,
+        tradingDate: date,
+      }));
+      floorSheetStore.saveSession(
+        normalizeAndValidateFloorSheetRows(contracts, {
+          tradingDate: date,
+          source: 'NEPSE Official',
+          sourceUrl: null,
+        })
+      );
+    });
+
+    const baseScreener = computeMasterScreener(marketStore, vault, regKb, {
+      equityOnly: false,
+      benchmarkFdRatePct: 6.5,
+      annualWeightPct: 70,
+    });
+    const baseRow = baseScreener.rows[0];
+    const masterScreener: MasterScreenerResponse = {
+      ...baseScreener,
+      marketDate: '2026-12-01',
+      rows: [
+        {
+          ...baseRow,
+          symbol: 'SUPBO',
+          companyName: 'SUPBO Hydro Ltd',
+          sector: 'Hydropower',
+          ltp: 514,
+          changePct: 2.6,
+          hasFundamentalData: true,
+          masterScore: 78,
+          valuation: {
+            ...baseRow.valuation,
+            compositeFairValue: 640,
+            marginOfSafetyPct: 19.7,
+            fdSpreadPct: 2.3,
+          },
+          fundamentals: {
+            ...baseRow.fundamentals,
+            overallScore: 80,
+            verdict: 'BUY',
+            lockInOverhangFlag: false,
+            regulatoryStanding: 'Clean',
+            roePct: 18,
+          },
+        },
+      ],
+    };
+
+    const liveSnapshot: LiveTerminalSnapshot = {
+      summary: {
+        tradingDate: '2026-12-01',
+        observedAt: '2026-12-01T08:45:00.000Z',
+        nepseAsOf: '14:30:00',
+        marketStatus: 'OPEN',
+        dataMode: 'LIVE',
+        sourceName: 'TestFeed',
+        sourceLatencyMs: 20,
+        pollIntervalMs: 15000,
+        sessionProgressPct: 80,
+        timeNormalized: false,
+        baselineHorizon: '20d',
+        baselineWindowLabel: '20D',
+        nepseIndex: {
+          id: 58,
+          name: 'NEPSE Index',
+          currentValue: 2720,
+          change: 24,
+          perChange: 0.89,
+          high: 2725,
+          low: 2694,
+          previousClose: 2696,
+        },
+        sensitiveIndex: null,
+        floatIndex: null,
+        sensitiveFloatIndex: null,
+        sectorIndices: [],
+        totalTurnover: 4_500_000_000,
+        totalVolume: 8_800_000,
+        totalTransactions: 43_000,
+        totalScripsTraded: 285,
+        advancers: 172,
+        decliners: 52,
+        unchanged: 16,
+        adRatio: 3.3,
+        breadthPct: 77,
+        buyingPressurePct: 68,
+        sellingPressurePct: 20,
+        neutralPressurePct: 12,
+        sentimentScore: 75,
+        sentimentLabel: 'Bullish',
+        sentimentExplanation: 'Leading sector support bounce',
+        fiveMinuteShiftSummary: 'Support line volume breakout',
+        unavailableLimitations: [],
+        lastError: null,
+      },
+      stocks: [
+        makeStockQuantum('SUPBO', {
+          ltp: 514,
+          open: 502,
+          high: 515,
+          low: 500,
+          prevClose: 501,
+          changePct: 2.6,
+          closePosPct: 93,
+          vwap: 510,
+          vwapSpreadPct: 0.78,
+          volume: 130_000,
+          turnover: 66_300_000,
+          rvol: 3.1,
+          rto: 3.2,
+        }),
+      ],
+      categoryCounts: {
+        all: 1,
+        early_momentum: 1,
+        volume_breakouts: 1,
+        turnover_explosion: 1,
+        price_breakout: 1,
+        accumulation_like: 1,
+        selling_pressure: 0,
+        high_rvol: 1,
+        high_rto: 1,
+        momentum_reversal: 0,
+        unusual_activity: 1,
+        potential_breakout: 0,
+        weakening_momentum: 0,
+      },
+      sectorRotations: [
+        {
+          sector: 'Hydropower',
+          currentSharePct: 35,
+          avg5dSharePct: 27,
+          avg20dSharePct: 24,
+          shareDelta5dPct: 8,
+          shareDelta20dPct: 11,
+          indexChangePct: 1.8,
+          avgChangePct: 2.1,
+          breadthRatio: 0.82,
+          turnover: 1_500_000_000,
+          rotationPhase: 'Rotating In (Leading)',
+          topLeaders: [{ symbol: 'SUPBO', changePct: 2.6, rvol: 3.1, turnover: 66_300_000 }],
+        },
+      ],
+      dataQuality: {
+        activeSource: 'TestFeed',
+        fallbackActive: false,
+        fallbackReason: null,
+        lastSuccessAt: '2026-12-01T08:45:00.000Z',
+        pollLatencyMs: 20,
+        avgLatencyMs: 20,
+        totalPolls: 1,
+        failedPolls: 0,
+        consecutiveFailures: 0,
+        uptimePct: 100,
+        stocksTotal: 1,
+        stocksWithVolume: 1,
+        missingVwapCount: 0,
+        missingTxCount: 0,
+        staleQuoteCount: 0,
+        inconsistentCount: 0,
+        recentPolls: [],
+      },
+      pulses: [],
+      alerts: [],
+      rules: [],
+    };
+
+    const res = buildTradeDeskRecommendations({
+      marketStore,
+      floorSheetStore,
+      liveSnapshot,
+      masterScreener,
+      lookbackDays: 20,
+      deployBudgetNpr: 200_000,
+    });
+
+    assert.ok(res.supportLineTop5Breakouts && res.supportLineTop5Breakouts.length === 1);
+    assert.ok(res.precisionTop5Breakouts && res.precisionTop5Breakouts.length === 1);
+    const supPick = res.supportLineTop5Breakouts[0];
+    assert.equal(supPick.symbol, 'SUPBO');
+    assert.equal(supPick.freshBreakoutEdge?.isSupportLineBreakout, true);
+    assert.ok((supPick.freshBreakoutEdge?.supportLinePrice ?? 0) >= 495);
+    assert.ok(
+      (supPick.freshBreakoutEdge?.distFromSupportPct ?? 0) >= 1.0 &&
+        (supPick.freshBreakoutEdge?.distFromSupportPct ?? 0) <= 5.0
+    );
+    assert.ok(
+      supPick.freshBreakoutEdge?.setupArchetype?.includes('Support')
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('bottomBaseTop5Breakouts & classifyConsolidatedBreakout detect flat bottom-base consolidation volume breakouts & trend starts while rejecting top-extended names', () => {
+  // 1. Direct classifyConsolidatedBreakout check for bottom base trend-start
+  const boRead = classifyConsolidatedBreakout({
+    ltp: 325,
+    open: 312,
+    high: 326,
+    low: 310,
+    prevClose: 310,
+    changePct: 4.84,
+    prev20High: 318,
+    prev20Low: 295,
+    prev60High: 320,
+    supportLevel: 300,
+    recentLow5d: 302,
+    rvol20: 2.6,
+    rto20: 2.8,
+    closePosPct: 93,
+    volatilityContractionRatio: 0.72,
+    volumeDryUpThenExpand: true,
+    floorsheetNasAvg: 24,
+    floorsheetDistributionWarning: false,
+    nepse20dReturnPct: 1.5,
+    sectorAvg20dReturnPct: 2.4,
+    macroLow: 285,
+    macroHigh: 650,
+    baseFloor: 295,
+    baseCeiling: 320,
+    baseBoxRangePct: 8.47,
+    volClusterSurgeRatio: 3.4,
+    isTrendStart: true,
+  });
+  assert.equal(boRead.flags.bottomBaseTrendStart, true);
+  assert.equal(boRead.classification, 'Strong Breakout');
+  assert.ok(boRead.reasons.some((r) => r.includes('Bottom base trend-start')));
+
+  // 2. Full engine test: 50 sessions -> BOTM1 drops from 460 -> consolidates 35D flat on Rs 296-318 support with dry volume, then erupts on 3D volume cluster; TOPX1 sits near 95% macro high
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    const floorSheetStore = new FloorSheetStore(tmpDir);
+    const vault = new FundamentalVault(tmpDir);
+    const regKb = new RegulatoryKnowledgeBase(tmpDir);
+
+    const start = new Date('2026-09-01T00:00:00Z');
+    for (let i = 0; i < 50; i++) {
+      const dt = new Date(start.getTime() + i * 86_400_000).toISOString().slice(0, 10);
+      let botmClose = 305;
+      let botmHigh = 314;
+      let botmLow = 298;
+      let botmVol = 22_000;
+      if (i < 12) {
+        // Prior peak at 460 bleeding down into base
+        botmClose = 460 - i * 12;
+        botmHigh = botmClose + 6;
+        botmLow = botmClose - 6;
+        botmVol = 28_000;
+      } else if (i < 47) {
+        // Long quiet flat base along Rs 296-316 bottom support
+        botmClose = 304 + (i % 4) * 2;
+        botmHigh = 315;
+        botmLow = 297;
+        botmVol = 18_000;
+      } else {
+        // Last 3 prior sessions: clustered volume ignition off base ceiling
+        botmClose = 315 + (i - 47) * 3;
+        botmHigh = botmClose + 3;
+        botmLow = botmClose - 3;
+        botmVol = 72_000;
+      }
+
+      const topxClose = 300 + i * 4.5; // straight up to 520 near macro high
+      marketStore.saveDayRows(dt, [
+        makePriceRow(dt, 'BOTM1', {
+          open: botmClose - 2,
+          high: botmHigh,
+          low: botmLow,
+          close: botmClose,
+          ltp: botmClose,
+          w52_high: 480,
+          w52_low: 292,
+          volume: botmVol,
+          turnover: botmVol * botmClose,
+        }),
+        makePriceRow(dt, 'TOPX1', {
+          open: topxClose - 2,
+          high: topxClose + 3,
+          low: topxClose - 3,
+          close: topxClose,
+          ltp: topxClose,
+          w52_high: 530,
+          w52_low: 290,
+          volume: 45_000,
+          turnover: 45_000 * topxClose,
+        }),
+      ]);
+    }
+
+    const baseScreener = computeMasterScreener(marketStore, vault, regKb, {
+      equityOnly: false,
+      benchmarkFdRatePct: 6.5,
+      annualWeightPct: 70,
+    });
+    const baseRow = baseScreener.rows[0];
+    const mkMaster = (sym: string, ltp: number): MasterScreenerRow => ({
+      ...baseRow,
+      symbol: sym,
+      companyName: `${sym} Hydro Ltd`,
+      sector: 'Hydropower',
+      ltp,
+      changePct: 3.1,
+      hasFundamentalData: true,
+      masterScore: 78,
+      valuation: {
+        ...baseRow.valuation,
+        compositeFairValue: ltp * 1.28,
+        marginOfSafetyPct: 21,
+        fdSpreadPct: 2.3,
+      },
+      fundamentals: {
+        ...baseRow.fundamentals,
+        overallScore: 79,
+        verdict: 'BUY',
+        lockInOverhangFlag: false,
+        regulatoryStanding: 'Clean',
+        roePct: 18,
+      },
+    });
+
+    const masterScreener: MasterScreenerResponse = {
+      ...baseScreener,
+      marketDate: '2026-10-25',
+      rows: [mkMaster('BOTM1', 325), mkMaster('TOPX1', 535)],
+    };
+
+    const liveSnapshot: LiveTerminalSnapshot = {
+      summary: {
+        tradingDate: '2026-10-25',
+        observedAt: '2026-10-25T08:45:00.000Z',
+        nepseAsOf: '14:30:00',
+        marketStatus: 'OPEN',
+        dataMode: 'LIVE',
+        sourceName: 'TestFeed',
+        sourceLatencyMs: 20,
+        pollIntervalMs: 15000,
+        sessionProgressPct: 80,
+        timeNormalized: false,
+        baselineHorizon: '20d',
+        baselineWindowLabel: '20D',
+        nepseIndex: {
+          id: 58,
+          name: 'NEPSE Index',
+          currentValue: 2720,
+          change: 24,
+          perChange: 0.89,
+          high: 2725,
+          low: 2694,
+          previousClose: 2696,
+        },
+        sensitiveIndex: null,
+        floatIndex: null,
+        sensitiveFloatIndex: null,
+        sectorIndices: [],
+        totalTurnover: 4_500_000_000,
+        totalVolume: 8_800_000,
+        totalTransactions: 43_000,
+        totalScripsTraded: 285,
+        advancers: 172,
+        decliners: 52,
+        unchanged: 16,
+        adRatio: 3.3,
+        breadthPct: 77,
+        buyingPressurePct: 68,
+        sellingPressurePct: 20,
+        neutralPressurePct: 12,
+        sentimentScore: 75,
+        sentimentLabel: 'Bullish',
+        sentimentExplanation: 'Bottom base rotation',
+        fiveMinuteShiftSummary: 'Clustered volume breakout off base',
+        unavailableLimitations: [],
+        lastError: null,
+      },
+      stocks: [
+        makeStockQuantum('BOTM1', {
+          ltp: 325,
+          open: 318,
+          high: 326,
+          low: 317,
+          prevClose: 316,
+          changePct: 2.85,
+          closePosPct: 90,
+          vwap: 322,
+          vwapSpreadPct: 0.93,
+          volume: 95_000,
+          turnover: 30_600_000,
+          rvol: 3.2,
+          rto: 3.1,
+        }),
+        makeStockQuantum('TOPX1', {
+          ltp: 535,
+          open: 522,
+          high: 536,
+          low: 520,
+          prevClose: 520.5,
+          changePct: 2.79,
+          closePosPct: 93,
+          vwap: 530,
+          vwapSpreadPct: 0.94,
+          volume: 110_000,
+          turnover: 58_300_000,
+          rvol: 2.4,
+          rto: 2.5,
+        }),
+      ],
+      categoryCounts: {
+        all: 2,
+        early_momentum: 2,
+        volume_breakouts: 2,
+        turnover_explosion: 2,
+        price_breakout: 2,
+        accumulation_like: 2,
+        selling_pressure: 0,
+        high_rvol: 2,
+        high_rto: 2,
+        momentum_reversal: 0,
+        unusual_activity: 2,
+        potential_breakout: 0,
+        weakening_momentum: 0,
+      },
+      sectorRotations: [
+        {
+          sector: 'Hydropower',
+          currentSharePct: 35,
+          avg5dSharePct: 27,
+          avg20dSharePct: 24,
+          shareDelta5dPct: 8,
+          shareDelta20dPct: 11,
+          indexChangePct: 1.8,
+          avgChangePct: 2.1,
+          breadthRatio: 0.82,
+          turnover: 1_500_000_000,
+          rotationPhase: 'Rotating In (Leading)',
+          topLeaders: [{ symbol: 'BOTM1', changePct: 2.85, rvol: 3.2, turnover: 30_600_000 }],
+        },
+      ],
+      dataQuality: {
+        activeSource: 'TestFeed',
+        fallbackActive: false,
+        fallbackReason: null,
+        lastSuccessAt: '2026-10-25T08:45:00.000Z',
+        pollLatencyMs: 20,
+        avgLatencyMs: 20,
+        totalPolls: 1,
+        failedPolls: 0,
+        consecutiveFailures: 0,
+        uptimePct: 100,
+        stocksTotal: 2,
+        stocksWithVolume: 2,
+        missingVwapCount: 0,
+        missingTxCount: 0,
+        staleQuoteCount: 0,
+        inconsistentCount: 0,
+        recentPolls: [],
+      },
+      pulses: [],
+      alerts: [],
+      rules: [],
+    };
+
+    const res = buildTradeDeskRecommendations({
+      marketStore,
+      floorSheetStore,
+      liveSnapshot,
+      masterScreener,
+      lookbackDays: 20,
+      deployBudgetNpr: 200_000,
+    });
+
+    assert.ok(res.bottomBaseTop5Breakouts && res.bottomBaseTop5Breakouts.length === 1);
+    assert.ok(res.bottomBaseTop5Breakouts.length <= 5);
+    const botm = res.bottomBaseTop5Breakouts[0];
+    assert.equal(botm.symbol, 'BOTM1');
+    assert.equal(botm.freshBreakoutEdge?.isBottomBaseBreakout, true);
+    assert.equal(botm.freshBreakoutEdge?.isTrendStart, true);
+    assert.ok((botm.freshBreakoutEdge?.macroPositionPct ?? 99) <= 20);
+    assert.ok((botm.freshBreakoutEdge?.volClusterSurgeRatio ?? 0) >= 3.0);
+    assert.ok((botm.freshBreakoutEdge?.volumeClusterDays ?? 0) >= 3);
+    assert.ok((botm.freshBreakoutEdge?.bottomBreakoutScore ?? 0) >= 75);
+    assert.equal(res.bottomBaseTop5Breakouts.some((x) => x.symbol === 'TOPX1'), false);
+    assert.ok(res.precisionTop5Breakouts?.some((x) => x.symbol === 'BOTM1'));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+
+
 
 

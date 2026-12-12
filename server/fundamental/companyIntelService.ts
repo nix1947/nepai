@@ -24,6 +24,8 @@ import type {
   ShareSansarFeedArticle,
   ShareSansarRightShareRecord,
 } from '../../src/types/fundamental.ts';
+import { getAppDb } from '../db/bootstrap.ts';
+import { FundamentalsRepository } from '../db/repositories/fundamentalsRepository.ts';
 import {
   getSavedFinancials,
   isValidSymbol,
@@ -1160,6 +1162,7 @@ export class CompanyIntelService {
   private readonly indexJsonPath: string;
   private readonly indexCsvPath: string;
   private readonly sitemapCachePath: string;
+  private readonly repo: FundamentalsRepository;
 
   constructor(dataDir: string) {
     this.dataDir = path.resolve(dataDir);
@@ -1171,6 +1174,7 @@ export class CompanyIntelService {
     this.indexJsonPath = path.resolve(this.archiveDir, 'company-intel-index.json');
     this.indexCsvPath = path.resolve(this.archiveDir, 'company-intel-index.csv');
     this.sitemapCachePath = path.resolve(this.archiveDir, '.sitemap-cache.json');
+    this.repo = new FundamentalsRepository(getAppDb(this.dataDir));
   }
 
   private ensureDirs(symbol?: string): void {
@@ -1186,35 +1190,87 @@ export class CompanyIntelService {
   }
 
   private loadManifest(): Record<string, ManifestRecord> {
+    const rows = this.repo.listKnowledgeArchiveManifest();
+    if (rows.length > 0) {
+      const out: Record<string, ManifestRecord> = {};
+      for (const r of rows) {
+        out[r.docId] = {
+          ...(r.payload as unknown as ManifestRecord),
+          docId: r.docId,
+          symbol: r.symbol,
+          docType: r.docType,
+          title: r.title,
+          sourceUrl: r.sourceUrl ?? '',
+          sha256: r.sha256 ?? '',
+          archivedAt: r.archivedAt,
+        };
+      }
+      return out;
+    }
     if (!fs.existsSync(this.manifestPath)) return {};
     try {
-      return JSON.parse(fs.readFileSync(this.manifestPath, 'utf8')) as Record<string, ManifestRecord>;
+      const parsed = JSON.parse(fs.readFileSync(this.manifestPath, 'utf8')) as Record<string, ManifestRecord>;
+      this.repo.upsertKnowledgeArchiveManifest(
+        Object.values(parsed).map((doc) => ({
+          docId: doc.docId,
+          symbol: doc.symbol,
+          docType: doc.docType,
+          title: doc.title,
+          sourceUrl: doc.sourceUrl ?? null,
+          sha256: doc.sha256 ?? null,
+          archivedAt: doc.archivedAt,
+          payload: doc as unknown as Record<string, unknown>,
+        }))
+      );
+      return parsed;
     } catch {
       return {};
     }
   }
 
   private saveManifest(manifest: Record<string, ManifestRecord>): void {
+    this.repo.upsertKnowledgeArchiveManifest(
+      Object.values(manifest).map((doc) => ({
+        docId: doc.docId,
+        symbol: doc.symbol,
+        docType: doc.docType,
+        title: doc.title,
+        sourceUrl: doc.sourceUrl ?? null,
+        sha256: doc.sha256 ?? null,
+        archivedAt: doc.archivedAt,
+        payload: doc as unknown as Record<string, unknown>,
+      }))
+    );
     this.ensureDirs();
     fs.writeFileSync(this.manifestPath, JSON.stringify(manifest, null, 2), 'utf8');
   }
 
   private loadCursor(): DailyCursorFile {
+    const fromDb = this.repo.getArchiveMisc<Partial<DailyCursorFile>>('company_intel_cursor');
+    if (fromDb) {
+      return {
+        lastRunDate: typeof fromDb.lastRunDate === 'string' ? fromDb.lastRunDate : null,
+        lastScrapedBySymbol: fromDb.lastScrapedBySymbol || {},
+      };
+    }
     if (!fs.existsSync(this.cursorPath)) {
       return { lastRunDate: null, lastScrapedBySymbol: {} };
     }
     try {
       const parsed = JSON.parse(fs.readFileSync(this.cursorPath, 'utf8')) as Partial<DailyCursorFile>;
-      return {
+      const out: DailyCursorFile = {
         lastRunDate: typeof parsed.lastRunDate === 'string' ? parsed.lastRunDate : null,
         lastScrapedBySymbol: parsed.lastScrapedBySymbol || {},
       };
+      this.repo.setArchiveMisc('company_intel_cursor', out);
+      return out;
     } catch {
       return { lastRunDate: null, lastScrapedBySymbol: {} };
     }
   }
 
   private saveCursor(cursor: DailyCursorFile): void {
+    this.repo.setArchiveMisc('company_intel_cursor', cursor);
     this.ensureDirs();
     fs.writeFileSync(this.cursorPath, JSON.stringify(cursor, null, 2), 'utf8');
   }
@@ -1224,9 +1280,19 @@ export class CompanyIntelService {
     const pattern = new RegExp(`-np-news-alert-${symLower}\\d{4}-\\d{2}-\\d{2}`, 'i');
     let allAlertUrls: string[] = [];
 
-    // Check 12h sitemap cache first (sitemap.xml is ~3.6 MB direct without Cloudflare block)
+    // Check 12h sitemap cache first in SQLite, then disk backup
     try {
-      if (fs.existsSync(this.sitemapCachePath)) {
+      const cachedDb = this.repo.getArchiveMisc<{ fetchedAtMs?: number; urls?: string[] }>(
+        'company_intel_sitemap'
+      );
+      if (
+        cachedDb &&
+        typeof cachedDb.fetchedAtMs === 'number' &&
+        Date.now() - cachedDb.fetchedAtMs < SITEMAP_CACHE_TTL_MS &&
+        Array.isArray(cachedDb.urls)
+      ) {
+        allAlertUrls = cachedDb.urls;
+      } else if (fs.existsSync(this.sitemapCachePath)) {
         const cached = JSON.parse(fs.readFileSync(this.sitemapCachePath, 'utf8')) as {
           fetchedAtMs?: number;
           urls?: string[];
@@ -1237,6 +1303,7 @@ export class CompanyIntelService {
           Array.isArray(cached.urls)
         ) {
           allAlertUrls = cached.urls;
+          this.repo.setArchiveMisc('company_intel_sitemap', cached);
         }
       }
     } catch {
@@ -1253,10 +1320,12 @@ export class CompanyIntelService {
           const xml = await res.text();
           const locs = xml.match(/https?:\/\/nepsealpha\.com\/announcement\/[^<]+/gi) || [];
           allAlertUrls = Array.from(new Set(locs.filter((u) => /-np-news-alert-/i.test(u))));
+          const payload = { fetchedAtMs: Date.now(), urls: allAlertUrls };
+          this.repo.setArchiveMisc('company_intel_sitemap', payload);
           this.ensureDirs();
           fs.writeFileSync(
             this.sitemapCachePath,
-            JSON.stringify({ fetchedAtMs: Date.now(), urls: allAlertUrls }),
+            JSON.stringify(payload),
             'utf8'
           );
         }
@@ -1659,12 +1728,16 @@ Return ONLY valid JSON:
 
     const articlesPath = path.resolve(this.shareSansarDir, pageSymbol, 'company-articles.json');
     let articlesCache: Record<string, CachedArticleEntry> = {};
-    if (fs.existsSync(articlesPath)) {
+    const dbSnap = this.repo.getCompanyIntel(pageSymbol);
+    if (dbSnap?.articlesCache && typeof dbSnap.articlesCache === 'object') {
+      articlesCache = dbSnap.articlesCache as Record<string, CachedArticleEntry>;
+    } else if (fs.existsSync(articlesPath)) {
       try {
         articlesCache = JSON.parse(fs.readFileSync(articlesPath, 'utf8')) as Record<
           string,
           CachedArticleEntry
         >;
+        this.repo.upsertCompanyIntel(pageSymbol, { articlesCache });
       } catch {
         articlesCache = {};
       }
@@ -2526,22 +2599,29 @@ Return ONLY valid JSON:
     const manifest = this.loadManifest();
     const cursor = this.loadCursor();
 
-    const symbolDirs = new Set<string>();
-    for (const subDir of [this.shareSansarDir, this.nepseAlphaDir]) {
-      if (!fs.existsSync(subDir)) continue;
-      for (const entry of fs.readdirSync(subDir, { withFileTypes: true })) {
-        if (entry.isDirectory() && !entry.name.startsWith('_') && isValidSymbol(entry.name)) {
-          symbolDirs.add(entry.name.toUpperCase());
+    let allDbRows = this.repo.listAllCompanyIntel();
+    if (allDbRows.length === 0) {
+      const symbolDirs = new Set<string>();
+      for (const subDir of [this.shareSansarDir, this.nepseAlphaDir]) {
+        if (!fs.existsSync(subDir)) continue;
+        for (const entry of fs.readdirSync(subDir, { withFileTypes: true })) {
+          if (entry.isDirectory() && !entry.name.startsWith('_') && isValidSymbol(entry.name)) {
+            symbolDirs.add(entry.name.toUpperCase());
+          }
         }
       }
+      for (const sym of Array.from(symbolDirs).sort()) {
+        this.getArchivedCompanyIntel(sym); // lazily imports from disk into SQLite
+      }
+      allDbRows = this.repo.listAllCompanyIntel();
     }
 
     const entries: CompanyIntelIndexEntry[] = [];
-    for (const sym of Array.from(symbolDirs).sort()) {
-      const detail = this.getArchivedCompanyIntel(sym);
-      const ss = detail.shareSansar;
-      const na = detail.nepseAlpha;
-      const dist = detail.distilled;
+    for (const row of allDbRows) {
+      const sym = row.symbol;
+      const ss = row.shareSansar as ShareSansarCompanyFeedSnapshot | null;
+      const na = row.nepseAlpha as NepseAlphaIntelSnapshot | null;
+      const dist = row.distilled as DistilledCompanyIntelligence | null;
       if (!ss && !na && !dist) continue;
 
       entries.push({
@@ -2553,6 +2633,7 @@ Return ONLY valid JSON:
           dist?.generatedAt ||
           na?.fetchedAt ||
           ss?.lastScrapedAt ||
+          row.updatedAt ||
           new Date().toISOString(),
         nepseAlphaMode: na?.sourceMode || 'none',
         nepseAlphaFetchedAt: na?.fetchedAt || null,
@@ -2594,6 +2675,7 @@ Return ONLY valid JSON:
       companies: entries,
     };
 
+    this.repo.setArchiveMisc('company_intel_index', summary);
     fs.writeFileSync(this.indexJsonPath, JSON.stringify(summary, null, 2), 'utf8');
     const csvHeader = [
       'symbol',
@@ -2647,9 +2729,15 @@ Return ONLY valid JSON:
   }
 
   public getArchivedSummary(): CompanyIntelSummaryResponse {
+    const fromDb = this.repo.getArchiveMisc<CompanyIntelSummaryResponse>('company_intel_index');
+    if (fromDb && Array.isArray(fromDb.companies)) {
+      return fromDb;
+    }
     if (fs.existsSync(this.indexJsonPath)) {
       try {
-        return JSON.parse(fs.readFileSync(this.indexJsonPath, 'utf8')) as CompanyIntelSummaryResponse;
+        const parsed = JSON.parse(fs.readFileSync(this.indexJsonPath, 'utf8')) as CompanyIntelSummaryResponse;
+        this.repo.setArchiveMisc('company_intel_index', parsed);
+        return parsed;
       } catch {
         // rebuild
       }
@@ -2661,6 +2749,17 @@ Return ONLY valid JSON:
     const symbol = symbolInput.trim().toUpperCase();
     if (!isValidSymbol(symbol)) {
       return { symbol, archived: false, shareSansar: null, nepseAlpha: null, distilled: null };
+    }
+
+    const fromDb = this.repo.getCompanyIntel(symbol);
+    if (fromDb && (fromDb.shareSansar || fromDb.nepseAlpha || fromDb.distilled)) {
+      return {
+        symbol,
+        archived: true,
+        shareSansar: (fromDb.shareSansar as ShareSansarCompanyFeedSnapshot) ?? null,
+        nepseAlpha: (fromDb.nepseAlpha as NepseAlphaIntelSnapshot) ?? null,
+        distilled: (fromDb.distilled as DistilledCompanyIntelligence) ?? null,
+      };
     }
 
     const ssFeedPath = path.resolve(this.shareSansarDir, symbol, 'company-feed.json');
@@ -2691,6 +2790,14 @@ Return ONLY valid JSON:
       } catch {
         distilled = null;
       }
+    }
+
+    if (shareSansar || nepseAlpha || distilled) {
+      this.repo.upsertCompanyIntel(symbol, {
+        shareSansar: shareSansar ?? undefined,
+        nepseAlpha: nepseAlpha ?? undefined,
+        distilled: distilled ?? undefined,
+      });
     }
 
     return {
@@ -2891,6 +2998,13 @@ Return ONLY valid JSON:
       void ssArtRel;
       void ssDistTxtRel;
 
+      this.repo.upsertCompanyIntel(symbol, {
+        nepseAlpha,
+        shareSansar,
+        articlesCache,
+        distilled,
+      });
+
       manifest[`${symbol}:sharesansar-company-feed`] = {
         docId: `${symbol}:sharesansar-company-feed`,
         symbol,
@@ -2911,6 +3025,11 @@ Return ONLY valid JSON:
         modelUsed: distilled.model,
         summarySnippet: distilled.executiveDigest.slice(0, 240),
       };
+    } else {
+      this.repo.upsertCompanyIntel(symbol, {
+        nepseAlpha,
+        distilled,
+      });
     }
 
     this.saveManifest(manifest);

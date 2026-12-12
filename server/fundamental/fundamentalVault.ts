@@ -1,5 +1,7 @@
 import fs from 'fs';
 import path from 'path';
+import { getAppDb } from '../db/bootstrap.ts';
+import { FundamentalsRepository } from '../db/repositories/fundamentalsRepository.ts';
 import type {
   CompanyFinancialSnapshot,
   HistoricalBackfillScrapeOutput,
@@ -1635,28 +1637,61 @@ export interface CompanyLedgerFile {
  * Structured multi-period fundamental repository stored in `data/financial/vault/`.
  */
 export class FundamentalVault {
-  private readonly dataDir: string;
+  public readonly dataDir: string;
   public readonly finDir: string;
   public readonly vaultDir: string;
   public readonly ledgersDir: string;
+  public readonly repo: FundamentalsRepository;
   private cache = new Map<string, CompanyLedgerFile>();
   private initialized = false;
+  private lastMetaVersion = -1;
+  private deferSqliteWrites = false;
 
   constructor(dataDir: string) {
-    this.dataDir = dataDir;
-    this.finDir = path.resolve(dataDir, 'financial');
+    this.dataDir = path.resolve(dataDir);
+    this.finDir = path.resolve(this.dataDir, 'financial');
     this.vaultDir = path.resolve(this.finDir, 'vault');
     this.ledgersDir = path.resolve(this.vaultDir, 'ledgers');
     if (!fs.existsSync(this.ledgersDir)) {
       fs.mkdirSync(this.ledgersDir, { recursive: true });
     }
+    this.repo = new FundamentalsRepository(getAppDb(this.dataDir));
+  }
+
+  private reloadCacheFromRepo(): void {
+    const rows = this.repo.getAllLedgers();
+    this.cache.clear();
+    for (const row of rows) {
+      this.cache.set(row.symbol.toUpperCase(), row);
+    }
+    this.lastMetaVersion = this.repo.getMetaVersion('fundamentals');
   }
 
   public initIfNeeded(): void {
-    if (this.initialized) return;
-    this.initialized = true;
-    this.loadAllFromDisk();
-    this.seedFromExistingDatasets();
+    if (!this.initialized) {
+      this.initialized = true;
+      if (this.repo.countLedgers() === 0) {
+        this.deferSqliteWrites = true;
+        try {
+          this.loadAllFromDisk();
+          this.seedFromExistingDatasets();
+        } finally {
+          this.deferSqliteWrites = false;
+        }
+        if (this.cache.size > 0) {
+          this.repo.upsertLedgersBatch(Array.from(this.cache.values()));
+        }
+        this.lastMetaVersion = this.repo.getMetaVersion('fundamentals');
+      } else {
+        this.reloadCacheFromRepo();
+      }
+      return;
+    }
+
+    const currentVer = this.repo.getMetaVersion('fundamentals');
+    if (currentVer !== this.lastMetaVersion) {
+      this.reloadCacheFromRepo();
+    }
   }
 
   private safeLedgerPath(symbol: string): string {
@@ -1847,14 +1882,18 @@ export class FundamentalVault {
     }
 
     this.cache.set(sym, existing);
-    try {
-      fs.writeFileSync(
-        this.safeLedgerPath(sym),
-        JSON.stringify(existing, null, 2),
-        'utf8'
-      );
-    } catch {
-      // ignore write issues
+    if (!this.deferSqliteWrites) {
+      this.repo.upsertLedger(existing);
+      this.lastMetaVersion = this.repo.getMetaVersion('fundamentals');
+      try {
+        fs.writeFileSync(
+          this.safeLedgerPath(sym),
+          JSON.stringify(existing, null, 2),
+          'utf8'
+        );
+      } catch {
+        // ignore backup write issues
+      }
     }
     return existing;
   }
@@ -1867,6 +1906,17 @@ export class FundamentalVault {
   public getAllLedgers(): CompanyLedgerFile[] {
     this.initIfNeeded();
     return Array.from(this.cache.values());
+  }
+
+  public queryStatementsPaginated(opts: {
+    symbol?: string;
+    fiscalYear?: string;
+    quarter?: string;
+    page?: number;
+    limit?: number;
+  }) {
+    this.initIfNeeded();
+    return this.repo.queryStatementsPaginated(opts);
   }
 
   public selectRecordForPeriod(
@@ -1989,6 +2039,45 @@ export class FundamentalVault {
     ]);
     fs.writeFileSync(outPath, csv.body, 'utf8');
     return outPath;
+  }
+}
+
+export function loadDeepDiveCacheForVault<T extends Record<string, unknown> = Record<string, unknown>>(
+  vault: FundamentalVault
+): T {
+  const fromDb = vault.repo.getArchiveMisc<T>('annual_deep_dive_cache');
+  if (fromDb && typeof fromDb === 'object' && !Array.isArray(fromDb)) {
+    return fromDb;
+  }
+  const legacyPath = path.join(vault.vaultDir, 'annual-deep-dive-cache.json');
+  if (fs.existsSync(legacyPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(legacyPath, 'utf8'));
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        vault.repo.setArchiveMisc('annual_deep_dive_cache', parsed);
+        return parsed as T;
+      }
+    } catch {
+      // ignore corrupt cache file
+    }
+  }
+  return {} as T;
+}
+
+export function saveDeepDiveCacheForVault(
+  vault: FundamentalVault,
+  cache: Record<string, unknown>
+): void {
+  vault.repo.setArchiveMisc('annual_deep_dive_cache', cache);
+  try {
+    if (!fs.existsSync(vault.vaultDir)) fs.mkdirSync(vault.vaultDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(vault.vaultDir, 'annual-deep-dive-cache.json'),
+      JSON.stringify(cache, null, 2),
+      'utf8'
+    );
+  } catch {
+    // ignore backup disk write failure
   }
 }
 

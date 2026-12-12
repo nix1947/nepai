@@ -175,12 +175,12 @@ export class LiveMarketEngine extends EventEmitter {
   }
 
   public async getSnapshot(forceRefresh = false): Promise<LiveTerminalSnapshot | null> {
-    if (
-      forceRefresh ||
-      !this.lastRaw ||
-      Date.now() - Date.parse(this.lastRaw.observedAt) > 15_000
-    ) {
+    if (forceRefresh || !this.lastRaw || !this.lastSnapshot) {
       await this.pollOnce().catch(() => null);
+      return this.lastSnapshot;
+    }
+    if (Date.now() - Date.parse(this.lastRaw.observedAt) > 15_000) {
+      void this.pollOnce().catch(() => null);
     }
     return this.lastSnapshot;
   }

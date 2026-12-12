@@ -24,6 +24,7 @@ import type {
   ValuationBreakdown,
 } from '../../src/types/fundamental.ts';
 import type { CompanyRegulatoryProfileV4 } from '../../src/types/regulatory.ts';
+import type { PriceRow } from '../../src/types/market.ts';
 import type { MarketStore } from '../marketStore.ts';
 import { computeComingQuarterOutlook, emptyComingQuarterOutlook } from './comingQuarterOutlook.ts';
 import { computeFreshnessDays, classifySectorGroup, extractStartBsYear } from './nepalCalendar.ts';
@@ -1582,6 +1583,10 @@ export function evaluateScreenerUniverse(
   }
 
   const preList: PreEval[] = [];
+  const hist20Map: Map<string, PriceRow[]> =
+    marketDate && pulseMap.size > 0 && store.repo?.getMultiSymbolHistory
+      ? store.repo.getMultiSymbolHistory(Array.from(pulseMap.keys()), marketDate, 20)
+      : new Map();
 
   for (const sym of allSymbols) {
     const pRow = pulseMap.get(sym);
@@ -1624,10 +1629,10 @@ export function evaluateScreenerUniverse(
     const thresholds = getSectorThresholds(sectorGroup);
     const growth = computeGrowthComparisons(recordsFromIdx);
 
-    // Compute 20d return from MarketStore history
+    // Compute 20d return from batched MarketStore history
     let periodReturnNPct: number | null = null;
     if (pRow && marketDate) {
-      const hist = store.getSymbolHistory(sym, marketDate, 20);
+      const hist = hist20Map.get(sym) ?? store.getSymbolHistory(sym, marketDate, 20);
       if (hist.length >= 2) {
         const base = hist[0].prev_close > 0 ? hist[0].prev_close : hist[0].close;
         if (base > 0) periodReturnNPct = round2(((pRow.close - base) / base) * 100);

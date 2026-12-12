@@ -18,6 +18,8 @@ import type {
   SectorGroup,
 } from '../../src/types/fundamental.ts';
 import type { StockResearchResponse } from '../../src/types/market.ts';
+import { getAppDb } from '../db/bootstrap.ts';
+import { FundamentalsRepository } from '../db/repositories/fundamentalsRepository.ts';
 import type { MarketStore } from '../marketStore.ts';
 import { getNepseSector } from '../sectors.ts';
 import { FundamentalVault } from './fundamentalVault.ts';
@@ -371,6 +373,7 @@ function strArray(raw: unknown): string[] {
 export class RegulatoryKnowledgeBase {
   public readonly kbPath: string;
   public readonly corporateCsvPath: string;
+  public readonly repo: FundamentalsRepository;
   private dataDir: string;
   private state: PersistedRegulatoryKb = {
     notices: [],
@@ -383,6 +386,7 @@ export class RegulatoryKnowledgeBase {
     dailySearchDates: {},
   };
   private loaded = false;
+  private loadedMetaVersion = -1;
 
   constructor(dataDir: string) {
     this.dataDir = dataDir;
@@ -392,6 +396,7 @@ export class RegulatoryKnowledgeBase {
     }
     this.kbPath = path.join(vaultDir, 'regulatory-kb.json');
     this.corporateCsvPath = path.join(vaultDir, 'corporate-actions-kb.csv');
+    this.repo = new FundamentalsRepository(getAppDb(dataDir));
   }
 
   public isGeminiConfigured(): boolean {
@@ -399,9 +404,34 @@ export class RegulatoryKnowledgeBase {
   }
 
   public initIfNeeded(): void {
-    if (this.loaded) return;
+    const currentVer = this.repo.db.getMetaVersion('regulatory_kb');
+    if (this.loaded && this.loadedMetaVersion === currentVer) return;
     this.loaded = true;
     try {
+      const dbNoticeCount = this.repo.countRegulatoryNotices();
+      const dbCompanyCount = this.repo.countRegulatoryCompanies();
+
+      if (dbNoticeCount > 0 || dbCompanyCount > 0) {
+        const meta = this.repo.getMonitorState<{
+          agencyLastFetch?: Partial<Record<RegulatoryAgency, string>>;
+          lastHarvestAt?: string | null;
+          lastDailyCrawlDate?: string | null;
+          dailySearchDates?: Record<string, string>;
+        }>('regulatory_kb_meta');
+        this.state = {
+          notices: this.repo.listRegulatoryNotices(400),
+          companies: this.repo.listCompanyKbEntries(),
+          corporateActions: this.repo.listCorporateActions(),
+          lockInEvents: this.repo.listLockInEvents(),
+          agencyLastFetch: meta?.agencyLastFetch ?? {},
+          lastHarvestAt: meta?.lastHarvestAt ?? null,
+          lastDailyCrawlDate: meta?.lastDailyCrawlDate ?? null,
+          dailySearchDates: meta?.dailySearchDates ?? {},
+        };
+        this.loadedMetaVersion = this.repo.db.getMetaVersion('regulatory_kb');
+        return;
+      }
+
       if (fs.existsSync(this.kbPath)) {
         const parsed = JSON.parse(fs.readFileSync(this.kbPath, 'utf8')) as Partial<PersistedRegulatoryKb>;
         this.state = {
@@ -421,6 +451,9 @@ export class RegulatoryKnowledgeBase {
               ? parsed.dailySearchDates
               : {},
         };
+        this.persistStateToSqlite();
+        this.loadedMetaVersion = this.repo.db.getMetaVersion('regulatory_kb');
+        return;
       }
     } catch {
       // start fresh if corrupt
@@ -430,6 +463,32 @@ export class RegulatoryKnowledgeBase {
     if (this.state.notices.length === 0 && Object.keys(this.state.companies).length === 0) {
       this.seedFromExistingCaches();
     }
+    this.loadedMetaVersion = this.repo.db.getMetaVersion('regulatory_kb');
+  }
+
+  private persistStateToSqlite(): void {
+    this.repo.db.transaction(() => {
+      if (this.state.notices.length > 0) {
+        this.repo.upsertRegulatoryNotices(this.state.notices);
+      }
+      const companyList = Object.values(this.state.companies);
+      if (companyList.length > 0) {
+        this.repo.upsertCompanyKbEntries(companyList);
+      }
+      if (this.state.corporateActions.length > 0) {
+        this.repo.upsertCorporateActions(this.state.corporateActions);
+      }
+      if (this.state.lockInEvents.length > 0) {
+        this.repo.upsertLockInEvents(this.state.lockInEvents);
+      }
+      this.repo.setMonitorState('regulatory_kb_meta', {
+        agencyLastFetch: this.state.agencyLastFetch,
+        lastHarvestAt: this.state.lastHarvestAt,
+        lastDailyCrawlDate: this.state.lastDailyCrawlDate,
+        dailySearchDates: this.state.dailySearchDates,
+      });
+    });
+    this.loadedMetaVersion = this.repo.db.getMetaVersion('regulatory_kb');
   }
 
   private writeCorporateActionsCsv(): void {
@@ -515,6 +574,7 @@ export class RegulatoryKnowledgeBase {
 
   private save(): void {
     try {
+      this.persistStateToSqlite();
       const dir = path.dirname(this.kbPath);
       if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(this.kbPath, JSON.stringify(this.state, null, 2), 'utf8');

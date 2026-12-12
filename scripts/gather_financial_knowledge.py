@@ -48,10 +48,25 @@ from valuation_kb_helpers import (  # noqa: E402
     write_json_atomic,
     write_text_atomic,
 )
+from sqlite_backup_sync import (  # noqa: E402
+    checkpoint_db,
+    load_company_metadata_map,
+    load_financial_snapshots_map,
+    read_state_prefer_newer_file,
+    resolve_db_path,
+    upsert_state_json,
+)
 
 
-def load_candidate_companies(paths: Dict[str, Path], target_symbol: Optional[str]) -> List[Dict[str, Any]]:
-    registry = read_json_safe(paths["index"] / "company_registry.json", default=[])
+def load_candidate_companies(
+    paths: Dict[str, Path],
+    target_symbol: Optional[str],
+    snapshots_map: Optional[Dict[str, Dict[str, Any]]] = None,
+) -> List[Dict[str, Any]]:
+    db_path = resolve_db_path(paths["data"])
+    registry = read_state_prefer_newer_file(
+        db_path, "company_registry", paths["index"] / "company_registry.json", default=[]
+    )
     by_sym: Dict[str, Dict[str, Any]] = {}
     if isinstance(registry, list):
         for item in registry:
@@ -66,6 +81,19 @@ def load_candidate_companies(paths: Dict[str, Path], target_symbol: Optional[str
                     "investorRelationsUrl": None,
                 }
 
+    # Primary: SQLite financial_snapshots
+    for sym, snap in (snapshots_map or {}).items():
+        if sym not in by_sym:
+            by_sym[sym] = {
+                "symbol": sym,
+                "companyName": snap.get("companyName") or sym,
+                "sector": snap.get("sector") or "Unknown",
+                "latestAvailableFy": None,
+                "officialWebsiteUrl": None,
+                "investorRelationsUrl": None,
+            }
+
+    # Supplement from backup JSON files if any are not yet in SQLite
     for fin_dir in (paths["data"] / "financial", paths["data"] / "financials"):
         if not fin_dir.exists():
             continue
@@ -87,10 +115,12 @@ def load_candidate_companies(paths: Dict[str, Path], target_symbol: Optional[str
                     "investorRelationsUrl": None,
                 }
 
-    # Enrich website/IR links from existing company metadata if present
+    # Enrich website/IR links from SQLite metadata first, then disk metadata.json fallback
+    db_meta_map = load_company_metadata_map(db_path)
     for sym, info in by_sym.items():
-        meta_path = paths["financial"] / sym / "metadata.json"
-        meta = read_json_safe(meta_path)
+        meta = db_meta_map.get(sym)
+        if not isinstance(meta, dict):
+            meta = read_json_safe(paths["financial"] / sym / "metadata.json")
         if isinstance(meta, dict):
             info["officialWebsiteUrl"] = meta.get("officialWebsiteUrl")
             info["investorRelationsUrl"] = meta.get("investorRelationsUrl")
@@ -209,17 +239,23 @@ def scan_local_sharesansar_snapshot(
     company: Dict[str, Any],
     queue: List[Dict[str, Any]],
     index_by_key: Dict[str, int],
+    snapshots_map: Optional[Dict[str, Dict[str, Any]]] = None,
 ) -> Dict[str, int]:
-    """Discovers latest quarterly/annual statement snapshots from data/financial/<SYMBOL>.json into staging."""
+    """Discovers latest quarterly/annual statement snapshots from SQLite `financial_snapshots` or backup JSON."""
     sym = company["symbol"]
+    counts = {"new": 0, "changed": 0, "unchanged": 0}
+    snap = None
     snap_path = paths["data"] / "financial" / f"{sym}.json"
     if not snap_path.exists():
         snap_path = paths["data"] / "financials" / f"{sym}.json"
-    counts = {"new": 0, "changed": 0, "unchanged": 0}
-    if not snap_path.exists():
-        return counts
 
-    snap = read_json_safe(snap_path)
+    # Prefer disk JSON only when disk file exists and is newer/populated, otherwise use SQLite snapshot directly
+    if snapshots_map and sym in snapshots_map:
+        snap = snapshots_map[sym]
+    if snap_path.exists():
+        disk_snap = read_json_safe(snap_path)
+        if isinstance(disk_snap, dict) and (snap is None or disk_snap.get("scrapedAt", "") >= str(snap.get("scrapedAt", ""))):
+            snap = disk_snap
     if not isinstance(snap, dict):
         return counts
 
@@ -422,11 +458,12 @@ Only cite verifiable public filings or exchange disclosures."""
 
 def run_gathering(args: argparse.Namespace) -> Dict[str, Any]:
     paths = get_project_paths()
+    db_path = resolve_db_path(paths["data"])
     run_id = f"gather-{now_npt().strftime('%Y%m%d-%H%M%S')}"
     log_lines: List[str] = [f"[{now_npt_iso()}] Starting Weekly Knowledge Gathering ({run_id}) TZ=Asia/Kathmandu"]
 
     queue_path = paths["staging"] / "discovery_registry.json"
-    queue = read_json_safe(queue_path, default=[])
+    queue = read_state_prefer_newer_file(db_path, "discovery_registry", queue_path, default=[])
     if not isinstance(queue, list):
         queue = []
     index_by_key: Dict[str, int] = {}
@@ -434,8 +471,9 @@ def run_gathering(args: argparse.Namespace) -> Dict[str, Any]:
         k = f"{item.get('symbol')}|{item.get('documentType')}|{item.get('fiscalYear')}|{item.get('quarter') or ''}|{item.get('sourceUrl') or ''}"
         index_by_key[k] = i
 
+    snapshots_map = load_financial_snapshots_map(db_path)
     target_symbol = args.symbol.strip() if args.symbol else None
-    companies = load_candidate_companies(paths, target_symbol)
+    companies = load_candidate_companies(paths, target_symbol, snapshots_map=snapshots_map)
     if args.limit > 0:
         companies = companies[: args.limit]
 
@@ -447,7 +485,9 @@ def run_gathering(args: argparse.Namespace) -> Dict[str, Any]:
     gemini_budget = args.gemini_limit if args.use_gemini else 0
 
     for comp in companies:
-        local_res = scan_local_sharesansar_snapshot(paths, comp, queue, index_by_key)
+        local_res = scan_local_sharesansar_snapshot(
+            paths, comp, queue, index_by_key, snapshots_map=snapshots_map
+        )
         new_discovered += local_res["new"]
         changed_detected += local_res["changed"]
 
@@ -467,9 +507,12 @@ def run_gathering(args: argparse.Namespace) -> Dict[str, Any]:
             gemini_budget -= 1
 
     write_json_atomic(queue_path, queue)
+    upsert_state_json(db_path, "discovery_registry", queue)
 
     status = load_execution_status(paths)
-    failed_jobs = read_json_safe(paths["staging"] / "failed_jobs.json", default=[]) or []
+    failed_jobs = read_state_prefer_newer_file(
+        db_path, "failed_jobs", paths["staging"] / "failed_jobs.json", default=[]
+    ) or []
     run_status = "partial_failure" if failed_checks > 0 else "success"
     summary_notes = (
         f"Scanned {len(companies)} companies; queued {new_discovered} new and {changed_detected} changed source(s) "
@@ -515,6 +558,7 @@ def run_gathering(args: argparse.Namespace) -> Dict[str, Any]:
         },
     )
     save_execution_status(paths, status, queue=queue, failed_jobs=failed_jobs)
+    checkpoint_db(db_path)
 
     log_lines.append(f"[{now_npt_iso()}] {summary_notes}")
     write_text_atomic(paths["logs"] / f"{run_id}.log", "\n".join(log_lines) + "\n")

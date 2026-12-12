@@ -12,6 +12,7 @@ import type {
   SetupSignalType,
 } from '../../src/types/liveMarket.ts';
 import type { MarketStore } from '../marketStore.ts';
+import type { PriceRow } from '../../src/types/market.ts';
 import type { IntradayStore } from './intradayStore.ts';
 import {
   computeAfterCostRr,
@@ -89,6 +90,15 @@ export class TradeDecisionEngine {
 
   private loadLedger(): void {
     try {
+      const fromDb = this.intradayStore.repo.getIntradayKvState<PersistedSetupRecord[]>('setup_ledger');
+      if (Array.isArray(fromDb)) {
+        this.setupLedger = fromDb.slice(0, 400);
+        for (const item of this.setupLedger) {
+          this.ledgerDedupe.add(`${item.tradingDate}:${item.symbol}:${item.signalType}`);
+        }
+        return;
+      }
+
       const fp = this.intradayStore.safeResolve('setup-ledger.json');
       if (!fs.existsSync(fp)) return;
       const parsed = JSON.parse(fs.readFileSync(fp, 'utf8'));
@@ -97,6 +107,7 @@ export class TradeDecisionEngine {
         for (const item of this.setupLedger) {
           this.ledgerDedupe.add(`${item.tradingDate}:${item.symbol}:${item.signalType}`);
         }
+        this.intradayStore.repo.setIntradayKvState('setup_ledger', this.setupLedger);
       }
     } catch {
       // ignore malformed setup ledger
@@ -104,11 +115,17 @@ export class TradeDecisionEngine {
   }
 
   private saveLedger(): void {
+    const trimmed = this.setupLedger.slice(0, 400);
+    try {
+      this.intradayStore.repo.setIntradayKvState('setup_ledger', trimmed);
+    } catch {
+      // ignore SQLite write issues
+    }
     try {
       const fp = this.intradayStore.safeResolve('setup-ledger.json');
-      fs.writeFileSync(fp, JSON.stringify(this.setupLedger.slice(0, 400), null, 2), 'utf8');
+      fs.writeFileSync(fp, JSON.stringify(trimmed, null, 2), 'utf8');
     } catch {
-      // ignore disk write issues
+      // ignore disk backup write issues
     }
   }
 
@@ -648,14 +665,22 @@ export class TradeDecisionEngine {
 
     // 2. Continuously evaluate active/prior setup outcomes against current live LTP + subsequent MarketStore prices
     const liveMap = new Map(stocks.map((s) => [s.symbol, s]));
-    for (const entry of this.setupLedger.slice(0, 200)) {
+    const activeEntries = this.setupLedger.slice(0, 200);
+    const priorSyms = Array.from(
+      new Set(activeEntries.filter((e) => e.tradingDate < tradingDate).map((e) => e.symbol))
+    );
+    const batchHistMap =
+      priorSyms.length > 0
+        ? this.store.repo.getMultiSymbolHistory(priorSyms, undefined, 25)
+        : new Map<string, PriceRow[]>();
+    for (const entry of activeEntries) {
       const live = liveMap.get(entry.symbol);
       let evalHigh = live ? live.high : null;
       let evalLow = live ? live.low : null;
       let currentPrice = live ? live.ltp : null;
 
       if (entry.tradingDate < tradingDate) {
-        const hist = this.store.getSymbolHistory(entry.symbol, entry.tradingDate, 10);
+        const hist = batchHistMap.get(entry.symbol) || [];
         const subsequent = hist.filter((r) => r.date > entry.tradingDate);
         if (subsequent.length > 0) {
           evalHigh = Math.max(...subsequent.map((r) => r.high));

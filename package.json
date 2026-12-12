@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test tests/analyzer.test.ts tests/fundamental.test.ts tests/liveMarket.test.ts tests/valuation.test.ts tests/floorSheet.test.ts tests/phase2.test.ts tests/regulatoryPhase4.test.ts tests/phase5.test.ts tests/tradeDesk.test.ts"
+    "test": "tsx --test tests/analyzer.test.ts tests/fundamental.test.ts tests/liveMarket.test.ts tests/valuation.test.ts tests/floorSheet.test.ts tests/phase2.test.ts tests/regulatoryPhase4.test.ts tests/phase5.test.ts tests/tradeDesk.test.ts tests/sqliteMigration.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

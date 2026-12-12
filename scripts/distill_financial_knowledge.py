@@ -51,6 +51,16 @@ from valuation_kb_helpers import (  # noqa: E402
     write_json_atomic,
     write_text_atomic,
 )
+from sqlite_backup_sync import (  # noqa: E402
+    checkpoint_db,
+    load_company_metadata,
+    load_fy_summary,
+    read_state_prefer_newer_file,
+    resolve_db_path,
+    upsert_state_json,
+    upsert_valuation_company_metadata,
+    upsert_valuation_fy_record,
+)
 
 
 def _extract_numeric_from_tabs(tabs: List[Dict[str, Any]], patterns: List[str]) -> Optional[float]:
@@ -428,8 +438,9 @@ def distill_single_entry(
     kb_dir = sym_dir / "knowledge_base"
     kb_dir.mkdir(parents=True, exist_ok=True)
 
+    db_path = resolve_db_path(paths["data"])
     meta_path = sym_dir / "metadata.json"
-    meta = read_json_safe(meta_path, default={}) or {}
+    meta = load_company_metadata(db_path, sym) or read_json_safe(meta_path, default={}) or {}
     processed_hashes = list(meta.get("processedReportHashes") or [])
     doc_hash = str(entry.get("documentHash") or "")
 
@@ -448,7 +459,10 @@ def distill_single_entry(
     fy_dir = safe_subpath(sym_dir, f"FY_{target_slug}")
     fy_dir.mkdir(parents=True, exist_ok=True)
 
-    prior_verdict_file = read_json_safe(kb_dir / "latest_research_verdict.json", default={}) or {}
+    verdict_path = kb_dir / "latest_research_verdict.json"
+    prior_verdict_file = read_state_prefer_newer_file(
+        db_path, f"latest_verdict:{sym}", verdict_path, default={}
+    ) or {}
     prior_intel = prior_verdict_file.get("intelligence") if isinstance(prior_verdict_file, dict) else None
 
     # Deterministic historical comparison
@@ -681,7 +695,11 @@ Never invent unverified metrics."""
         if isinstance(prior_intel, dict) and prior_intel.get("verdict") == "Potential Undervalued Opportunity":
             verdict = "Potential Undervalued Opportunity"
 
-    existing_fy_summary = read_json_safe(fy_dir / "financial_summary.json", default={}) or {}
+    existing_fy_summary = (
+        load_fy_summary(db_path, sym, target_fy)
+        or read_json_safe(fy_dir / "financial_summary.json", default={})
+        or {}
+    )
     existing_metrics = existing_fy_summary.get("metrics") if isinstance(existing_fy_summary.get("metrics"), dict) else {}
     m = extracted["metrics"]
     merged_metrics = {
@@ -824,21 +842,22 @@ Never invent unverified metrics."""
     md_lines.append("\n## What Changed My Mind?")
     for w in what_changed[:5]:
         md_lines.append(f"- **[{w['thesisImpact']}] {w['topic']}**: {w['newDiscovery']} -> {w['whyItMatters']}")
-    write_text_atomic(fy_dir / "analysis_summary.md", "\n".join(md_lines) + "\n")
+    analysis_md = "\n".join(md_lines) + "\n"
+    write_text_atomic(fy_dir / "analysis_summary.md", analysis_md)
 
     # Update cumulative knowledge_base/ (preserving existing verdict file structure expected by TS engine)
-    write_json_atomic(
-        kb_dir / "latest_research_verdict.json",
-        {
-            "symbol": sym,
-            "updatedAt": now_npt_iso(),
-            "verdict": verdict,
-            "verdictRationale": intel_obj["verdictRationale"],
-            "intrinsicValueBase": prior_verdict_file.get("intrinsicValueBase") if isinstance(prior_verdict_file, dict) else None,
-            "marginOfSafetyPct": prior_verdict_file.get("marginOfSafetyPct") if isinstance(prior_verdict_file, dict) else None,
-            "intelligence": intel_obj,
-        },
-    )
+    verdict_payload = {
+        "symbol": sym,
+        "updatedAt": now_npt_iso(),
+        "verdict": verdict,
+        "verdictRationale": intel_obj["verdictRationale"],
+        "intrinsicValueBase": prior_verdict_file.get("intrinsicValueBase") if isinstance(prior_verdict_file, dict) else None,
+        "marginOfSafetyPct": prior_verdict_file.get("marginOfSafetyPct") if isinstance(prior_verdict_file, dict) else None,
+        "intelligence": intel_obj,
+    }
+    write_json_atomic(kb_dir / "latest_research_verdict.json", verdict_payload)
+    upsert_state_json(db_path, f"latest_verdict:{sym}", verdict_payload)
+
     thesis_md = "\n".join(
         [
             f"# {sym} — Cumulative Investment Thesis (Updated {today_npt_date()})",
@@ -853,7 +872,7 @@ Never invent unverified metrics."""
     )
     write_text_atomic(kb_dir / "investment_thesis.md", thesis_md + "\n")
 
-    # Update metadata.json atomically with version history
+    # Update metadata.json atomically with version history + SQLite upsert
     fy_dirs = list(meta.get("fyDirectories") or [])
     fy_folder = f"FY_{target_slug}"
     if fy_folder not in fy_dirs:
@@ -894,10 +913,22 @@ Never invent unverified metrics."""
         }
     )
     write_json_atomic(meta_path, meta)
+    upsert_valuation_company_metadata(db_path, meta)
+    upsert_valuation_fy_record(
+        db_path=db_path,
+        symbol=sym,
+        fiscal_year=target_fy,
+        fy_slug_val=target_slug,
+        summary=fy_summary,
+        statements=existing_fy_stmts if existing_fy_stmts else None,
+        intelligence=intel_obj,
+        sources=source_refs,
+        markdown_note=analysis_md,
+    )
 
-    # Append to report_registry.json if new hash
+    # Append to report_registry.json + SQLite if new hash
     rep_reg_path = paths["index"] / "report_registry.json"
-    rep_reg = read_json_safe(rep_reg_path, default=[]) or []
+    rep_reg = read_state_prefer_newer_file(db_path, "report_registry", rep_reg_path, default=[]) or []
     if not any(r.get("symbol") == sym and r.get("contentHash") == doc_hash for r in rep_reg):
         rep_reg.insert(
             0,
@@ -919,6 +950,7 @@ Never invent unverified metrics."""
             },
         )
         write_json_atomic(rep_reg_path, rep_reg)
+        upsert_state_json(db_path, "report_registry", rep_reg)
 
     entry["processingStatus"] = "processed"
     entry["processedAt"] = now_npt_iso()
@@ -993,11 +1025,12 @@ def run_distillation(args: argparse.Namespace) -> Dict[str, Any]:
         f"[{now_npt_iso()}] Starting Daily Financial Knowledge Distillation ({run_id}) scope={args.scope} TZ=Asia/Kathmandu"
     ]
 
+    db_path = resolve_db_path(paths["data"])
     queue_path = paths["staging"] / "discovery_registry.json"
     failed_path = paths["staging"] / "failed_jobs.json"
 
-    queue = read_json_safe(queue_path, default=[]) or []
-    failed_jobs = read_json_safe(failed_path, default=[]) or []
+    queue = read_state_prefer_newer_file(db_path, "discovery_registry", queue_path, default=[]) or []
+    failed_jobs = read_state_prefer_newer_file(db_path, "failed_jobs", failed_path, default=[]) or []
 
     # Auto-seed staging from local data/financials if staging queue is completely empty on first run
     if not queue:
@@ -1010,7 +1043,7 @@ def run_distillation(args: argparse.Namespace) -> Dict[str, Any]:
             fetch_web=False,
         )
         run_gathering(gather_args)
-        queue = read_json_safe(queue_path, default=[]) or []
+        queue = read_state_prefer_newer_file(db_path, "discovery_registry", queue_path, default=[]) or []
 
     target_sym = sanitize_symbol(args.symbol) if args.symbol else None
     target_fy = args.fy.strip() if args.fy else None
@@ -1149,6 +1182,7 @@ def run_distillation(args: argparse.Namespace) -> Dict[str, Any]:
         },
     )
     save_execution_status(paths, status, queue=queue, failed_jobs=remaining_failed)
+    checkpoint_db(db_path)
 
     log_lines.append(f"[{now_npt_iso()}] {summary_notes}")
     write_text_atomic(paths["logs"] / f"{run_id}.log", "\n".join(log_lines) + "\n")

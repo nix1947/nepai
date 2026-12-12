@@ -13,6 +13,8 @@ import {
   syncFromGitHub,
   validateGitHubConfig,
 } from './githubSync.ts';
+import { getAppDb } from './db/bootstrap.ts';
+import { CacheSchedulerRepository } from './db/repositories/cacheSchedulerRepository.ts';
 import { isValidDateStr, MarketStore } from './marketStore.ts';
 import { NepseLiveClient } from './live/nepseLiveClient.ts';
 import { ShareSansarClient } from './scraper.ts';
@@ -136,6 +138,7 @@ function getDatePartsInTz(date: Date, tz: string): {
 export class DailyScheduler {
   private readonly statePath: string;
   private readonly store: MarketStore;
+  private readonly repo: CacheSchedulerRepository;
   private readonly scraper: ShareSansarClient;
   private readonly nepseClient: NepseLiveClient;
   private config: SchedulerConfig;
@@ -168,6 +171,7 @@ export class DailyScheduler {
 
   constructor(store: MarketStore) {
     this.store = store;
+    this.repo = new CacheSchedulerRepository(getAppDb(store.dataDir));
     this.scraper = new ShareSansarClient();
     this.nepseClient = new NepseLiveClient();
     this.statePath = path.resolve(store.dataDir, 'scheduler.json');
@@ -252,7 +256,32 @@ export class DailyScheduler {
     }
   }
 
+  private sanitizeConfig(rawCfg?: Partial<SchedulerConfig>): SchedulerConfig {
+    const cfg = { ...DEFAULT_CONFIG, ...(rawCfg || {}) };
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(cfg.time)) cfg.time = DEFAULT_CONFIG.time;
+    if (!isValidTimezone(cfg.timezone)) cfg.timezone = DEFAULT_CONFIG.timezone;
+    if (!Array.isArray(cfg.days) || cfg.days.length === 0) cfg.days = [...DEFAULT_CONFIG.days];
+    if (!VALID_MODES.has(cfg.sourceMode)) cfg.sourceMode = DEFAULT_CONFIG.sourceMode;
+    return cfg;
+  }
+
   private loadState(): PersistedSchedulerState {
+    try {
+      const dbState = this.repo.getSchedulerState('default');
+      if (dbState) {
+        const dbLogs = this.repo.listSchedulerLogs(60);
+        return {
+          config: this.sanitizeConfig(dbState.config),
+          history: dbLogs,
+          lastKbCrawlDate: dbState.lastKbCrawlDate,
+          lastGitHubPushDate: dbState.lastGitHubPushDate,
+          lastGitHubPushAt: dbState.lastGitHubPushAt,
+        };
+      }
+    } catch {
+      // fall through to legacy JSON seed
+    }
+
     if (!fs.existsSync(this.statePath)) {
       return {
         config: { ...DEFAULT_CONFIG },
@@ -264,19 +293,24 @@ export class DailyScheduler {
     }
     try {
       const raw = JSON.parse(fs.readFileSync(this.statePath, 'utf-8')) as Partial<PersistedSchedulerState>;
-      const cfg = { ...DEFAULT_CONFIG, ...(raw.config || {}) };
-      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(cfg.time)) cfg.time = DEFAULT_CONFIG.time;
-      if (!isValidTimezone(cfg.timezone)) cfg.timezone = DEFAULT_CONFIG.timezone;
-      if (!Array.isArray(cfg.days) || cfg.days.length === 0) cfg.days = [...DEFAULT_CONFIG.days];
-      if (!VALID_MODES.has(cfg.sourceMode)) cfg.sourceMode = DEFAULT_CONFIG.sourceMode;
-      return {
-        config: cfg,
+      const state: PersistedSchedulerState = {
+        config: this.sanitizeConfig(raw.config),
         history: Array.isArray(raw.history) ? raw.history.slice(0, 60) : [],
         lastKbCrawlDate: typeof raw.lastKbCrawlDate === 'string' ? raw.lastKbCrawlDate : null,
         lastGitHubPushDate:
           typeof raw.lastGitHubPushDate === 'string' ? raw.lastGitHubPushDate : null,
         lastGitHubPushAt: typeof raw.lastGitHubPushAt === 'string' ? raw.lastGitHubPushAt : null,
       };
+      this.repo.saveSchedulerState({
+        config: state.config,
+        lastKbCrawlDate: state.lastKbCrawlDate ?? null,
+        lastGitHubPushDate: state.lastGitHubPushDate ?? null,
+        lastGitHubPushAt: state.lastGitHubPushAt ?? null,
+      });
+      if (state.history.length > 0) {
+        this.repo.upsertSchedulerLogsBatch(state.history);
+      }
+      return state;
     } catch {
       return {
         config: { ...DEFAULT_CONFIG },
@@ -289,6 +323,16 @@ export class DailyScheduler {
   }
 
   private saveState(): void {
+    try {
+      this.repo.saveSchedulerState({
+        config: this.config,
+        lastKbCrawlDate: this.lastKbCrawlDate,
+        lastGitHubPushDate: this.lastGitHubPushDate,
+        lastGitHubPushAt: this.lastGitHubPushAt,
+      });
+    } catch {
+      // ignore SQLite write error
+    }
     const payload: PersistedSchedulerState = {
       config: this.config,
       history: this.history.slice(0, 60),
@@ -296,7 +340,11 @@ export class DailyScheduler {
       lastGitHubPushDate: this.lastGitHubPushDate,
       lastGitHubPushAt: this.lastGitHubPushAt,
     };
-    fs.writeFileSync(this.statePath, JSON.stringify(payload, null, 2), 'utf-8');
+    try {
+      fs.writeFileSync(this.statePath, JSON.stringify(payload, null, 2), 'utf-8');
+    } catch {
+      // ignore backup write error
+    }
   }
 
   private appendLog(entry: Omit<SchedulerLogEntry, 'id' | 'timestamp'>): SchedulerLogEntry {
@@ -307,6 +355,11 @@ export class DailyScheduler {
     };
     this.history.unshift(full);
     if (this.history.length > 60) this.history.length = 60;
+    try {
+      this.repo.appendSchedulerLog(full);
+    } catch {
+      // ignore SQLite log write error
+    }
     this.saveState();
     return full;
   }

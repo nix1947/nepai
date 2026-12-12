@@ -465,6 +465,8 @@ export function computeMasterScreener(
     benchmarkFdRatePct,
     annualWeightPct,
     monitorStatusMap: opts.monitorStatusMap,
+    preEvaluated: evaluated,
+    kbMap,
   });
   const valMap = new Map(valUniverse.candidates.map((c) => [c.symbol, c]));
 
@@ -473,6 +475,8 @@ export function computeMasterScreener(
     benchmarkFdRatePct,
     annualWeightPct,
     monitorStatusMap: opts.monitorStatusMap,
+    preEvaluated: evaluated,
+    kbMap,
   });
   const gemMap = new Map(gemsResp.gems.map((g) => [g.symbol, g]));
 
@@ -488,8 +492,16 @@ export function computeMasterScreener(
   const sectorSet = new Set<string>();
   const sectorGroupSet = new Set<SectorGroup>();
 
+  const historyMap = marketDate
+    ? store.repo.getMultiSymbolHistory(
+        evaluated.rows.map((r) => r.symbol),
+        marketDate,
+        120
+      )
+    : new Map();
+
   for (const row of evaluated.rows) {
-    const history = marketDate ? store.getSymbolHistory(row.symbol, marketDate, 120) : [];
+    const history = historyMap.get(row.symbol.toUpperCase()) ?? [];
     const turnoverRank = turnoverRankMap.get(row.symbol) ?? null;
     const { technical, liquidity } = analyzeTechnicalAndLiquidity(history, row, turnoverRank);
 

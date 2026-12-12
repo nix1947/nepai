@@ -19,6 +19,8 @@ import {
   solvePriceForNetProceeds,
 } from '../../src/utils/nepseFees.ts';
 import { computeNepseCircuitLimits } from '../live/nepseCostModel.ts';
+import { getAppDb } from '../db/bootstrap.ts';
+import { FundamentalsRepository } from '../db/repositories/fundamentalsRepository.ts';
 import { buildFloorSheetSessionContext } from '../floorSheet/floorSheetAnalytics.ts';
 import type { FloorSheetStore } from '../floorSheet/floorSheetStore.ts';
 import type { MarketStore } from '../marketStore.ts';
@@ -53,11 +55,18 @@ function daysSince(isoDate: string | null | undefined, refDate: string | null): 
 function loadCompanyIntelMap(dataDir: string): Map<string, CompanyIntelIndexEntry> {
   const out = new Map<string, CompanyIntelIndexEntry>();
   try {
-    const filePath = path.join(dataDir, 'knowledge-archive', 'company-intel-index.json');
-    if (!fs.existsSync(filePath)) return out;
-    const raw = JSON.parse(fs.readFileSync(filePath, 'utf8')) as {
+    const repo = new FundamentalsRepository(getAppDb(dataDir));
+    const fromDb = repo.getArchiveMisc<{
       companies?: CompanyIntelIndexEntry[] | Record<string, CompanyIntelIndexEntry>;
-    };
+    }>('company_intel_index');
+    let raw = fromDb;
+    if (!raw) {
+      const filePath = path.join(dataDir, 'knowledge-archive', 'company-intel-index.json');
+      if (!fs.existsSync(filePath)) return out;
+      raw = JSON.parse(fs.readFileSync(filePath, 'utf8')) as {
+        companies?: CompanyIntelIndexEntry[] | Record<string, CompanyIntelIndexEntry>;
+      };
+    }
     const entries = Array.isArray(raw.companies)
       ? raw.companies
       : raw.companies && typeof raw.companies === 'object'
@@ -69,7 +78,7 @@ function loadCompanyIntelMap(dataDir: string): Map<string, CompanyIntelIndexEntr
       }
     }
   } catch {
-    // Index file is optional
+    // Index is optional
   }
   return out;
 }

@@ -25,6 +25,7 @@ import { useTradingSettings } from '../hooks/useTradingSettings';
 import { useCompareList, useWatchlist } from '../hooks/useWatchlist';
 import type { MasterScreenerResponse, MasterScreenerRow } from '../types/fundamental';
 import type { DailyAggregate, HomepagePulseResponse } from '../types/market';
+import { readInstantCache, writeInstantCache } from '../utils/clientCache';
 import { buildPlainEnglishVerdict, evaluateWatchlistAlerts } from '../utils/plainEnglish';
 
 interface TodayBriefingViewProps {
@@ -111,16 +112,25 @@ export const TodayBriefingView: React.FC<TodayBriefingViewProps> = ({
   const [selectedSymbol, setSelectedSymbol] = useState<string | null>(null);
   const [selectedSessionDate, setSelectedSessionDate] = useState<string | null>(null);
   const [focusSection, setFocusSection] = useState<HomepageFocusSection>('all');
-  const [homepagePulse, setHomepagePulse] = useState<HomepagePulseResponse | null>(null);
+  const latestDaily = daily.length > 0 ? daily[daily.length - 1] : null;
+  const pulseCacheKey = `nepse_home_pulse_v1:${latestDaily?.date ?? 'latest'}:${selectedSessionDate ?? 'latest'}:${equityOnly}:${settings.lookbackDays}`;
+  const [homepagePulse, setHomepagePulse] = useState<HomepagePulseResponse | null>(() =>
+    readInstantCache<HomepagePulseResponse>(pulseCacheKey, 900_000)
+  );
   const [loadingPulse, setLoadingPulse] = useState<boolean>(false);
 
-  const latestDaily = daily.length > 0 ? daily[daily.length - 1] : null;
   const rows = masterData?.rows ?? [];
 
   useEffect(() => {
     if (daily.length === 0) return;
     let cancelled = false;
-    setLoadingPulse(true);
+    const cached = readInstantCache<HomepagePulseResponse>(pulseCacheKey, 900_000);
+    if (cached) {
+      setHomepagePulse(cached);
+      setLoadingPulse(false);
+    } else {
+      setLoadingPulse(true);
+    }
     const params = new URLSearchParams({
       equityOnly: String(equityOnly),
       nDays: String(settings.lookbackDays),
@@ -133,10 +143,13 @@ export const TodayBriefingView: React.FC<TodayBriefingViewProps> = ({
         return res.json() as Promise<HomepagePulseResponse>;
       })
       .then((payload) => {
-        if (!cancelled) setHomepagePulse(payload);
+        if (!cancelled) {
+          setHomepagePulse(payload);
+          writeInstantCache(pulseCacheKey, payload);
+        }
       })
       .catch(() => {
-        if (!cancelled) setHomepagePulse(null);
+        if (!cancelled && !cached) setHomepagePulse(null);
       })
       .finally(() => {
         if (!cancelled) setLoadingPulse(false);
@@ -145,7 +158,7 @@ export const TodayBriefingView: React.FC<TodayBriefingViewProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [daily.length, latestDaily?.date, equityOnly, settings.lookbackDays, selectedSessionDate]);
+  }, [daily.length, latestDaily?.date, equityOnly, settings.lookbackDays, selectedSessionDate, pulseCacheKey]);
 
   const wizardCandidates = useMemo(() => {
     const base = rows.filter((r) => {

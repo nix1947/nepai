@@ -8,6 +8,8 @@ import type {
   LiveStockRaw,
   StockIntradayPoint,
 } from '../../src/types/liveMarket.ts';
+import { getAppDb } from '../db/bootstrap.ts';
+import { LiveTradingRepository } from '../db/repositories/liveTradingRepository.ts';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const SYMBOL_RE = /^[A-Z0-9._-]{1,20}$/;
@@ -104,13 +106,18 @@ const DEFAULT_RULES: LiveAlertRule[] = [
 ];
 
 export class IntradayStore {
+  public readonly dataDir: string;
   public readonly baseDir: string;
+  public readonly repo: LiveTradingRepository;
 
   constructor(dataDir: string) {
-    this.baseDir = path.resolve(dataDir, 'live-intraday');
+    this.dataDir = path.resolve(dataDir);
+    this.baseDir = path.resolve(this.dataDir, 'live-intraday');
     if (!fs.existsSync(this.baseDir)) {
       fs.mkdirSync(this.baseDir, { recursive: true });
     }
+    this.repo = new LiveTradingRepository(getAppDb(this.dataDir));
+    this.bootstrapLegacyIfEmpty();
   }
 
   public safeResolve(relativeFile: string): string {
@@ -129,14 +136,7 @@ export class IntradayStore {
     return this.safeResolve(`ticks-${tradingDate}.jsonl`);
   }
 
-  public appendTick(tick: CompactIntradayTick): void {
-    const filePath = this.getSessionFilePath(tick.tradingDate);
-    fs.appendFileSync(filePath, `${JSON.stringify(tick)}\n`, 'utf8');
-  }
-
-  public loadSessionTicks(tradingDate: string, maxLines = 10_000): CompactIntradayTick[] {
-    if (!DATE_RE.test(tradingDate)) return [];
-    const filePath = this.getSessionFilePath(tradingDate);
+  private parseLegacyTicksFile(filePath: string, maxLines = 10_000): CompactIntradayTick[] {
     if (!fs.existsSync(filePath)) return [];
     const raw = fs.readFileSync(filePath, 'utf8').trim();
     if (!raw) return [];
@@ -155,6 +155,68 @@ export class IntradayStore {
       }
     }
     return out;
+  }
+
+  private bootstrapLegacyIfEmpty(): void {
+    try {
+      if (this.repo.countIntradayTicks() === 0 && fs.existsSync(this.baseDir)) {
+        const tickFiles = fs
+          .readdirSync(this.baseDir)
+          .filter((f) => f.startsWith('ticks-') && f.endsWith('.jsonl'))
+          .sort();
+        for (const f of tickFiles) {
+          const parsed = this.parseLegacyTicksFile(this.safeResolve(f), 50_000);
+          if (parsed.length > 0) {
+            this.repo.appendTicksBatch(parsed);
+          }
+        }
+      }
+
+      if (!this.repo.getIntradayKvState<PersistedLastSession>('last_session')) {
+        const lastPath = this.safeResolve('last-session.json');
+        if (fs.existsSync(lastPath)) {
+          const parsed = JSON.parse(fs.readFileSync(lastPath, 'utf8')) as PersistedLastSession;
+          if (parsed && Array.isArray(parsed.stocks)) {
+            this.repo.setIntradayKvState('last_session', parsed);
+          }
+        }
+      }
+
+      if (!this.repo.getIntradayKvState<PersistedAlertsState>('alerts_state')) {
+        const alertsPath = this.safeResolve('alerts-state.json');
+        if (fs.existsSync(alertsPath)) {
+          const raw = JSON.parse(fs.readFileSync(alertsPath, 'utf8')) as Partial<PersistedAlertsState>;
+          const rules = Array.isArray(raw.rules) && raw.rules.length > 0 ? raw.rules : [...DEFAULT_RULES];
+          const events = Array.isArray(raw.events) ? raw.events.slice(0, 150) : [];
+          this.repo.setIntradayKvState('alerts_state', { rules, events });
+        }
+      }
+    } catch {
+      // non-fatal legacy bootstrap
+    }
+  }
+
+  public appendTick(tick: CompactIntradayTick): void {
+    this.repo.appendTick(tick);
+    try {
+      const filePath = this.getSessionFilePath(tick.tradingDate);
+      fs.appendFileSync(filePath, `${JSON.stringify(tick)}\n`, 'utf8');
+    } catch {
+      // ignore backup append error
+    }
+  }
+
+  public loadSessionTicks(tradingDate: string, maxLines = 10_000): CompactIntradayTick[] {
+    if (!DATE_RE.test(tradingDate)) return [];
+    const fromDb = this.repo.loadSessionTicks(tradingDate, maxLines);
+    if (fromDb.length > 0) return fromDb;
+
+    const filePath = this.getSessionFilePath(tradingDate);
+    const legacy = this.parseLegacyTicksFile(filePath, maxLines);
+    if (legacy.length > 0) {
+      this.repo.appendTicksBatch(legacy);
+    }
+    return legacy;
   }
 
   public buildPulsesFromTicks(ticks: CompactIntradayTick[]): LivePulsePoint[] {
@@ -227,17 +289,12 @@ export class IntradayStore {
     currentMinutesFromOpen: number,
     excludeDate: string
   ): { factor: number | null; sampleDates: number } {
-    if (!fs.existsSync(this.baseDir)) return { factor: null, sampleDates: 0 };
-    const files = fs
-      .readdirSync(this.baseDir)
-      .filter((f) => f.startsWith('ticks-') && f.endsWith('.jsonl'))
-      .sort()
-      .slice(-10);
+    const recentDates = this.listRecordedDates()
+      .filter((d) => DATE_RE.test(d) && d !== excludeDate)
+      .slice(0, 10);
 
     const ratios: number[] = [];
-    for (const file of files) {
-      const dateStr = file.slice(6, -6);
-      if (!DATE_RE.test(dateStr) || dateStr === excludeDate) continue;
+    for (const dateStr of recentDates) {
       const ticks = this.loadSessionTicks(dateStr, 10_000);
       if (ticks.length < 4) continue;
       const finalTurn = ticks[ticks.length - 1]?.totalTurnover ?? 0;
@@ -265,22 +322,41 @@ export class IntradayStore {
   }
 
   public saveLastSession(session: PersistedLastSession): void {
-    const filePath = this.safeResolve('last-session.json');
-    fs.writeFileSync(filePath, JSON.stringify(session, null, 2), 'utf8');
+    this.repo.setIntradayKvState('last_session', session);
+    try {
+      const filePath = this.safeResolve('last-session.json');
+      fs.writeFileSync(filePath, JSON.stringify(session, null, 2), 'utf8');
+    } catch {
+      // ignore backup write error
+    }
   }
 
   public loadLastSession(): PersistedLastSession | null {
+    const fromDb = this.repo.getIntradayKvState<PersistedLastSession>('last_session');
+    if (fromDb && Array.isArray(fromDb.stocks)) return fromDb;
+
     const filePath = this.safeResolve('last-session.json');
     if (!fs.existsSync(filePath)) return null;
     try {
       const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8')) as PersistedLastSession;
-      return parsed && Array.isArray(parsed.stocks) ? parsed : null;
+      if (parsed && Array.isArray(parsed.stocks)) {
+        this.repo.setIntradayKvState('last_session', parsed);
+        return parsed;
+      }
+      return null;
     } catch {
       return null;
     }
   }
 
   public loadAlertsState(): PersistedAlertsState {
+    const fromDb = this.repo.getIntradayKvState<Partial<PersistedAlertsState>>('alerts_state');
+    if (fromDb) {
+      const rules = Array.isArray(fromDb.rules) && fromDb.rules.length > 0 ? fromDb.rules : [...DEFAULT_RULES];
+      const events = Array.isArray(fromDb.events) ? fromDb.events.slice(0, 150) : [];
+      return { rules, events };
+    }
+
     const filePath = this.safeResolve('alerts-state.json');
     if (!fs.existsSync(filePath)) {
       return { rules: [...DEFAULT_RULES], events: [] };
@@ -289,6 +365,7 @@ export class IntradayStore {
       const raw = JSON.parse(fs.readFileSync(filePath, 'utf8')) as Partial<PersistedAlertsState>;
       const rules = Array.isArray(raw.rules) && raw.rules.length > 0 ? raw.rules : [...DEFAULT_RULES];
       const events = Array.isArray(raw.events) ? raw.events.slice(0, 150) : [];
+      this.repo.setIntradayKvState('alerts_state', { rules, events });
       return { rules, events };
     } catch {
       return { rules: [...DEFAULT_RULES], events: [] };
@@ -296,22 +373,22 @@ export class IntradayStore {
   }
 
   public saveAlertsState(state: PersistedAlertsState): void {
-    const filePath = this.safeResolve('alerts-state.json');
-    fs.writeFileSync(
-      filePath,
-      JSON.stringify(
-        {
-          rules: state.rules.slice(0, 50),
-          events: state.events.slice(0, 150),
-        },
-        null,
-        2
-      ),
-      'utf8'
-    );
+    const trimmed = {
+      rules: state.rules.slice(0, 50),
+      events: state.events.slice(0, 150),
+    };
+    this.repo.setIntradayKvState('alerts_state', trimmed);
+    try {
+      const filePath = this.safeResolve('alerts-state.json');
+      fs.writeFileSync(filePath, JSON.stringify(trimmed, null, 2), 'utf8');
+    } catch {
+      // ignore backup write error
+    }
   }
 
   public listRecordedDates(): string[] {
+    const dbDates = this.repo.listRecordedDates();
+    if (dbDates.length > 0) return dbDates;
     if (!fs.existsSync(this.baseDir)) return [];
     return fs
       .readdirSync(this.baseDir)

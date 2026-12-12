@@ -9,6 +9,7 @@ import type {
   StockRankInfo,
 } from '../../src/types/liveMarket.ts';
 import type { MarketStore } from '../marketStore.ts';
+import type { PriceRow } from '../../src/types/market.ts';
 import type { IntradayStore } from './intradayStore.ts';
 
 interface RankSnapshot {
@@ -54,6 +55,14 @@ export class RankAndQualityTracker {
 
   private loadLedger(): void {
     try {
+      if (this.intradayStore.repo.countSignalLedger() > 0) {
+        this.ledger = this.intradayStore.repo.loadSignalLedger(300);
+        for (const item of this.ledger) {
+          this.ledgerDedupe.add(`${item.tradingDate}:${item.symbol}:${item.category}`);
+        }
+        return;
+      }
+
       const fp = this.intradayStore.safeResolve('signal-ledger.json');
       if (!fs.existsSync(fp)) return;
       const parsed = JSON.parse(fs.readFileSync(fp, 'utf8'));
@@ -62,18 +71,28 @@ export class RankAndQualityTracker {
         for (const item of this.ledger) {
           this.ledgerDedupe.add(`${item.tradingDate}:${item.symbol}:${item.category}`);
         }
+        this.intradayStore.repo.upsertSignalLedgerBatch(this.ledger);
       }
     } catch {
       // ignore corrupted ledger
     }
   }
 
-  private saveLedger(): void {
+  private saveLedger(latestItem?: PersistedSignalLedgerItem): void {
+    try {
+      if (latestItem) {
+        this.intradayStore.repo.upsertSignalLedgerItem(latestItem);
+      } else {
+        this.intradayStore.repo.upsertSignalLedgerBatch(this.ledger.slice(0, 300));
+      }
+    } catch {
+      // ignore SQLite write error
+    }
     try {
       const fp = this.intradayStore.safeResolve('signal-ledger.json');
       fs.writeFileSync(fp, JSON.stringify(this.ledger.slice(0, 300), null, 2), 'utf8');
     } catch {
-      // ignore write error
+      // ignore backup write error
     }
   }
 
@@ -240,7 +259,7 @@ export class RankAndQualityTracker {
           const dedupeKey = `${tradingDate}:${s.symbol}:${topSig.category}`;
           if (!this.ledgerDedupe.has(dedupeKey)) {
             this.ledgerDedupe.add(dedupeKey);
-            this.ledger.unshift({
+            const newItem: PersistedSignalLedgerItem = {
               id: `sig-${Date.now()}-${s.symbol}`,
               timestamp: topSig.firstDetectedAt,
               tradingDate,
@@ -248,9 +267,10 @@ export class RankAndQualityTracker {
               category: topSig.label,
               entryPrice: s.ltp,
               score: topSig.score,
-            });
+            };
+            this.ledger.unshift(newItem);
             if (this.ledger.length > 300) this.ledger.length = 300;
-            this.saveLedger();
+            this.saveLedger(newItem);
           }
         }
       }
@@ -305,11 +325,19 @@ export class RankAndQualityTracker {
 
     // 1. Evaluate live recorded ledger entries against current live LTP or MarketStore later dates
     const liveMap = new Map(liveStocks.map((s) => [s.symbol, s]));
-    const recentLiveLedger: SignalLedgerRecord[] = this.ledger.slice(0, 40).map((item) => {
+    const recentSlice = this.ledger.slice(0, 40);
+    const missingHistSyms = Array.from(
+      new Set(recentSlice.filter((i) => !liveMap.has(i.symbol)).map((i) => i.symbol))
+    );
+    const batchHistMap =
+      missingHistSyms.length > 0
+        ? store.repo.getMultiSymbolHistory(missingHistSyms, undefined, 25)
+        : new Map<string, PriceRow[]>();
+    const recentLiveLedger: SignalLedgerRecord[] = recentSlice.map((item) => {
       const live = liveMap.get(item.symbol);
       let latestPrice: number | null = live ? live.ltp : null;
       if (latestPrice === null) {
-        const hist = store.getSymbolHistory(item.symbol, item.tradingDate, 10);
+        const hist = batchHistMap.get(item.symbol) || [];
         const later = hist.find((r) => r.date > item.tradingDate);
         if (later) latestPrice = later.close;
       }

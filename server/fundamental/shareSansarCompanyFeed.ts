@@ -26,6 +26,8 @@ import type {
   ShareSansarCompanyNewsItem,
   ShareSansarCompanyRightShareItem,
 } from '../../src/types/fundamental.ts';
+import { getAppDb } from '../db/bootstrap.ts';
+import { FundamentalsRepository } from '../db/repositories/fundamentalsRepository.ts';
 import {
   mergeFinancialSnapshots,
   parseShareSansarNewsTables,
@@ -220,13 +222,45 @@ function strArr(v: unknown, limit = 8): string[] {
 }
 
 function loadArchiveManifest(dataDir: string): Record<string, KnowledgeArchiveDocument> {
+  const repo = new FundamentalsRepository(getAppDb(dataDir));
+  const dbRows = repo.listKnowledgeArchiveManifest();
+  if (dbRows.length > 0) {
+    const out: Record<string, KnowledgeArchiveDocument> = {};
+    for (const r of dbRows) {
+      out[r.docId] = {
+        ...(r.payload as unknown as KnowledgeArchiveDocument),
+        docId: r.docId,
+        symbol: r.symbol,
+        docType: r.docType as KnowledgeArchiveDocument['docType'],
+        title: r.title,
+        sourceUrl: r.sourceUrl ?? '',
+        sha256: r.sha256 ?? '',
+        archivedAt: r.archivedAt,
+      };
+    }
+    return out;
+  }
   try {
     const p = safeResolve(path.resolve(dataDir, 'knowledge-archive'), 'manifest.json');
     if (!fs.existsSync(p)) return {};
     const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
-      ? (parsed as Record<string, KnowledgeArchiveDocument>)
-      : {};
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      const map = parsed as Record<string, KnowledgeArchiveDocument>;
+      repo.upsertKnowledgeArchiveManifest(
+        Object.values(map).map((doc) => ({
+          docId: doc.docId,
+          symbol: doc.symbol,
+          docType: doc.docType,
+          title: doc.title,
+          sourceUrl: doc.sourceUrl ?? null,
+          sha256: doc.sha256 ?? null,
+          archivedAt: doc.archivedAt,
+          payload: doc as unknown as Record<string, unknown>,
+        }))
+      );
+      return map;
+    }
+    return {};
   } catch {
     return {};
   }
@@ -236,6 +270,19 @@ function saveArchiveManifest(
   dataDir: string,
   manifest: Record<string, KnowledgeArchiveDocument>
 ): void {
+  const repo = new FundamentalsRepository(getAppDb(dataDir));
+  repo.upsertKnowledgeArchiveManifest(
+    Object.values(manifest).map((doc) => ({
+      docId: doc.docId,
+      symbol: doc.symbol,
+      docType: doc.docType,
+      title: doc.title,
+      sourceUrl: doc.sourceUrl ?? null,
+      sha256: doc.sha256 ?? null,
+      archivedAt: doc.archivedAt,
+      payload: doc as unknown as Record<string, unknown>,
+    }))
+  );
   const root = path.resolve(dataDir, 'knowledge-archive');
   fs.mkdirSync(root, { recursive: true });
   fs.writeFileSync(
@@ -268,48 +315,68 @@ export function loadSavedCompanyFeedSnapshot(
 ): ShareSansarCompanyFeedSnapshot | null {
   try {
     const cleanSym = sanitizeSymbol(symbol);
+    const repo = new FundamentalsRepository(getAppDb(dataDir));
+    const fromDb = repo.getCompanyIntel(cleanSym);
+    if (fromDb?.shareSansar) {
+      return fromDb.shareSansar as ShareSansarCompanyFeedSnapshot;
+    }
     const root = path.resolve(dataDir, 'knowledge-archive');
     const feedPath = safeResolve(root, 'sharesansar-raw', cleanSym, 'company-feed.json');
     if (!fs.existsSync(feedPath)) return null;
-    return JSON.parse(fs.readFileSync(feedPath, 'utf8')) as ShareSansarCompanyFeedSnapshot;
+    const parsed = JSON.parse(fs.readFileSync(feedPath, 'utf8')) as ShareSansarCompanyFeedSnapshot;
+    repo.upsertCompanyIntel(cleanSym, { shareSansar: parsed });
+    return parsed;
   } catch {
     return null;
   }
 }
 
 export function listSavedCompanyFeedSummaries(dataDir: string): CompanyFeedArchiveSummary[] {
-  const root = path.resolve(dataDir, 'knowledge-archive');
-  const rawBase = safeResolve(root, 'sharesansar-raw');
-  if (!fs.existsSync(rawBase)) return [];
+  const repo = new FundamentalsRepository(getAppDb(dataDir));
+  let allIntel = repo.listAllCompanyIntel();
+
+  if (allIntel.length === 0) {
+    const root = path.resolve(dataDir, 'knowledge-archive');
+    const rawBase = safeResolve(root, 'sharesansar-raw');
+    if (fs.existsSync(rawBase)) {
+      for (const entry of fs.readdirSync(rawBase, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue;
+        const feedPath = path.join(rawBase, entry.name, 'company-feed.json');
+        if (!fs.existsSync(feedPath)) continue;
+        try {
+          const snap = JSON.parse(fs.readFileSync(feedPath, 'utf8')) as ShareSansarCompanyFeedSnapshot;
+          repo.upsertCompanyIntel(entry.name.toUpperCase(), { shareSansar: snap });
+        } catch {
+          // skip corrupt file
+        }
+      }
+      allIntel = repo.listAllCompanyIntel();
+    }
+  }
 
   const summaries: CompanyFeedArchiveSummary[] = [];
-  for (const entry of fs.readdirSync(rawBase, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const feedPath = path.join(rawBase, entry.name, 'company-feed.json');
-    if (!fs.existsSync(feedPath)) continue;
-    try {
-      const snap = JSON.parse(fs.readFileSync(feedPath, 'utf8')) as ShareSansarCompanyFeedSnapshot;
-      summaries.push({
-        symbol: snap.symbol,
-        companyName: snap.companyName,
-        lastScrapedAt: snap.lastScrapedAt,
-        newsCount: snap.counts?.news ?? snap.news?.length ?? 0,
-        eventsCount: snap.counts?.events ?? snap.events?.length ?? 0,
-        announcementsCount: snap.counts?.announcements ?? snap.announcements?.length ?? 0,
-        dividendsCount: snap.counts?.dividends ?? snap.dividends?.length ?? 0,
-        agmsCount: snap.counts?.agms ?? snap.agms?.length ?? 0,
-        rightSharesCount: snap.counts?.rightShares ?? snap.rightShares?.length ?? 0,
-        auctionsCount: snap.counts?.auctions ?? snap.auctions?.length ?? 0,
-        archivedArticleBodies: snap.counts?.archivedArticleBodies ?? 0,
-        executiveDigest: snap.distillation?.executiveDigest ?? null,
-        aiDistilled: Boolean(snap.distillation?.aiDistilled),
-        modelUsed: snap.distillation?.model ?? null,
-        nepseAlphaStatus: snap.nepseAlpha?.sourceMode ?? 'not_attempted',
-        nepseAlphaUpdatedAt: snap.nepseAlpha?.fetchedAt ?? null,
-      });
-    } catch {
-      // skip corrupt file
-    }
+  for (const row of allIntel) {
+    const snap = row.shareSansar as ShareSansarCompanyFeedSnapshot | null;
+    if (!snap) continue;
+    const na = (snap.nepseAlpha || row.nepseAlpha) as NepseAlphaIntelSnapshot | null;
+    summaries.push({
+      symbol: snap.symbol || row.symbol,
+      companyName: snap.companyName || row.symbol,
+      lastScrapedAt: snap.lastScrapedAt || row.updatedAt,
+      newsCount: snap.counts?.news ?? snap.news?.length ?? 0,
+      eventsCount: snap.counts?.events ?? snap.events?.length ?? 0,
+      announcementsCount: snap.counts?.announcements ?? snap.announcements?.length ?? 0,
+      dividendsCount: snap.counts?.dividends ?? snap.dividends?.length ?? 0,
+      agmsCount: snap.counts?.agms ?? snap.agms?.length ?? 0,
+      rightSharesCount: snap.counts?.rightShares ?? snap.rightShares?.length ?? 0,
+      auctionsCount: snap.counts?.auctions ?? snap.auctions?.length ?? 0,
+      archivedArticleBodies: snap.counts?.archivedArticleBodies ?? 0,
+      executiveDigest: snap.distillation?.executiveDigest ?? null,
+      aiDistilled: Boolean(snap.distillation?.aiDistilled),
+      modelUsed: snap.distillation?.model ?? null,
+      nepseAlphaStatus: na?.sourceMode ?? 'not_attempted',
+      nepseAlphaUpdatedAt: na?.fetchedAt ?? null,
+    });
   }
   return summaries.sort((a, b) => b.lastScrapedAt.localeCompare(a.lastScrapedAt));
 }
@@ -827,11 +894,21 @@ Respond strictly with ONE valid JSON object:
 
     // 4. Re-use previously saved NepseAlpha snapshot if fresh HTTP hit Cloudflare & no GEMINI_API_KEY
     if (!snapshot) {
+      const repoNa = new FundamentalsRepository(getAppDb(dataDir));
+      const fromDbNa = repoNa.getCompanyIntel(symbol)?.nepseAlpha as NepseAlphaIntelSnapshot | null;
+      if (fromDbNa && fromDbNa.sourceMode !== 'cloudflare_blocked' && fromDbNa.summary) {
+        return {
+          snapshot: fromDbNa,
+          quarterlyUpsertedPeriods: [],
+          rawTextPath: path.relative(process.cwd(), safeResolve(alphaDir, 'nepsealpha-intel.txt')),
+        };
+      }
       const prevPath = safeResolve(alphaDir, 'nepsealpha-intel.json');
       if (fs.existsSync(prevPath)) {
         try {
           const prev = JSON.parse(fs.readFileSync(prevPath, 'utf8')) as NepseAlphaIntelSnapshot;
           if (prev && prev.sourceMode !== 'cloudflare_blocked' && prev.summary) {
+            repoNa.upsertCompanyIntel(symbol, { nepseAlpha: prev });
             return {
               snapshot: prev,
               quarterlyUpsertedPeriods: [],
@@ -918,6 +995,9 @@ Respond strictly with ONE valid JSON object:
     .join('\n');
 
   const jsonPayload = JSON.stringify(finalSnapshot, null, 2);
+  new FundamentalsRepository(getAppDb(dataDir)).upsertCompanyIntel(symbol, {
+    nepseAlpha: finalSnapshot,
+  });
   fs.writeFileSync(jsonAbs, jsonPayload, 'utf8');
   fs.writeFileSync(txtAbs, txtLines, 'utf8');
 
@@ -1105,13 +1185,18 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
   const articlesAbs = safeResolve(rawDir, 'company-articles.json');
 
   const existingFeed = loadSavedCompanyFeedSnapshot(dataDir, symbol);
+  const intelRepo = new FundamentalsRepository(getAppDb(dataDir));
+  const dbIntel = intelRepo.getCompanyIntel(symbol);
   let savedArticles: Record<
     string,
     { url: string; title: string; publishedDate: string; bodyText: string; attachedFileUrls: string[] }
   > = {};
-  if (fs.existsSync(articlesAbs)) {
+  if (dbIntel?.articlesCache && typeof dbIntel.articlesCache === 'object') {
+    savedArticles = dbIntel.articlesCache as typeof savedArticles;
+  } else if (fs.existsSync(articlesAbs)) {
     try {
       savedArticles = JSON.parse(fs.readFileSync(articlesAbs, 'utf8'));
+      intelRepo.upsertCompanyIntel(symbol, { articlesCache: savedArticles });
     } catch {
       savedArticles = {};
     }
@@ -1402,6 +1487,7 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
     }
 
     if (articlesFetchedCount > 0) {
+      intelRepo.upsertCompanyIntel(symbol, { articlesCache: savedArticles });
       fs.writeFileSync(articlesAbs, JSON.stringify(savedArticles, null, 2), 'utf8');
     }
   }
@@ -1527,6 +1613,7 @@ export async function scrapeCompanyNewsAndDisclosuresFromShareSansar(
 
   const feedJsonText = JSON.stringify(snapshot, null, 2);
   const feedPlainText = txtSections.join('\n');
+  intelRepo.upsertCompanyIntel(symbol, { shareSansar: snapshot });
   fs.writeFileSync(feedJsonAbs, feedJsonText, 'utf8');
   fs.writeFileSync(feedTxtAbs, feedPlainText, 'utf8');
 
@@ -1958,6 +2045,10 @@ ${contextText}`;
   }
 
   snapshot.distillation = distillation;
+  new FundamentalsRepository(getAppDb(options.dataDir)).upsertCompanyIntel(sym, {
+    shareSansar: snapshot,
+    distilled: distillation,
+  });
   const feedJsonAbs = safeResolve(rawDir, 'company-feed.json');
   fs.writeFileSync(feedJsonAbs, JSON.stringify(snapshot, null, 2), 'utf8');
 
@@ -2039,23 +2130,38 @@ interface DailyCompanyIntelCursor {
 }
 
 function loadCursor(dataDir: string): DailyCompanyIntelCursor {
+  const repo = new FundamentalsRepository(getAppDb(dataDir));
+  const fromDb = repo.getArchiveMisc<Partial<DailyCompanyIntelCursor>>('company_intel_cursor');
+  if (fromDb && typeof fromDb === 'object') {
+    return {
+      lastRunDate: typeof fromDb.lastRunDate === 'string' ? fromDb.lastRunDate : null,
+      lastScrapedBySymbol:
+        fromDb.lastScrapedBySymbol && typeof fromDb.lastScrapedBySymbol === 'object'
+          ? (fromDb.lastScrapedBySymbol as Record<string, string>)
+          : {},
+    };
+  }
   try {
     const p = safeResolve(path.resolve(dataDir, 'knowledge-archive'), 'sharesansar-raw', '_daily-cursor.json');
     if (!fs.existsSync(p)) return { lastRunDate: null, lastScrapedBySymbol: {} };
     const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
-    return {
+    const out: DailyCompanyIntelCursor = {
       lastRunDate: typeof parsed?.lastRunDate === 'string' ? parsed.lastRunDate : null,
       lastScrapedBySymbol:
         parsed?.lastScrapedBySymbol && typeof parsed.lastScrapedBySymbol === 'object'
           ? (parsed.lastScrapedBySymbol as Record<string, string>)
           : {},
     };
+    repo.setArchiveMisc('company_intel_cursor', out);
+    return out;
   } catch {
     return { lastRunDate: null, lastScrapedBySymbol: {} };
   }
 }
 
 function saveCursor(dataDir: string, cursor: DailyCompanyIntelCursor): void {
+  const repo = new FundamentalsRepository(getAppDb(dataDir));
+  repo.setArchiveMisc('company_intel_cursor', cursor);
   const rawDir = safeResolve(path.resolve(dataDir, 'knowledge-archive'), 'sharesansar-raw');
   fs.mkdirSync(rawDir, { recursive: true });
   fs.writeFileSync(

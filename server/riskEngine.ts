@@ -14,6 +14,8 @@ import type {
   TechnicalRiskRow,
   TechnicallyRiskyResponse,
 } from '../src/types/market.ts';
+import { getAppDb } from './db/bootstrap.ts';
+import { CacheSchedulerRepository } from './db/repositories/cacheSchedulerRepository.ts';
 import type { MarketStore } from './marketStore.ts';
 import { getNepseSector } from './sectors.ts';
 
@@ -49,7 +51,16 @@ function macroSnapshotPath(store: MarketStore): string {
   return path.join(store.dataDir, '.macro-rates-cache.json');
 }
 
+function getCacheRepo(store: MarketStore): CacheSchedulerRepository {
+  return new CacheSchedulerRepository(getAppDb(store.dataDir));
+}
+
 export function saveFundamentalAudit(store: MarketStore, audit: StockResearchResponse): void {
+  try {
+    getCacheRepo(store).upsertFundamentalAudit(audit);
+  } catch {
+    // ignore SQLite write error
+  }
   try {
     const file = intelFilePath(store);
     let existing: Record<string, StockResearchResponse> = {};
@@ -59,16 +70,29 @@ export function saveFundamentalAudit(store: MarketStore, audit: StockResearchRes
     existing[audit.symbol.toUpperCase()] = audit;
     fs.writeFileSync(file, JSON.stringify(existing, null, 2), 'utf8');
   } catch {
-    // ignore disk persistence error
+    // ignore disk backup persistence error
   }
 }
 
 export function loadAllFundamentalAudits(store: MarketStore): Record<string, StockResearchResponse> {
   try {
+    const repo = getCacheRepo(store);
+    if (repo.countFundamentalAudits() > 0) {
+      return repo.loadAllFundamentalAudits();
+    }
     const file = intelFilePath(store);
     if (!fs.existsSync(file)) return {};
     const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-    return parsed && typeof parsed === 'object' ? (parsed as Record<string, StockResearchResponse>) : {};
+    if (parsed && typeof parsed === 'object') {
+      const audits = Object.values(parsed as Record<string, StockResearchResponse>).filter(
+        (a): a is StockResearchResponse => Boolean(a && typeof a.symbol === 'string')
+      );
+      if (audits.length > 0) {
+        repo.upsertFundamentalAuditsBatch(audits);
+      }
+      return parsed as Record<string, StockResearchResponse>;
+    }
+    return {};
   } catch {
     return {};
   }
@@ -76,18 +100,31 @@ export function loadAllFundamentalAudits(store: MarketStore): Record<string, Sto
 
 export function saveMacroSnapshot(store: MarketStore, macro: MacroResearchResponse): void {
   try {
+    getCacheRepo(store).saveMacroSnapshot(macro);
+  } catch {
+    // ignore SQLite write error
+  }
+  try {
     fs.writeFileSync(macroSnapshotPath(store), JSON.stringify(macro, null, 2), 'utf8');
   } catch {
-    // ignore disk persistence error
+    // ignore disk backup persistence error
   }
 }
 
 export function loadMacroSnapshot(store: MarketStore): MacroResearchResponse | null {
   try {
+    const repo = getCacheRepo(store);
+    const fromDb = repo.getMacroSnapshot();
+    if (fromDb) return fromDb;
+
     const file = macroSnapshotPath(store);
     if (!fs.existsSync(file)) return null;
     const parsed = JSON.parse(fs.readFileSync(file, 'utf8')) as MacroResearchResponse;
-    return parsed && typeof parsed === 'object' ? parsed : null;
+    if (parsed && typeof parsed === 'object') {
+      repo.saveMacroSnapshot(parsed);
+      return parsed;
+    }
+    return null;
   } catch {
     return null;
   }
@@ -116,11 +153,11 @@ export function computeTechnicalRiskRows(
 
   const pulse = store.getMarketPulse(targetDay, equityOnly, { nDays: cleanN });
   const returnsN: number[] = [];
-  const histBySym = new Map<string, ReturnType<MarketStore['getSymbolHistory']>>();
+  const syms = pulse.rows.map((r) => r.symbol);
+  const histBySym = store.repo.getMultiSymbolHistory(syms, targetDay, cleanN + 5);
 
   for (const row of pulse.rows) {
-    const hist = store.getSymbolHistory(row.symbol, targetDay);
-    histBySym.set(row.symbol, hist);
+    const hist = histBySym.get(row.symbol) || [];
     if (hist.length >= 2) {
       const slice = hist.slice(-cleanN);
       const firstBase = slice[0].prev_close > 0 ? slice[0].prev_close : slice[0].close;
@@ -591,12 +628,14 @@ export function getMarketOpportunityVsRisk(
       .map((p) => p.symbol.toUpperCase()),
   ]);
 
+  const oppHistMap = store.repo.getMultiSymbolHistory(Array.from(candidateSyms), targetDay, cleanN + 5);
+
   for (const sym of candidateSyms) {
     const p = pulseMap.get(sym);
     if (!p) continue;
     const rad = radarMap.get(sym);
     const audit = audits[sym];
-    const hist = store.getSymbolHistory(sym, targetDay);
+    const hist = oppHistMap.get(sym) || [];
     const slice = hist.slice(-cleanN);
     const firstBase = slice[0] ? (slice[0].prev_close > 0 ? slice[0].prev_close : slice[0].close) : 0;
     const periodReturnNPct = firstBase > 0 ? round2((p.close / firstBase - 1) * 100) : null;

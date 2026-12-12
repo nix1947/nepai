@@ -3,7 +3,7 @@
   "companyName": "Bottlers Nepal (Terai) Limited",
   "sector": "Manufacturing & Processing",
   "sectorGroup": "Manufacturing",
-  "updatedAt": "2026-12-12T05:59:15.894Z",
+  "updatedAt": "2026-12-12T17:00:25.669Z",
   "records": [
     {
       "id": "BNT:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:26:43.326Z",
+      "collectionDate": "2026-12-12T17:00:25.668Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/bnt",
       "validationStatus": "Verified",
@@ -27,9 +27,11 @@
       "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": null,
+          "value": 1149.05,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netProfit": {
           "value": 347589000,
@@ -39,21 +41,25 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": 2831572000,
+          "value": 2831572,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
           "source": "ShareSansar"
         },
         "operatingProfit": {
-          "value": null,
+          "value": 420494,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "ebit": {
-          "value": null,
+          "value": 420494,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netProfitMarginPct": {
           "value": 12.28,
@@ -77,14 +83,18 @@
           "period": "Q1 FY 2083/84"
         },
         "roicPct": {
-          "value": null,
+          "value": 0.02,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
+          "period": "Q1 FY 2083/84"
         },
         "bvps": {
-          "value": null,
+          "value": 3762.23,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 4552300000,
@@ -504,7 +514,7 @@
           "section": "General",
           "particulars": "Revenue from Operations",
           "rawValue": "2,831,572.00",
-          "numericValue": 2831572000
+          "numericValue": 2831572
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",
@@ -553,7 +563,7 @@
           "section": "General",
           "particulars": "Profit from Operations",
           "rawValue": "420,494.00",
-          "numericValue": 420494000
+          "numericValue": 420494
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",

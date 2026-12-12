@@ -69,7 +69,7 @@ const PORTAL_META: Record<Phase5SourcePortal, string> = {
 export class Phase5ArchiveStore {
   public readonly dataDir: string;
   public readonly archiveRootDir: string;
-  public readonly sqliteDbPath: string;
+  public sqliteDbPath: string;
   public readonly legacySqliteDbPath: string;
   private db: SqliteDatabase | null = null;
   private initialized = false;
@@ -107,6 +107,7 @@ export class Phase5ArchiveStore {
     if (this.initialized && this.db) return;
 
     const db = getAppDb(this.dataDir);
+    this.sqliteDbPath = db.location;
     this.importLegacyPhase5SqliteIfNeeded(db);
 
     const insertHealth = db.prepare(`

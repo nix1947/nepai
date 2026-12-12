@@ -175,7 +175,16 @@ export class KnowledgeBaseManager {
 
   private ensureRootDirs(): void {
     for (const d of [this.rootDir, this.indexDir, this.archiveDir, this.stagingDir]) {
-      if (!fs.existsSync(d)) fs.mkdirSync(d, { recursive: true });
+      if (!fs.existsSync(d)) {
+        try {
+          fs.mkdirSync(d, { recursive: true });
+        } catch (err) {
+          const code = (err as NodeJS.ErrnoException)?.code;
+          if (code !== 'EROFS' && code !== 'EACCES' && code !== 'EPERM' && code !== 'EIO') {
+            throw err;
+          }
+        }
+      }
     }
   }
 

@@ -359,3 +359,67 @@ test('Phase5ArchiveStore shares unified nepse.sqlite, imports legacy phase5-inte
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('SqliteDatabase supports isolated NEPSE_SQLITE_RUNTIME_DIR bootstrap and updated .gz refresh', () => {
+  const sourceDir = makeTempDir();
+  const runtimeDir = makeTempDir();
+  const prevRuntime = process.env.NEPSE_SQLITE_RUNTIME_DIR;
+  try {
+    // 1. Seed a valid .gz bundle in sourceDir with NABIL
+    const seedStore = new Phase5ArchiveStore(sourceDir);
+    seedStore.init();
+    seedStore.upsertCompany({ symbol: 'NABIL', companyName: 'Nabil Bank Limited' });
+    seedStore.checkpointWal();
+    closeAllAppDbs();
+
+    const gz1 = zlib.gzipSync(fs.readFileSync(path.join(sourceDir, 'nepse.sqlite')));
+    fs.writeFileSync(path.join(sourceDir, 'nepse.sqlite.gz'), gz1);
+    fs.rmSync(path.join(sourceDir, 'nepse.sqlite'), { force: true });
+    fs.rmSync(path.join(sourceDir, 'nepse.sqlite-wal'), { force: true });
+    fs.rmSync(path.join(sourceDir, 'nepse.sqlite-shm'), { force: true });
+
+    // 2. Open via runtimeDir override — extracts to runtimeDir without creating nepse.sqlite in sourceDir
+    process.env.NEPSE_SQLITE_RUNTIME_DIR = runtimeDir;
+    const runtimeArchive = new Phase5ArchiveStore(sourceDir);
+    runtimeArchive.init();
+    assert.equal(runtimeArchive.sqliteDbPath, path.join(runtimeDir, 'nepse.sqlite'));
+    assert.equal(fs.existsSync(path.join(sourceDir, 'nepse.sqlite')), false);
+    assert.deepEqual(
+      runtimeArchive.getAllCompanies().map((c) => c.symbol),
+      ['NABIL']
+    );
+    closeAllAppDbs();
+
+    // 3. Replace sourceDir .gz with an updated bundle (NABIL + EBL) and ensure runtimeDir auto-refreshes
+    delete process.env.NEPSE_SQLITE_RUNTIME_DIR;
+    const tmpSeedDir = makeTempDir();
+    try {
+      const seed2 = new Phase5ArchiveStore(tmpSeedDir);
+      seed2.init();
+      seed2.upsertCompany({ symbol: 'NABIL', companyName: 'Nabil Bank Limited' });
+      seed2.upsertCompany({ symbol: 'EBL', companyName: 'Everest Bank Limited' });
+      seed2.checkpointWal();
+      closeAllAppDbs();
+
+      const gz2 = zlib.gzipSync(fs.readFileSync(path.join(tmpSeedDir, 'nepse.sqlite')));
+      fs.writeFileSync(path.join(sourceDir, 'nepse.sqlite.gz'), gz2);
+    } finally {
+      fs.rmSync(tmpSeedDir, { recursive: true, force: true });
+    }
+
+    process.env.NEPSE_SQLITE_RUNTIME_DIR = runtimeDir;
+    const refreshedArchive = new Phase5ArchiveStore(sourceDir);
+    refreshedArchive.init();
+    const syms = refreshedArchive.getAllCompanies().map((c) => c.symbol).sort();
+    assert.deepEqual(syms, ['EBL', 'NABIL']);
+  } finally {
+    if (prevRuntime === undefined) {
+      delete process.env.NEPSE_SQLITE_RUNTIME_DIR;
+    } else {
+      process.env.NEPSE_SQLITE_RUNTIME_DIR = prevRuntime;
+    }
+    closeAllAppDbs();
+    fs.rmSync(sourceDir, { recursive: true, force: true });
+    fs.rmSync(runtimeDir, { recursive: true, force: true });
+  }
+});

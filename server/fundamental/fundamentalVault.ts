@@ -1653,7 +1653,14 @@ export class FundamentalVault {
     this.vaultDir = path.resolve(this.finDir, 'vault');
     this.ledgersDir = path.resolve(this.vaultDir, 'ledgers');
     if (!fs.existsSync(this.ledgersDir)) {
-      fs.mkdirSync(this.ledgersDir, { recursive: true });
+      try {
+        fs.mkdirSync(this.ledgersDir, { recursive: true });
+      } catch (err) {
+        const code = (err as NodeJS.ErrnoException)?.code;
+        if (code !== 'EROFS' && code !== 'EACCES' && code !== 'EPERM' && code !== 'EIO') {
+          throw err;
+        }
+      }
     }
     this.repo = new FundamentalsRepository(getAppDb(this.dataDir));
   }

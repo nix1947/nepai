@@ -114,7 +114,14 @@ export class IntradayStore {
     this.dataDir = path.resolve(dataDir);
     this.baseDir = path.resolve(this.dataDir, 'live-intraday');
     if (!fs.existsSync(this.baseDir)) {
-      fs.mkdirSync(this.baseDir, { recursive: true });
+      try {
+        fs.mkdirSync(this.baseDir, { recursive: true });
+      } catch (err) {
+        const code = (err as NodeJS.ErrnoException)?.code;
+        if (code !== 'EROFS' && code !== 'EACCES' && code !== 'EPERM' && code !== 'EIO') {
+          throw err;
+        }
+      }
     }
     this.repo = new LiveTradingRepository(getAppDb(this.dataDir));
     this.bootstrapLegacyIfEmpty();

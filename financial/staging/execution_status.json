@@ -21,8 +21,8 @@
     "changedSourcesDetected": 0
   },
   "dailyDistillation": {
-    "runId": "distill-20261211-141752",
-    "lastRunAt": "2026-12-11T14:17:52+05:45",
+    "runId": "distill-20261212-143117",
+    "lastRunAt": "2026-12-12T14:31:17+05:45",
     "timezone": "Asia/Kathmandu",
     "scheduleCronUtc": "15 17 * * *",
     "scheduleDescriptionNpt": "Every day at 11:00 PM NPT",
@@ -1323,6 +1323,21 @@
   ],
   "failedJobs": [],
   "history": [
+    {
+      "runId": "distill-20261212-143117",
+      "workflow": "daily_distillation",
+      "timestamp": "2026-12-12T14:31:17+05:45",
+      "status": "success",
+      "companiesScanned": 133,
+      "newReportsDiscovered": 0,
+      "documentsProcessed": 0,
+      "fyKnowledgeBasesUpdated": 0,
+      "newInsightsDiscovered": 0,
+      "newRisksIdentified": 0,
+      "valuationRecordsUpdated": 0,
+      "failedProcessingJobs": 0,
+      "note": "Processed 0 doc(s), skipped 0 duplicate(s), updated 0 FY KB(s), validated 856 JSON files."
+    },
     {
       "runId": "distill-20261211-141752",
       "workflow": "daily_distillation",

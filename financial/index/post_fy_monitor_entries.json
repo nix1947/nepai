@@ -221,6 +221,19 @@
     "lastError": null
   },
   {
+    "symbol": "KPCL",
+    "companyName": "Kalika Power Company Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-08T05:41:44.042Z",
+    "lastError": null
+  },
+  {
     "symbol": "CKHL",
     "companyName": "Chirkhwa Hydro Power Limited",
     "sector": "Hydropower",
@@ -244,19 +257,6 @@
     "lastAgmDate": null,
     "status": "Up to Date",
     "lastCheckedAt": "2026-12-08T05:41:43.986Z",
-    "lastError": null
-  },
-  {
-    "symbol": "KPCL",
-    "companyName": "Kalika Power Company Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-08T05:41:44.042Z",
     "lastError": null
   },
   {
@@ -399,7 +399,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.695Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.565Z",
+    "lastError": null
+  },
+  {
+    "symbol": "NMFBS",
+    "companyName": "National Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.565Z",
     "lastError": null
   },
   {
@@ -416,16 +429,29 @@
     "lastError": null
   },
   {
-    "symbol": "NMFBS",
-    "companyName": "National Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
+    "symbol": "API",
+    "companyName": "Api Power Company Limited",
+    "sector": "Hydropower",
     "fiscalYearEndConvention": "Ashad End (Mid-July)",
     "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
     "latestAvailableFy": "2083/84",
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.696Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.567Z",
+    "lastError": null
+  },
+  {
+    "symbol": "SNLI",
+    "companyName": "Sun Nepal Life Insurance Company Limited",
+    "sector": "Life Insurance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.567Z",
     "lastError": null
   },
   {
@@ -442,32 +468,6 @@
     "lastError": null
   },
   {
-    "symbol": "SNLI",
-    "companyName": "Sun Nepal Life Insurance Company Limited",
-    "sector": "Life Insurance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.697Z",
-    "lastError": null
-  },
-  {
-    "symbol": "API",
-    "companyName": "Api Power Company Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.698Z",
-    "lastError": null
-  },
-  {
     "symbol": "EHPL",
     "companyName": "Eastern Hydropower Limited",
     "sector": "Hydropower",
@@ -477,20 +477,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.698Z",
-    "lastError": null
-  },
-  {
-    "symbol": "MLBSL",
-    "companyName": "Mahila Laghubitta Bittiya Sanstha Limited",
-    "sector": "Finance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-10T06:53:52.942Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.568Z",
     "lastError": null
   },
   {
@@ -503,7 +490,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.700Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.569Z",
     "lastError": null
   },
   {
@@ -516,7 +503,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.700Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.569Z",
     "lastError": null
   },
   {
@@ -546,6 +533,19 @@
     "lastError": null
   },
   {
+    "symbol": "MLBSL",
+    "companyName": "Mahila Laghubitta Bittiya Sanstha Limited",
+    "sector": "Finance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-10T06:53:52.942Z",
+    "lastError": null
+  },
+  {
     "symbol": "SMB",
     "companyName": "Support Laghubitta Bittiya Sanstha Limited",
     "sector": "Finance",
@@ -568,7 +568,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.702Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.572Z",
     "lastError": null
   },
   {
@@ -594,7 +594,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.703Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.573Z",
     "lastError": null
   },
   {
@@ -624,6 +624,19 @@
     "lastError": null
   },
   {
+    "symbol": "RLEL",
+    "companyName": "Ridge Line Energy Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.575Z",
+    "lastError": null
+  },
+  {
     "symbol": "SHINE",
     "companyName": "Shine Resunga Development Bank Limited",
     "sector": "Development Banks",
@@ -637,16 +650,16 @@
     "lastError": null
   },
   {
-    "symbol": "RLEL",
-    "companyName": "Ridge Line Energy Limited",
-    "sector": "Hydropower",
+    "symbol": "PCBL",
+    "companyName": "Prime Commercial Bank Limited",
+    "sector": "Commercial Banks",
     "fiscalYearEndConvention": "Ashad End (Mid-July)",
     "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
     "latestAvailableFy": "2083/84",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.710Z",
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.576Z",
     "lastError": null
   },
   {
@@ -663,19 +676,6 @@
     "lastError": null
   },
   {
-    "symbol": "PCBL",
-    "companyName": "Prime Commercial Bank Limited",
-    "sector": "Commercial Banks",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.712Z",
-    "lastError": null
-  },
-  {
     "symbol": "BUNGAL",
     "companyName": "Bungal Hydro Limited",
     "sector": "Hydropower",
@@ -685,7 +685,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.713Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.577Z",
     "lastError": null
   },
   {
@@ -711,7 +711,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.714Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.578Z",
     "lastError": null
   },
   {
@@ -724,7 +724,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.715Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.579Z",
     "lastError": null
   },
   {
@@ -737,7 +737,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.716Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.579Z",
+    "lastError": null
+  },
+  {
+    "symbol": "MHNL",
+    "companyName": "Mountain Hydro Nepal Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": "2026-11-27",
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-11-27T21:28:10+05:45",
     "lastError": null
   },
   {
@@ -789,20 +802,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.719Z",
-    "lastError": null
-  },
-  {
-    "symbol": "MHNL",
-    "companyName": "Mountain Hydro Nepal Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": "2026-11-27",
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-11-27T21:28:10+05:45",
+    "lastCheckedAt": "2026-12-12T08:46:18.582Z",
     "lastError": null
   },
   {
@@ -815,7 +815,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.721Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.583Z",
     "lastError": null
   },
   {
@@ -841,26 +841,13 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.723Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.584Z",
     "lastError": null
   },
   {
     "symbol": "MDB",
     "companyName": "Miteri Development Bank Limited",
     "sector": "Development Banks",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": "2026-11-27",
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-11-27T21:28:10+05:45",
-    "lastError": null
-  },
-  {
-    "symbol": "MATRI",
-    "companyName": "Matribhumi Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
     "fiscalYearEndConvention": "Ashad End (Mid-July)",
     "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
     "latestAvailableFy": "2083/84",
@@ -880,13 +867,13 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.731Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.586Z",
     "lastError": null
   },
   {
-    "symbol": "MABEL",
-    "companyName": "Mabilung Energy Limited",
-    "sector": "Hydropower",
+    "symbol": "MATRI",
+    "companyName": "Matribhumi Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
     "fiscalYearEndConvention": "Ashad End (Mid-July)",
     "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
     "latestAvailableFy": "2083/84",
@@ -906,20 +893,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.733Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.587Z",
     "lastError": null
   },
   {
-    "symbol": "RNLI",
-    "companyName": "Reliable Nepal Life Insurance Limited",
-    "sector": "Life Insurance",
+    "symbol": "MABEL",
+    "companyName": "Mabilung Energy Limited",
+    "sector": "Hydropower",
     "fiscalYearEndConvention": "Ashad End (Mid-July)",
     "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
     "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
+    "latestPublicationDate": "2026-11-27",
     "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.734Z",
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-11-27T21:28:10+05:45",
     "lastError": null
   },
   {
@@ -932,25 +919,12 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.735Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.588Z",
     "lastError": null
   },
   {
     "symbol": "MHL",
     "companyName": "Mandakini Hydropower Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": "2026-11-27",
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-11-27T21:28:10+05:45",
-    "lastError": null
-  },
-  {
-    "symbol": "MHCL",
-    "companyName": "Molung Hydropower Company Limited",
     "sector": "Hydropower",
     "fiscalYearEndConvention": "Ashad End (Mid-July)",
     "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
@@ -971,7 +945,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.736Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.589Z",
     "lastError": null
   },
   {
@@ -984,7 +958,33 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.737Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.589Z",
+    "lastError": null
+  },
+  {
+    "symbol": "MHCL",
+    "companyName": "Molung Hydropower Company Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": "2026-11-27",
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-11-27T21:28:10+05:45",
+    "lastError": null
+  },
+  {
+    "symbol": "RNLI",
+    "companyName": "Reliable Nepal Life Insurance Limited",
+    "sector": "Life Insurance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.590Z",
     "lastError": null
   },
   {
@@ -997,7 +997,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.737Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.591Z",
     "lastError": null
   },
   {
@@ -1010,7 +1010,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.738Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.591Z",
     "lastError": null
   },
   {
@@ -1023,7 +1023,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.738Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.592Z",
     "lastError": null
   },
   {
@@ -1036,7 +1036,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.739Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.592Z",
     "lastError": null
   },
   {
@@ -1049,7 +1049,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.739Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.593Z",
     "lastError": null
   },
   {
@@ -1062,33 +1062,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.740Z",
-    "lastError": null
-  },
-  {
-    "symbol": "MNBBL",
-    "companyName": "Muktinath Bikas Bank Limited",
-    "sector": "Development Banks",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.740Z",
-    "lastError": null
-  },
-  {
-    "symbol": "UPCL",
-    "companyName": "Universal Power Company Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.741Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.593Z",
     "lastError": null
   },
   {
@@ -1101,7 +1075,33 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.741Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.595Z",
+    "lastError": null
+  },
+  {
+    "symbol": "MNBBL",
+    "companyName": "Muktinath Bikas Bank Limited",
+    "sector": "Development Banks",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.596Z",
+    "lastError": null
+  },
+  {
+    "symbol": "UPCL",
+    "companyName": "Universal Power Company Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.596Z",
     "lastError": null
   },
   {
@@ -1115,6 +1115,19 @@
     "lastAgmDate": null,
     "status": "Up to Date",
     "lastCheckedAt": "2026-11-27T21:28:10+05:45",
+    "lastError": null
+  },
+  {
+    "symbol": "GILB",
+    "companyName": "Global IME Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.597Z",
     "lastError": null
   },
   {
@@ -1140,7 +1153,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.743Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.598Z",
     "lastError": null
   },
   {
@@ -1153,7 +1166,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.743Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.599Z",
     "lastError": null
   },
   {
@@ -1166,7 +1179,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.744Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.599Z",
     "lastError": null
   },
   {
@@ -1179,33 +1192,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.744Z",
-    "lastError": null
-  },
-  {
-    "symbol": "GILB",
-    "companyName": "Global IME Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.745Z",
-    "lastError": null
-  },
-  {
-    "symbol": "CHDC",
-    "companyName": "CEDB Holdings Limited",
-    "sector": "Investment",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-11-27T15:25:22.849Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.600Z",
     "lastError": null
   },
   {
@@ -1222,6 +1209,19 @@
     "lastError": null
   },
   {
+    "symbol": "CHDC",
+    "companyName": "CEDB Holdings Limited",
+    "sector": "Investment",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-11-27T15:25:22.849Z",
+    "lastError": null
+  },
+  {
     "symbol": "HBL",
     "companyName": "Himalayan Bank Limited",
     "sector": "Commercial Banks",
@@ -1231,33 +1231,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.746Z",
-    "lastError": null
-  },
-  {
-    "symbol": "BHDC",
-    "companyName": "Bindhyabasini Hydropower Development Company Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.747Z",
-    "lastError": null
-  },
-  {
-    "symbol": "UNHPL",
-    "companyName": "Union Hydro Holdings Company Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.747Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.601Z",
     "lastError": null
   },
   {
@@ -1270,7 +1244,33 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.748Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.602Z",
+    "lastError": null
+  },
+  {
+    "symbol": "BHDC",
+    "companyName": "Bindhyabasini Hydropower Development Company Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.603Z",
+    "lastError": null
+  },
+  {
+    "symbol": "UNHPL",
+    "companyName": "Union Hydro Holdings Company Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.603Z",
     "lastError": null
   },
   {
@@ -1283,7 +1283,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.748Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.604Z",
     "lastError": null
   },
   {
@@ -1309,7 +1309,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.749Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.605Z",
     "lastError": null
   },
   {
@@ -1322,7 +1322,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.750Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.605Z",
     "lastError": null
   },
   {
@@ -1335,7 +1335,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.751Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.606Z",
     "lastError": null
   },
   {
@@ -1348,7 +1348,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.752Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.606Z",
     "lastError": null
   },
   {
@@ -1361,20 +1361,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.752Z",
-    "lastError": null
-  },
-  {
-    "symbol": "BHCL",
-    "companyName": "Bikash Hydropower Company Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.753Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.607Z",
     "lastError": null
   },
   {
@@ -1387,20 +1374,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.753Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.607Z",
     "lastError": null
   },
   {
-    "symbol": "UNL",
-    "companyName": "Unilever Nepal Limited",
-    "sector": "Manufacturing & Processing",
+    "symbol": "BHCL",
+    "companyName": "Bikash Hydropower Company Limited",
+    "sector": "Hydropower",
     "fiscalYearEndConvention": "Ashad End (Mid-July)",
     "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
     "latestAvailableFy": "2083/84",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.754Z",
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.608Z",
     "lastError": null
   },
   {
@@ -1413,7 +1400,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.754Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.608Z",
+    "lastError": null
+  },
+  {
+    "symbol": "UNL",
+    "companyName": "Unilever Nepal Limited",
+    "sector": "Manufacturing & Processing",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.609Z",
     "lastError": null
   },
   {
@@ -1426,20 +1426,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.754Z",
-    "lastError": null
-  },
-  {
-    "symbol": "FMDBL",
-    "companyName": "First Microfinance Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.755Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.609Z",
     "lastError": null
   },
   {
@@ -1452,7 +1439,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.755Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.610Z",
+    "lastError": null
+  },
+  {
+    "symbol": "FMDBL",
+    "companyName": "First Microfinance Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.610Z",
     "lastError": null
   },
   {
@@ -1465,7 +1465,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.756Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.611Z",
     "lastError": null
   },
   {
@@ -1478,7 +1478,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.756Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.611Z",
+    "lastError": null
+  },
+  {
+    "symbol": "HDL",
+    "companyName": "Himalayan Distillery Limited",
+    "sector": "Manufacturing & Processing",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.612Z",
     "lastError": null
   },
   {
@@ -1495,32 +1508,6 @@
     "lastError": null
   },
   {
-    "symbol": "HDL",
-    "companyName": "Himalayan Distillery Limited",
-    "sector": "Manufacturing & Processing",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.757Z",
-    "lastError": null
-  },
-  {
-    "symbol": "ILI",
-    "companyName": "IME Life Insurance Company Limited",
-    "sector": "Life Insurance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.758Z",
-    "lastError": null
-  },
-  {
     "symbol": "UMRH",
     "companyName": "United Idi-Mardi and R.B. Hydropower Limited",
     "sector": "Hydropower",
@@ -1530,7 +1517,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.758Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.613Z",
     "lastError": null
   },
   {
@@ -1543,7 +1530,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.759Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.613Z",
+    "lastError": null
+  },
+  {
+    "symbol": "ILI",
+    "companyName": "IME Life Insurance Company Limited",
+    "sector": "Life Insurance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.614Z",
     "lastError": null
   },
   {
@@ -1556,7 +1556,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.759Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.614Z",
     "lastError": null
   },
   {
@@ -1569,7 +1569,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.760Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.615Z",
     "lastError": null
   },
   {
@@ -1582,7 +1582,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.760Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.615Z",
     "lastError": null
   },
   {
@@ -1595,7 +1595,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.761Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.616Z",
     "lastError": null
   },
   {
@@ -1608,7 +1608,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.761Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.616Z",
     "lastError": null
   },
   {
@@ -1634,7 +1634,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.762Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.617Z",
     "lastError": null
   },
   {
@@ -1647,7 +1647,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.763Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.618Z",
     "lastError": null
   },
   {
@@ -1660,7 +1660,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.763Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.618Z",
     "lastError": null
   },
   {
@@ -1673,20 +1673,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.764Z",
-    "lastError": null
-  },
-  {
-    "symbol": "NHDL",
-    "companyName": "Nepal Hydro Developer Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.764Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.619Z",
     "lastError": null
   },
   {
@@ -1699,12 +1686,12 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.765Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.619Z",
     "lastError": null
   },
   {
-    "symbol": "SNORL",
-    "companyName": "Snow Rivers Limited",
+    "symbol": "NHDL",
+    "companyName": "Nepal Hydro Developer Limited",
     "sector": "Hydropower",
     "fiscalYearEndConvention": "Ashad End (Mid-July)",
     "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
@@ -1712,20 +1699,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.765Z",
-    "lastError": null
-  },
-  {
-    "symbol": "NUBL",
-    "companyName": "Nirdhan Utthan Laghubitta Bittiya Sanstha Limited",
-    "sector": "Finance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.766Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.620Z",
     "lastError": null
   },
   {
@@ -1738,7 +1712,33 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.766Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.620Z",
+    "lastError": null
+  },
+  {
+    "symbol": "NUBL",
+    "companyName": "Nirdhan Utthan Laghubitta Bittiya Sanstha Limited",
+    "sector": "Finance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.621Z",
+    "lastError": null
+  },
+  {
+    "symbol": "SNORL",
+    "companyName": "Snow Rivers Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.621Z",
     "lastError": null
   },
   {
@@ -1751,7 +1751,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.767Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.622Z",
     "lastError": null
   },
   {
@@ -1764,20 +1764,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.767Z",
-    "lastError": null
-  },
-  {
-    "symbol": "BNL",
-    "companyName": "Bottlers Nepal Limited (Balaju)",
-    "sector": "Manufacturing & Processing",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.768Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.622Z",
     "lastError": null
   },
   {
@@ -1803,7 +1790,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.769Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.623Z",
     "lastError": null
   },
   {
@@ -1816,7 +1803,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.769Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.624Z",
+    "lastError": null
+  },
+  {
+    "symbol": "BNL",
+    "companyName": "Bottlers Nepal Limited (Balaju)",
+    "sector": "Manufacturing & Processing",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.624Z",
     "lastError": null
   },
   {
@@ -1829,7 +1829,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.770Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.625Z",
     "lastError": null
   },
   {
@@ -1842,7 +1842,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.770Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.625Z",
     "lastError": null
   },
   {
@@ -1855,7 +1855,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.770Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.626Z",
     "lastError": null
   },
   {
@@ -1868,7 +1868,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.771Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.626Z",
     "lastError": null
   },
   {
@@ -1881,7 +1881,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.771Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.627Z",
     "lastError": null
   },
   {
@@ -1894,7 +1894,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.772Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.628Z",
     "lastError": null
   },
   {
@@ -1907,7 +1907,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.772Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.628Z",
     "lastError": null
   },
   {
@@ -1933,7 +1933,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.775Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.629Z",
     "lastError": null
   },
   {
@@ -1946,7 +1946,46 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.776Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.630Z",
+    "lastError": null
+  },
+  {
+    "symbol": "MKCL",
+    "companyName": "Muktinath Krishi Company Limited",
+    "sector": "Trading & Others",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.630Z",
+    "lastError": null
+  },
+  {
+    "symbol": "TPKHL",
+    "companyName": "Taksar Pikhuwa Khola Hydropower Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.631Z",
+    "lastError": null
+  },
+  {
+    "symbol": "SJLIC",
+    "companyName": "SuryaJyoti Life Insurance Company Limited",
+    "sector": "Life Insurance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.631Z",
     "lastError": null
   },
   {
@@ -1963,45 +2002,6 @@
     "lastError": null
   },
   {
-    "symbol": "MKCL",
-    "companyName": "Muktinath Krishi Company Limited",
-    "sector": "Trading & Others",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.777Z",
-    "lastError": null
-  },
-  {
-    "symbol": "TPKHL",
-    "companyName": "Taksar Pikhuwa Khola Hydropower Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.777Z",
-    "lastError": null
-  },
-  {
-    "symbol": "SJLIC",
-    "companyName": "SuryaJyoti Life Insurance Company Limited",
-    "sector": "Life Insurance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.778Z",
-    "lastError": null
-  },
-  {
     "symbol": "PMHPL",
     "companyName": "Panchakanya Mai Hydropower Limited",
     "sector": "Hydropower",
@@ -2011,20 +2011,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.778Z",
-    "lastError": null
-  },
-  {
-    "symbol": "BFC",
-    "companyName": "Best Finance Company Limited",
-    "sector": "Finance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.779Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.633Z",
     "lastError": null
   },
   {
@@ -2037,7 +2024,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.779Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.633Z",
+    "lastError": null
+  },
+  {
+    "symbol": "BFC",
+    "companyName": "Best Finance Company Limited",
+    "sector": "Finance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.634Z",
     "lastError": null
   },
   {
@@ -2050,7 +2050,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.780Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.635Z",
     "lastError": null
   },
   {
@@ -2076,7 +2076,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.781Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.636Z",
     "lastError": null
   },
   {
@@ -2089,33 +2089,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.781Z",
-    "lastError": null
-  },
-  {
-    "symbol": "SWBBL",
-    "companyName": "Swabalamban Laghubitta Bittiya Sanstha Limited",
-    "sector": "Finance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.782Z",
-    "lastError": null
-  },
-  {
-    "symbol": "AKPL",
-    "companyName": "Arun Kabeli Power Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.782Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.636Z",
     "lastError": null
   },
   {
@@ -2128,7 +2102,33 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.783Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.637Z",
+    "lastError": null
+  },
+  {
+    "symbol": "AKPL",
+    "companyName": "Arun Kabeli Power Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.638Z",
+    "lastError": null
+  },
+  {
+    "symbol": "SWBBL",
+    "companyName": "Swabalamban Laghubitta Bittiya Sanstha Limited",
+    "sector": "Finance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.640Z",
     "lastError": null
   },
   {
@@ -2141,20 +2141,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.783Z",
-    "lastError": null
-  },
-  {
-    "symbol": "CHCL",
-    "companyName": "Chilime Hydro power Company Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.784Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.640Z",
     "lastError": null
   },
   {
@@ -2167,7 +2154,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.784Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.641Z",
+    "lastError": null
+  },
+  {
+    "symbol": "CHCL",
+    "companyName": "Chilime Hydro power Company Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.641Z",
     "lastError": null
   },
   {
@@ -2180,7 +2180,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.784Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.642Z",
     "lastError": null
   },
   {
@@ -2193,7 +2193,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.785Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.642Z",
     "lastError": null
   },
   {
@@ -2206,7 +2206,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.785Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.643Z",
     "lastError": null
   },
   {
@@ -2232,7 +2232,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.787Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.644Z",
     "lastError": null
   },
   {
@@ -2245,7 +2245,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.787Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.645Z",
     "lastError": null
   },
   {
@@ -2258,7 +2258,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.788Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.645Z",
     "lastError": null
   },
   {
@@ -2271,7 +2271,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.788Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.645Z",
     "lastError": null
   },
   {
@@ -2284,20 +2284,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.788Z",
-    "lastError": null
-  },
-  {
-    "symbol": "HLI",
-    "companyName": "Himalayan Life Insurance Limited",
-    "sector": "Life Insurance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.789Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.646Z",
     "lastError": null
   },
   {
@@ -2310,7 +2297,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.789Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.646Z",
+    "lastError": null
+  },
+  {
+    "symbol": "HLI",
+    "companyName": "Himalayan Life Insurance Limited",
+    "sector": "Life Insurance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.647Z",
     "lastError": null
   },
   {
@@ -2323,7 +2323,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.790Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.647Z",
     "lastError": null
   },
   {
@@ -2336,46 +2336,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.790Z",
-    "lastError": null
-  },
-  {
-    "symbol": "UAIL",
-    "companyName": "United Ajod Insurance Limited",
-    "sector": "Life Insurance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.791Z",
-    "lastError": null
-  },
-  {
-    "symbol": "SICL",
-    "companyName": "Shikhar Insurance Company Limited",
-    "sector": "Life Insurance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.791Z",
-    "lastError": null
-  },
-  {
-    "symbol": "SGIC",
-    "companyName": "Sanima GIC Insurance Limited",
-    "sector": "Life Insurance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.792Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.648Z",
     "lastError": null
   },
   {
@@ -2388,7 +2349,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.792Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.648Z",
     "lastError": null
   },
   {
@@ -2401,7 +2362,33 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.793Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.649Z",
+    "lastError": null
+  },
+  {
+    "symbol": "UAIL",
+    "companyName": "United Ajod Insurance Limited",
+    "sector": "Life Insurance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.649Z",
+    "lastError": null
+  },
+  {
+    "symbol": "SGIC",
+    "companyName": "Sanima GIC Insurance Limited",
+    "sector": "Life Insurance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.650Z",
     "lastError": null
   },
   {
@@ -2414,7 +2401,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.793Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.650Z",
     "lastError": null
   },
   {
@@ -2440,7 +2427,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.794Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.651Z",
+    "lastError": null
+  },
+  {
+    "symbol": "SICL",
+    "companyName": "Shikhar Insurance Company Limited",
+    "sector": "Life Insurance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.652Z",
     "lastError": null
   },
   {
@@ -2453,7 +2453,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.794Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.652Z",
     "lastError": null
   },
   {
@@ -2466,7 +2466,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.795Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.653Z",
     "lastError": null
   },
   {
@@ -2479,7 +2479,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.795Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.653Z",
     "lastError": null
   },
   {
@@ -2492,7 +2492,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.796Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.654Z",
     "lastError": null
   },
   {
@@ -2505,7 +2505,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.796Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.654Z",
     "lastError": null
   },
   {
@@ -2518,7 +2518,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.797Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.654Z",
     "lastError": null
   },
   {
@@ -2531,7 +2531,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.797Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.655Z",
     "lastError": null
   },
   {
@@ -2544,7 +2544,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.798Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.655Z",
     "lastError": null
   },
   {
@@ -2557,20 +2557,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.798Z",
-    "lastError": null
-  },
-  {
-    "symbol": "RAWA",
-    "companyName": "Rawa Energy Development Ltd.",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.799Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.656Z",
     "lastError": null
   },
   {
@@ -2583,7 +2570,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.799Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.656Z",
+    "lastError": null
+  },
+  {
+    "symbol": "RAWA",
+    "companyName": "Rawa Energy Development Ltd.",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.657Z",
     "lastError": null
   },
   {
@@ -2609,7 +2609,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.800Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.658Z",
     "lastError": null
   },
   {
@@ -2622,7 +2622,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.801Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.658Z",
     "lastError": null
   },
   {
@@ -2635,20 +2635,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.801Z",
-    "lastError": null
-  },
-  {
-    "symbol": "HEI",
-    "companyName": "Himalayan Everest Insurance Limited",
-    "sector": "Non-Life Insurance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.802Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.659Z",
     "lastError": null
   },
   {
@@ -2661,7 +2648,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.802Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.659Z",
+    "lastError": null
+  },
+  {
+    "symbol": "HEI",
+    "companyName": "Himalayan Everest Insurance Limited",
+    "sector": "Non-Life Insurance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.660Z",
     "lastError": null
   },
   {
@@ -2674,20 +2674,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.803Z",
-    "lastError": null
-  },
-  {
-    "symbol": "TSHL",
-    "companyName": "Three Star Hydropower Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.803Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.660Z",
     "lastError": null
   },
   {
@@ -2700,20 +2687,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.804Z",
-    "lastError": null
-  },
-  {
-    "symbol": "CZBIL",
-    "companyName": "Citizens Bank International Limited",
-    "sector": "Commercial Banks",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.804Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.661Z",
     "lastError": null
   },
   {
@@ -2726,20 +2700,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.805Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.661Z",
     "lastError": null
   },
   {
-    "symbol": "EDBL",
-    "companyName": "Excel Development Bank Limited",
-    "sector": "Development Banks",
+    "symbol": "TSHL",
+    "companyName": "Three Star Hydropower Limited",
+    "sector": "Hydropower",
     "fiscalYearEndConvention": "Ashad End (Mid-July)",
     "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
     "latestAvailableFy": "2083/84",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.805Z",
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.662Z",
     "lastError": null
   },
   {
@@ -2752,7 +2726,33 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.806Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.662Z",
+    "lastError": null
+  },
+  {
+    "symbol": "CZBIL",
+    "companyName": "Citizens Bank International Limited",
+    "sector": "Commercial Banks",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.663Z",
+    "lastError": null
+  },
+  {
+    "symbol": "EDBL",
+    "companyName": "Excel Development Bank Limited",
+    "sector": "Development Banks",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.663Z",
     "lastError": null
   },
   {
@@ -2778,7 +2778,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.807Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.664Z",
     "lastError": null
   },
   {
@@ -2791,7 +2791,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.807Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.665Z",
     "lastError": null
   },
   {
@@ -2804,7 +2804,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Quarterly Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.808Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.665Z",
     "lastError": null
   },
   {
@@ -2817,7 +2817,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.808Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.666Z",
     "lastError": null
   },
   {
@@ -2830,20 +2830,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.809Z",
-    "lastError": null
-  },
-  {
-    "symbol": "NICA",
-    "companyName": "NIC Asia Bank Limited",
-    "sector": "Commercial Banks",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.809Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.666Z",
     "lastError": null
   },
   {
@@ -2856,98 +2843,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.810Z",
-    "lastError": null
-  },
-  {
-    "symbol": "CITY",
-    "companyName": "City Hotel Limited",
-    "sector": "Hotels & Tourism",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.810Z",
-    "lastError": null
-  },
-  {
-    "symbol": "DHEL",
-    "companyName": "Daramkhola Hydro Energy Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.811Z",
-    "lastError": null
-  },
-  {
-    "symbol": "BJHL",
-    "companyName": "Bhujung Hydropower Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2082/83",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.812Z",
-    "lastError": null
-  },
-  {
-    "symbol": "HFIN",
-    "companyName": "Hotel Forest Inn Limited",
-    "sector": "Hotels & Tourism",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.812Z",
-    "lastError": null
-  },
-  {
-    "symbol": "BANDIPUR",
-    "companyName": "Bandipur Cable Car and Tourism Limited",
-    "sector": "Hotels & Tourism",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.813Z",
-    "lastError": null
-  },
-  {
-    "symbol": "NADEP",
-    "companyName": "NADEP Laghubitta Bittiya Sanstha Limited",
-    "sector": "Finance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.813Z",
-    "lastError": null
-  },
-  {
-    "symbol": "SPL",
-    "companyName": "Shuvam Power Limited",
-    "sector": "Hydropower",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.814Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.667Z",
     "lastError": null
   },
   {
@@ -2960,7 +2856,111 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.814Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.667Z",
+    "lastError": null
+  },
+  {
+    "symbol": "CITY",
+    "companyName": "City Hotel Limited",
+    "sector": "Hotels & Tourism",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.668Z",
+    "lastError": null
+  },
+  {
+    "symbol": "DHEL",
+    "companyName": "Daramkhola Hydro Energy Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.668Z",
+    "lastError": null
+  },
+  {
+    "symbol": "BJHL",
+    "companyName": "Bhujung Hydropower Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2082/83",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.669Z",
+    "lastError": null
+  },
+  {
+    "symbol": "HFIN",
+    "companyName": "Hotel Forest Inn Limited",
+    "sector": "Hotels & Tourism",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.670Z",
+    "lastError": null
+  },
+  {
+    "symbol": "BANDIPUR",
+    "companyName": "Bandipur Cable Car and Tourism Limited",
+    "sector": "Hotels & Tourism",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-12T08:46:18.670Z",
+    "lastError": null
+  },
+  {
+    "symbol": "NADEP",
+    "companyName": "NADEP Laghubitta Bittiya Sanstha Limited",
+    "sector": "Finance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.671Z",
+    "lastError": null
+  },
+  {
+    "symbol": "NICA",
+    "companyName": "NIC Asia Bank Limited",
+    "sector": "Commercial Banks",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.671Z",
+    "lastError": null
+  },
+  {
+    "symbol": "SPL",
+    "companyName": "Shuvam Power Limited",
+    "sector": "Hydropower",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.672Z",
     "lastError": null
   },
   {
@@ -2973,7 +2973,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.815Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.672Z",
     "lastError": null
   },
   {
@@ -2986,7 +2986,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.816Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.673Z",
     "lastError": null
   },
   {
@@ -3012,7 +3012,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.819Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.674Z",
     "lastError": null
   },
   {
@@ -3038,7 +3038,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.820Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.675Z",
     "lastError": null
   },
   {
@@ -3064,7 +3064,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.821Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.676Z",
     "lastError": null
   },
   {
@@ -3077,7 +3077,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.821Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.676Z",
     "lastError": null
   },
   {
@@ -3090,7 +3090,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.822Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.677Z",
     "lastError": null
   },
   {
@@ -3103,7 +3103,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.822Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.677Z",
     "lastError": null
   },
   {
@@ -3116,7 +3116,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.822Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.678Z",
     "lastError": null
   },
   {
@@ -3129,7 +3129,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.823Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.678Z",
     "lastError": null
   },
   {
@@ -3142,7 +3142,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.823Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.679Z",
     "lastError": null
   },
   {
@@ -3155,7 +3155,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.824Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.679Z",
     "lastError": null
   },
   {
@@ -3168,7 +3168,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.824Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.680Z",
     "lastError": null
   },
   {
@@ -3181,7 +3181,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.825Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.680Z",
     "lastError": null
   },
   {
@@ -3194,7 +3194,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.825Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.681Z",
     "lastError": null
   },
   {
@@ -3220,7 +3220,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.826Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.684Z",
     "lastError": null
   },
   {
@@ -3233,33 +3233,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.827Z",
-    "lastError": null
-  },
-  {
-    "symbol": "SMATA",
-    "companyName": "Samata Gharelu Laghubitta Bittiya Sanstha Limited",
-    "sector": "Finance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": "2081-08-01 (approx. based on mid-quarter filing cycle)",
-    "lastAgmDate": null,
-    "status": "Up to Date",
-    "lastCheckedAt": "2026-12-08T05:41:44.509Z",
-    "lastError": null
-  },
-  {
-    "symbol": "VLBS",
-    "companyName": "Vijaya Laghubitta Bittiya Sanstha Limited",
-    "sector": "Finance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.828Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.684Z",
     "lastError": null
   },
   {
@@ -3276,6 +3250,32 @@
     "lastError": null
   },
   {
+    "symbol": "VLBS",
+    "companyName": "Vijaya Laghubitta Bittiya Sanstha Limited",
+    "sector": "Finance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.685Z",
+    "lastError": null
+  },
+  {
+    "symbol": "SMATA",
+    "companyName": "Samata Gharelu Laghubitta Bittiya Sanstha Limited",
+    "sector": "Finance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": "2081-08-01 (approx. based on mid-quarter filing cycle)",
+    "lastAgmDate": null,
+    "status": "Up to Date",
+    "lastCheckedAt": "2026-12-08T05:41:44.509Z",
+    "lastError": null
+  },
+  {
     "symbol": "SLBSL",
     "companyName": "Samudayik Laghubitta Bittiya Sanstha Limited",
     "sector": "Finance",
@@ -3285,7 +3285,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.829Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.686Z",
     "lastError": null
   },
   {
@@ -3311,7 +3311,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.830Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.687Z",
     "lastError": null
   },
   {
@@ -3324,7 +3324,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.831Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.688Z",
     "lastError": null
   },
   {
@@ -3337,7 +3337,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.831Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.688Z",
     "lastError": null
   },
   {
@@ -3350,7 +3350,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.832Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.689Z",
     "lastError": null
   },
   {
@@ -3363,7 +3363,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.832Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.689Z",
     "lastError": null
   },
   {
@@ -3376,7 +3376,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.833Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.690Z",
     "lastError": null
   },
   {
@@ -3389,20 +3389,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.833Z",
-    "lastError": null
-  },
-  {
-    "symbol": "RLFL",
-    "companyName": "Reliance Finance Limited",
-    "sector": "Finance",
-    "fiscalYearEndConvention": "Ashad End (Mid-July)",
-    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
-    "latestAvailableFy": "2083/84",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.833Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.690Z",
     "lastError": null
   },
   {
@@ -3415,7 +3402,20 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.834Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.691Z",
+    "lastError": null
+  },
+  {
+    "symbol": "RLFL",
+    "companyName": "Reliance Finance Limited",
+    "sector": "Finance",
+    "fiscalYearEndConvention": "Ashad End (Mid-July)",
+    "expectedPublicationWindow": "Kartik – Poush (Oct – Jan)",
+    "latestAvailableFy": "2083/84",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "status": "Annual Report Due",
+    "lastCheckedAt": "2026-12-12T08:46:18.691Z",
     "lastError": null
   },
   {
@@ -3428,7 +3428,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.834Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.692Z",
     "lastError": null
   },
   {
@@ -3441,7 +3441,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.835Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.692Z",
     "lastError": null
   },
   {
@@ -3454,7 +3454,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Up to Date",
-    "lastCheckedAt": "2026-12-11T08:32:53.835Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.693Z",
     "lastError": null
   },
   {
@@ -3467,7 +3467,7 @@
     "latestPublicationDate": null,
     "lastAgmDate": null,
     "status": "Annual Report Due",
-    "lastCheckedAt": "2026-12-11T08:32:53.836Z",
+    "lastCheckedAt": "2026-12-12T08:46:18.693Z",
     "lastError": null
   }
 ]

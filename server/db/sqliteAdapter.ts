@@ -56,13 +56,16 @@ export class SqliteDatabase implements DbAdapter {
   }
 
   private configurePragmas(): void {
+    const isRender = process.env.RENDER === 'true';
+    const cacheSize = isRender ? -16000 : -64000;
+    const mmapSize = isRender ? 33554432 : 268435456;
     this.db.exec(`
       PRAGMA journal_mode = WAL;
       PRAGMA synchronous = NORMAL;
       PRAGMA foreign_keys = ON;
-      PRAGMA cache_size = -64000;
+      PRAGMA cache_size = ${cacheSize};
       PRAGMA temp_store = MEMORY;
-      PRAGMA mmap_size = 268435456;
+      PRAGMA mmap_size = ${mmapSize};
       PRAGMA busy_timeout = 10000;
     `);
   }

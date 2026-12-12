@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'fs';
 import http from 'http';
 import path from 'path';
 import { execFile } from 'child_process';
@@ -362,24 +363,41 @@ async function startServer() {
     rejectServerReady = reject;
   });
 
-  app.use(async (_req, _res, next) => {
+  app.use('/api', async (_req, _res, next) => {
     if (!serverReady) {
       await serverReadyPromise;
     }
     next();
   });
 
+  if (process.env.NODE_ENV === 'production') {
+    const distDir = path.resolve(__dirname, 'dist');
+    if (fs.existsSync(distDir)) {
+      const staticMw = express.static(distDir);
+      app.use((req, res, next) => {
+        if (req.path.startsWith('/api')) {
+          next();
+          return;
+        }
+        staticMw(req, res, next);
+      });
+    }
+  }
+
   httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`NEPSE Turnover & Scanner Workbench running on http://localhost:${PORT}`);
   });
 
-  // Yield one tick so httpServer.listen & /api/health respond immediately while stores initialize
-  await new Promise<void>((resolve) => setImmediate(resolve));
+  // Yield ticks so httpServer.listen, /api/health, /healthz, and static / respond while stores initialize
+  const yieldStartup = () => new Promise<void>((resolve) => setImmediate(resolve));
+  await yieldStartup();
 
   try {
   const store = new MarketStore(DATA_DIR);
+  await yieldStartup();
   const scheduler = new DailyScheduler(store);
   const fundamentalVault = new FundamentalVault(DATA_DIR);
+  await yieldStartup();
   const fundamentalMonitor = new FundamentalMonitorService(store, fundamentalVault);
   const regulatoryKb = new RegulatoryKnowledgeBase(DATA_DIR);
   const kbManager = new KnowledgeBaseManager(__dirname);
@@ -388,10 +406,12 @@ async function startServer() {
   const companyIntel = new CompanyIntelService(DATA_DIR);
   const liveEngine = new LiveMarketEngine(store);
   const floorSheetStore = new FloorSheetStore(DATA_DIR);
+  await yieldStartup();
   const floorSheetScraper = new FloorSheetScraper();
   const marketMemoryEngine = new MarketMemoryEngine(floorSheetStore);
   const phase2AlertsEngine = new Phase2AlertsEngine(floorSheetStore);
   const regulatoryIntelligence = new RegulatoryIntelligenceService(__dirname);
+  await yieldStartup();
   const phase5Archive = new Phase5ArchiveStore(DATA_DIR);
   phase5Archive.init();
   const phase5Resolver = new Phase5EntityResolver(phase5Archive);
@@ -6637,15 +6657,32 @@ async function startServer() {
     });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
+    const distIndex = path.join(distDir, 'index.html');
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+      if (fs.existsSync(distIndex)) {
+        res.sendFile(distIndex);
+      } else {
+        res.status(503).send('Frontend bundle not found. Run "npm run build" first.');
+      }
     });
   }
 
+  let shuttingDown = false;
   const shutdownWatcher = () => {
+    if (shuttingDown) return;
+    shuttingDown = true;
     backgroundArchiveWatcher.stop();
-    closeAllAppDbs();
+    const forceExitTimer = setTimeout(() => {
+      closeAllAppDbs();
+      process.exit(0);
+    }, 3000);
+    forceExitTimer.unref();
+    httpServer.close(() => {
+      clearTimeout(forceExitTimer);
+      closeAllAppDbs();
+      process.exit(0);
+    });
   };
   process.once('SIGINT', shutdownWatcher);
   process.once('SIGTERM', shutdownWatcher);

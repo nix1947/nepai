@@ -1,0 +1,48 @@
+{
+  "report_date": "2026-12-12",
+  "generated_at": "2026-12-12T20:38:44.785960+05:45",
+  "headline": "NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE — NO MATERIAL REGULATORY CHANGE DETECTED",
+  "no_material_change": true,
+  "new_count": 0,
+  "updated_count": 0,
+  "new_doc_ids": [],
+  "updated_doc_ids": [],
+  "source_stats": {
+    "cdsc": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "nrb": {
+      "discovered": 36,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "nia": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "sebon": {
+      "discovered": 56,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    }
+  },
+  "tls_notes": [
+    "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+  ],
+  "markdown_summary": "# NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE — NO MATERIAL REGULATORY CHANGE DETECTED\n\n- **Report Date (Nepal Time)**: 2026-12-12\n- **Generated At**: 2026-12-12T20:38:44.785935+05:45\n- **New Documents Archived**: 0\n- **Amended / Updated Documents**: 0\n\nNO MATERIAL REGULATORY CHANGE DETECTED across CDSC, NRB, NIA, and SEBON during this scheduled daily scan.\n\n## Per-Regulator Scan Health\n\n- **CDSC**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **NRB**: discovered=36, new=0, updated=0, unchanged=10, errors=0\n- **NIA**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **SEBON**: discovered=56, new=0, updated=0, unchanged=10, errors=0\n\n## TLS / Verification Notes\n- TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+}

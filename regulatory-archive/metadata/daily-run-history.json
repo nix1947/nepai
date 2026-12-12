@@ -1,5 +1,61 @@
 [
   {
+    "report_date": "2026-12-12",
+    "started_at": "2026-12-12T20:35:17.638308+05:45",
+    "finished_at": "2026-12-12T20:38:44.786295+05:45",
+    "sources": [
+      "cdsc",
+      "nrb",
+      "nia",
+      "sebon"
+    ],
+    "new_count": 0,
+    "updated_count": 0,
+    "unchanged_count": 40,
+    "failed_count": 0,
+    "total_archived_documents": 44,
+    "source_stats": {
+      "cdsc": {
+        "discovered": 40,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "nrb": {
+        "discovered": 36,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "nia": {
+        "discovered": 40,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "sebon": {
+        "discovered": 56,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      }
+    },
+    "tls_notes": [
+      "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+    ],
+    "daily_report_md": "regulatory-archive/daily-reports/2026/12/2026-12-12.md",
+    "daily_report_json": "regulatory-archive/daily-reports/2026/12/2026-12-12.json",
+    "dry_run": false
+  },
+  {
     "report_date": "2026-12-11",
     "started_at": "2026-12-11T20:54:41.282751+05:45",
     "finished_at": "2026-12-11T20:58:46.319950+05:45",

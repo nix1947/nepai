@@ -1,48 +1,60 @@
 {
   "symbol": "HATHY",
   "companyName": "Hathway Investment Nepal Limited",
-  "generatedAt": "2026-12-05T01:47:42.669Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "be230dc03a917e033791c8c7a3604a3250ed6b5409dc9059c3615391e396baa3",
-  "executiveDigest": "Hathway Investment Nepal Limited (HATHY) shows fluctuating profitability, reporting a Q1 FY 2083/84 net profit of Rs 44.67 million compared to Rs 18.91 million in Q4 FY 2082/83. The company is actively diversifying its portfolio with a Rs 40 crore commitment to the sugar and hydropower sectors, though it faces recent volatility regarding major shareholder share sales and the recent expiration of promoter/employee lock-in periods. Governance has seen turnover with the resignation of Director Shiv Singh Karki, while the company maintains a consistent history of bonus share-heavy dividend distributions.",
+  "generatedAt": "2026-12-13T04:44:56.835Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "1697969a131a84d8769b385c862bd43f29dbf33a5284cb59f86600faebebf6fb",
+  "executiveDigest": "Hathway Investment Nepal Limited (HATHY) [Investment]: EPS TTM Rs 1.87 (Reported Rs 5.64 FY-083-084/Q1), P/E 226.42x, P/B 5.86x, ROE 2.73%. Archived 30 ShareSansar news, 30 events, 30 announcements, 5 dividend records, 7 AGMs. Holdings stand at 0% Promoter / 100% Public (Top brokers: B58 304K, B32 301K, B34 249K; MF: 16K).",
   "quarterlyTakeaways": [
-    "Q1 FY 2083/84 net profit reported at Rs 44.67 million.",
-    "FY 2082/83 Q4 net profit reached Rs 18.91 million.",
-    "FY 2082/83 Q3 net profit stood at Rs 22.61 million.",
-    "FY 2081/82 annual net profit recorded at Rs 64.94 million.",
-    "Bonus shares totaling 3,397,680 units were listed on NEPSE as of December 16, 2025."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 4.47 Cr (+910.07% YoY), Revenue cumulative Rs 1018.58 Cr (+115460.71% YoY), EPS TTM Rs 1.87.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 5.17% → 2.73%, Net Margin 37.15% → 0.57%, P/E 312.78x → 680.53x.",
+    "2026-11-16: Hathway Investment Nepal Limited has posted a net profit of Rs 44.67 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-08-15: Hathway Investment Nepal Limited has posted a net profit of Rs 18.91 million and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-05-13: Hathway Investment Nepal Limited has posted a net profit of Rs 22.61 million and published its 3rd quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM 226.42x vs 3-5Y avg 329.17x; P/B 5.86x vs 3-5Y avg 13.82x; ROE TTM 2.73%; Adj BVPS Rs 72.12.",
+    "Ownership & Liquidity Structure: 100% Public Free-Float (Lock-in completed 2026-09-18; 0% locked promoter shares); Top 1Y brokers B58 (304K), B32 (301K), B34 (249K); Mutual Fund 16K.",
+    "Corporate Registrar & Leadership: Management Head Sandeep Shah; Share Registrar Hathway Investment Nepal Limited (https://www.hathwaynepal.com.np/)."
+  ],
   "tailwinds": [
-    "Strategic capital allocation of up to Rs 40 crore into the Vijayshree Sugar Mills and Induwa Khola PROR Hydropower Project.",
-    "Consistent track record of dividend distribution utilizing both bonus shares and cash components.",
-    "Active portfolio diversification strategy aimed at long-term industrial and energy opportunities."
+    "Dividend track record: FY Latest declared 12.632% total (12% bonus, 0.632% cash) · Book Close 2025-08-29.",
+    "2026-11-16 Hathway Investment Nepal Limited has posted a net profit of Rs 44.67 million and published its 1st quarter company analysis of the fiscal year 2083/84. Hathway Investment Nepal Limited has posted a net profit ",
+    "2026-08-15 Hathway Investment Nepal Limited has posted a net profit of Rs 18.91 million and published its 4th quarter company analysis of the fiscal year 2082/83. Hathway Investment Nepal Limited has posted a net profit ",
+    "2026-05-13 Hathway Investment Nepal Limited has posted a net profit of Rs 22.61 million and published its 3rd quarter company analysis of the fiscal year 2082/83. Hathway Investment Nepal Limited has posted a net profit ",
+    "2026-02-12 Hathway Investment Nepal Limited has posted a net profit of Rs 19.44 million and published its 2nd quarter company analysis of the fiscal year 2082/83.",
+    "2025-11-16 Hathway Investment Nepal Limited has posted a net profit of Rs 4.42 million and published its 1st quarter company analysis of the fiscal year 2082/83."
   ],
   "riskFlags": [
-    "Two major shareholders signaled intent to sell 685,747 shares as of September 2026.",
-    "Expiration of lock-in period for promoters and employees as of Ashwin 02, 2083.",
-    "Withdrawal of ICRA Nepal issuer rating, removing external creditworthiness benchmarks.",
-    "Resignation of Director Shiv Singh Karki citing professional commitments.",
-    "Earnings volatility, with net profits shifting significantly between quarterly reporting periods."
+    "2026-09-10 Hathway Investment Nepal to Invest Up to Rs. 40 Crore in Sugar Mill and Hydropower Project Hathway Investment Nepal Limited has decided to invest up to Rs. 40 crore in Vijayshree Sugar Mills Limited and the In",
+    "2026-08-16 Hathway Investment Nepal Limited Announces Conclusion of Lock-in Period for Promoters and Employee Shares on Ashwin 02 Hathway Investment Nepal Limited (HATHY) published a notice regarding the expiration of th",
+    "2025-08-20 Hathway Investment Nepal Limited Unveils Book Closure Date; Calls AGM on Bhadra 25 Hathway Investment Nepal Limited (HATHY) has called its 17th AGM on 25th Bhadra, 2082. The meeting will be held at Amrapali Ba",
+    "2024-10-20 ICRA Nepal Reaffirms Hathway Investment's Rating and Downgrades Synergy Power's Creditworthiness ICRA Nepal has reaffirmed the [ICRANP-IR] BBB- Issuer Rating for Hathway Investment Nepal Limited (HATHY). This ",
+    "2024-03-06 Hathway Investment Nepal Limited Set to Conclude Lock-in Period for 36,512 Units Mutual Fund Shares on 1st Chaitra Hathway Investment Nepal Limited (HATHY) has issued a notice to its investors and stakeholders",
+    "2024-02-20 Promoter Shares of Nepal Reinsurance Company In Auction From Today"
   ],
   "upcomingCatalysts": [
-    "Ongoing deployment of capital into the recently approved sugar mill and hydropower investments.",
-    "Potential market impact following the sell-off of 685,747 shares by major shareholders."
+    "AGM Disclosure: 17th AGM on 2025-09-16 (Book Close 2025-08-29).",
+    "2025-12-16 Bonus Shares of HATHY, PRIN and ALICL Now Listed in NEPSE 33,97,680 unit bonus shares of Hathway Investment Nepal Limited (HATHY) have been listed in NEPSE. The company convened its 17th AG",
+    "2025-08-28 Reminder! Last Day to Grab Dividend Proposed by Hathway Investment Nepal Limited Today is the last day to grab the 12.632% dividend that Hathway Investment Nepal Limited (HATHY) proposed. T",
+    "2025-08-20 Hathway Investment Nepal Limited Unveils Book Closure Date; Calls AGM on Bhadra 25 Hathway Investment Nepal Limited (HATHY) has called its 17th AGM on 25th Bhadra, 2082. The meeting will be",
+    "2025-08-19 Hathway Investment Nepal Limited Proposes 12.632% Dividend for FY 2081/82 Hathway Investment Nepal Limited (HATHY) proposes a 12.632% dividend for FY 2081/82. The 215th meeting of the board",
+    "2025-01-02 Bonus Shares of HATHY And CZBIL Now Listed in NEPSE 25,74,000 unit bonus shares of Hathway Investment Nepal Limited (HATHY) have been listed in NEPSE. The company convened its 16th AGM on 2"
   ],
   "regulatoryStanding": "Watch",
   "ratingMention": "[ICRANP-IR] BBB-",
-  "keyDisclosuresSummary": "The company has disclosed significant planned divestments by major shareholders alongside fresh capital deployment into the hydropower and sugar sectors. Additionally, it has finalized the expiration of promoter/employee lock-in periods and reported periodic financial performance figures.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 4.47 Cr (+910.07% YoY), Revenue cumulative Rs 1018.58 Cr (+115460.71% YoY), EPS TTM Rs 1.87. Dividend track record: FY Latest declared 12.632% total (12% bonus, 0.632% cash) · Book Close 2025-08-29. 2026-09-10 Hathway Investment Nepal to Invest Up to Rs. 40 Crore in Sugar Mill and Hydropower Project Hathway Investment Nepal Limited has decided to invest up to Rs. 40 crore in Vijayshree Sugar Mills Limited and the In",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/HATHY/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/hathy",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

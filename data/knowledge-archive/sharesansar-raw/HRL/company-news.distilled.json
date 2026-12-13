@@ -1,47 +1,60 @@
 {
   "symbol": "HRL",
   "companyName": "Himalayan Reinsurance Limited",
-  "generatedAt": "2026-12-05T01:32:34.755Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "87e29a14c0d785e03bcc0c78aabd8567fa875aabe1a03950db09cf78c667b8c2",
-  "executiveDigest": "Himalayan Reinsurance is currently navigating a period of significant volatility, transitioning from a substantial net loss of Rs 2.33 billion in FY 2082/83 to a modest net profit of Rs 103.67 million in Q1 2083/84. The company has faced major governance shifts, including the resignation of the Chairman and Acting CEO, alongside regulatory pressure that led to a temporary suspension of new business operations. While the firm has resumed underwriting, investor caution is warranted due to ongoing legal directives regarding share premium reserves and historical earnings instability.",
+  "generatedAt": "2026-12-13T04:44:14.498Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "80e97c31c0b14e3cb5368dc4e18058a03d3be6b98d6008c7ce8902942b0398c3",
+  "executiveDigest": "Himalayan Reinsurance Limited (HRL) [Others]: EPS TTM Rs -22.8 (Reported Rs 3.82 FY-083-084/Q1), P/E -18.99x, P/B 3.8x, ROE 0%. Archived 30 ShareSansar news, 30 events, 30 announcements, 2 dividend records, 3 AGMs, and 5 NepseAlpha alerts. Holdings stand at 70% Promoter / 29.4% Public (Top brokers: B42 290K, B58 270K, B57 187K; MF: 1.30M).",
   "quarterlyTakeaways": [
-    "Reported Q1 2083/84 net profit of Rs 103.67 million.",
-    "Recorded a significant annual net loss of Rs 2.33 billion for FY 2082/83.",
-    "Reported a net loss of Rs 44.35 million in Q3 2082/83, following a profitable Q2 of Rs 647.46 million.",
-    "Achieved net profit of Rs 1.39 billion in FY 2081/82."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 10.37 Cr (-57.82% YoY), Revenue cumulative Rs 79.61 Cr (-36.17% YoY), EPS TTM Rs -22.8.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 7.76% → 0%, Net Margin 17.47% → -570.82%, P/E 97.5x → -22.75x.",
+    "2026-11-16: Himalayan Re-Insurance Limited has posted net profit of Rs 103.67 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-08-27: Himalayan Re-Insurance Limited has posted net loss of Rs 2.33 billion and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-06-09: Himalayan Re-Insurance Limited has posted net loss of Rs 44.35 million and published its 3rd quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM -18.99x vs 3-5Y avg 68.76x; P/B 3.8x vs 3-5Y avg 5.12x; ROE TTM 0%; Adj BVPS Rs 114.08.",
+    "Ownership & Liquidity Structure: Promoter 70%, Public Tradable 29.4%, Locked 0.6%; Top 1Y brokers B42 (290K), B58 (270K), B57 (187K); Mutual Fund 1.30M.",
+    "Corporate Registrar & Leadership: Management Head Ms. Upasana Poudel; Share Registrar NMB Capital Limited (https://himalayanre.com/)."
+  ],
   "tailwinds": [
-    "Resumption of full underwriting business activities following the expiration of Nepal Insurance Authority restrictions.",
-    "Continued distribution of dividends via a mix of bonus shares and cash, reflecting commitment to shareholder returns.",
-    "Recent stabilization of leadership with the appointment of Dipendra Kumar Mishra as Chairman."
+    "Dividend track record: FY Latest declared 4.74% total (4.5% bonus, 0.24% cash) · Book Close 2025-05-25.",
+    "2026-07-27 Supreme Court Orders Separate Reserve Fund for Premium Share Proceeds in Himalayan Reinsurance Case The Supreme Court has directed that amounts collected above the face value of shares issued at a premium be k",
+    "2024-11-15 Himalayan Re-Insurance Sees Profit Jump by 29.22% in Q1, Net Premium Reaches Rs. 92.44 Crores",
+    "2024-08-14 Himalayan Re-Insurance Achieves Stellar 97.64% Profit Surge in Q4 FY 2080/81, Investment Portfolio Reaches Rs. 16.47 Arba",
+    "2024-05-12 Himalayan Re-Insurance Reports 100.54% Surge in Q3 Net Profit Boosted by Increase in Net Premiums and Investment Income; Investment Portfolio Reaches Rs. 15.91 Arba",
+    "2024-02-12 Himalayan Re-Insurance Reports Impressive 99.73% Surge in Net Profit, Fueled by 154.65% Rise in Net Premiums; EPS at Rs. 12.05"
   ],
   "riskFlags": [
-    "High governance turnover, including the resignation of the Chairman and Acting CEO in 2026.",
-    "Regulatory and legal scrutiny regarding financial irregularities and mandatory separation of share premium reserve funds.",
-    "Extreme earnings volatility characterized by a swing from multi-billion rupee profit to multi-billion rupee loss.",
-    "Historical regulatory suspension of new business operations by the Nepal Insurance Authority."
+    "2026-12-08 Himalayan Reinsurance Limited Announces Conclusion of Lock-in Period for Promoters And Employees Shares on Poush 10 Himalayan Reinsurance Limited (HRL) published a notice regarding the expiration of the lock-i",
+    "2026-06-23 Himalayan Reinsurance's Acting CEO Mukesh Kumar Kapoor Resigns Mukesh Kumar Kapoor, who was serving as Deputy Chief Executive Officer and Acting Chief Executive Officer of Himalayan Reinsurance Limited, has su",
+    "2026-05-14 Nepal Insurance Authority Suspends New Business for Himalayan Reinsurance Limited The Nepal Insurance Authority (NIA), headquartered in Kupandole, Lalitpur, has officially restricted Himalayan Reinsurance Limi",
+    "2025-05-16 Himalayan Reinsurance Limited Calls AGM on Jestha 25; To Endorse 4.74% Dividend Himalayan Reinsurance Limited (HRL) has called its 4th AGM on 25th Jestha, 2082. The meeting will be held in the Nepal Pragya Pra",
+    "2024-06-11 Himalayan Reinsurance Limited Set to Conclude Lock-in Period for 15,00,000 Units Mutual Fund Shares On 10th Ashadh",
+    "2026-12-08 Expiry of Lock-in period [HRL] Expiry of Lock-in period [HRL] https://www.nepalstock.com/api/nots/security/fetchFiles?fileLocation=Himalayan_Reinsurance_Limited/Company%20News/2026-12-08/Lockin%20notice_merged"
   ],
   "upcomingCatalysts": [
-    "Release of subsequent quarterly financial results to confirm the sustainability of the Q1 2083/84 profitability trend.",
-    "Strategic direction from the newly appointed Board of Directors regarding long-term operational recovery.",
-    "Integration of services under the newly appointed share registrar, Himalaya Securities Banker Limited."
+    "AGM Disclosure: 4th AGM on 2025-06-08 (Book Close 2025-05-25).",
+    "2026-04-21 Four Directors Resign from HRL Board of Directors; Two Appointed to Leadership Roles Himalayan Re-Insurance Limited has officially announced a significant reshuffle of its Board of Director",
+    "2025-08-19 4.5% Bonus Shares of Himalayan Reinsurance Listed in NEPSE 46,80,000 unit bonus shares of Himalayan Reinsurance Limited (HRL) have been listed in NEPSE. The company convened its 4th AGM on ",
+    "2025-05-22 Reminder! Last Day to Grab Dividend Proposed by Himalayan Reinsurance Limited Today is the last day to grab the 4.74% dividend that Himalayan Reinsurance Limited (HRL) proposed. The company",
+    "2025-05-16 Himalayan Reinsurance Limited Calls AGM on Jestha 25; To Endorse 4.74% Dividend Himalayan Reinsurance Limited (HRL) has called its 4th AGM on 25th Jestha, 2082. The meeting will be held in ",
+    "2025-05-06 Himalayan Reinsurance Limited Proposes 4.74% Dividend for FY 2080/81; How Much in Bonus Shares and Cash? Himalayan Reinsurance Limited (HRL) has proposed a 4.74% dividend for the fiscal yea"
   ],
-  "regulatoryStanding": "Alert",
-  "ratingMention": null,
-  "keyDisclosuresSummary": "The company has undergone major restructuring of its Board of Directors and executive leadership following multiple resignations throughout 2083 BS. Additionally, it is complying with Supreme Court directives to maintain share premium proceeds in a dedicated reserve fund.",
+  "regulatoryStanding": "Watch",
+  "ratingMention": "[ICRANP-IR] A",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 10.37 Cr (-57.82% YoY), Revenue cumulative Rs 79.61 Cr (-36.17% YoY), EPS TTM Rs -22.8. Dividend track record: FY Latest declared 4.74% total (4.5% bonus, 0.24% cash) · Book Close 2025-05-25. 2026-12-08 Himalayan Reinsurance Limited Announces Conclusion of Lock-in Period for Promoters And Employees Shares on Poush 10 Himalayan Reinsurance Limited (HRL) published a notice regarding the expiration of the lock-i",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/HRL/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/hrl",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

@@ -1,46 +1,57 @@
 {
   "symbol": "LEC",
   "companyName": "Liberty Energy Company Limited",
-  "generatedAt": "2026-12-05T01:33:14.818Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "9fe9e55400bb5810a700dd79bc14feb4123c6bd1fe20ac8d5421a18094d10de0",
-  "executiveDigest": "Liberty Energy Company Limited has shown a turnaround in profitability, transitioning from consecutive quarterly losses in FY 2081/82 and Q2 2082/83 to a positive net profit of Rs 84 million by Q1 2083/84. The company recently completed a 50% rights offering to bolster its capital base, which was finalized and listed in February 2025. Governance activity remains active, evidenced by recent director resignations and appointments alongside a consolidated 16th and 17th AGM cycle.",
+  "generatedAt": "2026-12-13T04:44:33.144Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "d497c373c46b74556f99240877e99b55a11e643feccc59de6a8c4b8f60971e0d",
+  "executiveDigest": "Liberty Energy Company Limited (LEC) [Hydropower]: EPS TTM Rs 5.58 (Reported Rs 14.93 FY-083-084/Q1), P/E 39.92x, P/B 3.02x, ROE 7.98%. Archived 30 ShareSansar news, 30 events, 30 announcements, 0 dividend records, 5 AGMs. Holdings stand at 0% Promoter / 100% Public (Top brokers: B58 538K, B25 225K, B28 123K; MF: —).",
   "quarterlyTakeaways": [
-    "Q1 2083/84: Reported a net profit of Rs 84 million.",
-    "FY 2082/83 Q4: Reported a net profit of Rs 25.24 million.",
-    "FY 2082/83 Q2: Reported a net loss of Rs 8.73 million.",
-    "FY 2081/82 Q4: Reported a net loss of Rs 41.34 million."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 8.4 Cr (+0% YoY), Revenue cumulative Rs 23.51 Cr (+59.32% YoY), EPS TTM Rs 5.58.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 0.24% → 7.98%, Net Margin 2.02% → 47.71%, P/E 1316.58x → 40.83x.",
+    "2026-11-16: Liberty Energy Company Limited has posted a net profit of Rs 84 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-08-14: Liberty Energy Company Limited has posted a net profit of Rs 25.24 million and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-05-12: Liberty Energy Company Limited has posted a net profit of Rs 10.08 million and published its 3rd quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM 39.92x vs 3-5Y avg -136.98x; P/B 3.02x vs 3-5Y avg 3.1x; ROE TTM 7.98%; Adj BVPS Rs 73.92.",
+    "Ownership & Liquidity Structure: 100% Public Free-Float (Lock-in completed 2023-09-03; 0% locked promoter shares); Top 1Y brokers B58 (538K), B25 (225K), B28 (123K).",
+    "Corporate Registrar & Leadership: Management Head Atma Ram Ghimire; Share Registrar Prabhu Capital Limited (https://www.libertyenergy.com.np/)."
+  ],
   "tailwinds": [
-    "Transition to profitability in recent quarters indicates operational improvement.",
-    "Successful capital expansion through 50% right share issuance.",
-    "Active corporate strategy involving potential merger/acquisition agendas presented in recent AGMs."
+    "2026-11-16 Liberty Energy Company Limited has posted a net profit of Rs 84 million and published its 1st quarter company analysis of the fiscal year 2083/84. Liberty Energy Company Limited has posted a net profit of Rs 8",
+    "2026-08-14 Liberty Energy Company Limited has posted a net profit of Rs 25.24 million and published its 4th quarter company analysis of the fiscal year 2082/83. Liberty Energy Company Limited has posted a net profit of R",
+    "2026-05-12 Liberty Energy Company Limited has posted a net profit of Rs 10.08 million and published its 3rd quarter company analysis of the fiscal year 2082/83. Liberty Energy Company Limited has posted a net profit of R"
   ],
   "riskFlags": [
-    "History of significant net losses throughout FY 2081/82 and early FY 2082/83.",
-    "Frequent changes in board-level leadership, including recent resignation of a director in 2026.",
-    "Hydropower sector remains subject to mandatory three-year lock-in periods for promoter shares."
+    "2025-12-08 Comprehensive Data Compilation on Lock-In Periods of Hydropower Companies Listed on NEPSE A lock-in period refers to a set timeframe during which investors are not allowed to sell or transfer their shares, a r",
+    "2025-02-14 50% Right Shares of Liberty Energy Company Listed in NEPSE 75,00,000 unit right shares of Liberty Energy Company Limited (LEC) have been listed in NEPSE. The company issued a 1:0.5 ratio right share i.e. 75,00",
+    "2025-01-22 Liberty Energy Company Closing Auction of 8,26,574 Unclaimed Right Shares from Today Liberty Energy Company Limited (LEC) is closing the auction of its 8,26,574 unit ordinary shares to the general public from ",
+    "2025-01-15 Liberty Energy Company Limited Auctioning 8,26,574 Unclaimed Right Shares From Today Liberty Energy Company Limited (LEC) is set to auction 8,26,574 unsold ordinary rights shares from its previous 1:0.50 right",
+    "2025-01-12 Liberty Energy Company Limited Auctioning 8,26,574 Unclaimed Right Shares from 2nd Magh Liberty Energy Company Limited (LEC) is set to auction 8,26,574 unsold ordinary rights shares from its previous 1:0.50 ri",
+    "2025-01-06 75,00,000 Right Shares of Liberty Energy Company Allotted to Applicants on Poush 21 Liberty Energy Company Limited (LEC) has allotted its 1: 0.50 ratio right shares on 21st Poush, 2081. 75,00,000 units of righ"
   ],
   "upcomingCatalysts": [
-    "16th and 17th AGM scheduled for 18th December 2026 (3rd Poush, 2083).",
-    "Deliberation on potential merger/acquisition strategies at the upcoming AGM.",
-    "Review of financial highlights for FY 2081/82 and 2082/83."
+    "AGM Disclosure: 16th and 17th AGM on 2026-12-18 (Book Close 2026-12-04).",
+    "2025-02-14 50% Right Shares of Liberty Energy Company Listed in NEPSE 75,00,000 unit right shares of Liberty Energy Company Limited (LEC) have been listed in NEPSE. The company issued a 1:0.5 ratio ri",
+    "2025-01-22 Liberty Energy Company Closing Auction of 8,26,574 Unclaimed Right Shares from Today Liberty Energy Company Limited (LEC) is closing the auction of its 8,26,574 unit ordinary shares to the ",
+    "2025-01-15 Liberty Energy Company Limited Auctioning 8,26,574 Unclaimed Right Shares From Today Liberty Energy Company Limited (LEC) is set to auction 8,26,574 unsold ordinary rights shares from its p",
+    "2025-01-12 Liberty Energy Company Limited Auctioning 8,26,574 Unclaimed Right Shares from 2nd Magh Liberty Energy Company Limited (LEC) is set to auction 8,26,574 unsold ordinary rights shares from it",
+    "2025-01-06 75,00,000 Right Shares of Liberty Energy Company Allotted to Applicants on Poush 21 Liberty Energy Company Limited (LEC) has allotted its 1: 0.50 ratio right shares on 21st Poush, 2081. 75,"
   ],
   "regulatoryStanding": "Watch",
   "ratingMention": null,
-  "keyDisclosuresSummary": "The company completed a 1:0.5 rights issue of 7,500,000 units, with 826,574 unsubscribed units auctioned at a cut-off price of Rs 187.10. Recent filings confirm the synchronization of the 16th and 17th AGMs to address accumulated financial and governance matters.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 8.4 Cr (+0% YoY), Revenue cumulative Rs 23.51 Cr (+59.32% YoY), EPS TTM Rs 5.58. 2026-11-16 Liberty Energy Company Limited has posted a net profit of Rs 84 million and published its 1st quarter company analysis of the fiscal year 2083/84. Liberty Energy Company Limited has posted a net profit of Rs 8 2025-12-08 Comprehensive Data Compilation on Lock-In Periods of Hydropower Companies Listed on NEPSE A lock-in period refers to a set timeframe during which investors are not allowed to sell or transfer their shares, a r",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/LEC/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/lec",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

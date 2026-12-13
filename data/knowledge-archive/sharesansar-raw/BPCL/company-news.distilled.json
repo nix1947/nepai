@@ -1,49 +1,60 @@
 {
   "symbol": "BPCL",
   "companyName": "Butwal Power Company Limited",
-  "generatedAt": "2026-12-05T01:32:44.826Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "b00b5675672dbfe36a4862049bbb06909103fb322fce90e0529f2f53f6defd2d",
-  "executiveDigest": "Butwal Power Company (BPCL) maintains consistent profitability, reporting a net profit of Rs 335.44 million for FY 2082/83 Q4, with a recurring cash dividend policy of 6% for FY 2081/82. Strategic initiatives include the acquisition of a major stake in Himal Power Limited and expansion into green hydrogen technology via a pilot project in Pyuthan. Despite these investments, the company has faced regulatory oversight regarding share divestments and previously canceled its FPO plans in favor of rights issuance. Governance remains active with regular AGM cycles and active management of its subsidiary portfolio.",
+  "generatedAt": "2026-12-13T04:44:18.972Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "cfb1a3e5314a5e4b645999214e67f3c4b41ac48bfddf64bbf174280e61092abd",
+  "executiveDigest": "Butwal Power Company Limited (BPCL) [Hydropower]: EPS TTM Rs 9.77 (Reported Rs 9.66 FY-083-084/Q1), P/E 67.38x, P/B 3.09x, ROE 4.64%. Archived 30 ShareSansar news, 30 events, 30 announcements, 16 dividend records, 18 AGMs. Holdings stand at 0% Promoter / 100% Public (Top brokers: B58 235K, B4 130K, B34 71K; MF: 403K).",
   "quarterlyTakeaways": [
-    "FY 2082/83 Q4 Net Profit: Rs 335.44 million.",
-    "FY 2082/83 Q3 Net Profit: Rs 299.31 million.",
-    "FY 2082/83 Q2 Net Profit: Rs 225.38 million.",
-    "FY 2082/83 Q1 Net Profit: Rs 84.80 million.",
-    "FY 2081/82 Q4 Net Profit: Rs 226.15 million."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 8.23 Cr (-2.96% YoY), Revenue cumulative Rs 24.87 Cr (-0.66% YoY), EPS TTM Rs 9.77.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 2.72% → 4.64%, Net Margin 22.52% → 40.92%, P/E 73.34x → 72.29x.",
+    "2026-12-08: Butwal Power Company Limited has announced its 34th AGM going to be held on 15th Poush, 2083 and has published its annual financial highlights of the fiscal year 2082/83.",
+    "2026-08-14: Butwal Power Company Limited has posted a net profit of Rs 335.44 million and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-05-12: Butwal Power Company Limited has posted a net profit of Rs 299.31 million and published its 3rd quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM 67.38x vs 3-5Y avg 62.59x; P/B 3.09x vs 3-5Y avg 2.22x; ROE TTM 4.64%; Adj BVPS Rs 213.05.",
+    "Ownership & Liquidity Structure: 100% Public Free-Float (Lock-in completed; 0% locked promoter shares); Top 1Y brokers B58 (235K), B4 (130K), B34 (71K); Mutual Fund 403K.",
+    "Corporate Registrar & Leadership: Management Head Uttar Kumar Shrestha; Share Registrar Nabil Investment Banking Limited (https://www.bpc.com.np/)."
+  ],
   "tailwinds": [
-    "Innovation in clean energy via the 50kW green hydrogen pilot project at the Jhimruk Hydropower site.",
-    "Strategic growth through the planned acquisition of 146,627,287 shares in Himal Power Limited.",
-    "Consistent track record of cash dividend payments to shareholders.",
-    "Participation in large-scale national disaster relief efforts, reflecting strong corporate social responsibility and standing."
+    "Dividend track record: FY Latest declared 9% total (0% bonus, 9% cash) · Book Close 2026-12-21.",
+    "2023-05-09 Butwal Power Company Reports 12.89% Incline in Net Profit for Q3; Earns Sales Revenue Worth Rs. 58.31 Crores",
+    "2023-02-08 Butwal Power Company Reports 26.04% Incline in Net Profit for Q2; Earns Sales Revenue Worth Rs. 43.15 Crores",
+    "2026-08-14 Butwal Power Company Limited has posted a net profit of Rs 335.44 million and published its 4th quarter company analysis of the fiscal year 2082/83. Butwal Power Company Limited has posted a net profit of Rs 3",
+    "2026-05-12 Butwal Power Company Limited has posted a net profit of Rs 299.31 million and published its 3rd quarter company analysis of the fiscal year 2082/83. Butwal Power Company Limited has posted a net profit of Rs 2",
+    "2026-02-11 Butwal Power Company Limited has posted a net profit of Rs 225.38 million and published its 2nd quarter company analysis of the fiscal year 2082/83. Butwal Power Company Limited has posted a net profit of Rs 2"
   ],
   "riskFlags": [
-    "Regulatory intervention by SEBON regarding director conflict of interest during the sale of Nyadi Hydropower shares.",
-    "Historical instability in capital raising strategy evidenced by the cancellation of FPO issuance.",
-    "Potential dilution or liquidity concerns arising from the large-scale share acquisitions of Himal Power Limited.",
-    "Mandatory three-year lock-in periods applicable to hydropower sector promoter shares limiting exit flexibility."
+    "2026-11-06 Heavy Accumulation Recorded in NEPSE: Top 10 Most Bought Stocks of the Week Investors in the Nepal Stock Exchange (NEPSE) showed strong buying interest across key financial, energy, and industrial counters thi",
+    "2026-09-02 Butwal Power Company Group Contributes Rs 51.42 Lakhs to Bhote Koshi Flood Relief Fund Butwal Power Company Limited (BPCL), its group companies and employees have contributed Rs 51.41 lakhs to the Prime Minist",
+    "2026-06-10 BPCL Launches 50kW Green Hydrogen Pilot Project in Pyuthan to Advance Clean Energy Innovation Butwal Power Company Limited (BPCL) has inaugurated a 50kW green hydrogen pilot project at Darimchaur, Pyuthan, mar",
+    "2025-12-08 Comprehensive Data Compilation on Lock-In Periods of Hydropower Companies Listed on NEPSE A lock-in period refers to a set timeframe during which investors are not allowed to sell or transfer their shares, a r",
+    "2025-09-26 Butwal Power Company to Acquire Major Shares in Himal Power Limited Butwal Power Company Limited (BPCL) has announced that its Board of Directors, in a meeting held on Ashwin 9, 2082 at 3:00 PM, approved the d",
+    "2025-05-15 SEBON Directs Butwal Power Company to Halt Sale of Nyadi Hydropower Shares Over Regulatory Concerns Securities Board of Nepal (SEBON) has issued a directive to Butwal Power Company Limited (BPCL) to halt the p"
   ],
   "upcomingCatalysts": [
-    "Full integration and operational impact of the Himal Power Limited acquisition.",
-    "Scaling potential of the 50kW green hydrogen technology pilot project.",
-    "Annual General Meeting outcomes and subsequent dividend distributions."
+    "AGM Disclosure: 34th AGM on 2026-12-30 (Book Close 2026-12-21).",
+    "2026-12-08 Butwal Power Company Limited Unveils Book Closure Date for its 9% Cash Dividend; AGM on Poush 15 Butwal Power Company Limited (BPCL) has called its 34th AGM on Poush 15, 2083. The meeting w",
+    "2026-12-07 Butwal Power Company Proposes 9% Cash Dividend for FY 2082/83 Butwal Power Company Limited (BPCL) has proposed a 9% cash dividend for the fiscal year 2082/83. The company has also called it",
+    "2026-09-02 Butwal Power Company Group Contributes Rs 51.42 Lakhs to Bhote Koshi Flood Relief Fund Butwal Power Company Limited (BPCL), its group companies and employees have contributed Rs 51.41 lakhs",
+    "2025-12-29 Reminder! Last Trading Day to Secure Dividend of Seven Companies Today is the last day to grab the dividend proposed by Butwal Power Company Limited (BPCL). The company has also called its ",
+    "2025-12-19 Butwal Power Company Proposes 6% Cash Dividend for FY 2081/82 Butwal Power Company Limited (BPCL) has proposed a 6% cash dividend for the fiscal year 2081/82. The company has also called it"
   ],
   "regulatoryStanding": "Watch",
   "ratingMention": null,
-  "keyDisclosuresSummary": "BPCL has actively restructured its investment portfolio by acquiring major stakes in Himal Power Limited while facing previous SEBON directives to halt divestments due to board overlap. The company continues to prioritize renewable energy expansion through hydrogen pilot projects while maintaining standard financial reporting and dividend distributions.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 8.23 Cr (-2.96% YoY), Revenue cumulative Rs 24.87 Cr (-0.66% YoY), EPS TTM Rs 9.77. Dividend track record: FY Latest declared 9% total (0% bonus, 9% cash) · Book Close 2026-12-21. 2026-11-06 Heavy Accumulation Recorded in NEPSE: Top 10 Most Bought Stocks of the Week Investors in the Nepal Stock Exchange (NEPSE) showed strong buying interest across key financial, energy, and industrial counters thi",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/BPCL/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/bpcl",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

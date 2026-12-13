@@ -1,48 +1,60 @@
 {
   "symbol": "NGPL",
   "companyName": "Ngadi Group Power Limited",
-  "generatedAt": "2026-12-05T01:47:21.664Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "b7975abd80b65f2cb1551c5f5e4a19f2fb1fd73cd360e3b9505bbf41a6b45f36",
-  "executiveDigest": "Ngadi Group Power Limited (NGPL) recently listed 17.58 lakh bonus shares following a 5% dividend distribution for FY 2081/82. The company demonstrates consistent, albeit fluctuating, quarterly profitability and has actively managed capital through recent right share issuances and auctions. Governance shifts were noted with a change in company leadership in late 2082, while ongoing operational performance remains the primary focus for shareholders.",
+  "generatedAt": "2026-12-13T04:44:47.421Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "cfe7f6d6d89cff9df51e7ecf823a2aac1c70f53b70bf7141c1f1cbfa76dfb770",
+  "executiveDigest": "Ngadi Group Power Limited (NGPL) [Hydropower]: EPS TTM Rs 1.38 (Reported Rs 2.72 FY-083-084/Q1), P/E 280.46x, P/B 2.81x, ROE 0.95%. Archived 30 ShareSansar news, 30 events, 30 announcements, 8 dividend records, 12 AGMs, and 1 NepseAlpha alerts. Holdings stand at 0% Promoter / 100% Public (Top brokers: B44 925K, B4 602K, B48 575K; MF: 803K).",
   "quarterlyTakeaways": [
-    "Q1 FY 2083/84: Reported a net profit of Rs 26.33 million.",
-    "Q4 FY 2082/83: Reported a net profit of Rs 49.15 million.",
-    "Q3 FY 2082/83: Reported a net profit of Rs 40.46 million.",
-    "Q2 FY 2082/83: Reported a net profit of Rs 36.16 million.",
-    "Q1 FY 2082/83: Reported a net profit of Rs 21.72 million."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 2.63 Cr (+21.2% YoY), Revenue cumulative Rs 4.66 Cr (+0.78% YoY), EPS TTM Rs 1.38.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 0.37% → 0.95%, Net Margin 13.6% → 38.84%, P/E 546.43x → 313.86x.",
+    "2026-11-06: Ngadi Group Power Limited has posted a net profit of Rs 26.33 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-08-12: Ngadi Group Power Limited has posted a net profit of Rs 49.15 million and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-05-13: Ngadi Group Power Limited has posted a net profit of Rs 40.46 million and published its 3rd quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM 280.46x vs 3-5Y avg 261.99x; P/B 2.81x vs 3-5Y avg 2.78x; ROE TTM 0.95%; Adj BVPS Rs 138.07.",
+    "Ownership & Liquidity Structure: 100% Public Free-Float (Lock-in completed 2019-05-26; 0% locked promoter shares); Top 1Y brokers B44 (925K), B4 (602K), B48 (575K); Mutual Fund 803K.",
+    "Corporate Registrar & Leadership: Management Head Mr. Sudip Baskota; Share Registrar Siddhartha Capital Limited (http://ngpl.com.np/)."
+  ],
   "tailwinds": [
-    "Consistent track record of dividend distribution including bonus shares and cash components.",
-    "Successful completion of right share issuances and auctions to strengthen capital base.",
-    "Regular publication of quarterly financial analyses providing transparency to investors."
+    "Dividend track record: FY Latest declared 5% total (4.75% bonus, 0.25% cash) · Book Close 2025-11-30.",
+    "2024-02-05 Ngadi Group Power Records 35.65% Net Profit Growth in Q2; Investment Portfolio Valued at Rs. 2.94 Arba",
+    "2026-11-06 Ngadi Group Power Limited has posted a net profit of Rs 26.33 million and published its 1st quarter company analysis of the fiscal year 2083/84. Ngadi Group Power Limited has posted a net profit of Rs 26.33 mi",
+    "2026-08-12 Ngadi Group Power Limited has posted a net profit of Rs 49.15 million and published its 4th quarter company analysis of the fiscal year 2082/83. Ngadi Group Power Limited has posted a net profit of Rs 49.15 mi",
+    "2026-05-13 Ngadi Group Power Limited has posted a net profit of Rs 40.46 million and published its 3rd quarter company analysis of the fiscal year 2082/83. Ngadi Group Power Limited has posted a net profit of Rs 40.46 mi",
+    "2026-02-11 Ngadi Group Power Limited has posted a net profit of Rs 36.16 million and published its 2nd quarter company analysis of the fiscal year 2082/83. Ngadi Group Power Limited has posted a net profit of Rs 36.16 mi"
   ],
   "riskFlags": [
-    "Historical dilution of earnings through 1:1 right share issuances.",
-    "Unclaimed right shares often lead to auction processes, reflecting potential liquidity or subscription challenges.",
-    "Management volatility evidenced by the resignation and appointment of the company Chairman in late 2082.",
-    "General regulatory requirement of a three-year lock-in period for promoter shares in the hydropower sector."
+    "2025-12-08 Comprehensive Data Compilation on Lock-In Periods of Hydropower Companies Listed on NEPSE A lock-in period refers to a set timeframe during which investors are not allowed to sell or transfer their shares, a r",
+    "2025-11-27 Reminder! Last Trading Day to Secure Dividend of Six Companies Today is the last day to grab the dividend proposed by Shine Resunga Development Bank Limited (SHINE). The company has also called its 17th AGM on",
+    "2025-11-19 Ngadi Group Power Limited Proposes 5% Dividend for FY 2081/82; When is the Book Closure Date? Ngadi Group Power Limited (NGPL) has proposed a 5% dividend for the fiscal year 2081/82, and has called the 12th AG",
+    "2025-05-07 Butwal Power Company Issues 15-Day Notice to Sell 31 Lakh Shares of Nyadi Hydropower in Secondary Market Nepal Stock Exchange (NEPSE) has published a 15-day public notice regarding the sale of 31,00,000 shares",
+    "2025-04-01 Right Shares of Balephi Hydropower and Ngadi Group Power Now Listed in NEPSE 1,82,79,700 unit right shares of Balephi Hydropower Limited (BHL) have been listed in NEPSE. The company issued 100% right shares, i",
+    "2025-03-18 Bids Received in Auction of Ngadi Group Power Limited Ordinary Shares Opened; What is the Cut-Off Rate? The bids received in the auction of 8,73,061.225 unit ordinary shares of Ngadi Group Power Limited (NGPL)"
   ],
   "upcomingCatalysts": [
-    "Future dividend declarations based on upcoming fiscal year performance.",
-    "Continued monitoring of quarterly profit growth to assess operational efficiency.",
-    "Any potential strategic moves following the recent board and chairmanship restructuring."
+    "AGM Disclosure: 12th AGM on 2025-12-11 (Book Close 2025-11-30).",
+    "2026-03-17 Bonus Shares of Two Companies Listed on NEPSE 17,58,715.2875 unit bonus shares of Ngadi Group Power Ltd. (NGPL) have been listed in NEPSE. The company convened it's 12th AGM on 25th Mangsir",
+    "2025-11-27 Reminder! Last Trading Day to Secure Dividend of Six Companies Today is the last day to grab the dividend proposed by Shine Resunga Development Bank Limited (SHINE). The company has also ca",
+    "2025-11-19 Ngadi Group Power Limited Proposes 5% Dividend for FY 2081/82; When is the Book Closure Date? Ngadi Group Power Limited (NGPL) has proposed a 5% dividend for the fiscal year 2081/82, and ha",
+    "2025-04-01 Right Shares of Balephi Hydropower and Ngadi Group Power Now Listed in NEPSE 1,82,79,700 unit right shares of Balephi Hydropower Limited (BHL) have been listed in NEPSE. The company issued ",
+    "2025-03-18 Bids Received in Auction of Ngadi Group Power Limited Ordinary Shares Opened; What is the Cut-Off Rate? The bids received in the auction of 8,73,061.225 unit ordinary shares of Ngadi Group "
   ],
   "regulatoryStanding": "Watch",
   "ratingMention": null,
-  "keyDisclosuresSummary": "The company successfully convened its 12th AGM on 25th Mangsir, 2082, endorsing a 5% dividend payout. Recent corporate filings include the listing of 17,58,715.2875 bonus shares and formal notification of leadership changes at the Chairman and Director levels.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 2.63 Cr (+21.2% YoY), Revenue cumulative Rs 4.66 Cr (+0.78% YoY), EPS TTM Rs 1.38. Dividend track record: FY Latest declared 5% total (4.75% bonus, 0.25% cash) · Book Close 2025-11-30. 2025-12-08 Comprehensive Data Compilation on Lock-In Periods of Hydropower Companies Listed on NEPSE A lock-in period refers to a set timeframe during which investors are not allowed to sell or transfer their shares, a r",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/NGPL/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/ngpl",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

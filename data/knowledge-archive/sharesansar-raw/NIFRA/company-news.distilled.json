@@ -1,45 +1,60 @@
 {
   "symbol": "NIFRA",
   "companyName": "Nepal Infrastructure Bank Limited",
-  "generatedAt": "2026-12-05T02:03:05.691Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "c9b8ca45b75ade664b697c8b79d398cefd1054167f4ed4c20822fd92b3e9393c",
-  "executiveDigest": "Nepal Infrastructure Bank (NIFRA) faces a challenging fiscal period, evidenced by a 19.98% decline in Q4 FY 2082/83 net profit and lower net interest income. Despite performance headwinds, the bank successfully concluded its 8th AGM approving a 5.2632% cash dividend on its Rs 21.60 Arba paid-up capital. Governance activity remains high with frequent BOD changes and continued promoter share auctions, while the bank maintains involvement in large-scale infrastructure financing like the Jaldigad Hydropower Project.",
+  "generatedAt": "2026-12-14T03:54:38.794Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "a20cfe63d4f7dd57d32e3d51b7d81d72e1f7f0d902047fc6effc5e049ef2481c",
+  "executiveDigest": "Nepal Infrastructure Bank Limited (NIFRA) [Investment]: EPS TTM Rs 4.38 (Reported Rs 3.08 FY-083-084/Q1), P/E 54.72x, P/B 2.13x, ROE 3.77%. Archived 30 ShareSansar news, 30 events, 30 announcements, 5 dividend records, 8 AGMs. Holdings stand at 60% Promoter / 40% Public (Top brokers: B49 344K, B42 201K, B69 128K; MF: 1.00M).",
   "quarterlyTakeaways": [
-    "Reported Q4 2082/83 net profit of Rs 9.87 Crores, a 19.98% decline year-on-year.",
-    "Net interest income for Q4 2082/83 decreased by 23.89% to Rs 1.44 Arba.",
-    "Q2 2082/83 profit saw a sharper 36.15% decline to Rs 40.99 Crores compared to the previous year.",
-    "Published Q1 2083/84 results showing a net profit of Rs 166.49 million."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 16.65 Cr (-20.16% YoY), Revenue cumulative Rs 59.74 Cr (-3.93% YoY), EPS TTM Rs 4.38.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 5.21% → 3.77%, Net Margin 50.32% → 39.4%, P/E 43.11x → 56.21x.",
+    "2026-10-27: Nepal Infrastructure Bank Limited has posted a net profit of Rs 166.49 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-09-18: Nepal Infrastructure Bank Limited has announced its 8th AGM going to be held on 23rd Ashwin, 2083 and has published its financial highlights of fiscal year 2082/83.",
+    "2026-07-23: Nepal Infrastructure Bank Limited has posted a net profit of Rs 987.39 million and published its 4th quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM 54.72x vs 3-5Y avg 48.83x; P/B 2.13x vs 3-5Y avg 2.23x; ROE TTM 3.77%; Adj BVPS Rs 112.38.",
+    "Ownership & Liquidity Structure: Promoter 60%, Public Tradable 40%, Locked 0%; Top 1Y brokers B49 (344K), B42 (201K), B69 (128K); Mutual Fund 1.00M.",
+    "Corporate Registrar & Leadership: Management Head Mr. Ram Krishna Khatiwada; Share Registrar Global IME Capital Limited (https://www.nifrabank.com/)."
+  ],
   "tailwinds": [
-    "Participation in strategic infrastructure financing, such as the Rs 4.6 Arba Jaldigad Hydropower Project.",
-    "Maintains a substantial reserve and surplus base of Rs 3.71 Arba to support business operations.",
-    "Ongoing support from institutional shareholders and commitment to regular annual dividend distributions."
+    "Dividend track record: FY Latest declared 5.2632% total (0% bonus, 5.2632% cash) · Book Close 2026-09-30.",
+    "2026-10-27 Nepal Infrastructure Bank Limited has posted a net profit of Rs 166.49 million and published its 1st quarter company analysis of the fiscal year 2083/84. Nepal Infrastructure Bank Limited has posted a net prof",
+    "2026-07-23 Nepal Infrastructure Bank Limited has posted a net profit of Rs 987.39 million and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-04-19 Nepal Infrastructure Bank Limited has posted a net profit of Rs 643.31 million and published its 3rd quarter company analysis of the fiscal year 2082/83.",
+    "2026-01-21 Nepal Infrastructure Bank Limited has posted a net profit of Rs 409.94 million and published its 2nd quarter company analysis of the fiscal year 2082/83.",
+    "2025-11-07 Nepal Infrastructure Bank Limited has posted a net profit of Rs 208.54 million and published its 1st quarter company analysis of the fiscal year 2082/83."
   ],
   "riskFlags": [
-    "Consistent decline in net profit and net interest income across multiple quarters in FY 2082/83.",
-    "Frequent promoter share auctions indicating potential shifts in internal ownership structure.",
-    "High volatility in governance as evidenced by multiple changes in Board of Directors and Chairman roles throughout 2026."
+    "2026-09-21 Rs 4.6 Arba Invested for Jaldigad Hydropower Project A total investment of Rs. 4.60 arba has been secured for the 22.50 MW Jaldigad Hydropower Project to be developed in Aathbiskot Municipality of Rukum West. ",
+    "2026-07-23 NIFRA Reports Notable 19.98% Decline in Net Profit for Q4, 2082/83, With EPS at Rs. 4.57 Nepal Infrastructure Bank Limited (NIFRA) has reported a net profit of Rs. 9.87 Crores in the fourth quarter of Fiscal Y",
+    "2026-02-04 10,80,000 Promoter Shares of Nepal Infrastructure Bank in Auction From Today The existing promoters of Nepal Infrastructure Bank Limited (NIFRA) are selling 10,80,000 units of promoter shares in an auction to ",
+    "2026-01-21 NIFRA Reports Notable 36.15% Decline in Net Profit for Q2, 2082/83, With EPS at Rs. 3.80 Nepal Infrastructure Bank Limited (NIFRA) has reported a net profit of Rs. 40.99 Crores in the Second quarter of Fiscal ",
+    "2025-11-18 Nepal Infrastructure Bank Limited Calls AGM With These Agendas Nepal Infrastructure Bank Limited (NIFRA) has called its 7th AGM on 23rd Mangsir, 2082. The meeting will be held at Anupam Foodland and Banquet, B",
+    "2025-07-23 NIFRA’s Net Profit Drops by 13.86% in Q4 FY 2081/82 Despite Massive Growth in Deposits Nepal Infrastructure Bank Limited (NIFRA) has reported a net profit of Rs. 1.14 arba in the fourth quarter of Fiscal Year "
   ],
   "upcomingCatalysts": [
-    "Continued monitoring of new interest rate structures for deposit and loan products effective from Ashwin 2083.",
-    "Implementation of business strategy shifts requested by shareholders during the 8th AGM to strengthen financial performance."
+    "AGM Disclosure: 8th AGM on 2026-10-09 (Book Close 2026-09-30).",
+    "2026-10-12 NIFRA Approves 5.2632% Cash Dividend at 8th AGM Nepal Infrastructure Bank Limited (NIFRA) has successfully held its 8th Annual General Meeting (AGM) at Anupam Foodland and Banquet in Battis",
+    "2026-09-29 Reminder! Last Trading Day to Secure Dividend of Four Companies Today is the last day to grab the dividend proposed by Nepal Infrastructure Bank Limited (NIFRA). The company has called its ",
+    "2026-09-18 Nepal Infrastructure Bank Limited Unveils Book Closure Date for its 5.2632% Cash Dividend; Calls AGM on Ashwin 23 Nepal Infrastructure Bank Limited (NIFRA) has called its 8th AGM on Ashwin ",
+    "2026-08-31 Nepal Infrastructure Bank Proposes 5.2632% Cash Dividend for FY 2082/83 Nepal Infrastructure Bank Limited (NIFRA) has proposed a 5.2632% cash dividend for the fiscal year 2082/83. The 191st",
+    "2025-11-18 Nepal Infrastructure Bank Limited Calls AGM With These Agendas Nepal Infrastructure Bank Limited (NIFRA) has called its 7th AGM on 23rd Mangsir, 2082. The meeting will be held at Anupam Foo"
   ],
   "regulatoryStanding": "Watch",
-  "ratingMention": "ICRA Nepal Upgrades Ratings of Garima Capital and Nepal Infrastructure Bank (2026-01-06)",
-  "keyDisclosuresSummary": "NIFRA recently concluded its 8th AGM on Ashwin 23, 2083, formalizing the 5.2632% cash dividend distribution. Disclosure activity also includes frequent updates regarding interest rate changes and board-level management transitions.",
+  "ratingMention": null,
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 16.65 Cr (-20.16% YoY), Revenue cumulative Rs 59.74 Cr (-3.93% YoY), EPS TTM Rs 4.38. Dividend track record: FY Latest declared 5.2632% total (0% bonus, 5.2632% cash) · Book Close 2026-09-30. 2026-09-21 Rs 4.6 Arba Invested for Jaldigad Hydropower Project A total investment of Rs. 4.60 arba has been secured for the 22.50 MW Jaldigad Hydropower Project to be developed in Aathbiskot Municipality of Rukum West. ",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/NIFRA/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/nifra",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

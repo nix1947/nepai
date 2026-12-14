@@ -1,46 +1,60 @@
 {
   "symbol": "PRVU",
   "companyName": "Prabhu Bank Limited",
-  "generatedAt": "2026-12-05T01:48:27.136Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "9c428ce80abff05800192661f9fbf3075fcc02e88157e6b17ec7ad0a2591010f",
-  "executiveDigest": "Prabhu Bank reported a net profit of Rs 603.72 million for Q1 FY 2083/84, following a volatile fiscal year 2082/83 that ended with a net loss of Rs 241.24 million. Governance transitions included the appointment of a new CEO in February 2026, while the capital structure is evolving through the planned issuance of 8.5% perpetual non-cumulative preference shares. The stock experiences frequent promoter-level share liquidation, and the bank maintains active participation in major infrastructure financing consortia.",
+  "generatedAt": "2026-12-14T03:54:06.695Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "9ee150c09d367fa1af200912d3cc9d97eb9266735ede7191fe76d64da8f40f83",
+  "executiveDigest": "Prabhu Bank Limited (PRVU) [Commercial Bank]: EPS TTM Rs -0.83 (Reported Rs 10.26 FY-083-084/Q1), P/E -224.85x, P/B 1.3x, ROE 0%. Archived 30 ShareSansar news, 30 events, 30 announcements, 5 dividend records, 15 AGMs, and 5 NepseAlpha alerts. Holdings stand at 51% Promoter / 49% Public (Top brokers: B64 720K, B42 480K, B80 419K; MF: 1.61M).",
   "quarterlyTakeaways": [
-    "Q1 FY 2083/84 net profit: Rs 603.72 million.",
-    "FY 2082/83 annual performance: Reported a net loss of Rs 241.24 million.",
-    "Leadership change: New CEO appointed on February 3, 2026, following the resignation of the previous incumbent.",
-    "24th AGM successfully completed on January 14, 2026."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 60.37 Cr (+8.1% YoY), Revenue cumulative Rs 524.52 Cr (-18.8% YoY), EPS TTM Rs -0.83.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 14.68% → 0%, Net Margin 17.16% → -0.94%, P/E 11.65x → -227.01x.",
+    "2026-11-01: Prabhu Bank Limited has posted a net profit of Rs 603.72 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-08-14: Prabhu Bank Limited has posted a net loss of Rs 241.24 million and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-04-28: Prabhu Bank Limited has posted a net profit of Rs 851.52 million and published its 3rd quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM -224.85x vs 3-5Y avg 1.27x; P/B 1.3x vs 3-5Y avg 1.37x; ROE TTM 0%; Adj BVPS Rs 143.64.",
+    "Ownership & Liquidity Structure: Promoter 51%, Public Tradable 49%, Locked 0%; Top 1Y brokers B64 (720K), B42 (480K), B80 (419K); Mutual Fund 1.61M.",
+    "Corporate Registrar & Leadership: Management Head Ashok Sherchan; Share Registrar Prabhu Capital Limited (https://www.prabhubank.com/)."
+  ],
   "tailwinds": [
-    "Participation as a co-lead bank in a significant Rs 9 billion loan consortium for the 63 MW Chhujung Khola Hydropower Project.",
-    "Comfortable liquidity conditions in the banking sector facilitating lower interest rate environments for credit expansion.",
-    "Active expansion of service portfolio including institutional and retail banking initiatives."
+    "Dividend track record: FY Latest declared 8% total (6.5% bonus, 1.5% cash) · Book Close 2022-12-16.",
+    "2026-11-27 12 Commercial Banks Announce Dividend for FY 2082/83; SBL Offers Highest, 7 Banks Yet to Announce A total of 12 out of the 19 commercial banks listed on the Nepal Stock Exchange (NEPSE) have proposed dividends",
+    "2026-11-01 Prabhu Bank Limited has posted a net profit of Rs 603.72 million and published its 1st quarter company analysis of the fiscal year 2083/84. Prabhu Bank Limited has posted a net profit of Rs 603.72 million and ",
+    "2026-04-28 Prabhu Bank Limited has posted a net profit of Rs 851.52 million and published its 3rd quarter company analysis of the fiscal year 2082/83.",
+    "2026-01-28 Prabhu Bank Limited has posted a net profit of Rs 1.01 billion and published its 2nd quarter company analysis of the fiscal year 2082/83.",
+    "2025-11-07 Prabhu Bank Limited has posted a net profit of Rs 558.48 million and published its 1st quarter company analysis of the fiscal year 2082/83."
   ],
   "riskFlags": [
-    "Frequent promoter share sell-offs reported throughout 2026 (e.g., October 7, July 29, June 23).",
-    "Significant financial volatility with a transition from a Q4 FY 2082/83 net loss of Rs 241.24 million to Q1 recovery.",
-    "Historical credit risk exposure indicated by previous ICRA ratings and industry-wide NPL management challenges."
+    "2026-11-27 12 Commercial Banks Announce Dividend for FY 2082/83; SBL Offers Highest, 7 Banks Yet to Announce A total of 12 out of the 19 commercial banks listed on the Nepal Stock Exchange (NEPSE) have proposed dividends",
+    "2026-11-16 Sanima Bank Leads Deposit Rates as Average Bank Interest Rates Decline in Mangsir Nepal’s 20 commercial banks have published their new interest rates for the month of Mangsir 2083, with average deposit rates d",
+    "2026-11-03 Unveiling Q1 2083/84: A Comprehensive Analysis of Leading Commercial Banks and Key Financial Insights All 20 commercial banks have unveiled their financial reports for the first quarter of FY 2083/84, providin",
+    "2026-11-02 Decoding Commercial Bank Q1 Report: Industry Profit Crosses 19 Arba Currently, there are 20 operating Class 'A' commercial banks in Nepal, out of which 19 are listed on the Nepal Stock Exchange (NEPSE) with st",
+    "2026-09-28 Machhapuchchhre Bank-Led Consortium Provides Rs 9 Arba Loan for 63 MW Chhujung Khola Project A consortium of banks led by Machhapuchchhre Bank has committed Rs 9 arba in financing for the 63 MW Chhujung Khola ",
+    "2026-09-16 Prabhu Leads Deposit Rates as Average Bank Interest Rates Decline in Ashwin Nepal’s 20 commercial banks have published their new interest rates for the month of Ashwin 2083, with the average deposit rates decl"
   ],
   "upcomingCatalysts": [
-    "Issuance of 8.5% perpetual non-cumulative preference shares as approved by the 415th BOD meeting.",
-    "Ongoing collection of uncollected due dividends from shareholders of previously acquired entities (Century Commercial, etc.).",
-    "Potential for dividend announcement for FY 2082/83, as the bank was among those that had not yet announced as of November 27, 2026."
+    "AGM Disclosure: 24th AGM on 2026-01-14 (Book Close 2026-01-02).",
+    "2026-11-27 12 Commercial Banks Announce Dividend for FY 2082/83; SBL Offers Highest, 7 Banks Yet to Announce A total of 12 out of the 19 commercial banks listed on the Nepal Stock Exchange (NEPSE) hav",
+    "2026-07-23 Five Commercial Banks to Withhold Advance Employee Bonuses This Year Five commercial banks, NIC Asia Bank, Himalayan Bank, Nepal Investment Mega Bank, Prabhu Bank, and Prime Commercial Bank",
+    "2026-04-08 NRB Unveils Net Profit Data of Commercial and Development Banks up to Falgun; How Much Banks Earned up to Falgun? Nepal Rastra Bank has released the financial performance report for commerc",
+    "2026-03-15 NRB Report Highlights Commercial and Development Banks' Net Profits up to Magh; NABIL Tops the Charts Once More Nepal Rastra Bank has released the financial performance report for commercia",
+    "2025-12-21 Prabhu Bank Limited Decides Not to Distribute Dividend For FY 2081/82 Prabhu Bank Limited (PRVU) has announced that it will not be distributing any dividends for the Fiscal Year 2081/82. Th"
   ],
-  "regulatoryStanding": "Alert",
+  "regulatoryStanding": "Watch",
   "ratingMention": "[ICRANP-IR] BBB",
-  "keyDisclosuresSummary": "The bank has stabilized operations following a year of leadership transitions and structural mergers, focusing now on infrastructure project financing and capital optimization. Recent disclosures highlight persistent promoter divestments alongside efforts to clear legacy dividend obligations.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 60.37 Cr (+8.1% YoY), Revenue cumulative Rs 524.52 Cr (-18.8% YoY), EPS TTM Rs -0.83. Dividend track record: FY Latest declared 8% total (6.5% bonus, 1.5% cash) · Book Close 2022-12-16. 2026-11-27 12 Commercial Banks Announce Dividend for FY 2082/83; SBL Offers Highest, 7 Banks Yet to Announce A total of 12 out of the 19 commercial banks listed on the Nepal Stock Exchange (NEPSE) have proposed dividends",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/PRVU/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/prvu",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

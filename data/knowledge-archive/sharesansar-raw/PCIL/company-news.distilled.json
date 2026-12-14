@@ -1,47 +1,57 @@
 {
   "symbol": "PCIL",
   "companyName": "Palpa Cements Industries Limited",
-  "generatedAt": "2026-12-05T03:19:45.307Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "20f1d4d6cb17578ae4e0d99eb59c63fbcbf9347badc16ba57f62c31f5e49d932",
-  "executiveDigest": "Palpa Cement Industries Limited (PCIL) shows a deteriorating financial performance with a 59% year-on-year net profit decline in Q4 FY 2082/83 and a net loss of Rs 137.64 million in Q1 FY 2083/84. Despite revenue growth of 15.90% to Rs 4.77 Arba in the previous fiscal year, the company faces mounting bottom-line pressures and a moderate risk of default as per its credit rating. Governance activity is high, marked by recent board elections, changes in compliance officers, and a shift in the registered office, while recent IPO shares have entered the secondary market.",
+  "generatedAt": "2026-12-14T03:54:54.170Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "0dce5c7419eb60b986c1a6ff22a81dab7a495a5d9fbb2aefbeb9a86d77b3df0a",
+  "executiveDigest": "Palpa Cements Industries Limited (PCIL) [Manufacturing and Processing]: EPS TTM Rs -14.68 (Reported Rs -14.68 FY-083-084/Q1), P/E -34.74x, P/B 4.06x, ROE 0%. Archived 21 ShareSansar news, 18 events, 22 announcements, 0 dividend records, 2 AGMs. Holdings stand at 80% Promoter / 14.25% Public (Top brokers: B42 66K, B45 37K, B41 30K; MF: 165K).",
   "quarterlyTakeaways": [
-    "Q4 FY 2082/83: Net profit plummeted 59% to Rs 4.00 Crore from Rs 9.75 Crore in the prior year.",
-    "Q4 FY 2082/83: Revenue from operations reached Rs 4.77 Arba, a 15.90% increase YoY.",
-    "Q1 FY 2083/84: Reported a net loss of Rs 137.64 million.",
-    "Q3 FY 2082/83: Net profit reported at Rs 57.31 million.",
-    "Q2 FY 2082/83: Net profit reported at Rs 26.37 million."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs -13.76 Cr (+0% YoY), Revenue cumulative Rs 61.1 Cr (+0% YoY), EPS TTM Rs -14.68.",
+    "Multi-quarter TTM trajectory (082-083/Q3 → 083-084/Q1): ROE 1.57% → 0%, Net Margin 1.68% → -22.53%, P/E —x → 551.35x.",
+    "2026-12-09: Palpa Cements Industries Limited has announced its 6th AGM going to be held on 20th Poush, 2083 and has published its financial highlights of fiscal year 2082/83.",
+    "2026-11-18: Palpa Cements Industries Limited has posted a net loss of Rs 137.64 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-08-14: Palpa Cements Industries Limited has posted a net profit of Rs 39.99 million and published its 4th quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM -34.74x vs 3-5Y avg 386.16x; P/B 4.06x vs 3-5Y avg 5x; ROE TTM 0%; Adj BVPS Rs 125.48.",
+    "Ownership & Liquidity Structure: Promoter 80%, Public Tradable 14.25%, Locked 5.75%; Top 1Y brokers B42 (66K), B45 (37K), B41 (30K); Mutual Fund 165K.",
+    "Corporate Registrar & Leadership: Management Head Mr. Atul Dalmiya; Share Registrar — (https://www.tansencement.com/)."
+  ],
   "tailwinds": [
-    "Revenue growth of 15.90% recorded in FY 2082/83 indicates expanding market scale.",
-    "Substantial increase in other income (over 100% rise) during FY 2082/83.",
-    "Successful completion of IPO issuance with significant retail oversubscription (5.61 times)."
+    "2026-08-14 Palpa Cements Industries Limited has posted a net profit of Rs 39.99 million and published its 4th quarter company analysis of the fiscal year 2082/83. Palpa Cements Industries Limited has posted a net profit ",
+    "2026-05-13 Palpa Cements Industries Limited has posted a net profit of Rs 57.31 million and published its 3rd quarter company analysis of the fiscal year 2082/83. Palpa Cements Industries Limited has posted a net profit ",
+    "2026-02-13 Palpa Cements Industries Limited has posted a net profit of Rs 26.37 million and published its 2nd quarter company analysis of the fiscal year 2082/83."
   ],
   "riskFlags": [
-    "Significant decline in profitability and transition to net loss in early FY 2083/84.",
-    "Moderate risk of default indicated by ICRA Nepal [ICRANP-IR] BB rating.",
-    "Lock-in expiry for 2,81,250 mutual fund shares as of 28th Bhadra, 2083.",
-    "Frequent changes in key corporate personnel, including compliance officers and company secretary."
+    "2026-08-14 Palpa Cement’s Net Profit Plunges 59% to Rs. 4 Crore in Q4 FY 2082/83 Despite 15.90% Revenue Growth Palpa Cement Industries Limited has reported a 59% decline in net profit in the fourth quarter of fiscal year",
+    "2026-08-11 Lock-in Period of 2,81,250 Units of Palpa Cements Industries Limited Shares Held by Mutual Funds to Expire on 28th Bhadra Palpa Cements Industries Limited (PCIL) has informed that the lock-in period of 2,81,25",
+    "2026-06-02 From Offer Letter to Balance Sheet: How Nepal's IPO Companies Actually Performed? Among the 27 companies that issued IPO to the general public in this F.Y. 2082/83, Solu Hydropower Limited (SOHL) stands out as",
+    "2026-05-12 Palpa Cements Industries Calls 9th AGM With These Agendas? When's the Book Closure? Palpa Cements Industries Limited (PCIL) has called its 5th AGM on 19th Jestha, 2083. The meeting will be held in Hotel Mahama",
+    "2026-05-10 ICRA Nepal Downgrades Ratings of Shangrila Development Bank , Rates Palpa Cement Industries at BB ICRA Nepal has assigned an issuer rating of [ICRANP-IR] BB to Palpa Cement Industries Limited, indicating a mod",
+    "2026-03-13 Palpa Cements Industries Limited IPO Allotment Concludes: Lucky 4,50,000 Applicants Allotted 10 Units Each via Lottery System Palpa Cements Industries Limited's IPO allotment was concluded today at the premise"
   ],
   "upcomingCatalysts": [
-    "Ongoing operational adjustments following the transition to a newly elected Board of Directors.",
-    "Monitoring of recovery efforts following the Q1 FY 2083/84 net loss announcement."
+    "AGM Disclosure: 6th AGM on 2027-01-04 (Book Close 2026-12-18).",
+    "2026-06-02 From Offer Letter to Balance Sheet: How Nepal's IPO Companies Actually Performed? Among the 27 companies that issued IPO to the general public in this F.Y. 2082/83, Solu Hydropower Limited ",
+    "2026-05-12 Palpa Cements Industries Calls 9th AGM With These Agendas? When's the Book Closure? Palpa Cements Industries Limited (PCIL) has called its 5th AGM on 19th Jestha, 2083. The meeting will be ",
+    "2026-01-23 Palpa Cements Industries Limited's IPO; Deadline Extended for Project Affected Locals Till Magh 11",
+    "2026-12-08 6th Annual General Meeting of PCIL [PCIL] 6th Annual General Meeting of PCIL [PCIL] Annual General Meeting of PCIL Fiscal Year: 2082-2083 AGM Date: 1/4/2027 AGM No: 6 Book Close Date: 12/18",
+    "2026-06-16 Annual General Meeting Minute [PCIL] Annual General Meeting Minute [PCIL] https://www.nepalstock.com/api/nots/security/fetchFiles?fileLocation=Palpa_Cement_Industries_Limited/Company%20News"
   ],
   "regulatoryStanding": "Watch",
   "ratingMention": "[ICRANP-IR] BB",
-  "keyDisclosuresSummary": "PCIL has undergone significant corporate restructuring including a new board election, change of registered office, and appointment of independent directors. Regulatory filings emphasize the end of mutual fund lock-in periods and consistent reporting of declining profit margins.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs -13.76 Cr (+0% YoY), Revenue cumulative Rs 61.1 Cr (+0% YoY), EPS TTM Rs -14.68. 2026-08-14 Palpa Cements Industries Limited has posted a net profit of Rs 39.99 million and published its 4th quarter company analysis of the fiscal year 2082/83. Palpa Cements Industries Limited has posted a net profit  2026-08-14 Palpa Cement’s Net Profit Plunges 59% to Rs. 4 Crore in Q4 FY 2082/83 Despite 15.90% Revenue Growth Palpa Cement Industries Limited has reported a 59% decline in net profit in the fourth quarter of fiscal year",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/PCIL/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/pcil",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

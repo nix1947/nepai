@@ -1,46 +1,55 @@
 {
   "symbol": "CITY",
   "companyName": "City Hotel Limited",
-  "generatedAt": "2026-12-05T01:48:42.918Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "da876707b463598eaedf51978c5217ab2496a1b8e208acc122c1db73cc13dcb9",
-  "executiveDigest": "City Hotel Limited has transitioned through an 80% rights issue, increasing its paid-up capital to Rs. 3.01 Arba, although the company continues to face persistent net losses across recent quarters. Governance remains in flux following the resignation of a director in July 2026, while the market anticipates potential supply pressure following the expiration of the promoter and employee lock-in period on Jestha 05, 2083. Strategic focus remains on debt reduction to lower interest expenses, though bottom-line recovery has not yet materialized.",
+  "generatedAt": "2026-12-14T03:54:15.417Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "81b02bd1e0761b8b9d5018403c3df86c533f34fb132b139e86a9da5cad8d6afb",
+  "executiveDigest": "City Hotel Limited (CITY) [Hotel & Tourism]: EPS TTM Rs -5.23 (Reported Rs -5.31 FY-083-084/Q1), P/E -59.11x, P/B 3.26x, ROE 0%. Archived 30 ShareSansar news, 30 events, 30 announcements, 0 dividend records, 3 AGMs, and 5 NepseAlpha alerts. Holdings stand at 0% Promoter / 100% Public (Top brokers: B58 1.08M, B42 285K, B57 268K; MF: 202K).",
   "quarterlyTakeaways": [
-    "Posted a net loss of Rs. 40.03 million in Q1 of FY 2083/84.",
-    "Reported a net loss of Rs. 173.09 million for FY 2082/83 (4th Quarter).",
-    "Net loss in Q2 2082/83 was Rs. 100.93 million, a 3.84% decrease in loss compared to the previous year.",
-    "Revenue for Q2 2082/83 declined by 1.44% to Rs. 23.23 crore."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs -4 Cr (+0% YoY), Revenue cumulative Rs 10.26 Cr (-4.6% YoY), EPS TTM Rs -5.23.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 0% → 0%, Net Margin -38.57% → -31.43%, P/E -77x → -55.53x.",
+    "2026-11-13: City Hotel Limited has posted a net loss of Rs 40.03 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-08-14: City Hotel Limited has posted a net loss of Rs 173.09 million and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-05-13: City Hotel Limited has posted a net loss of Rs 138.74 million and published its 3rd quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM -59.11x vs 3-5Y avg -63.46x; P/B 3.26x vs 3-5Y avg 7.03x; ROE TTM 0%; Adj BVPS Rs 94.83.",
+    "Ownership & Liquidity Structure: 100% Public Free-Float (Lock-in completed 2026-05-19; 0% locked promoter shares); Top 1Y brokers B58 (1.08M), B42 (285K), B57 (268K); Mutual Fund 202K.",
+    "Corporate Registrar & Leadership: Management Head Ishwar Bandhu Regmi; Share Registrar Global IME Capital Limited (https://cityhotel.com.np/)."
+  ],
   "tailwinds": [
-    "Successful completion of 1:0.8 rights offering, strengthening capital base.",
-    "Implementation of debt repayment strategy aimed at reducing interest expenses by 30-35%.",
-    "Operational improvements noted in Q1 FY 2082/83 with an increase in per-share net worth to Rs. 84.93."
+    "2025-11-17 City Hotel Limited Sees Rise in Net Worth Following Rights Share Issue City Hotel Limited, the operator of Nepal’s first Hyatt Centric brand hotel, reported an increase in its per-share net worth in the first "
   ],
   "riskFlags": [
-    "Lock-in period for promoter and employee shares expires on 5th Jestha, 2083, creating potential supply-side pressure.",
-    "Consecutive quarterly net losses, indicating structural profitability challenges.",
-    "Governance uncertainty following the resignation of a Board Director on July 15, 2026.",
-    "Previous auction of unsold right shares required a cut-off price process, reflecting uneven investor demand."
+    "2026-04-16 City Hotel Limited Announces Conclusion of Lock-in Period for Promoters and Employee Shares on Jestha 05 City Hotel Limited (CITY) published a notice regarding the expiration of the lock-in period of its promo",
+    "2026-02-09 City Hotel's Net Profit Declined By 3.84% in Q2; Investments Reach Rs. 19.07 Crores City Hotel Limited (CITY) has posted a net loss of Rs. 10.09 crores in the second quarter of the fiscal year 2082/83, marking",
+    "2025-11-23 Bids Received in Auction of City Hotel Limited Ordinary, Promoter And Employees Shares Opened; What is the Cut-Off Rate? City Hotel Limited (CITY) opened the bids for its unsold promoters, employees, and ordin",
+    "2025-11-16 City Hotel Limited Closes Auction of 21.50 Lakh Unclaimed Right Shares Today City Hotel Limited (CITY) is closing the auction of 21,50,418 units of unsold promoters, employees, and ordinary lock-in shares from",
+    "2025-11-09 City Hotel Limited is Auctioning 21,50,418 Units Of Right Shares From Today City Hotel Limited (CITY) will set to auction 21,50,418 units of unsold promoters, employees, and ordinary lock-in shares from its pr",
+    "2025-11-02 City Hotel Limited is Auctioning 21,50,418 Units Of Right Shares From Kartik 23 City Hotel Limited (CITY) will set to auction 21,50,418 units of unsold promoters, employees, and ordinary lock-in shares from it"
   ],
   "upcomingCatalysts": [
-    "Market reaction to the expiry of the promoter and employee lock-in period on 5th Jestha, 2083.",
-    "Potential further management updates or board restructuring following the 2026 director resignation."
+    "AGM Disclosure: 10th AGM on 2026-01-12 (Book Close 2025-12-31).",
+    "2025-12-11 80% Right Shares of City Hotel Listed in NEPSE 1,33,92,000 unit right shares of City Hotel Limited (CITY) have been listed in NEPSE. The company issued 80% right shares i.e., 1,33,92,000 (1",
+    "2025-11-23 Bids Received in Auction of City Hotel Limited Ordinary, Promoter And Employees Shares Opened; What is the Cut-Off Rate? City Hotel Limited (CITY) opened the bids for its unsold promoters, ",
+    "2025-11-16 City Hotel Limited Closes Auction of 21.50 Lakh Unclaimed Right Shares Today City Hotel Limited (CITY) is closing the auction of 21,50,418 units of unsold promoters, employees, and ordinary",
+    "2025-11-09 City Hotel Limited is Auctioning 21,50,418 Units Of Right Shares From Today City Hotel Limited (CITY) will set to auction 21,50,418 units of unsold promoters, employees, and ordinary lock-i",
+    "2025-11-02 City Hotel Limited is Auctioning 21,50,418 Units Of Right Shares From Kartik 23 City Hotel Limited (CITY) will set to auction 21,50,418 units of unsold promoters, employees, and ordinary lo"
   ],
   "regulatoryStanding": "Watch",
   "ratingMention": null,
-  "keyDisclosuresSummary": "The company has disclosed multiple financial losses alongside the successful listing of 1.33 crore right shares and the management of unsold shares via auction. Recent disclosures also confirm the upcoming lock-in expiry and a change in board composition.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs -4 Cr (+0% YoY), Revenue cumulative Rs 10.26 Cr (-4.6% YoY), EPS TTM Rs -5.23. 2025-11-17 City Hotel Limited Sees Rise in Net Worth Following Rights Share Issue City Hotel Limited, the operator of Nepal’s first Hyatt Centric brand hotel, reported an increase in its per-share net worth in the first  2026-04-16 City Hotel Limited Announces Conclusion of Lock-in Period for Promoters and Employee Shares on Jestha 05 City Hotel Limited (CITY) published a notice regarding the expiration of the lock-in period of its promo",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/CITY/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/city",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

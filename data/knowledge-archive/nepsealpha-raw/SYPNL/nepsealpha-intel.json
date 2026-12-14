@@ -1,40 +1,260 @@
 {
   "symbol": "SYPNL",
-  "companyName": "SYPNL",
-  "searchUrl": "https://www.nepsealpha.com/search?q=SYPNL",
-  "infoUrl": "https://www.nepsealpha.com/stocks/SYPNL/info",
-  "fetchedAt": "2026-12-05T01:47:43.334Z",
-  "sourceMode": "cloudflare_blocked",
-  "sector": "Trading & Others",
-  "listedDate": null,
+  "companyName": "SY Panel Nepal Limited",
+  "searchUrl": "https://nepsealpha.com/search?q=SYPNL",
+  "infoUrl": "https://nepsealpha.com/stocks/SYPNL/info",
+  "fetchedAt": "2026-12-14T03:53:31.973Z",
+  "sourceMode": "jina_reader_html",
+  "sector": "Manufacturing And Processing",
+  "listedDate": "2025-12-09",
   "sentimentToday": null,
-  "ltp": null,
-  "changePct": null,
-  "volume": null,
-  "asOfDate": null,
-  "marketCapNpr": null,
-  "paidUpCapitalNpr": null,
-  "week52HighAdj": null,
-  "week52LowAdj": null,
-  "epsTtm": null,
-  "epsReported": null,
-  "epsReportedPeriod": null,
-  "peRatioTtm": null,
-  "peAvg3to5Yr": null,
-  "pbRatio": null,
-  "pbAvg3to5Yr": null,
-  "roeTtmPct": null,
-  "bookValueAdj": null,
-  "generalInfo": null,
-  "quarterlyPerformance": [],
+  "ltp": 1042.6,
+  "changePct": -1.46,
+  "volume": 9745,
+  "asOfDate": "2026-12-11",
+  "marketCapNpr": 13638637405,
+  "paidUpCapitalNpr": 1308137100,
+  "week52HighAdj": 2132,
+  "week52LowAdj": 386.8,
+  "epsTtm": 6.46,
+  "epsReported": 6.46,
+  "epsReportedPeriod": "FY-083-084/Q1",
+  "peRatioTtm": 161.49,
+  "peAvg3to5Yr": 665.33,
+  "pbRatio": 9.2,
+  "pbAvg3to5Yr": 13.15,
+  "roeTtmPct": 5.7,
+  "bookValueAdj": 113.28,
+  "generalInfo": {
+    "shareRegistrar": "Prabhu Capital Limited",
+    "website": "https://synepal.com/",
+    "email": "synepal34@gmail.com",
+    "contactNo": "01-4111704",
+    "headOffice": "Tinkune 32, Subidanagar",
+    "managementHead": null,
+    "promoterHoldingPct": 60,
+    "promoterShares": 7848823,
+    "publicHoldingPct": 36.86,
+    "publicShares": 4821793,
+    "lockedHoldingPct": 3.14,
+    "lockedShares": null,
+    "lockInEndDate": "2028-11-15",
+    "allSharesPublicUnlocked": false,
+    "topBrokers1Y": [
+      {
+        "brokerId": "B28",
+        "unitsLabel": "265K",
+        "estimatedUnits": 264855
+      },
+      {
+        "brokerId": "B99",
+        "unitsLabel": "101K",
+        "estimatedUnits": 100777
+      },
+      {
+        "brokerId": "B32",
+        "unitsLabel": "79K",
+        "estimatedUnits": 78735
+      }
+    ],
+    "mutualFundHoldingLabel": "52K",
+    "mutualFundUnits": 52342
+  },
+  "quarterlyPerformance": [
+    {
+      "period": "082-083/Q2",
+      "peRatio": null,
+      "pbRatio": null,
+      "psRatio": null,
+      "roeTtmPct": 1.1,
+      "roaTtmPct": 0.92,
+      "netMarginTtmPct": 2.52,
+      "assetTurnoverTtmPct": 36.43,
+      "epsTtm": 1.2,
+      "epsTtmYoyPct": 0,
+      "bvps": 109.64,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": 0.79,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 31.18,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": 1.57,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 62.36,
+      "revenueTtmYoyPct": 0
+    },
+    {
+      "period": "082-083/Q3",
+      "peRatio": 1295.38,
+      "pbRatio": 14.22,
+      "psRatio": 31.26,
+      "roeTtmPct": 2.83,
+      "roaTtmPct": 2.35,
+      "netMarginTtmPct": 5.69,
+      "assetTurnoverTtmPct": 41.21,
+      "epsTtm": 3.08,
+      "epsTtmYoyPct": 0,
+      "bvps": 108.94,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": 3.02,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 53.08,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": 4.03,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 70.76,
+      "revenueTtmYoyPct": 0
+    },
+    {
+      "period": "082-083/Q4",
+      "peRatio": 419.89,
+      "pbRatio": 11.87,
+      "psRatio": 24.03,
+      "roeTtmPct": 4.62,
+      "roaTtmPct": 3.89,
+      "netMarginTtmPct": 8.31,
+      "assetTurnoverTtmPct": 46.86,
+      "epsTtm": 5.16,
+      "epsTtmYoyPct": 0,
+      "bvps": 111.78,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": 6.75,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 81.28,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": 6.75,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 81.28,
+      "revenueTtmYoyPct": 0
+    },
+    {
+      "period": "083-084/Q1",
+      "peRatio": 244.13,
+      "pbRatio": 11.27,
+      "psRatio": 20.52,
+      "roeTtmPct": 5.7,
+      "roaTtmPct": 4.86,
+      "netMarginTtmPct": 12.15,
+      "assetTurnoverTtmPct": 40.04,
+      "epsTtm": 6.46,
+      "epsTtmYoyPct": 0,
+      "bvps": 113.28,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": 2.11,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 19.41,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": 8.45,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 69.51,
+      "revenueTtmYoyPct": 0
+    }
+  ],
   "recentPriceHistory": [],
-  "announcements": [],
-  "summary": null,
-  "quarterlySignals": [],
-  "valuationAndTechnicalNotes": [],
-  "dividendAndCorporateNotes": [],
-  "extractedMetrics": null,
-  "rawTextExcerpt": null,
-  "citations": [],
-  "warning": "Skipped during ShareSansar-only harvest."
+  "announcements": [
+    {
+      "title": "Share Capital Investment",
+      "url": "https://nepsealpha.com/announcement/share-capital-investment-np-news-alert-sypnl2026-04-20",
+      "publishedDate": "2026-04-20",
+      "bodyText": null
+    },
+    {
+      "title": "selection of Chairman",
+      "url": "https://nepsealpha.com/announcement/selection-of-chairman-np-news-alert-sypnl2026-01-18",
+      "publishedDate": "2026-01-18",
+      "bodyText": null
+    },
+    {
+      "title": "MD change",
+      "url": "https://nepsealpha.com/announcement/md-change-np-news-alert-sypnl2026-03-13",
+      "publishedDate": "2026-03-13",
+      "bodyText": null
+    },
+    {
+      "title": "Listing IPO Share",
+      "url": "https://nepsealpha.com/announcement/listing-ipo-share-np-news-alert-sypnl2025-12-11",
+      "publishedDate": "2025-12-11",
+      "bodyText": null
+    },
+    {
+      "title": "End of Mutual Fund Lock in period",
+      "url": "https://nepsealpha.com/announcement/end-of-mutual-fund-lock-in-period-np-news-alert-sypnl2026-04-10",
+      "publishedDate": "2026-04-10",
+      "bodyText": null
+    }
+  ],
+  "summary": "SY Panel Nepal Limited (SYPNL) · Manufacturing And Processing · LTP Rs 1042.6 (-1.46%) · EPS TTM Rs 6.46 / Reported Rs 6.46 (FY-083-084/Q1) · P/E TTM 161.49x vs 3-5Y Avg 665.33x · P/B 9.2x vs 3-5Y Avg 13.15x · Promoter/Public 60%/36.86%",
+  "quarterlySignals": [
+    "NepseAlpha 083-084/Q1: EPS TTM Rs 6.46 (+0% YoY), BVPS Rs 113.28.",
+    "083-084/Q1 Cumulative: Net Profit Rs 2.11 Cr (+0% YoY), Revenue Rs 19.41 Cr (+0% YoY).",
+    "TTM Profitability (083-084/Q1): ROE 5.7%, ROA 4.86%, Net Margin 12.15%."
+  ],
+  "valuationAndTechnicalNotes": [
+    "Quant Signals: Graham Number Rs 128.28 · MFI(14) 22.92 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 161.49x (3-5Y Avg 665.33x), P/B 9.2x (3-5Y Avg 13.15x).",
+    "52-Week Book-Close Adj Range: Rs 386.8 – Rs 2132."
+  ],
+  "dividendAndCorporateNotes": [
+    "Shareholding Structure: Promoter 60% / Public Tradable 36.86% / Locked 3.14%.",
+    "Top 3 1Y Net Holding Brokers: B28 (265K), B99 (101K), B32 (79K).",
+    "Mutual Fund Holding: 52K.",
+    "Governance: Management Head — · Registrar Prabhu Capital Limited.",
+    "NepseAlpha Announcement (2026-04-20): Share Capital Investment",
+    "NepseAlpha Announcement (2026-01-18): selection of Chairman",
+    "NepseAlpha Announcement (2026-03-13): MD change"
+  ],
+  "extractedMetrics": {
+    "ltp": 1042.6,
+    "changePct": -1.46,
+    "marketCapNpr": 13638637405,
+    "paidUpCapitalNpr": 1308137100,
+    "epsTtm": 6.46,
+    "epsReported": 6.46,
+    "peRatioTtm": 161.49,
+    "peAvg3to5Yr": 665.33,
+    "pbRatio": 9.2,
+    "pbAvg3to5Yr": 13.15,
+    "roeTtmPct": 5.7,
+    "bookValueAdj": 113.28,
+    "week52HighAdj": 2132,
+    "week52LowAdj": 386.8,
+    "promoterPct": 60,
+    "publicPct": 36.86,
+    "lockedPct": 3.14,
+    "mutualFundUnits": 52342,
+    "managementHead": null,
+    "shareRegistrar": "Prabhu Capital Limited",
+    "grahamNumber": 128.28,
+    "mfi14": 22.92,
+    "dividendYieldPct": 0,
+    "roaTtmPct": 4.86
+  },
+  "rawTextExcerpt": "SY Panel Nepal Ltd., a leading panel manufacturing company in Nepal and a subsidiary of SY CO. LTD. based in South Korea specializes in producing high-quality EPS and PUF sandwich panels, offering intelligent and innovative building solutions. The Company’s panels are not only cost-effective but also robust and efficient, featuring exceptional insulation properties suitable for extremely hot or cold climates.The core strengths of the Company lies in providing comprehensive solutions for earthquake-resistant structures, guiding from the initial design phase to the final construction, ensuring safety and reliability.In addition to the exceptional sandwich panels, SY Panel Nepal offers a diverse range of supplementary materials essential for panel constructions in Nepal, including Korean Sandwich panels, UPVC Windows, Steel doors, and more.",
+  "citations": [
+    {
+      "title": "NepseAlpha SYPNL",
+      "uri": "https://nepsealpha.com/stocks/SYPNL/info"
+    },
+    {
+      "title": "Share Capital Investment",
+      "uri": "https://nepsealpha.com/announcement/share-capital-investment-np-news-alert-sypnl2026-04-20"
+    },
+    {
+      "title": "selection of Chairman",
+      "uri": "https://nepsealpha.com/announcement/selection-of-chairman-np-news-alert-sypnl2026-01-18"
+    },
+    {
+      "title": "MD change",
+      "uri": "https://nepsealpha.com/announcement/md-change-np-news-alert-sypnl2026-03-13"
+    },
+    {
+      "title": "Listing IPO Share",
+      "uri": "https://nepsealpha.com/announcement/listing-ipo-share-np-news-alert-sypnl2025-12-11"
+    },
+    {
+      "title": "End of Mutual Fund Lock in period",
+      "uri": "https://nepsealpha.com/announcement/end-of-mutual-fund-lock-in-period-np-news-alert-sypnl2026-04-10"
+    }
+  ],
+  "warning": null
 }

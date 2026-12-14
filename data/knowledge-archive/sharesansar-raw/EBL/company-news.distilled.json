@@ -1,48 +1,60 @@
 {
   "symbol": "EBL",
   "companyName": "Everest Bank Limited",
-  "generatedAt": "2026-12-05T02:02:39.733Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "6676ea15cb9fee238a6a6ff2480579c5fb6a75e6daacf0bb0e2e6a4319d6177c",
-  "executiveDigest": "Everest Bank Limited (EBL) maintains a stable operational profile with a consistent dividend payout, having recently approved a 15% total dividend (5% bonus, 10% cash) for FY 2082/83. The bank reported a Q1 FY 2083/84 net profit of Rs 1.25 billion, following a robust FY 2082/83 annual net profit of Rs 5.06 billion. Governance remains focused on expansion, evidenced by the opening of its 134th branch and strategic healthcare partnerships to enhance customer value. The bank is currently navigating a sector-wide trend of declining average interest rates in the Nepalese banking industry.",
+  "generatedAt": "2026-12-14T03:54:33.803Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "f1685d8a9f66cf2e79a630414be489de3d2d0d92196220f96408734da203a323",
+  "executiveDigest": "Everest Bank Limited (EBL) [Commercial Bank]: EPS TTM Rs 35.7 (Reported Rs 34.78 FY-083-084/Q1), P/E 20.08x, P/B 2.95x, ROE 15.21%. Archived 30 ShareSansar news, 30 events, 30 announcements, 16 dividend records, 17 AGMs, and 1 NepseAlpha alerts. Holdings stand at 59.23% Promoter / 40.77% Public (Top brokers: B75 455K, B92 333K, B4 286K; MF: 3.21M).",
   "quarterlyTakeaways": [
-    "Q1 FY 2083/84 net profit reached Rs 1.25 billion.",
-    "FY 2082/83 annual net profit was reported at Rs 5.06 billion.",
-    "Bank maintains a widespread network with 134 branches as of Ashoj 2083.",
-    "Dividend payout for FY 2082/83 approved at 15% (5% bonus share, 10% cash dividend)."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 125.27 Cr (+6.23% YoY), Revenue cumulative Rs 495.66 Cr (-6.64% YoY), EPS TTM Rs 35.7.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 14.73% → 15.21%, Net Margin 19.1% → 26.04%, P/E 18.96x → 20.13x.",
+    "2026-10-31: Everest Bank Limited has posted a net profit of Rs 1.25 billion and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-09-06: Everest Bank Limited has announced its 32nd AGM going to be held on 14th Ashoj, 2083 and has published its financial highlights of fiscal year 2082/83.",
+    "2026-08-05: Everest Bank Limited has posted a net profit of Rs 5.06 billion and published its 4th quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM 20.08x vs 3-5Y avg 19.72x; P/B 2.95x vs 3-5Y avg 2.54x; ROE TTM 15.21%; Adj BVPS Rs 243.01.",
+    "Ownership & Liquidity Structure: Promoter 59.23%, Public Tradable 40.77%, Locked 0%; Top 1Y brokers B75 (455K), B92 (333K), B4 (286K); Mutual Fund 3.21M.",
+    "Corporate Registrar & Leadership: Management Head Mr. Suresh Khaling Rai; Share Registrar Everest Bank Limited (https://everestbankltd.com/)."
+  ],
   "tailwinds": [
-    "Stable profitability with annual net profit exceeding Rs 5 billion in the previous fiscal year.",
-    "Strategic expansion of physical footprint with the inauguration of the 134th branch in Dhangadhi.",
-    "Customer-centric value additions including healthcare discount partnerships with Medanta Hospitals.",
-    "Consistent track record of shareholder returns through annual bonus and cash dividends."
+    "Dividend track record: FY Latest declared 15% total (5% bonus, 10% cash) · Book Close 2026-09-17.",
+    "2026-11-27 12 Commercial Banks Announce Dividend for FY 2082/83; SBL Offers Highest, 7 Banks Yet to Announce A total of 12 out of the 19 commercial banks listed on the Nepal Stock Exchange (NEPSE) have proposed dividends",
+    "2026-09-16 Reminder! Last Trading Day to Secure Dividend of Everest Bank Limited And Sanima Bank Limited Today is the last day to grab the dividend proposed by Everest Bank Limited (EBL). The company has called its 32nd ",
+    "2026-06-12 Everest Bank Limited Launches Real-Time Nepal–India Cross-Border Digital Remittance Service",
+    "2026-04-08 NRB Unveils Net Profit Data of Commercial and Development Banks up to Falgun; How Much Banks Earned up to Falgun?",
+    "2026-10-31 Everest Bank Limited has posted a net profit of Rs 1.25 billion and published its 1st quarter company analysis of the fiscal year 2083/84. Everest Bank Limited has posted a net profit of Rs 1.25 billion and pu"
   ],
   "riskFlags": [
-    "Exposure to sector-wide contraction in credit demand and declining interest rate margins.",
-    "Paid-up capital dilution resulting from ongoing bonus share issuances approved during AGMs.",
-    "Unclaimed cash dividends spanning over five years indicate historical shareholder management challenges.",
-    "Macro-economic sensitivity inherent to the banking sector in Nepal regarding asset quality and NPL levels."
+    "2026-11-27 12 Commercial Banks Announce Dividend for FY 2082/83; SBL Offers Highest, 7 Banks Yet to Announce A total of 12 out of the 19 commercial banks listed on the Nepal Stock Exchange (NEPSE) have proposed dividends",
+    "2026-11-16 Sanima Bank Leads Deposit Rates as Average Bank Interest Rates Decline in Mangsir Nepal’s 20 commercial banks have published their new interest rates for the month of Mangsir 2083, with average deposit rates d",
+    "2026-11-03 Unveiling Q1 2083/84: A Comprehensive Analysis of Leading Commercial Banks and Key Financial Insights All 20 commercial banks have unveiled their financial reports for the first quarter of FY 2083/84, providin",
+    "2026-11-02 Decoding Commercial Bank Q1 Report: Industry Profit Crosses 19 Arba Currently, there are 20 operating Class 'A' commercial banks in Nepal, out of which 19 are listed on the Nepal Stock Exchange (NEPSE) with st",
+    "2026-09-16 Prabhu Leads Deposit Rates as Average Bank Interest Rates Decline in Ashwin",
+    "2026-09-06 Everest Bank Unveils Book Closure Date for its 15% Dividend; Calls AGM on Ashwin 14 Everest Bank Limited (EBL) has called its 32nd AGM on 14th Ashwin, 2083. The meeting will be held at Amrapali Banquet, Bhatbh"
   ],
   "upcomingCatalysts": [
-    "Potential impact of capital structure changes following the approval of 5% bonus shares at the 32nd AGM.",
-    "Monitoring of Q2 financial performance to assess the bank's trajectory amidst declining deposit interest rates.",
-    "Continued integration of new provincial office operations in Sudurpaschim province."
+    "AGM Disclosure: 32nd AGM on 2026-09-30 (Book Close 2026-09-17).",
+    "2026-11-27 12 Commercial Banks Announce Dividend for FY 2082/83; SBL Offers Highest, 7 Banks Yet to Announce A total of 12 out of the 19 commercial banks listed on the Nepal Stock Exchange (NEPSE) hav",
+    "2026-10-01 Everest Bank Approves 15% Dividend At it's 32nd AGM Everest Bank Limited has approved a 5% bonus share and 10% cash dividend, including tax applicable on the bonus shares, for its sharehold",
+    "2026-09-16 Reminder! Last Trading Day to Secure Dividend of Everest Bank Limited And Sanima Bank Limited Today is the last day to grab the dividend proposed by Everest Bank Limited (EBL). The company ",
+    "2026-09-06 Everest Bank Unveils Book Closure Date for its 15% Dividend; Calls AGM on Ashwin 14 Everest Bank Limited (EBL) has called its 32nd AGM on 14th Ashwin, 2083. The meeting will be held at Amra",
+    "2026-08-27 Everest Bank Limited Proposes 15% Dividend for FY 2082/83; How much in Bonus shares and Cash? Everest Bank Limited (EBL) has proposed a 15% dividend for the fiscal year 2082/83. The 402nd m"
   ],
-  "regulatoryStanding": "Positive",
+  "regulatoryStanding": "Watch",
   "ratingMention": null,
-  "keyDisclosuresSummary": "EBL recently concluded its 32nd AGM where it endorsed financial statements for FY 2082/83 and approved a 15% total dividend. The bank continues to disclose periodic interest rate adjustments for deposit and loan products in compliance with regulatory reporting requirements.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 125.27 Cr (+6.23% YoY), Revenue cumulative Rs 495.66 Cr (-6.64% YoY), EPS TTM Rs 35.7. Dividend track record: FY Latest declared 15% total (5% bonus, 10% cash) · Book Close 2026-09-17. 2026-11-27 12 Commercial Banks Announce Dividend for FY 2082/83; SBL Offers Highest, 7 Banks Yet to Announce A total of 12 out of the 19 commercial banks listed on the Nepal Stock Exchange (NEPSE) have proposed dividends",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/EBL/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/ebl",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

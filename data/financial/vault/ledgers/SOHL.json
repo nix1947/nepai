@@ -3,7 +3,7 @@
   "companyName": "Solu Hydropower Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-12T06:00:16.061Z",
+  "updatedAt": "2026-12-14T10:30:13.107Z",
   "records": [
     {
       "id": "SOHL:2083/84:Q1",
@@ -16,17 +16,14 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-12T06:00:16.060Z",
+      "collectionDate": "2026-12-14T10:30:13.100Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/sohl",
-      "validationStatus": "Discrepancy",
+      "validationStatus": "Verified",
       "validationNotes": [
-        "Balance sheet check mismatch: Assets (2550.79 Cr) vs Liabilities + Equity (2632.10 Cr).",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "inconsistent"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
           "value": 29.69,
@@ -55,11 +52,9 @@
           "provenance": "Unavailable"
         },
         "ebit": {
-          "value": 764927080,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Profit + Interest Expense (EBIT proxy)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
           "value": 66.1,
@@ -83,11 +78,9 @@
           "source": "ShareSansar"
         },
         "roicPct": {
-          "value": 9,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "bvps": {
           "value": 145.47,
@@ -111,11 +104,9 @@
           "source": "ShareSansar"
         },
         "totalLiabilities": {
-          "value": 11774410630,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Long-Term Debt + Current Liabilities",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "reserves": {
           "value": 4546550600,
@@ -525,7 +516,7 @@
   ],
   "officialSources": [
     {
-      "title": "SOHL Financial Reports — ShareSansar",
+      "title": "SOHL Financial Reports",
       "uri": "https://www.sharesansar.com/company/sohl",
       "category": "NEPSE Portal"
     }

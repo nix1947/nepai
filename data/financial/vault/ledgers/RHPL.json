@@ -3,7 +3,7 @@
   "companyName": "Rasuwagadhi Hydropower Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-11-27T08:56:37.874Z",
+  "updatedAt": "2026-12-14T10:31:58.687Z",
   "records": [
     {
       "id": "RHPL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:05.896Z",
+      "collectionDate": "2026-12-14T10:31:58.668Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/rhpl",
       "validationStatus": "Verified",
@@ -40,9 +40,11 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 309789000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
           "value": null,
@@ -55,9 +57,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": -134.18,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 0,
@@ -79,19 +83,25 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": null,
+          "value": 57.99,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
-          "value": null,
+          "value": 3967763000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Paid-up Capital + Reserves + Retained Earnings",
+          "period": "Q1 FY 2083/84"
         },
         "totalAssets": {
-          "value": null,
+          "value": 17807518000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "totalLiabilities": {
           "value": null,
@@ -99,9 +109,11 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": null,
+          "value": -2874337000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "retainedEarnings": {
           "value": null,
@@ -123,9 +135,11 @@
           "period": "Q1 FY 2083/84"
         },
         "totalDebt": {
-          "value": null,
+          "value": 13840055000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -147,9 +161,11 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": null,
+          "value": 3.49,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Total Debt / Net Worth",
+          "period": "Q1 FY 2083/84"
         },
         "operatingCashFlow": {
           "value": null,
@@ -181,14 +197,18 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": null,
+          "value": 367260000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPe": {
-          "value": null,
+          "value": 0,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 2.87,
@@ -496,7 +516,7 @@
   ],
   "officialSources": [
     {
-      "title": "RHPL Financial Reports — ShareSansar",
+      "title": "RHPL Financial Reports",
       "uri": "https://www.sharesansar.com/company/rhpl",
       "category": "NEPSE Portal"
     }

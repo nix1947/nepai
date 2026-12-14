@@ -3,7 +3,7 @@
   "companyName": "Modi Energy Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-12T05:59:15.842Z",
+  "updatedAt": "2026-12-14T10:33:12.417Z",
   "records": [
     {
       "id": "MEL:2083/84:Q1",
@@ -16,17 +16,14 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:16.847Z",
+      "collectionDate": "2026-12-14T10:33:12.374Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/mel",
-      "validationStatus": "Discrepancy",
+      "validationStatus": "Verified",
       "validationNotes": [
-        "Balance sheet check mismatch: Assets (471.71 Cr) vs Liabilities + Equity (523.99 Cr).",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "inconsistent"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
           "value": 2.18,
@@ -55,11 +52,9 @@
           "provenance": "Unavailable"
         },
         "ebit": {
-          "value": 64278000,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Profit + Interest Expense (EBIT proxy)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
           "value": 10.54,
@@ -83,11 +78,9 @@
           "source": "ShareSansar"
         },
         "roicPct": {
-          "value": 4.09,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "bvps": {
           "value": 58.73,
@@ -111,11 +104,9 @@
           "source": "ShareSansar"
         },
         "totalLiabilities": {
-          "value": 3536633000,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Long-Term Debt + Current Liabilities",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "reserves": {
           "value": -1196771000,
@@ -525,7 +516,7 @@
   ],
   "officialSources": [
     {
-      "title": "MEL Financial Reports — ShareSansar",
+      "title": "MEL Financial Reports",
       "uri": "https://www.sharesansar.com/company/mel",
       "category": "NEPSE Portal"
     }

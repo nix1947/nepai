@@ -3,7 +3,7 @@
   "companyName": "Mount Everest Power Development Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-12T05:59:15.843Z",
+  "updatedAt": "2026-12-14T10:31:55.220Z",
   "records": [
     {
       "id": "MEPDL:2083/84:Q1",
@@ -16,12 +16,11 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:08.337Z",
+      "collectionDate": "2026-12-14T10:31:55.183Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/mepdl",
       "validationStatus": "Verified",
       "validationNotes": [
-        "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
       "dataQualityFlags": [],
@@ -53,11 +52,9 @@
           "provenance": "Unavailable"
         },
         "ebit": {
-          "value": 86836090,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Profit + Interest Expense (EBIT proxy)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
           "value": 58.57,
@@ -81,11 +78,9 @@
           "source": "ShareSansar"
         },
         "roicPct": {
-          "value": 11.27,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "bvps": {
           "value": 120.94,
@@ -109,11 +104,9 @@
           "source": "ShareSansar"
         },
         "totalLiabilities": {
-          "value": 1291112580,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Long-Term Debt + Current Liabilities",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "reserves": {
           "value": 180045710,
@@ -523,7 +516,7 @@
   ],
   "officialSources": [
     {
-      "title": "MEPDL Financial Reports — ShareSansar",
+      "title": "MEPDL Financial Reports",
       "uri": "https://www.sharesansar.com/company/mepdl",
       "category": "NEPSE Portal"
     }

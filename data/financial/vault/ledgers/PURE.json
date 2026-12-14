@@ -3,7 +3,7 @@
   "companyName": "Pure Energy Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-11-27T08:56:37.865Z",
+  "updatedAt": "2026-12-14T10:32:28.647Z",
   "records": [
     {
       "id": "PURE:2083/84:Q1",
@@ -16,22 +16,21 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:27.196Z",
+      "collectionDate": "2026-12-14T10:32:28.613Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/pure",
-      "validationStatus": "Incomplete",
+      "validationStatus": "Verified",
       "validationNotes": [
-        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "incomplete"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": null,
+          "value": 3.66,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netProfit": {
           "value": null,
@@ -39,7 +38,7 @@
           "provenance": "Unavailable"
         },
         "revenue": {
-          "value": 60891680,
+          "value": 60891.68,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -84,9 +83,11 @@
           "period": "Q1 FY 2083/84"
         },
         "bvps": {
-          "value": null,
+          "value": 104.55,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 836438270,
@@ -461,7 +462,7 @@
           "section": "General",
           "particulars": "Revenue from Operations",
           "rawValue": "60,891.68",
-          "numericValue": 60891680
+          "numericValue": 60891.68
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",
@@ -510,7 +511,7 @@
           "section": "General",
           "particulars": "Administration Expenses",
           "rawValue": "2,507.42",
-          "numericValue": 2507420
+          "numericValue": 2507.42
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",
@@ -664,7 +665,7 @@
   ],
   "officialSources": [
     {
-      "title": "PURE Financial Reports — ShareSansar",
+      "title": "PURE Financial Reports",
       "uri": "https://www.sharesansar.com/company/pure",
       "category": "NEPSE Portal"
     }

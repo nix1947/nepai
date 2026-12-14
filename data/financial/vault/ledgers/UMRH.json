@@ -3,7 +3,7 @@
   "companyName": "United Idi-Mardi and R.B. Hydropower Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-11-27T08:56:37.917Z",
+  "updatedAt": "2026-12-14T10:32:42.515Z",
   "records": [
     {
       "id": "UMRH:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:25.986Z",
+      "collectionDate": "2026-12-14T10:32:42.476Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/umrh",
       "validationStatus": "Verified",
@@ -40,9 +40,11 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 56362460,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
           "value": null,
@@ -55,9 +57,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 55.68,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 21.88,
@@ -79,19 +83,25 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": null,
+          "value": 118.57,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
-          "value": null,
+          "value": 573724600,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Paid-up Capital + Reserves + Retained Earnings",
+          "period": "Q1 FY 2083/84"
         },
         "totalAssets": {
-          "value": null,
+          "value": 1301806000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "totalLiabilities": {
           "value": null,
@@ -99,9 +109,11 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": null,
+          "value": 89859400,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "retainedEarnings": {
           "value": null,
@@ -123,9 +135,11 @@
           "period": "Q1 FY 2083/84"
         },
         "totalDebt": {
-          "value": null,
+          "value": 728081400,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -147,9 +161,11 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": null,
+          "value": 1.27,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Total Debt / Net Worth",
+          "period": "Q1 FY 2083/84"
         },
         "operatingCashFlow": {
           "value": null,
@@ -181,14 +197,18 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": null,
+          "value": 9532930,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPe": {
-          "value": null,
+          "value": 19.74,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 4.32,
@@ -496,7 +516,7 @@
   ],
   "officialSources": [
     {
-      "title": "UMRH Financial Reports — ShareSansar",
+      "title": "UMRH Financial Reports",
       "uri": "https://www.sharesansar.com/company/umrh",
       "category": "NEPSE Portal"
     }

@@ -3,7 +3,7 @@
   "companyName": "Nepal Hydro Developer Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-11-27T08:56:37.840Z",
+  "updatedAt": "2026-12-14T10:33:24.905Z",
   "records": [
     {
       "id": "NHDL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:34.915Z",
+      "collectionDate": "2026-12-14T10:33:24.864Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/nhdl",
       "validationStatus": "Verified",
@@ -40,9 +40,11 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 36802000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
           "value": null,
@@ -55,9 +57,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 61.71,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 16.4,
@@ -79,19 +83,25 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": null,
+          "value": 130.91,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
-          "value": null,
+          "value": 553923000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Paid-up Capital + Reserves + Retained Earnings",
+          "period": "Q1 FY 2083/84"
         },
         "totalAssets": {
-          "value": null,
+          "value": 566423000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "totalLiabilities": {
           "value": null,
@@ -99,9 +109,11 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": null,
+          "value": 130789000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "retainedEarnings": {
           "value": null,
@@ -123,9 +135,11 @@
           "period": "Q1 FY 2083/84"
         },
         "totalDebt": {
-          "value": null,
+          "value": 12500000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -147,9 +161,11 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": null,
+          "value": 0.02,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Total Debt / Net Worth",
+          "period": "Q1 FY 2083/84"
         },
         "operatingCashFlow": {
           "value": null,
@@ -181,14 +197,18 @@
           "source": "ShareSansar"
         },
         "interestExpense": {
-          "value": null,
+          "value": 997000,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPe": {
-          "value": null,
+          "value": 29.82,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 4.89,
@@ -496,7 +516,7 @@
   ],
   "officialSources": [
     {
-      "title": "NHDL Financial Reports — ShareSansar",
+      "title": "NHDL Financial Reports",
       "uri": "https://www.sharesansar.com/company/nhdl",
       "category": "NEPSE Portal"
     }

@@ -3,7 +3,7 @@
   "companyName": "Mountain Hydro Nepal Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-12T05:59:15.846Z",
+  "updatedAt": "2026-12-14T10:31:39.100Z",
   "records": [
     {
       "id": "MHNL:2083/84:Q1",
@@ -16,17 +16,14 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:00.308Z",
+      "collectionDate": "2026-12-14T10:31:39.084Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/mhnl",
-      "validationStatus": "Discrepancy",
+      "validationStatus": "Verified",
       "validationNotes": [
-        "Balance sheet check mismatch: Assets (339.08 Cr) vs Liabilities + Equity (391.61 Cr).",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "inconsistent"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
           "value": 8.93,
@@ -55,11 +52,9 @@
           "provenance": "Unavailable"
         },
         "ebit": {
-          "value": 196600540,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Profit + Interest Expense (EBIT proxy)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
           "value": 44.47,
@@ -83,11 +78,9 @@
           "source": "ShareSansar"
         },
         "roicPct": {
-          "value": 17.39,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "bvps": {
           "value": 79.04,
@@ -111,11 +104,9 @@
           "source": "ShareSansar"
         },
         "totalLiabilities": {
-          "value": 2928051360,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Long-Term Debt + Current Liabilities",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "reserves": {
           "value": -261959210,
@@ -525,7 +516,7 @@
   ],
   "officialSources": [
     {
-      "title": "MHNL Financial Reports — ShareSansar",
+      "title": "MHNL Financial Reports",
       "uri": "https://www.sharesansar.com/company/mhnl",
       "category": "NEPSE Portal"
     }

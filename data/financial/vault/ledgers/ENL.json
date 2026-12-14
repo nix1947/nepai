@@ -3,7 +3,7 @@
   "companyName": "Emerging Nepal Limited",
   "sector": "Investment",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-12T05:59:15.801Z",
+  "updatedAt": "2026-12-14T10:30:36.833Z",
   "records": [
     {
       "id": "ENL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:30:53.646Z",
+      "collectionDate": "2026-12-14T10:30:36.798Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/enl",
       "validationStatus": "Verified",
@@ -57,11 +57,9 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": 89.9,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 7.78,
@@ -569,7 +567,7 @@
   ],
   "officialSources": [
     {
-      "title": "ENL Financial Reports — ShareSansar",
+      "title": "ENL Financial Reports",
       "uri": "https://www.sharesansar.com/company/enl",
       "category": "NEPSE Portal"
     }

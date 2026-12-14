@@ -3,7 +3,7 @@
   "companyName": "Reliance Spinning Mills Limited",
   "sector": "Manufacturing & Processing",
   "sectorGroup": "Manufacturing",
-  "updatedAt": "2026-12-12T05:59:15.864Z",
+  "updatedAt": "2026-12-14T10:30:05.230Z",
   "records": [
     {
       "id": "RSML:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-02T09:19:21.472Z",
+      "collectionDate": "2026-12-14T10:30:05.186Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/rsml",
       "validationStatus": "Verified",
@@ -62,11 +62,9 @@
           "source": "ShareSansar"
         },
         "netProfitMarginPct": {
-          "value": 9.52,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 13.11,
@@ -732,7 +730,7 @@
   ],
   "officialSources": [
     {
-      "title": "RSML Financial Reports — ShareSansar",
+      "title": "RSML Financial Reports",
       "uri": "https://www.sharesansar.com/company/rsml",
       "category": "NEPSE Portal"
     }

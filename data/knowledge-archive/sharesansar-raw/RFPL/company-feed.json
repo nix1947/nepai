@@ -4,7 +4,7 @@
   "companyName": "River Falls Power Limited",
   "sector": "Hydropower",
   "sourceUrl": "https://www.sharesansar.com/company/rfpl",
-  "lastScrapedAt": "2026-12-03T15:11:39.771Z",
+  "lastScrapedAt": "2026-12-14T09:15:27.438Z",
   "counts": {
     "news": 30,
     "events": 28,
@@ -908,6 +908,7 @@
   "dividends": [],
   "agms": [
     {
+      "agm": "9th & 10th AGM",
       "agmLabel": "9th & 10th AGM",
       "venueTime": "Lisara Reception, Naxal, Kathmandu (11:00 AM)",
       "bookCloseDate": "2026-05-21",
@@ -915,6 +916,7 @@
       "agenda": "Financial Highlights of 2080/81 & 2081/82, Appointment of Auditor, Election of Director"
     },
     {
+      "agm": "7th & 8th AGM",
       "agmLabel": "7th & 8th AGM",
       "venueTime": "Lisara Reception, Naxal, Kathmandu (11:00 AM)",
       "bookCloseDate": "2024-04-22",
@@ -922,6 +924,7 @@
       "agenda": "Financial Highlights of 2078/79 and 2079/80, Appointment of Auditor, Election of Director, Issuance of 1:1 Ratio Right Share, Increment on company's authorized and issued Capital, Amendment on Memorandum and Articles of association"
     },
     {
+      "agm": "3rd, 4th & 5th AGM",
       "agmLabel": "3rd, 4th & 5th AGM",
       "venueTime": "Mike Breakfast, Lazimpat, Kathmandu",
       "bookCloseDate": null,
@@ -932,27 +935,94 @@
   "rightShares": [
     {
       "ratio": "1:1",
+      "ratioValue": "1:1",
+      "ratioPct": 100,
       "totalUnits": 7000000,
       "issuePrice": 100,
       "openingDate": "2025-09-08",
       "closingDate": "2025-10-12",
       "finalDate": "2025-08-11",
-      "listingDate": "2025-12-17"
+      "bookCloseDate": "2025-08-11",
+      "listingDate": "2025-12-17",
+      "issueManager": "Prabhu Capital Limited",
+      "announcementUrl": null
     }
   ],
   "auctions": [
     {
       "shareType": null,
       "totalAuction": 1038924,
+      "totalAuctionUnits": 1038924,
       "totalAllotted": 1038924,
       "openingDate": "2025-11-12",
       "closingDate": "2025-11-19",
       "bidOpeningDate": "2025-11-24",
       "cutOffPrice": "318.10",
-      "issueManager": "Prabhu Capital Limited (Growmore)"
+      "issueManager": "Prabhu Capital Limited (Growmore)",
+      "announcementUrl": null
     }
   ],
   "recentPriceHistory": [
+    {
+      "date": "2026-12-11",
+      "open": 389,
+      "high": 390,
+      "low": 382,
+      "close": 386,
+      "changePct": -0.49,
+      "volume": 147875,
+      "turnover": 57089677.9
+    },
+    {
+      "date": "2026-12-10",
+      "open": 378.5,
+      "high": 391,
+      "low": 378.5,
+      "close": 387.9,
+      "changePct": 1.81,
+      "volume": 82857,
+      "turnover": 31964624.9
+    },
+    {
+      "date": "2026-12-09",
+      "open": 385,
+      "high": 385,
+      "low": 375.5,
+      "close": 381,
+      "changePct": 0,
+      "volume": 45500,
+      "turnover": 17326865.7
+    },
+    {
+      "date": "2026-12-08",
+      "open": 375.1,
+      "high": 386,
+      "low": 375.1,
+      "close": 381,
+      "changePct": 0.85,
+      "volume": 80999,
+      "turnover": 30901577.9
+    },
+    {
+      "date": "2026-12-07",
+      "open": 385,
+      "high": 390,
+      "low": 377,
+      "close": 377.8,
+      "changePct": -1.87,
+      "volume": 81387,
+      "turnover": 31139636.2
+    },
+    {
+      "date": "2026-12-04",
+      "open": 388.2,
+      "high": 394,
+      "low": 383,
+      "close": 385,
+      "changePct": -2.28,
+      "volume": 45053,
+      "turnover": 17471489
+    },
     {
       "date": "2026-12-03",
       "open": 397.4,
@@ -1142,66 +1212,6 @@
       "changePct": -3.21,
       "volume": 122912,
       "turnover": 45083352.1
-    },
-    {
-      "date": "2026-10-30",
-      "open": 383,
-      "high": 383,
-      "low": 364.1,
-      "close": 374,
-      "changePct": 2.52,
-      "volume": 174601,
-      "turnover": 65179191.9
-    },
-    {
-      "date": "2026-10-29",
-      "open": 358.8,
-      "high": 365,
-      "low": 358.8,
-      "close": 364.8,
-      "changePct": 1.67,
-      "volume": 106815,
-      "turnover": 38685892.6
-    },
-    {
-      "date": "2026-10-28",
-      "open": 351,
-      "high": 360.5,
-      "low": 351,
-      "close": 358.8,
-      "changePct": 2.22,
-      "volume": 81716,
-      "turnover": 29219558.6
-    },
-    {
-      "date": "2026-10-27",
-      "open": 350,
-      "high": 354,
-      "low": 334,
-      "close": 351,
-      "changePct": 3.88,
-      "volume": 111304,
-      "turnover": 38712149.2
-    },
-    {
-      "date": "2026-10-26",
-      "open": 333,
-      "high": 338.3,
-      "low": 325.1,
-      "close": 337.9,
-      "changePct": 1.47,
-      "volume": 19700,
-      "turnover": 6528730.1
-    },
-    {
-      "date": "2026-10-16",
-      "open": 349.6,
-      "high": 349.6,
-      "low": 328,
-      "close": 333,
-      "changePct": 0,
-      "volume": 18225,
-      "turnover": 6082298.8
     }
   ]
 }

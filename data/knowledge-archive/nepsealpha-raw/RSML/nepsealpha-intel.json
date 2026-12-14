@@ -3,26 +3,26 @@
   "companyName": "Reliance Spinning Mills Limited",
   "searchUrl": "https://nepsealpha.com/search?q=RSML",
   "infoUrl": "https://nepsealpha.com/stocks/RSML/info",
-  "fetchedAt": "2026-12-02T11:00:49.938Z",
+  "fetchedAt": "2026-12-14T12:06:41.815Z",
   "sourceMode": "jina_reader_html",
   "sector": "Manufacturing And Processing",
   "listedDate": "2026-02-13",
   "sentimentToday": null,
-  "ltp": 2838,
-  "changePct": 1.76,
-  "volume": 69523,
-  "asOfDate": "2026-12-02",
-  "marketCapNpr": 53922000000,
+  "ltp": 2740,
+  "changePct": -0.11,
+  "volume": 33528,
+  "asOfDate": "2026-12-14",
+  "marketCapNpr": 52060000000,
   "paidUpCapitalNpr": 1900000000,
   "week52HighAdj": 4799,
   "week52LowAdj": 330,
   "epsTtm": 64.18,
   "epsReported": 64.18,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 44.22,
-  "peAvg3to5Yr": 157.44,
-  "pbRatio": 5.8,
-  "pbAvg3to5Yr": 5.87,
+  "peRatioTtm": 42.69,
+  "peAvg3to5Yr": 152.61,
+  "pbRatio": 5.6,
+  "pbAvg3to5Yr": 5.86,
   "roeTtmPct": 13.11,
   "bookValueAdj": 489.53,
   "generalInfo": {
@@ -43,22 +43,22 @@
     "topBrokers1Y": [
       {
         "brokerId": "B69",
-        "unitsLabel": "126K",
-        "estimatedUnits": 126049
+        "unitsLabel": "150K",
+        "estimatedUnits": 150009
       },
       {
         "brokerId": "B77",
-        "unitsLabel": "119K",
-        "estimatedUnits": 119247
+        "unitsLabel": "128K",
+        "estimatedUnits": 127687
       },
       {
         "brokerId": "B43",
-        "unitsLabel": "43K",
-        "estimatedUnits": 43346
+        "unitsLabel": "46K",
+        "estimatedUnits": 46181
       }
     ],
-    "mutualFundHoldingLabel": "57K",
-    "mutualFundUnits": 56653
+    "mutualFundHoldingLabel": "56K",
+    "mutualFundUnits": 55623
   },
   "quarterlyPerformance": [
     {
@@ -177,42 +177,42 @@
       "bodyText": null
     },
     {
-      "title": "Book Close Date",
-      "url": "https://nepsealpha.com/announcement/book-close-date-np-news-alert-rsml2026-09-15",
-      "publishedDate": "2026-09-15",
+      "title": "Capacity Expansion",
+      "url": "https://nepsealpha.com/announcement/capacity-expansion-np-news-alert-rsml2026-12-02",
+      "publishedDate": "2026-12-02",
       "bodyText": null
     }
   ],
-  "summary": "Reliance Spinning Mills Limited (RSML) · Manufacturing And Processing · LTP Rs 2838 (+1.76%) · EPS TTM Rs 64.18 / Reported Rs 64.18 (FY-083-084/Q1) · P/E TTM 44.22x vs 3-5Y Avg 157.44x · P/B 5.8x vs 3-5Y Avg 5.87x · Promoter/Public 89.86%/9.84%",
+  "summary": "Reliance Spinning Mills Limited (RSML) · Manufacturing And Processing · LTP Rs 2740 (-0.11%) · EPS TTM Rs 64.18 / Reported Rs 64.18 (FY-083-084/Q1) · P/E TTM 42.69x vs 3-5Y Avg 152.61x · P/B 5.6x vs 3-5Y Avg 5.86x · Promoter/Public 89.86%/9.84%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 64.18 (+0% YoY), BVPS Rs 489.53.",
     "083-084/Q1 Cumulative: Net Profit Rs 30.49 Cr (+0% YoY), Revenue Rs 320.3 Cr (+0% YoY).",
     "TTM Profitability (083-084/Q1): ROE 13.11%, ROA 8.55%, Net Margin 9.52%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 840.78 · MFI(14) 71.38 · Dividend Yield 1.06%.",
-    "NepseAlpha Valuation: P/E TTM 44.22x (3-5Y Avg 157.44x), P/B 5.8x (3-5Y Avg 5.87x).",
+    "Quant Signals: Graham Number Rs 840.78 · MFI(14) 58.78 · Dividend Yield 1.09%.",
+    "NepseAlpha Valuation: P/E TTM 42.69x (3-5Y Avg 152.61x), P/B 5.6x (3-5Y Avg 5.86x).",
     "52-Week Book-Close Adj Range: Rs 330 – Rs 4799."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 89.86% / Public Tradable 9.84% / Locked 0.3%.",
-    "Top 3 1Y Net Holding Brokers: B69 (126K), B77 (119K), B43 (43K).",
-    "Mutual Fund Holding: 57K.",
+    "Top 3 1Y Net Holding Brokers: B69 (150K), B77 (128K), B43 (46K).",
+    "Mutual Fund Holding: 56K.",
     "NepseAlpha Announcement (2026-07-14): QII 's Share Lock-In Expiry Notice",
     "NepseAlpha Announcement (2026-02-16): Listing IPO Share of Reliance Spinning Mills Limited",
     "NepseAlpha Announcement (2026-09-15): Declarations of Cash Dividend"
   ],
   "extractedMetrics": {
-    "ltp": 2838,
-    "changePct": 1.76,
-    "marketCapNpr": 53922000000,
+    "ltp": 2740,
+    "changePct": -0.11,
+    "marketCapNpr": 52060000000,
     "paidUpCapitalNpr": 1900000000,
     "epsTtm": 64.18,
     "epsReported": 64.18,
-    "peRatioTtm": 44.22,
-    "peAvg3to5Yr": 157.44,
-    "pbRatio": 5.8,
-    "pbAvg3to5Yr": 5.87,
+    "peRatioTtm": 42.69,
+    "peAvg3to5Yr": 152.61,
+    "pbRatio": 5.6,
+    "pbAvg3to5Yr": 5.86,
     "roeTtmPct": 13.11,
     "bookValueAdj": 489.53,
     "week52HighAdj": 4799,
@@ -220,12 +220,12 @@
     "promoterPct": 89.86,
     "publicPct": 9.84,
     "lockedPct": 0.3,
-    "mutualFundUnits": 56653,
+    "mutualFundUnits": 55623,
     "managementHead": null,
     "shareRegistrar": null,
     "grahamNumber": 840.78,
-    "mfi14": 71.38,
-    "dividendYieldPct": 1.06,
+    "mfi14": 58.78,
+    "dividendYieldPct": 1.09,
     "roaTtmPct": 8.55
   },
   "rawTextExcerpt": "Reliance has created a name for itself in both local and foreign markets due to an uncompromising stance on quality, consistent investments in technology. Fostering new relationship with our clients while maintaining historical ones has helped company to grow from a modest installed capacity off 9,000 spindles in 1996 to the present installed capacity of total 127,824 Spindles (79,824 Ring Spindles & 2400 Vortex Spindles equivalent to 48,000 Ring Spindles) making the factory capable of producing 48,960 MT production annually (136 MT per day) including production from Open End plant. Reliance Spinning Mills Ltd. Unit B located in Sunsari district, Nepal is equipped with hi-tech state-of-the-art machinery Himson Internationals and Aalidhra Textool. Reliance Spinning Mills Ltd. Unit B has production capacity of 2880 MT annual production of polyester texturized yarn.",
@@ -251,8 +251,8 @@
       "uri": "https://nepsealpha.com/announcement/completion-of-lock-in-period-for-mutual-funds-np-news-alert-rsml2026-05-27"
     },
     {
-      "title": "Book Close Date",
-      "uri": "https://nepsealpha.com/announcement/book-close-date-np-news-alert-rsml2026-09-15"
+      "title": "Capacity Expansion",
+      "uri": "https://nepsealpha.com/announcement/capacity-expansion-np-news-alert-rsml2026-12-02"
     }
   ],
   "warning": null

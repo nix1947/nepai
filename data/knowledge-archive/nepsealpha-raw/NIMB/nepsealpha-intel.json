@@ -3,25 +3,25 @@
   "companyName": "Nepal Investment Mega Bank Limited",
   "searchUrl": "https://nepsealpha.com/search?q=NIMB",
   "infoUrl": "https://nepsealpha.com/stocks/NIMB/info",
-  "fetchedAt": "2026-12-03T15:10:20.422Z",
+  "fetchedAt": "2026-12-14T12:06:22.682Z",
   "sourceMode": "jina_reader_html",
   "sector": "Commercial Banks",
   "listedDate": "2017-07-23",
   "sentimentToday": null,
-  "ltp": 214,
-  "changePct": 0.71,
-  "volume": 544536,
-  "asOfDate": "2026-12-03",
-  "marketCapNpr": 73035193300,
+  "ltp": 211.1,
+  "changePct": 0.05,
+  "volume": 533372,
+  "asOfDate": "2026-12-14",
+  "marketCapNpr": 72045464045,
   "paidUpCapitalNpr": 34128595000,
   "week52HighAdj": 228,
   "week52LowAdj": 182,
   "epsTtm": 11.38,
   "epsReported": 13.85,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 18.81,
-  "peAvg3to5Yr": 13.72,
-  "pbRatio": 1.07,
+  "peRatioTtm": 18.55,
+  "peAvg3to5Yr": 13.76,
+  "pbRatio": 1.05,
   "pbAvg3to5Yr": 1.07,
   "roeTtmPct": 5.75,
   "bookValueAdj": 200.88,
@@ -43,22 +43,22 @@
     "topBrokers1Y": [
       {
         "brokerId": "B33",
-        "unitsLabel": "739K",
-        "estimatedUnits": 739345
+        "unitsLabel": "830K",
+        "estimatedUnits": 830441
       },
       {
         "brokerId": "B88",
-        "unitsLabel": "320K",
-        "estimatedUnits": 320261
+        "unitsLabel": "330K",
+        "estimatedUnits": 330494
       },
       {
         "brokerId": "B81",
-        "unitsLabel": "230K",
-        "estimatedUnits": 230183
+        "unitsLabel": "263K",
+        "estimatedUnits": 262923
       }
     ],
-    "mutualFundHoldingLabel": "841K",
-    "mutualFundUnits": 840752
+    "mutualFundHoldingLabel": "764K",
+    "mutualFundUnits": 763572
   },
   "quarterlyPerformance": [
     {
@@ -257,38 +257,50 @@
       "url": "https://nepsealpha.com/announcement/appointment-of-acting-chief-executive-officer-np-news-alert-nimb2026-05-15",
       "publishedDate": "2026-05-15",
       "bodyText": null
+    },
+    {
+      "title": "AGM Completion and auditor appointment",
+      "url": "https://nepsealpha.com/announcement/agm-completion-and-auditor-appointment-np-news-alert-nimb2026-01-16",
+      "publishedDate": "2026-01-16",
+      "bodyText": null
+    },
+    {
+      "title": "39th AGM minute",
+      "url": "https://nepsealpha.com/announcement/39th-agm-minute-np-news-alert-nimb2026-02-03",
+      "publishedDate": "2026-02-03",
+      "bodyText": null
     }
   ],
-  "summary": "Nepal Investment Mega Bank Limited (NIMB) · Commercial Banks · LTP Rs 214 (+0.71%) · EPS TTM Rs 11.38 / Reported Rs 13.85 (FY-083-084/Q1) · P/E TTM 18.81x vs 3-5Y Avg 13.72x · P/B 1.07x vs 3-5Y Avg 1.07x · Promoter/Public 79.45%/20.55%",
+  "summary": "Nepal Investment Mega Bank Limited (NIMB) · Commercial Banks · LTP Rs 211.1 (+0.05%) · EPS TTM Rs 11.38 / Reported Rs 13.85 (FY-083-084/Q1) · P/E TTM 18.55x vs 3-5Y Avg 13.76x · P/B 1.05x vs 3-5Y Avg 1.07x · Promoter/Public 79.45%/20.55%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 11.38 (-27.24% YoY), BVPS Rs 200.88.",
     "083-084/Q1 Cumulative: Net Profit Rs 118.14 Cr (+2522.47% YoY), Revenue Rs 834.03 Cr (+0% YoY).",
     "TTM Profitability (083-084/Q1): ROE 5.75%, ROA 0.64%, Net Margin 12.35%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 226.79 · MFI(14) 85.28 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 18.81x (3-5Y Avg 13.72x), P/B 1.07x (3-5Y Avg 1.07x).",
+    "Quant Signals: Graham Number Rs 226.79 · MFI(14) 68.31 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 18.55x (3-5Y Avg 13.76x), P/B 1.05x (3-5Y Avg 1.07x).",
     "52-Week Book-Close Adj Range: Rs 182 – Rs 228."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 79.45% / Public Tradable 20.55% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B33 (739K), B88 (320K), B81 (230K).",
-    "Mutual Fund Holding: 841K.",
+    "Top 3 1Y Net Holding Brokers: B33 (830K), B88 (330K), B81 (263K).",
+    "Mutual Fund Holding: 764K.",
     "Governance: Management Head Mr. Jyoti Prakash Pandey · Registrar Nepal Investment Mega Bank Limited.",
     "NepseAlpha Announcement (2026-05-20): Information",
     "NepseAlpha Announcement (2025-12-23): Dividend Declaration",
     "NepseAlpha Announcement (2026-05-15): Appointment of Acting Chief Executive officer"
   ],
   "extractedMetrics": {
-    "ltp": 214,
-    "changePct": 0.71,
-    "marketCapNpr": 73035193300,
+    "ltp": 211.1,
+    "changePct": 0.05,
+    "marketCapNpr": 72045464045,
     "paidUpCapitalNpr": 34128595000,
     "epsTtm": 11.38,
     "epsReported": 13.85,
-    "peRatioTtm": 18.81,
-    "peAvg3to5Yr": 13.72,
-    "pbRatio": 1.07,
+    "peRatioTtm": 18.55,
+    "peAvg3to5Yr": 13.76,
+    "pbRatio": 1.05,
     "pbAvg3to5Yr": 1.07,
     "roeTtmPct": 5.75,
     "bookValueAdj": 200.88,
@@ -297,15 +309,15 @@
     "promoterPct": 79.45,
     "publicPct": 20.55,
     "lockedPct": 0,
-    "mutualFundUnits": 840752,
+    "mutualFundUnits": 763572,
     "managementHead": "Mr. Jyoti Prakash Pandey",
     "shareRegistrar": "Nepal Investment Mega Bank Limited",
     "grahamNumber": 226.79,
-    "mfi14": 85.28,
+    "mfi14": 68.31,
     "dividendYieldPct": 0,
     "roaTtmPct": 0.64
   },
-  "rawTextExcerpt": "Nepal Investment Mega Bank Limited (NIMB) · Commercial Banks · LTP Rs 214 (+0.71%) · EPS TTM Rs 11.38 / Reported Rs 13.85 (FY-083-084/Q1) · P/E TTM 18.81x vs 3-5Y Avg 13.72x · P/B 1.07x vs 3-5Y Avg 1.07x · Promoter/Public 79.45%/20.55%",
+  "rawTextExcerpt": "Nepal Investment Mega Bank Limited (NIMB) · Commercial Banks · LTP Rs 211.1 (+0.05%) · EPS TTM Rs 11.38 / Reported Rs 13.85 (FY-083-084/Q1) · P/E TTM 18.55x vs 3-5Y Avg 13.76x · P/B 1.05x vs 3-5Y Avg 1.07x · Promoter/Public 79.45%/20.55%",
   "citations": [
     {
       "title": "NepseAlpha NIMB",
@@ -322,6 +334,14 @@
     {
       "title": "Appointment of Acting Chief Executive officer",
       "uri": "https://nepsealpha.com/announcement/appointment-of-acting-chief-executive-officer-np-news-alert-nimb2026-05-15"
+    },
+    {
+      "title": "AGM Completion and auditor appointment",
+      "uri": "https://nepsealpha.com/announcement/agm-completion-and-auditor-appointment-np-news-alert-nimb2026-01-16"
+    },
+    {
+      "title": "39th AGM minute",
+      "uri": "https://nepsealpha.com/announcement/39th-agm-minute-np-news-alert-nimb2026-02-03"
     }
   ],
   "warning": null

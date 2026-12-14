@@ -3,7 +3,7 @@
   "companyName": "Molung Hydropower Company Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-12T05:59:15.845Z",
+  "updatedAt": "2026-12-14T10:32:47.638Z",
   "records": [
     {
       "id": "MHCL:2083/84:Q1",
@@ -16,17 +16,14 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:18.090Z",
+      "collectionDate": "2026-12-14T10:32:47.599Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/mhcl",
-      "validationStatus": "Discrepancy",
+      "validationStatus": "Verified",
       "validationNotes": [
-        "Balance sheet check mismatch: Assets (107.72 Cr) vs Liabilities + Equity (115.28 Cr).",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "inconsistent"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
           "value": 5.29,
@@ -55,11 +52,9 @@
           "provenance": "Unavailable"
         },
         "ebit": {
-          "value": 49326670,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Profit + Interest Expense (EBIT proxy)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
           "value": 62.45,
@@ -83,11 +78,9 @@
           "source": "ShareSansar"
         },
         "roicPct": {
-          "value": 13.74,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "bvps": {
           "value": 92.24,
@@ -111,11 +104,9 @@
           "source": "ShareSansar"
         },
         "totalLiabilities": {
-          "value": 412593610,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Long-Term Debt + Current Liabilities",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "reserves": {
           "value": -62302230,
@@ -525,7 +516,7 @@
   ],
   "officialSources": [
     {
-      "title": "MHCL Financial Reports — ShareSansar",
+      "title": "MHCL Financial Reports",
       "uri": "https://www.sharesansar.com/company/mhcl",
       "category": "NEPSE Portal"
     }

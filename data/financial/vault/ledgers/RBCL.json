@@ -1,46 +1,47 @@
 {
   "symbol": "RBCL",
   "companyName": "Rastriya Beema Company Limited",
-  "sector": "Life Insurance",
+  "sector": "Non-Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-11-27T08:56:37.872Z",
+  "updatedAt": "2026-12-14T10:31:43.169Z",
   "records": [
     {
       "id": "RBCL:2083/84:Q1",
       "symbol": "RBCL",
       "companyName": "Rastriya Beema Company Limited",
-      "sector": "Life Insurance",
+      "sector": "Non-Life Insurance",
       "sectorGroup": "Insurance",
       "fiscalYear": "2083/84",
       "quarter": "Q1",
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:25.145Z",
+      "collectionDate": "2026-12-14T10:31:43.140Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/rbcl",
-      "validationStatus": "Incomplete",
+      "validationStatus": "Verified",
       "validationNotes": [
         "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
-        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "incomplete"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": null,
+          "value": 106.14,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netProfit": {
-          "value": null,
+          "value": 283020450,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "revenue": {
-          "value": 13.14,
+          "value": 34335280,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -82,9 +83,11 @@
           "note": "Industrial ROIC is inapplicable to BFIs/Insurers; ROE & ROA are used instead."
         },
         "bvps": {
-          "value": null,
+          "value": 6645.1,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 17718441570,
@@ -108,9 +111,11 @@
           "source": "ShareSansar"
         },
         "reserves": {
-          "value": null,
+          "value": 3467266130,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "retainedEarnings": {
           "value": 2712514010,
@@ -198,9 +203,11 @@
           "source": "ShareSansar"
         },
         "reportedPe": {
-          "value": null,
+          "value": 134.72,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 2.15,
@@ -250,7 +257,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 13.14,
+          "value": 34335280,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -869,7 +876,7 @@
   ],
   "officialSources": [
     {
-      "title": "RBCL Financial Reports — ShareSansar",
+      "title": "RBCL Financial Reports",
       "uri": "https://www.sharesansar.com/company/rbcl",
       "category": "NEPSE Portal"
     }

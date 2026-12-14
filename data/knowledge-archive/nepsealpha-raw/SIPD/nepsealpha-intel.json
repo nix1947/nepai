@@ -3,26 +3,26 @@
   "companyName": "Shikhar Power Development Limited",
   "searchUrl": "https://nepsealpha.com/search?q=SIPD",
   "infoUrl": "https://nepsealpha.com/stocks/SIPD/info",
-  "fetchedAt": "2026-12-08T07:39:09.902Z",
+  "fetchedAt": "2026-12-14T09:15:08.238Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hydro Power",
   "listedDate": "2026-04-09",
   "sentimentToday": null,
-  "ltp": 534.5,
-  "changePct": -0.82,
-  "volume": 53976,
-  "asOfDate": "2026-12-07",
-  "marketCapNpr": 5238100000,
+  "ltp": 530,
+  "changePct": -1.85,
+  "volume": 14117,
+  "asOfDate": "2026-12-11",
+  "marketCapNpr": 5194000000,
   "paidUpCapitalNpr": 980000000,
   "week52HighAdj": 1058.1,
   "week52LowAdj": 312.7,
   "epsTtm": 11.32,
   "epsReported": 11.32,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 47.2,
-  "peAvg3to5Yr": -75.53,
-  "pbRatio": 5.54,
-  "pbAvg3to5Yr": 6.53,
+  "peRatioTtm": 46.81,
+  "peAvg3to5Yr": -71.86,
+  "pbRatio": 5.5,
+  "pbAvg3to5Yr": 6.5,
   "roeTtmPct": 11.75,
   "bookValueAdj": 96.4,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B92",
-        "unitsLabel": "126K",
-        "estimatedUnits": 126131
+        "unitsLabel": "115K",
+        "estimatedUnits": 114746
       },
       {
         "brokerId": "B59",
         "unitsLabel": "23K",
-        "estimatedUnits": 22808
+        "estimatedUnits": 22928
       },
       {
-        "brokerId": "B22",
-        "unitsLabel": "17K",
-        "estimatedUnits": 16730
+        "brokerId": "B88",
+        "unitsLabel": "18K",
+        "estimatedUnits": 18140
       }
     ],
     "mutualFundHoldingLabel": "77K",
@@ -161,36 +161,36 @@
       "bodyText": null
     }
   ],
-  "summary": "Shikhar Power Development Limited (SIPD) · Hydro Power · LTP Rs 534.5 (-0.82%) · EPS TTM Rs 11.32 / Reported Rs 11.32 (FY-083-084/Q1) · P/E TTM 47.2x vs 3-5Y Avg -75.53x · P/B 5.54x vs 3-5Y Avg 6.53x · Promoter/Public 67.35%/22.2%",
+  "summary": "Shikhar Power Development Limited (SIPD) · Hydro Power · LTP Rs 530 (-1.85%) · EPS TTM Rs 11.32 / Reported Rs 11.32 (FY-083-084/Q1) · P/E TTM 46.81x vs 3-5Y Avg -71.86x · P/B 5.5x vs 3-5Y Avg 6.5x · Promoter/Public 67.35%/22.2%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 11.32 (+0% YoY), BVPS Rs 96.40.",
     "083-084/Q1 Cumulative: Net Profit Rs 2.77 Cr (+0% YoY), Revenue Rs 5.19 Cr (+0% YoY).",
     "TTM Profitability (083-084/Q1): ROE 11.75%, ROA 6.8%, Net Margin 53.44%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 156.72 · MFI(14) 81.61 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 47.2x (3-5Y Avg -75.53x), P/B 5.54x (3-5Y Avg 6.53x).",
+    "Quant Signals: Graham Number Rs 156.72 · MFI(14) 80.85 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 46.81x (3-5Y Avg -71.86x), P/B 5.5x (3-5Y Avg 6.5x).",
     "52-Week Book-Close Adj Range: Rs 312.7 – Rs 1058.1."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 67.35% / Public Tradable 22.2% / Locked 10.45%.",
-    "Top 3 1Y Net Holding Brokers: B92 (126K), B59 (23K), B22 (17K).",
+    "Top 3 1Y Net Holding Brokers: B92 (115K), B59 (23K), B88 (18K).",
     "Mutual Fund Holding: 77K.",
     "NepseAlpha Announcement (2026-05-07): SGM",
     "NepseAlpha Announcement (2026-04-27): SGM",
     "NepseAlpha Announcement (2026-09-01): Mutual Fund Lock End Notice"
   ],
   "extractedMetrics": {
-    "ltp": 534.5,
-    "changePct": -0.82,
-    "marketCapNpr": 5238100000,
+    "ltp": 530,
+    "changePct": -1.85,
+    "marketCapNpr": 5194000000,
     "paidUpCapitalNpr": 980000000,
     "epsTtm": 11.32,
     "epsReported": 11.32,
-    "peRatioTtm": 47.2,
-    "peAvg3to5Yr": -75.53,
-    "pbRatio": 5.54,
-    "pbAvg3to5Yr": 6.53,
+    "peRatioTtm": 46.81,
+    "peAvg3to5Yr": -71.86,
+    "pbRatio": 5.5,
+    "pbAvg3to5Yr": 6.5,
     "roeTtmPct": 11.75,
     "bookValueAdj": 96.4,
     "week52HighAdj": 1058.1,
@@ -202,7 +202,7 @@
     "managementHead": null,
     "shareRegistrar": null,
     "grahamNumber": 156.72,
-    "mfi14": 81.61,
+    "mfi14": 80.85,
     "dividendYieldPct": 0,
     "roaTtmPct": 6.8
   },

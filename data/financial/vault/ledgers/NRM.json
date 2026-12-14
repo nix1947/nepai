@@ -3,7 +3,7 @@
   "companyName": "Nepal Republic Media Limited",
   "sector": "Trading & Others",
   "sectorGroup": "Other",
-  "updatedAt": "2026-11-27T08:56:37.853Z",
+  "updatedAt": "2026-12-14T10:32:34.985Z",
   "records": [
     {
       "id": "NRM:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:24.209Z",
+      "collectionDate": "2026-12-14T10:32:34.939Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/nrm",
       "validationStatus": "Verified",
@@ -27,11 +27,11 @@
       "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": -4.93,
+          "value": -1.23,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Annualized (4x) Net Profit / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netProfit": {
           "value": -11929560,
@@ -90,9 +90,11 @@
           "period": "Q1 FY 2083/84"
         },
         "bvps": {
-          "value": null,
+          "value": 84.4,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 816560500,
@@ -529,7 +531,7 @@
           "section": "General",
           "particulars": "Administration Expenses",
           "rawValue": "10,885.45",
-          "numericValue": 10885450
+          "numericValue": 10885.45
         },
         {
           "tab": "PROFIT & LOSS ACCOUNT",
@@ -697,7 +699,7 @@
   ],
   "officialSources": [
     {
-      "title": "NRM Financial Reports — ShareSansar",
+      "title": "NRM Financial Reports",
       "uri": "https://www.sharesansar.com/company/nrm",
       "category": "NEPSE Portal"
     }

@@ -3,7 +3,7 @@
   "companyName": "Singati Hydro Energy Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-14T03:53:59.184Z",
+  "updatedAt": "2026-12-14T10:30:37.636Z",
   "records": [
     {
       "id": "SHEL:2083/84:Q1",
@@ -16,17 +16,14 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-14T03:53:59.183Z",
+      "collectionDate": "2026-12-14T10:30:37.627Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/shel",
-      "validationStatus": "Discrepancy",
+      "validationStatus": "Verified",
       "validationNotes": [
-        "Balance sheet check mismatch: Assets (600.50 Cr) vs Liabilities + Equity (648.09 Cr).",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "inconsistent"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
           "value": 18.37,
@@ -55,11 +52,9 @@
           "provenance": "Unavailable"
         },
         "ebit": {
-          "value": 195641670,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Profit + Interest Expense (EBIT proxy)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
           "value": 53.28,
@@ -83,11 +78,9 @@
           "source": "ShareSansar"
         },
         "roicPct": {
-          "value": 9.77,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "bvps": {
           "value": 114.4,
@@ -111,11 +104,9 @@
           "source": "ShareSansar"
         },
         "totalLiabilities": {
-          "value": 2997383700,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Long-Term Debt + Current Liabilities",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "reserves": {
           "value": 438556220,
@@ -525,7 +516,7 @@
   ],
   "officialSources": [
     {
-      "title": "SHEL Financial Reports — ShareSansar",
+      "title": "SHEL Financial Reports",
       "uri": "https://www.sharesansar.com/company/shel",
       "category": "NEPSE Portal"
     }

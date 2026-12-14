@@ -3,7 +3,7 @@
   "companyName": "Salt Trading Corporation Limited",
   "sector": "Trading & Others",
   "sectorGroup": "Other",
-  "updatedAt": "2026-12-14T03:53:21.206Z",
+  "updatedAt": "2026-12-14T10:31:11.135Z",
   "records": [
     {
       "id": "STC:2082/83:Q4",
@@ -16,7 +16,7 @@
       "periodLabel": "Q4 FY 2082/83",
       "sortKey": 20824,
       "publicationDate": null,
-      "collectionDate": "2026-12-14T03:53:21.177Z",
+      "collectionDate": "2026-12-14T10:31:11.120Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/stc",
       "validationStatus": "Verified",
@@ -62,11 +62,9 @@
           "source": "ShareSansar"
         },
         "netProfitMarginPct": {
-          "value": 1.12,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "Net Profit / Revenue",
-          "period": "Q4 FY 2082/83"
+          "provenance": "Unavailable"
         },
         "roePct": {
           "value": 7.65,
@@ -703,7 +701,7 @@
   ],
   "officialSources": [
     {
-      "title": "STC Financial Reports — ShareSansar",
+      "title": "STC Financial Reports",
       "uri": "https://www.sharesansar.com/company/stc",
       "category": "NEPSE Portal"
     }

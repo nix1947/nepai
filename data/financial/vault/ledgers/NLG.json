@@ -1,46 +1,47 @@
 {
   "symbol": "NLG",
   "companyName": "NLG Insurance Company Limited",
-  "sector": "Life Insurance",
+  "sector": "Non-Life Insurance",
   "sectorGroup": "Insurance",
-  "updatedAt": "2026-11-27T08:56:37.846Z",
+  "updatedAt": "2026-12-14T10:32:04.961Z",
   "records": [
     {
       "id": "NLG:2083/84:Q1",
       "symbol": "NLG",
       "companyName": "NLG Insurance Company Limited",
-      "sector": "Life Insurance",
+      "sector": "Non-Life Insurance",
       "sectorGroup": "Insurance",
       "fiscalYear": "2083/84",
       "quarter": "Q1",
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:28.520Z",
+      "collectionDate": "2026-12-14T10:32:04.941Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/nlg",
-      "validationStatus": "Incomplete",
+      "validationStatus": "Verified",
       "validationNotes": [
         "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
-        "Only 2/5 core financial indicators reported.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
-      "dataQualityFlags": [
-        "incomplete"
-      ],
+      "dataQualityFlags": [],
       "metrics": {
         "eps": {
-          "value": null,
+          "value": 5.3,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netProfit": {
-          "value": null,
+          "value": 35343260,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "revenue": {
-          "value": 17.97,
+          "value": 211042460,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -57,9 +58,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": 16.75,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 3.18,
@@ -82,9 +85,11 @@
           "note": "Industrial ROIC is inapplicable to BFIs/Insurers; ROE & ROA are used instead."
         },
         "bvps": {
-          "value": null,
+          "value": 166.5,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "netWorth": {
           "value": 4442005580,
@@ -108,9 +113,11 @@
           "source": "ShareSansar"
         },
         "reserves": {
-          "value": null,
+          "value": 1437884650,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "retainedEarnings": {
           "value": 20145290,
@@ -198,9 +205,11 @@
           "source": "ShareSansar"
         },
         "reportedPe": {
-          "value": null,
+          "value": 95.96,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "reportedPb": {
           "value": 3.05,
@@ -250,7 +259,7 @@
           "provenance": "Unavailable"
         },
         "netPremium": {
-          "value": 17.97,
+          "value": 211042460,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
@@ -869,7 +878,7 @@
   ],
   "officialSources": [
     {
-      "title": "NLG Financial Reports — ShareSansar",
+      "title": "NLG Financial Reports",
       "uri": "https://www.sharesansar.com/company/nlg",
       "category": "NEPSE Portal"
     }

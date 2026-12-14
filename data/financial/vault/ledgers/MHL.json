@@ -3,7 +3,7 @@
   "companyName": "Mandakini Hydropower Limited",
   "sector": "Hydropower",
   "sectorGroup": "Hydropower",
-  "updatedAt": "2026-12-13T04:43:40.310Z",
+  "updatedAt": "2026-12-14T10:31:39.895Z",
   "records": [
     {
       "id": "MHL:2083/84:Q1",
@@ -16,12 +16,11 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-12-13T04:43:40.309Z",
+      "collectionDate": "2026-12-14T10:31:39.867Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/mhl",
       "validationStatus": "Verified",
       "validationNotes": [
-        "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
         "Operating Cash Flow not disclosed in summary statement."
       ],
       "dataQualityFlags": [],
@@ -53,11 +52,9 @@
           "provenance": "Unavailable"
         },
         "ebit": {
-          "value": 31017010,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Profit + Interest Expense (EBIT proxy)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
           "value": 57.55,
@@ -81,11 +78,9 @@
           "source": "ShareSansar"
         },
         "roicPct": {
-          "value": 8.04,
+          "value": null,
           "unit": "%",
-          "provenance": "Calculated",
-          "note": "NOPAT (25% tax) / (Equity + Debt - Cash)",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "bvps": {
           "value": 118.77,
@@ -109,11 +104,9 @@
           "source": "ShareSansar"
         },
         "totalLiabilities": {
-          "value": 399183550,
+          "value": null,
           "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Long-Term Debt + Current Liabilities",
-          "period": "Q1 FY 2083/84"
+          "provenance": "Unavailable"
         },
         "reserves": {
           "value": 121377570,
@@ -523,7 +516,7 @@
   ],
   "officialSources": [
     {
-      "title": "MHL Financial Reports — ShareSansar",
+      "title": "MHL Financial Reports",
       "uri": "https://www.sharesansar.com/company/mhl",
       "category": "NEPSE Portal"
     }

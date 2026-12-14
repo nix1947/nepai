@@ -1,17 +1,38 @@
 {
   "symbol": "BNT",
-  "updatedAt": "2026-11-27T15:25:22.464Z",
+  "updatedAt": "2026-12-14T12:48:41+05:45",
   "verdict": "Insufficient Information – More Research Required",
-  "verdictRationale": "Data completeness is 75% and verified inputs do not yet support a high-confidence intrinsic range. Ingest the latest Annual Report PDF or run Gemini Live Research.",
+  "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 1 thesis-change item(s), 0 risk flag(s).",
   "intrinsicValueBase": null,
   "marginOfSafetyPct": null,
   "intelligence": {
     "symbol": "BNT",
     "latestFiscalYear": "2083/84",
-    "generatedAt": "2026-11-27T15:25:22.459Z",
+    "generatedAt": "2026-12-14T12:48:41+05:45",
     "modelUsed": "gemini-3.1-flash-lite",
     "searchGrounded": false,
-    "majorSurprises": [],
+    "majorSurprises": [
+      {
+        "id": "BNT:surprise-np-2083_84",
+        "category": "major_surprise",
+        "title": "Strong Earnings Acceleration (+333.4% YoY)",
+        "shortExplanation": "Net profit expanded 333.4% over FY 2081/82.",
+        "whyInvestorsCare": "Earnings acceleration can drive valuation re-rating if backed by operating cash flow.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "FY 2083/84",
+        "sourceReport": "Distilled FY 2083/84 Statement",
+        "pageOrSection": "Profit & Loss",
+        "supportingEvidence": "Net profit rose from Rs 8.02 Cr to Rs 34.76 Cr.",
+        "financialImpact": "Expanded profit pool by Rs 26.74 Cr.",
+        "valuationImpact": "Raises fair value and forward earnings base if cash conversion holds.",
+        "confidence": "high",
+        "sentiment": "positive",
+        "severity": "high",
+        "dateIdentified": "2026-12-14",
+        "factType": "Calculated Figure",
+        "isNewVsPriorYear": true
+      }
+    ],
     "hiddenOpportunities": [
       {
         "id": "BNT:audit-opp-0",
@@ -77,39 +98,40 @@
     "moatTrajectory": "Stable",
     "yoyChanges": [
       {
-        "id": "BNT:period-shift",
-        "title": "Financial Shift (Q1 FY 2081/82 → Q1 FY 2083/84)",
+        "id": "BNT:yoy-np-2083_84",
         "category": "yoy_change",
-        "sentiment": "positive",
-        "severity": "medium",
-        "shortExplanation": "ROE 4.30% → 30.54%",
-        "whyInvestorsCare": "Tracks sequential & YoY momentum across profitability, capital return, and asset quality.",
+        "title": "Net Profit YoY shift: +333.4% vs FY 2081/82",
+        "shortExplanation": "Reported net profit changed from Rs 8.02 Cr (2081/82) to Rs 34.76 Cr (2083/84).",
+        "whyInvestorsCare": "Sustained earnings trajectory directly anchors forward EPS and intrinsic value.",
         "fiscalYear": "2083/84",
-        "reportingPeriod": "Q1 FY 2083/84",
-        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
-        "pageOrSection": "Multi-Period Ledger",
-        "supportingEvidence": "Compared Q1 FY 2083/84 vs Q1 FY 2081/82.",
-        "financialImpact": "Updates run-rate earnings base.",
-        "valuationImpact": "Refreshes intrinsic value multiples.",
+        "reportingPeriod": "FY 2083/84",
+        "sourceReport": "Distilled FY 2083/84 Statement",
+        "pageOrSection": "Profit & Loss",
+        "supportingEvidence": "Net profit Rs 34.76 Cr vs prior Rs 8.02 Cr.",
+        "financialImpact": "+333.4% YoY net profit movement.",
+        "valuationImpact": "Updates baseline earnings power in DCF and relative P/E checks.",
         "confidence": "high",
-        "dateIdentified": "2026-11-27",
-        "factType": "Reported Fact"
+        "sentiment": "positive",
+        "severity": "high",
+        "dateIdentified": "2026-12-14",
+        "factType": "Calculated Figure",
+        "isNewVsPriorYear": true
       }
     ],
     "whatChangedMyMind": [
       {
-        "id": "BNT:wcmm-baseline",
-        "topic": "Annual Report Footnotes Needed for Thesis Shift Check",
-        "previousBelief": "Quantitative ShareSansar ratios provide quarterly earnings and balance-sheet baselines.",
-        "newDiscovery": "Bottlers Nepal (Terai) maintains a strong market position with a high-margin business model, though it faces severe liquidity and valuation headwinds. The stock's extreme price volatility and low free-float liquidity pose significant risks that outweigh immediate dividend appeal. Investors are advised to maintain current positions while awaiting clearer recovery in consumption patterns and improved regulatory clarity.",
-        "whyItMatters": "Subsidiary profit/loss, contingent liabilities, related-party transactions, and auditor notes live in full Annual Report PDFs.",
-        "thesisImpact": "Mixed / Reassess",
-        "intrinsicValueImpact": "No valuation override applied pending full annual disclosure ingestion.",
+        "id": "BNT:wcm-growth-2083_84",
+        "topic": "Earnings Trajectory (2083/84)",
+        "previousBelief": "Baseline earnings power near Rs 8.02 Cr.",
+        "newDiscovery": "Net profit expanded 333.4% YoY to Rs 34.76 Cr.",
+        "whyItMatters": "Signals stronger operating leverage or asset yield expansion.",
+        "thesisImpact": "Strengthens",
+        "intrinsicValueImpact": "Raises fair value and forward earnings base if cash conversion holds.",
         "fiscalYear": "2083/84",
-        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
-        "pageOrSection": "Knowledge Base Baseline",
-        "confidence": "medium",
-        "dateIdentified": "2026-11-27"
+        "sourceReport": "FY 2083/84 Statement",
+        "pageOrSection": "Profit & Loss",
+        "confidence": "high",
+        "dateIdentified": "2026-12-14"
       }
     ],
     "valuationImpacts": [
@@ -141,7 +163,7 @@
       "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
     },
     "verdict": "Insufficient Information – More Research Required",
-    "verdictRationale": "Data completeness is 75% and verified inputs do not yet support a high-confidence intrinsic range. Ingest the latest Annual Report PDF or run Gemini Live Research.",
+    "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 1 thesis-change item(s), 0 risk flag(s).",
     "verdictAssumptions": [
       "Discount Rate: 11.0% WACC / 12.0% Cost of Equity (Nepal FD baseline 6.5%).",
       "Explicit 10-year growth starting at 10.0% tapering to 4.0% terminal.",

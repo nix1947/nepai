@@ -1,14 +1,14 @@
 {
   "symbol": "SHINE",
-  "updatedAt": "2026-12-08T05:41:44.284Z",
+  "updatedAt": "2026-12-14T12:48:39+05:45",
   "verdict": "High-Quality Business at Fair Value",
-  "verdictRationale": "Overall Intelligence Score 55.3/100 reflects sound business execution, while current pricing (-65.1% MoS) sits within fair-value range.",
+  "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 1 thesis-change item(s), 0 risk flag(s).",
   "intrinsicValueBase": 245.9,
   "marginOfSafetyPct": -65.1,
   "intelligence": {
     "symbol": "SHINE",
     "latestFiscalYear": "2083/84",
-    "generatedAt": "2026-12-08T05:41:44.274Z",
+    "generatedAt": "2026-12-14T12:48:39+05:45",
     "modelUsed": "gemini-3.1-flash-lite",
     "searchGrounded": false,
     "majorSurprises": [],
@@ -117,39 +117,40 @@
     "moatTrajectory": "Stable",
     "yoyChanges": [
       {
-        "id": "SHINE:period-shift",
-        "title": "Financial Shift (Q4 FY 2082/83 → Q1 FY 2083/84)",
+        "id": "SHINE:yoy-np-2083_84",
         "category": "yoy_change",
-        "sentiment": "negative",
-        "severity": "medium",
-        "shortExplanation": "EPS 23.52 → 14.85 | ROE 14.75% → 10.36% | NPL 4.93% → 4.71%",
-        "whyInvestorsCare": "Tracks sequential & YoY momentum across profitability, capital return, and asset quality.",
+        "title": "Net Profit YoY shift: -83.3% vs FY 2082/83",
+        "shortExplanation": "Reported net profit changed from Rs 118.13 Cr (2082/83) to Rs 19.76 Cr (2083/84).",
+        "whyInvestorsCare": "Sustained earnings trajectory directly anchors forward EPS and intrinsic value.",
         "fiscalYear": "2083/84",
-        "reportingPeriod": "Q1 FY 2083/84",
-        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
-        "pageOrSection": "Multi-Period Ledger",
-        "supportingEvidence": "Compared Q1 FY 2083/84 vs Q4 FY 2082/83.",
-        "financialImpact": "Updates run-rate earnings base.",
-        "valuationImpact": "Refreshes intrinsic value multiples.",
+        "reportingPeriod": "FY 2083/84",
+        "sourceReport": "Distilled FY 2083/84 Statement",
+        "pageOrSection": "Profit & Loss",
+        "supportingEvidence": "Net profit Rs 19.76 Cr vs prior Rs 118.13 Cr.",
+        "financialImpact": "-83.3% YoY net profit movement.",
+        "valuationImpact": "Updates baseline earnings power in DCF and relative P/E checks.",
         "confidence": "high",
-        "dateIdentified": "2024-10-23",
-        "factType": "Reported Fact"
+        "sentiment": "negative",
+        "severity": "high",
+        "dateIdentified": "2026-12-14",
+        "factType": "Calculated Figure",
+        "isNewVsPriorYear": true
       }
     ],
     "whatChangedMyMind": [
       {
-        "id": "SHINE:wcmm-baseline",
-        "topic": "Annual Report Footnotes Needed for Thesis Shift Check",
-        "previousBelief": "Quantitative ShareSansar ratios provide quarterly earnings and balance-sheet baselines.",
-        "newDiscovery": "Shine Resunga Development Bank (SHINE) exhibits stable capitalization and a disciplined loan book, trading slightly above its 180-day moving average. While it provides a dividend cushion compared to current low-interest FD rates, persistent NPL pressure in the development bank sector necessitates a cautious wait-and-see approach. The current valuation offers a reasonable entry for long-term investors if the upcoming quarters show sustained NPL improvement.",
-        "whyItMatters": "Subsidiary profit/loss, contingent liabilities, related-party transactions, and auditor notes live in full Annual Report PDFs.",
-        "thesisImpact": "Mixed / Reassess",
-        "intrinsicValueImpact": "No valuation override applied pending full annual disclosure ingestion.",
+        "id": "SHINE:wcm-contraction-2083_84",
+        "topic": "Earnings Contraction (2083/84)",
+        "previousBelief": "Earnings stability near Rs 118.13 Cr.",
+        "newDiscovery": "Net profit contracted -83.3% YoY to Rs 19.76 Cr.",
+        "whyItMatters": "Requires margin, credit cost, and impairment verification.",
+        "thesisImpact": "Weakens",
+        "intrinsicValueImpact": "Requires downward DCF and relative valuation revision.",
         "fiscalYear": "2083/84",
-        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
-        "pageOrSection": "Knowledge Base Baseline",
-        "confidence": "medium",
-        "dateIdentified": "2026-12-08"
+        "sourceReport": "FY 2083/84 Statement",
+        "pageOrSection": "Profit & Loss",
+        "confidence": "high",
+        "dateIdentified": "2026-12-14"
       }
     ],
     "valuationImpacts": [
@@ -181,7 +182,7 @@
       "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
     },
     "verdict": "High-Quality Business at Fair Value",
-    "verdictRationale": "Overall Intelligence Score 55.3/100 reflects sound business execution, while current pricing (-65.1% MoS) sits within fair-value range.",
+    "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 1 thesis-change item(s), 0 risk flag(s).",
     "verdictAssumptions": [
       "Discount Rate: 12.0% WACC / 12.0% Cost of Equity (Nepal FD baseline 6.5%).",
       "Explicit 10-year growth starting at 3.0% tapering to 4.0% terminal.",

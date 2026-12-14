@@ -1,6 +1,6 @@
 # ACLBSL — FY 2083/84 Financial Distillation
-- Updated: 2026-11-27T21:28:36+05:45 (Asia/Kathmandu)
-- Document: Quarterly Report · Hash: `d837687aca72` · Validation: Verified
+- Updated: 2026-12-14T12:48:42+05:45 (Asia/Kathmandu)
+- Document: Quarterly Report · Hash: `4217d633c2ea` · Validation: Verified
 - Verdict: **High Risk – Avoid Further Consideration**
 
 ## Major Surprises & Hidden Opportunities

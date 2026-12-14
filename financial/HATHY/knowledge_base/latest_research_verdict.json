@@ -1,14 +1,14 @@
 {
   "symbol": "HATHY",
-  "updatedAt": "2026-11-27T15:25:24.424Z",
+  "updatedAt": "2026-12-14T12:48:41+05:45",
   "verdict": "High-Quality Business at Fair Value",
-  "verdictRationale": "Overall Intelligence Score 37.3/100 reflects sound business execution, while current pricing (-76.0% MoS) sits within fair-value range.",
+  "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 0 thesis-change item(s), 0 risk flag(s).",
   "intrinsicValueBase": 235.8,
   "marginOfSafetyPct": -76,
   "intelligence": {
     "symbol": "HATHY",
     "latestFiscalYear": "2083/84",
-    "generatedAt": "2026-11-27T15:25:24.419Z",
+    "generatedAt": "2026-12-14T12:48:41+05:45",
     "modelUsed": "gemini-3.1-flash-lite",
     "searchGrounded": false,
     "majorSurprises": [],
@@ -106,7 +106,7 @@
       "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
     },
     "verdict": "High-Quality Business at Fair Value",
-    "verdictRationale": "Overall Intelligence Score 37.3/100 reflects sound business execution, while current pricing (-76.0% MoS) sits within fair-value range.",
+    "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 0 thesis-change item(s), 0 risk flag(s).",
     "verdictAssumptions": [
       "Discount Rate: 11.0% WACC / 12.0% Cost of Equity (Nepal FD baseline 6.5%).",
       "Explicit 10-year growth starting at 8.5% tapering to 4.0% terminal.",

@@ -7,15 +7,24 @@ import { IntradayStore } from '../server/live/intradayStore.ts';
 import { PaperTradingStore } from '../server/live/paperTradingStore.ts';
 import { FloorSheetStore, normalizeAndValidateFloorSheetRows } from '../server/floorSheet/floorSheetStore.ts';
 import { computeMasterScreener } from '../server/fundamental/masterScreenerEngine.ts';
-import { FundamentalVault } from '../server/fundamental/fundamentalVault.ts';
+import {
+  FundamentalVault,
+  normalizeShareSansarSnapshot,
+} from '../server/fundamental/fundamentalVault.ts';
 import { RegulatoryKnowledgeBase } from '../server/fundamental/regulatoryKnowledgeBase.ts';
 import { MarketStore } from '../server/marketStore.ts';
+import { Phase5ArchiveStore } from '../server/phase5/archiveStore.ts';
 import { buildNDayFloorsheetUniverse } from '../server/floorSheet/nDayFloorsheetEngine.ts';
 import { classifyConsolidatedBreakout } from '../server/tradeDesk/breakoutDetectionEngine.ts';
 import { buildCompanyRiskNewsReport } from '../server/tradeDesk/companyRiskNewsService.ts';
 import { buildTradeDeskRecommendations } from '../server/tradeDesk/tradeDeskEngine.ts';
 import { buildTradeDeskIntelligence } from '../server/tradeDesk/liveRecommendationsEngine.ts';
 import { detectBullishBreakoutPatterns } from '../server/tradeDesk/patternBreakoutScanner.ts';
+import { runAdvancedWalkForwardBacktest } from '../server/live/advancedBacktester.ts';
+import {
+  buildCardBacktestCheck,
+  runSymbolBacktestCheck,
+} from '../server/tradeDesk/cardBacktestEngine.ts';
 import type { AnalyzerBar } from '../src/types/analyzer.ts';
 import type { MasterScreenerResponse, MasterScreenerRow } from '../src/types/fundamental.ts';
 import type { LiveStockQuantum, LiveTerminalSnapshot } from '../src/types/liveMarket.ts';
@@ -3289,6 +3298,680 @@ test('detectBullishBreakoutPatterns supports 6-session adaptive detection with 5
   assert.equal(shortKnifeRes.accumExplosive, null);
   assert.equal(shortKnifeRes.downtrendReversal, null);
 });
+
+test('StockDecisionDashboard computes N-day broker volumes, 3Y EPS/dividends, industry rank/peers, Deep/Fair Value, PEG, P/B, expected dividend, and honest missing-data guards', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    const floorSheetStore = new FloorSheetStore(tmpDir);
+    const vault = new FundamentalVault(tmpDir);
+    const regKb = new RegulatoryKnowledgeBase(tmpDir);
+    const phase5Archive = new Phase5ArchiveStore(tmpDir);
+    phase5Archive.init();
+
+    // Seed 22 trading sessions for 3 Commercial Banks (NABIL top, NMB mid-undervalued, WEAKBK bottom) + NOFILE (no filings)
+    const dates = Array.from({ length: 22 }, (_, i) => `2026-11-${String(i + 1).padStart(2, '0')}`);
+    for (let i = 0; i < dates.length; i++) {
+      const d = dates[i];
+      const nmbClose = i === dates.length - 1 ? 280.5 : 270 + (i % 4);
+      marketStore.saveDayRows(d, [
+        makePriceRow(d, 'NMB', {
+          name: 'NMB Bank Limited',
+          open: 274,
+          high: i === dates.length - 1 ? 282 : 276,
+          low: 269,
+          close: nmbClose,
+          ltp: nmbClose,
+          prev_close: 274,
+          diff_pct: i === dates.length - 1 ? 2.37 : 0.3,
+          volume: i === dates.length - 1 ? 120_000 : 50_000,
+          turnover: i === dates.length - 1 ? 33_660_000 : 13_700_000,
+          w52_high: 295,
+          w52_low: 225,
+        }),
+        makePriceRow(d, 'NABIL', {
+          name: 'Nabil Bank Limited',
+          open: 520,
+          high: 528,
+          low: 518,
+          close: 525,
+          ltp: 525,
+          prev_close: 520,
+          volume: 70_000,
+          turnover: 36_750_000,
+          w52_high: 560,
+          w52_low: 430,
+        }),
+        makePriceRow(d, 'WEAKBK', {
+          name: 'Weak Bank Limited',
+          open: 310,
+          high: 315,
+          low: 305,
+          close: 310,
+          ltp: 310,
+          prev_close: 310,
+          volume: 35_000,
+          turnover: 10_850_000,
+          w52_high: 360,
+          w52_low: 280,
+        }),
+        makePriceRow(d, 'NOFILE', {
+          name: 'No Filing Corp',
+          open: 410,
+          high: 422,
+          low: 408,
+          close: 420,
+          ltp: 420,
+          prev_close: 410,
+          diff_pct: 2.44,
+          volume: 95_000,
+          turnover: 39_900_000,
+          w52_high: 440,
+          w52_low: 320,
+        }),
+      ]);
+    }
+
+    // Seed 3-day multi-broker FloorSheet contracts for NMB (3 concentrated institutional buyers #52/#44/#17 vs 8 scattered retail sellers)
+    const fsDates = ['2026-11-20', '2026-11-21', '2026-11-22'];
+    fsDates.forEach((d, idx) => {
+      const contracts = [
+        { contractId: `${d}-1`, symbol: 'NMB', buyerBrokerId: '52', sellerBrokerId: '21', quantity: 5_000, rate: 275 + idx, amount: 5_000 * (275 + idx), tradingDate: d },
+        { contractId: `${d}-2`, symbol: 'NMB', buyerBrokerId: '52', sellerBrokerId: '32', quantity: 3_500, rate: 275.5 + idx, amount: 3_500 * (275.5 + idx), tradingDate: d },
+        { contractId: `${d}-3`, symbol: 'NMB', buyerBrokerId: '52', sellerBrokerId: '19', quantity: 3_500, rate: 276 + idx, amount: 3_500 * (276 + idx), tradingDate: d },
+        { contractId: `${d}-4`, symbol: 'NMB', buyerBrokerId: '44', sellerBrokerId: '11', quantity: 3_000, rate: 276 + idx, amount: 3_000 * (276 + idx), tradingDate: d },
+        { contractId: `${d}-5`, symbol: 'NMB', buyerBrokerId: '44', sellerBrokerId: '14', quantity: 2_500, rate: 276.5 + idx, amount: 2_500 * (276.5 + idx), tradingDate: d },
+        { contractId: `${d}-6`, symbol: 'NMB', buyerBrokerId: '44', sellerBrokerId: '28', quantity: 2_500, rate: 276.5 + idx, amount: 2_500 * (276.5 + idx), tradingDate: d },
+        { contractId: `${d}-7`, symbol: 'NMB', buyerBrokerId: '17', sellerBrokerId: '34', quantity: 2_500, rate: 277 + idx, amount: 2_500 * (277 + idx), tradingDate: d },
+        { contractId: `${d}-8`, symbol: 'NMB', buyerBrokerId: '17', sellerBrokerId: '41', quantity: 2_000, rate: 277 + idx, amount: 2_000 * (277 + idx), tradingDate: d },
+      ];
+      floorSheetStore.saveSession(
+        normalizeAndValidateFloorSheetRows(contracts, {
+          tradingDate: d,
+          source: 'NEPSE Official',
+          sourceUrl: null,
+        })
+      );
+    });
+
+    // Helper to seed FundamentalVault statements across multiple periods/FYs
+    const seedStatement = (
+      symbol: string,
+      companyName: string,
+      sector: string,
+      period: string,
+      eps: number,
+      bvps: number,
+      roe: number,
+      netProfitRaw: number,
+      revenueRaw: number,
+      pubDate: string
+    ) => {
+      const recs = normalizeShareSansarSnapshot({
+        companyId: symbol,
+        symbol,
+        companyName,
+        sector,
+        sourceUrl: 'https://example.com',
+        scrapedAt: `${pubDate}T10:00:00Z`,
+        periods: [period],
+        tabs: [
+          {
+            key: 'key_metrics',
+            title: 'Key Metrics',
+            headers: ['Particulars', period],
+            rows: [
+              { section: 'Ratios', particulars: 'Basic Earnings Per Share (EPS)', values: [String(eps)], numericValues: [eps], isSectionHeader: false },
+              { section: 'Ratios', particulars: 'Book Value Per Share', values: [String(bvps)], numericValues: [bvps], isSectionHeader: false },
+              { section: 'Ratios', particulars: 'Return on Equity (%)', values: [String(roe)], numericValues: [roe], isSectionHeader: false },
+              { section: 'Ratios', particulars: 'Share Capital', values: ['18000000000'], numericValues: [18_000_000_000], isSectionHeader: false },
+              { section: 'Ratios', particulars: 'Reserve and Surplus', values: ['9000000000'], numericValues: [9_000_000_000], isSectionHeader: false },
+              { section: 'Income', particulars: 'Net Profit', values: [String(netProfitRaw)], numericValues: [netProfitRaw], isSectionHeader: false },
+              { section: 'Income', particulars: 'Total Operating Income', values: [String(revenueRaw)], numericValues: [revenueRaw], isSectionHeader: false },
+            ],
+          },
+        ],
+      });
+      for (const r of recs) {
+        r.publicationDate = pubDate;
+        vault.upsertStatementRecord(r);
+      }
+    };
+
+    // NMB: 3 FYs + Q3 YoY showing rising EPS (+25%)
+    seedStatement('NMB', 'NMB Bank Limited', 'Commercial Banks', '4th Quarter 2080/2081', 16.2, 165, 11.2, 2_900_000_000, 11_000_000_000, '2024-08-05');
+    seedStatement('NMB', 'NMB Bank Limited', 'Commercial Banks', '4th Quarter 2081/2082', 19.8, 178, 12.8, 3_550_000_000, 12_500_000_000, '2025-08-05');
+    seedStatement('NMB', 'NMB Bank Limited', 'Commercial Banks', '3rd Quarter 2081/2082', 18.0, 174, 12.0, 2_400_000_000, 9_200_000_000, '2025-05-05');
+    seedStatement('NMB', 'NMB Bank Limited', 'Commercial Banks', '3rd Quarter 2082/2083', 24.5, 192, 14.8, 3_250_000_000, 10_800_000_000, '2026-05-05');
+
+    // NABIL (Industry Leader): strong ROE & EPS
+    seedStatement('NABIL', 'Nabil Bank Limited', 'Commercial Banks', '4th Quarter 2081/2082', 30.0, 225, 17.5, 6_800_000_000, 22_000_000_000, '2025-08-05');
+    seedStatement('NABIL', 'Nabil Bank Limited', 'Commercial Banks', '3rd Quarter 2082/2083', 34.0, 238, 18.4, 5_600_000_000, 18_500_000_000, '2026-05-05');
+
+    // WEAKBK (Industry Bottom): declining EPS (-40%) & high P/E (> 45x)
+    seedStatement('WEAKBK', 'Weak Bank Limited', 'Commercial Banks', '3rd Quarter 2081/2082', 10.5, 125, 7.2, 950_000_000, 4_200_000_000, '2025-05-05');
+    seedStatement('WEAKBK', 'Weak Bank Limited', 'Commercial Banks', '3rd Quarter 2082/2083', 5.8, 122, 4.1, 520_000_000, 3_600_000_000, '2026-05-05');
+
+    // Seed 3Y dividends for NMB (including duplicate FY format across KB + Phase5 to test deduplication!)
+    const addDiv = (sym: string, fy: string, bonus: number, cash: number, bcDate: string) => {
+      regKb.upsertCorporateAction({
+        id: `ca-${sym}-${fy}`,
+        symbol: sym,
+        companyName: `${sym} Bank`,
+        actionType: 'Dividend',
+        fiscalYear: fy,
+        bonusPct: bonus,
+        cashPct: cash,
+        rightRatioPct: null,
+        bookClosureDate: bcDate,
+        exDate: bcDate,
+        agmDate: null,
+        status: 'Approved',
+        headline: `${sym} ${fy} ${bonus}% bonus + ${cash}% cash dividend`,
+        sourceUrl: null,
+        sourceLabel: 'NEPSE',
+        method: 'Portal Feed',
+        retrievedAt: '2026-05-10T00:00:00Z',
+      });
+    };
+    addDiv('NMB', '2081/82', 5.0, 10.0, '2025-12-20');
+    addDiv('NMB', '2080/81', 4.0, 8.0, '2024-12-18');
+    addDiv('NMB', '2079/80', 0.0, 11.0, '2023-12-22');
+    addDiv('NABIL', '2081/82', 10.0, 12.0, '2025-12-15');
+    addDiv('WEAKBK', '2081/82', 0.0, 6.0, '2025-12-28');
+
+    // Also insert same FY in Phase5 using `2080/081` variant to assert normalization deduplicates cleanly
+    phase5Archive.upsertCorporateAction({
+      symbol: 'NMB',
+      sourcePortal: 'sharesansar',
+      actionType: 'Dividend',
+      fiscalYear: '2080/081',
+      announcedDateAd: '2024-11-10',
+      bookClosureDateAd: '2024-12-18',
+      meetingDateAd: null,
+      bonusPct: 4.0,
+      cashPct: 8.0,
+      rightRatioPct: null,
+      issueUnits: null,
+      headline: 'NMB FY 2080/081 Dividend Duplicate Check',
+      sourceUrl: null,
+      provenance: 'Confirmed Fact',
+      contentHash: 'hash-nmb-2080-081',
+    });
+
+    const masterScreener = computeMasterScreener(marketStore, vault, regKb, {
+      equityOnly: false,
+      benchmarkFdRatePct: 6.5,
+      annualWeightPct: 70,
+    });
+    const base = masterScreener.rows[0];
+    const findOrMake = (sym: string, ltp: number, sector: string, hasData: boolean): MasterScreenerRow => {
+      const existing = masterScreener.rows.find((r) => r.symbol === sym);
+      if (existing) {
+        const verdict = sym === 'WEAKBK' ? 'AVOID' : 'BUY';
+        const overallScore = sym === 'NABIL' ? 86 : sym === 'NMB' ? 76 : 32;
+        return {
+          ...existing,
+          ltp,
+          hasFundamentalData: hasData,
+          fundamentals: {
+            ...existing.fundamentals,
+            overallScore,
+            verdict,
+            lockInOverhangFlag: false,
+            regulatoryStanding: 'Clean',
+          },
+          comingQuarterOutlook: {
+            ...existing.comingQuarterOutlook,
+            direction: sym === 'WEAKBK' ? 'Blow Down' : 'Moderate Upside',
+          },
+        };
+      }
+      return {
+        ...base,
+        symbol: sym,
+        companyName: `${sym} Corp`,
+        sector,
+        ltp,
+        hasFundamentalData: false,
+        valuation: {
+          ...base.valuation,
+          compositeFairValue: null,
+          marginOfSafetyPct: null,
+          pe: null,
+          pb: null,
+          peg: null,
+        },
+        earnings: {
+          ...base.earnings,
+          eps: null,
+          bvps: null,
+          epsYoyPct: null,
+          epsCagr3yPct: null,
+          netProfitYoyPct: null,
+        },
+        fundamentals: {
+          ...base.fundamentals,
+          overallScore: 0,
+          verdict: 'HOLD',
+          roePct: null,
+          netMarginPct: null,
+          lockInOverhangFlag: false,
+          regulatoryStanding: 'Clean',
+        },
+        comingQuarterOutlook: {
+          ...base.comingQuarterOutlook,
+          direction: 'Balanced',
+        },
+      };
+    };
+
+    const hydratedScreener: MasterScreenerResponse = {
+      ...masterScreener,
+      marketDate: '2026-11-22',
+      rows: [
+        findOrMake('NMB', 280.5, 'Commercial Banks', true),
+        findOrMake('NABIL', 525, 'Commercial Banks', true),
+        findOrMake('WEAKBK', 310, 'Commercial Banks', true),
+        findOrMake('NOFILE', 420, 'Hydropower', false),
+      ],
+    };
+
+    const liveSnapshot: LiveTerminalSnapshot = {
+      summary: {
+        tradingDate: '2026-11-22',
+        observedAt: '2026-11-22T09:00:00Z',
+        nepseAsOf: '14:45:00',
+        marketStatus: 'OPEN',
+        dataMode: 'LIVE',
+        sourceName: 'TestFeed',
+        sourceLatencyMs: 15,
+        pollIntervalMs: 15000,
+        sessionProgressPct: 85,
+        timeNormalized: false,
+        baselineHorizon: '5d',
+        baselineWindowLabel: '5D',
+        nepseIndex: {
+          id: 58,
+          name: 'NEPSE Index',
+          currentValue: 2740,
+          change: 22,
+          perChange: 0.81,
+          high: 2745,
+          low: 2718,
+          previousClose: 2718,
+        },
+        sensitiveIndex: null,
+        floatIndex: null,
+        sensitiveFloatIndex: null,
+        sectorIndices: [],
+        totalTurnover: 4_200_000_000,
+        totalVolume: 8_000_000,
+        totalTransactions: 36_000,
+        totalScripsTraded: 290,
+        advancers: 170,
+        decliners: 55,
+        unchanged: 15,
+        adRatio: 3.09,
+        breadthPct: 75,
+        buyingPressurePct: 68,
+        sellingPressurePct: 20,
+        neutralPressurePct: 12,
+        sentimentScore: 74,
+        sentimentLabel: 'Bullish',
+        sentimentExplanation: 'Broad strength',
+        fiveMinuteShiftSummary: 'Steady bids',
+        unavailableLimitations: [],
+        lastError: null,
+      },
+      stocks: [
+        makeStockQuantum('NMB', {
+          sector: 'Commercial Banks',
+          ltp: 280.5,
+          open: 274,
+          high: 282,
+          low: 273,
+          prevClose: 274,
+          changePct: 2.37,
+          closePosPct: 83,
+          vwap: 278,
+          vwapSpreadPct: 0.9,
+          volume: 120_000,
+          turnover: 33_660_000,
+          rvol: 2.4,
+          rto: 2.45,
+        }),
+        makeStockQuantum('NOFILE', {
+          sector: 'Hydropower',
+          ltp: 420,
+          open: 410,
+          high: 422,
+          low: 409,
+          prevClose: 410,
+          changePct: 2.44,
+          closePosPct: 85,
+          vwap: 416,
+          vwapSpreadPct: 0.96,
+          volume: 95_000,
+          turnover: 39_900_000,
+          rvol: 2.1,
+          rto: 2.1,
+        }),
+      ],
+      categoryCounts: {
+        all: 2,
+        early_momentum: 2,
+        volume_breakouts: 2,
+        turnover_explosion: 2,
+        price_breakout: 2,
+        accumulation_like: 1,
+        selling_pressure: 0,
+        high_rvol: 2,
+        high_rto: 2,
+        momentum_reversal: 0,
+        unusual_activity: 2,
+        potential_breakout: 1,
+        weakening_momentum: 0,
+      },
+      sectorRotations: [
+        {
+          sector: 'Commercial Banks',
+          currentSharePct: 28,
+          avg5dSharePct: 22,
+          avg20dSharePct: 20,
+          shareDelta5dPct: 6,
+          shareDelta20dPct: 8,
+          indexChangePct: 1.5,
+          avgChangePct: 1.4,
+          breadthRatio: 0.8,
+          turnover: 1_100_000_000,
+          rotationPhase: 'Rotating In (Leading)',
+          topLeaders: [{ symbol: 'NMB', changePct: 2.37, rvol: 2.4, turnover: 33_660_000 }],
+        },
+      ],
+      dataQuality: {
+        activeSource: 'TestFeed',
+        fallbackActive: false,
+        fallbackReason: null,
+        lastSuccessAt: '2026-11-12T09:00:00Z',
+        pollLatencyMs: 15,
+        avgLatencyMs: 15,
+        totalPolls: 1,
+        failedPolls: 0,
+        consecutiveFailures: 0,
+        uptimePct: 100,
+        stocksTotal: 2,
+        stocksWithVolume: 2,
+        missingVwapCount: 0,
+        missingTxCount: 0,
+        staleQuoteCount: 0,
+        inconsistentCount: 0,
+        recentPolls: [],
+      },
+      pulses: [],
+      alerts: [],
+      rules: [],
+    };
+
+    const res = buildTradeDeskRecommendations({
+      marketStore,
+      floorSheetStore,
+      phase5Archive,
+      fundamentalVault: vault,
+      regulatoryKb: regKb,
+      liveSnapshot,
+      masterScreener: hydratedScreener,
+      lookbackDays: 10,
+      deployBudgetNpr: 200_000,
+      minAvgTurnCr: 0.1,
+    });
+
+    const nmb = res.todaysTradingScripts.find((s) => s.symbol === 'NMB');
+    assert.ok(
+      nmb,
+      `NMB missing: todays=[${res.todaysTradingScripts.map((s) => s.symbol).join(',')}] sell=[${res.todaysSellScripts.map((s) => `${s.symbol}:${s.sellReasons.join('|')}`).join(',')}] conc=[${res.concentratedVolumeBuys.map((s) => s.symbol).join(',')}] verdict=${hydratedScreener.rows.find((r) => r.symbol === 'NMB')?.fundamentals.verdict}`
+    );
+    assert.ok(nmb.decisionDashboard, 'NMB should include StockDecisionDashboard');
+    const dd = nmb.decisionDashboard;
+
+    // 1. N-day Trading Volume & ALL active brokers breakdown (11 active brokers: #52, #44, #17 buyers + 8 retail sellers)
+    assert.equal(dd.volumeBrokerAnalysis.sessionsUsed, 3);
+    assert.equal(dd.volumeBrokerAnalysis.totalVolumeShares, 73_500);
+    assert.equal(dd.volumeBrokerAnalysis.activeBrokersCount, 11);
+    assert.equal(dd.volumeBrokerAnalysis.brokers.length, 11);
+    const br52 = dd.volumeBrokerAnalysis.brokers.find((b) => b.brokerId === '52');
+    const br21 = dd.volumeBrokerAnalysis.brokers.find((b) => b.brokerId === '21');
+    assert.ok(br52 && br52.buyQty === 36_000 && br52.netQty === 36_000 && br52.stance === 'Accumulating');
+    assert.ok(br21 && br21.sellQty === 15_000 && br21.netQty === -15_000 && br21.stance === 'Distributing');
+
+    // 2. Fundamentals: TTM vs Latest Qtr EPS, P/E, P/B, PEG (>0 growth), 3Y EPS, deduplicated 3Y dividends, YoY growth, Industry Avg
+    assert.equal(dd.fundamentalPerformance.hasFinancialData, true);
+    assert.equal(dd.fundamentalPerformance.epsTtm, 24.5);
+    assert.ok((dd.fundamentalPerformance.epsLatestQuarter ?? 0) < 24.5); // Q3 unannualized < TTM annualized
+    assert.ok((dd.fundamentalPerformance.peRatio ?? 0) > 10 && (dd.fundamentalPerformance.peRatio ?? 0) < 13);
+    assert.ok((dd.fundamentalPerformance.pbRatio ?? 0) > 1.3 && (dd.fundamentalPerformance.pbRatio ?? 0) < 1.7);
+    assert.ok((dd.fundamentalPerformance.pegRatio ?? 0) > 0 && (dd.fundamentalPerformance.pegRatio ?? 0) < 1.0);
+    assert.equal(dd.fundamentalPerformance.historicalEps3Y.length, 3);
+    assert.equal(dd.fundamentalPerformance.dividendHistory3Y.length, 3); // deduplicated 2080/081 + 2080/81
+    assert.ok((dd.fundamentalPerformance.latestQuarterYoY?.epsGrowthPct ?? 0) > 30);
+    assert.ok(dd.fundamentalPerformance.industryAverage.avgPe !== null);
+    assert.ok(dd.fundamentalPerformance.industryAverage.avgPb !== null);
+
+    // 3. Industry Benchmarking: Ranked among 3 Commercial Banks (Top NABIL, Bottom WEAKBK)
+    assert.equal(dd.industryBenchmark.sector, 'Commercial Banks');
+    assert.equal(dd.industryBenchmark.rankedCompaniesCount, 3);
+    assert.equal(dd.industryBenchmark.topCompany?.symbol, 'NABIL');
+    assert.equal(dd.industryBenchmark.bottomCompany?.symbol, 'WEAKBK');
+    assert.ok(dd.industryBenchmark.rank !== null && dd.industryBenchmark.rank >= 1 && dd.industryBenchmark.rank <= 3);
+
+    // 4. Deep Value, Fair Value, Upside % & Expected Dividend
+    assert.ok(dd.valuationInsights.deepValue !== null && dd.valuationInsights.fairValue !== null);
+    assert.ok(dd.valuationInsights.deepValue < dd.valuationInsights.fairValue);
+    assert.ok(dd.valuationInsights.expectedDividend.expectedTotalPct !== null);
+    assert.ok(['High', 'Moderate'].includes(dd.valuationInsights.expectedDividend.confidence));
+
+    // 5. Honest Insufficient Data handling when filings missing (NOFILE)
+    const nofile = res.todaysTradingScripts.find((s) => s.symbol === 'NOFILE');
+    assert.ok(nofile?.decisionDashboard, 'NOFILE should include StockDecisionDashboard with explicit Insufficient Data');
+    assert.equal(nofile.decisionDashboard.valuationInsights.valuationStatus, 'Insufficient Data');
+    assert.equal(nofile.decisionDashboard.valuationInsights.deepValue, null);
+    assert.equal(nofile.decisionDashboard.valuationInsights.fairValue, null);
+    assert.equal(nofile.decisionDashboard.fundamentalPerformance.pegRatio, null);
+    assert.equal(nofile.decisionDashboard.valuationInsights.expectedDividend.expectedTotalPct, null);
+    assert.equal(nofile.decisionDashboard.valuationInsights.expectedDividend.confidence, 'Insufficient Data');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('runAdvancedWalkForwardBacktest handles omitted slippagePct without NaN and excludes non-equity debentures', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    // Seed 50 sessions with an equity coiled breakout + a debenture SBLD2091
+    for (let i = 0; i < 50; i++) {
+      const month = i < 30 ? '10' : '11';
+      const day = i < 30 ? i + 1 : i - 29;
+      const date = `2026-${month}-${String(day).padStart(2, '0')}`;
+      const isSpike = i === 34 || i === 42;
+      const baseClose = 400 + (i >= 35 && i < 42 ? (i - 34) * 5 : i >= 43 ? 35 + (i - 42) * 4 : (i % 2 === 0 ? 1 : -1));
+      const close = isSpike ? baseClose + 12 : baseClose;
+      marketStore.saveDayRows(date, [
+        makePriceRow(date, 'COILEQ', {
+          open: baseClose - 1,
+          high: isSpike ? close + 2 : baseClose + 3,
+          low: baseClose - 3,
+          close,
+          ltp: close,
+          prev_close: baseClose - 1,
+          diff_pct: isSpike ? 3.0 : 0.25,
+          volume: isSpike ? 140_000 : 35_000,
+          turnover: isSpike ? close * 140_000 : close * 35_000,
+        }),
+        makePriceRow(date, 'SBLD2091', {
+          name: '8.5% Sanima Bank Debenture 2091',
+          open: 1000,
+          high: 1025,
+          low: 995,
+          close: isSpike ? 1025 : 1005,
+          ltp: isSpike ? 1025 : 1005,
+          prev_close: 1000,
+          diff_pct: isSpike ? 2.5 : 0.5,
+          volume: isSpike ? 80_000 : 12_000,
+          turnover: isSpike ? 82_000_000 : 12_060_000,
+        }),
+      ]);
+    }
+
+    const res = runAdvancedWalkForwardBacktest(marketStore, {
+      strategyId: 'consolidated_coil_breakout',
+      lookbackSessions: 45,
+      holdingDays: 5,
+      stopLossPct: 4.0,
+      takeProfitPct: 8.5,
+      // slippagePct intentionally omitted to test finite fallback
+    });
+
+    assert.ok(Number.isFinite(res.totalNetReturnPct), 'totalNetReturnPct must be finite');
+    assert.ok(Number.isFinite(res.winRatePct), 'winRatePct must be finite');
+    assert.ok(Number.isFinite(res.endingEquityNpr), 'endingEquityNpr must be finite');
+    assert.ok(res.equityCurve.length > 0);
+    for (const pt of res.equityCurve) {
+      assert.ok(Number.isFinite(pt.equityNpr), 'equityCurve point equityNpr must be finite');
+    }
+    for (const t of res.trades) {
+      assert.notEqual(t.symbol, 'SBLD2091', 'debenture symbols must be excluded');
+      assert.ok(Number.isFinite(t.netPnlNpr), 'trade netPnlNpr must be finite');
+      assert.ok(Number.isFinite(t.netReturnPct), 'trade netReturnPct must be finite');
+    }
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('runSymbolBacktestCheck and StockDecisionDashboard.backtestCheck compute causal W/L stats and NEPSE fees', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    // Build 48 sessions for SHPC with 2 clear breakout triggers: 1 Win (TP hit) + 1 Loss (SL hit)
+    let lastClose = 300;
+    for (let i = 0; i < 48; i++) {
+      const month = i < 30 ? '10' : '11';
+      const day = i < 30 ? i + 1 : i - 29;
+      const date = `2026-${month}-${String(day).padStart(2, '0')}`;
+      let open = 300;
+      let high = 303;
+      let low = 297;
+      let close = 300;
+      let volume = 30_000;
+
+      if (i === 28) {
+        // Trigger 1: 20D high breakout with RVOL >= 1.2 & closePos >= 60
+        open = 301;
+        high = 311;
+        low = 300;
+        close = 310;
+        volume = 110_000;
+      } else if (i === 30) {
+        // Trigger 1 hits +10% Take Profit (> 9.5%)
+        open = 312;
+        high = 345;
+        low = 311;
+        close = 338;
+        volume = 90_000;
+      } else if (i >= 31 && i <= 37) {
+        // Quiet consolidation around 325
+        open = 324;
+        high = 327;
+        low = 322;
+        close = 325;
+        volume = 28_000;
+      } else if (i === 38) {
+        // Trigger 2: breakout_20d_rvol above 20D high (345*0.99=341.55) within +10% circuit
+        open = 326;
+        high = 347;
+        low = 325;
+        close = 345;
+        volume = 160_000;
+      } else if (i === 39) {
+        // Trigger 2 hits -6% Stop Loss immediately (< -4.5%)
+        open = 340;
+        high = 341;
+        low = 320;
+        close = 322;
+        volume = 85_000;
+      } else if (i > 39) {
+        open = 322;
+        high = 326;
+        low = 320;
+        close = 324;
+        volume = 32_000;
+      }
+
+      const prevRef = lastClose;
+      marketStore.saveDayRows(date, [
+        makePriceRow(date, 'SHPC', {
+          open,
+          high,
+          low,
+          close,
+          ltp: close,
+          prev_close: prevRef,
+          diff_pct: ((close - prevRef) / prevRef) * 100,
+          vwap: (open + high + low + close) / 4,
+          volume,
+          turnover: close * volume,
+        }),
+      ]);
+      lastClose = close;
+    }
+
+    const symRes = runSymbolBacktestCheck({
+      marketStore,
+      symbol: 'SHPC',
+      strategyId: 'breakout_20d_rvol',
+      lookbackSessions: 45,
+      holdingDays: 7,
+      stopLossPct: 4.5,
+      takeProfitPct: 9.5,
+    });
+
+    assert.equal(symRes.symbol, 'SHPC');
+    assert.equal(symRes.stopLossPctUsed, 4.5);
+    assert.equal(symRes.takeProfitPctUsed, 9.5);
+    assert.ok(symRes.totalTrades >= 2, `Expected >=2 causal trades, got ${symRes.totalTrades}`);
+    assert.ok(symRes.winsCount >= 1, 'Expected at least 1 Win');
+    assert.ok(symRes.lossesCount >= 1, 'Expected at least 1 Loss');
+    assert.equal(symRes.winsCount + symRes.lossesCount, symRes.totalTrades);
+    assert.ok(symRes.recentTrades.some((t) => t.outcome === 'Win' && t.exitReason === 'Take Profit'));
+    assert.ok(symRes.recentTrades.some((t) => t.outcome === 'Loss' && t.exitReason === 'Stop Loss'));
+
+    const cardCheck = buildCardBacktestCheck({
+      marketStore,
+      symbol: 'SHPC',
+      methodId: 'breakout_momentum',
+      setupLabel: '20-Day Breakout + RVOL',
+      strategyMatches: ['momentum_trading'],
+      planEntry: 324,
+      planStopLoss: 308,
+      planTarget1: 360,
+    });
+
+    assert.ok(cardCheck.strategyBacktest.totalTrades >= 0);
+    assert.equal(
+      cardCheck.strategyBacktest.winsCount + cardCheck.strategyBacktest.lossesCount,
+      cardCheck.strategyBacktest.totalTrades
+    );
+    assert.ok(cardCheck.strategyBacktest.regimeBreakdown.length === 3);
+    assert.equal(cardCheck.symbolBacktest.symbol, 'SHPC');
+    assert.ok(cardCheck.symbolBacktest.winsCount >= 1);
+    assert.ok(cardCheck.symbolBacktest.lossesCount >= 1);
+    assert.ok(['Strong Historical Edge', 'Moderate Historical Edge', 'Weak Historical Edge', 'Insufficient Sample'].includes(cardCheck.verdict));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 
 
 

@@ -630,6 +630,16 @@ export function buildNDayFloorsheetUniverse(params: {
       ? `Estimated ${sessionsPresent}D floorsheet net broker accumulation (${topAccumTotalNetShares.toLocaleString()} shares across top ${topAccumBrokers.length} buyers) measured against ${capitalStructure.floatSource} (${floatedShares.toLocaleString()} floated / ${paidUpShares?.toLocaleString() ?? '—'} paid-up shares). Prior inventory & off-market DP transfers remain unobservable.`
       : `Estimated ${sessionsPresent}D floorsheet flow only; verified public float split unavailable in SQLite, so % of float is marked Unverified rather than guessed.`;
 
+    const brokerVolumeLedger = [...fullLedgerRows]
+      .sort(
+        (a, b) =>
+          b.buyQty + b.sellQty - (a.buyQty + a.sellQty) ||
+          b.buyValueCr + b.sellValueCr - (a.buyValueCr + a.sellValueCr)
+      )
+      .slice(0, 50);
+    const ledgerBuyQtySum = fullLedgerRows.reduce((acc, b) => acc + b.buyQty, 0);
+    const ledgerSellQtySum = fullLedgerRows.reduce((acc, b) => acc + b.sellQty, 0);
+
     const item: NDayFloorsheetSymbolIntel = {
       symbol,
       companyName: symMeta?.companyName || latest.companyName || symbol,
@@ -639,8 +649,8 @@ export function buildNDayFloorsheetUniverse(params: {
       sessionsPresent,
       totalTurnoverCr,
       totalVolume,
-      cumulativeBuyQty: totalVolume,
-      cumulativeSellQty: totalVolume,
+      cumulativeBuyQty: ledgerBuyQtySum > 0 ? ledgerBuyQtySum : totalVolume,
+      cumulativeSellQty: ledgerSellQtySum > 0 ? ledgerSellQtySum : totalVolume,
       avgDailyTurnoverCr,
       avgNas,
       latestNas: round2(latest.metrics.nas),
@@ -654,6 +664,9 @@ export function buildNDayFloorsheetUniverse(params: {
       topSellers,
       brokerNetLedger,
       topDistributingBrokers,
+      activeBrokersCount: fullLedgerRows.length,
+      datesUsed,
+      brokerVolumeLedger,
       topAccumTotalNetShares,
       topAccumTotalNetValueCr,
       topAccumPctOfPaidUp,

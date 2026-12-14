@@ -36,6 +36,7 @@ import {
   type TrendDailyBar,
 } from '../../types/tradeDesk';
 import { PatternSetupCardVisual } from './PatternSetupCardVisual';
+import { StockDecisionDashboardSection } from './StockDecisionDashboardSection';
 
 interface TodayTradeScriptsPanelProps {
   data: TradeDeskResponse | null;
@@ -1702,6 +1703,13 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                         );
                       })()}
 
+                      {/* STOCK DECISION DASHBOARD: VALUATION, MULTIPLES/PEG, BROKER VOLUME, 3Y EPS/DIV & INDUSTRY RANK */}
+                      <StockDecisionDashboardSection
+                        recommendation={rec}
+                        onInspectSymbol={onInspectSymbol}
+                        lookbackDays={lookbackDays}
+                      />
+
                       {isPatternFocusTab && matchedPat && (
                         <PatternSetupCardVisual symbol={rec.symbol} pattern={matchedPat} compact />
                       )}
@@ -3157,6 +3165,17 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                                   ? `MOS ${fmtPct(rec.fundamental.marginOfSafetyPct, 0)} · ${rec.fundamental.comingQuarterDirection}`
                                   : 'Price/Flow Setup'}
                               </div>
+                              {rec.decisionDashboard && (
+                                <div className="text-[10px] text-slate-600 dark:text-slate-300">
+                                  {rec.decisionDashboard.valuationInsights.valuationStatus}
+                                  {rec.decisionDashboard.fundamentalPerformance.pegRatio !== null
+                                    ? ` · PEG ${rec.decisionDashboard.fundamentalPerformance.pegRatio.toFixed(1)}x`
+                                    : ''}
+                                  {rec.decisionDashboard.industryBenchmark.rank !== null
+                                    ? ` · #${rec.decisionDashboard.industryBenchmark.rank}/${rec.decisionDashboard.industryBenchmark.rankedCompaniesCount}`
+                                    : ''}
+                                </div>
+                              )}
                               {rec.phase5Intel && (
                                 <div className="text-[10px] text-blue-600 dark:text-blue-400">
                                   P5 +{rec.phase5Intel.bullFactsCount + rec.phase5Intel.positiveNewsCount} / -{rec.phase5Intel.bearFactsCount + rec.phase5Intel.negativeNewsCount}
@@ -3302,6 +3321,12 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                                     </div>
                                   </div>
                                 </div>
+                                <StockDecisionDashboardSection
+                                  recommendation={rec}
+                                  onInspectSymbol={onInspectSymbol}
+                                  lookbackDays={lookbackDays}
+                                  defaultExpanded
+                                />
                               </td>
                             </tr>
                           )}

@@ -125,7 +125,10 @@ export function normalizeBacktestRequest(
     takeProfitPct: Math.max(1.5, Math.min(30, Number(raw.takeProfitPct) || 7.0)),
     minRvol: Math.max(0.8, Math.min(5, Number(raw.minRvol) || 1.3)),
     minTurnoverNpr: Math.max(200_000, Number(raw.minTurnoverNpr) || 2_000_000),
-    slippagePct: Math.max(0, Math.min(1.5, Number(raw.slippagePct) ?? 0.15)),
+    slippagePct: Math.max(
+      0,
+      Math.min(1.5, Number.isFinite(Number(raw.slippagePct)) ? Number(raw.slippagePct) : 0.15)
+    ),
     cgtRatePct: raw.cgtRatePct === 5 ? 5 : 7.5,
     initialCapitalNpr: Math.max(50_000, Math.min(50_000_000, Number(raw.initialCapitalNpr) || 500_000)),
     maxPositions: Math.max(1, Math.min(12, Math.round(Number(raw.maxPositions) || 5))),

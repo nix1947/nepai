@@ -150,7 +150,8 @@ export function runAdvancedWalkForwardBacktest(
   const takeProfitPct = Math.max(2, Math.min(35, Number(rawInput.takeProfitPct) || 8.5));
   const minRvol = Math.max(0.8, Math.min(5, Number(rawInput.minRvol) || 1.3));
   const minTurnoverNpr = Math.max(200_000, Number(rawInput.minTurnoverNpr) || 2_000_000);
-  const slippagePct = Math.max(0, Math.min(1.5, Number(rawInput.slippagePct) ?? 0.15));
+  const rawSlip = Number(rawInput.slippagePct);
+  const slippagePct = Math.max(0, Math.min(1.5, Number.isFinite(rawSlip) ? rawSlip : 0.15));
   const cgtRatePct: 7.5 | 5 = rawInput.cgtRatePct === 5 ? 5 : 7.5;
   const initialCapitalNpr = Math.max(50_000, Math.min(50_000_000, Number(rawInput.initialCapitalNpr) || 500_000));
   const maxPositions = Math.max(1, Math.min(12, Math.round(Number(rawInput.maxPositions) || 5)));
@@ -301,6 +302,9 @@ export function runAdvancedWalkForwardBacktest(
     const candidates: Array<{ row: PriceRow; score: number }> = [];
     for (const r of dayRows) {
       if (r.close <= 0 || r.volume <= 0) continue;
+      if (/^(?:[A-Z]{2,8}(?:20)?[89]\d(?:\/\d{2,4})?[A-Z/]*|[A-Z]{1,5}(?:MF|SY|EF|HF|BF|GF|SF|VF|GS|IF)\d+|C30MF|H8020|NMB50|RBBF40|LSH12)$|MF\d+$|DEB\d*$/i.test(r.symbol)) {
+        continue;
+      }
       let st = states.get(r.symbol);
       if (!st) {
         st = {

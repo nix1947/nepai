@@ -465,6 +465,9 @@ export interface NDayFloorsheetSymbolIntel {
   }>;
   brokerNetLedger: SymbolBrokerAccumRow[];
   topDistributingBrokers: SymbolBrokerAccumRow[];
+  activeBrokersCount?: number;
+  datesUsed?: string[];
+  brokerVolumeLedger?: SymbolBrokerAccumRow[];
   topAccumTotalNetShares: number;
   topAccumTotalNetValueCr: number;
   topAccumPctOfPaidUp: number | null;

@@ -640,6 +640,7 @@ export interface TradeDeskRecommendation {
     headlineNote: string | null;
     corporateActionNote: string | null;
   };
+  decisionDashboard?: StockDecisionDashboard;
   plan: {
     entryZoneLow: number;
     entryZoneHigh: number;
@@ -657,6 +658,285 @@ export interface TradeDeskRecommendation {
   };
   reasons: string[];
   riskNotes: string[];
+}
+
+export interface DecisionDashboardBrokerRow {
+  brokerId: string;
+  totalVolumeShares: number;
+  totalValueCr: number;
+  buyQty: number;
+  sellQty: number;
+  netQty: number;
+  buyValueCr: number;
+  sellValueCr: number;
+  netValueCr: number;
+  avgBuyRate: number;
+  avgSellRate: number;
+  buyDays: number;
+  sellDays: number;
+  netBuyDays: number;
+  shareOfTotalVolPct: number;
+  pctOfFloatedShares: number | null;
+  stance: 'Accumulating' | 'Distributing' | 'Two-Way';
+}
+
+export interface DecisionDashboardHistoricalEpsRow {
+  fiscalYear: string;
+  periodLabel: string;
+  basis: 'Audited Annual' | 'Q4 Full-Year' | 'Latest FY Quarter';
+  publicationDate: string | null;
+  eps: number | null;
+  netProfitCr: number | null;
+  bvps: number | null;
+  roePct: number | null;
+}
+
+export interface DecisionDashboardDividendRow {
+  fiscalYear: string;
+  bonusPct: number;
+  cashPct: number;
+  totalPct: number;
+  bookClosureDate: string | null;
+  dividendYieldAtLtpPct: number | null;
+  headline: string;
+  source: string;
+}
+
+export interface IndustryBenchmarkPeerMetrics {
+  symbol: string;
+  companyName: string;
+  ltp: number | null;
+  compositeScore: number;
+  eps: number | null;
+  pe: number | null;
+  pb: number | null;
+  peg: number | null;
+  roePct: number | null;
+  netMarginPct: number | null;
+  latestDividendYieldPct: number | null;
+  expectedDividendPct: number | null;
+  fairValue: number | null;
+  upsideToFairValuePct: number | null;
+  asOfPeriod: string | null;
+}
+
+export interface StockDecisionDashboard {
+  asOfMarketDate: string;
+  volumeBrokerAnalysis: {
+    lookbackDays: number;
+    sessionsUsed: number;
+    dateRangeLabel: string | null;
+    dataSourceMode: 'Full Contract Ledger' | 'Daily Top-5 Summary Fallback' | 'Market EOD Only';
+    totalVolumeShares: number;
+    totalTurnoverCr: number;
+    avgDailyVolumeShares: number;
+    avgDailyTurnoverCr: number;
+    netAccumulatedShares: number;
+    netAccumulatedCr: number;
+    top3BuyerSharePct: number | null;
+    top3SellerSharePct: number | null;
+    avgNas: number | null;
+    avgDrs: number | null;
+    netFlowTrend:
+      | 'Strong Net Accumulation'
+      | 'Moderate Accumulation'
+      | 'Balanced Two-Way'
+      | 'Moderate Distribution'
+      | 'Heavy Distribution'
+      | 'Insufficient Floorsheet Data';
+    trendSummary: string;
+    activeBrokersCount: number;
+    brokers: DecisionDashboardBrokerRow[];
+  };
+  fundamentalPerformance: {
+    hasFinancialData: boolean;
+    asOfPeriod: string | null;
+    publicationDate: string | null;
+    dataSource: string | null;
+    isTrailingAnnualized: boolean;
+    epsTtm: number | null;
+    epsLatestQuarter: number | null;
+    epsLatestQuarterLabel: string | null;
+    peRatio: number | null;
+    peLatestQuarter: number | null;
+    pbRatio: number | null;
+    bvps: number | null;
+    pegRatio: number | null;
+    pegGrowthBasisPct: number | null;
+    pegBasisNote: string;
+    roePct: number | null;
+    roaPct: number | null;
+    netMarginPct: number | null;
+    latestQuarterYoY: {
+      currentPeriod: string | null;
+      priorPeriod: string | null;
+      publicationDate: string | null;
+      epsCurrent: number | null;
+      epsPrior: number | null;
+      epsGrowthPct: number | null;
+      netProfitCurrentCr: number | null;
+      netProfitPriorCr: number | null;
+      netProfitGrowthPct: number | null;
+      revenueCurrentCr: number | null;
+      revenuePriorCr: number | null;
+      revenueGrowthPct: number | null;
+      roeCurrentPct: number | null;
+      roePriorPct: number | null;
+      roeDeltaPp: number | null;
+    } | null;
+    historicalEps3Y: DecisionDashboardHistoricalEpsRow[];
+    dividendHistory3Y: DecisionDashboardDividendRow[];
+    latestDividendYieldPct: number | null;
+    industryAverage: {
+      sector: string;
+      companyCount: number;
+      companiesWithFundamentals: number;
+      avgEps: number | null;
+      avgPe: number | null;
+      avgPb: number | null;
+      avgPeg: number | null;
+      avgRoePct: number | null;
+      avgNetMarginPct: number | null;
+      avgDividendYieldPct: number | null;
+    };
+  };
+  industryBenchmark: {
+    sector: string;
+    scopeLabel: string;
+    rank: number | null;
+    totalCompanies: number;
+    rankedCompaniesCount: number;
+    percentileRank: number | null;
+    selected: IndustryBenchmarkPeerMetrics;
+    topCompany: IndustryBenchmarkPeerMetrics | null;
+    bottomCompany: IndustryBenchmarkPeerMetrics | null;
+  };
+  valuationInsights: {
+    asOfDate: string;
+    ltp: number;
+    deepValue: number | null;
+    deepValueBasis: string | null;
+    fairValue: number | null;
+    fairValueBasis: string | null;
+    upsideToFairValuePct: number | null;
+    upsideToDeepValuePct: number | null;
+    valuationStatus: 'Undervalued' | 'Fairly Valued' | 'Overvalued' | 'Insufficient Data';
+    insufficiencyReason: string | null;
+    expectedDividend: {
+      expectedTotalPct: number | null;
+      expectedCashPct: number | null;
+      expectedBonusPct: number | null;
+      estimatedYieldAtLtpPct: number | null;
+      payoutRatioBasisPct: number | null;
+      earningsCoverageRatio: number | null;
+      confidence: 'High' | 'Moderate' | 'Low' | 'Insufficient Data';
+      basisNote: string;
+      insufficientReason: string | null;
+    };
+    peerValuationComparison: {
+      vsTopExpectedDividendDiffPct: number | null;
+      vsBottomExpectedDividendDiffPct: number | null;
+      vsTopFairUpsideDiffPpp: number | null;
+      vsBottomFairUpsideDiffPpp: number | null;
+      vsIndustryPePctDiff: number | null;
+      vsIndustryPbPctDiff: number | null;
+      summaryNote: string;
+    };
+  };
+  decisionIntelligence: {
+    keyInsight: string;
+    valuationVerdict: 'Undervalued' | 'Fairly Valued' | 'Overvalued' | 'Insufficient Data';
+    positiveSignals: string[];
+    negativeSignals: string[];
+    riskFlags: Array<{
+      code: string;
+      severity: 'high' | 'medium';
+      label: string;
+      detail: string;
+    }>;
+    dataCompletenessPct: number;
+    dataCaveats: string[];
+  };
+  backtestCheck?: CardBacktestCheck;
+}
+
+export interface BacktestTradeLogItem {
+  symbol: string;
+  entryDate: string;
+  exitDate: string;
+  holdingDays: number;
+  entryPrice: number;
+  exitPrice: number;
+  netReturnPct: number;
+  netPnlNpr: number;
+  outcome: 'Win' | 'Loss';
+  exitReason: string;
+}
+
+export interface StrategyBacktestSummary {
+  strategyId: string;
+  strategyName: string;
+  mappedFromLabel: string;
+  evaluatedFrom: string;
+  evaluatedTo: string;
+  sessionsEvaluated: number;
+  totalTrades: number;
+  winsCount: number;
+  lossesCount: number;
+  winRatePct: number;
+  avgWinPct: number;
+  avgLossPct: number;
+  avgNetReturnPct: number;
+  profitFactor: number | null;
+  totalNetReturnPct: number;
+  maxDrawdownPct: number;
+  falseBreakoutRatePct: number;
+  stopLossHitRatePct: number;
+  targetHitRatePct: number;
+  outOfSampleWinRatePct: number;
+  outOfSampleAvgReturnPct: number;
+  regimeBreakdown: Array<{
+    regime: 'Bullish' | 'Sideways' | 'Bearish';
+    trades: number;
+    winsCount: number;
+    lossesCount: number;
+    winRatePct: number;
+    avgNetReturnPct: number;
+  }>;
+  caveats: string[];
+}
+
+export interface SymbolBacktestSummary {
+  symbol: string;
+  strategyId: string;
+  strategyName: string;
+  evaluatedFrom: string;
+  evaluatedTo: string;
+  sessionsEvaluated: number;
+  stopLossPctUsed: number;
+  takeProfitPctUsed: number;
+  holdingDaysUsed: number;
+  totalTrades: number;
+  winsCount: number;
+  lossesCount: number;
+  winRatePct: number;
+  avgWinPct: number;
+  avgLossPct: number;
+  avgNetReturnPct: number;
+  totalNetReturnPct: number;
+  profitFactor: number | null;
+  bestTradePct: number | null;
+  worstTradePct: number | null;
+  avgHoldingDays: number;
+  recentTrades: BacktestTradeLogItem[];
+  note: string;
+}
+
+export interface CardBacktestCheck {
+  verdict: 'Strong Historical Edge' | 'Moderate Historical Edge' | 'Weak Historical Edge' | 'Insufficient Sample';
+  verdictNote: string;
+  strategyBacktest: StrategyBacktestSummary;
+  symbolBacktest: SymbolBacktestSummary;
 }
 
 export interface TradeDeskSellItem {

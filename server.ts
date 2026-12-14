@@ -121,7 +121,13 @@ import {
   compareAdvancedStrategies,
   runAdvancedWalkForwardBacktest,
 } from './server/live/advancedBacktester.ts';
+import {
+  evaluateCardBacktestVerdict,
+  getCachedStrategyBacktestSummary,
+  runSymbolBacktestCheck,
+} from './server/tradeDesk/cardBacktestEngine.ts';
 import type {
+  AdvancedBacktestStrategyId,
   LiveRecommendationItem,
   PaperPortfolioProfileId,
   RecommendationTabId,
@@ -4843,6 +4849,8 @@ async function startServer() {
         masterScreener,
         floorSheetStore,
         phase5Archive,
+        fundamentalVault,
+        regulatoryKb,
         heldHoldings,
         paperPositions,
         lookbackDays,
@@ -4868,6 +4876,65 @@ async function startServer() {
 
   app.post('/api/trade-desk/recommendations', (req, res) => {
     void handleTradeDeskRecommendations((req.body || {}) as Record<string, unknown>, req, res);
+  });
+
+  app.post('/api/trade-desk/backtest-check', (req, res) => {
+    try {
+      const body = (req.body || {}) as Record<string, unknown>;
+      const symbol = String(body.symbol || '').trim().toUpperCase();
+      if (!symbol) {
+        res.status(400).json({ error: 'symbol is required' });
+        return;
+      }
+      const validStrategies = new Set<AdvancedBacktestStrategyId>([
+        'orb_high_close',
+        'breakout_20d_rvol',
+        'vwap_ema_pullback',
+        'stealth_accum',
+        'oversold_support_bounce',
+        'consolidated_coil_breakout',
+        'floorsheet_accum_breakout',
+      ]);
+      const rawStrat = String(body.strategyId || 'consolidated_coil_breakout') as AdvancedBacktestStrategyId;
+      const strategyId: AdvancedBacktestStrategyId = validStrategies.has(rawStrat)
+        ? rawStrat
+        : 'consolidated_coil_breakout';
+      const lookbackSessions = Math.max(25, Math.min(360, Math.round(Number(body.lookbackSessions) || 180)));
+      const holdingDays = Math.max(2, Math.min(30, Math.round(Number(body.holdingDays) || 10)));
+      const stopLossPct = Math.max(1.5, Math.min(18, Number(body.stopLossPct) || 4.5));
+      const takeProfitPct = Math.max(2.0, Math.min(40, Number(body.takeProfitPct) || 9.5));
+
+      const symbolBacktest = runSymbolBacktestCheck({
+        marketStore: store,
+        floorSheetStore,
+        symbol,
+        strategyId,
+        lookbackSessions,
+        holdingDays,
+        stopLossPct,
+        takeProfitPct,
+      });
+      const strategyBacktest = getCachedStrategyBacktestSummary({
+        marketStore: store,
+        floorSheetStore,
+        strategyId,
+        mappedFromLabel: String(body.mappedFromLabel || strategyId),
+        lookbackSessions: Math.min(240, lookbackSessions),
+        holdingDays: Math.min(20, holdingDays),
+        stopLossPct: Math.min(15, stopLossPct),
+        takeProfitPct: Math.min(35, takeProfitPct),
+      });
+      const { verdict, verdictNote } = evaluateCardBacktestVerdict({
+        symbol,
+        strategyBacktest,
+        symbolBacktest,
+      });
+      res.json({ verdict, verdictNote, symbolBacktest, strategyBacktest });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to run card backtest check',
+      });
+    }
   });
 
   // ---------------------------------------------------------------- Upgraded Trade Desk Intelligence, N-Day Floorsheet, Multi-Portfolio & Risk Routes
@@ -6750,6 +6817,8 @@ async function startServer() {
         masterScreener,
         floorSheetStore,
         phase5Archive,
+        fundamentalVault,
+        regulatoryKb,
         heldHoldings: [],
         paperPositions,
         lookbackDays: 20,

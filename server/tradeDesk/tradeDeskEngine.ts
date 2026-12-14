@@ -51,8 +51,14 @@ import {
   roundToNepseTick,
 } from '../live/nepseCostModel.ts';
 import { computeTechnicalIndicators } from '../live/technicalIndicators.ts';
+import type { FundamentalVault } from '../fundamental/fundamentalVault.ts';
+import type { RegulatoryKnowledgeBase } from '../fundamental/regulatoryKnowledgeBase.ts';
 import type { MarketStore } from '../marketStore.ts';
 import type { Phase5ArchiveStore } from '../phase5/archiveStore.ts';
+import {
+  buildStockDecisionDashboard,
+  createDecisionDashboardContext,
+} from './decisionDashboardBuilder.ts';
 
 export interface DeskHeldHoldingInput {
   symbol: string;
@@ -1112,6 +1118,8 @@ export function buildTradeDeskRecommendations(params: {
   masterScreener: MasterScreenerResponse;
   floorSheetStore?: FloorSheetStore;
   phase5Archive?: Phase5ArchiveStore;
+  fundamentalVault?: FundamentalVault;
+  regulatoryKb?: RegulatoryKnowledgeBase;
   heldHoldings?: DeskHeldHoldingInput[];
   paperPositions?: DeskPaperPositionInput[];
   lookbackDays?: number;
@@ -1305,6 +1313,18 @@ export function buildTradeDeskRecommendations(params: {
       }
     }
   }
+
+  const dashboardCtx = createDecisionDashboardContext({
+    tradingDate,
+    lookbackDays,
+    marketStore: params.marketStore,
+    floorSheetStore: params.floorSheetStore,
+    masterScreener: params.masterScreener,
+    nDayBySymbol,
+    fundamentalVault: params.fundamentalVault,
+    regulatoryKb: params.regulatoryKb,
+    phase5Archive: params.phase5Archive,
+  });
 
   let phase5Cache: Map<string, Phase5IntelSummary>;
   if (params.phase5Archive) {
@@ -3515,11 +3535,35 @@ export function buildTradeDeskRecommendations(params: {
     const topBuyerBrokers =
       nDayBuyersFallback.length > 0 ? nDayBuyersFallback : fsInfo?.topBuyers ?? [];
 
+    const resolvedMethodId = methodOverride ?? item.methodId;
+    const resolvedSetupLabel = setupOverride ?? item.setupLabel;
+    const decisionDashboard =
+      item.decisionDashboard && !methodOverride && !setupOverride
+        ? item.decisionDashboard
+        : buildStockDecisionDashboard(
+            {
+              symbol: item.symbol,
+              sector: item.sector,
+              companyName: item.companyName,
+              ltp: item.live.ltp,
+              liveTurnoverCr: item.live.turnoverCr,
+              liveVolume: item.live.volume,
+              methodId: resolvedMethodId,
+              setupLabel: resolvedSetupLabel,
+              strategyMatches: item.strategyMatches,
+              planEntry: item.plan.idealEntry,
+              planStopLoss: item.plan.stopLoss,
+              planTarget1: item.plan.target1,
+            },
+            dashboardCtx
+          );
+
     return {
       ...item,
       methodId: methodOverride ?? item.methodId,
       methodLabel: methodOverride ? TRADE_DESK_METHOD_LABELS[methodOverride] : item.methodLabel,
       setupLabel: setupOverride ?? item.setupLabel,
+      decisionDashboard,
       profitEdge: {
         breakevenExitPrice,
         feeHurdlePct,

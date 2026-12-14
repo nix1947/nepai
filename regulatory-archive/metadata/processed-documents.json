@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T19:19:28.861668+05:45",
+  "updated_at": "2026-12-14T20:06:04.384859+05:45",
   "hashes": {
     "d633c0e1a52e3f2df059fdb192df8c682b2208229b3c0e7033e3432af7c384cd": {
       "doc_id": "cdsc-62ba469d25dd",
@@ -195,9 +195,57 @@
       "doc_id": "sebon-cd9183a4b832",
       "version": "v1",
       "collected_at": "2026-12-11T20:58:31.300052+05:45"
+    },
+    "9925d6958cdbf96575acf8b22f14c40856233ef37830c4c865b2a7fce1471919": {
+      "doc_id": "nrb-d2fe6dea9e45",
+      "version": "v1",
+      "collected_at": "2026-12-14T19:57:26.609567+05:45"
+    },
+    "cf9a665b15e7eca8fbaa9888ef4739f4093a358a62f205a975f61e79a7ca17d5": {
+      "doc_id": "nrb-4902330e70a3",
+      "version": "v1",
+      "collected_at": "2026-12-14T19:57:37.190870+05:45"
+    },
+    "e5b9794c62fe679da3db0be4233be7f435c442b8268280a9a5c0b5df48ec828a": {
+      "doc_id": "nrb-9928f0402c8c",
+      "version": "v1",
+      "collected_at": "2026-12-14T19:57:41.615729+05:45"
     }
   },
   "items": [
+    {
+      "doc_id": "nrb-4902330e70a3",
+      "source_id": "nrb",
+      "title": "बोलपत्र स्वीकृत हुने आशयको सूचना (IFB No:NRB/WORKS/NCB/06/083/84)",
+      "published_date_ad": "2026-12-14",
+      "published_date_bs": "2083-08-28",
+      "latest_version": "v1",
+      "latest_sha256": "cf9a665b15e7eca8fbaa9888ef4739f4093a358a62f205a975f61e79a7ca17d5",
+      "archive_rel_dir": "nrb/2026/12/nrb-4902330e70a3-ifb-no-nrb-works-ncb-06-083-84",
+      "last_updated_at": "2026-12-14T19:57:37.190870+05:45"
+    },
+    {
+      "doc_id": "nrb-d2fe6dea9e45",
+      "source_id": "nrb",
+      "title": "बोलपत्र स्वीकृत हुने आशयको सूचना (IFB No: NRB/WORKS/NCB/05/083/84)",
+      "published_date_ad": "2026-12-14",
+      "published_date_bs": "2083-08-28",
+      "latest_version": "v1",
+      "latest_sha256": "9925d6958cdbf96575acf8b22f14c40856233ef37830c4c865b2a7fce1471919",
+      "archive_rel_dir": "nrb/2026/12/nrb-d2fe6dea9e45-ifb-no-nrb-works-ncb-05-083-84",
+      "last_updated_at": "2026-12-14T19:57:26.609567+05:45"
+    },
+    {
+      "doc_id": "nrb-9928f0402c8c",
+      "source_id": "nrb",
+      "title": "सामान लिलामको शिलबन्दी बोलपत्र आह्वान सम्बन्धी सूचना ।",
+      "published_date_ad": "2026-12-13",
+      "published_date_bs": "2083-08-27",
+      "latest_version": "v1",
+      "latest_sha256": "e5b9794c62fe679da3db0be4233be7f435c442b8268280a9a5c0b5df48ec828a",
+      "archive_rel_dir": "nrb/2026/12/nrb-9928f0402c8c-notice",
+      "last_updated_at": "2026-12-14T19:57:41.615729+05:45"
+    },
     {
       "doc_id": "sebon-52e4a71afe8e",
       "source_id": "sebon",

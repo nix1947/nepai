@@ -1,30 +1,151 @@
 symbol,companyName,sector,nepseAlphaMode,epsTtm,peTtm,peAvg3to5Yr,pbRatio,roeTtmPct,promoterPct,publicPct,topBrokers,mutualFundHolding,newsCount,dividendsCount,agmsCount,regulatoryStanding,lastScrapedAt
-ALBSL,Asha Laghubitta Bittiya Sanstha Limited,Microfinance,none,,,,,,,,,,30,6,10,Unknown,2026-12-05T03:22:23.771Z
-ANLB,Aatmanirbhar Laghubitta Bittiya Sanstha Limited,Microfinance,none,,,,,,,,,,30,3,3,Unknown,2026-12-04T17:59:07.021Z
-APHL,Appolo Hydropower Limited,Hydropower,none,,,,,,,,,,19,0,0,Unknown,2026-12-05T02:17:22.815Z
-CHDC,CEDB Holdings Limited,Investment,none,,,,,,,,,,30,2,9,Unknown,2026-12-05T01:17:41.376Z
-CZBIL,Citizens Bank International Limited,Commercial Banks,none,,,,,,,,,,0,0,0,Clean,2026-12-05T01:16:59.731Z
-GBIME,Global IME Bank Limited,Commercial Banks,none,,,,,,,,,,0,0,0,Watch,2026-12-03T15:09:54.342Z
+ACLBSL,Aarambha Chautari Laghubitta Bittiya Sanstha Limited,Microfinance,jina_reader_html,19.13,37.84,-59.2,4.11,11.08,60,40,"B62 8K, B69 6K, B57 5K",8K,30,2,6,Watch,2026-12-11T18:20:57.475Z
+ADBL,Agricultural Development Bank Limited,Commercial Bank,jina_reader_html,16.82,21.4,17.15,1.55,7.29,51,49,"B33 800K, B65 319K, B44 315K",1.31M,30,12,15,Watch,2026-12-11T18:21:07.593Z
+ADBLB86,4% Agricultural Bond 2086,Corporate Debentures,jina_reader_html,,,,,,,,,,3,0,0,Clean,2026-12-07T22:52:34.476Z
+ADBLD83,10.35% Agricultural Bank Debenture 2083,Corporate Debentures,jina_reader_html,,,,,,,,,,8,0,0,Positive,2026-12-11T18:21:09.307Z
+AHL,Asian Hydropower Limited,Hydropower,jina_reader_html,-11.77,-33.64,-143.18,5.09,0,0,100,"B33 19K, B45 14K, B54 14K",12K,28,0,5,Watch,2026-12-11T18:21:17.836Z
+AHPC,Arun Valley Hydropower Development Company Limited,Hydropower,jina_reader_html,2.88,85.69,-1208.51,2.35,2.76,0,100,"B57 277K, B14 212K, B21 202K",620K,30,14,17,Clean,2026-12-11T18:21:29.324Z
+AKJCL,Ankhukhola Hydropower Company Limited,Hydropower,jina_reader_html,2.74,113.71,10.63,3.12,2.91,0,100,"B58 3.10M, B64 1.83M, B25 670K",11K,30,0,9,Watch,2026-12-11T18:21:38.666Z
+AKPL,Arun Kabeli Power Limited,Hydropower,jina_reader_html,1.07,228.32,531.79,2.4,1.05,0,100,"B17 388K, B42 219K, B77 119K",833K,30,3,11,Watch,2026-12-11T18:21:48.059Z
+ALBSL,Asha Laghubitta Bittiya Sanstha Limited,Microfinance,jina_reader_html,32.36,32.42,19.9,5.93,19.39,67.5,32.5,"B44 73K, B96 55K, B64 33K",25K,30,6,10,Watch,2026-12-11T18:21:55.714Z
+ALICL,Asian Life Insurance Company Limited,Life Insurance,jina_reader_html,8.06,51.47,73.8,3.37,6.66,51,49,"B49 132K, B42 117K, B88 66K",2.05M,30,12,14,Watch,2026-12-12T02:29:22.725Z
+ANLB,Aatmanirbhar Laghubitta Bittiya Sanstha Limited,Microfinance,jina_reader_html,80.75,55.68,152.14,11.78,21.27,67.37,32.63,"B62 10K, B60 3K, B69 2K",,30,3,3,Positive,2026-12-11T18:22:05.314Z
+APHL,Appolo Hydropower Limited,Hydropower,jina_reader_html,13.15,40.3,-97.39,5.01,12.44,70,19.6,"B32 21K, B74 20K, B48 8K",31K,19,0,1,Watch,2026-12-11T18:22:08.531Z
+API,Api Power Company Limited,Hydropower,jina_reader_html,14.08,22.3,994.46,2.83,12.91,0,100,"B44 631K, B42 615K, B66 573K",2.69M,30,10,14,Watch,2026-12-11T18:22:12.106Z
+AVYAN,Aviyan Laghubitta Bittiya Sanstha Limited,Microfinance,jina_reader_html,60.63,15.26,258.93,5.9,40.49,61,39,"B77 29K, B58 13K, B38 10K",,30,0,6,Watch,2026-12-04T17:59:20.574Z
+BENH,Beni Hydropower Project Limited,Hydropower,jina_reader_html,42.55,16.46,17.89,5.82,35.39,80,9.99,"B48 87K, B95 12K, B33 11K",49K,16,0,2,Clean,2026-12-14T00:56:28.403Z
+BFC,Best Finance Company Limited,Finance,jina_reader_html,16.39,31.01,137.33,4.41,14.46,60,40,"B63 115K, B41 94K, B65 93K",,30,1,12,Watch,2026-12-02T11:01:53.691Z
+BHCL,Bikash Hydropower Company Limited,Hydropower,jina_reader_html,9.11,61.31,55.39,5.41,8.82,51,49,"B56 143K, B17 90K, B65 44K",7K,21,1,3,Clean,2026-12-14T00:56:39.311Z
+BHDC,Bindhyabasini Hydropower Development Company Limited,Hydropower,cloudflare_blocked,,,,,,,,,,30,5,8,Alert,2026-12-05T03:41:15.812Z
+BHL,Balephi Hydropower Limited,Hydropower,jina_reader_html,8.3,25.84,-1136.49,2.51,10.24,0,100,"B77 172K, B8 160K, B38 140K",50K,30,0,5,Watch,2026-12-13T04:44:28.596Z
+BNL,Bottlers Nepal Limited (Balaju),Manufacturing and Processing,jina_reader_html,461.36,32.08,-0.94,3.87,13.31,90.78,9.22,"B58 210, B49 192, B77 160",,30,5,15,Positive,2026-12-14T17:39:38.348Z
+BNT,Bottlers Nepal (Terai) Limited,Manufacturing and Processing,jina_reader_html,605.8,20.83,23.39,3.35,18.32,90.78,9.22,"B6 1K, B28 904, B60 770",13K,30,10,16,Positive,2026-12-14T00:56:07.792Z
+BPCL,Butwal Power Company Limited,Hydropower,jina_reader_html,9.77,67.38,62.59,3.09,4.64,0,100,"B58 235K, B4 130K, B34 71K",403K,30,16,18,Watch,2026-12-13T04:44:18.972Z
+BUNGAL,Bungal Hydro Limited,Hydropower,jina_reader_html,23.3,20.12,-284.96,5.38,26.71,65,24.25,"B6 31K, B17 23K, B48 18K",3K,15,0,3,Watch,2026-12-14T00:56:15.995Z
+CBBL,Chhimek Laghubitta Bittiya Sanstha Limited,Microfinance,jina_reader_html,32.18,27.35,25.7,3.79,14.73,51,49,"B20 101K, B34 92K, B49 83K",1.95M,30,16,15,Watch,2026-12-12T06:00:58.693Z
+CFCL,Central Finance Limited,Finance,jina_reader_html,13.71,41.74,-117.79,4.73,11.7,51.24,48.76,"B88 342K, B39 202K, B41 166K",,30,9,18,Positive,2026-12-12T06:00:12.178Z
+CGH,Chandragiri Hills Limited,Hotel & Tourism,cloudflare_blocked,,,,,,,,,,30,1,6,Watch,2026-12-05T03:21:28.863Z
+CHCL,Chilime Hydro power Company Limited,Hydropower,jina_reader_html,5.52,61.62,55.64,2.76,4.51,0,100,"B52 560K, B92 267K, B28 168K",691K,30,16,17,Positive,2026-12-14T17:39:45.050Z
+CHDC,CEDB Holdings Limited,Investment,cloudflare_blocked,,,,,,,,,,30,2,9,Positive,2026-12-12T06:00:33.534Z
+CITY,City Hotel Limited,Hotel & Tourism,jina_reader_html,-5.23,-59.11,-63.46,3.26,0,0,100,"B58 1.08M, B42 285K, B57 268K",202K,30,0,3,Watch,2026-12-14T03:54:15.417Z
+CKHL,Chirkhwa Hydro Power Limited,Hydropower,jina_reader_html,16.12,26.6,-217.69,3.99,16.62,70,24.48,"B82 45K, B84 32K, B92 31K",7K,29,0,3,Watch,2026-12-14T17:39:17.912Z
+CORBL,Corporate Development Bank Limited,Development Bank,jina_reader_html,10.16,60.44,104.59,4.55,7.4,70,30,"B58 114K, B45 65K, B42 51K",,30,1,13,Positive,2026-12-14T00:56:23.751Z
+CZBIL,Citizens Bank International Limited,Commercial Bank,jina_reader_html,15.07,14.86,19.18,1.44,10.11,51,49,"B42 451K, B33 410K, B45 267K",958K,30,16,22,Watch,2026-12-12T06:00:20.582Z
+DHEL,Daramkhola Hydro Energy Limited,Hydropower,cloudflare_blocked,,,,,,,,,,20,0,1,Alert,2026-12-05T04:01:24.929Z
+DORDI,Dordi Khola Hydropower Company Limited,Hydropower,jina_reader_html,2.78,97.22,881.6,2.51,2.62,0,100,"B67 151K, B32 124K, B50 109K",279K,30,0,9,Watch,2026-12-14T03:54:58.928Z
+EBL,Everest Bank Limited,Commercial Bank,jina_reader_html,35.7,20.08,19.72,2.95,15.21,59.23,40.77,"B75 455K, B92 333K, B4 286K",3.21M,30,16,17,Watch,2026-12-14T03:54:33.803Z
+EBLD91,7.50% Everest Bank Limited Debenture  2091,Corporate Debentures,jina_reader_html,,,,,,,,,,7,0,0,Clean,2026-12-14T00:55:57.392Z
+GBBD85,8.75% Garima Debenture 2085,Corporate Debentures,jina_reader_html,,,,,,,,,,5,0,0,Clean,2026-12-14T17:39:58.762Z
+GBIME,Global IME Bank Limited,Commercial Bank,jina_reader_html,16.86,17.1,13.26,1.64,9.75,51.2,48.8,"B44 1.85M, B77 719K, B64 581K",5.00M,30,15,21,Watch,2026-12-03T15:09:54.342Z
+GCIL,Ghorahi Cement Industry Limited,Manufacturing and Processing,jina_reader_html,-6.8,-48.98,35.36,2.05,0,0,100,"B49 136K, B3 128K, B39 87K",54K,30,2,4,Watch,2026-12-13T04:43:56.188Z
 GHL,Ghalemdi Hydro Limited,Hydropower,jina_reader_html,-0.29,-1076.22,-89.28,3.23,0,0,100,"B58 2.89M, B64 873K, B101 349K",,30,0,7,Watch,2026-12-14T12:06:39.878Z
+GLH,Greenlife Hydropower Limited,Hydropower,cloudflare_blocked,,,,,,,,,,30,0,6,Watch,2026-12-05T03:22:15.678Z
 GVL,Green Ventures Limited,Hydropower,jina_reader_html,13.92,38.78,63.83,4.02,11.05,0,100,"B33 237K, B49 192K, B75 175K",986K,30,2,5,Positive,2026-12-14T12:06:20.712Z
-HIDCL,Hydroelectricity Investment and Development Company Limited,Investment,none,,,,,,,,,,0,0,0,Watch,2026-12-05T03:22:03.087Z
-HIDCLP,Hydroelectricity Investment and Development Company Limited Promoter Share,Promoter Share,none,,,,,,,,,,27,0,0,Unknown,2026-12-05T01:18:09.760Z
-JBBL,Jyoti Bikash Bank Limited,Development Banks,none,,,,,,,,,,0,0,0,Positive,2026-12-03T15:12:00.149Z
-JBLB,Jeevan Bikas Laghubitta Bittiya Sanstha Limited,Microfinance,none,,,,,,,,,,30,5,11,Unknown,2026-12-05T04:01:44.134Z
-KKHC,Khani Khola Hydropower Company Limited,Hydropower,none,,,,,,,,,,30,0,7,Unknown,2026-12-05T03:20:42.174Z
+HATHY,Hathway Investment Nepal Limited,Investment,jina_reader_html,1.87,226.42,329.17,5.86,2.73,0,100,"B58 304K, B32 301K, B34 249K",16K,30,5,7,Watch,2026-12-13T04:44:56.835Z
+HBL,Himalayan Bank Limited,Commercial Bank,jina_reader_html,6.34,32.32,21.07,1.14,3.6,72.99,27.01,"B42 317K, B88 298K, B20 215K",605K,30,12,15,Alert,2026-12-08T09:55:24.333Z
+HDHPC,Himal Dolakha Hydropower Company Limited,Hydropower,jina_reader_html,-5.25,-38.91,-24.64,2.89,0,0,100,"B48 192K, B28 179K, B64 145K",109K,30,0,3,Watch,2026-12-14T03:53:50.387Z
+HDL,Himalayan Distillery Limited,Manufacturing and Processing,jina_reader_html,36.09,37.43,61.79,9.16,27.47,58,42,"B66 205K, B42 184K, B50 131K",545K,30,13,16,Clean,2026-12-05T02:05:07.166Z
+HIDCL,Hydroelectricity Investment and Development Company Limited,Investment,cloudflare_blocked,,,,,,,,,,30,9,11,Watch,2026-12-05T03:22:03.087Z
+HIDCLP,Hydroelectricity Investment and Development Company Limited Promoter Share,Promoter Share,cloudflare_blocked,,,,,,,,,,27,0,0,Watch,2026-12-12T06:00:43.710Z
+HLICF,HLI Large Cap Fund,Mutual Fund,jina_reader_html,,,,,,,,,10.60M,26,0,0,Positive,2026-12-14T17:39:31.074Z
+HPPL,Himalayan Power Partner Limited,Hydropower,jina_reader_html,16.88,24.79,-150.05,3.01,14.38,0,100,"B45 203K, B34 178K, B33 176K",278K,30,0,9,Watch,2026-12-03T15:11:05.801Z
+HRL,Himalayan Reinsurance Limited,Others,jina_reader_html,-22.8,-18.99,68.76,3.8,0,70,29.4,"B42 290K, B58 270K, B57 187K",1.30M,30,2,3,Watch,2026-12-13T04:44:14.498Z
+HURJA,Himalaya Urja Bikas Company Limited,Hydropower,jina_reader_html,9.73,28.76,1009.26,2.7,10.04,0,100,"B58 159K, B29 153K, B5 96K",167K,30,0,9,Watch,2026-12-02T11:02:20.635Z
+ILI,IME Life Insurance Company Limited,Life Insurance,cloudflare_blocked,,,,,,,,,,30,3,8,Watch,2026-12-05T04:00:23.893Z
+JBBL,Jyoti Bikash Bank Limited,Development Bank,jina_reader_html,25.84,14.01,68.11,2.08,15.91,51,49,"B65 231K, B33 124K, B82 123K",417K,30,11,17,Positive,2026-12-03T15:12:00.149Z
+JBLB,Jeevan Bikas Laghubitta Bittiya Sanstha Limited,Microfinance,cloudflare_blocked,,,,,,,,,,30,5,11,Watch,2026-12-05T04:01:48.595Z
+KBL,Kumari Bank Limited,Commercial Bank,jina_reader_html,28.24,8.49,20.02,1.39,17.69,51,49,"B65 1.15M, B52 981K, B33 916K",2.55M,30,13,20,Watch,2026-12-05T02:04:44.024Z
+KBLD86,10.25% Kumari Bank Debenture 2086,Corporate Debentures,jina_reader_html,,,,,,,,,,12,0,0,Positive,2026-12-14T00:56:31.101Z
+KBSH,Kutheli Bukhari Small Hydropower Limited,Hydropower,jina_reader_html,8.77,107.25,187.76,7.16,6.79,0,100,"B42 23K, B57 20K, B58 20K",,30,3,4,Watch,2026-12-06T20:45:42.022Z
+KDL,Kalinchowk Darshan Limited,Hotel & Tourism,cloudflare_blocked,,,,,,,,,,30,2,5,Watch,2026-12-05T03:21:51.669Z
+KKHC,Khani Khola Hydropower Company Limited,Hydropower,cloudflare_blocked,,,,,,,,,,30,0,7,Watch,2026-12-05T03:20:45.065Z
+LBBL,Lumbini Bikas Bank Limited,Development Bank,jina_reader_html,42.13,13.05,20.88,2.54,20.67,51,49,"B50 437K, B85 149K, B4 106K",671K,30,7,9,Watch,2026-12-02T11:02:05.464Z
+LBBLD89,11% LBBL Debenture 2089,Corporate Debentures,jina_reader_html,,,,,,,,,,8,0,0,Clean,2026-12-14T00:56:25.375Z
+LEC,Liberty Energy Company Limited,Hydropower,jina_reader_html,5.58,39.92,-136.98,3.02,7.98,0,100,"B58 538K, B25 225K, B28 123K",,30,0,5,Watch,2026-12-13T04:44:33.144Z
+LICN,Life Insurance Corporation Nepal Limited,Life Insurance,cloudflare_blocked,,,,,,,,,,30,11,16,Positive,2026-12-05T03:58:16.434Z
+LSH12,LS Horizon 12,Mutual Fund,jina_reader_html,,,,,,,,,11.05M,18,0,0,Clean,2026-12-14T17:39:22.555Z
+LSL,Laxmi Sunrise Bank Limited,Commercial Bank,jina_reader_html,12.23,22.94,22.51,1.65,7.43,51.05,48.95,"B33 691K, B50 678K, B14 594K",1.75M,30,4,4,Watch,2026-12-02T11:01:46.591Z
+MABEL,Mabilung Energy Limited,Hydropower,jina_reader_html,2.98,159.48,-173.94,4.54,2.84,51,38.22,"B41 27K, B44 23K, B49 15K",9K,17,0,3,Watch,2026-12-14T00:55:55.496Z
 MAKAR,Makar Jitumaya Suri Hydropower Company Limited,Hydropower,jina_reader_html,15.02,30.49,-16.1,3.74,13.04,0,100,"B42 383K, B64 139K, B49 134K",524K,30,1,5,Watch,2026-12-14T12:06:01.944Z
-NABIL,Nabil Bank Limited,Commercial Banks,jina_reader_html,28.87,19.02,24.51,2.35,12.31,60,40,"B52 421K, B75 417K, B66 248K",2.61M,0,0,0,Unknown,2026-12-04T21:01:04.454Z
+MBJC,Madhya Bhotekoshi Jalavidyut Company Limited,Hydropower,jina_reader_html,5.82,57.3,893.14,3.35,6.08,0,100,"B33 1.04M, B50 194K, B54 169K",240K,30,0,9,Watch,2026-12-12T05:59:55.807Z
+MBL,Machhapuchchhre Bank Limited,Commercial Bank,jina_reader_html,15.56,18.04,15.19,1.71,9.73,51,49,"B75 750K, B64 502K, B44 404K",4.11M,30,11,18,Watch,2026-12-12T06:00:28.340Z
+MEN,Mountain Energy Nepal Limited,Hydropower,jina_reader_html,17.77,32.19,33.05,4.29,14.5,0,100,"B92 568K, B75 330K, B20 222K",2.22M,30,5,8,Watch,2026-12-12T06:00:04.144Z
+MHL,Mandakini Hydropower Limited,Hydropower,jina_reader_html,9.03,57.02,212.12,4.34,7.9,0,100,"B32 57K, B48 54K, B64 38K",46K,30,3,6,Watch,2026-12-13T04:43:40.138Z
+MKCL,Muktinath Krishi Company Limited,Others,cloudflare_blocked,,,,,,,,,,30,1,3,Watch,2026-12-05T04:24:41.579Z
+MMKJL,Mathillo Mailun Khola Jalvidhyut Limited,Hydropower,cloudflare_blocked,,,,,,,,,,27,0,5,Watch,2026-12-05T04:00:13.240Z
+MPFL,Multipurpose Finance Company Limited,Finance,cloudflare_blocked,,,,,,,,,,30,5,14,Watch,2026-12-05T03:59:48.718Z
+MSHL,Mid Solu Hydropower Company Limited,Hydropower,cloudflare_blocked,,,,,,,,,,27,2,3,Watch,2026-12-05T03:21:08.460Z
+NABIL,Nabil Bank Limited,Commercial Bank,jina_reader_html,28.87,19.02,24.51,2.35,12.31,60,40,"B52 421K, B75 417K, B66 248K",2.61M,30,16,19,Watch,2026-12-04T21:01:10.629Z
+NBL,Nepal Bank Limited,Commercial Bank,jina_reader_html,32.29,10,13.61,1.1,11.73,51,49,"B65 590K, B28 463K, B50 441K",1.36M,30,4,14,Watch,2026-12-02T11:01:37.641Z
+NBLD87,8.5% Nepal Bank Debenture 2087,Corporate Debentures,jina_reader_html,,,,,,,,,,0,0,0,Watch,2026-12-14T00:56:29.885Z
+NGPL,Ngadi Group Power Limited,Hydropower,jina_reader_html,1.38,280.46,261.99,2.81,0.95,0,100,"B44 925K, B4 602K, B48 575K",803K,30,8,12,Watch,2026-12-13T04:44:47.421Z
+NHPC,National Hydro Power Company Limited,Hydropower,jina_reader_html,-0.59,-421.64,170.12,2.58,0,0,100,"B58 2.11M, B35 302K, B62 142K",,30,1,14,Watch,2026-12-14T03:54:23.345Z
+NIBD84,8.5% Nepal Investment Bank Bond 2084,Corporate Debentures,jina_reader_html,,,,,,,,,,7,0,0,Clean,2026-12-14T17:40:03.587Z
 NICA,NIC Asia Bank Limited,Commercial Bank,jina_reader_html,0.84,294.39,81.52,1.66,0.65,51,49,"B45 485K, B8 294K, B56 253K",1.72M,30,9,13,Watch,2026-12-14T09:18:04.589Z
+NIFRA,Nepal Infrastructure Bank Limited,Investment,jina_reader_html,4.38,54.72,48.83,2.13,3.77,60,40,"B49 344K, B42 201K, B69 128K",1.00M,30,5,8,Watch,2026-12-14T03:54:38.794Z
 NIMB,Nepal Investment Mega Bank Limited,Commercial Bank,jina_reader_html,11.38,18.55,13.76,1.05,5.75,79.45,20.55,"B33 830K, B88 330K, B81 263K",764K,30,0,3,Watch,2026-12-14T12:06:30.146Z
-PRVU,Prabhu Bank Limited,Commercial Banks,none,,,,,,,,,,0,0,0,Alert,2026-12-05T01:48:27.136Z
+NLIC,Nepal Life Insurance Company Limited,Life Insurance,jina_reader_html,4.26,168.94,48.41,5.63,3.34,51,49,"B4 85K, B100 75K, B65 71K",2.39M,30,13,15,Watch,2026-12-14T03:54:44.506Z
+NMB,NMB Bank Limited,Commercial Bank,jina_reader_html,20.49,13.67,14.67,1.5,11.58,51,49,"B52 707K, B64 292K, B34 203K",4.93M,30,13,19,Watch,2026-12-12T05:59:29.625Z
+NMFBS,National Laghubitta Bittiya Sanstha Limited,Microfinance,cloudflare_blocked,,,,,,,,,,30,9,13,Watch,2026-12-05T04:00:47.804Z
+NRIC,Nepal Reinsurance Company Limited,Others,jina_reader_html,-39.88,-20.01,110.06,7.31,0,84,16,"B71 144K, B42 88K, B20 76K",802K,30,4,12,Watch,2026-12-12T05:59:47.444Z
+NRN,NRN Infrastructure and Development Limited,Investment,jina_reader_html,-4.85,-278.34,264.81,7.52,0,0,100,"B64 262K, B80 90K, B22 69K",111K,30,5,7,Positive,2026-12-13T04:44:23.651Z
+NTC,Nepal Doorsanchar Company Limited,Others,jina_reader_html,52,18.01,27.66,1.65,9.55,91.52,8.48,"B52 267K, B92 195K, B4 63K",534K,30,15,15,Watch,2026-12-12T06:00:48.477Z
+PBD93,6.25% Prime Bank Debenture 2093,Corporate Debentures,cloudflare_blocked,,,,,,,,,,3,0,0,Clean,2026-12-14T00:56:39.727Z
+PCBL,Prime Commercial Bank Limited,Commercial Bank,jina_reader_html,19.15,15.04,13.81,1.59,11.14,51,49,"B4 622K, B75 574K, B44 311K",4.68M,30,14,17,Watch,2026-12-03T15:10:46.064Z
+PCIL,Palpa Cements Industries Limited,Manufacturing and Processing,jina_reader_html,-14.68,-34.74,386.16,4.06,0,80,14.25,"B42 66K, B45 37K, B41 30K",165K,21,0,2,Watch,2026-12-14T03:54:54.170Z
+PFL,Pokhara Finance Limited,Finance,cloudflare_blocked,,,,,,,,,,30,10,14,Watch,2026-12-05T04:23:52.594Z
+PHCL,Peoples Hydropower Company Limited,Hydropower,jina_reader_html,9.57,40.13,-194.74,3.5,9.48,0,100,"B33 731K, B45 254K, B85 243K",736K,26,0,7,Watch,2026-12-02T11:01:29.156Z
+PRVU,Prabhu Bank Limited,Commercial Bank,jina_reader_html,-0.83,-224.85,1.27,1.3,0,51,49,"B64 720K, B42 480K, B80 419K",1.61M,30,5,15,Watch,2026-12-14T03:54:06.695Z
 PSF,Prabhu Select Fund,Mutual Fund,jina_reader_html,,,,,,,,,2.42M,30,4,0,Clean,2026-12-14T09:17:07.540Z
+RADHI,Radhi Bidyut Company Limited,Hydropower,jina_reader_html,6.02,111.78,60.48,3.86,3.56,0,100,"B81 1.52M, B16 311K, B75 238K",357K,30,6,11,Watch,2026-12-03T15:11:23.663Z
 RFPL,River Falls Power Limited,Hydropower,jina_reader_html,3.54,108.99,-98.83,3.14,3.04,0,100,"B58 364K, B67 121K, B17 72K",4K,30,0,3,Watch,2026-12-14T09:16:52.151Z
+RHGCL,Rapti Hydro & General Construction Limited,Hydropower,cloudflare_blocked,,,,,,,,,,30,0,6,Watch,2026-12-05T04:00:00.883Z
+RIDI,Ridi Power Company Limited,Hydropower,jina_reader_html,1.9,167.38,356.6,3.11,1.87,0,100,"B58 2.01M, B64 868K, B92 330K",503K,30,1,5,Watch,2026-12-13T04:44:42.361Z
+RLEL,Ridge Line Energy Limited,Hydropower,cloudflare_blocked,,,,,,,,,,20,1,3,Positive,2026-12-05T04:00:35.023Z
+RLFL,Reliance Finance Limited,Finance,cloudflare_blocked,,,,,,,,,,30,8,10,Alert,2026-12-05T03:58:38.661Z
+RMF1,RBB Mutual Fund 1,Mutual Fund,jina_reader_html,,,,,,,,,250K,30,3,0,Watch,2026-12-14T17:40:09.433Z
+RNLI,Reliable Nepal Life Insurance Limited,Life Insurance,cloudflare_blocked,,,,,,,,,,30,3,8,Watch,2026-12-05T03:41:39.560Z
 RSML,Reliance Spinning Mills Limited,Manufacturing and Processing,jina_reader_html,64.18,42.69,152.61,5.6,13.11,89.86,9.84,"B69 150K, B77 128K, B43 46K",56K,30,1,4,Clean,2026-12-14T12:07:09.179Z
-SHEL,Singati Hydro Energy Limited,Trading & Others,none,,,,,,,,,,0,0,0,Watch,2026-12-05T01:48:13.773Z
+SABBL,Salapa Bikas Bank Limited,Development Bank,cloudflare_blocked,,,,,,,,,,28,0,13,Watch,2026-12-05T03:59:33.214Z
+SAHAS,Sahas Urja Limited,Hydropower,jina_reader_html,32,23.38,38.08,3.86,18.09,0,100,"B44 316K, B20 290K, B75 198K",1.81M,30,2,5,Watch,2026-12-03T15:10:56.520Z
+SALICO,Sagarmatha Lumbini Insurance Company Limited,Non-Life Insurance,cloudflare_blocked,,,,,,,,,,30,3,3,Positive,2026-12-05T03:59:18.321Z
+SAND2085,10% Sanima Debenture 2085,Corporate Debentures,jina_reader_html,,,,,,,,,,7,0,0,Clean,2026-12-14T17:40:14.006Z
+SANIMA,Sanima Bank Limited,Commercial Bank,jina_reader_html,29.32,14.07,15.32,2.22,16.31,51,49,"B66 693K, B14 339K, B20 314K",4.65M,30,16,16,Positive,2026-12-05T02:04:32.652Z
+SANVI,Sanvi Energy Limited,Hydropower,cloudflare_blocked,,,,,,,,,,15,1,3,Watch,2026-12-05T04:01:36.272Z
+SARBTM,Sarbottam Cement Limited,Manufacturing and Processing,jina_reader_html,16.02,42.39,43.71,3.59,8.63,87.1,12.04,"B20 120K, B34 91K, B4 74K",1.34M,30,4,7,Watch,2026-12-12T06:00:53.654Z
+SBCF,Sunrise Bluechip Fund,Mutual Fund,jina_reader_html,,,,,,,,,324K,30,1,0,Clean,2026-12-14T00:55:58.647Z
+SBI,Nepal SBI Bank Limited,Commercial Bank,jina_reader_html,17.87,24.34,20.81,2.25,9.67,70,30,"B44 342K, B75 319K, B42 244K",1.21M,30,16,17,Watch,2026-12-03T15:11:15.357Z
+SBID83,10.25% Nepal SBI Bank Debenture 2083,Corporate Debentures,jina_reader_html,,,,,,,,,,7,0,0,Clean,2026-12-14T17:39:49.491Z
+SCB,Standard Chartered Bank Nepal Limited,Commercial Bank,jina_reader_html,28.18,22.85,19.47,2.77,12.69,72.52,27.48,"B52 378K, B75 296K, B66 180K",1.40M,30,16,16,Watch,2026-12-12T05:59:39.099Z
+SCBD,10.30% Standard Chartered Bank Nepal Limited Debenture,Corporate Debentures,jina_reader_html,,,,,,,,,,0,0,0,Clean,2026-12-14T17:40:04.728Z
+SGHC,Swet-Ganga Hydropower & Construction Limited,Hydropower,jina_reader_html,13.58,26.73,-102.26,3.94,16.14,0,100,"B44 984K, B64 361K, B59 194K",132K,28,0,8,Watch,2026-12-03T15:11:33.848Z
+SHEL,Singati Hydro Energy Limited,Hydropower,jina_reader_html,7.69,39.8,-78.17,2.67,6.98,0,100,"B33 1.31M, B4 285K, B85 150K",373K,30,1,6,Watch,2026-12-14T03:53:58.904Z
+SHIVM,Shivam Cements Limited,Manufacturing and Processing,jina_reader_html,11.54,57.45,26.74,3.49,6.19,0,100,"B4 712K, B14 449K, B50 387K",2.75M,30,8,11,Watch,2026-12-05T02:04:10.095Z
+SHL,Soaltee Hotel Limited,Hotel & Tourism,jina_reader_html,6.64,84.59,45.85,18.77,24.62,69,31,"B16 300K, B20 170K, B34 82K",1.20M,30,14,15,Positive,2026-12-13T04:43:31.737Z
+SHPC,Sanima Mai Hydropower Limited,Hydropower,jina_reader_html,17.64,32.05,45.5,3.72,11.92,0,100,"B55 181K, B94 173K, B92 159K",1.70M,30,8,15,Watch,2026-12-03T15:10:16.668Z
+SIFC,Shree Investment Finance Company Limited,Finance,cloudflare_blocked,,,,,,,,,,30,15,16,Positive,2026-12-05T04:23:32.474Z
+SIGS2,Siddhartha Investment Growth Scheme-2,Mutual Fund,jina_reader_html,,,,,,,,,2.15M,30,6,0,Clean,2026-12-14T17:39:54.196Z
 SINDU,Sindhu Bikas Bank Limited,Development Bank,jina_reader_html,-2.97,-130.79,191.5,4.45,0,51,49,"B17 162K, B87 100K, B58 29K",,30,6,15,Positive,2026-12-14T12:06:11.215Z
 SIPD,Shikhar Power Development Limited,Hydropower,jina_reader_html,11.32,46.81,-71.86,5.5,11.75,67.35,22.2,"B92 115K, B59 23K, B88 18K",77K,25,0,4,Watch,2026-12-14T09:15:20.670Z
-SMHL,Super Madi Hydropower Limited,Trading & Others,none,,,,,,,,,,0,0,0,Positive,2026-12-05T01:18:00.104Z
-SOPL,Sopan Pharmaceuticals Limited,Trading & Others,none,,,,,,,,,,0,0,0,Watch,2026-12-05T03:21:19.706Z
-STC,Salt Trading Corporation Limited,Trading & Others,none,,,,,,,,,,0,0,0,Positive,2026-12-05T02:04:21.526Z
+SJLIC,SuryaJyoti Life Insurance Company Limited,Life Insurance,cloudflare_blocked,,,,,,,,,,30,3,4,Watch,2026-12-05T03:41:28.185Z
+SKHL,Super Khudi Hydropower Limited,Hydropower,cloudflare_blocked,,,,,,,,,,17,0,5,Clean,2026-12-05T04:01:13.054Z
+SMH,Supermai Hydropower  Limited,Hydropower,cloudflare_blocked,,,,,,,,,,30,3,5,Watch,2026-12-05T03:20:56.112Z
+SMHL,Super Madi Hydropower Limited,Hydropower,jina_reader_html,18.35,26.59,47.61,4.45,18.06,0,100,"B44 449K, B34 440K, B17 372K",1.57M,30,4,4,Clean,2026-12-12T06:00:40.183Z
+SNLI,Sun Nepal Life Insurance Company Limited,Life Insurance,jina_reader_html,8.03,51.05,42.25,2.71,5.58,70,30,"B42 247K, B16 101K, B66 76K",666K,30,2,7,Watch,2026-12-01T07:39:29.502Z
+SOHL,Solu Hydropower Limited,Hydropower,jina_reader_html,29.69,20.51,51.33,4.19,20.41,80,9.7,"B77 279K, B75 112K, B50 82K",161K,20,0,1,Alert,2026-12-12T06:00:15.801Z
+SONA,Sonapur Minerals and Oil Limited,Manufacturing and Processing,cloudflare_blocked,,,,,,,,,,29,1,6,Watch,2026-12-13T04:44:37.915Z
+SOPL,Sopan Pharmaceuticals Limited,Manufacturing and Processing,cloudflare_blocked,,,,,,,,,,19,0,1,Watch,2026-12-05T03:21:19.706Z
+SPC,Samling Power Company Limited,Hydropower,cloudflare_blocked,,,,,,,,,,30,0,6,Watch,2026-12-05T04:00:59.206Z
+SSHL,Shiva Shree Hydropower Limited,Hydropower,cloudflare_blocked,,,,,,,,,,30,0,4,Watch,2026-12-05T03:20:34.356Z
+STC,Salt Trading Corporation Limited,Trading,jina_reader_html,41.58,140.32,244.54,11.55,3,9.67,78.74,"B54 33K, B33 29K, B51 25K",22K,30,15,15,Positive,2026-12-14T03:54:49.409Z
+SYPNL,SY Panel Nepal Limited,Manufacturing and Processing,jina_reader_html,6.46,161.49,665.33,9.2,5.7,60,36.86,"B28 265K, B99 101K, B32 79K",52K,19,0,1,Watch,2026-12-14T03:53:38.068Z
+TAMOR,Sanima Middle Tamor Hydropower Limited,Hydropower,jina_reader_html,25.32,23.29,11546.06,4.33,20.33,0,100,"B44 1.86M, B34 798K, B64 721K",2.10M,30,1,10,Watch,2026-12-13T04:44:05.317Z
+TPC,Terhathum Power Company Limited,Hydropower,jina_reader_html,12.1,30.8,-80.06,3.34,11.62,0,100,"B58 230K, B17 213K, B33 112K",72K,30,0,7,Watch,2026-12-14T03:55:10.416Z
+TTL,Trade Tower Limited,Others,cloudflare_blocked,,,,,,,,,,18,0,3,Positive,2026-12-05T03:58:50.156Z
 TVCL,Trishuli Jal Vidhyut Company Limited,Hydropower,jina_reader_html,-12.27,-20.79,-115.09,3.66,0,0,100,"B28 288K, B81 122K, B33 64K",,30,0,5,Watch,2026-12-14T09:17:26.344Z
-UPPER,Upper Tamakoshi Hydropower Limited,Hydropower,jina_reader_html,4.58,41.3,-45.42,3.62,9.47,0,100,"B42 259K, B58 233K, B35 120K",57K,30,0,9,Unknown,2026-12-01T08:01:11.132Z
+UHEWA,Upper Hewakhola Hydropower Company Limited,Hydropower,cloudflare_blocked,,,,,,,,,,30,1,7,Watch,2026-12-05T03:58:26.915Z
+UMHL,United Modi Hydropower Limited,Hydropower,jina_reader_html,5.99,84.29,44.08,4.69,5.69,0,100,"B62 784K, B34 213K, B58 165K",90K,30,6,10,Clean,2026-12-14T03:54:28.551Z
+UNHPL,Union Hydro Holdings Company Limited,Hydropower,jina_reader_html,3.87,95.01,122.3,3.48,3.69,0,100,"B62 340K, B6 272K, B49 164K",455K,30,0,8,Alert,2026-12-09T09:56:21.235Z
+UPCL,Universal Power Company Limited,Hydropower,jina_reader_html,1.24,268.17,125.29,2.96,1.12,0,100,"B34 489K, B49 283K, B16 190K",741K,30,2,7,Watch,2026-12-03T15:11:51.789Z
+UPPER,Upper Tamakoshi Hydropower Limited,Hydropower,jina_reader_html,4.58,41.3,-45.42,3.62,9.47,0,100,"B42 259K, B58 233K, B35 120K",57K,30,0,9,Alert,2026-12-05T02:03:56.161Z
+VLUCL,Vision Lumbini Urja Company Limited,Hydropower,jina_reader_html,10.29,29.16,41.45,2.14,7.7,0,100,"B42 50K, B58 50K, B36 44K",13K,26,1,3,Watch,2026-12-14T03:55:04.015Z

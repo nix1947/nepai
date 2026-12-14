@@ -48,7 +48,13 @@ function mapTabToMethodId(tabId?: RecommendationTabId): {
   methodId: TradeDeskMethodId;
   methodLabel: string;
 } {
-  if (tabId === 'confirmed_breakouts' || tabId === 'breakout_candidates' || tabId === 'consolidation_breakouts') {
+  if (
+    tabId === 'confirmed_breakouts' ||
+    tabId === 'breakout_candidates' ||
+    tabId === 'consolidation_breakouts' ||
+    tabId === 'accum_explosive' ||
+    tabId === 'downtrend_reversal'
+  ) {
     return { methodId: 'breakout_momentum', methodLabel: TRADE_DESK_METHOD_LABELS.breakout_momentum };
   }
   if (tabId === 'volume_surge' || tabId === 'floorsheet_intelligence' || tabId === 'early_accumulation') {

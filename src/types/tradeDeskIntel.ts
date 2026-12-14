@@ -1,7 +1,11 @@
+import type { BullishPatternCandidateRead } from './tradeDesk';
+
 export type DataFreshnessStatus = 'LIVE' | 'DELAYED' | 'HISTORICAL_EOD';
 
 export type RecommendationTabId =
   | 'top_picks'
+  | 'accum_explosive'
+  | 'downtrend_reversal'
   | 'early_accumulation'
   | 'breakout_candidates'
   | 'confirmed_breakouts'
@@ -27,6 +31,18 @@ export const RECOMMENDATION_TABS: RecommendationTabMeta[] = [
     label: 'Top Picks',
     shortLabel: 'Top Picks',
     description: 'Highest consolidated multi-factor opportunities across technical, floorsheet, volume, and fundamentals.',
+  },
+  {
+    id: 'accum_explosive',
+    label: 'Accumulation → Explosive Breakout',
+    shortLabel: 'Accum → Explosive',
+    description: 'Long-term sideways accumulation boxes with gradually rising support, repeated bullish green candles, increasing buying pressure, and volume expansion before major surges.',
+  },
+  {
+    id: 'downtrend_reversal',
+    label: 'Downtrend → Bullish Reversal',
+    shortLabel: 'Downtrend Reversal',
+    description: 'Prolonged downtrends forming a stable bottom, developing volume-supported accumulation clusters, creating higher lows, and reversing into a volume-backed breakout.',
   },
   {
     id: 'early_accumulation',
@@ -139,6 +155,10 @@ export interface LiveRecommendationItem {
     distFromAccumPricePct: number | null;
     stealthAccumulation: boolean;
     distributionWarning: boolean;
+    topAccumPctOfPaidUp?: number | null;
+    topAccumPctOfFloat?: number | null;
+    leadAccumBrokerId?: string | null;
+    leadAccumBrokerPctOfFloat?: number | null;
     summaryNote: string;
   };
   technicals: {
@@ -180,6 +200,9 @@ export interface LiveRecommendationItem {
   };
   matchingTabs: RecommendationTabId[];
   primaryTab: RecommendationTabId;
+  patternSetup?: BullishPatternCandidateRead | null;
+  accumExplosiveSetup?: BullishPatternCandidateRead | null;
+  downtrendReversalSetup?: BullishPatternCandidateRead | null;
   explanation: string;
   warnings: string[];
   signalGeneratedAt: string;
@@ -315,6 +338,55 @@ export interface TradeDeskIntelligenceResponse {
   signalEffectiveness: SignalEffectivenessSummary;
 }
 
+export interface CapitalStructureMetrics {
+  paidUpCapitalNpr: number | null;
+  paidUpShares: number | null;
+  floatedShares: number | null;
+  promoterHoldingPct: number | null;
+  publicHoldingPct: number | null;
+  lockedHoldingPct: number | null;
+  lockInEndDate: string | null;
+  capitalSource: 'Verified Financial Statement' | 'Verified Company Profile' | 'Unverified';
+  floatSource: 'Verified Public Float' | 'CDSC Public % Estimate' | 'Unverified';
+  isEstimatedFloat: boolean;
+  verifiedTopBrokers1Y: Array<{
+    brokerId: string;
+    units: number | null;
+    unitsLabel: string;
+  }>;
+}
+
+export interface SymbolBrokerAccumRow {
+  brokerId: string;
+  buyQty: number;
+  sellQty: number;
+  netQty: number;
+  buyValueCr: number;
+  sellValueCr: number;
+  netValueCr: number;
+  buyDays: number;
+  sellDays: number;
+  netBuyDays: number;
+  avgBuyRate: number;
+  avgSellRate: number;
+  sharePct: number;
+  pctOfPaidUpShares: number | null;
+  pctOfFloatedShares: number | null;
+  isEstimatedFlow: true;
+  verified1YMatchLabel: string | null;
+}
+
+export interface BrokerIntelligentInsight {
+  category:
+    | 'Unusual Accumulation'
+    | 'Distribution Pattern'
+    | 'Smart-Money Activity'
+    | 'Breakout Opportunity';
+  severity: 'positive' | 'warning' | 'neutral';
+  title: string;
+  detail: string;
+}
+
 export interface NDayBrokerSummary {
   brokerId: string;
   buyQty: number;
@@ -328,8 +400,21 @@ export interface NDayBrokerSummary {
   symbolsTraded: number;
   avgBuyRate: number | null;
   avgSellRate: number | null;
-  topAccumulatedSymbols: Array<{ symbol: string; netValueCr: number; buyDays: number }>;
-  topDistributedSymbols: Array<{ symbol: string; netValueCr: number }>;
+  topAccumulatedSymbols: Array<{
+    symbol: string;
+    netQty: number;
+    netValueCr: number;
+    buyDays: number;
+    pctOfPaidUpShares: number | null;
+    pctOfFloatedShares: number | null;
+  }>;
+  topDistributedSymbols: Array<{
+    symbol: string;
+    netQty: number;
+    netValueCr: number;
+    pctOfPaidUpShares: number | null;
+    pctOfFloatedShares: number | null;
+  }>;
 }
 
 export interface NDayFloorsheetSymbolIntel {
@@ -341,6 +426,8 @@ export interface NDayFloorsheetSymbolIntel {
   sessionsPresent: number;
   totalTurnoverCr: number;
   totalVolume: number;
+  cumulativeBuyQty: number;
+  cumulativeSellQty: number;
   avgDailyTurnoverCr: number;
   avgNas: number;
   latestNas: number;
@@ -354,18 +441,53 @@ export interface NDayFloorsheetSymbolIntel {
     brokerId: string;
     buyDays: number;
     netBuyDays: number;
+    buyQty: number;
+    sellQty: number;
+    netQty: number;
     totalBuyValueCr: number;
     netValueCr: number;
     avgBuyRate: number;
     sharePct: number;
+    pctOfPaidUpShares: number | null;
+    pctOfFloatedShares: number | null;
   }>;
   topSellers: Array<{
     brokerId: string;
     sellDays: number;
+    buyQty: number;
+    sellQty: number;
+    netQty: number;
     netValueCr: number;
     avgSellRate: number;
     sharePct: number;
+    pctOfPaidUpShares: number | null;
+    pctOfFloatedShares: number | null;
   }>;
+  brokerNetLedger: SymbolBrokerAccumRow[];
+  topDistributingBrokers: SymbolBrokerAccumRow[];
+  topAccumTotalNetShares: number;
+  topAccumTotalNetValueCr: number;
+  topAccumPctOfPaidUp: number | null;
+  topAccumPctOfFloat: number | null;
+  leadAccumBrokerId: string | null;
+  leadAccumBrokerNetShares: number;
+  leadAccumBrokerPctOfPaidUp: number | null;
+  leadAccumBrokerPctOfFloat: number | null;
+  brokerDataMode: 'Full Contract Ledger' | 'Daily Top-5 Summary Fallback';
+  hasFundamentalData: boolean;
+  fundamentalSnapshot?: {
+    verdict: string;
+    masterScore: number;
+    pe: number | null;
+    roePct: number | null;
+    marginOfSafetyPct: number | null;
+    nextQuarterDirection: string;
+    lockInOverhangFlag: boolean;
+    regulatoryStanding: string;
+  };
+  capitalStructure: CapitalStructureMetrics;
+  verifiedVsEstimatedNote: string;
+  intelligentInsights: BrokerIntelligentInsight[];
   avgBuyPriceRecent: number | null;
   avgBuyPricePrior: number | null;
   avgBuyPriceShiftPct: number | null;
@@ -392,10 +514,92 @@ export interface NDayFloorsheetResponse {
   sessionsAnalyzed: number;
   datesUsed: string[];
   dataCoverageNote: string;
+  provenanceNote: string;
+  summaryStats: {
+    symbolsAnalyzed: number;
+    withFundamentalData: number;
+    withoutFundamentalData: number;
+    withVerifiedFloat: number;
+    unusualAccumulationCount: number;
+    smartMoneyCount: number;
+    distributionAlertCount: number;
+    breakoutCandidateCount: number;
+  };
+  marketInsights: Array<{
+    category: BrokerIntelligentInsight['category'];
+    symbol: string;
+    title: string;
+    detail: string;
+    metricLabel: string;
+  }>;
   symbols: NDayFloorsheetSymbolIntel[];
   topAccumulation: NDayFloorsheetSymbolIntel[];
   stealthDistributionAlerts: NDayFloorsheetSymbolIntel[];
   topBrokers: NDayBrokerSummary[];
+}
+
+export interface CompanyRiskFactor {
+  category:
+    | 'Fundamental'
+    | 'Regulatory'
+    | 'Lock-In'
+    | 'Distribution / Flows'
+    | 'Technical / Liquidity';
+  severity: 'High' | 'Medium' | 'Low';
+  title: string;
+  detail: string;
+  source: string;
+}
+
+export interface CompanyNewsEntry {
+  id: string;
+  date: string;
+  sourcePortal: string;
+  category: string;
+  title: string;
+  sentimentBias: 'positive' | 'negative' | 'neutral';
+  importanceScore: number;
+  summary: string | null;
+  url: string | null;
+}
+
+export interface CompanyRegulatoryNoticeEntry {
+  id: string;
+  agency: string;
+  date: string;
+  title: string;
+  impact: string | null;
+  summary: string | null;
+  url: string | null;
+}
+
+export interface CompanyLockInEventEntry {
+  id: string;
+  unlockDate: string | null;
+  category: string;
+  headline: string;
+  lockedShares: number | null;
+  pctOfTotalShares: number | null;
+  sourceUrl: string | null;
+}
+
+export interface CompanyRiskNewsResponse {
+  symbol: string;
+  companyName: string;
+  sector: string;
+  generatedAt: string;
+  windowDays: number;
+  ltp: number | null;
+  changePct: number | null;
+  hasFundamentalData: boolean;
+  fundamentalSnapshot: NDayFloorsheetSymbolIntel['fundamentalSnapshot'] | null;
+  capitalStructure: CapitalStructureMetrics;
+  verifiedVsEstimatedNote: string;
+  nDayBrokerIntel: NDayFloorsheetSymbolIntel | null;
+  identifiedRisks: CompanyRiskFactor[];
+  recentNews: CompanyNewsEntry[];
+  regulatoryNotices: CompanyRegulatoryNoticeEntry[];
+  lockInEvents: CompanyLockInEventEntry[];
 }
 
 export type PaperPortfolioProfileId =

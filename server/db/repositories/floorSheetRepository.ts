@@ -84,6 +84,19 @@ export interface StoredBrokerSessionSummaryRow {
   topSoldStocks: BrokerStockPosition[];
 }
 
+export interface ContractBrokerFlowAgg {
+  brokerId: string;
+  buyQty: number;
+  buyValue: number;
+  sellQty: number;
+  sellValue: number;
+  netQty: number;
+  netValue: number;
+  buyDays: number;
+  sellDays: number;
+  netBuyDays: number;
+}
+
 export class FloorSheetRepository {
   private readonly db: SqliteDatabase;
 
@@ -981,5 +994,204 @@ export class FloorSheetRepository {
          updated_at = excluded.updated_at`,
       [key, JSON.stringify(payload), now]
     );
+  }
+
+  public getSymbolBrokerFlowsForDates(dates: string[]): {
+    hasContractData: boolean;
+    bySymbol: Map<string, Map<string, ContractBrokerFlowAgg>>;
+    marketBrokerTotals: Map<
+      string,
+      {
+        buyQty: number;
+        buyValue: number;
+        sellQty: number;
+        sellValue: number;
+        activeDays: Set<string>;
+        netBuyDays: Set<string>;
+      }
+    >;
+  } {
+    const cleanDates = Array.from(new Set(dates.filter((d) => DATE_RE.test(d))));
+    const bySymbol = new Map<string, Map<string, ContractBrokerFlowAgg>>();
+    const marketBrokerTotals = new Map<
+      string,
+      {
+        buyQty: number;
+        buyValue: number;
+        sellQty: number;
+        sellValue: number;
+        activeDays: Set<string>;
+        netBuyDays: Set<string>;
+      }
+    >();
+    if (cleanDates.length === 0) {
+      return { hasContractData: false, bySymbol, marketBrokerTotals };
+    }
+
+    const placeholders = cleanDates.map(() => '?').join(', ');
+    const buyRows = this.db.query<{
+      symbol: string;
+      broker_id: string;
+      trading_date: string;
+      qty: number;
+      val: number;
+    }>(
+      `SELECT UPPER(symbol) AS symbol, buyer_broker_id AS broker_id, trading_date,
+              SUM(quantity) AS qty, SUM(amount) AS val
+       FROM floorsheet_contracts
+       WHERE trading_date IN (${placeholders})
+       GROUP BY UPPER(symbol), buyer_broker_id, trading_date`,
+      cleanDates
+    );
+
+    const sellRows = this.db.query<{
+      symbol: string;
+      broker_id: string;
+      trading_date: string;
+      qty: number;
+      val: number;
+    }>(
+      `SELECT UPPER(symbol) AS symbol, seller_broker_id AS broker_id, trading_date,
+              SUM(quantity) AS qty, SUM(amount) AS val
+       FROM floorsheet_contracts
+       WHERE trading_date IN (${placeholders})
+       GROUP BY UPPER(symbol), seller_broker_id, trading_date`,
+      cleanDates
+    );
+
+    const hasContractData = buyRows.length > 0 || sellRows.length > 0;
+    if (!hasContractData) {
+      return { hasContractData: false, bySymbol, marketBrokerTotals };
+    }
+
+    // Track per (symbol, broker, date) net so netBuyDays is exact
+    const symBrokerDay = new Map<
+      string,
+      Map<
+        string,
+        Map<string, { buyQty: number; buyValue: number; sellQty: number; sellValue: number }>
+      >
+    >();
+
+    const ensureSymBrokerDay = (symbol: string, brokerId: string, d: string) => {
+      let symMap = symBrokerDay.get(symbol);
+      if (!symMap) {
+        symMap = new Map();
+        symBrokerDay.set(symbol, symMap);
+      }
+      let bMap = symMap.get(brokerId);
+      if (!bMap) {
+        bMap = new Map();
+        symMap.set(brokerId, bMap);
+      }
+      let cell = bMap.get(d);
+      if (!cell) {
+        cell = { buyQty: 0, buyValue: 0, sellQty: 0, sellValue: 0 };
+        bMap.set(d, cell);
+      }
+      return cell;
+    };
+
+    // Track market-wide broker day net
+    const marketBrokerDay = new Map<string, Map<string, { buyVal: number; sellVal: number }>>();
+    const ensureMarketBroker = (brokerId: string) => {
+      let mb = marketBrokerTotals.get(brokerId);
+      if (!mb) {
+        mb = {
+          buyQty: 0,
+          buyValue: 0,
+          sellQty: 0,
+          sellValue: 0,
+          activeDays: new Set(),
+          netBuyDays: new Set(),
+        };
+        marketBrokerTotals.set(brokerId, mb);
+      }
+      return mb;
+    };
+    const ensureMarketDay = (brokerId: string, d: string) => {
+      let dMap = marketBrokerDay.get(brokerId);
+      if (!dMap) {
+        dMap = new Map();
+        marketBrokerDay.set(brokerId, dMap);
+      }
+      let cur = dMap.get(d);
+      if (!cur) {
+        cur = { buyVal: 0, sellVal: 0 };
+        dMap.set(d, cur);
+      }
+      return cur;
+    };
+
+    for (const r of buyRows) {
+      if (!r.symbol || !r.broker_id) continue;
+      const cell = ensureSymBrokerDay(r.symbol, r.broker_id, r.trading_date);
+      cell.buyQty += Number(r.qty) || 0;
+      cell.buyValue += Number(r.val) || 0;
+
+      const mb = ensureMarketBroker(r.broker_id);
+      mb.buyQty += Number(r.qty) || 0;
+      mb.buyValue += Number(r.val) || 0;
+      mb.activeDays.add(r.trading_date);
+      ensureMarketDay(r.broker_id, r.trading_date).buyVal += Number(r.val) || 0;
+    }
+
+    for (const r of sellRows) {
+      if (!r.symbol || !r.broker_id) continue;
+      const cell = ensureSymBrokerDay(r.symbol, r.broker_id, r.trading_date);
+      cell.sellQty += Number(r.qty) || 0;
+      cell.sellValue += Number(r.val) || 0;
+
+      const mb = ensureMarketBroker(r.broker_id);
+      mb.sellQty += Number(r.qty) || 0;
+      mb.sellValue += Number(r.val) || 0;
+      mb.activeDays.add(r.trading_date);
+      ensureMarketDay(r.broker_id, r.trading_date).sellVal += Number(r.val) || 0;
+    }
+
+    for (const [brokerId, dMap] of marketBrokerDay.entries()) {
+      const mb = marketBrokerTotals.get(brokerId);
+      if (!mb) continue;
+      for (const [d, v] of dMap.entries()) {
+        if (v.buyVal > v.sellVal) mb.netBuyDays.add(d);
+      }
+    }
+
+    for (const [symbol, bMap] of symBrokerDay.entries()) {
+      const outMap = new Map<string, ContractBrokerFlowAgg>();
+      for (const [brokerId, dMap] of bMap.entries()) {
+        let buyQty = 0;
+        let buyValue = 0;
+        let sellQty = 0;
+        let sellValue = 0;
+        let buyDays = 0;
+        let sellDays = 0;
+        let netBuyDays = 0;
+        for (const v of dMap.values()) {
+          buyQty += v.buyQty;
+          buyValue += v.buyValue;
+          sellQty += v.sellQty;
+          sellValue += v.sellValue;
+          if (v.buyQty > 0) buyDays++;
+          if (v.sellQty > 0) sellDays++;
+          if (v.buyQty > v.sellQty) netBuyDays++;
+        }
+        outMap.set(brokerId, {
+          brokerId,
+          buyQty,
+          buyValue,
+          sellQty,
+          sellValue,
+          netQty: buyQty - sellQty,
+          netValue: buyValue - sellValue,
+          buyDays,
+          sellDays,
+          netBuyDays,
+        });
+      }
+      bySymbol.set(symbol, outMap);
+    }
+
+    return { hasContractData: true, bySymbol, marketBrokerTotals };
   }
 }

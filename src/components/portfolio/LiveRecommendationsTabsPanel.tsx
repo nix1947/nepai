@@ -18,6 +18,7 @@ import {
   type RecommendationTabId,
   type TradeDeskIntelligenceResponse,
 } from '../../types/tradeDeskIntel';
+import { PatternSetupCardVisual } from './PatternSetupCardVisual';
 
 interface LiveRecommendationsTabsPanelProps {
   intel: TradeDeskIntelligenceResponse | null;
@@ -35,6 +36,7 @@ interface LiveRecommendationsTabsPanelProps {
   onInspectSymbol: (symbol: string) => void;
   onInspectInAnalyzer: (symbol: string) => void;
   onOpenValuation: (symbol: string) => void;
+  onOpenRiskModal?: (symbol: string) => void;
 }
 
 function fmtNum(val: number | null | undefined, digits = 1): string {
@@ -66,10 +68,13 @@ export const LiveRecommendationsTabsPanel: React.FC<LiveRecommendationsTabsPanel
   onInspectSymbol,
   onInspectInAnalyzer,
   onOpenValuation,
+  onOpenRiskModal,
 }) => {
   const [activeTab, setActiveTab] = useState<RecommendationTabId>('top_picks');
   const [searchText, setSearchText] = useState('');
   const [displayLimit, setDisplayLimit] = useState<5 | 10 | 25>(5);
+  const [preSurgeOnly, setPreSurgeOnly] = useState(false);
+  const [expandedPatternSymbol, setExpandedPatternSymbol] = useState<string | null>(null);
   const [busySymbol, setBusySymbol] = useState<string | null>(null);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
 
@@ -78,8 +83,15 @@ export const LiveRecommendationsTabsPanel: React.FC<LiveRecommendationsTabsPanel
     [activeTab]
   );
 
+  const isPatternTab = activeTab === 'accum_explosive' || activeTab === 'downtrend_reversal';
+
   const totalMatches = useMemo(() => {
-    const raw = intel?.tabs?.[activeTab] ?? [];
+    let raw = intel?.tabs?.[activeTab] ?? [];
+    if (preSurgeOnly && activeTab === 'accum_explosive') {
+      raw = raw.filter((item) => item.accumExplosiveSetup?.isPreSurge);
+    } else if (preSurgeOnly && activeTab === 'downtrend_reversal') {
+      raw = raw.filter((item) => item.downtrendReversalSetup?.isPreSurge);
+    }
     const q = searchText.trim().toUpperCase();
     if (!q) return raw;
     return raw.filter(
@@ -88,7 +100,7 @@ export const LiveRecommendationsTabsPanel: React.FC<LiveRecommendationsTabsPanel
         item.companyName.toUpperCase().includes(q) ||
         item.sector.toUpperCase().includes(q)
     );
-  }, [intel, activeTab, searchText]);
+  }, [intel, activeTab, preSurgeOnly, searchText]);
 
   const list = useMemo(() => totalMatches.slice(0, displayLimit), [totalMatches, displayLimit]);
 
@@ -285,6 +297,19 @@ export const LiveRecommendationsTabsPanel: React.FC<LiveRecommendationsTabsPanel
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {isPatternTab && (
+              <button
+                type="button"
+                onClick={() => setPreSurgeOnly((v) => !v)}
+                className={`px-2.5 py-1 rounded border text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                  preSurgeOnly
+                    ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+                    : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                {preSurgeOnly ? 'Pre-Surge Only ✓' : 'Pre-Surge Only'}
+              </button>
+            )}
             <div className="inline-flex items-center rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-0.5 text-[11px] font-mono">
               {([5, 10, 25] as const).map((cap) => (
                 <button
@@ -340,11 +365,21 @@ export const LiveRecommendationsTabsPanel: React.FC<LiveRecommendationsTabsPanel
         </div>
       ) : (
         <div className="space-y-3">
-          {list.map((rec, idx) => (
-            <div
-              key={`${activeTab}:${rec.symbol}`}
-              className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4 space-y-3"
-            >
+          {list.map((rec, idx) => {
+            const activePatternSetup =
+              activeTab === 'accum_explosive'
+                ? rec.accumExplosiveSetup ?? null
+                : activeTab === 'downtrend_reversal'
+                  ? rec.downtrendReversalSetup ?? null
+                  : rec.patternSetup ?? null;
+            const showPatternChart =
+              Boolean(activePatternSetup) &&
+              (isPatternTab || expandedPatternSymbol === rec.symbol);
+            return (
+              <div
+                key={`${activeTab}:${rec.symbol}`}
+                className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 p-4 space-y-3"
+              >
               {/* Row 1: Symbol Header & Headline Scores */}
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -377,6 +412,16 @@ export const LiveRecommendationsTabsPanel: React.FC<LiveRecommendationsTabsPanel
                       }`}
                     >
                       {rec.breakoutClassification}
+                    </span>
+                    <span className="text-slate-400 text-xs">·</span>
+                    <span
+                      className={`text-xs font-mono font-semibold ${
+                        rec.fundamentals.hasData
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-amber-600 dark:text-amber-400'
+                      }`}
+                    >
+                      Fund: {rec.fundamentals.hasData ? 'Yes' : 'No'}
                     </span>
                   </div>
 
@@ -473,6 +518,14 @@ export const LiveRecommendationsTabsPanel: React.FC<LiveRecommendationsTabsPanel
                     {rec.floorsheet.top3BuyerSharePct !== null
                       ? `${rec.floorsheet.top3BuyerSharePct.toFixed(1)}%`
                       : '—'}
+                    {rec.floorsheet.topAccumPctOfFloat !== null &&
+                    rec.floorsheet.topAccumPctOfFloat !== undefined
+                      ? ` · ${rec.floorsheet.topAccumPctOfFloat.toFixed(2)}% Flt`
+                      : ''}
+                    {rec.floorsheet.topAccumPctOfPaidUp !== null &&
+                    rec.floorsheet.topAccumPctOfPaidUp !== undefined
+                      ? ` / ${rec.floorsheet.topAccumPctOfPaidUp.toFixed(2)}% PU`
+                      : ''}
                   </div>
                   {rec.floorsheet.brokerAccumPrice !== null && rec.floorsheet.brokerAccumPrice !== undefined && (
                     <div className="font-mono tabular-nums text-slate-700 dark:text-slate-200">
@@ -556,10 +609,43 @@ export const LiveRecommendationsTabsPanel: React.FC<LiveRecommendationsTabsPanel
                     <BarChart3 className="w-3.5 h-3.5" />
                     <span>Valuation</span>
                   </button>
+                  {!isPatternTab && activePatternSetup && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedPatternSymbol(
+                          expandedPatternSymbol === rec.symbol ? null : rec.symbol
+                        )
+                      }
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-emerald-200 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 whitespace-nowrap shrink-0"
+                    >
+                      <TrendingUp className="w-3.5 h-3.5" />
+                      <span>
+                        {expandedPatternSymbol === rec.symbol
+                          ? 'Hide Pattern Chart'
+                          : `Pattern Chart (${activePatternSetup.stage})`}
+                      </span>
+                    </button>
+                  )}
+                  {onOpenRiskModal && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenRiskModal(rec.symbol)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+                    >
+                      <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
+                      <span>Risk &amp; News</span>
+                    </button>
+                  )}
                 </div>
               </div>
+
+              {showPatternChart && activePatternSetup && (
+                <PatternSetupCardVisual symbol={rec.symbol} pattern={activePatternSetup} />
+              )}
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

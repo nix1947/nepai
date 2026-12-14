@@ -31,6 +31,8 @@ import {
 import type { MarketStore } from '../marketStore.ts';
 import { getNepseSector } from '../sectors.ts';
 import { classifyConsolidatedBreakout } from './breakoutDetectionEngine.ts';
+import { detectBullishBreakoutPatterns } from './patternBreakoutScanner.ts';
+import type { BullishPatternCandidateRead } from '../../src/types/tradeDesk.ts';
 
 function clamp(n: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, n));
@@ -167,6 +169,7 @@ export function buildTradeDeskIntelligence(params: {
   const nDayFs = buildNDayFloorsheetUniverse({
     floorSheetStore: params.floorSheetStore,
     marketStore: params.marketStore,
+    masterScreener: params.masterScreener,
     windowDays,
     endDate: tradingDate || undefined,
   });
@@ -214,14 +217,21 @@ export function buildTradeDeskIntelligence(params: {
     avg20dTurn?: number | null;
   }
 
+  const isNonEquitySecurity = (symbol: string, companyName: string): boolean =>
+    /\b(Promoter|Debenture|Mutual Fund|Preference|Yojana|Bond|Rinpatra|Balanced Fund|Growth Fund|Growth Scheme|Investment Fund|Equity Fund|Hybrid Fund)\b/i.test(companyName) ||
+    /^(?:[A-Z]{2,8}(?:20)?[89]\d(?:\/\d{2,4})?[A-Z/]*|[A-Z]{1,5}(?:MF|SY|EF|HF|BF|GF|SF|VF|GS|IF)\d+|C30MF|H8020|NMB50|RBBF40|LSH12)$|MF\d+$|DEB\d*$/i.test(symbol);
+
   const quoteUniverse: RawQuote[] = [];
   if (snap && snap.stocks.length > 0) {
     for (const s of snap.stocks) {
       if (s.ltp <= 0) continue;
+      const sym = s.symbol.toUpperCase();
+      const cname = s.companyName || sym;
+      if (isNonEquitySecurity(sym, cname)) continue;
       quoteUniverse.push({
-        symbol: s.symbol.toUpperCase(),
-        companyName: s.companyName || s.symbol,
-        sector: s.sector || getNepseSector(s.symbol, s.companyName),
+        symbol: sym,
+        companyName: cname,
+        sector: s.sector || getNepseSector(sym, cname),
         ltp: s.ltp,
         open: s.open || s.ltp,
         high: s.high || s.ltp,
@@ -240,12 +250,15 @@ export function buildTradeDeskIntelligence(params: {
   } else if (latestEodDate) {
     for (const r of params.marketStore.getDayPrices(latestEodDate, false)) {
       if (r.close <= 0) continue;
+      const sym = r.symbol.toUpperCase();
+      const cname = r.name || sym;
+      if (isNonEquitySecurity(sym, cname)) continue;
       const range = Math.max(0.01, (r.high || r.close) - (r.low || r.close));
       const closePos = ((r.close - (r.low || r.close)) / range) * 100;
       quoteUniverse.push({
-        symbol: r.symbol.toUpperCase(),
-        companyName: r.name || r.symbol,
-        sector: getNepseSector(r.symbol, r.name),
+        symbol: sym,
+        companyName: cname,
+        sector: getNepseSector(sym, cname),
         ltp: r.ltp || r.close,
         open: r.open || r.close,
         high: r.high || r.close,
@@ -707,9 +720,56 @@ export function buildTradeDeskIntelligence(params: {
       nextQDir === 'Blow Down' ||
       (riskPenalty >= 18 && q.turnover < 1_000_000);
 
+    const sec20Ret = sectorAvg20d ?? 0;
+    const bullishPatterns = detectBullishBreakoutPatterns({
+      symbol: q.symbol,
+      bars: priorBars,
+      ltp: q.ltp,
+      prevClose: q.prevClose,
+      open: q.open,
+      high: q.high,
+      low: q.low,
+      volume: q.volume,
+      turnoverCr: round2(q.turnover / 1e7),
+      tradingDate,
+      ema20,
+      ema50,
+      atr14: volDryRes.atr14,
+      nas: fsNasAvg,
+      cai: null,
+      cdi: null,
+      windowNetAccCr: fsNetFlowCr,
+      sectorPositiveOrLeading: sec20Ret >= 0 || q.changePct >= 0.4,
+      dumpAlertActive: breakout.flags.distribution || distWarn,
+      sampleCapitalNpr: Math.max(10_000, budgetNpr * 0.2),
+    });
+
+    const primaryPatternSetup: BullishPatternCandidateRead | null =
+      bullishPatterns.primaryPattern === 'accum_explosive'
+        ? bullishPatterns.accumExplosive
+        : bullishPatterns.primaryPattern === 'downtrend_reversal'
+          ? bullishPatterns.downtrendReversal
+          : null;
+
     if (isRisky) {
       matchingTabs.push('high_risk_avoid');
     } else {
+      if (
+        bullishPatterns.accumExplosive &&
+        bullishPatterns.accumExplosive.scores.compositeScore >= 50 &&
+        bullishPatterns.accumExplosive.stage !== 'Extended' &&
+        q.turnover >= 400_000
+      ) {
+        matchingTabs.push('accum_explosive');
+      }
+      if (
+        bullishPatterns.downtrendReversal &&
+        bullishPatterns.downtrendReversal.scores.compositeScore >= 50 &&
+        bullishPatterns.downtrendReversal.stage !== 'Extended' &&
+        q.turnover >= 400_000
+      ) {
+        matchingTabs.push('downtrend_reversal');
+      }
       if (consolidatedScore >= 60 && q.turnover >= 1_500_000) {
         matchingTabs.push('top_picks');
       }
@@ -831,6 +891,10 @@ export function buildTradeDeskIntelligence(params: {
         distFromAccumPricePct,
         stealthAccumulation: stealthAccum,
         distributionWarning: distWarn,
+        topAccumPctOfPaidUp: fsIntel?.topAccumPctOfPaidUp ?? null,
+        topAccumPctOfFloat: fsIntel?.topAccumPctOfFloat ?? null,
+        leadAccumBrokerId: fsIntel?.leadAccumBrokerId ?? null,
+        leadAccumBrokerPctOfFloat: fsIntel?.leadAccumBrokerPctOfFloat ?? null,
         summaryNote:
           fsIntel?.explanation ??
           'No archived floorsheet session available for this symbol yet.',
@@ -876,6 +940,9 @@ export function buildTradeDeskIntelligence(params: {
       primaryTab,
       explanation: expParts.join(' · ') || 'Balanced multi-factor quantitative profile.',
       warnings,
+      patternSetup: primaryPatternSetup,
+      accumExplosiveSetup: bullishPatterns.accumExplosive,
+      downtrendReversalSetup: bullishPatterns.downtrendReversal,
       signalGeneratedAt: generatedAt,
       latestDataTimestamp,
       dataFreshness: freshness,
@@ -1084,6 +1151,30 @@ export function buildTradeDeskIntelligence(params: {
     high_risk_avoid: allItems
       .filter((x) => x.matchingTabs.includes('high_risk_avoid'))
       .sort((a, b) => b.scores.riskLiquidityPenalty - a.scores.riskLiquidityPenalty)
+      .slice(0, 25),
+    accum_explosive: allItems
+      .filter((x) => x.matchingTabs.includes('accum_explosive') && x.accumExplosiveSetup)
+      .sort((a, b) => {
+        const pa = a.accumExplosiveSetup!;
+        const pb = b.accumExplosiveSetup!;
+        return (
+          (pb.isPreSurge ? 1 : 0) - (pa.isPreSurge ? 1 : 0) ||
+          pb.scores.compositeScore - pa.scores.compositeScore ||
+          pb.scores.breakoutPotential - pa.scores.breakoutPotential
+        );
+      })
+      .slice(0, 25),
+    downtrend_reversal: allItems
+      .filter((x) => x.matchingTabs.includes('downtrend_reversal') && x.downtrendReversalSetup)
+      .sort((a, b) => {
+        const pa = a.downtrendReversalSetup!;
+        const pb = b.downtrendReversalSetup!;
+        return (
+          (pb.isPreSurge ? 1 : 0) - (pa.isPreSurge ? 1 : 0) ||
+          pb.scores.compositeScore - pa.scores.compositeScore ||
+          pb.scores.breakoutPotential - pa.scores.breakoutPotential
+        );
+      })
       .slice(0, 25),
   };
 

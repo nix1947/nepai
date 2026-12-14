@@ -45,6 +45,7 @@ import {
   type TradeDeskResponse,
 } from '../types/tradeDesk';
 import type {
+  CompanyRiskNewsResponse,
   LiveRecommendationItem,
   MultiPortfolioDashboardResponse,
   NDayFloorsheetResponse,
@@ -60,6 +61,7 @@ import { FloorsheetIntelNDayPanel } from '../components/portfolio/FloorsheetInte
 import { MultiPortfolioPaperPanel } from '../components/portfolio/MultiPortfolioPaperPanel';
 import { StrategyBacktestAndRadarPanel } from '../components/portfolio/StrategyBacktestAndRadarPanel';
 import { PortfolioRiskBenchmarkCard } from '../components/portfolio/PortfolioRiskBenchmarkCard';
+import { CompanyRiskAnalysisModal } from '../components/portfolio/CompanyRiskAnalysisModal';
 import {
   calcNepseBuyCost,
   calcNepseSellProceeds,
@@ -337,6 +339,37 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
   const [holdingsRiskReport, setHoldingsRiskReport] =
     useState<PortfolioRiskBenchmarkReport | null>(null);
   const [loadingRiskReport, setLoadingRiskReport] = useState<boolean>(false);
+
+  const [riskModalSymbol, setRiskModalSymbol] = useState<string | null>(null);
+  const [riskModalData, setRiskModalData] = useState<CompanyRiskNewsResponse | null>(null);
+  const [loadingRiskModal, setLoadingRiskModal] = useState<boolean>(false);
+  const [riskModalError, setRiskModalError] = useState<string | null>(null);
+
+  const openRiskModal = useCallback(
+    async (symbol: string) => {
+      const sym = symbol.trim().toUpperCase();
+      if (!sym) return;
+      setRiskModalSymbol(sym);
+      setRiskModalData(null);
+      setRiskModalError(null);
+      setLoadingRiskModal(true);
+      try {
+        const resp = await fetch(
+          `/api/trade-desk/company-risk-news/${encodeURIComponent(sym)}?windowDays=${intelWindowDays}`
+        );
+        const json = await resp.json();
+        if (!resp.ok) throw new Error(json?.error || 'Failed to load company risk & news');
+        setRiskModalData(json as CompanyRiskNewsResponse);
+      } catch (err) {
+        setRiskModalError(
+          err instanceof Error ? err.message : 'Failed to load company risk & news analysis'
+        );
+      } finally {
+        setLoadingRiskModal(false);
+      }
+    },
+    [intelWindowDays]
+  );
 
   const fetchIntel = useCallback(
     async (refreshLive = false) => {
@@ -1672,6 +1705,7 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
               {(
                 [
                   { id: 'today', label: 'Trade Desk (Max 5)', icon: Zap },
+                  { id: 'floorsheet_nd', label: `Broker & Float (${intelWindowDays}D)`, icon: Layers },
                   { id: 'holdings', label: `Holdings (${holdings.length})`, icon: ShieldCheck },
                   {
                     id: 'paper',
@@ -1707,7 +1741,6 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                 showMoreTools ||
                 activeDeskTab === 'recommendations' ||
-                activeDeskTab === 'floorsheet_nd' ||
                 activeDeskTab === 'multi_paper' ||
                 activeDeskTab === 'backtest_radar' ||
                 activeDeskTab === 'deployer'
@@ -1747,7 +1780,6 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
 
         {(showMoreTools ||
           activeDeskTab === 'recommendations' ||
-          activeDeskTab === 'floorsheet_nd' ||
           activeDeskTab === 'multi_paper' ||
           activeDeskTab === 'backtest_radar' ||
           activeDeskTab === 'deployer') && (
@@ -1755,7 +1787,6 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
             {(
               [
                 { id: 'recommendations', label: 'Signal Tabs', icon: TrendingUp },
-                { id: 'floorsheet_nd', label: `Floorsheet (${intelWindowDays}D)`, icon: Layers },
                 { id: 'multi_paper', label: 'Multi-Paper Lab', icon: Briefcase },
                 { id: 'backtest_radar', label: 'Backtest & Radar', icon: Crosshair },
                 { id: 'deployer', label: 'Capital Deployer', icon: Rocket },
@@ -1801,6 +1832,7 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
           onInspectSymbol={onInspectSymbol}
           onInspectInAnalyzer={onInspectInAnalyzer}
           onOpenValuation={onOpenValuation}
+          onOpenRiskModal={(sym) => void openRiskModal(sym)}
         />
       )}
 
@@ -1814,6 +1846,7 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
           onWindowDaysChange={setIntelWindowDays}
           onRefresh={() => void fetchNDayFloorsheet(intelWindowDays)}
           onInspectSymbol={onInspectSymbol}
+          onOpenRiskModal={(sym) => void openRiskModal(sym)}
         />
       )}
 
@@ -1868,6 +1901,7 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
           onInspectSymbol={onInspectSymbol}
           onInspectInAnalyzer={onInspectInAnalyzer}
           onOpenValuation={onOpenValuation}
+          onOpenRiskModal={(sym) => void openRiskModal(sym)}
         />
       )}
 
@@ -2213,6 +2247,17 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
                             <div className="text-[11px] text-slate-700 dark:text-slate-300">
                               {ev.suggestedActionNote} {ev.reasons[0] ? `— ${ev.reasons[0]}` : ''}
                             </div>
+                            {ev.matchedPattern && (
+                              <div className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">
+                                {ev.matchedPattern.category === 'accum_explosive'
+                                  ? 'Pattern 1: Accum → Explosive'
+                                  : 'Pattern 2: Downtrend Reversal'}{' '}
+                                · {ev.matchedPattern.stage} · Confirm Rs{' '}
+                                {ev.matchedPattern.breakoutConfirmLevel.toFixed(1)} (
+                                {ev.matchedPattern.distToConfirmPct >= 0 ? '+' : ''}
+                                {ev.matchedPattern.distToConfirmPct.toFixed(1)}%)
+                              </div>
+                            )}
                           </div>
                           <div className="text-right font-mono tabular-nums text-[11px]">
                             <div
@@ -2402,6 +2447,15 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
                                   }`}
                                 >
                                   {heldEval.action} · {heldEval.indexTrendAlignment}
+                                </div>
+                              )}
+                              {heldEval?.matchedPattern && (
+                                <div className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400">
+                                  {heldEval.matchedPattern.category === 'accum_explosive'
+                                    ? 'P1 Accum'
+                                    : 'P2 Reversal'}{' '}
+                                  · {heldEval.matchedPattern.stage} · BO Rs{' '}
+                                  {heldEval.matchedPattern.breakoutConfirmLevel.toFixed(0)}
                                 </div>
                               )}
                               <div className="text-[11px] text-slate-700 dark:text-slate-300">
@@ -3184,6 +3238,20 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
           )}
         </div>
       )}
+
+      <CompanyRiskAnalysisModal
+        isOpen={Boolean(riskModalSymbol)}
+        symbol={riskModalSymbol}
+        data={riskModalData}
+        loading={loadingRiskModal}
+        error={riskModalError}
+        onClose={() => setRiskModalSymbol(null)}
+        onRetry={() => {
+          if (riskModalSymbol) void openRiskModal(riskModalSymbol);
+        }}
+        onInspectSymbol={onInspectSymbol}
+        onInspectInAnalyzer={onInspectInAnalyzer}
+      />
     </div>
   );
 };

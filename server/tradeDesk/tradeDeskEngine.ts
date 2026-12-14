@@ -5,6 +5,8 @@ import type { Phase2StockAnalysisRow } from '../../src/types/phase2.ts';
 import {
   DEFAULT_CUSTOM_POSITIONAL_ALGO,
   TRADE_DESK_METHOD_LABELS,
+  type BullishPatternCandidateRead,
+  type BullishPatternScanSummary,
   type ClassicalVolumeBreakoutRead,
   type CustomPositionalAlgoConfig,
   type DeployGoalMode,
@@ -38,7 +40,10 @@ import { detectAllSwings } from '../analyzer/swings.ts';
 import { detectSupplyDemandZones } from '../analyzer/zones.ts';
 import { buildFloorSheetDashboard } from '../floorSheet/floorSheetAnalytics.ts';
 import type { FloorSheetStore } from '../floorSheet/floorSheetStore.ts';
+import { buildNDayFloorsheetUniverse } from '../floorSheet/nDayFloorsheetEngine.ts';
 import { buildPhase2StockUniverse } from '../floorSheet/phase2ConfigAndMetrics.ts';
+import type { NDayFloorsheetSymbolIntel } from '../../src/types/tradeDeskIntel.ts';
+import { detectBullishBreakoutPatterns } from './patternBreakoutScanner.ts';
 import {
   computeAfterCostRr,
   computeNepseCircuitLimits,
@@ -87,6 +92,8 @@ interface SymbolNDayStats {
   nearestResistance: number | null;
   macroLow: number | null;
   macroHigh: number | null;
+  latestW52Low: number | null;
+  latestW52High: number | null;
   baseFloorPrice: number | null;
   baseCeilingPrice: number | null;
   baseBoxRangePct: number | null;
@@ -108,6 +115,7 @@ interface Phase5IntelSummary {
 }
 
 interface FloorSheetDayMetric {
+  tradingDate?: string;
   fsVwap: number;
   totalValue: number;
   totalQty: number;
@@ -165,6 +173,7 @@ const fsDeskPrepMemoByStore = new WeakMap<
       fsHistoryBySymDate: Map<string, Map<string, FloorSheetDayMetric>>;
       fsOrderedBySym: Map<string, FloorSheetDayMetric[]>;
       floorSheetDatesUsed: string[];
+      nDayBySymbol: Map<string, NDayFloorsheetSymbolIntel>;
     }
   >
 >();
@@ -306,6 +315,8 @@ function computeHistoricalNDayStats(
 
     const w52Lows = allBars.map((b) => b.w52_low).filter((v): v is number => typeof v === 'number' && v > 0);
     const w52Highs = allBars.map((b) => b.w52_high).filter((v): v is number => typeof v === 'number' && v > 0);
+    const latestW52Low = w52Lows.length > 0 ? round2(w52Lows[w52Lows.length - 1]) : null;
+    const latestW52High = w52Highs.length > 0 ? round2(w52Highs[w52Highs.length - 1]) : null;
     const macroLow = round2(
       Math.min(...allBars.map((b) => b.low), ...(w52Lows.length > 0 ? [Math.min(...w52Lows)] : []))
     );
@@ -388,6 +399,8 @@ function computeHistoricalNDayStats(
           : null,
       macroLow,
       macroHigh,
+      latestW52Low,
+      latestW52High,
       baseFloorPrice,
       baseCeilingPrice,
       baseBoxRangePct,
@@ -1161,6 +1174,7 @@ export function buildTradeDeskRecommendations(params: {
   let fsHistoryBySymDate = new Map<string, Map<string, FloorSheetDayMetric>>();
   let fsOrderedBySym = new Map<string, FloorSheetDayMetric[]>();
   let floorSheetDatesUsed: string[] = [];
+  let nDayBySymbol = new Map<string, NDayFloorsheetSymbolIntel>();
 
   if (params.floorSheetStore) {
     const availFsDates = params.floorSheetStore.getAvailableDates();
@@ -1178,6 +1192,7 @@ export function buildTradeDeskRecommendations(params: {
         fsHistoryBySymDate = fsPrepHit.fsHistoryBySymDate;
         fsOrderedBySym = fsPrepHit.fsOrderedBySym;
         floorSheetDatesUsed = fsPrepHit.floorSheetDatesUsed;
+        nDayBySymbol = fsPrepHit.nDayBySymbol;
       } else {
         try {
           const fsDash = buildFloorSheetDashboard({
@@ -1239,6 +1254,7 @@ export function buildTradeDeskRecommendations(params: {
                   }
                 }
                 const metric: FloorSheetDayMetric = {
+                  tradingDate: sess.tradingDate,
                   fsVwap: round2(row.totalValue / row.totalQty),
                   totalValue: row.totalValue,
                   totalQty: row.totalQty,
@@ -1264,6 +1280,19 @@ export function buildTradeDeskRecommendations(params: {
           // non-fatal
         }
 
+        try {
+          const nDayRes = buildNDayFloorsheetUniverse({
+            floorSheetStore: params.floorSheetStore,
+            marketStore: params.marketStore,
+            masterScreener: params.masterScreener,
+            windowDays: lookbackDays,
+            endDate: tradingDate || undefined,
+          });
+          nDayBySymbol = nDayRes.bySymbol;
+        } catch {
+          // non-fatal
+        }
+
         if (fsPrepMap.size >= 8) fsPrepMap.clear();
         fsPrepMap.set(fsPrepKey, {
           floorMap,
@@ -1271,6 +1300,7 @@ export function buildTradeDeskRecommendations(params: {
           fsHistoryBySymDate,
           fsOrderedBySym,
           floorSheetDatesUsed,
+          nDayBySymbol,
         });
       }
     }
@@ -1473,6 +1503,7 @@ export function buildTradeDeskRecommendations(params: {
       p2Row: Phase2StockAnalysisRow | undefined;
       windowNetAccCr: number | null;
       effVwapSpreadPct: number | null;
+      bullishPatterns: BullishPatternScanSummary;
     }
   >();
 
@@ -1588,6 +1619,57 @@ export function buildTradeDeskRecommendations(params: {
     const nDayRefPrice = horizonAnchor.refPrice;
     const nDayMovePct = windowReturnPct;
 
+    // N-day Consolidation Average Price, Support Average Price & 52W Range
+    const consolidationAvgDaysUsed = winSlice.length;
+    let consolidationAvgPrice: number | null = null;
+    if (winSlice.length > 0) {
+      let cTurn = 0;
+      let cVol = 0;
+      for (const wb of winSlice) {
+        if (wb.volume > 0 && wb.turnover > 0) {
+          cTurn += wb.turnover;
+          cVol += wb.volume;
+        }
+      }
+      if (cVol > 0) {
+        consolidationAvgPrice = round2(cTurn / cVol);
+      } else {
+        consolidationAvgPrice = round2(
+          winSlice.reduce((acc, wb) => acc + wb.close, 0) / winSlice.length
+        );
+      }
+    }
+
+    let nDaySupportAvgPrice: number | null = null;
+    if (winSlice.length > 0) {
+      const sortedLows = winSlice
+        .map((wb) => wb.low)
+        .filter((v) => Number.isFinite(v) && v > 0)
+        .sort((a, b) => a - b);
+      if (sortedLows.length > 0) {
+        const supportTake = Math.max(1, Math.ceil(sortedLows.length * 0.4));
+        const supportCluster = sortedLows.slice(0, supportTake);
+        nDaySupportAvgPrice = round2(
+          supportCluster.reduce((acc, v) => acc + v, 0) / supportCluster.length
+        );
+      }
+    }
+
+    const rawW52Low = hist?.latestW52Low ?? hist?.macroLow ?? null;
+    const rawW52High = hist?.latestW52High ?? hist?.macroHigh ?? null;
+    const week52Low =
+      rawW52Low !== null && rawW52Low > 0
+        ? round2(Math.min(rawW52Low, s.low > 0 ? s.low : rawW52Low))
+        : hist?.macroLow ?? null;
+    const week52High =
+      rawW52High !== null && rawW52High > 0
+        ? round2(Math.max(rawW52High, s.high > 0 ? s.high : rawW52High))
+        : hist?.macroHigh ?? null;
+    const week52PositionPct =
+      week52Low !== null && week52High !== null && week52High > week52Low
+        ? round2(clamp(((s.ltp - week52Low) / (week52High - week52Low)) * 100, 0, 100))
+        : null;
+
     // Floor Sheet VWAP & Cumulative Net Accumulation over window
     const fsDaysList = fsOrderedBySym.get(s.symbol) ?? [];
     const fsDateMap = fsHistoryBySymDate.get(s.symbol);
@@ -1672,6 +1754,123 @@ export function buildTradeDeskRecommendations(params: {
         windowBrokerAccumSource = 'Consolidation VWAP';
       }
     }
+
+    // Top 3 Accumulating Brokers' Overall Avg & Support-Line Avg Buying Price
+    const ndSymbolIntel = nDayBySymbol.get(s.symbol.toUpperCase());
+    let top3AccumBrokers: Array<{
+      brokerId: string;
+      avgBuyRate: number;
+      netValueCr: number;
+      sharePct: number;
+      pctOfFloat: number | null;
+    }> = [];
+    if (ndSymbolIntel && ndSymbolIntel.repeatedBuyers.length > 0) {
+      top3AccumBrokers = ndSymbolIntel.repeatedBuyers
+        .filter((b) => b.avgBuyRate > 0 && b.netQty > 0)
+        .sort((a, b) => b.netValueCr - a.netValueCr)
+        .slice(0, 3)
+        .map((b) => ({
+          brokerId: b.brokerId,
+          avgBuyRate: round2(b.avgBuyRate),
+          netValueCr: round2(b.netValueCr),
+          sharePct: round2(b.sharePct),
+          pctOfFloat: b.pctOfFloatedShares ?? null,
+        }));
+    }
+    if (top3AccumBrokers.length === 0 && fsDaysList.length > 0) {
+      const aggMap = new Map<
+        string,
+        { netCr: number; weightedPrice: number; weight: number; sharePctMax: number }
+      >();
+      for (const d of fsDaysList) {
+        for (const b of d.topBuyers) {
+          if (b.netValueCr > 0 && b.avgRate > 0) {
+            const cur = aggMap.get(b.brokerId) ?? {
+              netCr: 0,
+              weightedPrice: 0,
+              weight: 0,
+              sharePctMax: 0,
+            };
+            cur.netCr += b.netValueCr;
+            cur.weightedPrice += b.avgRate * b.netValueCr;
+            cur.weight += b.netValueCr;
+            cur.sharePctMax = Math.max(cur.sharePctMax, b.sharePct);
+            aggMap.set(b.brokerId, cur);
+          }
+        }
+      }
+      top3AccumBrokers = Array.from(aggMap.entries())
+        .sort((a, b) => b[1].netCr - a[1].netCr)
+        .slice(0, 3)
+        .map(([brokerId, st]) => ({
+          brokerId,
+          avgBuyRate: round2(st.weight > 0 ? st.weightedPrice / st.weight : 0),
+          netValueCr: round2(st.netCr),
+          sharePct: round2(st.sharePctMax),
+          pctOfFloat: null,
+        }));
+    }
+    if (top3AccumBrokers.length === 0 && fsEdge && fsEdge.topBuyers.length > 0) {
+      top3AccumBrokers = fsEdge.topBuyers
+        .filter((b) => b.netValueCr > 0 && b.avgRate > 0)
+        .slice(0, 3)
+        .map((b) => ({
+          brokerId: b.brokerId,
+          avgBuyRate: round2(b.avgRate),
+          netValueCr: round2(b.netValueCr),
+          sharePct: round2(b.sharePct),
+          pctOfFloat: null,
+        }));
+    }
+
+    if (top3AccumBrokers.length > 0) {
+      topAccumBrokersNote = top3AccumBrokers
+        .map((b) => `#${b.brokerId} (+${b.netValueCr.toFixed(2)}Cr)`)
+        .join(', ');
+    }
+
+    let top3BrokersAvgBuyPrice: number | null = null;
+    if (top3AccumBrokers.length > 0) {
+      let wSum = 0;
+      let wDen = 0;
+      for (const b of top3AccumBrokers) {
+        const w = Math.max(0.01, b.netValueCr);
+        wSum += b.avgBuyRate * w;
+        wDen += w;
+      }
+      if (wDen > 0) top3BrokersAvgBuyPrice = round2(wSum / wDen);
+    }
+
+    let top3SupportBuyAvgPrice: number | null = null;
+    if (fsDaysList.length > 0) {
+      const supCeiling =
+        nDaySupportAvgPrice && nDaySupportAvgPrice > 0
+          ? nDaySupportAvgPrice * 1.045
+          : consolidationAvgPrice ?? s.ltp;
+      const top3Ids = new Set(top3AccumBrokers.map((b) => b.brokerId));
+      let sWeighted = 0;
+      let sWeight = 0;
+      for (const d of fsDaysList) {
+        if (d.fsVwap > supCeiling) continue;
+        for (const b of d.topBuyers) {
+          if (b.avgRate > 0 && b.netValueCr > 0 && (top3Ids.size === 0 || top3Ids.has(b.brokerId))) {
+            sWeighted += b.avgRate * b.netValueCr;
+            sWeight += b.netValueCr;
+          }
+        }
+      }
+      if (sWeight > 0) {
+        top3SupportBuyAvgPrice = round2(sWeighted / sWeight);
+      }
+    }
+    if (top3SupportBuyAvgPrice === null && top3BrokersAvgBuyPrice !== null) {
+      top3SupportBuyAvgPrice = top3BrokersAvgBuyPrice;
+    }
+    const top3BrokerRefRate = top3SupportBuyAvgPrice ?? top3BrokersAvgBuyPrice;
+    const top3BrokerSpreadPct =
+      top3BrokerRefRate && top3BrokerRefRate > 0
+        ? round2(((s.ltp - top3BrokerRefRate) / top3BrokerRefRate) * 100)
+        : null;
 
     const effectiveVwap: number | null =
       floorSheetVwapWindow && lookbackDays > 1
@@ -2099,6 +2298,31 @@ export function buildTradeDeskRecommendations(params: {
         ? hist.atr14
         : round2(Math.max(s.ltp * 0.022, s.high - s.low));
 
+    const secRotPre = sectorRotationMap.get(s.sector);
+    const bullishPatterns = detectBullishBreakoutPatterns({
+      symbol: s.symbol,
+      bars: hist?.priorBars ?? [],
+      ltp: s.ltp,
+      prevClose: s.prevClose > 0 ? s.prevClose : s.ltp,
+      open: s.open > 0 ? s.open : s.ltp,
+      high: s.high > 0 ? s.high : s.ltp,
+      low: s.low > 0 ? s.low : s.ltp,
+      volume: s.volume,
+      turnoverCr: s.turnoverCr,
+      tradingDate,
+      ema20,
+      ema50,
+      atr14,
+      nas: fsEdge ? round2(fsEdge.nas) : windowAvgNas,
+      cai: p2Row ? round2(p2Row.metrics12.continuousAccumIndex) : null,
+      cdi: p2Row ? round2(p2Row.metrics12.continuousDistIndex) : null,
+      windowNetAccCr,
+      sectorPositiveOrLeading:
+        leadingSectorSet.has(s.sector) || (secRotPre?.avgChangePct ?? -1) >= 0,
+      dumpAlertActive: Boolean(p2Row?.dumpAlert.active),
+      sampleCapitalNpr: deployBudgetNpr * 0.25,
+    });
+
     // =========================================================================
     // A2. PROFIT-LOCK & TRAILING STOP ADVISOR FOR HELD / PAPER WINNERS
     // =========================================================================
@@ -2200,6 +2424,7 @@ export function buildTradeDeskRecommendations(params: {
           p2Row,
           windowNetAccCr,
           effVwapSpreadPct,
+          bullishPatterns,
         });
       }
     };
@@ -2210,8 +2435,8 @@ export function buildTradeDeskRecommendations(params: {
     if (
       s.volume <= 0 ||
       s.turnoverCr < 0.04 ||
-      /\b(Promoter|Debenture|Mutual Fund|Preference|Yojana)\b/i.test(s.companyName) ||
-      /MF\d+$|DEB\d*$/i.test(s.symbol)
+      /\b(Promoter|Debenture|Mutual Fund|Preference|Yojana|Bond|Rinpatra|Balanced Fund|Growth Fund|Growth Scheme|Investment Fund|Equity Fund|Hybrid Fund)\b/i.test(s.companyName) ||
+      /^(?:[A-Z]{2,8}(?:20)?[89]\d(?:\/\d{2,4})?[A-Z/]*|[A-Z]{1,5}(?:MF|SY|EF|HF|BF|GF|SF|VF|GS|IF)\d+|C30MF|H8020|NMB50|RBBF40|LSH12)$|MF\d+$|DEB\d*$/i.test(s.symbol)
     ) {
       recordEvalCtx();
       continue;
@@ -2479,6 +2704,22 @@ export function buildTradeDeskRecommendations(params: {
     if (priceAction.score >= 52) {
       reasons.push(`Price Action: ${priceAction.summary}.`);
     }
+    if (
+      bullishPatterns.accumExplosive?.isTriggered &&
+      bullishPatterns.accumExplosive.scores.compositeScore >= 58
+    ) {
+      reasons.push(
+        `Pattern 1 (Accum → Explosive · ${bullishPatterns.accumExplosive.stage}): ${bullishPatterns.accumExplosive.highlights[0] ?? `Confirm > Rs ${bullishPatterns.accumExplosive.breakoutConfirmLevel}`}.`
+      );
+    }
+    if (
+      bullishPatterns.downtrendReversal?.isTriggered &&
+      bullishPatterns.downtrendReversal.scores.compositeScore >= 58
+    ) {
+      reasons.push(
+        `Pattern 2 (Downtrend Reversal · ${bullishPatterns.downtrendReversal.stage}): ${bullishPatterns.downtrendReversal.highlights[0] ?? `Confirm > Rs ${bullishPatterns.downtrendReversal.breakoutConfirmLevel}`}.`
+      );
+    }
 
     const riskNotes: string[] = [];
     if (avgNDayTurnCr < 0.35) riskNotes.push(`Moderate liquidity (${avgNDayTurnCr.toFixed(2)} Cr baseline avg).`);
@@ -2606,6 +2847,20 @@ export function buildTradeDeskRecommendations(params: {
     if (isSwingFit) strategyMatches.push('swing_trading');
     if (confidencePct >= 72 && (isPriceActionFit || classicalVolumeBreakout.triggered) && rvolN >= 1.1) {
       strategyMatches.push('todays_hc_price_action');
+    }
+    if (
+      bullishPatterns.accumExplosive &&
+      bullishPatterns.accumExplosive.scores.compositeScore >= 50 &&
+      bullishPatterns.accumExplosive.stage !== 'Extended'
+    ) {
+      strategyMatches.push('accum_explosive');
+    }
+    if (
+      bullishPatterns.downtrendReversal &&
+      bullishPatterns.downtrendReversal.scores.compositeScore >= 50 &&
+      bullishPatterns.downtrendReversal.stage !== 'Extended'
+    ) {
+      strategyMatches.push('downtrend_reversal');
     }
 
     const expectedHoldingPeriod =
@@ -2986,6 +3241,12 @@ export function buildTradeDeskRecommendations(params: {
         breakoutCleared,
         distToNHighPct,
         vcpTightnessNote: hist?.vcpTightnessNote ?? null,
+        consolidationAvgPrice,
+        consolidationAvgDaysUsed,
+        nDaySupportAvgPrice,
+        week52Low,
+        week52High,
+        week52PositionPct,
       },
       technical: {
         rsi14: rsi14 !== null ? round2(rsi14) : null,
@@ -3000,43 +3261,71 @@ export function buildTradeDeskRecommendations(params: {
         nearestResistance: hist?.nearestResistance ?? null,
         trendState: master?.technical.trendState ?? (emaAligned ? 'Uptrend' : 'Base'),
       },
-      fundamental: {
-        hasData: hasFund,
-        masterScore: round2(master?.masterScore ?? 0),
-        overallScore: round2(fundOverall),
-        verdict: master?.fundamentals.verdict ?? 'WATCHLIST',
-        marginOfSafetyPct: mosPct !== null ? round2(mosPct) : null,
-        compositeFairValue: fairVal !== null ? round2(fairVal) : null,
-        pe: master?.valuation.pe !== null && master?.valuation.pe !== undefined ? round2(master.valuation.pe) : null,
-        roePct:
-          master?.fundamentals.roePct !== null && master?.fundamentals.roePct !== undefined
-            ? round2(master.fundamentals.roePct)
-            : null,
-        epsYoyPct:
-          master?.earnings.epsYoyPct !== null && master?.earnings.epsYoyPct !== undefined
-            ? round2(master.earnings.epsYoyPct)
-            : null,
-        epsVsQ4Avg3yPct:
-          master?.earnings.epsVsQ4Avg3yPct !== null &&
-          master?.earnings.epsVsQ4Avg3yPct !== undefined
-            ? round2(master.earnings.epsVsQ4Avg3yPct)
-            : null,
-        fdSpreadPct:
-          master?.valuation.fdSpreadPct !== null && master?.valuation.fdSpreadPct !== undefined
-            ? round2(master.valuation.fdSpreadPct)
-            : null,
-        comingQuarterDirection: master?.comingQuarterOutlook.direction ?? 'Steady',
-        comingQuarterScore: master?.comingQuarterOutlook.score ?? null,
-        creditRatingLabel: master?.fundamentals.creditRatingLabel ?? null,
-        lockInOverhangFlag: Boolean(master?.fundamentals.lockInOverhangFlag),
-        regulatoryStanding: master?.fundamentals.regulatoryStanding ?? 'Clean',
-      },
-      floorSheetEdge: {
-        nas: fsEdge ? round2(fsEdge.nas) : null,
-        bsi: fsEdge ? round2(fsEdge.bsi) : null,
-        netTop5FlowCr: fsEdge ? fsEdge.netTop5FlowCr : null,
-        tradingDate: fsEdge ? fsEdge.tradingDate : null,
-      },
+      fundamental: (() => {
+        const verdict = master?.fundamentals.verdict ?? 'WATCHLIST';
+        const lockIn = Boolean(master?.fundamentals.lockInOverhangFlag);
+        const regStanding = master?.fundamentals.regulatoryStanding ?? 'Clean';
+        const qDir = master?.comingQuarterOutlook.direction ?? 'Steady';
+        const fundamentalStrong = Boolean(
+          hasFund &&
+            (fundOverall >= 60 || verdict === 'STRONG BUY' || verdict === 'BUY') &&
+            !lockIn &&
+            regStanding !== 'Watch' &&
+            qDir !== 'Downside Risk'
+        );
+        const fundamentalStrongReason = !hasFund
+          ? 'No fundamental filing loaded'
+          : fundamentalStrong
+            ? `Score ${Math.round(fundOverall)} · ${verdict}${master?.fundamentals.roePct !== null && master?.fundamentals.roePct !== undefined ? ` · ROE ${master.fundamentals.roePct.toFixed(1)}%` : ''}`
+            : `Score ${Math.round(fundOverall)} · ${verdict}${lockIn ? ' · Lock-in Overhang' : ''}${regStanding === 'Watch' ? ' · Reg Watch' : ''}`;
+        return {
+          hasData: hasFund,
+          masterScore: round2(master?.masterScore ?? 0),
+          overallScore: round2(fundOverall),
+          verdict,
+          marginOfSafetyPct: mosPct !== null ? round2(mosPct) : null,
+          compositeFairValue: fairVal !== null ? round2(fairVal) : null,
+          pe: master?.valuation.pe !== null && master?.valuation.pe !== undefined ? round2(master.valuation.pe) : null,
+          roePct:
+            master?.fundamentals.roePct !== null && master?.fundamentals.roePct !== undefined
+              ? round2(master.fundamentals.roePct)
+              : null,
+          epsYoyPct:
+            master?.earnings.epsYoyPct !== null && master?.earnings.epsYoyPct !== undefined
+              ? round2(master.earnings.epsYoyPct)
+              : null,
+          epsVsQ4Avg3yPct:
+            master?.earnings.epsVsQ4Avg3yPct !== null &&
+            master?.earnings.epsVsQ4Avg3yPct !== undefined
+              ? round2(master.earnings.epsVsQ4Avg3yPct)
+              : null,
+          fdSpreadPct:
+            master?.valuation.fdSpreadPct !== null && master?.valuation.fdSpreadPct !== undefined
+              ? round2(master.valuation.fdSpreadPct)
+              : null,
+          comingQuarterDirection: qDir,
+          comingQuarterScore: master?.comingQuarterOutlook.score ?? null,
+          creditRatingLabel: master?.fundamentals.creditRatingLabel ?? null,
+          lockInOverhangFlag: lockIn,
+          regulatoryStanding: regStanding,
+          fundamentalStrong,
+          fundamentalStrongReason,
+        };
+      })(),
+      floorSheetEdge: (() => {
+        const nd = ndSymbolIntel;
+        return {
+          nas: fsEdge ? round2(fsEdge.nas) : nd ? nd.avgNas : windowAvgNas,
+          bsi: fsEdge ? round2(fsEdge.bsi) : nd ? nd.avgBsi : null,
+          netTop5FlowCr: fsEdge ? fsEdge.netTop5FlowCr : nd ? nd.netTop5FlowCr : windowNetAccCr,
+          tradingDate: fsEdge ? fsEdge.tradingDate : floorSheetDatesUsed[floorSheetDatesUsed.length - 1] ?? null,
+          topAccumPctOfPaidUp: nd?.topAccumPctOfPaidUp ?? null,
+          topAccumPctOfFloat: nd?.topAccumPctOfFloat ?? null,
+          leadAccumBrokerId: nd?.leadAccumBrokerId ?? null,
+          leadAccumBrokerPctOfFloat: nd?.leadAccumBrokerPctOfFloat ?? null,
+          brokerAccumTotalShares: nd?.topAccumTotalNetShares ?? null,
+        };
+      })(),
       classicalVolumeBreakout,
       priceAction,
       freshBreakoutEdge: {
@@ -3071,6 +3360,10 @@ export function buildTradeDeskRecommendations(params: {
         volumeClusterDays,
         bottomPhaseLabel,
         sweetSpotBand,
+        top3BrokersAvgBuyPrice,
+        top3SupportBuyAvgPrice,
+        top3BrokerSpreadPct,
+        top3AccumBrokers,
         edgeReasons,
       },
       sectorAlignmentTag:
@@ -3125,6 +3418,7 @@ export function buildTradeDeskRecommendations(params: {
       },
       reasons,
       riskNotes,
+      bullishPatterns,
     };
     candidates.push(emittedCandidate);
     recordEvalCtx();
@@ -3212,7 +3506,14 @@ export function buildTradeDeskRecommendations(params: {
     const profitEfficiencyScore = round2(clamp(rrPts + netGainPts + vwapDisciplinePts + instPts + mosPts, 0, 100));
 
     const fsInfo = floorMap.get(item.symbol);
-    const topBuyerBrokers = fsInfo?.topBuyers ?? [];
+    const nDayBuyersFallback = (item.freshBreakoutEdge?.top3AccumBrokers ?? []).map((b) => ({
+      brokerId: b.brokerId,
+      sharePct: b.sharePct,
+      avgRate: b.avgBuyRate,
+      netValueCr: b.netValueCr,
+    }));
+    const topBuyerBrokers =
+      nDayBuyersFallback.length > 0 ? nDayBuyersFallback : fsInfo?.topBuyers ?? [];
 
     return {
       ...item,
@@ -3532,7 +3833,7 @@ export function buildTradeDeskRecommendations(params: {
     holdPeriod: string,
     maxCount = 5
   ): TradeDeskRecommendation[] => {
-    const sliced = list.slice(0, clamp(maxCount, 3, 5));
+    const sliced = list.slice(0, clamp(maxCount, 1, 12));
     if (sliced.length === 0) return [];
     const n = sliced.length;
     const weights = sliced.map((_, i) => n - i + 0.5);
@@ -3882,12 +4183,64 @@ export function buildTradeDeskRecommendations(params: {
           : `Risk-On NEPSE trend open — ${fresh2To3Breakouts.length} strict 2–3% consolidated high-volume breakout(s) prioritized for highest win-rate positional entries.`,
   };
 
+  const buildPatternRankedList = (
+    category: 'accum_explosive' | 'downtrend_reversal',
+    holdPeriod: string
+  ): TradeDeskRecommendation[] => {
+    const getPat = (c: TradeDeskRecommendation): BullishPatternCandidateRead | null =>
+      category === 'accum_explosive'
+        ? c.bullishPatterns?.accumExplosive ?? null
+        : c.bullishPatterns?.downtrendReversal ?? null;
+
+    const pool = candidates
+      .filter((c) => {
+        const p = getPat(c);
+        return p !== null && p.scores.compositeScore >= 50 && p.stage !== 'Extended';
+      })
+      .sort((a, b) => {
+        const pa = getPat(a)!;
+        const pb = getPat(b)!;
+        return (
+          (pb.isPreSurge ? 1 : 0) - (pa.isPreSurge ? 1 : 0) ||
+          pb.scores.compositeScore - pa.scores.compositeScore ||
+          pb.scores.breakoutPotential - pa.scores.breakoutPotential ||
+          pb.scores.accumulationQuality - pa.scores.accumulationQuality ||
+          b.confidencePct - a.confidencePct
+        );
+      })
+      .slice(0, 8)
+      .map((c) => {
+        const p = getPat(c)!;
+        return {
+          ...c,
+          setupLabel: `${p.patternTitle} · ${p.stage} (${p.scores.compositeScore.toFixed(0)}/100)`,
+          plan: {
+            ...c.plan,
+            entryZoneLow: p.entryZoneLow,
+            entryZoneHigh: p.entryZoneHigh,
+            idealEntry: p.idealEntry,
+            stopLoss: p.stopLoss,
+            target1: p.target1,
+            target2: p.target2,
+            netRr: p.netRr,
+          },
+        };
+      });
+
+    return sizeConcentratedGroup(pool, holdPeriod, 8);
+  };
+
+  const accumToExplosiveBreakouts = buildPatternRankedList('accum_explosive', '3–8 Weeks');
+  const downtrendReversalBreakouts = buildPatternRankedList('downtrend_reversal', '4–10 Weeks');
+
   const strategyScanners: Record<StrategyScannerId, TradeDeskRecommendation[]> = {
     momentum_trading: momentumScanner,
     positional_trading: positionalScanner,
     price_action_trading: priceActionScanner,
     swing_trading: swingScanner,
     todays_hc_price_action: todaysHcPriceActionScanner,
+    accum_explosive: accumToExplosiveBreakouts,
+    downtrend_reversal: downtrendReversalBreakouts,
     concentrated_price_action: sizeConcentratedGroup(
       marketGate.gateStatus === 'DEFENSIVE_HALT' ? [] : priceActionScanner.filter((x) => x.confidencePct >= 62),
       '5–14 Sessions',
@@ -4625,6 +4978,13 @@ export function buildTradeDeskRecommendations(params: {
       reasons.push(`${marketGate.nepseIndexTrend} macro regime · ${sectorRotationNote}.`);
     }
 
+    const matchedPattern =
+      ctx.bullishPatterns.primaryPattern === 'accum_explosive'
+        ? ctx.bullishPatterns.accumExplosive
+        : ctx.bullishPatterns.primaryPattern === 'downtrend_reversal'
+          ? ctx.bullishPatterns.downtrendReversal
+          : null;
+
     portfolioEvaluations.push({
       symbol: pos.symbol,
       sourceType: pos.sourceType,
@@ -4646,6 +5006,7 @@ export function buildTradeDeskRecommendations(params: {
         ctx.candidate?.plan.target1 ??
         pos.targetPrice,
       reasons,
+      matchedPattern,
     });
   }
 
@@ -4735,6 +5096,8 @@ export function buildTradeDeskRecommendations(params: {
     precisionTop5Breakouts,
     supportLineTop5Breakouts,
     bottomBaseTop5Breakouts,
+    accumToExplosiveBreakouts,
+    downtrendReversalBreakouts,
     positionalTrendPicks,
     positionalAlgoSummary,
     focusedPositionSummary,

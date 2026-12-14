@@ -114,6 +114,7 @@ import { buildTradeDeskRecommendations } from './server/tradeDesk/tradeDeskEngin
 import { buildTradeDeskIntelligence } from './server/tradeDesk/liveRecommendationsEngine.ts';
 import { buildPortfolioRiskAndBenchmarkReport } from './server/tradeDesk/portfolioRiskEngine.ts';
 import { buildNDayFloorsheetUniverse } from './server/floorSheet/nDayFloorsheetEngine.ts';
+import { buildCompanyRiskNewsReport } from './server/tradeDesk/companyRiskNewsService.ts';
 import { TradeDeskIntelRepository } from './server/db/repositories/tradeDeskIntelRepository.ts';
 import { MultiPortfolioPaperManager } from './server/live/multiPortfolioManager.ts';
 import {
@@ -4967,9 +4968,11 @@ async function startServer() {
         typeof req.query.endDate === 'string' && isValidDateStr(req.query.endDate.trim())
           ? req.query.endDate.trim()
           : undefined;
+      const masterScreener = getCachedMasterScreener(true, 70);
       const result = buildNDayFloorsheetUniverse({
         floorSheetStore,
         marketStore: store,
+        masterScreener,
         windowDays,
         endDate,
       });
@@ -4977,6 +4980,33 @@ async function startServer() {
     } catch (err) {
       res.status(500).json({
         error: err instanceof Error ? err.message : 'Failed to build N-day floorsheet intelligence',
+      });
+    }
+  });
+
+  app.get('/api/trade-desk/company-risk-news/:symbol', (req, res) => {
+    try {
+      const symbol = String(req.params.symbol || '').trim().toUpperCase();
+      if (!symbol || !/^[A-Z0-9._-]{1,20}$/.test(symbol)) {
+        res.status(400).json({ error: 'Valid NEPSE ticker symbol is required.' });
+        return;
+      }
+      const windowRaw = Number(req.query.windowDays ?? 20);
+      const windowDays = Number.isFinite(windowRaw)
+        ? Math.max(1, Math.min(90, Math.round(windowRaw)))
+        : 20;
+      const masterScreener = getCachedMasterScreener(true, 70);
+      const report = buildCompanyRiskNewsReport({
+        symbol,
+        marketStore: store,
+        floorSheetStore,
+        masterScreener,
+        windowDays,
+      });
+      res.json(report);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Failed to load company risk and news analysis',
       });
     }
   });

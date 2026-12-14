@@ -18,6 +18,8 @@ export const TRADE_DESK_METHOD_LABELS: Record<TradeDeskMethodId, string> = {
 };
 
 export type StrategyScannerId =
+  | 'accum_explosive'
+  | 'downtrend_reversal'
   | 'momentum_trading'
   | 'positional_trading'
   | 'price_action_trading'
@@ -31,6 +33,20 @@ export const STRATEGY_SCANNER_META: Record<
   StrategyScannerId,
   { label: string; shortLabel: string; description: string; isConcentrated: boolean; defaultHoldPeriod: string }
 > = {
+  accum_explosive: {
+    label: 'Accumulation → Explosive Breakout',
+    shortLabel: 'Accum → Explosive',
+    description: 'Long-term sideways accumulation boxes with gradually rising support, repeated bullish green candles, increasing buying pressure, and volume expansion catching pre-surge coils.',
+    isConcentrated: false,
+    defaultHoldPeriod: '3–10 Weeks',
+  },
+  downtrend_reversal: {
+    label: 'Downtrend → Bullish Reversal',
+    shortLabel: 'Downtrend Reversal',
+    description: 'Prolonged downtrends forming a stable bottom, developing volume-supported green accumulation clusters, higher lows, and early neckline breakout curls.',
+    isConcentrated: false,
+    defaultHoldPeriod: '3–10 Weeks',
+  },
   momentum_trading: {
     label: 'Momentum Trading',
     shortLabel: 'Momentum',
@@ -244,6 +260,82 @@ export interface PriceActionSetupRead {
 
 export type PortfolioHoldingAction = 'HOLD' | 'BUY MORE' | 'PARTIAL SELL' | 'EXIT';
 
+export type BullishPatternCategory = 'accum_explosive' | 'downtrend_reversal';
+
+export type BullishPatternStage =
+  | 'Pre-Surge Coil'
+  | 'Early Ignition'
+  | 'Breakout Confirmation'
+  | 'Extended';
+
+export interface BullishPatternScoreBreakdown {
+  accumulationQuality: number; // 0..100
+  volumeStrength: number; // 0..100
+  priceStructure: number; // 0..100
+  breakoutPotential: number; // 0..100
+  riskRewardScore: number; // 0..100
+  compositeScore: number; // 0..100
+}
+
+export interface BullishPatternMiniChartBar {
+  date: string;
+  open: number;
+  high: number;
+  low: number;
+  close: number;
+  volume: number;
+}
+
+export interface BullishPatternMiniChartData {
+  bars: BullishPatternMiniChartBar[];
+  supportStartPrice: number;
+  supportEndPrice: number;
+  confirmLevel: number;
+  entryLow: number;
+  entryHigh: number;
+  stopLoss: number;
+  troughIdx: number | null;
+  peakIdx: number | null;
+}
+
+export interface BullishPatternCandidateRead {
+  category: BullishPatternCategory;
+  patternTitle: string;
+  stage: BullishPatternStage;
+  isPreSurge: boolean;
+  isTriggered: boolean;
+  entryZoneLow: number;
+  entryZoneHigh: number;
+  idealEntry: number;
+  breakoutConfirmLevel: number;
+  distToConfirmPct: number;
+  supportLevel: number;
+  stopLoss: number;
+  target1: number;
+  target2: number;
+  netRr: number;
+  baseDays: number;
+  baseRangePct: number;
+  priorPeakPrice: number | null;
+  troughLowPrice: number | null;
+  drawdownFromPeakPct: number | null;
+  reboundFromTroughPct: number | null;
+  supportSlopePct: number;
+  greenCandleRatioPct: number;
+  upDownVolRatio: number;
+  recentVolExpansionRatio: number;
+  higherLowsCount: number;
+  scores: BullishPatternScoreBreakdown;
+  highlights: string[];
+  miniChart: BullishPatternMiniChartData;
+}
+
+export interface BullishPatternScanSummary {
+  primaryPattern: BullishPatternCategory | null;
+  accumExplosive: BullishPatternCandidateRead | null;
+  downtrendReversal: BullishPatternCandidateRead | null;
+}
+
 export interface PortfolioHoldingEvaluation {
   symbol: string;
   sourceType: 'holding' | 'paper';
@@ -259,6 +351,7 @@ export interface PortfolioHoldingEvaluation {
   suggestedActionNote: string;
   suggestedStopLoss: number | null;
   suggestedTarget: number | null;
+  matchedPattern?: BullishPatternCandidateRead | null;
   reasons: string[];
 }
 
@@ -413,6 +506,12 @@ export interface TradeDeskRecommendation {
     breakoutCleared: boolean;
     distToNHighPct: number | null;
     vcpTightnessNote: string | null;
+    consolidationAvgPrice?: number | null;
+    consolidationAvgDaysUsed?: number;
+    nDaySupportAvgPrice?: number | null;
+    week52Low?: number | null;
+    week52High?: number | null;
+    week52PositionPct?: number | null;
   };
   technical: {
     rsi14: number | null;
@@ -444,15 +543,23 @@ export interface TradeDeskRecommendation {
     creditRatingLabel: string | null;
     lockInOverhangFlag: boolean;
     regulatoryStanding: string;
+    fundamentalStrong?: boolean;
+    fundamentalStrongReason?: string;
   };
   floorSheetEdge: {
     nas: number | null;
     bsi: number | null;
     netTop5FlowCr: number | null;
     tradingDate: string | null;
+    topAccumPctOfPaidUp?: number | null;
+    topAccumPctOfFloat?: number | null;
+    leadAccumBrokerId?: string | null;
+    leadAccumBrokerPctOfFloat?: number | null;
+    brokerAccumTotalShares?: number | null;
   };
   classicalVolumeBreakout?: ClassicalVolumeBreakoutRead;
   priceAction?: PriceActionSetupRead;
+  bullishPatterns?: BullishPatternScanSummary;
   freshBreakoutEdge?: {
     winProbabilityScore: number;
     nDayRefPrice: number | null;
@@ -495,6 +602,16 @@ export interface TradeDeskRecommendation {
       | 'Higher-Low Stage-2 Ignition'
       | null;
     sweetSpotBand: 'EXACT_2_3_PCT' | 'NEAR_1_5_4_PCT' | 'OUTSIDE_RANGE';
+    top3BrokersAvgBuyPrice?: number | null;
+    top3SupportBuyAvgPrice?: number | null;
+    top3BrokerSpreadPct?: number | null;
+    top3AccumBrokers?: Array<{
+      brokerId: string;
+      avgBuyRate: number;
+      netValueCr: number;
+      sharePct: number;
+      pctOfFloat: number | null;
+    }>;
     edgeReasons: string[];
   };
   sectorAlignmentTag?: 'Leading Sector' | 'Neutral Sector' | 'Lagging Sector';
@@ -670,6 +787,8 @@ export interface TradeDeskResponse {
     maxRiskSlNpr: number;
   };
   strategyScanners?: Record<StrategyScannerId, TradeDeskRecommendation[]>;
+  accumToExplosiveBreakouts?: TradeDeskRecommendation[];
+  downtrendReversalBreakouts?: TradeDeskRecommendation[];
   focusedPositionBreakouts?: TradeDeskRecommendation[];
   fresh2To3Breakouts?: TradeDeskRecommendation[];
   precisionTop5Breakouts?: TradeDeskRecommendation[];

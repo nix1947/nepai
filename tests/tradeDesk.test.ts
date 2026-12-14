@@ -10,8 +10,13 @@ import { computeMasterScreener } from '../server/fundamental/masterScreenerEngin
 import { FundamentalVault } from '../server/fundamental/fundamentalVault.ts';
 import { RegulatoryKnowledgeBase } from '../server/fundamental/regulatoryKnowledgeBase.ts';
 import { MarketStore } from '../server/marketStore.ts';
+import { buildNDayFloorsheetUniverse } from '../server/floorSheet/nDayFloorsheetEngine.ts';
 import { classifyConsolidatedBreakout } from '../server/tradeDesk/breakoutDetectionEngine.ts';
+import { buildCompanyRiskNewsReport } from '../server/tradeDesk/companyRiskNewsService.ts';
 import { buildTradeDeskRecommendations } from '../server/tradeDesk/tradeDeskEngine.ts';
+import { buildTradeDeskIntelligence } from '../server/tradeDesk/liveRecommendationsEngine.ts';
+import { detectBullishBreakoutPatterns } from '../server/tradeDesk/patternBreakoutScanner.ts';
+import type { AnalyzerBar } from '../src/types/analyzer.ts';
 import type { MasterScreenerResponse, MasterScreenerRow } from '../src/types/fundamental.ts';
 import type { LiveStockQuantum, LiveTerminalSnapshot } from '../src/types/liveMarket.ts';
 import type { PriceRow } from '../src/types/market.ts';
@@ -2375,6 +2380,917 @@ test('bottomBaseTop5Breakouts & classifyConsolidatedBreakout detect flat bottom-
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('buildNDayFloorsheetUniverse computes exact N-day cumulative broker buy/sell volume, Rs 50 par paid-up/float %, fundamental status, insights, and fallback provenance', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    const floorSheetStore = new FloorSheetStore(tmpDir);
+    const vault = new FundamentalVault(tmpDir);
+    const regKb = new RegulatoryKnowledgeBase(tmpDir);
+    const db = floorSheetStore.db;
+
+    // Seed 3 sessions of price history for HATHY (Rs 50 par accumulation breakout) and DUMPX (distribution, no fundamentals)
+    const dates = ['2026-12-01', '2026-12-02', '2026-12-03'];
+    dates.forEach((d, idx) => {
+      marketStore.saveDayRows(d, [
+        makePriceRow(d, 'HATHY', {
+          open: 410 + idx * 4,
+          high: 418 + idx * 5,
+          low: 408 + idx * 4,
+          close: 415 + idx * 5,
+          ltp: 415 + idx * 5,
+          diff_pct: 1.5,
+          volume: 95_000,
+          turnover: 40_000_000,
+        }),
+        makePriceRow(d, 'DUMPX', {
+          open: 310 - idx * 3,
+          high: 312 - idx * 3,
+          low: 302 - idx * 4,
+          close: 304 - idx * 4,
+          ltp: 304 - idx * 4,
+          diff_pct: -1.6,
+          volume: 60_000,
+          turnover: 18_000_000,
+        }),
+      ]);
+    });
+
+    // Seed verified capital structure for HATHY in company_intel_snapshots (Rs 50 par: paidUpCapital = 600M -> 12M shares, publicHoldingPct 25% -> 3M float)
+    db.run(
+      `INSERT INTO company_intel_snapshots (symbol, share_sansar_json, articles_cache_json, nepse_alpha_json, distilled_json, updated_at)
+       VALUES (?, NULL, NULL, ?, NULL, ?)`,
+      [
+        'HATHY',
+        JSON.stringify({
+          companyName: 'Hathway Investment Nepal Limited',
+          sector: 'Investment',
+          paidUpCapitalNpr: 600_000_000,
+          generalInfo: {
+            publicShares: 3_000_000,
+            promoterShares: 9_000_000,
+            publicHoldingPct: 25,
+            promoterHoldingPct: 75,
+            lockedHoldingPct: 0,
+            topBrokers1Y: [{ brokerId: '58', units: 220_000, unitsLabel: '220,000 units' }],
+          },
+        }),
+        '2026-12-03T10:00:00.000Z',
+      ]
+    );
+
+    // Seed floorsheet contracts over 3 sessions:
+    // HATHY: Broker 58 buys 30,000 shares (1.0% of 3M float, 0.25% of 12M paid-up) & Broker 49 buys 15,000 (0.5% float) across 3 days from dispersed sellers 11..16
+    // DUMPX: Dispersed buyers 11..16 buy from heavy seller Broker 45 (36,000 shares net sold)
+    const sellers = ['11', '12', '13', '14', '15', '16'];
+    dates.forEach((d, dIdx) => {
+      const contracts: Array<{
+        contractId: string;
+        symbol: string;
+        buyerBrokerId: string;
+        sellerBrokerId: string;
+        quantity: number;
+        rate: number;
+        amount: number;
+        tradingDate: string;
+      }> = [];
+      sellers.forEach((s, idx) => {
+        const buyBrk = idx < 4 ? '58' : '49';
+        const qty = buyBrk === '58' ? 2500 : 2500;
+        const rate = 415 + dIdx * 5;
+        contracts.push({
+          contractId: `${d}-H-${idx}`,
+          symbol: 'HATHY',
+          buyerBrokerId: buyBrk,
+          sellerBrokerId: s,
+          quantity: qty,
+          rate,
+          amount: qty * rate,
+          tradingDate: d,
+        });
+        contracts.push({
+          contractId: `${d}-D-${idx}`,
+          symbol: 'DUMPX',
+          buyerBrokerId: s,
+          sellerBrokerId: '45',
+          quantity: 2000,
+          rate: 304 - dIdx * 4,
+          amount: 2000 * (304 - dIdx * 4),
+          tradingDate: d,
+        });
+      });
+      floorSheetStore.saveSession(
+        normalizeAndValidateFloorSheetRows(contracts, {
+          tradingDate: d,
+          source: 'NEPSE Official',
+          sourceUrl: null,
+        })
+      );
+    });
+
+    const baseScreener = computeMasterScreener(marketStore, vault, regKb, {
+      equityOnly: false,
+      benchmarkFdRatePct: 6.5,
+      annualWeightPct: 70,
+    });
+    const baseRow = baseScreener.rows[0];
+    const masterScreener: MasterScreenerResponse = {
+      ...baseScreener,
+      marketDate: '2026-12-03',
+      rows: [
+        {
+          ...baseRow,
+          symbol: 'HATHY',
+          companyName: 'Hathway Investment Nepal Limited',
+          sector: 'Investment',
+          ltp: 425,
+          changePct: 2.4,
+          hasFundamentalData: true,
+          masterScore: 76,
+          fundamentals: { ...baseRow.fundamentals, overallScore: 75, verdict: 'BUY', lockInOverhangFlag: false, regulatoryStanding: 'Clean', roePct: 16 },
+          valuation: { ...baseRow.valuation, compositeFairValue: 510, marginOfSafetyPct: 16.7, pe: 22 },
+          comingQuarterOutlook: { ...baseRow.comingQuarterOutlook, direction: 'Blow Up', score: 78, comingQuarterLabel: 'Q2' },
+        },
+        {
+          ...baseRow,
+          symbol: 'DUMPX',
+          companyName: 'DUMPX Limited',
+          sector: 'Hydropower',
+          ltp: 296,
+          changePct: -2.0,
+          hasFundamentalData: false,
+          masterScore: 40,
+        },
+      ],
+    };
+
+    const res = buildNDayFloorsheetUniverse({
+      floorSheetStore,
+      marketStore,
+      masterScreener,
+      windowDays: 3,
+    });
+
+    assert.equal(res.response.sessionsAnalyzed, 3);
+    assert.equal(res.response.summaryStats.withFundamentalData, 1);
+    assert.equal(res.response.summaryStats.withoutFundamentalData, 1);
+    assert.equal(res.response.summaryStats.withVerifiedFloat, 1);
+    assert.ok(res.response.provenanceNote.includes('Estimated N-Day Accumulation'));
+
+    const hathy = res.bySymbol.get('HATHY');
+    assert.ok(hathy);
+    assert.equal(hathy.brokerDataMode, 'Full Contract Ledger');
+    assert.equal(hathy.hasFundamentalData, true);
+    assert.equal(hathy.capitalStructure.paidUpShares, 12_000_000); // Rs 50 par preserved via publicShares / 25%
+    assert.equal(hathy.capitalStructure.floatedShares, 3_000_000);
+    assert.equal(hathy.capitalStructure.floatSource, 'Verified Public Float');
+
+    // Broker 58 bought 4 * 2500 * 3 = 30,000 shares; Broker 49 bought 2 * 2500 * 3 = 15,000 shares; total = 45,000 shares
+    assert.equal(hathy.brokerNetLedger[0].brokerId, '58');
+    assert.equal(hathy.brokerNetLedger[0].buyQty, 30_000);
+    assert.equal(hathy.brokerNetLedger[0].sellQty, 0);
+    assert.equal(hathy.brokerNetLedger[0].netQty, 30_000);
+    assert.equal(hathy.brokerNetLedger[0].pctOfFloatedShares, 1.0);
+    assert.equal(hathy.brokerNetLedger[0].pctOfPaidUpShares, 0.25);
+
+    assert.equal(hathy.topAccumTotalNetShares, 45_000);
+    assert.equal(hathy.topAccumPctOfFloat, 1.5);
+    assert.equal(hathy.topAccumPctOfPaidUp, 0.375);
+
+    assert.ok(hathy.intelligentInsights.some((i) => i.category === 'Smart-Money Activity'));
+    assert.ok(hathy.intelligentInsights.some((i) => i.category === 'Unusual Accumulation' || i.category === 'Breakout Opportunity'));
+
+    const dumpx = res.bySymbol.get('DUMPX');
+    assert.ok(dumpx);
+    assert.equal(dumpx.hasFundamentalData, false);
+    assert.equal(dumpx.capitalStructure.floatedShares, null);
+    assert.equal(dumpx.capitalStructure.floatSource, 'Unverified');
+    assert.equal(dumpx.topDistributingBrokers[0].brokerId, '45');
+    assert.equal(dumpx.topDistributingBrokers[0].sellQty, 36_000);
+    assert.equal(dumpx.topDistributingBrokers[0].netQty, -36_000);
+    assert.ok(dumpx.intelligentInsights.some((i) => i.category === 'Distribution Pattern'));
+
+    // Market-wide cumulative buy/sell leaderboard checks
+    const brk58 = res.response.topBrokers.find((b) => b.brokerId === '58');
+    assert.ok(brk58);
+    assert.equal(brk58.buyQty, 30_000);
+    assert.equal(brk58.sellQty, 0);
+    assert.equal(brk58.netQty, 30_000);
+
+    // Verify Daily Top-5 Summary Fallback when floorsheet_contracts rows are absent
+    db.run('DELETE FROM floorsheet_contracts');
+    const fallbackRes = buildNDayFloorsheetUniverse({
+      floorSheetStore,
+      marketStore,
+      masterScreener,
+      windowDays: 3,
+    });
+    const hathyFallback = fallbackRes.bySymbol.get('HATHY');
+    assert.ok(hathyFallback);
+    assert.equal(hathyFallback.brokerDataMode, 'Daily Top-5 Summary Fallback');
+    assert.ok(hathyFallback.brokerNetLedger.length >= 1);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('buildCompanyRiskNewsReport merges fundamental, regulatory, lock-in, distribution risks, and news feeds accurately', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    const floorSheetStore = new FloorSheetStore(tmpDir);
+    const vault = new FundamentalVault(tmpDir);
+    const regKb = new RegulatoryKnowledgeBase(tmpDir);
+    const db = floorSheetStore.db;
+
+    marketStore.saveDayRows('2026-12-03', [
+      makePriceRow('2026-12-03', 'RISKCO', {
+        open: 515,
+        high: 520,
+        low: 485,
+        close: 490,
+        ltp: 490,
+        vwap: 505,
+        vwap_pct: -2.97,
+        diff_pct: -4.85,
+        volume: 85_000,
+        turnover: 42_000_000,
+        w52_high: 495,
+      }),
+    ]);
+
+    // Seed regulatory KB watch + lock-in event + phase5 news + regulatory notice + company snapshot
+    db.run(
+      `INSERT INTO regulatory_company_kb (symbol, company_name, sector, sector_group, rating_grade, regulatory_standing, updated_at, payload_json)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        'RISKCO',
+        'RiskCo Hydro Limited',
+        'Hydropower',
+        'Hydropower',
+        'CARE-NP BB-',
+        'Watch',
+        '2026-12-03',
+        JSON.stringify({
+          riskFlags: ['High debt gearing prior to COD', 'Promoter lock-in expiry ahead'],
+          tailwinds: [],
+          lockInOverhangFlag: true,
+          creditRating: 'CARE-NP BB-',
+          cdscStatus: '70% Promoter / 30% Public',
+        }),
+      ]
+    );
+    db.run(
+      `INSERT INTO lock_in_events (id, symbol, company_name, unlock_date, category, headline, payload_json)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [
+        'lock-1',
+        'RISKCO',
+        'RiskCo Hydro Limited',
+        '2026-12-28',
+        'Promoter & Local',
+        '4,500,000 promoter shares unlocking on Dec 28',
+        JSON.stringify({ lockedShares: 4_500_000, pctOfTotalShares: 30 }),
+      ]
+    );
+    db.run(
+      `INSERT INTO phase5_company_news (news_id, doc_id, symbol, source_portal, category, title, published_date_ad, source_url, summary, provenance, importance_score, sentiment_bias, tags_json, attachment_urls_json, content_hash, recorded_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '[]', '[]', ?, ?)`,
+      [
+        'news-1',
+        'doc-1',
+        'RISKCO',
+        'ShareSansar',
+        'Book Closure / Lock-In',
+        'CDSC issues notice regarding RiskCo Hydro lock-in expiry',
+        '2026-12-02',
+        'https://example.com/news-1',
+        'Promoter and project-affected shares unlock later this month.',
+        'Direct Feed',
+        85,
+        'Negative',
+        'hash-1',
+        '2026-12-03',
+      ]
+    );
+    db.run(
+      `INSERT INTO regulatory_notices (id, agency, title, published_date, summary, url, symbols_json, impact, retrieved_at, payload_json)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        'reg-1',
+        'SEBON',
+        'SEBON directive on RISKCO disclosure compliance',
+        '2026-12-01',
+        'Clarification sought on project commissioning timeline.',
+        'https://example.com/sebon-1',
+        JSON.stringify(['RISKCO']),
+        'High',
+        '2026-12-03',
+        '{}',
+      ]
+    );
+
+    const baseScreener = computeMasterScreener(marketStore, vault, regKb, {
+      equityOnly: false,
+      benchmarkFdRatePct: 6.5,
+      annualWeightPct: 70,
+    });
+    const baseRow = baseScreener.rows[0];
+    const masterScreener: MasterScreenerResponse = {
+      ...baseScreener,
+      marketDate: '2026-12-03',
+      rows: [
+        {
+          ...baseRow,
+          symbol: 'RISKCO',
+          companyName: 'RiskCo Hydro Limited',
+          sector: 'Hydropower',
+          ltp: 490,
+          changePct: -4.85,
+          hasFundamentalData: false,
+        },
+      ],
+    };
+
+    const report = buildCompanyRiskNewsReport({
+      symbol: 'RISKCO',
+      marketStore,
+      floorSheetStore,
+      masterScreener,
+      windowDays: 10,
+    });
+
+    assert.equal(report.symbol, 'RISKCO');
+    assert.equal(report.hasFundamentalData, false);
+    assert.equal(report.capitalStructure.publicHoldingPct, 30);
+    assert.ok(report.identifiedRisks.some((r) => r.category === 'Lock-In' && r.severity === 'High'));
+    assert.ok(report.identifiedRisks.some((r) => r.category === 'Regulatory'));
+    assert.ok(report.identifiedRisks.some((r) => r.category === 'Fundamental'));
+    assert.ok(report.identifiedRisks.some((r) => r.category === 'Technical / Liquidity'));
+    assert.equal(report.recentNews.length, 1);
+    assert.equal(report.recentNews[0].sentimentBias, 'negative');
+    assert.equal(report.regulatoryNotices.length, 1);
+    assert.equal(report.lockInEvents.length, 1);
+    assert.ok(report.verifiedVsEstimatedNote.includes('verified corporate disclosures'));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('detectBullishBreakoutPatterns detects Pattern 1 (Accum-to-Explosive) & Pattern 2 (Downtrend Reversal) at pre-surge stages', () => {
+  const mkBar = (
+    idx: number,
+    date: string,
+    open: number,
+    high: number,
+    low: number,
+    close: number,
+    volume: number
+  ): AnalyzerBar => ({
+    idx,
+    date,
+    open,
+    high,
+    low,
+    close,
+    volume,
+    turnover: close * volume,
+    trans: 120,
+    vwap: close,
+    w52_high: null,
+    w52_low: null,
+    diff_pct: null,
+    atr14: 6,
+    isUpperCircuit: false,
+    isLowerCircuit: false,
+    possibleCorpActionGap: false,
+    corpActionNote: null,
+  });
+
+  // 1. Pattern 1: Long-term sideways accumulation base with gradually rising support & early volume expansion
+  const accumBars: AnalyzerBar[] = [];
+  for (let i = 0; i < 48; i++) {
+    const dt = `2026-10-${String(i + 1).padStart(2, '0')}`;
+    const support = 400 + i * 0.45;
+    const isGreen = i % 3 !== 2;
+    const open = isGreen ? support + 2 : support + 11;
+    const close = isGreen ? support + 11 : support + 5;
+    const high = Math.max(open, close) + 3;
+    const low = support;
+    const vol = i >= 43 ? 95_000 : isGreen ? 45_000 : 28_000;
+    accumBars.push(mkBar(i, dt, open, high, low, close, vol));
+  }
+  const resAccum = detectBullishBreakoutPatterns({
+    symbol: 'ACCUM1',
+    bars: accumBars,
+    ltp: 432,
+    prevClose: 426,
+    open: 427,
+    high: 434,
+    low: 426,
+    volume: 115_000,
+    turnoverCr: 4.9,
+    tradingDate: '2026-12-01',
+    ema20: 422,
+    ema50: 412,
+    atr14: 6.5,
+    nas: 64,
+    cai: 66,
+    cdi: 32,
+    windowNetAccCr: 1.4,
+    sectorPositiveOrLeading: true,
+    dumpAlertActive: false,
+  });
+  assert.ok(resAccum.accumExplosive, 'Expected Pattern 1 accumExplosive to be detected');
+  assert.equal(resAccum.accumExplosive.isPreSurge, true);
+  assert.ok(
+    resAccum.accumExplosive.stage === 'Pre-Surge Coil' ||
+      resAccum.accumExplosive.stage === 'Early Ignition'
+  );
+  assert.ok(resAccum.accumExplosive.scores.compositeScore >= 60);
+  assert.ok(resAccum.accumExplosive.miniChart.bars.length >= 20);
+
+  // Overextended stock (+25% above base) should be marked Extended and NOT pre-surge
+  const resSurged = detectBullishBreakoutPatterns({
+    symbol: 'SURGED1',
+    bars: accumBars,
+    ltp: 545,
+    prevClose: 530,
+    open: 532,
+    high: 548,
+    low: 530,
+    volume: 180_000,
+    turnoverCr: 9.5,
+    tradingDate: '2026-12-01',
+    ema20: 470,
+    ema50: 430,
+    atr14: 10,
+    nas: 62,
+    cai: 62,
+    cdi: 35,
+    windowNetAccCr: 1.2,
+    sectorPositiveOrLeading: true,
+    dumpAlertActive: false,
+  });
+  if (resSurged.accumExplosive) {
+    assert.equal(resSurged.accumExplosive.stage, 'Extended');
+    assert.equal(resSurged.accumExplosive.isPreSurge, false);
+  }
+
+  // 2. Pattern 2: Prolonged downtrend -> bottom stabilization -> higher lows -> breakout ignition
+  const revBars: AnalyzerBar[] = [];
+  for (let i = 0; i < 65; i++) {
+    const dt = `2026-09-${String(i + 1).padStart(2, '0')}`;
+    if (i < 25) {
+      // Downtrend leg from 600 peak to ~405
+      const px = 600 - i * 8;
+      revBars.push(mkBar(i, dt, px + 4, px + 6, px - 5, px - 2, 40_000));
+    } else if (i < 46) {
+      // Bottom box around 395..425 with green accumulation volume
+      const cyc = (i - 25) % 4;
+      const base = 398 + (i - 25) * 0.25;
+      const isG = cyc !== 3;
+      const open = isG ? base + 2 : base + 14;
+      const close = isG ? base + 13 : base + 6;
+      const vol = isG ? 75_000 : 30_000;
+      revBars.push(mkBar(i, dt, open, Math.max(open, close) + 4, base, close, vol));
+    } else {
+      // Higher-low bullish reversal staircase rising toward 444 neckline
+      const step = i - 46;
+      const base = 408 + step * 1.65;
+      const isG = i % 3 !== 2;
+      const open = isG ? base : base + 8;
+      const close = isG ? base + 9 : base + 3;
+      const vol = isG ? 105_000 : 38_000;
+      revBars.push(mkBar(i, dt, open, Math.max(open, close) + 3, base - 2, close, vol));
+    }
+  }
+  const resRev = detectBullishBreakoutPatterns({
+    symbol: 'REV1',
+    bars: revBars,
+    ltp: 446,
+    prevClose: 438,
+    open: 439,
+    high: 449,
+    low: 438,
+    volume: 145_000,
+    turnoverCr: 6.4,
+    tradingDate: '2026-12-01',
+    ema20: 428,
+    ema50: 436,
+    atr14: 7.5,
+    nas: 65,
+    cai: 64,
+    cdi: 38,
+    windowNetAccCr: 1.5,
+    sectorPositiveOrLeading: true,
+    dumpAlertActive: false,
+  });
+  assert.ok(resRev.downtrendReversal, 'Expected Pattern 2 downtrendReversal to be detected');
+  assert.ok((resRev.downtrendReversal.drawdownFromPeakPct ?? 0) >= 25);
+  assert.equal(resRev.downtrendReversal.isPreSurge, true);
+  assert.ok(resRev.downtrendReversal.miniChart.peakIdx !== null);
+  assert.ok(resRev.downtrendReversal.miniChart.troughIdx !== null);
+
+  // Falling knife still crashing below EMA20 with no bottom must NOT trigger downtrendReversal
+  const knifeBars: AnalyzerBar[] = [];
+  for (let i = 0; i < 45; i++) {
+    const px = 600 - i * 6;
+    knifeBars.push(mkBar(i, `2026-10-${String(i + 1).padStart(2, '0')}`, px + 3, px + 5, px - 5, px - 4, 50_000));
+  }
+  const resKnife = detectBullishBreakoutPatterns({
+    symbol: 'KNIFE1',
+    bars: knifeBars,
+    ltp: 325,
+    prevClose: 335,
+    open: 334,
+    high: 336,
+    low: 322,
+    volume: 70_000,
+    turnoverCr: 2.2,
+    tradingDate: '2026-12-01',
+    ema20: 365,
+    ema50: 410,
+    atr14: 9,
+    nas: 35,
+    cai: 30,
+    cdi: 65,
+    windowNetAccCr: -0.9,
+    sectorPositiveOrLeading: false,
+    dumpAlertActive: false,
+  });
+  assert.equal(resKnife.downtrendReversal, null);
+});
+
+test('buildTradeDeskRecommendations & buildTradeDeskIntelligence populate Pattern 1 & Pattern 2 scanners and exclude non-equity debentures like LSD92', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    const floorSheetStore = new FloorSheetStore(tmpDir);
+    const vault = new FundamentalVault(tmpDir);
+    const regKb = new RegulatoryKnowledgeBase(tmpDir);
+
+    // Seed 65 trading days before 2026-12-10
+    const dates: string[] = [];
+    const baseMs = Date.parse('2026-09-01T00:00:00Z');
+    for (let d = 0; d < 66; d++) {
+      const dt = new Date(baseMs + d * 86_400_000).toISOString().slice(0, 10);
+      dates.push(dt);
+    }
+
+    for (let i = 0; i < dates.length; i++) {
+      const dt = dates[i];
+      const isLast = i === dates.length - 1;
+
+      // ACCUMX: 66 sessions of rising sideways accumulation coil + early ignition on final bar
+      const accSup = 400 + i * 0.35;
+      const accGreen = isLast || i % 3 !== 2;
+      const accOpen = isLast ? 426 : accGreen ? accSup + 2 : accSup + 10;
+      const accClose = isLast ? 433 : accGreen ? accSup + 10 : accSup + 4;
+      const accVol = isLast ? 120_000 : i >= dates.length - 6 ? 88_000 : accGreen ? 45_000 : 28_000;
+
+      // REVERX: prolonged downtrend from 610 -> ~400 bottom -> higher lows -> breakout confirmation
+      let revOpen = 440;
+      let revClose = 446;
+      let revLow = 438;
+      let revHigh = 449;
+      let revVol = 140_000;
+      if (!isLast) {
+        if (i < 25) {
+          const px = 610 - i * 8;
+          revOpen = px + 4;
+          revClose = px - 2;
+          revLow = px - 5;
+          revHigh = px + 6;
+          revVol = 40_000;
+        } else if (i < 46) {
+          const base = 398 + (i - 25) * 0.25;
+          const isG = (i - 25) % 4 !== 3;
+          revOpen = isG ? base + 2 : base + 14;
+          revClose = isG ? base + 13 : base + 6;
+          revLow = base;
+          revHigh = Math.max(revOpen, revClose) + 4;
+          revVol = isG ? 76_000 : 29_000;
+        } else {
+          const step = i - 46;
+          const base = 408 + step * 1.65;
+          const isG = i % 3 !== 2;
+          revOpen = isG ? base : base + 8;
+          revClose = isG ? base + 9 : base + 3;
+          revLow = base - 2;
+          revHigh = Math.max(revOpen, revClose) + 3;
+          revVol = isG ? 105_000 : 38_000;
+        }
+      }
+
+      // LSD92: Corporate debenture masquerading without "Debenture" in company name
+      const debBase = 1010 + (i % 5);
+
+      marketStore.saveDayRows(dt, [
+        makePriceRow(dt, 'ACCUMX', {
+          name: 'Accum Hydro Power Limited',
+          open: accOpen,
+          high: isLast ? 435 : Math.max(accOpen, accClose) + 3,
+          low: isLast ? 425 : accSup,
+          close: accClose,
+          ltp: accClose,
+          prev_close: isLast ? 426 : accOpen,
+          diff_pct: isLast ? 1.64 : 1.0,
+          volume: accVol,
+          turnover: accClose * accVol,
+          w52_high: 520,
+          w52_low: 380,
+        }),
+        makePriceRow(dt, 'REVERX', {
+          name: 'Reversal Development Bank Limited',
+          open: revOpen,
+          high: revHigh,
+          low: revLow,
+          close: revClose,
+          ltp: revClose,
+          prev_close: isLast ? 439 : revOpen,
+          diff_pct: isLast ? 1.59 : 0.8,
+          volume: revVol,
+          turnover: revClose * revVol,
+          w52_high: 620,
+          w52_low: 390,
+        }),
+        makePriceRow(dt, 'LSD92', {
+          name: 'LSD92',
+          open: debBase,
+          high: debBase + 6,
+          low: debBase - 2,
+          close: debBase + 3,
+          ltp: debBase + 3,
+          prev_close: debBase,
+          diff_pct: 0.3,
+          volume: 80_000,
+          turnover: (debBase + 3) * 80_000,
+        }),
+      ]);
+    }
+
+    // Seed 3 floorsheet sessions for ACCUMX so Top-3 broker support buy avg & N-day broker intel are verified
+    const accBuyers = ['58', '58', '58', '49', '49', '56'];
+    const accSellers = ['11', '12', '13', '14', '15', '16'];
+    for (const d of dates.slice(-3)) {
+      const contracts = accSellers.map((sellerId, idx) => ({
+        contractId: `${d}-A-${idx + 1}`,
+        symbol: 'ACCUMX',
+        buyerBrokerId: accBuyers[idx],
+        sellerBrokerId: sellerId,
+        quantity: 4_000,
+        rate: 423 + idx,
+        amount: 4_000 * (423 + idx),
+        tradingDate: d,
+      }));
+      floorSheetStore.saveSession(
+        normalizeAndValidateFloorSheetRows(contracts, {
+          tradingDate: d,
+          source: 'NEPSE Official',
+          sourceUrl: null,
+        })
+      );
+    }
+
+    const tradingDate = dates[dates.length - 1];
+    const baseScreener = computeMasterScreener(marketStore, vault, regKb, {
+      equityOnly: false,
+      benchmarkFdRatePct: 6.5,
+      annualWeightPct: 70,
+    });
+    const templateRow = baseScreener.rows[0];
+    const makeRow = (symbol: string, ltp: number, sector: string, hasFund = true): MasterScreenerRow => ({
+      ...templateRow,
+      symbol,
+      companyName: symbol === 'LSD92' ? 'LSD92' : `${symbol} Limited`,
+      sector,
+      ltp,
+      changePct: 1.6,
+      masterScore: hasFund ? 72 : 42,
+      hasFundamentalData: hasFund,
+      fundamentals: {
+        ...templateRow.fundamentals,
+        overallScore: hasFund ? 70 : 40,
+        verdict: hasFund ? 'BUY' : 'WATCHLIST',
+        lockInOverhangFlag: false,
+        regulatoryStanding: 'Clean',
+      },
+      valuation: {
+        ...templateRow.valuation,
+        marginOfSafetyPct: 16,
+        compositeFairValue: ltp * 1.25,
+      },
+      comingQuarterOutlook: {
+        ...templateRow.comingQuarterOutlook,
+        direction: 'Moderate Upside',
+        score: 72,
+        comingQuarterLabel: 'Q2',
+      },
+    });
+
+    const masterScreener: MasterScreenerResponse = {
+      ...baseScreener,
+      marketDate: tradingDate,
+      rows: [
+        makeRow('ACCUMX', 433, 'Hydropower', true),
+        makeRow('REVERX', 446, 'Development Banks', false),
+        makeRow('LSD92', 1013, 'Others', false),
+      ],
+    };
+
+    const deskRes = buildTradeDeskRecommendations({
+      marketStore,
+      floorSheetStore,
+      liveSnapshot: null,
+      masterScreener,
+      heldHoldings: [{ symbol: 'ACCUMX', shares: 100, buyPrice: 410 }],
+      lookbackDays: 20,
+      deployBudgetNpr: 250_000,
+      deployGoal: 'balanced',
+      maxSingleStockPct: 35,
+      minAvgTurnCr: 0.1,
+      roundLot10: true,
+    });
+
+    assert.ok(deskRes.accumToExplosiveBreakouts && deskRes.accumToExplosiveBreakouts.length > 0);
+    assert.ok(deskRes.downtrendReversalBreakouts && deskRes.downtrendReversalBreakouts.length > 0);
+    const accumRec = deskRes.accumToExplosiveBreakouts.find((x) => x.symbol === 'ACCUMX');
+    const revRec = deskRes.downtrendReversalBreakouts.find((x) => x.symbol === 'REVERX');
+    assert.ok(accumRec);
+    assert.ok(revRec);
+    assert.ok((accumRec.historyN.consolidationAvgPrice ?? 0) > 400);
+    assert.ok((accumRec.historyN.nDaySupportAvgPrice ?? 0) > 395);
+    assert.ok(
+      (accumRec.historyN.nDaySupportAvgPrice ?? 999) <= (accumRec.historyN.consolidationAvgPrice ?? 0)
+    );
+    assert.equal(accumRec.historyN.week52Low, 380);
+    assert.equal(accumRec.historyN.week52High, 520);
+    assert.ok((accumRec.historyN.week52PositionPct ?? 0) > 20 && (accumRec.historyN.week52PositionPct ?? 0) < 60);
+    assert.equal(accumRec.fundamental.fundamentalStrong, true);
+    assert.equal(revRec.fundamental.fundamentalStrong, false);
+    assert.ok((accumRec.freshBreakoutEdge?.top3SupportBuyAvgPrice ?? 0) >= 420);
+    assert.ok((accumRec.freshBreakoutEdge?.top3AccumBrokers?.length ?? 0) >= 3);
+    assert.equal(deskRes.accumToExplosiveBreakouts.some((x) => x.symbol === 'LSD92'), false);
+    assert.equal(deskRes.downtrendReversalBreakouts.some((x) => x.symbol === 'LSD92'), false);
+    assert.ok(deskRes.strategyScanners && deskRes.strategyScanners.accum_explosive.length > 0);
+    assert.ok(deskRes.strategyScanners && deskRes.strategyScanners.downtrend_reversal.length > 0);
+
+    const heldEval = deskRes.portfolioEvaluations?.find((e) => e.symbol === 'ACCUMX');
+    assert.ok(heldEval?.matchedPattern, 'Expected Portfolio Holding Evaluator to attach matchedPattern');
+
+    const intelRes = buildTradeDeskIntelligence({
+      marketStore,
+      floorSheetStore,
+      liveSnapshot: null,
+      masterScreener,
+      floorsheetWindowDays: 20,
+      budgetNpr: 250_000,
+    });
+
+    assert.ok(intelRes.tabs.accum_explosive.some((x) => x.symbol === 'ACCUMX'));
+    assert.ok(intelRes.tabs.downtrend_reversal.some((x) => x.symbol === 'REVERX'));
+    assert.equal(intelRes.tabs.accum_explosive.some((x) => x.symbol === 'LSD92'), false);
+    assert.equal(intelRes.tabs.downtrend_reversal.some((x) => x.symbol === 'LSD92'), false);
+    assert.ok(intelRes.tabs.accum_explosive[0].accumExplosiveSetup);
+    assert.ok(intelRes.tabs.downtrend_reversal[0].downtrendReversalSetup);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('detectBullishBreakoutPatterns supports 6-session adaptive detection with 52W drawdown anchor and rejects falling knives', () => {
+  const mkShortBar = (
+    idx: number,
+    date: string,
+    open: number,
+    high: number,
+    low: number,
+    close: number,
+    volume: number,
+    w52High: number,
+    w52Low: number
+  ): AnalyzerBar => ({
+    idx,
+    date,
+    open,
+    high,
+    low,
+    close,
+    volume,
+    turnover: close * volume,
+    trans: 200,
+    vwap: (high + low + close) / 3,
+    w52_high: w52High,
+    w52_low: w52Low,
+    diff_pct: null,
+    atr14: 0,
+    isUpperCircuit: false,
+    isLowerCircuit: false,
+    possibleCorpActionGap: false,
+    corpActionNote: null,
+  });
+
+  // 6-session Pattern 1 (like freshly synced DB)
+  const shortAccumBars: AnalyzerBar[] = [
+    mkShortBar(0, '2026-07-15', 322, 328, 321, 324, 110_000, 365, 260),
+    mkShortBar(1, '2026-08-06', 325, 333, 324, 331, 105_000, 365, 260),
+    mkShortBar(2, '2026-08-10', 330, 333, 326, 329, 120_000, 365, 260),
+    mkShortBar(3, '2026-09-10', 328, 336, 327, 335, 165_000, 365, 260),
+    mkShortBar(4, '2026-10-28', 335, 344, 334, 342, 310_000, 365, 260),
+  ];
+  const shortAccRes = detectBullishBreakoutPatterns({
+    symbol: 'ACCUM6D',
+    bars: shortAccumBars,
+    ltp: 344,
+    prevClose: 342,
+    open: 342,
+    high: 346,
+    low: 338,
+    volume: 220_000,
+    turnoverCr: 7.5,
+    tradingDate: '2026-11-03',
+    ema20: 335,
+    ema50: 325,
+    atr14: 6,
+    nas: 64,
+    cai: 62,
+    cdi: 35,
+    windowNetAccCr: 1.1,
+    sectorPositiveOrLeading: true,
+    dumpAlertActive: false,
+  });
+  assert.ok(shortAccRes.accumExplosive, 'Expected 6-session Pattern 1 to be detected');
+  assert.equal(shortAccRes.accumExplosive.baseDays, 6);
+  assert.ok(shortAccRes.accumExplosive.miniChart.bars.length === 6);
+
+  // 6-session Pattern 2 recovering from 52W peak 665 -> bottom 475
+  const shortRevBars: AnalyzerBar[] = [
+    mkShortBar(0, '2026-07-15', 485, 492, 476, 488, 22_000, 665, 475),
+    mkShortBar(1, '2026-08-06', 488, 496, 482, 494, 24_000, 665, 475),
+    mkShortBar(2, '2026-08-10', 494, 498, 486, 492, 20_000, 665, 475),
+    mkShortBar(3, '2026-09-10', 492, 505, 490, 502, 42_000, 665, 475),
+    mkShortBar(4, '2026-10-28', 502, 514, 498, 512, 58_000, 665, 475),
+  ];
+  const shortRevRes = detectBullishBreakoutPatterns({
+    symbol: 'REV6D',
+    bars: shortRevBars,
+    ltp: 516,
+    prevClose: 512,
+    open: 512,
+    high: 520,
+    low: 506,
+    volume: 65_000,
+    turnoverCr: 3.3,
+    tradingDate: '2026-11-03',
+    ema20: 500,
+    ema50: 515,
+    atr14: 8,
+    nas: 63,
+    cai: 60,
+    cdi: 38,
+    windowNetAccCr: 0.9,
+    sectorPositiveOrLeading: true,
+    dumpAlertActive: false,
+  });
+  assert.ok(shortRevRes.downtrendReversal, 'Expected 6-session Pattern 2 to be detected');
+  assert.ok((shortRevRes.downtrendReversal.drawdownFromPeakPct ?? 0) >= 25);
+
+  // 6-session falling knife making lower lows must be rejected
+  const shortKnifeBars: AnalyzerBar[] = [
+    mkShortBar(0, '2026-07-15', 500, 505, 490, 492, 40_000, 650, 440),
+    mkShortBar(1, '2026-08-06', 492, 494, 475, 478, 45_000, 650, 440),
+    mkShortBar(2, '2026-08-10', 478, 480, 460, 462, 50_000, 650, 440),
+    mkShortBar(3, '2026-09-10', 462, 465, 448, 450, 55_000, 650, 440),
+    mkShortBar(4, '2026-10-28', 450, 452, 440, 441, 60_000, 650, 440),
+  ];
+  const shortKnifeRes = detectBullishBreakoutPatterns({
+    symbol: 'KNIFE6D',
+    bars: shortKnifeBars,
+    ltp: 438,
+    prevClose: 441,
+    open: 441,
+    high: 442,
+    low: 435,
+    volume: 72_000,
+    turnoverCr: 3.1,
+    tradingDate: '2026-11-03',
+    ema20: 472,
+    ema50: 510,
+    atr14: 9,
+    nas: 32,
+    cai: 28,
+    cdi: 68,
+    windowNetAccCr: -1.1,
+    sectorPositiveOrLeading: false,
+    dumpAlertActive: false,
+  });
+  assert.equal(shortKnifeRes.accumExplosive, null);
+  assert.equal(shortKnifeRes.downtrendReversal, null);
+});
+
+
 
 
 

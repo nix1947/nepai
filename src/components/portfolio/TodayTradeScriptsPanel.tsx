@@ -6,6 +6,7 @@ import {
   ChevronUp,
   Crosshair,
   Flame,
+  HelpCircle,
   Layers,
   Plus,
   RefreshCw,
@@ -34,6 +35,7 @@ import {
   type TradingStyleTag,
   type TrendDailyBar,
 } from '../../types/tradeDesk';
+import { PatternSetupCardVisual } from './PatternSetupCardVisual';
 
 interface TodayTradeScriptsPanelProps {
   data: TradeDeskResponse | null;
@@ -55,6 +57,7 @@ interface TodayTradeScriptsPanelProps {
   onInspectSymbol: (symbol: string) => void;
   onInspectInAnalyzer: (symbol: string) => void;
   onOpenValuation: (symbol: string) => void;
+  onOpenRiskModal?: (symbol: string) => void;
 }
 
 type DeskFocusMode = 'focus' | 'full';
@@ -65,6 +68,8 @@ type AlphaPlaybookFilter = 'ALL' | 'VCP' | 'VWAP_PULLBACK' | 'CATALYST';
 type BuySortMode = 'confidence' | 'confluence' | 'profit_efficiency' | 'net_rr' | 'net_t1' | 'broker_flow';
 
 const STRATEGY_SCANNER_ORDER: StrategyScannerId[] = [
+  'accum_explosive',
+  'downtrend_reversal',
   'todays_hc_price_action',
   'momentum_trading',
   'positional_trading',
@@ -153,6 +158,75 @@ const POSITIONAL_PRESET_TABS: Array<{
   { id: 'custom', label: 'Custom Algo', hint: 'Your custom rules, factor weights & stop engine' },
 ];
 
+type HighWinFocusTabId =
+  | 'sniper_5'
+  | 'accum_explosive'
+  | 'downtrend_reversal'
+  | 'bottom_base'
+  | 'support_line'
+  | 'algo_picks'
+  | 'all_tight';
+
+const HIGH_WIN_TAB_HELP: Record<
+  HighWinFocusTabId,
+  {
+    title: string;
+    howItWorks: string;
+    entryRule: string;
+    idealFor: string;
+  }
+> = {
+  sniper_5: {
+    title: 'Max 5 Sniper',
+    howItWorks:
+      'Strictest filter: finds stocks in a tight N-day consolidation box or clean support breakout, backed by a Leading Sector, large Top-3 broker accumulation, and LTP right in the 2–3% sweet spot above accumulation cost.',
+    entryRule: 'Enter inside Entry Zone when RVOL >= 1.35x and LTP stays within 1–4% of Top-3 Broker Avg.',
+    idealFor: 'High win-rate concentrated swing & positional entries',
+  },
+  accum_explosive: {
+    title: 'Accum → Explosive (Pattern 1)',
+    howItWorks:
+      'Scans historical price & volume for sideways accumulation boxes with gradually rising support lows, high green-candle density, rising OBV, and expanding volume before the major upward breakout.',
+    entryRule: 'Prioritize "Pre-Surge Coil" & "Early Ignition" stages before price stretches >5% past BO Confirm.',
+    idealFor: 'Catching explosive breakouts before the crowd chases',
+  },
+  downtrend_reversal: {
+    title: 'Downtrend Reversal (Pattern 2)',
+    howItWorks:
+      'Detects stocks recovering after >=17% drawdowns from peak/52W high that stabilized at a floor, formed higher lows with green volume accumulation clusters, and are curling toward neckline breakout (rejects falling knives).',
+    entryRule: 'Enter on Higher-Low curl near support or neckline break with stop just below the recent swing bottom.',
+    idealFor: 'Bottom-reversal swings with 2.2R–3.6R upside',
+  },
+  bottom_base: {
+    title: 'Bottom Base',
+    howItWorks:
+      'Finds stocks sitting in the bottom half (<=54%) of their 52W/macro range that built a flat multi-week floor box with repeated support touches and fresh green volume clusters turning Stage-2 bullish above EMA20.',
+    entryRule: 'Best when 52W Position is <45% and LTP is breaking just above the multi-week base ceiling.',
+    idealFor: 'Low-risk early trend starts from deep value zones',
+  },
+  support_line: {
+    title: 'Support Line',
+    howItWorks:
+      'Captures stocks that tested a validated S/R floor, Demand Zone, S/R Flip, or EMA20 base and are bouncing cleanly 0.7%–5.5% above support on >=1.35x RVOL and strong bullish candle closes.',
+    entryRule: 'Confirm LTP holds above N-Day Support Avg & Top-3 Broker Support Avg with SL tucked below support.',
+    idealFor: 'Clean risk-defined bounces right off support',
+  },
+  algo_picks: {
+    title: 'Trend Algo',
+    howItWorks:
+      'Runs your selected Quantitative Positional Algorithm (Pro Adaptive, 2–3% Coil, Stage-2 Trend, Smart Money, VWAP Pullback, or Custom Algo) scoring trend structure, RVOL, broker flow, sector tailwind & fundamentals.',
+    entryRule: 'Click "Rules" to customize min RVOL, consolidation %, N-day move window, stop style & factor weights.',
+    idealFor: 'Systematic rule-based positional screening',
+  },
+  all_tight: {
+    title: 'Tight Base',
+    howItWorks:
+      'Broad fallback showing top multi-week tight-consolidation setups ranked by Gate Confidence when strict Sniper filters yield fewer picks during choppy or defensive market gates.',
+    entryRule: 'Wait for Gate Open / Selective Rotation and verify Top-3 broker flow before sizing up.',
+    idealFor: 'Watchlist building & market-open readiness',
+  },
+};
+
 export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
   data,
   loading,
@@ -173,12 +247,16 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
   onInspectSymbol,
   onInspectInAnalyzer,
   onOpenValuation,
+  onOpenRiskModal,
 }) => {
   const [deskFocusMode, setDeskFocusMode] = useState<DeskFocusMode>('focus');
-  const [focusBreakoutFilter, setFocusBreakoutFilter] = useState<'sniper_5' | 'bottom_base' | 'support_line' | 'algo_picks' | 'all_tight'>('sniper_5');
+  const [focusBreakoutFilter, setFocusBreakoutFilter] = useState<HighWinFocusTabId>('sniper_5');
+  const [preSurgeOnly, setPreSurgeOnly] = useState<boolean>(false);
+  const [showScannerHelpGuide, setShowScannerHelpGuide] = useState<boolean>(false);
   const [showCustomAlgoStudio, setShowCustomAlgoStudio] = useState<boolean>(false);
   const [showPositionAlerts, setShowPositionAlerts] = useState<boolean>(false);
   const [expandedFocusSymbol, setExpandedFocusSymbol] = useState<string | null>(null);
+  const [expandedScannerChartSymbol, setExpandedScannerChartSymbol] = useState<string | null>(null);
   const [actionView, setActionView] = useState<ActionViewMode>('all');
   const [activeScannerId, setActiveScannerId] = useState<StrategyScannerId>('concentrated_positional');
   const [styleFilter, setStyleFilter] = useState<StyleFilter>('ALL');
@@ -456,18 +534,43 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
     data?.precisionTop5Breakouts ?? fresh2To3Breakouts.slice(0, 5);
   const supportLineTop5Breakouts = data?.supportLineTop5Breakouts ?? [];
   const bottomBaseTop5Breakouts = data?.bottomBaseTop5Breakouts ?? [];
+  const accumExplosiveBreakouts = data?.accumToExplosiveBreakouts ?? [];
+  const downtrendReversalBreakouts = data?.downtrendReversalBreakouts ?? [];
   const positionalTrendPicks = data?.positionalTrendPicks ?? focusedBreakouts;
-  const displayedFocusedBreakouts = (
-    focusBreakoutFilter === 'sniper_5'
-      ? precisionTop5Breakouts
-      : focusBreakoutFilter === 'bottom_base'
-        ? bottomBaseTop5Breakouts
-        : focusBreakoutFilter === 'support_line'
-          ? supportLineTop5Breakouts
-          : focusBreakoutFilter === 'algo_picks'
-            ? positionalTrendPicks
-            : focusedBreakouts
-  ).slice(0, 5);
+  const isPatternFocusTab =
+    focusBreakoutFilter === 'accum_explosive' || focusBreakoutFilter === 'downtrend_reversal';
+
+  const displayedFocusedBreakouts = useMemo(() => {
+    if (focusBreakoutFilter === 'accum_explosive') {
+      const base = preSurgeOnly
+        ? accumExplosiveBreakouts.filter((c) => c.bullishPatterns?.accumExplosive?.isPreSurge)
+        : accumExplosiveBreakouts;
+      return base.slice(0, 8);
+    }
+    if (focusBreakoutFilter === 'downtrend_reversal') {
+      const base = preSurgeOnly
+        ? downtrendReversalBreakouts.filter(
+            (c) => c.bullishPatterns?.downtrendReversal?.isPreSurge
+          )
+        : downtrendReversalBreakouts;
+      return base.slice(0, 8);
+    }
+    if (focusBreakoutFilter === 'sniper_5') return precisionTop5Breakouts.slice(0, 5);
+    if (focusBreakoutFilter === 'bottom_base') return bottomBaseTop5Breakouts.slice(0, 5);
+    if (focusBreakoutFilter === 'support_line') return supportLineTop5Breakouts.slice(0, 5);
+    if (focusBreakoutFilter === 'algo_picks') return positionalTrendPicks.slice(0, 5);
+    return focusedBreakouts.slice(0, 5);
+  }, [
+    focusBreakoutFilter,
+    preSurgeOnly,
+    accumExplosiveBreakouts,
+    downtrendReversalBreakouts,
+    precisionTop5Breakouts,
+    bottomBaseTop5Breakouts,
+    supportLineTop5Breakouts,
+    positionalTrendPicks,
+    focusedBreakouts,
+  ]);
   const urgentPortfolioEvals = (data?.portfolioEvaluations ?? []).filter(
     (ev) => ev.action === 'EXIT' || ev.action === 'PARTIAL SELL' || ev.action === 'BUY MORE'
   );
@@ -642,15 +745,23 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
             <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  High-Win Breakouts ({displayedFocusedBreakouts.length} / 5 Max)
+                  {focusBreakoutFilter === 'accum_explosive'
+                    ? `Pattern 1 · Accumulation → Explosive Breakout (${displayedFocusedBreakouts.length})`
+                    : focusBreakoutFilter === 'downtrend_reversal'
+                      ? `Pattern 2 · Downtrend → Bullish Reversal (${displayedFocusedBreakouts.length})`
+                      : `High-Win Breakouts (${displayedFocusedBreakouts.length} / 5 Max)`}
                 </h4>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Long consolidation or support-line volume breakout + leading sector + large broker accumulation with LTP 2–3% above accumulation/support.
+                  {focusBreakoutFilter === 'accum_explosive'
+                    ? 'Long-term sideways base with rising support lows, green candle accumulation, and early volume expansion before the explosive surge.'
+                    : focusBreakoutFilter === 'downtrend_reversal'
+                      ? 'Prolonged downtrend recovery forming a stable bottom, higher lows, and volume-backed breakout toward neckline confirmation.'
+                      : 'Long consolidation or support-line volume breakout + leading sector + large broker accumulation with LTP 2–3% above accumulation/support.'}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex p-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px]">
+                <div className="inline-flex flex-wrap p-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px]">
                   <button
                     type="button"
                     onClick={() => setFocusBreakoutFilter('sniper_5')}
@@ -661,6 +772,28 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                     }`}
                   >
                     Max 5 Sniper ({precisionTop5Breakouts.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFocusBreakoutFilter('accum_explosive')}
+                    className={`px-2.5 py-1 rounded font-medium whitespace-nowrap shrink-0 transition-colors ${
+                      focusBreakoutFilter === 'accum_explosive'
+                        ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs font-semibold'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                    }`}
+                  >
+                    Accum → Explosive ({accumExplosiveBreakouts.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFocusBreakoutFilter('downtrend_reversal')}
+                    className={`px-2.5 py-1 rounded font-medium whitespace-nowrap shrink-0 transition-colors ${
+                      focusBreakoutFilter === 'downtrend_reversal'
+                        ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-xs font-semibold'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                    }`}
+                  >
+                    Downtrend Reversal ({downtrendReversalBreakouts.length})
                   </button>
                   <button
                     type="button"
@@ -708,6 +841,20 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                   </button>
                 </div>
 
+                {isPatternFocusTab && (
+                  <button
+                    type="button"
+                    onClick={() => setPreSurgeOnly((v) => !v)}
+                    className={`px-2.5 py-1 rounded-md border text-xs font-medium whitespace-nowrap transition-colors ${
+                      preSurgeOnly
+                        ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    }`}
+                  >
+                    {preSurgeOnly ? 'Pre-Surge Only ✓' : 'Pre-Surge Only'}
+                  </button>
+                )}
+
                 {focusBreakoutFilter === 'algo_picks' && (
                   <button
                     type="button"
@@ -734,8 +881,108 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                     <span>{deployingConcentrated ? 'Deploying…' : 'Paper Deploy Top 5'}</span>
                   </button>
                 )}
+
+                <button
+                  type="button"
+                  onClick={() => setShowScannerHelpGuide((v) => !v)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-xs font-medium whitespace-nowrap transition-colors ${
+                    showScannerHelpGuide
+                      ? 'border-blue-500/60 bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300'
+                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <HelpCircle className="w-3.5 h-3.5" />
+                  <span>{showScannerHelpGuide ? 'Hide Guide' : 'How It Works'}</span>
+                </button>
               </div>
             </div>
+
+            {/* ACTIVE TAB HOW-IT-WORKS HELP STRIP */}
+            <div className="px-5 py-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div className="text-slate-700 dark:text-slate-300 leading-relaxed">
+                <span className="font-semibold text-slate-900 dark:text-slate-100 mr-1.5">
+                  How {HIGH_WIN_TAB_HELP[focusBreakoutFilter].title} Works:
+                </span>
+                <span>{HIGH_WIN_TAB_HELP[focusBreakoutFilter].howItWorks}</span>
+                <span className="mx-1.5 text-slate-400">·</span>
+                <span className="text-blue-700 dark:text-blue-300 font-medium">
+                  {HIGH_WIN_TAB_HELP[focusBreakoutFilter].entryRule}
+                </span>
+              </div>
+              <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                Window N = {lookbackDays}D
+              </span>
+            </div>
+
+            {/* EXPANDABLE FULL 7-SCANNER & DECISION CHECKLIST GUIDE */}
+            {showScannerHelpGuide && (
+              <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/80 space-y-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="font-semibold text-slate-900 dark:text-slate-100">
+                    High-Win Breakout Scanners Guide &amp; 4-Step Entry Checklist (N = {lookbackDays} Days)
+                  </div>
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Use the N-day window selector above (10D / 15D / 20D / 30D / custom) to adjust Consolidation &amp; Support averages.
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {(Object.keys(HIGH_WIN_TAB_HELP) as HighWinFocusTabId[]).map((tabId) => {
+                    const info = HIGH_WIN_TAB_HELP[tabId];
+                    const isCurrent = focusBreakoutFilter === tabId;
+                    return (
+                      <div
+                        key={`help-${tabId}`}
+                        className={`rounded-md border p-2.5 space-y-1 ${
+                          isCurrent
+                            ? 'border-blue-400 dark:border-blue-700 bg-white dark:bg-slate-900'
+                            : 'border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-slate-900 dark:text-slate-100 text-[11px]">
+                            {info.title}
+                          </span>
+                          <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                            {info.idealFor}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">
+                          {info.howItWorks}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]">
+                  <div>
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">1. {lookbackDays}D Consol &amp; Support Avg:</span>{' '}
+                    <span className="text-slate-600 dark:text-slate-300">
+                      Best entries sit 0–4% above {lookbackDays}D Support Avg without chasing extended candles.
+                    </span>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">2. Top-3 Broker Support Avg:</span>{' '}
+                    <span className="text-slate-600 dark:text-slate-300">
+                      Tracks weighted avg buy price of top 3 accumulating brokers near support—acts as smart-money floor.
+                    </span>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">3. Fundamental Strong (Yes/No):</span>{' '}
+                    <span className="text-slate-600 dark:text-slate-300">
+                      Yes = verified filing, score &ge; 60 or BUY verdict, no lock-in overhang or regulatory alert.
+                    </span>
+                  </div>
+                  <div>
+                    <span className="font-semibold text-slate-900 dark:text-slate-100">4. 52W Low / 1Y High Position:</span>{' '}
+                    <span className="text-slate-600 dark:text-slate-300">
+                      0–45% shows early bottom recovery room; &gt;75% requires strong RVOL breakout confirmation.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {focusBreakoutFilter === 'algo_picks' && (
               <div className="px-5 py-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/40 flex flex-wrap items-center justify-between gap-2 text-[11px]">
@@ -973,6 +1220,16 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                   const isOpen = expandedFocusSymbol === rec.symbol;
                   const rng = rec.classicalVolumeBreakout?.consolidationRangePct;
                   const fe = rec.freshBreakoutEdge;
+                  const matchedPat =
+                    focusBreakoutFilter === 'accum_explosive'
+                      ? rec.bullishPatterns?.accumExplosive ?? null
+                      : focusBreakoutFilter === 'downtrend_reversal'
+                        ? rec.bullishPatterns?.downtrendReversal ?? null
+                        : rec.bullishPatterns?.primaryPattern === 'accum_explosive'
+                          ? rec.bullishPatterns.accumExplosive
+                          : rec.bullishPatterns?.primaryPattern === 'downtrend_reversal'
+                            ? rec.bullishPatterns.downtrendReversal
+                            : null;
                   const accumPx = fe?.brokerAccumPrice ?? fe?.nDayRefPrice ?? rec.historyN.nDayRefPrice;
                   const accumMove = fe?.distFromAccumPct ?? fe?.nDayMovePct ?? rec.historyN.nDayMovePct;
                   const accumSource = fe?.brokerAccumSource ?? `${lookbackDays}D Anchor`;
@@ -1029,6 +1286,16 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                               }`}
                             >
                               Gate Conf {rec.confidencePct.toFixed(0)}%
+                            </span>
+                            <span className="text-xs text-slate-400">·</span>
+                            <span
+                              className={`font-mono text-xs font-semibold ${
+                                rec.fundamental.hasData
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-amber-600 dark:text-amber-400'
+                              }`}
+                            >
+                              Fund: {rec.fundamental.hasData ? 'Yes' : 'No'}
                             </span>
                           </div>
 
@@ -1119,13 +1386,21 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                                 </>
                               )}
                             </div>
-                            <div className="font-sans text-[11px] text-slate-500 truncate max-w-[240px]">
+                            <div className="font-sans text-[11px] text-slate-500 truncate max-w-[260px]">
                               {fe?.isBottomBaseBreakout && fe.macroPositionPct !== null && fe.macroPositionPct !== undefined
                                 ? `${fe.macroPositionPct.toFixed(0)}% macro zone · `
                                 : ''}
                               {rec.trendSignals?.windowNetAccCr !== null && rec.trendSignals?.windowNetAccCr !== undefined
                                 ? `Net ${fmtFlowCr(rec.trendSignals.windowNetAccCr)}`
                                 : `NAS ${rec.floorSheetEdge.nas ?? '—'}`}
+                              {rec.floorSheetEdge.topAccumPctOfFloat !== null &&
+                              rec.floorSheetEdge.topAccumPctOfFloat !== undefined
+                                ? ` · ${rec.floorSheetEdge.topAccumPctOfFloat.toFixed(2)}% Flt`
+                                : ''}
+                              {rec.floorSheetEdge.topAccumPctOfPaidUp !== null &&
+                              rec.floorSheetEdge.topAccumPctOfPaidUp !== undefined
+                                ? ` / ${rec.floorSheetEdge.topAccumPctOfPaidUp.toFixed(2)}% PU`
+                                : ''}
                               {fe?.topAccumBrokersNote ? ` · ${fe.topAccumBrokersNote}` : ''}
                             </div>
                           </div>
@@ -1173,6 +1448,17 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                               </button>
                             )}
 
+                            {onOpenRiskModal && (
+                              <button
+                                type="button"
+                                onClick={() => onOpenRiskModal(rec.symbol)}
+                                className="px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs whitespace-nowrap"
+                                title="View company risk analysis and recent news"
+                              >
+                                Risk &amp; News
+                              </button>
+                            )}
+
                             <button
                               type="button"
                               onClick={() => setExpandedFocusSymbol(isOpen ? null : rec.symbol)}
@@ -1184,45 +1470,286 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                         </div>
                       </div>
 
-                      {isOpen && (
-                        <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-600 dark:text-slate-300">
-                          <div>
-                            <div className="font-semibold text-slate-800 dark:text-slate-200 mb-1">
-                              Win-Rate Algorithm, Consolidation &amp; Price Action Evidence
-                            </div>
-                            <ul className="list-disc pl-4 space-y-0.5 text-[11px]">
-                              {(rec.matchedAlgoCriteria ?? []).map((mc, i) => (
-                                <li key={`mc-${i}`} className="text-blue-700 dark:text-blue-300 font-medium">
-                                  {mc}
-                                </li>
-                              ))}
-                              {(fe?.edgeReasons ?? []).map((er, i) => (
-                                <li key={`er-${i}`} className="text-slate-800 dark:text-slate-200 font-medium">
-                                  {er}
-                                </li>
-                              ))}
-                              {rec.reasons.slice(0, 4).map((r, i) => (
-                                <li key={i}>{r}</li>
-                              ))}
-                            </ul>
-                          </div>
-                          <div className="font-mono tabular-nums text-[11px] space-y-1">
-                            <div className="font-sans font-semibold text-slate-800 dark:text-slate-200">
-                              Positional Risk &amp; Scale-Out Plan
-                            </div>
-                            <div>
-                              Turnover Rs {rec.live.turnoverCr.toFixed(2)} Cr · {horizonLabel} {fmtPct(rec.trendSignals?.windowReturnPct)} · EMA20 {rec.technical.aboveEma20 ? 'Above' : 'Below'} · RSI {rec.technical.rsi14?.toFixed(0) ?? '—'}
-                            </div>
-                            {rec.priceAction?.demandZone && (
+                      {/* ENRICHED N-DAY DECISION TELEMETRY STRIP */}
+                      {(() => {
+                        const consolAvg = rec.historyN.consolidationAvgPrice ?? accumPx ?? null;
+                        const consolSpreadPct =
+                          consolAvg && consolAvg > 0
+                            ? ((rec.live.ltp - consolAvg) / consolAvg) * 100
+                            : null;
+                        const supportAvg = rec.historyN.nDaySupportAvgPrice ?? fe?.supportLinePrice ?? null;
+                        const supportSpreadPct =
+                          supportAvg && supportAvg > 0
+                            ? ((rec.live.ltp - supportAvg) / supportAvg) * 100
+                            : null;
+                        const top3SupportAvg =
+                          fe?.top3SupportBuyAvgPrice ?? fe?.top3BrokersAvgBuyPrice ?? null;
+                        const top3OverallAvg = fe?.top3BrokersAvgBuyPrice ?? null;
+                        const top3Spread =
+                          top3SupportAvg && top3SupportAvg > 0
+                            ? ((rec.live.ltp - top3SupportAvg) / top3SupportAvg) * 100
+                            : null;
+                        const top3IdsLabel =
+                          fe?.top3AccumBrokers && fe.top3AccumBrokers.length > 0
+                            ? fe.top3AccumBrokers.map((b) => `#${b.brokerId}`).join(' · ')
+                            : null;
+                        const w52Low = rec.historyN.week52Low ?? null;
+                        const w52High = rec.historyN.week52High ?? null;
+                        const w52Pos =
+                          rec.historyN.week52PositionPct ??
+                          (w52Low !== null && w52High !== null && w52High > w52Low
+                            ? Math.max(0, Math.min(100, ((rec.live.ltp - w52Low) / (w52High - w52Low)) * 100))
+                            : null);
+                        const distFromW52LowPct =
+                          w52Low && w52Low > 0 ? ((rec.live.ltp - w52Low) / w52Low) * 100 : null;
+                        const distToW52HighPct =
+                          w52High && w52High > 0 ? ((rec.live.ltp - w52High) / w52High) * 100 : null;
+                        const fundStrong = Boolean(rec.fundamental.fundamentalStrong);
+                        const actualNDays = rec.historyN.consolidationAvgDaysUsed ?? rec.historyN.samples;
+                        const costEdgeLabel =
+                          top3Spread === null
+                            ? null
+                            : top3Spread < -0.5
+                              ? 'Below Top-3 Cost'
+                              : top3Spread <= 3.5
+                                ? 'Near Top-3 Cost'
+                                : top3Spread <= 7.0
+                                  ? 'Moderately Above Cost'
+                                  : 'Chasing vs Top-3 Cost';
+
+                        return (
+                          <div className="rounded-md border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 px-3 py-2 space-y-2">
+                            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-[11px] font-mono tabular-nums">
+                              {/* 1. N-Day Consolidation Average Price */}
                               <div>
-                                Demand Zone: Rs {rec.priceAction.demandZone.low.toFixed(0)}–{rec.priceAction.demandZone.high.toFixed(0)} ({rec.priceAction.demandZone.freshness})
+                                <div className="font-sans text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                  {lookbackDays}D Consol Avg
+                                  {actualNDays > 0 && actualNDays < lookbackDays ? ` (${actualNDays}d)` : ''}
+                                </div>
+                                <div className="font-semibold text-slate-900 dark:text-slate-100">
+                                  {consolAvg !== null ? `Rs ${consolAvg.toFixed(1)}` : '—'}
+                                  {consolSpreadPct !== null && (
+                                    <span
+                                      className={`ml-1 ${
+                                        consolSpreadPct >= 0 && consolSpreadPct <= 4.5
+                                          ? 'text-emerald-600 dark:text-emerald-400'
+                                          : consolSpreadPct > 4.5
+                                            ? 'text-amber-600 dark:text-amber-400'
+                                            : 'text-slate-500 dark:text-slate-400'
+                                      }`}
+                                    >
+                                      ({fmtPct(consolSpreadPct, 1)})
+                                    </span>
+                                  )}
+                                </div>
                               </div>
-                            )}
-                            {rec.profitEdge && (
-                              <div className="text-emerald-700 dark:text-emerald-400">
-                                {rec.profitEdge.scaleOut.breakevenMoveNote}
+
+                              {/* 2. N-Day Support Average Price */}
+                              <div>
+                                <div className="font-sans text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                  {lookbackDays}D Support Avg
+                                </div>
+                                <div className="font-semibold text-slate-900 dark:text-slate-100">
+                                  {supportAvg !== null ? `Rs ${supportAvg.toFixed(1)}` : '—'}
+                                  {supportSpreadPct !== null && (
+                                    <span
+                                      className={`ml-1 ${
+                                        supportSpreadPct >= 0 && supportSpreadPct <= 5.5
+                                          ? 'text-emerald-600 dark:text-emerald-400'
+                                          : 'text-slate-500 dark:text-slate-400'
+                                      }`}
+                                    >
+                                      ({fmtPct(supportSpreadPct, 1)})
+                                    </span>
+                                  )}
+                                </div>
                               </div>
-                            )}
+
+                              {/* 3. Top 3 Brokers Support-Line Avg Buying Price */}
+                              <div
+                                title={
+                                  top3OverallAvg !== null
+                                    ? `Top 3 N-Day Accum Avg: Rs ${top3OverallAvg.toFixed(1)} · Support-Zone Avg: Rs ${(top3SupportAvg ?? top3OverallAvg).toFixed(1)}`
+                                    : 'No recent floorsheet broker accumulation contracts found'
+                                }
+                              >
+                                <div className="font-sans text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                  Top 3 Broker Support Avg
+                                </div>
+                                <div className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+                                  {top3SupportAvg !== null ? (
+                                    <>
+                                      Rs {top3SupportAvg.toFixed(1)}
+                                      {top3Spread !== null && (
+                                        <span
+                                          className={`ml-1 ${
+                                            top3Spread >= -1 && top3Spread <= 3.5
+                                              ? 'text-emerald-600 dark:text-emerald-400'
+                                              : top3Spread < -1
+                                                ? 'text-blue-600 dark:text-blue-400'
+                                                : 'text-amber-600 dark:text-amber-400'
+                                          }`}
+                                        >
+                                          ({fmtPct(top3Spread, 1)})
+                                        </span>
+                                      )}
+                                      {top3IdsLabel && (
+                                        <span className="block font-sans text-[10px] font-normal text-slate-500 dark:text-slate-400 truncate">
+                                          Brokers {top3IdsLabel}
+                                        </span>
+                                      )}
+                                    </>
+                                  ) : (
+                                    <span className="text-slate-400 font-normal">No FS data</span>
+                                  )}
+                                </div>
+                              </div>
+
+                              {/* 4. Fundamental Strong (Yes/No) */}
+                              <div title={rec.fundamental.fundamentalStrongReason ?? ''}>
+                                <div className="font-sans text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                                  Fundamental Strong
+                                </div>
+                                <div className="flex items-center gap-1.5">
+                                  <span
+                                    className={`font-bold ${
+                                      fundStrong
+                                        ? 'text-emerald-600 dark:text-emerald-400'
+                                        : 'text-rose-600 dark:text-rose-400'
+                                    }`}
+                                  >
+                                    {fundStrong ? 'Yes' : 'No'}
+                                  </span>
+                                  <span className="font-sans text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                                    {rec.fundamental.hasData
+                                      ? `(${rec.fundamental.overallScore.toFixed(0)} · ${rec.fundamental.verdict})`
+                                      : '(No Filing)'}
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* 5. 52W Low & 1Y High + Position Gauge */}
+                              <div>
+                                <div className="font-sans text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400 flex items-center justify-between gap-1">
+                                  <span>52W Low / 1Y High</span>
+                                  {w52Pos !== null && (
+                                    <span className="font-mono text-slate-600 dark:text-slate-300">
+                                      {w52Pos.toFixed(0)}%
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="font-semibold text-slate-900 dark:text-slate-100">
+                                  {w52Low !== null && w52High !== null
+                                    ? `Rs ${w52Low.toFixed(0)} – ${w52High.toFixed(0)}`
+                                    : '—'}
+                                </div>
+                                {w52Pos !== null && (
+                                  <div className="mt-1 space-y-0.5">
+                                    <div className="relative h-1.5 w-full rounded-sm bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                      <div
+                                        className={`h-full rounded-sm ${
+                                          w52Pos <= 35
+                                            ? 'bg-blue-500'
+                                            : w52Pos <= 70
+                                              ? 'bg-emerald-500'
+                                              : 'bg-amber-500'
+                                        }`}
+                                        style={{ width: `${Math.max(4, Math.min(100, w52Pos))}%` }}
+                                      />
+                                    </div>
+                                    <div className="flex items-center justify-between text-[9px] text-slate-500 dark:text-slate-400">
+                                      <span>{distFromW52LowPct !== null ? `${fmtPct(distFromW52LowPct, 0)} low` : ''}</span>
+                                      <span>{distToW52HighPct !== null ? `${fmtPct(distToW52HighPct, 0)} 1Y hi` : ''}</span>
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+
+                            {/* Surprise Quick-Decision Edge Line */}
+                            <div className="pt-1.5 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono tabular-nums text-slate-600 dark:text-slate-400">
+                              <div className="flex flex-wrap items-center gap-2">
+                                {costEdgeLabel && (
+                                  <span
+                                    className={`font-sans font-medium ${
+                                      top3Spread !== null && top3Spread <= 3.5
+                                        ? 'text-emerald-700 dark:text-emerald-400'
+                                        : 'text-amber-700 dark:text-amber-400'
+                                    }`}
+                                  >
+                                    {costEdgeLabel} ({fmtPct(top3Spread, 1)})
+                                  </span>
+                                )}
+                                {rec.profitEdge && (
+                                  <span>
+                                    Fee Break-even Rs {rec.profitEdge.breakevenExitPrice.toFixed(1)} (+{rec.profitEdge.feeHurdlePct.toFixed(2)}%)
+                                  </span>
+                                )}
+                                {rec.fundamental.compositeFairValue !== null && (
+                                  <span className="text-slate-700 dark:text-slate-300">
+                                    FV Rs {rec.fundamental.compositeFairValue.toFixed(0)}
+                                    {rec.fundamental.marginOfSafetyPct !== null
+                                      ? ` (MoS ${fmtPct(rec.fundamental.marginOfSafetyPct, 0)})`
+                                      : ''}
+                                  </span>
+                                )}
+                              </div>
+                              <div>
+                                Turn Rs {rec.live.turnoverCr.toFixed(2)} Cr · ATR {rec.technical.atrPct?.toFixed(1) ?? '—'}% · RSI {rec.technical.rsi14?.toFixed(0) ?? '—'}
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })()}
+
+                      {isPatternFocusTab && matchedPat && (
+                        <PatternSetupCardVisual symbol={rec.symbol} pattern={matchedPat} compact />
+                      )}
+
+                      {isOpen && (
+                        <div className="pt-2.5 border-t border-slate-100 dark:border-slate-800 space-y-3 text-xs text-slate-600 dark:text-slate-300">
+                          {!isPatternFocusTab && matchedPat && (
+                            <PatternSetupCardVisual symbol={rec.symbol} pattern={matchedPat} compact />
+                          )}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                              <div className="font-semibold text-slate-800 dark:text-slate-200 mb-1">
+                                Win-Rate Algorithm, Consolidation &amp; Price Action Evidence
+                              </div>
+                              <ul className="list-disc pl-4 space-y-0.5 text-[11px]">
+                                {(rec.matchedAlgoCriteria ?? []).map((mc, i) => (
+                                  <li key={`mc-${i}`} className="text-blue-700 dark:text-blue-300 font-medium">
+                                    {mc}
+                                  </li>
+                                ))}
+                                {(fe?.edgeReasons ?? []).map((er, i) => (
+                                  <li key={`er-${i}`} className="text-slate-800 dark:text-slate-200 font-medium">
+                                    {er}
+                                  </li>
+                                ))}
+                                {rec.reasons.slice(0, 4).map((r, i) => (
+                                  <li key={i}>{r}</li>
+                                ))}
+                              </ul>
+                            </div>
+                            <div className="font-mono tabular-nums text-[11px] space-y-1">
+                              <div className="font-sans font-semibold text-slate-800 dark:text-slate-200">
+                                Positional Risk &amp; Scale-Out Plan
+                              </div>
+                              <div>
+                                Turnover Rs {rec.live.turnoverCr.toFixed(2)} Cr · {horizonLabel} {fmtPct(rec.trendSignals?.windowReturnPct)} · EMA20 {rec.technical.aboveEma20 ? 'Above' : 'Below'} · RSI {rec.technical.rsi14?.toFixed(0) ?? '—'}
+                              </div>
+                              {rec.priceAction?.demandZone && (
+                                <div>
+                                  Demand Zone: Rs {rec.priceAction.demandZone.low.toFixed(0)}–{rec.priceAction.demandZone.high.toFixed(0)} ({rec.priceAction.demandZone.freshness})
+                                </div>
+                              )}
+                              {rec.profitEdge && (
+                                <div className="text-emerald-700 dark:text-emerald-400">
+                                  {rec.profitEdge.scaleOut.breakevenMoveNote}
+                                </div>
+                              )}
+                            </div>
                           </div>
                         </div>
                       )}
@@ -1697,120 +2224,185 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                  {activeScannerList.map((rec, idx) => (
-                    <tr key={`${activeScannerId}-${rec.symbol}`} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 align-top">
-                      <td className="py-2.5 px-3">
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-mono text-[10px] font-bold text-slate-400">#{idx + 1}</span>
-                          <button
-                            type="button"
-                            onClick={() => onInspectSymbol(rec.symbol)}
-                            className="font-mono font-bold text-blue-600 dark:text-blue-400 hover:underline"
-                          >
-                            {rec.symbol}
-                          </button>
-                          <span className="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300">
-                            Rs {rec.live.ltp.toFixed(1)}
-                          </span>
-                          <span
-                            className={`font-mono text-[10px] font-semibold ${
-                              rec.live.changePct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600'
-                            }`}
-                          >
-                            {fmtPct(rec.live.changePct)}
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-slate-600 dark:text-slate-300">
-                          {rec.sector} · <strong className="font-mono">{rec.expectedHoldingPeriod}</strong>
-                        </div>
-                      </td>
+                  {activeScannerList.map((rec, idx) => {
+                    const scannerPat =
+                      activeScannerId === 'accum_explosive'
+                        ? rec.bullishPatterns?.accumExplosive ?? null
+                        : activeScannerId === 'downtrend_reversal'
+                          ? rec.bullishPatterns?.downtrendReversal ?? null
+                          : rec.bullishPatterns?.primaryPattern === 'accum_explosive'
+                            ? rec.bullishPatterns.accumExplosive
+                            : rec.bullishPatterns?.primaryPattern === 'downtrend_reversal'
+                              ? rec.bullishPatterns.downtrendReversal
+                              : null;
+                    const chartExpanded = expandedScannerChartSymbol === rec.symbol;
+                    return (
+                      <React.Fragment key={`${activeScannerId}-${rec.symbol}`}>
+                        <tr className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 align-top">
+                          <td className="py-2.5 px-3">
+                            <div className="flex items-center gap-1.5">
+                              <span className="font-mono text-[10px] font-bold text-slate-400">#{idx + 1}</span>
+                              <button
+                                type="button"
+                                onClick={() => onInspectSymbol(rec.symbol)}
+                                className="font-mono font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                              >
+                                {rec.symbol}
+                              </button>
+                              <span className="font-mono text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                                Rs {rec.live.ltp.toFixed(1)}
+                              </span>
+                              <span
+                                className={`font-mono text-[10px] font-semibold ${
+                                  rec.live.changePct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600'
+                                }`}
+                              >
+                                {fmtPct(rec.live.changePct)}
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-slate-600 dark:text-slate-300">
+                              {rec.sector} · <strong className="font-mono">{rec.expectedHoldingPeriod}</strong>
+                              {scannerPat ? (
+                                <span className="ml-1.5 text-[10px] font-mono text-emerald-700 dark:text-emerald-400">
+                                  · {scannerPat.stage} ({scannerPat.scores.compositeScore.toFixed(0)})
+                                </span>
+                              ) : null}
+                            </div>
+                            <div className="mt-0.5 text-[10px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                              {lookbackDays}D Avg {rec.historyN.consolidationAvgPrice ? `Rs ${rec.historyN.consolidationAvgPrice.toFixed(0)}` : '—'}
+                              {' · '}
+                              Sup {rec.historyN.nDaySupportAvgPrice ? `Rs ${rec.historyN.nDaySupportAvgPrice.toFixed(0)}` : '—'}
+                              {rec.freshBreakoutEdge?.top3SupportBuyAvgPrice ? ` · Top3 Rs ${rec.freshBreakoutEdge.top3SupportBuyAvgPrice.toFixed(0)}` : ''}
+                              {' · '}
+                              <span className={rec.fundamental.fundamentalStrong ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-rose-600 dark:text-rose-400 font-semibold'}>
+                                FundStrong: {rec.fundamental.fundamentalStrong ? 'Yes' : 'No'}
+                              </span>
+                              {rec.historyN.week52Low && rec.historyN.week52High
+                                ? ` · 52W ${rec.historyN.week52Low.toFixed(0)}–${rec.historyN.week52High.toFixed(0)}`
+                                : ''}
+                            </div>
+                          </td>
 
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums">
-                        <div
-                          className={`font-bold text-sm ${
-                            rec.confidencePct >= 90
-                              ? 'text-emerald-600 dark:text-emerald-400'
-                              : rec.confidencePct >= 75
-                                ? 'text-blue-600 dark:text-blue-400'
-                                : 'text-slate-700 dark:text-slate-200'
-                          }`}
-                        >
-                          {rec.confidencePct.toFixed(0)}%
-                        </div>
-                        <div className="text-[10px] text-slate-500">
-                          4P {rec.confluenceScore.toFixed(0)} · {rec.live.rvolN.toFixed(2)}x RVOL
-                        </div>
-                      </td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums">
+                            <div
+                              className={`font-bold text-sm ${
+                                rec.confidencePct >= 90
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : rec.confidencePct >= 75
+                                    ? 'text-blue-600 dark:text-blue-400'
+                                    : 'text-slate-700 dark:text-slate-200'
+                              }`}
+                            >
+                              {rec.confidencePct.toFixed(0)}%
+                            </div>
+                            <div className="text-[10px] text-slate-500">
+                              4P {rec.confluenceScore.toFixed(0)} · {rec.live.rvolN.toFixed(2)}x RVOL
+                            </div>
+                          </td>
 
-                      <td className="py-2.5 px-3 max-w-[230px]">
-                        <div
-                          className={`text-[11px] font-semibold ${
-                            rec.classicalVolumeBreakout?.triggered
-                              ? 'text-emerald-600 dark:text-emerald-400'
-                              : 'text-slate-600 dark:text-slate-300'
-                          }`}
-                        >
-                          {rec.classicalVolumeBreakout?.patternKind ?? 'Base Watch'}
-                        </div>
-                        <div className="text-[10px] text-slate-500 truncate">
-                          {rec.classicalVolumeBreakout?.summary ?? `${rec.live.rvolN.toFixed(2)}x RVOL`}
-                        </div>
-                      </td>
+                          <td className="py-2.5 px-3 max-w-[230px]">
+                            <div
+                              className={`text-[11px] font-semibold ${
+                                rec.classicalVolumeBreakout?.triggered || scannerPat?.isTriggered
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-slate-600 dark:text-slate-300'
+                              }`}
+                            >
+                              {scannerPat
+                                ? `${scannerPat.patternTitle} · BO Rs ${scannerPat.breakoutConfirmLevel}`
+                                : rec.classicalVolumeBreakout?.patternKind ?? 'Base Watch'}
+                            </div>
+                            <div className="text-[10px] text-slate-500 truncate">
+                              {scannerPat?.highlights[0] ??
+                                rec.classicalVolumeBreakout?.summary ??
+                                `${rec.live.rvolN.toFixed(2)}x RVOL`}
+                            </div>
+                          </td>
 
-                      <td className="py-2.5 px-3 max-w-[240px]">
-                        <div className="text-[11px] font-medium text-slate-800 dark:text-slate-200 truncate">
-                          {rec.priceAction?.structureTrend ?? 'Ranging'}
-                          {rec.priceAction?.lastBreak ? ` · ${rec.priceAction.lastBreak}` : ''}
-                          {rec.priceAction?.isBreakoutRetest ? ' · Retest' : ''}
-                          {rec.priceAction?.isDemandZoneBounce ? ' · Demand Bounce' : ''}
-                        </div>
-                        <div className="text-[10px] text-slate-500 truncate">
-                          {rec.priceAction?.candlePattern ? `${rec.priceAction.candlePattern} · ` : ''}
-                          {rec.priceAction?.demandZone
-                            ? `DZ ${rec.priceAction.demandZone.low.toFixed(0)}–${rec.priceAction.demandZone.high.toFixed(0)} (${rec.priceAction.demandZone.freshness})`
-                            : rec.priceAction?.summary ?? 'Structure scan'}
-                        </div>
-                      </td>
+                          <td className="py-2.5 px-3 max-w-[240px]">
+                            <div className="text-[11px] font-medium text-slate-800 dark:text-slate-200 truncate">
+                              {rec.priceAction?.structureTrend ?? 'Ranging'}
+                              {rec.priceAction?.lastBreak ? ` · ${rec.priceAction.lastBreak}` : ''}
+                              {rec.priceAction?.isBreakoutRetest ? ' · Retest' : ''}
+                              {rec.priceAction?.isDemandZoneBounce ? ' · Demand Bounce' : ''}
+                            </div>
+                            <div className="text-[10px] text-slate-500 truncate">
+                              {rec.priceAction?.candlePattern ? `${rec.priceAction.candlePattern} · ` : ''}
+                              {rec.priceAction?.demandZone
+                                ? `DZ ${rec.priceAction.demandZone.low.toFixed(0)}–${rec.priceAction.demandZone.high.toFixed(0)} (${rec.priceAction.demandZone.freshness})`
+                                : rec.priceAction?.summary ?? 'Structure scan'}
+                            </div>
+                          </td>
 
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums">
-                        <div className="text-slate-900 dark:text-slate-100">
-                          E {rec.plan.entryZoneLow.toFixed(0)}–{rec.plan.entryZoneHigh.toFixed(0)}
-                        </div>
-                        <div className="text-[11px]">
-                          <span className="text-rose-600 dark:text-rose-400">SL {rec.plan.stopLoss}</span>
-                          {' · '}
-                          <span className="text-emerald-600 dark:text-emerald-400">T1 {rec.plan.target1}</span>
-                        </div>
-                        <div className="text-[10px] text-slate-500">
-                          T2 {rec.plan.target2} · Net {rec.plan.netRr?.toFixed(2) ?? '—'}R
-                        </div>
-                      </td>
+                          <td className="py-2.5 px-3 text-right font-mono tabular-nums">
+                            <div className="text-slate-900 dark:text-slate-100">
+                              E {rec.plan.entryZoneLow.toFixed(0)}–{rec.plan.entryZoneHigh.toFixed(0)}
+                            </div>
+                            <div className="text-[11px]">
+                              <span className="text-rose-600 dark:text-rose-400">SL {rec.plan.stopLoss}</span>
+                              {' · '}
+                              <span className="text-emerald-600 dark:text-emerald-400">T1 {rec.plan.target1}</span>
+                            </div>
+                            <div className="text-[10px] text-slate-500">
+                              T2 {rec.plan.target2} · Net {rec.plan.netRr?.toFixed(2) ?? '—'}R
+                            </div>
+                          </td>
 
-                      <td className="py-2.5 px-3 text-right">
-                        <div className="font-mono tabular-nums text-[10px] text-slate-500 mb-1">
-                          {rec.plan.suggestedShares} kitta · {fmtNpr(rec.plan.allocatedCapitalNpr)}
-                        </div>
-                        <div className="inline-flex items-center gap-1 justify-end">
-                          <button
-                            type="button"
-                            disabled={buyingSymbol === rec.symbol}
-                            onClick={() => void handleOneClickPaperBuy(rec)}
-                            className="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-[10px] font-medium whitespace-nowrap"
-                          >
-                            {buyingSymbol === rec.symbol ? 'Buying…' : 'Paper Buy'}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => onInspectInAnalyzer(rec.symbol)}
-                            className="p-1 rounded border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-blue-600"
-                            title="Inspect in Auto Analyzer"
-                          >
-                            <Crosshair className="w-3 h-3" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                          <td className="py-2.5 px-3 text-right">
+                            <div className="font-mono tabular-nums text-[10px] text-slate-500 mb-1">
+                              {rec.plan.suggestedShares} kitta · {fmtNpr(rec.plan.allocatedCapitalNpr)}
+                            </div>
+                            <div className="inline-flex items-center gap-1 justify-end">
+                              <button
+                                type="button"
+                                disabled={buyingSymbol === rec.symbol}
+                                onClick={() => void handleOneClickPaperBuy(rec)}
+                                className="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-[10px] font-medium whitespace-nowrap"
+                              >
+                                {buyingSymbol === rec.symbol ? 'Buying…' : 'Paper Buy'}
+                              </button>
+                              {scannerPat && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setExpandedScannerChartSymbol(chartExpanded ? null : rec.symbol)
+                                  }
+                                  className="px-2 py-1 rounded border border-slate-200 dark:border-slate-700 text-[10px] font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap"
+                                >
+                                  {chartExpanded ? 'Hide Chart' : 'Chart'}
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => onInspectInAnalyzer(rec.symbol)}
+                                className="p-1 rounded border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-blue-600"
+                                title="Inspect in Auto Analyzer"
+                              >
+                                <Crosshair className="w-3 h-3" />
+                              </button>
+                              {onOpenRiskModal && (
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenRiskModal(rec.symbol)}
+                                  className="p-1 rounded border border-slate-200 dark:border-slate-700 text-amber-600 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                  title="Risk Analysis & Recent News"
+                                >
+                                  <ShieldAlert className="w-3 h-3" />
+                                </button>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                        {chartExpanded && scannerPat && (
+                          <tr className="bg-slate-50/60 dark:bg-slate-950/40">
+                            <td colSpan={6} className="p-3">
+                              <PatternSetupCardVisual symbol={rec.symbol} pattern={scannerPat} compact />
+                            </td>
+                          </tr>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -2457,7 +3049,16 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                                   : tr?.trendArchetype ?? rec.methodLabel}
                               </div>
                               <div className="text-[10px] text-slate-500 truncate max-w-[190px]">
-                                {rec.sector} · {rec.expectedHoldingPeriod ?? '4–12 Sessions'}
+                                {rec.sector} · {rec.expectedHoldingPeriod ?? '4–12 Sessions'} ·{' '}
+                                <span
+                                  className={`font-mono font-semibold ${
+                                    rec.fundamental.hasData
+                                      ? 'text-emerald-600 dark:text-emerald-400'
+                                      : 'text-amber-600 dark:text-amber-400'
+                                  }`}
+                                >
+                                  Fund: {rec.fundamental.hasData ? 'Yes' : 'No'}
+                                </span>
                               </div>
                             </td>
 
@@ -2628,6 +3229,16 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                                 >
                                   <CandlestickChart className="w-3.5 h-3.5" />
                                 </button>
+                                {onOpenRiskModal && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onOpenRiskModal(rec.symbol)}
+                                    className="p-1 rounded border border-slate-200 dark:border-slate-700 text-amber-600 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                    title="Risk Analysis & Recent News"
+                                  >
+                                    <ShieldAlert className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
                               </div>
                             </td>
                           </tr>
@@ -2937,6 +3548,16 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                               >
                                 <CandlestickChart className="w-3.5 h-3.5" />
                               </button>
+                              {onOpenRiskModal && (
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenRiskModal(item.symbol)}
+                                  className="p-1 rounded border border-slate-200 dark:border-slate-700 text-amber-600 hover:bg-slate-100 dark:hover:bg-slate-800"
+                                  title="Risk Analysis & Recent News"
+                                >
+                                  <ShieldAlert className="w-3.5 h-3.5" />
+                                </button>
+                              )}
                             </div>
                           </td>
                         </tr>

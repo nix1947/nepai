@@ -1,17 +1,17 @@
 {
   "symbol": "PBD93",
-  "companyName": "6.25% Prime Bank Debenture 2093",
+  "companyName": null,
   "searchUrl": "https://nepsealpha.com/search?q=PBD93",
   "infoUrl": "https://nepsealpha.com/stocks/PBD93/info",
-  "fetchedAt": "2026-12-13T16:09:35.008Z",
-  "sourceMode": "jina_reader_html",
-  "sector": "Corporate Debenture",
+  "fetchedAt": "2026-12-14T00:56:39.727Z",
+  "sourceMode": "cloudflare_blocked",
+  "sector": null,
   "listedDate": null,
   "sentimentToday": null,
-  "ltp": 1160,
-  "changePct": 2.84,
-  "volume": 2976,
-  "asOfDate": "2026-12-11",
+  "ltp": null,
+  "changePct": null,
+  "volume": null,
+  "asOfDate": null,
   "marketCapNpr": null,
   "paidUpCapitalNpr": null,
   "week52HighAdj": null,
@@ -25,73 +25,21 @@
   "pbAvg3to5Yr": null,
   "roeTtmPct": null,
   "bookValueAdj": null,
-  "generalInfo": {
-    "shareRegistrar": null,
-    "website": null,
-    "email": null,
-    "contactNo": null,
-    "headOffice": null,
-    "managementHead": null,
-    "promoterHoldingPct": null,
-    "promoterShares": null,
-    "publicHoldingPct": null,
-    "publicShares": null,
-    "lockedHoldingPct": null,
-    "lockedShares": null,
-    "lockInEndDate": null,
-    "allSharesPublicUnlocked": false,
-    "topBrokers1Y": [],
-    "mutualFundHoldingLabel": null,
-    "mutualFundUnits": null
-  },
+  "generalInfo": null,
   "quarterlyPerformance": [],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Listing 6.25 % Prime Bank Debenture 2093",
-      "url": "https://nepsealpha.com/announcement/listing-625-prime-bank-debenture-2093-np-news-alert-pbd932026-09-09",
-      "publishedDate": "2026-09-09",
-      "bodyText": null
-    }
-  ],
-  "summary": "6.25% Prime Bank Debenture 2093 (PBD93) · Corporate Debenture · LTP Rs 1160 (+2.84%) · Promoter/Public —%/—%",
+  "announcements": [],
+  "summary": null,
   "quarterlySignals": [],
   "valuationAndTechnicalNotes": [],
-  "dividendAndCorporateNotes": [
-    "NepseAlpha Announcement (2026-09-09): Listing 6.25 % Prime Bank Debenture 2093"
-  ],
-  "extractedMetrics": {
-    "ltp": 1160,
-    "changePct": 2.84,
-    "marketCapNpr": null,
-    "paidUpCapitalNpr": null,
-    "epsTtm": null,
-    "epsReported": null,
-    "peRatioTtm": null,
-    "peAvg3to5Yr": null,
-    "pbRatio": null,
-    "pbAvg3to5Yr": null,
-    "roeTtmPct": null,
-    "bookValueAdj": null,
-    "week52HighAdj": null,
-    "week52LowAdj": null,
-    "promoterPct": null,
-    "publicPct": null,
-    "lockedPct": null,
-    "mutualFundUnits": null,
-    "managementHead": null,
-    "shareRegistrar": null
-  },
-  "rawTextExcerpt": "6.25% Prime Bank Debenture 2093 (PBD93) · Corporate Debenture · LTP Rs 1160 (+2.84%) · Promoter/Public —%/—%",
+  "dividendAndCorporateNotes": [],
+  "extractedMetrics": null,
+  "rawTextExcerpt": null,
   "citations": [
     {
       "title": "NepseAlpha PBD93",
       "uri": "https://nepsealpha.com/stocks/PBD93/info"
-    },
-    {
-      "title": "Listing 6.25 % Prime Bank Debenture 2093",
-      "uri": "https://nepsealpha.com/announcement/listing-625-prime-bank-debenture-2093-np-news-alert-pbd932026-09-09"
     }
   ],
-  "warning": null
+  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/PBD93/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/PBD93/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/search?q=PBD93"
 }

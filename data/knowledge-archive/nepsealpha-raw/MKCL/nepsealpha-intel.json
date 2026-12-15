@@ -1,11 +1,11 @@
 {
   "symbol": "MKCL",
-  "companyName": "MKCL",
-  "searchUrl": "https://www.nepsealpha.com/search?q=MKCL",
-  "infoUrl": "https://www.nepsealpha.com/stocks/MKCL/info",
-  "fetchedAt": "2026-12-05T04:24:32.129Z",
+  "companyName": null,
+  "searchUrl": "https://nepsealpha.com/search?q=MKCL",
+  "infoUrl": "https://nepsealpha.com/stocks/MKCL/info",
+  "fetchedAt": "2026-12-15T10:12:01.894Z",
   "sourceMode": "cloudflare_blocked",
-  "sector": "Trading & Others",
+  "sector": null,
   "listedDate": null,
   "sentimentToday": null,
   "ltp": null,
@@ -35,6 +35,11 @@
   "dividendAndCorporateNotes": [],
   "extractedMetrics": null,
   "rawTextExcerpt": null,
-  "citations": [],
-  "warning": "Skipped during ShareSansar-only harvest."
+  "citations": [
+    {
+      "title": "NepseAlpha MKCL",
+      "uri": "https://nepsealpha.com/stocks/MKCL/info"
+    }
+  ],
+  "warning": "Direct NepseAlpha fetch returned HTTP 403."
 }

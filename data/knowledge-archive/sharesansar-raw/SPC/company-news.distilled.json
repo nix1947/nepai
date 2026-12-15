@@ -1,48 +1,60 @@
 {
   "symbol": "SPC",
   "companyName": "Samling Power Company Limited",
-  "generatedAt": "2026-12-05T04:00:59.206Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "075b7fea2fd4ad85ebb77953ed0fa64a402f0b1e9dff23f0670ab2ce465332f2",
-  "executiveDigest": "Samling Power Company has demonstrated a financial turnaround, posting a net profit of Rs 43.49 million in Q1 FY 2083/84. The company is currently undergoing capital expansion via a proposed rights share issuance managed by Nepal SBI Merchant Banking. Governance and operations have seen recent shifts, including board changes and the restoration of the Mai-Beni Hydropower project following flood-related damages. Recent credit ratings reflect a moderate risk profile, though the removal from 'Watch' status indicates stabilization.",
+  "generatedAt": "2026-12-15T10:12:30.861Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "39db8335e2d3e5e3332fbb5f6df3ad49e76af54a883cb8928ee2ecad9bd39541",
+  "executiveDigest": "Samling Power Company Limited (SPC) [Hydropower]: EPS TTM Rs 8.31 (Reported Rs 34.79 FY-083-084/Q1), P/E 52.82x, P/B 3.7x, ROE 7.53%. Archived 30 ShareSansar news, 30 events, 30 announcements, 0 dividend records, 6 AGMs, and 2 NepseAlpha alerts. Holdings stand at 0% Promoter / 100% Public (Top brokers: B87 24K, B34 23K, B58 19K; MF: 140K).",
   "quarterlyTakeaways": [
-    "Q1 FY 2083/84: Reported a net profit of Rs 43.49 million.",
-    "FY 2082/83 (Q4): Reported a net profit of Rs 19.84 million.",
-    "FY 2081/82 (Q4): Reported a net profit of Rs 38.59 lakh, recovering from a previous year net loss of Rs 3.72 crore.",
-    "Q3 FY 2082/83: Reported a net loss of Rs 1.29 million."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 4.35 Cr (+99.63% YoY), Revenue cumulative Rs 9.3 Cr (+18.55% YoY), EPS TTM Rs 8.31.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 0% → 7.53%, Net Margin -21.1% → 18.32%, P/E -83.2x → 100.39x.",
+    "2026-11-06: Samling Power Company Limited has posted a net profit of Rs 43.49 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-08-14: Samling Power Company Limited has posted a net profit of Rs 19.84 million and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-05-05: Samling Power Company Limited has posted a net loss of Rs 1.29 million and published its 3rd quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM 52.82x vs 3-5Y avg 12.58x; P/B 3.7x vs 3-5Y avg 4.34x; ROE TTM 7.53%; Adj BVPS Rs 118.66.",
+    "Ownership & Liquidity Structure: 100% Public Free-Float (Lock-in completed 2024-11-01; 0% locked promoter shares); Top 1Y brokers B87 (24K), B34 (23K), B58 (19K); Mutual Fund 140K.",
+    "Corporate Registrar & Leadership: Management Head Mohan Das Manandhar; Share Registrar — (https://spcl.com.np/)."
+  ],
   "tailwinds": [
-    "Successful resumption of electricity generation at the 9.51 MW Mai-Beni Hydropower Project following disaster recovery.",
-    "Shift from net losses in FY 2081/82 to profitability in subsequent quarters.",
-    "Expansion potential indicated by recent application for a survey license for a new hydropower project.",
-    "Active corporate restructuring through capital structure amendments and upcoming rights share issuance."
+    "2026-11-06 Samling Power Company Limited has posted a net profit of Rs 43.49 million and published its 1st quarter company analysis of the fiscal year 2083/84. Samling Power Company Limited has posted a net profit of Rs ",
+    "2026-08-14 Samling Power Company Limited has posted a net profit of Rs 19.84 million and published its 4th quarter company analysis of the fiscal year 2082/83. Samling Power Company Limited has posted a net profit of Rs ",
+    "2025-11-16 Samling Power Company Limited has posted a net profit of Rs 21.78 million and published its 1st quarter company analysis of the fiscal year 2082/83.",
+    "2025-08-08 Samling Power Company Limited has posted a net profit of Rs 3.85 million and published its 4th quarter company analysis of the fiscal year 2081/82.",
+    "2025-02-07 Samling Power Company Limited has posted a net profit of Rs 11.34 million and published its 2nd quarter company analysis of the fiscal year 2081/82.",
+    "2024-11-13 Samling Power Company Limited has posted a net profit of Rs 13.11 million and published its 1st quarter company analysis of the fiscal year 2081/82."
   ],
   "riskFlags": [
-    "Moderate credit risk as reaffirmed by ICRA Nepal rating of [ICRANP-IR] BB-.",
-    "Physical infrastructure vulnerability demonstrated by significant damage to the Mai-Beni project due to extreme rainfall/flooding in Ashwin 2082.",
-    "Revenue volatility observed in prior periods due to lower electricity sales and extreme weather events.",
-    "Dilution risk for existing shareholders resulting from the planned rights share issuance."
+    "2025-12-23 Samling Power Company Calls 7th AGM on Poush 29th; Plans 100% Right Shares Issue Samling Power Company Limited (SPC) has called its 7th AGM on 29th Poush, 2082. The meeting will be held in Kupondole Banquet,ku",
+    "2025-12-17 Samling Power’s Mai-Beni Hydropower Project Resumes Electricity Generation Samling Power Company Ltd (SPC) has announced that electricity generation from the Mai-Beni Hydropower Project (9.51 MW) has resumed f",
+    "2025-12-08 Comprehensive Data Compilation on Lock-In Periods of Hydropower Companies Listed on NEPSE A lock-in period refers to a set timeframe during which investors are not allowed to sell or transfer their shares, a r",
+    "2025-10-19 ICRA Nepal Places Ratings of Three Hydropower Companies on “Watch with Developing Implications” ICRA Nepal Limited has placed Samling Power Company Limited’s issuer rating on “Watch with Developing Implication",
+    "2025-10-06 Samling Power Company Ltd. Reports Major Damage to Mai Beni Hydropower Project Due to Landslides and Floods Samling Power Company Ltd. has informed that, as per prior warnings issued by the Government of Nepal",
+    "2025-08-08 Samling Power Swings to Rs. 38.59 Lakh Profit Despite 10% Drop in Electricity Revenue; EPS at Rs. 0.77 Samling Power Company Limited (SPC) has reported a net profit of Rs. 38.59 lakh in the fourth quarter of F"
   ],
   "upcomingCatalysts": [
-    "Execution and allotment of the proposed rights share issue.",
-    "Development milestones for the new hydropower project upon survey license approval.",
-    "Continued monitoring of financial recovery post-Mai-Beni reconstruction."
+    "AGM Disclosure: 7th AGM on 2026-01-13 (Book Close 2025-12-31).",
+    "2025-12-23 Samling Power Company Calls 7th AGM on Poush 29th; Plans 100% Right Shares Issue Samling Power Company Limited (SPC) has called its 7th AGM on 29th Poush, 2082. The meeting will be held in ",
+    "2024-11-25 Samling Power Company Calls AGM on Poush 2; What are the Agendas? Samling Power Company Limited (SPC) has called its 6th AGM on 2nd Poush, 2081. The meeting will be held in The Entrance Caf",
+    "2022-12-14 Samling Power Company Calls AGM on Poush 21; What are the Agendas? Samling Power Company Limited (SPC) has called its 4th AGM on 21st Poush, 2079. The meeting will be held in Jwagal Banquet",
+    "2022-03-14 Samling Power Company (SPC) Calls 3rd AGM With These Agendas Samling Power Company Limited (SPC) has called its 3rd AGM on 21st Chaitra, 2078. The meeting will be held in Karki Banquet, Bab",
+    "2021-11-12 How Many Companies Have Distributed Dividend for FY 2077/78 As of Now? Summary of All Sectors With Exact Dividend Figure Companies listed in NEPSE have already started to declare the divide"
   ],
   "regulatoryStanding": "Watch",
   "ratingMention": "[ICRANP-IR] BB-",
-  "keyDisclosuresSummary": "The company has appointed Nepal SBI Merchant Banking to manage its rights share issuance and recently completed its 7th AGM. Key disclosures also include the successful restoration of the Mai-Beni Hydropower project after critical infrastructure damage from 2082 floods.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 4.35 Cr (+99.63% YoY), Revenue cumulative Rs 9.3 Cr (+18.55% YoY), EPS TTM Rs 8.31. 2026-11-06 Samling Power Company Limited has posted a net profit of Rs 43.49 million and published its 1st quarter company analysis of the fiscal year 2083/84. Samling Power Company Limited has posted a net profit of Rs  2025-12-23 Samling Power Company Calls 7th AGM on Poush 29th; Plans 100% Right Shares Issue Samling Power Company Limited (SPC) has called its 7th AGM on 29th Poush, 2082. The meeting will be held in Kupondole Banquet,ku",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/SPC/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/spc",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

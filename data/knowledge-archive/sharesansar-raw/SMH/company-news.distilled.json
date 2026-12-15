@@ -1,49 +1,55 @@
 {
   "symbol": "SMH",
   "companyName": "Supermai Hydropower  Limited",
-  "generatedAt": "2026-12-05T03:20:56.112Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "848ad5e9e4bf6468ef9103ae66003ccb331acb5b5636a43e3a9e90fa085e62ff",
-  "executiveDigest": "Supermai Hydropower Limited (SMH) has demonstrated consistent dividend payouts while actively managing capital structure through recent bonus issues and proposed rights offerings. The company is currently navigating a transition phase involving debt repayment via a 1:0.9252 rights issue and the recent expiration of significant lock-in periods for promoters and employees. Financial performance shows a moderate net profit trajectory, though the firm is balancing operational recovery efforts following previous flood and landslide-related damages.",
+  "generatedAt": "2026-12-15T10:11:57.948Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "5d69ccb0425755d622551503065dc632475cdbe4a42fca8011eabceb051cb910",
+  "executiveDigest": "Supermai Hydropower  Limited (SMH) [Hydropower]: EPS TTM Rs 11.76 (Reported Rs 23.49 FY-083-084/Q1), P/E 48.47x, P/B 4.53x, ROE 10.68%. Archived 30 ShareSansar news, 30 events, 30 announcements, 3 dividend records, 5 AGMs, and 5 NepseAlpha alerts. Holdings stand at 0% Promoter / 100% Public (Top brokers: B64 130K, B42 67K, B58 58K; MF: 43K).",
   "quarterlyTakeaways": [
-    "Reported a net profit of Rs 37.70 million in Q1 FY 2083/84.",
-    "Reported a net profit of Rs 112.84 million for the full fiscal year 2082/83.",
-    "Reported a net profit of Rs 37.79 million in Q3 FY 2082/83.",
-    "Reported a net profit of Rs 27.27 million in Q2 FY 2082/83.",
-    "Reported a net profit of Rs 70.37 million in Q1 FY 2082/83."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 3.77 Cr (-19.33% YoY), Revenue cumulative Rs 7.19 Cr (-52.65% YoY), EPS TTM Rs 11.76.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 7.69% → 10.68%, Net Margin 29.4% → 53.41%, P/E 119.11x → 49.07x.",
+    "2026-11-23: Supermai Hydropower Limited has posted a net profit of Rs 37.70 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-09-18: Supermai Hydropower Limited has posted a net profit of Rs 112.84 million and published 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-05-11: Supermai Hydropower Limited has posted a net profit of Rs 37.79 million and published 3rd quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM 48.47x vs 3-5Y avg 95.31x; P/B 4.53x vs 3-5Y avg 6.31x; ROE TTM 10.68%; Adj BVPS Rs 125.77.",
+    "Ownership & Liquidity Structure: 100% Public Free-Float (Lock-in completed 2026-02-17; 0% locked promoter shares); Top 1Y brokers B64 (130K), B42 (67K), B58 (58K); Mutual Fund 43K.",
+    "Corporate Registrar & Leadership: Management Head Ashok Kumar Khadka Chairman; Share Registrar Sanima Capital Limited (http://www.supermaihydro.com.np/)."
+  ],
   "tailwinds": [
-    "Consistent track record of dividend distribution including both cash and bonus share components.",
-    "Strategic capital expansion to reduce debt obligations via bank loan repayment through rights issue proceeds.",
-    "Approval from the Electricity Regulatory Commission for rights share issuance to strengthen the balance sheet.",
-    "Successful operational resumption following structural damage from natural disasters."
+    "Dividend track record: FY Latest declared 18.421% total (14% bonus, 4.421% cash)."
   ],
   "riskFlags": [
-    "Expiration of lock-in periods for promoters, project-affected locals, and employees as of 4th Falgun, 2082.",
-    "High dilution risk for existing shareholders due to the proposed 1:0.9252 rights offering and previous bonus share issuances.",
-    "Vulnerability to geographic and environmental risks, evidenced by past flood and landslide damage causing operational halts.",
-    "Potential pressure on earnings per share (EPS) following significant expansion of paid-up capital."
+    "2026-12-15 32 Hydropower Companies Announced Dividend So Far: 10 Companies Offering 15% to 21% When the dividend season opens in Nepal's stock market, hydropower and commercial banks stocks usually draw attention first, ",
+    "2026-11-13 Supermai Hydropower Limited Proposes 18.421% Dividend for Fiscal Year 2082/83; How Much in Bonus Shares and Cash? Supermai Hydropower Limited (SMH) has proposed a 18.421% dividend for the fiscal year 2082/83. ",
+    "2026-10-12 Supermai Hydropower Limited Receives Preliminary Approval from ERC to Issue Right Shares at the Ratio of 1:0.9252 Supermai Hydropower Limited (SMH) has received preliminary approval from the Electricity Regula",
+    "2026-06-29 Bonus Shares of Three Companies Have Been Listed on NEPSE 10,70,000 unit bonus shares of Super Mai Hydropower Limited (SMH) have been listed in NEPSE. The company convened it's 11th AGM on 17th Falgun, 2082, a",
+    "2026-04-01 Machhapuchchhre Capital Appointed as Issue Manager for Supermai Hydropower's Right Share Machhapuchchhre Capital Limited has been appointed as the issue and sales manager for the rights share issuance of Super",
+    "2026-02-24 Reminder! Last Trading Day to Secure Dividend of Supermai Hydropower Limited Today is the last day to grab the dividend proposed by Supermai Hydropower Limited (SMH). The company has also called its 11th AGM o"
   ],
   "upcomingCatalysts": [
-    "Distribution of proposed 18.421% dividend for FY 2082/83 pending final regulatory and AGM approvals.",
-    "Completion of the 1:0.9252 rights share issuance to finalize the capital restructuring plan.",
-    "Upcoming 12th AGM for the endorsement of the most recent dividend proposal."
+    "AGM Disclosure: 11th AGM on 2026-03-01 (Book Close 2026-02-25).",
+    "2026-12-15 32 Hydropower Companies Announced Dividend So Far: 10 Companies Offering 15% to 21% When the dividend season opens in Nepal's stock market, hydropower and commercial banks stocks usually dr",
+    "2026-11-13 Supermai Hydropower Limited Proposes 18.421% Dividend for Fiscal Year 2082/83; How Much in Bonus Shares and Cash? Supermai Hydropower Limited (SMH) has proposed a 18.421% dividend for the f",
+    "2026-10-12 Supermai Hydropower Limited Receives Preliminary Approval from ERC to Issue Right Shares at the Ratio of 1:0.9252 Supermai Hydropower Limited (SMH) has received preliminary approval from th",
+    "2026-06-29 Bonus Shares of Three Companies Have Been Listed on NEPSE 10,70,000 unit bonus shares of Super Mai Hydropower Limited (SMH) have been listed in NEPSE. The company convened it's 11th AGM on ",
+    "2026-04-01 Machhapuchchhre Capital Appointed as Issue Manager for Supermai Hydropower's Right Share Machhapuchchhre Capital Limited has been appointed as the issue and sales manager for the rights sha"
   ],
-  "regulatoryStanding": "Watch",
-  "ratingMention": null,
-  "keyDisclosuresSummary": "SMH has transparently disclosed its capital restructuring plans, including rights issue management and dividend declarations. The company also provided clear notice regarding the conclusion of lock-in periods and its ongoing communication with the Electricity Regulatory Commission.",
+  "regulatoryStanding": "Clean",
+  "ratingMention": "[ICRANP-IR] BBB-",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 3.77 Cr (-19.33% YoY), Revenue cumulative Rs 7.19 Cr (-52.65% YoY), EPS TTM Rs 11.76. Dividend track record: FY Latest declared 18.421% total (14% bonus, 4.421% cash). 2026-12-15 32 Hydropower Companies Announced Dividend So Far: 10 Companies Offering 15% to 21% When the dividend season opens in Nepal's stock market, hydropower and commercial banks stocks usually draw attention first, ",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/SMH/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/smh",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

@@ -1,49 +1,55 @@
 {
   "symbol": "MSHL",
   "companyName": "Mid Solu Hydropower Company Limited",
-  "generatedAt": "2026-12-05T03:21:08.460Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "7c414c9a09160803de886c1c2762943682799d5bed46a327620eb6dbb84e54bd",
-  "executiveDigest": "Mid Solu Hydropower (MSHL) maintains a consistent dividend policy, recently proposing 15.789% total dividend for FY 2082/83. While the company demonstrates profitability, recent filings show a major shareholder intending to sell 100,000 shares following the expiration of the promoter lock-in period on Ashwin 10, 2083. Governance and operations remain active, with recent AGM endorsements and plant performance updates, though investors should monitor the impact of increased share liquidity.",
+  "generatedAt": "2026-12-15T10:12:59.646Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "210ab43d2f829933a79f0c4e8895c8299a590910962f7d4d5f5aa34ced1fa12d",
+  "executiveDigest": "Mid Solu Hydropower Company Limited (MSHL) [Hydropower]: EPS TTM Rs 16.36 (Reported Rs 26.71 FY-083-084/Q1), P/E 33.47x, P/B 4.39x, ROE 14.06%. Archived 29 ShareSansar news, 30 events, 30 announcements, 2 dividend records, 4 AGMs. Holdings stand at 0% Promoter / 100% Public (Top brokers: B53 70K, B58 54K, B75 50K; MF: 31K).",
   "quarterlyTakeaways": [
-    "Reported a net profit of Rs 57.48 million for the 1st quarter of FY 2083/84.",
-    "Reported a net profit of Rs 125.19 million for the 4th quarter of FY 2082/83.",
-    "Reported a net profit of Rs 102.81 million for the 3rd quarter of FY 2082/83.",
-    "Reported a net profit of Rs 74.60 million for the 2nd quarter of FY 2082/83.",
-    "Paid-up capital stands at Rs 86.06 Crores as of the FY 2082/83 dividend proposal."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 5.75 Cr (+37.4% YoY), Revenue cumulative Rs 10.54 Cr (+17.45% YoY), EPS TTM Rs 16.36.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 9.38% → 14.06%, Net Margin 24.62% → 42.51%, P/E 110.84x → 37.81x.",
+    "2026-11-06: Mid Solu Hydropower Company Limited has posted a net profit of Rs 57.48 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-08-14: Mid Solu Hydropower Company Limited has posted a net profit of Rs 125.19 million and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-05-13: Mid Solu Hydropower Company Limited has posted a net profit of Rs 102.81 million and published its 3rd quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM 33.47x vs 3-5Y avg 138.13x; P/B 4.39x vs 3-5Y avg 6.97x; ROE TTM 14.06%; Adj BVPS Rs 124.89.",
+    "Ownership & Liquidity Structure: 100% Public Free-Float (Lock-in completed 2026-09-26; 0% locked promoter shares); Top 1Y brokers B53 (70K), B58 (54K), B75 (50K); Mutual Fund 31K.",
+    "Corporate Registrar & Leadership: Management Head —; Share Registrar NIC Asia Capital Limited (https://midsoluhydropower.com.np/)."
+  ],
   "tailwinds": [
-    "Consistent track record of dividend distribution including both bonus shares and cash components.",
-    "Positive operational status evidenced by the official notice of plant operation resumption.",
-    "Demonstrated consistent quarterly net profit growth across FY 2082/83.",
-    "Bonus shares from previous periods have been successfully listed and distributed to DEMAT accounts."
+    "Dividend track record: FY Latest declared 15.789% total (15% bonus, 0.789% cash) · Book Close 2026-12-29."
   ],
   "riskFlags": [
-    "Major shareholder has declared an intention to sell 100,000 shares.",
-    "Lock-in period for promoters, local residents, and employees expired on Ashwin 10, 2083, increasing potential supply.",
-    "Dividend distribution is contingent upon regulatory and AGM approvals, creating potential timing uncertainty.",
-    "Ongoing controversy regarding SEBON regulations on mandatory notifications for major shareholder stock sales."
+    "2026-12-15 32 Hydropower Companies Announced Dividend So Far: 10 Companies Offering 15% to 21% When the dividend season opens in Nepal's stock market, hydropower and commercial banks stocks usually draw attention first, ",
+    "2026-12-11 Mid Solu Hydropower Plans Rs. 7 Crore Investment and Announces Annual Meeting Mid Solu Hydropower Limited has decided to invest up to Rs. 7 crore (70 million) across two companies as part of its long term grow",
+    "2026-10-01 Mid Solu Hydropower Basic Shareholder Plans to Sell 100,000 Shares Mid Solu Hydropower Limited has announced that one of its major shareholders intends to sell a portion of their holdings. The shareholder, pla",
+    "2026-09-22 Mid Solu Hydropower Company Proposes 15.789% Dividend for Fiscal Year 2082/83; How Much in Bonus Shares and Cash? Mid Solu Hydropower Company Limited (MSHL) has proposed a 15.789% dividend for the fiscal year ",
+    "2026-08-18 Mid Solu Hydropower Announces Conclusion of Lock-in Period for Promoters Local Residents of the Project Affected Area And Employees Shares on Ashwin 10 Mid Solu Hydropower Company Limited (MSHL) published a no",
+    "2026-05-15 Bonus Shares of Mid Solu Hydropower Limited Listed in NEPSE 11,22,600 unit bonus shares of Mid Solu Hydropower Limited (MSHL) have been listed in NEPSE. The company convened it's 4th AGM on 21st Poush, and end"
   ],
   "upcomingCatalysts": [
-    "Final approval and distribution of the 15.789% dividend for FY 2082/83.",
-    "Upcoming AGM for formal endorsement of the latest dividend proposal.",
-    "Book closure notice for the FY 2082/83 dividend meeting."
+    "AGM Disclosure: 5th AGM on 2027-01-06 (Book Close 2026-12-29).",
+    "2026-12-15 32 Hydropower Companies Announced Dividend So Far: 10 Companies Offering 15% to 21% When the dividend season opens in Nepal's stock market, hydropower and commercial banks stocks usually dr",
+    "2026-12-11 Mid Solu Hydropower Plans Rs. 7 Crore Investment and Announces Annual Meeting Mid Solu Hydropower Limited has decided to invest up to Rs. 7 crore (70 million) across two companies as part o",
+    "2026-09-22 Mid Solu Hydropower Company Proposes 15.789% Dividend for Fiscal Year 2082/83; How Much in Bonus Shares and Cash? Mid Solu Hydropower Company Limited (MSHL) has proposed a 15.789% dividend ",
+    "2026-05-15 Bonus Shares of Mid Solu Hydropower Limited Listed in NEPSE 11,22,600 unit bonus shares of Mid Solu Hydropower Limited (MSHL) have been listed in NEPSE. The company convened it's 4th AGM on",
+    "2026-03-25 NEPSE at 8 Month High; Are These 4 Stocks Near 52-Week Lows a Bargain or a Trap? While the Nepal Stock Exchange (NEPSE) continues its bullish momentum following the general elections, surgi"
   ],
   "regulatoryStanding": "Watch",
-  "ratingMention": "ICRANP-IR BB+ to Mid Solu Hydropower indicating moderate risk of default regarding timely servicing of financial obligations  2023-07-21 Mid Solu Hydropower Company To Issue IPO Shares to Locals of Solukhumbu District and Nepalese Employed Abroad from Shrawan 14  2023-07-04 IPO Proposals of These Five Companies Finally Approved by SEBON; 2 Each from Life Insurance, Hydropower and 1 from Investment Sector  2023-01-27 SEBON Adds 14.96 Lakhs IPO Shares of Mid Solu Hydropower Company in its Pipeline  2026-10-01 Intention to Sell Shares [MSHL] Inte",
-  "keyDisclosuresSummary": "MSHL has officially notified the market of the expiration of its promoter lock-in period and subsequent intention of a major shareholder to sell 100,000 shares. The company continues to provide regular financial updates and maintain dividend payouts via bonus and cash components.",
+  "ratingMention": "[ICRANP-IR] BB+",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 5.75 Cr (+37.4% YoY), Revenue cumulative Rs 10.54 Cr (+17.45% YoY), EPS TTM Rs 16.36. Dividend track record: FY Latest declared 15.789% total (15% bonus, 0.789% cash) · Book Close 2026-12-29. 2026-12-15 32 Hydropower Companies Announced Dividend So Far: 10 Companies Offering 15% to 21% When the dividend season opens in Nepal's stock market, hydropower and commercial banks stocks usually draw attention first, ",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/MSHL/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/mshl",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

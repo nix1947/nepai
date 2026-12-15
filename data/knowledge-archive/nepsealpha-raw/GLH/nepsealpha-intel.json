@@ -1,11 +1,11 @@
 {
   "symbol": "GLH",
-  "companyName": "GLH",
-  "searchUrl": "https://www.nepsealpha.com/search?q=GLH",
-  "infoUrl": "https://www.nepsealpha.com/stocks/GLH/info",
-  "fetchedAt": "2026-12-05T03:22:03.882Z",
+  "companyName": null,
+  "searchUrl": "https://nepsealpha.com/search?q=GLH",
+  "infoUrl": "https://nepsealpha.com/stocks/GLH/info",
+  "fetchedAt": "2026-12-15T10:12:40.657Z",
   "sourceMode": "cloudflare_blocked",
-  "sector": "Trading & Others",
+  "sector": null,
   "listedDate": null,
   "sentimentToday": null,
   "ltp": null,
@@ -35,6 +35,11 @@
   "dividendAndCorporateNotes": [],
   "extractedMetrics": null,
   "rawTextExcerpt": null,
-  "citations": [],
-  "warning": "Skipped during ShareSansar-only harvest."
+  "citations": [
+    {
+      "title": "NepseAlpha GLH",
+      "uri": "https://nepsealpha.com/stocks/GLH/info"
+    }
+  ],
+  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/GLH/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/GLH/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/search?q=GLH"
 }

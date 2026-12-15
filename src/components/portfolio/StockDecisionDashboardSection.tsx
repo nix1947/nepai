@@ -370,7 +370,9 @@ export const StockDecisionDashboardSection: React.FC<StockDecisionDashboardSecti
                 {activeStrategyBt.lossesCount}L
               </span>
               <span className="text-slate-500 dark:text-slate-400 ml-1">
-                ({activeStrategyBt.winRatePct.toFixed(0)}% WR · Avg {fmtSignedPct(activeStrategyBt.avgNetReturnPct, 1)} · {activeStrategyBt.sessionsEvaluated}D)
+                ({activeStrategyBt.winRatePct.toFixed(0)}% WR ·{' '}
+                {activeStrategyBt.beatNepseWinRatePct.toFixed(0)}% Beat-NEPSE · Alpha{' '}
+                {fmtSignedPct(activeStrategyBt.avgAlphaVsNepsePct, 1)} · {activeStrategyBt.sessionsEvaluated}D)
               </span>
             </div>
 
@@ -388,7 +390,8 @@ export const StockDecisionDashboardSection: React.FC<StockDecisionDashboardSecti
                     {activeSymbolBt.lossesCount}L
                   </span>
                   <span className="text-slate-500 dark:text-slate-400 ml-1">
-                    ({activeSymbolBt.winRatePct.toFixed(0)}% WR · Avg {fmtSignedPct(activeSymbolBt.avgNetReturnPct, 1)})
+                    ({activeSymbolBt.beatNepseWinRatePct.toFixed(0)}% Beat-NEPSE · Alpha{' '}
+                    {fmtSignedPct(activeSymbolBt.avgAlphaVsNepsePct, 1)})
                   </span>
                 </>
               ) : (
@@ -1371,51 +1374,54 @@ export const StockDecisionDashboardSection: React.FC<StockDecisionDashboardSecti
                     </div>
                   </div>
 
-                  {/* Win vs Loss proportion bar */}
                   {activeStrategyBt.totalTrades > 0 && (
                     <div className="space-y-1">
                       <div className="h-2 w-full rounded-xs bg-rose-500/80 dark:bg-rose-600/70 overflow-hidden flex">
                         <div
                           className="h-full bg-emerald-600 dark:bg-emerald-500"
-                          style={{ width: `${Math.max(0, Math.min(100, activeStrategyBt.winRatePct))}%` }}
+                          style={{ width: `${Math.max(0, Math.min(100, activeStrategyBt.beatNepseWinRatePct))}%` }}
                         />
                       </div>
                       <div className="flex items-center justify-between text-[10px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
-                        <span>Win Rate {activeStrategyBt.winRatePct.toFixed(1)}% ({activeStrategyBt.totalTrades} trades)</span>
-                        <span>OOS WR {activeStrategyBt.outOfSampleWinRatePct.toFixed(1)}%</span>
+                        <span>
+                          Beat-NEPSE {activeStrategyBt.beatNepseWinRatePct.toFixed(1)}% · Raw WR{' '}
+                          {activeStrategyBt.winRatePct.toFixed(1)}% ({activeStrategyBt.totalTrades})
+                        </span>
+                        <span>OOS Beat {activeStrategyBt.outOfSampleBeatNepseWinRatePct.toFixed(1)}%</span>
                       </div>
                     </div>
                   )}
 
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 font-mono tabular-nums text-[11px] pt-1 border-t border-slate-200/70 dark:border-slate-800">
                     <div>
-                      <div className="font-sans text-[10px] text-slate-500">Avg Net / Trade</div>
+                      <div className="font-sans text-[10px] text-slate-500">Avg Alpha vs NEPSE</div>
                       <div
                         className={`font-semibold ${
-                          activeStrategyBt.avgNetReturnPct >= 0
+                          activeStrategyBt.avgAlphaVsNepsePct >= 0
                             ? 'text-emerald-700 dark:text-emerald-400'
                             : 'text-rose-700 dark:text-rose-400'
                         }`}
                       >
-                        {fmtSignedPct(activeStrategyBt.avgNetReturnPct, 2)}
+                        {fmtSignedPct(activeStrategyBt.avgAlphaVsNepsePct, 2)}
                       </div>
                     </div>
                     <div>
-                      <div className="font-sans text-[10px] text-slate-500">Avg Win / Loss</div>
-                      <div className="text-slate-800 dark:text-slate-200">
-                        +{activeStrategyBt.avgWinPct.toFixed(1)}% / -{activeStrategyBt.avgLossPct.toFixed(1)}%
+                      <div className="font-sans text-[10px] text-slate-500">+5% Margin Beat</div>
+                      <div className="font-semibold text-blue-700 dark:text-blue-400">
+                        {activeStrategyBt.hugeMarginBeatRatePct.toFixed(1)}%
                       </div>
                     </div>
                     <div>
-                      <div className="font-sans text-[10px] text-slate-500">Profit Factor</div>
+                      <div className="font-sans text-[10px] text-slate-500">Uptrend Beat / Alpha</div>
                       <div className="font-semibold text-slate-900 dark:text-slate-100">
-                        {activeStrategyBt.profitFactor !== null ? activeStrategyBt.profitFactor.toFixed(2) : '—'}
+                        {activeStrategyBt.uptrendWindowStats.beatNepseWinRatePct.toFixed(0)}% /{' '}
+                        {fmtSignedPct(activeStrategyBt.uptrendWindowStats.avgAlphaVsNepsePct, 1)}
                       </div>
                     </div>
                     <div>
-                      <div className="font-sans text-[10px] text-slate-500">Max DD / False Brk</div>
+                      <div className="font-sans text-[10px] text-slate-500">PF / Max DD</div>
                       <div className="text-slate-800 dark:text-slate-200">
-                        {activeStrategyBt.maxDrawdownPct.toFixed(1)}% / {activeStrategyBt.falseBreakoutRatePct.toFixed(0)}%
+                        {activeStrategyBt.profitFactor !== null ? activeStrategyBt.profitFactor.toFixed(2) : '—'} / {activeStrategyBt.maxDrawdownPct.toFixed(1)}%
                       </div>
                     </div>
                   </div>
@@ -1423,7 +1429,7 @@ export const StockDecisionDashboardSection: React.FC<StockDecisionDashboardSecti
                   {/* Regime Win/Loss Split */}
                   <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800">
                     <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 mb-1.5">
-                      Win / Loss By NEPSE Market Regime
+                      Beat-NEPSE &amp; Alpha By Market Regime
                     </div>
                     <div className="grid grid-cols-3 gap-2 font-mono tabular-nums text-[10px]">
                       {activeStrategyBt.regimeBreakdown.map((reg) => (
@@ -1432,13 +1438,13 @@ export const StockDecisionDashboardSection: React.FC<StockDecisionDashboardSecti
                           className="p-1.5 rounded border border-slate-200/70 dark:border-slate-800 bg-white/70 dark:bg-slate-900/50"
                         >
                           <div className="font-sans font-medium text-slate-600 dark:text-slate-300">
-                            {reg.regime}
+                            {reg.regime} ({reg.trades})
                           </div>
                           <div className="font-semibold text-slate-900 dark:text-slate-100">
-                            {reg.winsCount}W / {reg.lossesCount}L ({reg.winRatePct.toFixed(0)}%)
+                            Beat {reg.beatNepseWinRatePct.toFixed(0)}% · WR {reg.winRatePct.toFixed(0)}%
                           </div>
                           <div className="text-slate-500 dark:text-slate-400">
-                            Avg {fmtSignedPct(reg.avgNetReturnPct, 1)}
+                            Alpha {fmtSignedPct(reg.avgAlphaVsNepsePct, 1)}
                           </div>
                         </div>
                       ))}
@@ -1552,23 +1558,23 @@ export const StockDecisionDashboardSection: React.FC<StockDecisionDashboardSecti
 
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 font-mono tabular-nums text-[11px]">
                     <div>
-                      <div className="font-sans text-[10px] text-slate-500">Win Rate</div>
+                      <div className="font-sans text-[10px] text-slate-500">Beat-NEPSE / Raw WR</div>
                       <div className="font-semibold text-slate-900 dark:text-slate-100">
                         {activeSymbolBt.totalTrades > 0
-                          ? `${activeSymbolBt.winRatePct.toFixed(1)}% (${activeSymbolBt.totalTrades})`
+                          ? `${activeSymbolBt.beatNepseWinRatePct.toFixed(0)}% / ${activeSymbolBt.winRatePct.toFixed(0)}%`
                           : '0 trades'}
                       </div>
                     </div>
                     <div>
-                      <div className="font-sans text-[10px] text-slate-500">Total / Avg Net</div>
+                      <div className="font-sans text-[10px] text-slate-500">Avg Alpha / Avg Net</div>
                       <div
                         className={`font-semibold ${
-                          activeSymbolBt.totalNetReturnPct >= 0
+                          activeSymbolBt.avgAlphaVsNepsePct >= 0
                             ? 'text-emerald-700 dark:text-emerald-400'
                             : 'text-rose-700 dark:text-rose-400'
                         }`}
                       >
-                        {fmtSignedPct(activeSymbolBt.totalNetReturnPct, 1)} / {fmtSignedPct(activeSymbolBt.avgNetReturnPct, 1)}
+                        {fmtSignedPct(activeSymbolBt.avgAlphaVsNepsePct, 1)} / {fmtSignedPct(activeSymbolBt.avgNetReturnPct, 1)}
                       </div>
                     </div>
                     <div>
@@ -1601,7 +1607,8 @@ export const StockDecisionDashboardSection: React.FC<StockDecisionDashboardSecti
                         <th className="py-1.5 px-2 text-right">Exit Rs</th>
                         <th className="py-1.5 px-2 text-right">Hold</th>
                         <th className="py-1.5 px-2 text-right">Net %</th>
-                        <th className="py-1.5 px-2 text-right">Net P&amp;L</th>
+                        <th className="py-1.5 px-2 text-right">NEPSE %</th>
+                        <th className="py-1.5 px-2 text-right">Alpha</th>
                         <th className="py-1.5 px-2 text-left">Outcome</th>
                       </tr>
                     </thead>
@@ -1622,14 +1629,17 @@ export const StockDecisionDashboardSection: React.FC<StockDecisionDashboardSecti
                           >
                             {fmtSignedPct(tr.netReturnPct, 2)}
                           </td>
+                          <td className="py-1.5 px-2 text-right text-slate-500 dark:text-slate-400">
+                            {fmtSignedPct(tr.nepseReturnPct, 2)}
+                          </td>
                           <td
-                            className={`py-1.5 px-2 text-right ${
-                              tr.netPnlNpr >= 0
+                            className={`py-1.5 px-2 text-right font-semibold ${
+                              tr.beatNepse
                                 ? 'text-emerald-700 dark:text-emerald-400'
                                 : 'text-rose-700 dark:text-rose-400'
                             }`}
                           >
-                            {tr.netPnlNpr >= 0 ? '+' : '-'}Rs {Math.abs(Math.round(tr.netPnlNpr)).toLocaleString()}
+                            {fmtSignedPct(tr.alphaVsNepsePct, 2)}
                           </td>
                           <td className="py-1.5 px-2 text-left font-sans">
                             <span

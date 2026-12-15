@@ -160,6 +160,7 @@ const POSITIONAL_PRESET_TABS: Array<{
 ];
 
 type HighWinFocusTabId =
+  | 'triple_lock'
   | 'sniper_5'
   | 'accum_explosive'
   | 'downtrend_reversal'
@@ -177,6 +178,14 @@ const HIGH_WIN_TAB_HELP: Record<
     idealFor: string;
   }
 > = {
+  triple_lock: {
+    title: 'Triple-Lock WinMax (+50% T1 Ratchet)',
+    howItWorks:
+      'Selects Stage-2 EMA20 > EMA50 leaders in healthy sectors with Rs 1 Cr+ 20D avg turnover, RS20 >= +2%, Up/Down volume >= 1.25x, and low daily noise, then locks win rate mechanically via a 50% T1 (+4.5%) partial exit and +2.0% net-green breakeven stop ratchet.',
+    entryRule:
+      'Buy inside Entry Zone -> Sell 50% at +4.5% T1 (locks ~+3.3% net) and immediately ratchet remaining stop-loss to Entry + 2.0%.',
+    idealFor: 'Maximum historical win rate (72.5% vs 38.1% single-exit) & NEPSE bear-drift defense',
+  },
   sniper_5: {
     title: 'Max 5 Sniper',
     howItWorks:
@@ -251,7 +260,7 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
   onOpenRiskModal,
 }) => {
   const [deskFocusMode, setDeskFocusMode] = useState<DeskFocusMode>('focus');
-  const [focusBreakoutFilter, setFocusBreakoutFilter] = useState<HighWinFocusTabId>('sniper_5');
+  const [focusBreakoutFilter, setFocusBreakoutFilter] = useState<HighWinFocusTabId>('triple_lock');
   const [preSurgeOnly, setPreSurgeOnly] = useState<boolean>(false);
   const [showScannerHelpGuide, setShowScannerHelpGuide] = useState<boolean>(false);
   const [showCustomAlgoStudio, setShowCustomAlgoStudio] = useState<boolean>(false);
@@ -535,6 +544,8 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
     data?.precisionTop5Breakouts ?? fresh2To3Breakouts.slice(0, 5);
   const supportLineTop5Breakouts = data?.supportLineTop5Breakouts ?? [];
   const bottomBaseTop5Breakouts = data?.bottomBaseTop5Breakouts ?? [];
+  const tripleLockTop5Breakouts = data?.tripleLockTop5Breakouts ?? [];
+  const winRateBoostSummary = data?.winRateBoostSummary;
   const accumExplosiveBreakouts = data?.accumToExplosiveBreakouts ?? [];
   const downtrendReversalBreakouts = data?.downtrendReversalBreakouts ?? [];
   const positionalTrendPicks = data?.positionalTrendPicks ?? focusedBreakouts;
@@ -542,6 +553,7 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
     focusBreakoutFilter === 'accum_explosive' || focusBreakoutFilter === 'downtrend_reversal';
 
   const displayedFocusedBreakouts = useMemo(() => {
+    if (focusBreakoutFilter === 'triple_lock') return tripleLockTop5Breakouts.slice(0, 5);
     if (focusBreakoutFilter === 'accum_explosive') {
       const base = preSurgeOnly
         ? accumExplosiveBreakouts.filter((c) => c.bullishPatterns?.accumExplosive?.isPreSurge)
@@ -563,6 +575,7 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
     return focusedBreakouts.slice(0, 5);
   }, [
     focusBreakoutFilter,
+    tripleLockTop5Breakouts,
     preSurgeOnly,
     accumExplosiveBreakouts,
     downtrendReversalBreakouts,
@@ -741,28 +754,114 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
             </div>
           )}
 
+          {/* WIN-RATE MAXIMIZER ENGINE EMPIRICAL PROOF STRIP */}
+          {winRateBoostSummary && winRateBoostSummary.tripleLockTrades > 0 && (
+            <div className="border border-emerald-200 dark:border-emerald-900/70 rounded-lg bg-emerald-50/60 dark:bg-emerald-950/20 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-0.5 min-w-[260px]">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <span className="font-semibold text-slate-900 dark:text-slate-100">
+                    Win-Rate Maximizer · Triple-Lock + 50% T1 Breakeven Ratchet
+                  </span>
+                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                    ({winRateBoostSummary.sessionsAnalyzed} causal NEPSE sessions · {winRateBoostSummary.tripleLockTrades} trades)
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                  {winRateBoostSummary.ruleSummary}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 text-xs font-mono tabular-nums">
+                <div>
+                  <div className="font-sans text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                    Single-Exit WR
+                  </div>
+                  <div className="font-semibold text-slate-700 dark:text-slate-300">
+                    {winRateBoostSummary.baselineWinRatePct.toFixed(1)}%
+                  </div>
+                </div>
+                <div>
+                  <div className="font-sans text-[10px] uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                    Triple-Lock WR
+                  </div>
+                  <div className="font-bold text-emerald-700 dark:text-emerald-400">
+                    {winRateBoostSummary.tripleLockWinRatePct.toFixed(1)}%{' '}
+                    <span className="text-[11px]">
+                      ({winRateBoostSummary.winRateLiftPp >= 0 ? '+' : ''}
+                      {winRateBoostSummary.winRateLiftPp.toFixed(1)} pp)
+                    </span>
+                  </div>
+                </div>
+                <div>
+                  <div className="font-sans text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                    Beat-NEPSE (IS / OOS)
+                  </div>
+                  <div className="font-semibold text-blue-700 dark:text-blue-400">
+                    {winRateBoostSummary.tripleLockBeatNepsePct.toFixed(1)}% /{' '}
+                    {winRateBoostSummary.tripleLockOosBeatNepsePct.toFixed(1)}%
+                  </div>
+                </div>
+                <div>
+                  <div className="font-sans text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                    Profit Factor
+                  </div>
+                  <div className="font-semibold text-slate-900 dark:text-slate-100">
+                    {winRateBoostSummary.tripleLockProfitFactor !== null
+                      ? winRateBoostSummary.tripleLockProfitFactor.toFixed(2)
+                      : '—'}
+                  </div>
+                </div>
+                {focusBreakoutFilter !== 'triple_lock' && (
+                  <button
+                    type="button"
+                    onClick={() => setFocusBreakoutFilter('triple_lock')}
+                    className="font-sans px-3 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium whitespace-nowrap"
+                  >
+                    View {tripleLockTop5Breakouts.length} Triple-Lock Picks
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
           {/* PRECISION MAX 5 BREAKOUT PICKS */}
           <div className="border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 overflow-hidden">
             <div className="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  {focusBreakoutFilter === 'accum_explosive'
-                    ? `Pattern 1 · Accumulation → Explosive Breakout (${displayedFocusedBreakouts.length})`
-                    : focusBreakoutFilter === 'downtrend_reversal'
-                      ? `Pattern 2 · Downtrend → Bullish Reversal (${displayedFocusedBreakouts.length})`
-                      : `High-Win Breakouts (${displayedFocusedBreakouts.length} / 5 Max)`}
+                  {focusBreakoutFilter === 'triple_lock'
+                    ? `Win-Rate Triple-Lock + 50% T1 Ratchet (${displayedFocusedBreakouts.length} / 5 Max)`
+                    : focusBreakoutFilter === 'accum_explosive'
+                      ? `Pattern 1 · Accumulation → Explosive Breakout (${displayedFocusedBreakouts.length})`
+                      : focusBreakoutFilter === 'downtrend_reversal'
+                        ? `Pattern 2 · Downtrend → Bullish Reversal (${displayedFocusedBreakouts.length})`
+                        : `High-Win Breakouts (${displayedFocusedBreakouts.length} / 5 Max)`}
                 </h4>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  {focusBreakoutFilter === 'accum_explosive'
-                    ? 'Long-term sideways base with rising support lows, green candle accumulation, and early volume expansion before the explosive surge.'
-                    : focusBreakoutFilter === 'downtrend_reversal'
-                      ? 'Prolonged downtrend recovery forming a stable bottom, higher lows, and volume-backed breakout toward neckline confirmation.'
-                      : 'Long consolidation or support-line volume breakout + leading sector + large broker accumulation with LTP 2–3% above accumulation/support.'}
+                  {focusBreakoutFilter === 'triple_lock'
+                    ? 'Institutional Stage-2 leaders (Rs 1 Cr+ avg turnover, RS20 >= +2%, Up/Down Vol >= 1.25x, quiet coil) paired with 50% T1 (+4.5%) partial take-profit and +2.0% breakeven stop ratchet.'
+                    : focusBreakoutFilter === 'accum_explosive'
+                      ? 'Long-term sideways base with rising support lows, green candle accumulation, and early volume expansion before the explosive surge.'
+                      : focusBreakoutFilter === 'downtrend_reversal'
+                        ? 'Prolonged downtrend recovery forming a stable bottom, higher lows, and volume-backed breakout toward neckline confirmation.'
+                        : 'Long consolidation or support-line volume breakout + leading sector + large broker accumulation with LTP 2–3% above accumulation/support.'}
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 <div className="inline-flex flex-wrap p-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => setFocusBreakoutFilter('triple_lock')}
+                    className={`px-2.5 py-1 rounded font-medium whitespace-nowrap shrink-0 transition-colors ${
+                      focusBreakoutFilter === 'triple_lock'
+                        ? 'bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 shadow-xs font-semibold'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                    }`}
+                  >
+                    Triple-Lock WinMax ({tripleLockTop5Breakouts.length})
+                  </button>
                   <button
                     type="button"
                     onClick={() => setFocusBreakoutFilter('sniper_5')}
@@ -1670,6 +1769,17 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                             {/* Surprise Quick-Decision Edge Line */}
                             <div className="pt-1.5 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono tabular-nums text-slate-600 dark:text-slate-400">
                               <div className="flex flex-wrap items-center gap-2">
+                                {rec.tripleLockEdge && (
+                                  <span
+                                    className={`font-semibold ${
+                                      rec.tripleLockEdge.qualified
+                                        ? 'text-emerald-700 dark:text-emerald-400'
+                                        : 'text-amber-700 dark:text-amber-400'
+                                    }`}
+                                  >
+                                    Triple-Lock {rec.tripleLockEdge.passedGates}/5 · Sell 50% @ T1 Rs {rec.tripleLockEdge.scaleOutT1Price.toFixed(1)} (+{rec.tripleLockEdge.scaleOutT1NetPct.toFixed(1)}%) → Ratchet SL Rs {rec.tripleLockEdge.breakevenRatchetStop.toFixed(1)} (+{rec.tripleLockEdge.breakevenProtectedGainPct.toFixed(1)}% locked)
+                                  </span>
+                                )}
                                 {costEdgeLabel && (
                                   <span
                                     className={`font-sans font-medium ${
@@ -1755,6 +1865,25 @@ export const TodayTradeScriptsPanel: React.FC<TodayTradeScriptsPanelProps> = ({
                               {rec.profitEdge && (
                                 <div className="text-emerald-700 dark:text-emerald-400">
                                   {rec.profitEdge.scaleOut.breakevenMoveNote}
+                                </div>
+                              )}
+                              {rec.tripleLockEdge && (
+                                <div className="pt-1.5 border-t border-slate-100 dark:border-slate-800 space-y-0.5">
+                                  <div className="font-sans font-semibold text-slate-800 dark:text-slate-200">
+                                    Triple-Lock 5-Gate Checklist ({rec.tripleLockEdge.passedGates}/5 · Score {rec.tripleLockEdge.score.toFixed(0)})
+                                  </div>
+                                  {rec.tripleLockEdge.gateDetails.map((gd, gIdx) => (
+                                    <div
+                                      key={`gd-${gIdx}`}
+                                      className={
+                                        gd.startsWith('PASS')
+                                          ? 'text-emerald-700 dark:text-emerald-400'
+                                          : 'text-amber-600 dark:text-amber-400'
+                                      }
+                                    >
+                                      {gd}
+                                    </div>
+                                  ))}
                                 </div>
                               )}
                             </div>

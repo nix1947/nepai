@@ -107,6 +107,7 @@ export function buildTradeDeskIntelligence(params: {
   const histDates = allDates.slice(-130);
   const barsBySym = new Map<string, AnalyzerBar[]>();
   const closeByDateEqualWeight: number[] = [];
+  const equalWeightRetByDate = new Map<string, number>();
 
   for (const d of histDates) {
     const dayRows = params.marketStore.getDayPrices(d, false);
@@ -140,17 +141,35 @@ export function buildTradeDeskIntelligence(params: {
         possibleCorpActionGap: false,
         corpActionNote: null,
       });
-      if (typeof r.diff_pct === 'number' && Number.isFinite(r.diff_pct)) {
-        retSum += r.diff_pct;
+      const rowChg =
+        typeof r.diff_pct === 'number' && Number.isFinite(r.diff_pct)
+          ? r.diff_pct
+          : r.prev_close > 0
+            ? ((r.close - r.prev_close) / r.prev_close) * 100
+            : null;
+      if (rowChg !== null && Number.isFinite(rowChg) && Math.abs(rowChg) <= 11) {
+        retSum += rowChg;
         retCnt += 1;
       }
     }
     if (retCnt > 0) {
-      closeByDateEqualWeight.push(retSum / retCnt);
+      const avgR = retSum / retCnt;
+      closeByDateEqualWeight.push(avgR);
+      equalWeightRetByDate.set(d, avgR);
     }
   }
 
-  // Approximate 20D market benchmark return from equal-weight daily returns
+  // Approximate 5D / 10D / 20D market benchmark return from equal-weight daily returns
+  const nepse5dSlice = closeByDateEqualWeight.slice(-5);
+  const nepse5dReturnPct =
+    nepse5dSlice.length >= 3
+      ? round2((nepse5dSlice.reduce((acc, r) => acc * (1 + r / 100), 1) - 1) * 100)
+      : null;
+  const nepse10dSlice = closeByDateEqualWeight.slice(-10);
+  const nepse10dReturnPct =
+    nepse10dSlice.length >= 4
+      ? round2((nepse10dSlice.reduce((acc, r) => acc * (1 + r / 100), 1) - 1) * 100)
+      : null;
   const nepse20dSlice = closeByDateEqualWeight.slice(-20);
   const nepse20dReturnPct =
     nepse20dSlice.length >= 5
@@ -457,12 +476,20 @@ export function buildTradeDeskIntelligence(params: {
             : roundToNepseTick(q.ltp * 0.95);
     const resistanceLevel = prev20High ? roundToNepseTick(prev20High) : null;
 
-    // 5D and 20D returns + RS vs NEPSE
+    // 5D, 10D, and 20D returns + RS vs NEPSE + Up/Down Volume & Upside Capture
     const ret5dPct =
       effectiveBars.length >= 6 && effectiveBars[effectiveBars.length - 6].close > 0
         ? round2(
             ((q.ltp - effectiveBars[effectiveBars.length - 6].close) /
               effectiveBars[effectiveBars.length - 6].close) *
+              100
+          )
+        : null;
+    const ret10dPct =
+      effectiveBars.length >= 11 && effectiveBars[effectiveBars.length - 11].close > 0
+        ? round2(
+            ((q.ltp - effectiveBars[effectiveBars.length - 11].close) /
+              effectiveBars[effectiveBars.length - 11].close) *
               100
           )
         : null;
@@ -474,10 +501,50 @@ export function buildTradeDeskIntelligence(params: {
               100
           )
         : null;
+    const rsVsNepse5dPct =
+      ret5dPct !== null && nepse5dReturnPct !== null
+        ? round2(ret5dPct - nepse5dReturnPct)
+        : ret5dPct;
+    const rsVsNepse10dPct =
+      ret10dPct !== null && nepse10dReturnPct !== null
+        ? round2(ret10dPct - nepse10dReturnPct)
+        : ret10dPct;
     const rsVsNepse20dPct =
       ret20dPct !== null && nepse20dReturnPct !== null
         ? round2(ret20dPct - nepse20dReturnPct)
         : ret20dPct;
+
+    const effLast20 = effectiveBars.slice(-20);
+    let upVol20 = 0;
+    let downVol20 = 0;
+    let absMoveSum20 = 0;
+    for (let k = 0; k < effLast20.length; k++) {
+      const b = effLast20[k];
+      const prevBarClose = k > 0 ? effLast20[k - 1].close : (effectiveBars[effectiveBars.length - effLast20.length - 1]?.close ?? b.open);
+      const bChg = b.diff_pct ?? (prevBarClose > 0 ? ((b.close - prevBarClose) / prevBarClose) * 100 : 0);
+      if (bChg > 0.1) upVol20 += b.volume;
+      else if (bChg < -0.1) downVol20 += b.volume;
+      absMoveSum20 += Math.abs(bChg);
+    }
+    const effLast40 = effectiveBars.slice(-40);
+    let upCapNepseSum = 0;
+    let upCapSymSum = 0;
+    let upCapDays = 0;
+    for (let k = 0; k < effLast40.length; k++) {
+      const b = effLast40[k];
+      const prevBarClose = k > 0 ? effLast40[k - 1].close : (effectiveBars[effectiveBars.length - effLast40.length - 1]?.close ?? b.open);
+      const bChg = b.diff_pct ?? (prevBarClose > 0 ? ((b.close - prevBarClose) / prevBarClose) * 100 : 0);
+      const nepseDChg = equalWeightRetByDate.get(b.date) ?? (b.date === tradingDate ? nepseChgPct ?? 0 : 0);
+      if (nepseDChg > 0.1) {
+        upCapNepseSum += nepseDChg;
+        upCapSymSum += bChg;
+        upCapDays += 1;
+      }
+    }
+    const upDownVol20Ratio = effLast20.length >= 8 ? round2(upVol20 / Math.max(1, downVol20)) : null;
+    const avgAbsMove20 = effLast20.length > 0 ? absMoveSum20 / effLast20.length : 0;
+    const upsideCaptureRatio =
+      upCapDays >= 2 && upCapNepseSum > 0.2 ? round2(upCapSymSum / upCapNepseSum) : null;
 
     // Floorsheet N-day
     const fsIntel = nDayFs.bySymbol.get(q.symbol);
@@ -742,6 +809,9 @@ export function buildTradeDeskIntelligence(params: {
       sectorPositiveOrLeading: sec20Ret >= 0 || q.changePct >= 0.4,
       dumpAlertActive: breakout.flags.distribution || distWarn,
       sampleCapitalNpr: Math.max(10_000, budgetNpr * 0.2),
+      rsVsNepse20dPct,
+      rsVsNepse5dPct,
+      upsideCaptureRatio,
     });
 
     const primaryPatternSetup: BullishPatternCandidateRead | null =
@@ -751,9 +821,41 @@ export function buildTradeDeskIntelligence(params: {
           ? bullishPatterns.downtrendReversal
           : null;
 
+    const sectorRs20 =
+      sectorAvg20d !== null && nepse20dReturnPct !== null
+        ? sectorAvg20d - nepse20dReturnPct
+        : sectorAvg20d ?? 0;
+    const coilAboveEma =
+      ema20 !== null && q.ltp >= ema20 * 0.975 && q.ltp <= ema20 * 1.045;
+    const alphaRaw =
+      (ema20 !== null && ema50 !== null && ema20 > ema50 ? 20 : ema20 !== null && q.ltp >= ema20 ? 10 : 0) +
+      (coilAboveEma ? 14 : ema20 !== null && q.ltp > ema20 * 1.045 ? 4 : 0) +
+      clamp(((rsVsNepse20dPct ?? 0) * 1.5) + ((rsVsNepse5dPct ?? 0) * 1.2), -8, 24) +
+      (upDownVol20Ratio !== null ? clamp((upDownVol20Ratio - 0.9) * 16, 0, 16) : 6) +
+      (upsideCaptureRatio !== null ? clamp(upsideCaptureRatio * 10, 0, 18) : 8) +
+      (sectorRs20 >= -0.5 ? clamp((sectorRs20 + 0.5) * 2, 2, 6) : 0) +
+      (avgAbsMove20 <= 1.7 ? 4 : 0) +
+      ((avg20dTurn ?? q.turnover) >= 10_000_000 ? 4 : 0) -
+      (q.changePct > 4.2 ? 8 : 0) -
+      (ema20 !== null && q.ltp > ema20 * 1.07 ? 10 : 0);
+    const alphaOutperformerScore = clamp(Math.round(alphaRaw), 0, 100);
+
     if (isRisky) {
       matchingTabs.push('high_risk_avoid');
     } else {
+      if (
+        (ema20 === null || ema50 === null || ema20 > ema50) &&
+        (ema20 === null || (q.ltp >= ema20 * 0.975 && q.ltp <= ema20 * 1.055)) &&
+        (rsVsNepse20dPct ?? -99) >= 1.8 &&
+        (rsVsNepse5dPct ?? 0) >= -0.6 &&
+        (upDownVol20Ratio ?? 1.2) >= 1.15 &&
+        sectorRs20 >= -0.5 &&
+        q.changePct >= -2.2 &&
+        q.changePct <= 3.5 &&
+        q.turnover >= 1_500_000
+      ) {
+        matchingTabs.push('nepse_alpha_leaders');
+      }
       if (
         bullishPatterns.accumExplosive &&
         bullishPatterns.accumExplosive.scores.compositeScore >= 50 &&
@@ -843,6 +945,11 @@ export function buildTradeDeskIntelligence(params: {
 
     const expParts: string[] = [];
     if (breakout.reasons[0]) expParts.push(breakout.reasons[0]);
+    if (alphaOutperformerScore >= 65) {
+      expParts.push(
+        `NEPSE Alpha ${alphaOutperformerScore}/100${upDownVol20Ratio !== null ? ` (UDV ${upDownVol20Ratio.toFixed(2)}x` : ''}${upsideCaptureRatio !== null ? `, UpCap ${upsideCaptureRatio.toFixed(2)}x)` : upDownVol20Ratio !== null ? ')' : ''}`
+      );
+    }
     if (fsIntel && fsIntel.accumulationScore >= 58) {
       expParts.push(
         `Floorsheet ${fsIntel.sessionsPresent}D NAS ${fsIntel.avgNas.toFixed(1)}, ${repeatedBuyersCount} repeated net buyer(s)`
@@ -912,6 +1019,11 @@ export function buildTradeDeskIntelligence(params: {
         supportLevel,
         resistanceLevel,
         rsVsNepse20dPct,
+        rsVsNepse5dPct,
+        rsVsNepse10dPct,
+        upDownVol20Ratio,
+        upsideCaptureRatio,
+        alphaOutperformerScore,
       },
       fundamentals: {
         hasData: fundHasData,
@@ -1011,6 +1123,10 @@ export function buildTradeDeskIntelligence(params: {
         ret5dPct,
         ret20dPct,
         rsVsNepse20dPct,
+        rsVsNepse5dPct,
+        upDownVol20Ratio,
+        upsideCaptureRatio,
+        alphaOutperformerScore,
         rvol20: round2(rvol20),
         consolidatedScore,
         rank: 0,
@@ -1094,6 +1210,14 @@ export function buildTradeDeskIntelligence(params: {
       .filter((x) => x.matchingTabs.includes('top_picks'))
       .sort((a, b) => sniperRankBoost(b) - sniperRankBoost(a))
       .slice(0, 15),
+    nepse_alpha_leaders: allItems
+      .filter((x) => x.matchingTabs.includes('nepse_alpha_leaders'))
+      .sort(
+        (a, b) =>
+          (b.technicals.alphaOutperformerScore ?? 0) - (a.technicals.alphaOutperformerScore ?? 0) ||
+          (b.technicals.rsVsNepse20dPct ?? -99) - (a.technicals.rsVsNepse20dPct ?? -99)
+      )
+      .slice(0, 25),
     early_accumulation: allItems
       .filter((x) => x.matchingTabs.includes('early_accumulation'))
       .sort(

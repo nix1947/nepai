@@ -20,9 +20,14 @@ import { buildCompanyRiskNewsReport } from '../server/tradeDesk/companyRiskNewsS
 import { buildTradeDeskRecommendations } from '../server/tradeDesk/tradeDeskEngine.ts';
 import { buildTradeDeskIntelligence } from '../server/tradeDesk/liveRecommendationsEngine.ts';
 import { detectBullishBreakoutPatterns } from '../server/tradeDesk/patternBreakoutScanner.ts';
-import { runAdvancedWalkForwardBacktest } from '../server/live/advancedBacktester.ts';
+import {
+  buildNepseEquityBenchmarkCurve,
+  compareAdvancedStrategies,
+  runAdvancedWalkForwardBacktest,
+} from '../server/live/advancedBacktester.ts';
 import {
   buildCardBacktestCheck,
+  mapRecommendationToBacktestStrategy,
   runSymbolBacktestCheck,
 } from '../server/tradeDesk/cardBacktestEngine.ts';
 import type { AnalyzerBar } from '../src/types/analyzer.ts';
@@ -3971,6 +3976,608 @@ test('runSymbolBacktestCheck and StockDecisionDashboard.backtestCheck compute ca
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('benchmark alpha separates raw wins from NEPSE-beating & huge-margin (+5%) wins in uptrending markets', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    // Build 55 sessions with 6 market peers + test stock LEADX so equal-weight index isn't skewed by 1 stock.
+    // Every day from i>=28 peers drift +0.85%/day (+5%+ over 6D), creating a one-directional uptrend.
+    // Trigger 1 (day 28): LEADX breaks 20D high, rises only +2.5% over hold while NEPSE rises ~+5% -> Win in NPR, beatNepse = false.
+    // Trigger 2 (day 37): LEADX breaks 20D high, hits +11% TP next day while NEPSE rises ~+2.0% -> beatNepse = true & hugeMarginBeat = true.
+    let leadClose = 400;
+    const peerCloses = [500, 600, 450, 550, 700, 350];
+    const peerSyms = ['PEER1', 'PEER2', 'PEER3', 'PEER4', 'PEER5', 'PEER6'];
+    for (let i = 0; i < 55; i++) {
+      const m = i < 30 ? '09' : '10';
+      const d = i < 30 ? i + 1 : i - 29;
+      const date = `2026-${m}-${String(d).padStart(2, '0')}`;
+
+      const pChg = i >= 28 ? 0.85 : 0.1;
+
+      let lOpen = leadClose;
+      let lHigh = leadClose * 1.005;
+      let lLow = leadClose * 0.995;
+      let lClose = leadClose;
+      let lVol = 40_000;
+
+      if (i === 28) {
+        lOpen = leadClose;
+        lClose = Number((leadClose * 1.028).toFixed(2));
+        lHigh = Number((lClose * 1.005).toFixed(2));
+        lLow = Number((leadClose * 0.995).toFixed(2));
+        lVol = 150_000;
+      } else if (i >= 29 && i <= 36) {
+        lOpen = leadClose;
+        lClose = Number((leadClose * 1.003).toFixed(2));
+        lHigh = Number((lClose * 1.005).toFixed(2));
+        lLow = Number((lOpen * 0.995).toFixed(2));
+        lVol = 45_000;
+      } else if (i === 37) {
+        lOpen = leadClose;
+        lClose = Number((leadClose * 1.032).toFixed(2));
+        lHigh = Number((lClose * 1.005).toFixed(2));
+        lLow = Number((lOpen * 0.995).toFixed(2));
+        lVol = 180_000;
+      } else if (i === 38) {
+        lOpen = leadClose;
+        lClose = Number((leadClose * 1.098).toFixed(2));
+        lHigh = Number((leadClose * 1.115).toFixed(2));
+        lLow = Number((leadClose * 0.998).toFixed(2));
+        lVol = 210_000;
+      }
+
+      const lChg = ((lClose - leadClose) / leadClose) * 100;
+      const rows = peerSyms.map((sym, idx) => {
+        const prev = peerCloses[idx];
+        const nxt = Number((prev * (1 + pChg / 100)).toFixed(2));
+        peerCloses[idx] = nxt;
+        return makePriceRow(date, sym, {
+          open: prev,
+          high: nxt * 1.005,
+          low: prev * 0.995,
+          close: nxt,
+          ltp: nxt,
+          prev_close: prev,
+          diff_pct: pChg,
+          volume: 80_000,
+          turnover: nxt * 80_000,
+        });
+      });
+      rows.push(
+        makePriceRow(date, 'LEADX', {
+          open: lOpen,
+          high: lHigh,
+          low: lLow,
+          close: lClose,
+          ltp: lClose,
+          prev_close: leadClose,
+          diff_pct: lChg,
+          vwap: (lOpen + lHigh + lLow + lClose) / 4,
+          volume: lVol,
+          turnover: lClose * lVol,
+        })
+      );
+      marketStore.saveDayRows(date, rows);
+      leadClose = lClose;
+    }
+
+    const curve = buildNepseEquityBenchmarkCurve(marketStore);
+    assert.equal(curve.dates.length, 55);
+    assert.ok(curve.returnBetweenDates(curve.dates[28], curve.dates[35]) > 3, 'NEPSE uptrend should show >3% benchmark return');
+
+    const symRes = runSymbolBacktestCheck({
+      marketStore,
+      symbol: 'LEADX',
+      strategyId: 'breakout_20d_rvol',
+      lookbackSessions: 55,
+      holdingDays: 6,
+      stopLossPct: 4.5,
+      takeProfitPct: 9.5,
+    });
+
+    assert.ok(symRes.totalTrades >= 2, `Expected >=2 causal trades, got ${symRes.totalTrades}`);
+    assert.ok(symRes.uptrendWindowStats, 'uptrendWindowStats must be populated');
+    assert.ok((symRes.uptrendWindowStats?.trades ?? 0) >= 2, 'Both trades occur in NEPSE uptrend windows');
+    assert.ok(
+      symRes.recentTrades.some((t) => t.outcome === 'Win' && t.beatNepse === false && t.alphaVsNepsePct < 0),
+      'Laggard positive trade during stronger NEPSE uptrend must be marked Win but beatNepse = false'
+    );
+    assert.ok(
+      symRes.recentTrades.some((t) => t.beatNepse === true && t.hugeMarginBeat === true && t.alphaVsNepsePct >= 5),
+      'Outperformer TP trade must be marked beatNepse = true and hugeMarginBeat = true'
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('nepse_alpha_outperformer runs in walk-forward compareAdvancedStrategies across all 8 strategies and beats NEPSE benchmark', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    // 70 sessions: market drifts +0.2%/day; ALPHA1 (Hydropower) leads on up-days + high up-volume
+    // so EMA20 > EMA50 by bar 50, coils tightly near EMA20 on bars 50..54, then surges +15%+ on bars 55..69.
+    let alphaClose = 400;
+    let lagClose = 400;
+    let idx1 = 300;
+    for (let i = 0; i < 70; i++) {
+      const m = i < 30 ? '08' : i < 60 ? '09' : '10';
+      const d = i < 30 ? i + 1 : i < 60 ? i - 29 : i - 59;
+      const date = `2026-${m}-${String(d).padStart(2, '0')}`;
+
+      const marketUp = i % 3 !== 0;
+      const idxChg = marketUp ? 0.5 : -0.3;
+      const idxNext = Number((idx1 * (1 + idxChg / 100)).toFixed(2));
+
+      let aChg = marketUp ? 0.85 : -0.2;
+      let aVol = marketUp ? 130_000 : 40_000;
+      if (i >= 50 && i <= 54) {
+        // Post-EMA50 calm pullback/coil near EMA20 so close stays within [-2.5%, +4.5%] of EMA20
+        aChg = i === 54 ? 0.6 : -0.45;
+        aVol = i === 54 ? 95_000 : 42_000;
+      } else if (i >= 55) {
+        // Strong post-coil outperformance
+        aChg = 1.4;
+        aVol = 145_000;
+      }
+      const aNext = Number((alphaClose * (1 + aChg / 100)).toFixed(2));
+
+      const lChg = marketUp ? 0.05 : -0.45;
+      const lNext = Number((lagClose * (1 + lChg / 100)).toFixed(2));
+
+      marketStore.saveDayRows(date, [
+        makePriceRow(date, 'ALPHA1', {
+          open: alphaClose,
+          high: Math.max(alphaClose, aNext) * 1.005,
+          low: Math.min(alphaClose, aNext) * 0.995,
+          close: aNext,
+          ltp: aNext,
+          prev_close: alphaClose,
+          diff_pct: aChg,
+          vwap: (alphaClose + aNext) / 2,
+          volume: aVol,
+          turnover: aNext * aVol,
+        }),
+        makePriceRow(date, 'LAGG1', {
+          open: lagClose,
+          high: Math.max(lagClose, lNext) * 1.004,
+          low: Math.min(lagClose, lNext) * 0.996,
+          close: lNext,
+          ltp: lNext,
+          prev_close: lagClose,
+          diff_pct: lChg,
+          vwap: (lagClose + lNext) / 2,
+          volume: 60_000,
+          turnover: lNext * 60_000,
+        }),
+        makePriceRow(date, 'MKTBM1', {
+          open: idx1,
+          high: Math.max(idx1, idxNext) * 1.003,
+          low: Math.min(idx1, idxNext) * 0.997,
+          close: idxNext,
+          ltp: idxNext,
+          prev_close: idx1,
+          diff_pct: idxChg,
+          vwap: (idx1 + idxNext) / 2,
+          volume: 80_000,
+          turnover: idxNext * 80_000,
+        }),
+      ]);
+
+      alphaClose = aNext;
+      lagClose = lNext;
+      idx1 = idxNext;
+    }
+
+    const alphaRes = runAdvancedWalkForwardBacktest(marketStore, {
+      strategyId: 'nepse_alpha_outperformer',
+      lookbackSessions: 70,
+      holdingDays: 15,
+      stopLossPct: 7.0,
+      takeProfitPct: 22.0,
+      minTurnoverNpr: 5_000_000,
+    });
+
+    assert.equal(alphaRes.strategyId, 'nepse_alpha_outperformer');
+    assert.ok(alphaRes.totalTrades >= 1, `Expected >=1 nepse_alpha_outperformer trade, got ${alphaRes.totalTrades}`);
+    assert.ok(Number.isFinite(alphaRes.beatNepseWinRatePct));
+    assert.ok(Number.isFinite(alphaRes.hugeMarginBeatRatePct));
+    assert.ok(Number.isFinite(alphaRes.avgAlphaVsNepsePct));
+    assert.ok(Number.isFinite(alphaRes.benchmarkTotalReturnPct));
+    assert.ok(alphaRes.uptrendWindowStats && Number.isFinite(alphaRes.uptrendWindowStats.beatNepseWinRatePct));
+    assert.ok(alphaRes.equityCurve.every((p) => Number.isFinite(p.benchmarkEquityNpr ?? NaN)), 'equityCurve benchmarkEquityNpr must be populated');
+
+    const cmp = compareAdvancedStrategies(marketStore, {
+      lookbackSessions: 70,
+      holdingDays: 15,
+      stopLossPct: 7.0,
+      takeProfitPct: 22.0,
+      minTurnoverNpr: 5_000_000,
+    });
+
+    assert.equal(cmp.strategies.length, 12, 'compareAdvancedStrategies must evaluate all 12 strategies including Triple-Lock Win-Rate Maximizer');
+    assert.ok(cmp.strategies.some((s) => s.strategyId === 'triple_lock_win_max'));
+    assert.ok(cmp.strategies.some((s) => s.strategyId === 'nepse_alpha_outperformer'));
+    assert.ok(cmp.strategies.some((s) => s.strategyId === 'support_consol_2_3_breakout'));
+    assert.ok(cmp.strategies.some((s) => s.strategyId === 'accum_explosive_breakout'));
+    assert.ok(cmp.strategies.some((s) => s.strategyId === 'downtrend_reversal_confirmed'));
+    assert.ok(cmp.bestAlphaOutOfSampleStrategyId !== null);
+    assert.ok(Number.isFinite(cmp.benchmarkTotalReturnPct));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('buildTradeDeskIntelligence ranks nepse_alpha_leaders tab with alphaOutperformerScore, UDV, and Upside Capture', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    const floorSheetStore = new FloorSheetStore(tmpDir);
+
+    // Build 58 sessions where SHPC (Hydropower) cleanly outperforms NEPSE on up-days
+    // with Up/Down Vol > 1.5x, positive 20D/5D RS, and pulls back softly toward EMA20 over bars 52..56 before ticking +0.8% on bar 57.
+    let axClose = 350;
+    let sxClose = 500;
+    let bmClose = 400;
+    let lastDate = '2026-09-01';
+    for (let i = 0; i < 58; i++) {
+      const m = i < 30 ? '08' : '09';
+      const d = i < 30 ? i + 1 : i - 29;
+      const date = `2026-${m}-${String(d).padStart(2, '0')}`;
+      lastDate = date;
+
+      const isUpDay = i % 3 !== 0;
+      const bmChg = isUpDay ? 0.45 : -0.35;
+      const bmNext = Number((bmClose * (1 + bmChg / 100)).toFixed(2));
+
+      // SHPC builds EMA20 > EMA50 through bar 51, then cools gently onto EMA20 on bars 52..57
+      const axChg = i >= 52 ? (i === 57 ? 0.7 : -0.4) : isUpDay ? 0.95 : -0.15;
+      const axNext = Number((axClose * (1 + axChg / 100)).toFixed(2));
+      const axVol = isUpDay ? 140_000 : 40_000;
+
+      const sxChg = isUpDay ? -0.1 : -0.55;
+      const sxNext = Number((sxClose * (1 + sxChg / 100)).toFixed(2));
+
+      marketStore.saveDayRows(date, [
+        makePriceRow(date, 'SHPC', {
+          name: 'Sanima Mai Hydropower Limited',
+          open: axClose,
+          high: Math.max(axClose, axNext) * 1.006,
+          low: Math.min(axClose, axNext) * 0.995,
+          close: axNext,
+          ltp: axNext,
+          prev_close: axClose,
+          diff_pct: axChg,
+          vwap: (axClose + axNext) / 2,
+          volume: axVol,
+          turnover: axNext * axVol,
+        }),
+        makePriceRow(date, 'SLUGX', {
+          open: sxClose,
+          high: Math.max(sxClose, sxNext) * 1.005,
+          low: Math.min(sxClose, sxNext) * 0.995,
+          close: sxNext,
+          ltp: sxNext,
+          prev_close: sxClose,
+          diff_pct: sxChg,
+          vwap: (sxClose + sxNext) / 2,
+          volume: 55_000,
+          turnover: sxNext * 55_000,
+        }),
+        makePriceRow(date, 'NABIL', {
+          open: bmClose,
+          high: Math.max(bmClose, bmNext) * 1.004,
+          low: Math.min(bmClose, bmNext) * 0.996,
+          close: bmNext,
+          ltp: bmNext,
+          prev_close: bmClose,
+          diff_pct: bmChg,
+          vwap: (bmClose + bmNext) / 2,
+          volume: 70_000,
+          turnover: bmNext * 70_000,
+        }),
+      ]);
+
+      axClose = axNext;
+      sxClose = sxNext;
+      bmClose = bmNext;
+    }
+
+    const masterScreener: MasterScreenerResponse = {
+      generatedAt: new Date().toISOString(),
+      marketDate: lastDate,
+      annualWeightPct: 70,
+      benchmarkFdRatePct: 6.5,
+      totalSymbols: 3,
+      presetCounts: {
+        master_all: 3,
+        player_liquidity: 0,
+        best_valuation: 0,
+        annual_gems: 0,
+        fundamental_titans: 0,
+        earnings_accelerators: 0,
+        technical_breakouts: 0,
+        future_10x: 0,
+        coming_qtr_blowup: 0,
+        coming_qtr_blowdown: 0,
+      },
+      sectors: ['Hydropower', 'Commercial Banks'],
+      sectorGroups: ['Hydropower', 'Banking'],
+      rows: [],
+    };
+
+    const intelRes = buildTradeDeskIntelligence({
+      marketStore,
+      floorSheetStore,
+      liveSnapshot: null,
+      masterScreener,
+      floorsheetWindowDays: 20,
+      budgetNpr: 250_000,
+    });
+
+    assert.ok(Array.isArray(intelRes.tabs.nepse_alpha_leaders), 'tabs.nepse_alpha_leaders must exist');
+    assert.ok(intelRes.tabs.nepse_alpha_leaders.some((x) => x.symbol === 'SHPC'), 'SHPC alpha outperformer must appear in nepse_alpha_leaders');
+    assert.equal(intelRes.tabs.nepse_alpha_leaders.some((x) => x.symbol === 'SLUGX'), false, 'Laggard SLUGX must not qualify for nepse_alpha_leaders');
+
+    const shpcAlpha = intelRes.tabs.nepse_alpha_leaders.find((x) => x.symbol === 'SHPC')!;
+    assert.ok((shpcAlpha.technicals.alphaOutperformerScore ?? 0) >= 60, 'alphaOutperformerScore should reflect strong leadership');
+    assert.ok((shpcAlpha.technicals.upDownVol20Ratio ?? 0) > 1.2, 'upDownVol20Ratio should be > 1.2');
+    assert.ok((shpcAlpha.technicals.upsideCaptureRatio ?? 0) > 1.0, 'upsideCaptureRatio should be > 1.0');
+
+    const rsRow = intelRes.rsLeaderboard.find((r) => r.symbol === 'SHPC');
+    assert.ok(rsRow, 'SHPC should appear in rsLeaderboard');
+    assert.ok((rsRow?.alphaOutperformerScore ?? 0) > 0);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('support_consol_2_3_breakout, accum_explosive_breakout, and downtrend_reversal_confirmed map and run causally', () => {
+  assert.equal(
+    mapRecommendationToBacktestStrategy({ strategyMatches: ['downtrend_reversal'], setupLabel: 'Downtrend Reversal' }).strategyId,
+    'downtrend_reversal_confirmed'
+  );
+  assert.equal(
+    mapRecommendationToBacktestStrategy({ strategyMatches: ['accum_explosive'], setupLabel: 'Accumulation → Explosive' }).strategyId,
+    'accum_explosive_breakout'
+  );
+  assert.equal(
+    mapRecommendationToBacktestStrategy({ setupLabel: 'Support Line Volume Breakout (+2.5% above long consolidation)' }).strategyId,
+    'support_consol_2_3_breakout'
+  );
+
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    // 78 sessions:
+    // - SUPP23 (Hydropower): drifts slowly upward to establish EMA20>EMA50 then consolidates tightly for 35 sessions around 400..418,
+    //   and breaks out +2.6% above 35D VWAP with RVOL > 1.8x on bar 62 before rallying +14%.
+    // - MKTBM2: mild sideways/upward market benchmark.
+    let mkt = 300;
+    for (let i = 0; i < 78; i++) {
+      const m = i < 30 ? '07' : i < 60 ? '08' : '09';
+      const d = i < 30 ? i + 1 : i < 60 ? i - 29 : i - 59;
+      const date = `2026-${m}-${String(d).padStart(2, '0')}`;
+
+      const mChg = i % 2 === 0 ? -0.15 : 0.15;
+      const mNext = Number((mkt * (1 + mChg / 100)).toFixed(2));
+
+      let sOpen = 400;
+      let sHigh = 408;
+      let sLow = 398;
+      let sClose = 405;
+      let sVol = 60_000;
+      if (i < 24) {
+        sClose = 380 + i * 1.1;
+        sOpen = sClose - 1;
+        sLow = sClose - 2;
+        sHigh = sClose + 2;
+        sVol = 75_000;
+      } else if (i < 60) {
+        // 36-session tight rising consolidation around 406..414
+        const zig = (i % 4) - 1.5;
+        const base = 407 + (i - 24) * 0.14;
+        sOpen = base;
+        sClose = base + (zig >= 0 ? 1.8 : -0.6);
+        sLow = base - 1.2;
+        sHigh = Math.max(sOpen, sClose) + 1.5;
+        sVol = zig >= 0 ? 95_000 : 35_000;
+      } else if (i === 60) {
+        // Fresh +2.5% breakout above ~410 consolidation VWAP with RVOL > 2x
+        sOpen = 414;
+        sLow = 413;
+        sClose = 421.5;
+        sHigh = 423;
+        sVol = 195_000;
+      } else {
+        // Post-breakout uptrend
+        const step = i - 60;
+        sOpen = 421 + step * 3.2;
+        sClose = sOpen + 3.0;
+        sLow = sOpen - 1;
+        sHigh = sClose + 2;
+        sVol = 135_000;
+      }
+
+      marketStore.saveDayRows(date, [
+        makePriceRow(date, 'SHPC', {
+          name: 'Sanima Mai Hydropower Limited',
+          open: sOpen,
+          high: sHigh,
+          low: sLow,
+          close: sClose,
+          ltp: sClose,
+          prev_close: sOpen,
+          diff_pct: Number((((sClose - sOpen) / sOpen) * 100).toFixed(2)),
+          vwap: (sOpen + sHigh + sLow + sClose) / 4,
+          volume: sVol,
+          turnover: sClose * sVol,
+        }),
+        makePriceRow(date, 'MKTBM2', {
+          open: mkt,
+          high: Math.max(mkt, mNext) * 1.003,
+          low: Math.min(mkt, mNext) * 0.997,
+          close: mNext,
+          ltp: mNext,
+          prev_close: mkt,
+          diff_pct: mChg,
+          vwap: (mkt + mNext) / 2,
+          volume: 90_000,
+          turnover: mNext * 90_000,
+        }),
+      ]);
+      mkt = mNext;
+    }
+
+    const supBt = runAdvancedWalkForwardBacktest(marketStore, {
+      strategyId: 'support_consol_2_3_breakout',
+      lookbackSessions: 78,
+      holdingDays: 15,
+      stopLossPct: 7.0,
+      takeProfitPct: 22.0,
+      minTurnoverNpr: 2_000_000,
+    });
+    assert.ok(supBt.totalTrades >= 1, `Expected >=1 support_consol_2_3_breakout trade, got ${supBt.totalTrades}`);
+    assert.ok(supBt.beatNepseWinRatePct > 0);
+
+    const accBt = runAdvancedWalkForwardBacktest(marketStore, {
+      strategyId: 'accum_explosive_breakout',
+      lookbackSessions: 78,
+      holdingDays: 15,
+      stopLossPct: 7.0,
+      takeProfitPct: 22.0,
+      minTurnoverNpr: 2_000_000,
+    });
+    assert.equal(accBt.strategyId, 'accum_explosive_breakout');
+    assert.ok(Number.isFinite(accBt.winRatePct));
+
+    const revBt = runAdvancedWalkForwardBacktest(marketStore, {
+      strategyId: 'downtrend_reversal_confirmed',
+      lookbackSessions: 78,
+      holdingDays: 15,
+      stopLossPct: 7.0,
+      takeProfitPct: 22.0,
+      minTurnoverNpr: 2_000_000,
+    });
+    assert.equal(revBt.strategyId, 'downtrend_reversal_confirmed');
+    assert.ok(Number.isFinite(revBt.winRatePct));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('triple_lock_win_max with 50% T1 scale-out & BE ratchet converts +5% pop-then-fade into net win and populates Trade Desk Win-Rate Boost', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const marketStore = new MarketStore(tmpDir);
+    const floorSheetStore = new FloorSheetStore(tmpDir);
+    const fundamentalVault = new FundamentalVault(tmpDir);
+    const regulatoryKb = new RegulatoryKnowledgeBase(tmpDir);
+
+    let shpc = 400;
+    let mkt = 300;
+    let lastDate = '2026-06-01';
+    for (let i = 0; i < 82; i++) {
+      const mNum = 6 + Math.floor(i / 28);
+      const dNum = (i % 28) + 1;
+      const date = `2026-${String(mNum).padStart(2, '0')}-${String(dNum).padStart(2, '0')}`;
+      lastDate = date;
+
+      const mChg = i % 3 === 0 ? -0.25 : 0.2;
+      const mNext = Number((mkt * (1 + mChg / 100)).toFixed(2));
+
+      // SHPC trends smoothly upward in Stage-2 through bar 59, then around bar 60..63 rallies +5.5% and cools back to +1.0% above bar 59 entry
+      let sChg = i % 3 === 0 ? -0.15 : 0.55;
+      if (i === 60) sChg = 0.6;
+      else if (i === 61 || i === 62) sChg = 2.8; // tags +4.5% T1 scale-out!
+      else if (i === 63) sChg = -3.8; // tags +2.0% BE ratchet stop after T1 (whereas single-exit holds or fades)
+      else if (i >= 64) sChg = i % 2 === 0 ? 0.35 : -0.1;
+
+      const sNext = Number((shpc * (1 + sChg / 100)).toFixed(2));
+      const vol = sChg > 0 ? 95_000 : 25_000;
+
+      marketStore.saveDayRows(date, [
+        makePriceRow(date, 'SHPC', {
+          name: 'Sanima Mai Hydropower Limited',
+          open: shpc,
+          high: Math.max(shpc, sNext) * 1.006,
+          low: Math.min(shpc, sNext) * 0.994,
+          close: sNext,
+          ltp: sNext,
+          prev_close: shpc,
+          diff_pct: sChg,
+          vwap: (shpc + sNext) / 2,
+          volume: vol,
+          turnover: sNext * vol,
+        }),
+        makePriceRow(date, 'NABIL', {
+          name: 'Nabil Bank Limited',
+          open: mkt,
+          high: Math.max(mkt, mNext) * 1.004,
+          low: Math.min(mkt, mNext) * 0.996,
+          close: mNext,
+          ltp: mNext,
+          prev_close: mkt,
+          diff_pct: mChg,
+          vwap: (mkt + mNext) / 2,
+          volume: 85_000,
+          turnover: mNext * 85_000,
+        }),
+      ]);
+      shpc = sNext;
+      mkt = mNext;
+    }
+
+    const withLock = runAdvancedWalkForwardBacktest(marketStore, {
+      strategyId: 'triple_lock_win_max',
+      lookbackSessions: 75,
+      holdingDays: 15,
+      stopLossPct: 7.0,
+      takeProfitPct: 16.0,
+      minTurnoverNpr: 5_000_000,
+      enableScaleOutLock: true,
+      t1ScaleOutPct: 4.5,
+      breakevenFloorPct: 2.0,
+    });
+
+    assert.equal(withLock.strategyId, 'triple_lock_win_max');
+    assert.equal(withLock.scaleOutLockApplied, true);
+    assert.ok(withLock.totalTrades >= 1, 'Expected triple_lock_win_max to generate >=1 causal trade');
+    assert.ok(withLock.scaleOutHitRatePct !== undefined && withLock.scaleOutHitRatePct > 0, 'Expected partial T1 scale-out lock hits');
+
+    const ms = computeMasterScreener(marketStore, fundamentalVault, regulatoryKb, {
+      equityOnly: true,
+      benchmarkFdRatePct: 5.5,
+      annualWeightPct: 70,
+    });
+    const td = buildTradeDeskRecommendations({
+      marketStore,
+      floorSheetStore,
+      fundamentalVault,
+      regulatoryKb,
+      masterScreener: ms,
+      liveSnapshot: null,
+      lookbackDays: 5,
+      deployBudgetNpr: 200_000,
+    });
+
+    assert.equal(td.tradingDate, lastDate);
+    assert.ok(td.winRateBoostSummary, 'TradeDeskResponse must include winRateBoostSummary');
+    assert.ok(Array.isArray(td.tripleLockTop5Breakouts), 'TradeDeskResponse must include tripleLockTop5Breakouts array');
+    const shpcRec = td.todaysTradingScripts.find((r) => r.symbol === 'SHPC');
+    if (shpcRec) {
+      assert.ok(shpcRec.tripleLockEdge, 'Candidate must include tripleLockEdge 5-gate metrics & T1/BE plan');
+      assert.ok(shpcRec.tripleLockEdge.scaleOutT1Price > shpcRec.plan.idealEntry);
+      assert.ok(shpcRec.tripleLockEdge.breakevenRatchetStop > shpcRec.plan.idealEntry);
+      assert.equal(shpcRec.tripleLockEdge.gateDetails.length, 5);
+    }
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+
 
 
 

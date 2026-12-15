@@ -4894,6 +4894,11 @@ async function startServer() {
         'oversold_support_bounce',
         'consolidated_coil_breakout',
         'floorsheet_accum_breakout',
+        'nepse_alpha_outperformer',
+        'support_consol_2_3_breakout',
+        'accum_explosive_breakout',
+        'downtrend_reversal_confirmed',
+        'triple_lock_win_max',
       ]);
       const rawStrat = String(body.strategyId || 'consolidated_coil_breakout') as AdvancedBacktestStrategyId;
       const strategyId: AdvancedBacktestStrategyId = validStrategies.has(rawStrat)

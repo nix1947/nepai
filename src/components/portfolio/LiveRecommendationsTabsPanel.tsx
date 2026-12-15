@@ -37,6 +37,8 @@ interface LiveRecommendationsTabsPanelProps {
   onInspectInAnalyzer: (symbol: string) => void;
   onOpenValuation: (symbol: string) => void;
   onOpenRiskModal?: (symbol: string) => void;
+  activeTab?: RecommendationTabId;
+  onTabChange?: (tab: RecommendationTabId) => void;
 }
 
 function fmtNum(val: number | null | undefined, digits = 1): string {
@@ -69,8 +71,15 @@ export const LiveRecommendationsTabsPanel: React.FC<LiveRecommendationsTabsPanel
   onInspectInAnalyzer,
   onOpenValuation,
   onOpenRiskModal,
+  activeTab: controlledTab,
+  onTabChange,
 }) => {
-  const [activeTab, setActiveTab] = useState<RecommendationTabId>('top_picks');
+  const [internalTab, setInternalTab] = useState<RecommendationTabId>('top_picks');
+  const activeTab = controlledTab ?? internalTab;
+  const setActiveTab = (tab: RecommendationTabId) => {
+    setInternalTab(tab);
+    onTabChange?.(tab);
+  };
   const [searchText, setSearchText] = useState('');
   const [displayLimit, setDisplayLimit] = useState<5 | 10 | 25>(5);
   const [preSurgeOnly, setPreSurgeOnly] = useState(false);
@@ -511,6 +520,15 @@ export const LiveRecommendationsTabsPanel: React.FC<LiveRecommendationsTabsPanel
                   <div className="font-mono tabular-nums text-slate-700 dark:text-slate-200">
                     RSI {rec.technicals.rsi14 ?? '—'} · ADX {rec.technicals.adx14 ?? '—'} (
                     {rec.technicals.adxTrendLabel}) · RS20D {fmtPct(rec.technicals.rsVsNepse20dPct)}
+                    {rec.technicals.alphaOutperformerScore !== undefined && rec.technicals.alphaOutperformerScore !== null
+                      ? ` · Alpha ${rec.technicals.alphaOutperformerScore}/100`
+                      : ''}
+                    {rec.technicals.upDownVol20Ratio !== undefined && rec.technicals.upDownVol20Ratio !== null
+                      ? ` · UDV ${rec.technicals.upDownVol20Ratio.toFixed(2)}x`
+                      : ''}
+                    {rec.technicals.upsideCaptureRatio !== undefined && rec.technicals.upsideCaptureRatio !== null
+                      ? ` · UpCap ${rec.technicals.upsideCaptureRatio.toFixed(2)}x`
+                      : ''}
                   </div>
                   <div className="font-mono tabular-nums text-slate-600 dark:text-slate-300">
                     FS NAS {rec.floorsheet.nasNDayAvg ?? '—'} · Rep Buyers{' '}

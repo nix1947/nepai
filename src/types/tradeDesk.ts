@@ -576,6 +576,11 @@ export interface TradeDeskRecommendation {
     isAccum2To3PctZone: boolean;
     isLargeBrokerAccum: boolean;
     isLeadingSector: boolean;
+    rsVsNepse20dPct?: number | null;
+    upDownVol20Ratio?: number | null;
+    upsideCaptureRatio?: number | null;
+    consol35RangePct?: number | null;
+    distFromConsol35AvgPct?: number | null;
     isSupportLineBreakout?: boolean;
     supportLinePrice?: number | null;
     supportLineSource?: 'S/R Support' | 'Demand Zone' | 'S/R Flip' | 'EMA20/Base Support' | null;
@@ -613,6 +618,29 @@ export interface TradeDeskRecommendation {
       pctOfFloat: number | null;
     }>;
     edgeReasons: string[];
+  };
+  tripleLockEdge?: {
+    qualified: boolean;
+    passedGates: number;
+    score: number;
+    stage2UptrendOk: boolean;
+    leadingSectorOk: boolean;
+    rsAndVolumeOk: boolean;
+    quietCoilOk: boolean;
+    cleanRiskOk: boolean;
+    avgTurn20Cr: number;
+    avgAbsMove20Pct: number;
+    rs20Pct: number | null;
+    rs5Pct: number | null;
+    sectorRs20Pct: number | null;
+    upDownVol20Ratio: number | null;
+    upsideCaptureRatio: number | null;
+    scaleOutT1Price: number;
+    scaleOutT1NetPct: number;
+    breakevenRatchetStop: number;
+    breakevenProtectedGainPct: number;
+    t2RunnerPrice: number;
+    gateDetails: string[];
   };
   sectorAlignmentTag?: 'Leading Sector' | 'Neutral Sector' | 'Lagging Sector';
   positionalAlgoScore?: number;
@@ -868,6 +896,10 @@ export interface BacktestTradeLogItem {
   entryPrice: number;
   exitPrice: number;
   netReturnPct: number;
+  nepseReturnPct: number;
+  alphaVsNepsePct: number;
+  beatNepse: boolean;
+  hugeMarginBeat: boolean;
   netPnlNpr: number;
   outcome: 'Win' | 'Loss';
   exitReason: string;
@@ -884,9 +916,13 @@ export interface StrategyBacktestSummary {
   winsCount: number;
   lossesCount: number;
   winRatePct: number;
+  beatNepseWinRatePct: number;
+  hugeMarginBeatRatePct: number;
   avgWinPct: number;
   avgLossPct: number;
   avgNetReturnPct: number;
+  avgAlphaVsNepsePct: number;
+  benchmarkAvgReturnPct: number;
   profitFactor: number | null;
   totalNetReturnPct: number;
   maxDrawdownPct: number;
@@ -895,13 +931,26 @@ export interface StrategyBacktestSummary {
   targetHitRatePct: number;
   outOfSampleWinRatePct: number;
   outOfSampleAvgReturnPct: number;
+  outOfSampleBeatNepseWinRatePct: number;
+  outOfSampleAvgAlphaVsNepsePct: number;
+  uptrendWindowStats: {
+    trades: number;
+    rawWinRatePct: number;
+    beatNepseWinRatePct: number;
+    hugeMarginBeatRatePct: number;
+    avgNetReturnPct: number;
+    avgBenchmarkReturnPct: number;
+    avgAlphaVsNepsePct: number;
+  };
   regimeBreakdown: Array<{
     regime: 'Bullish' | 'Sideways' | 'Bearish';
     trades: number;
     winsCount: number;
     lossesCount: number;
     winRatePct: number;
+    beatNepseWinRatePct: number;
     avgNetReturnPct: number;
+    avgAlphaVsNepsePct: number;
   }>;
   caveats: string[];
 }
@@ -920,14 +969,19 @@ export interface SymbolBacktestSummary {
   winsCount: number;
   lossesCount: number;
   winRatePct: number;
+  beatNepseWinRatePct: number;
+  hugeMarginBeatRatePct: number;
   avgWinPct: number;
   avgLossPct: number;
   avgNetReturnPct: number;
+  avgAlphaVsNepsePct: number;
+  benchmarkAvgReturnPct: number;
   totalNetReturnPct: number;
   profitFactor: number | null;
   bestTradePct: number | null;
   worstTradePct: number | null;
   avgHoldingDays: number;
+  uptrendWindowStats?: StrategyBacktestSummary['uptrendWindowStats'];
   recentTrades: BacktestTradeLogItem[];
   note: string;
 }
@@ -1074,6 +1128,23 @@ export interface TradeDeskResponse {
   precisionTop5Breakouts?: TradeDeskRecommendation[];
   supportLineTop5Breakouts?: TradeDeskRecommendation[];
   bottomBaseTop5Breakouts?: TradeDeskRecommendation[];
+  tripleLockTop5Breakouts?: TradeDeskRecommendation[];
+  winRateBoostSummary?: {
+    tripleLockQualifiedCount: number;
+    sessionsAnalyzed: number;
+    baselineStrategyName: string;
+    baselineWinRatePct: number;
+    baselineBeatNepsePct: number;
+    tripleLockWinRatePct: number;
+    tripleLockBeatNepsePct: number;
+    tripleLockOosWinRatePct: number;
+    tripleLockOosBeatNepsePct: number;
+    tripleLockAvgNetReturnPct: number;
+    tripleLockProfitFactor: number | null;
+    tripleLockTrades: number;
+    winRateLiftPp: number;
+    ruleSummary: string;
+  };
   positionalTrendPicks?: TradeDeskRecommendation[];
   positionalAlgoSummary?: {
     activePresetId: PositionalAlgoPresetId;

@@ -4,6 +4,7 @@ export type DataFreshnessStatus = 'LIVE' | 'DELAYED' | 'HISTORICAL_EOD';
 
 export type RecommendationTabId =
   | 'top_picks'
+  | 'nepse_alpha_leaders'
   | 'accum_explosive'
   | 'downtrend_reversal'
   | 'early_accumulation'
@@ -31,6 +32,13 @@ export const RECOMMENDATION_TABS: RecommendationTabMeta[] = [
     label: 'Top Picks',
     shortLabel: 'Top Picks',
     description: 'Highest consolidated multi-factor opportunities across technical, floorsheet, volume, and fundamentals.',
+  },
+  {
+    id: 'nepse_alpha_leaders',
+    label: 'NEPSE Alpha Outperformers',
+    shortLabel: 'NEPSE Alpha',
+    description:
+      'Uptrending RS leaders (EMA20 > EMA50, RS20+ & sector tailwind) with heavy Up/Down volume accumulation and high NEPSE upside capture entered on quiet coils.',
   },
   {
     id: 'accum_explosive',
@@ -174,6 +182,11 @@ export interface LiveRecommendationItem {
     supportLevel: number | null;
     resistanceLevel: number | null;
     rsVsNepse20dPct: number | null;
+    rsVsNepse5dPct?: number | null;
+    rsVsNepse10dPct?: number | null;
+    upDownVol20Ratio?: number | null;
+    upsideCaptureRatio?: number | null;
+    alphaOutperformerScore?: number | null;
   };
   fundamentals: {
     hasData: boolean;
@@ -251,6 +264,10 @@ export interface RsLeaderRow {
   ret5dPct: number | null;
   ret20dPct: number | null;
   rsVsNepse20dPct: number | null;
+  rsVsNepse5dPct?: number | null;
+  upDownVol20Ratio?: number | null;
+  upsideCaptureRatio?: number | null;
+  alphaOutperformerScore?: number | null;
   rvol20: number;
   consolidatedScore: number;
   rank: number;
@@ -702,7 +719,12 @@ export type AdvancedBacktestStrategyId =
   | 'stealth_accum'
   | 'oversold_support_bounce'
   | 'consolidated_coil_breakout'
-  | 'floorsheet_accum_breakout';
+  | 'floorsheet_accum_breakout'
+  | 'nepse_alpha_outperformer'
+  | 'support_consol_2_3_breakout'
+  | 'accum_explosive_breakout'
+  | 'downtrend_reversal_confirmed'
+  | 'triple_lock_win_max';
 
 export interface MarketRegimeStat {
   regime: 'Bullish' | 'Sideways' | 'Bearish';
@@ -710,6 +732,8 @@ export interface MarketRegimeStat {
   winRatePct: number;
   avgNetReturnPct: number;
   totalNetPnlNpr: number;
+  beatNepseWinRatePct: number;
+  avgAlphaVsNepsePct: number;
 }
 
 export interface AdvancedBacktestResult {
@@ -721,9 +745,15 @@ export interface AdvancedBacktestResult {
   sessionsEvaluated: number;
   totalTrades: number;
   winRatePct: number;
+  beatNepseWinRatePct: number;
+  hugeMarginBeatRatePct: number;
   avgWinPct: number;
   avgLossPct: number;
   avgNetReturnPct: number;
+  avgAlphaVsNepsePct: number;
+  medianAlphaVsNepsePct: number;
+  benchmarkAvgReturnPct: number;
+  benchmarkTotalReturnPct: number;
   profitFactor: number | null;
   totalNetReturnPct: number;
   endingEquityNpr: number;
@@ -732,13 +762,27 @@ export interface AdvancedBacktestResult {
   falseBreakoutRatePct: number;
   stopLossHitRatePct: number;
   targetHitRatePct: number;
+  scaleOutLockApplied?: boolean;
+  scaleOutHitRatePct?: number;
   avgHoldingDays: number;
+  uptrendWindowStats: {
+    trades: number;
+    rawWinRatePct: number;
+    beatNepseWinRatePct: number;
+    hugeMarginBeatRatePct: number;
+    avgNetReturnPct: number;
+    avgBenchmarkReturnPct: number;
+    avgAlphaVsNepsePct: number;
+  };
   inSampleStats: {
     from: string;
     to: string;
     trades: number;
     winRatePct: number;
+    beatNepseWinRatePct: number;
+    hugeMarginBeatRatePct: number;
     avgNetReturnPct: number;
+    avgAlphaVsNepsePct: number;
     totalNetReturnPct: number;
   };
   outOfSampleStats: {
@@ -746,11 +790,14 @@ export interface AdvancedBacktestResult {
     to: string;
     trades: number;
     winRatePct: number;
+    beatNepseWinRatePct: number;
+    hugeMarginBeatRatePct: number;
     avgNetReturnPct: number;
+    avgAlphaVsNepsePct: number;
     totalNetReturnPct: number;
   };
   regimePerformance: MarketRegimeStat[];
-  equityCurve: Array<{ date: string; equityNpr: number; drawdownPct: number }>;
+  equityCurve: Array<{ date: string; equityNpr: number; drawdownPct: number; benchmarkEquityNpr?: number }>;
   trades: Array<{
     symbol: string;
     entryDate: string;
@@ -760,6 +807,10 @@ export interface AdvancedBacktestResult {
     exitPrice: number;
     shares: number;
     netReturnPct: number;
+    nepseReturnPct: number;
+    alphaVsNepsePct: number;
+    beatNepse: boolean;
+    hugeMarginBeat: boolean;
     netPnlNpr: number;
     exitReason: string;
     regimeAtEntry: 'Bullish' | 'Sideways' | 'Bearish';
@@ -769,8 +820,10 @@ export interface AdvancedBacktestResult {
 
 export interface AdvancedBacktestComparisonResponse {
   generatedAt: string;
+  benchmarkTotalReturnPct: number;
   strategies: AdvancedBacktestResult[];
   bestOutOfSampleStrategyId: AdvancedBacktestStrategyId | null;
+  bestAlphaOutOfSampleStrategyId: AdvancedBacktestStrategyId | null;
 }
 
 export interface PortfolioWarningAlert {

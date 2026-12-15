@@ -10,7 +10,7 @@ import type {
 } from '../../src/types/tradeDesk.ts';
 import type { AdvancedBacktestResult, AdvancedBacktestStrategyId } from '../../src/types/tradeDeskIntel.ts';
 import type { FloorSheetStore } from '../floorSheet/floorSheetStore.ts';
-import { runAdvancedWalkForwardBacktest } from '../live/advancedBacktester.ts';
+import { buildNepseEquityBenchmarkCurve, runAdvancedWalkForwardBacktest } from '../live/advancedBacktester.ts';
 import { computeNepseCircuitLimits, round2, roundToNepseTick } from '../live/nepseCostModel.ts';
 import type { MarketStore } from '../marketStore.ts';
 
@@ -27,12 +27,18 @@ const STRATEGY_NAMES: Record<AdvancedBacktestStrategyId, string> = {
   oversold_support_bounce: 'Oversold RSI Reversal Bounce',
   consolidated_coil_breakout: 'Consolidated Volatility-Coil Breakout',
   floorsheet_accum_breakout: 'Floorsheet Accumulation + Breakout Confluence',
+  nepse_alpha_outperformer: 'NEPSE Alpha Outperformer (Upside-Capture RS)',
+  support_consol_2_3_breakout: 'Support & Long-Consol 2–3% Breakout (Alpha)',
+  accum_explosive_breakout: 'Accumulation → Explosive Breakout (Optimized)',
+  downtrend_reversal_confirmed: 'Downtrend → Bullish Reversal (Stage-2)',
+  triple_lock_win_max: 'Win-Rate Triple-Lock + 50% T1 Ratchet',
 };
 
 export function mapRecommendationToBacktestStrategy(params: {
   methodId?: TradeDeskMethodId;
   setupLabel?: string;
   strategyMatches?: StrategyScannerId[];
+  primaryTab?: string;
 }): {
   strategyId: AdvancedBacktestStrategyId;
   mappedFromLabel: string;
@@ -41,11 +47,53 @@ export function mapRecommendationToBacktestStrategy(params: {
   const setup = (params.setupLabel || '').toLowerCase();
   const matches = new Set(params.strategyMatches ?? []);
 
+  if (setup.includes('triple-lock') || setup.includes('triple lock')) {
+    return {
+      strategyId: 'triple_lock_win_max',
+      mappedFromLabel: params.setupLabel || 'Win-Rate Triple-Lock',
+      defaultHoldingDays: 18,
+    };
+  }
+
+  if (
+    params.primaryTab === 'nepse_alpha_leaders' ||
+    setup.includes('nepse alpha') ||
+    setup.includes('outperform')
+  ) {
+    return {
+      strategyId: 'nepse_alpha_outperformer',
+      mappedFromLabel: params.setupLabel || 'NEPSE Alpha Outperformer',
+      defaultHoldingDays: 15,
+    };
+  }
   if (matches.has('downtrend_reversal') || setup.includes('reversal')) {
     return {
-      strategyId: 'oversold_support_bounce',
-      mappedFromLabel: params.setupLabel || 'Downtrend Reversal',
-      defaultHoldingDays: 7,
+      strategyId: 'downtrend_reversal_confirmed',
+      mappedFromLabel: params.setupLabel || 'Downtrend → Bullish Reversal (Stage-2)',
+      defaultHoldingDays: 15,
+    };
+  }
+  if (
+    matches.has('accum_explosive') ||
+    (setup.includes('accum') && setup.includes('explosive'))
+  ) {
+    return {
+      strategyId: 'accum_explosive_breakout',
+      mappedFromLabel: params.setupLabel || 'Accumulation → Explosive Breakout',
+      defaultHoldingDays: 15,
+    };
+  }
+  if (
+    setup.includes('support') ||
+    setup.includes('2–3%') ||
+    setup.includes('2-3%') ||
+    setup.includes('long consol') ||
+    setup.includes('long-consol')
+  ) {
+    return {
+      strategyId: 'support_consol_2_3_breakout',
+      mappedFromLabel: params.setupLabel || 'Support & Long-Consol 2–3% Breakout',
+      defaultHoldingDays: 15,
     };
   }
   if (
@@ -76,7 +124,6 @@ export function mapRecommendationToBacktestStrategy(params: {
   }
   if (
     params.methodId === 'fundamental_breakout' ||
-    matches.has('accum_explosive') ||
     matches.has('positional_trading') ||
     matches.has('concentrated_positional') ||
     setup.includes('coil') ||
@@ -84,9 +131,9 @@ export function mapRecommendationToBacktestStrategy(params: {
     setup.includes('consolidat')
   ) {
     return {
-      strategyId: 'consolidated_coil_breakout',
-      mappedFromLabel: params.setupLabel || 'Consolidated Coil Breakout',
-      defaultHoldingDays: 10,
+      strategyId: 'support_consol_2_3_breakout',
+      mappedFromLabel: params.setupLabel || 'Support & Long-Consol 2–3% Breakout',
+      defaultHoldingDays: 15,
     };
   }
   if (
@@ -139,9 +186,13 @@ function summarizeStrategyResult(
     winsCount,
     lossesCount,
     winRatePct: res.winRatePct,
+    beatNepseWinRatePct: res.beatNepseWinRatePct,
+    hugeMarginBeatRatePct: res.hugeMarginBeatRatePct,
     avgWinPct: res.avgWinPct,
     avgLossPct: res.avgLossPct,
     avgNetReturnPct: res.avgNetReturnPct,
+    avgAlphaVsNepsePct: res.avgAlphaVsNepsePct,
+    benchmarkAvgReturnPct: res.benchmarkAvgReturnPct,
     profitFactor: res.profitFactor,
     totalNetReturnPct: res.totalNetReturnPct,
     maxDrawdownPct: res.maxDrawdownPct,
@@ -150,6 +201,9 @@ function summarizeStrategyResult(
     targetHitRatePct: res.targetHitRatePct,
     outOfSampleWinRatePct: res.outOfSampleStats.winRatePct,
     outOfSampleAvgReturnPct: res.outOfSampleStats.avgNetReturnPct,
+    outOfSampleBeatNepseWinRatePct: res.outOfSampleStats.beatNepseWinRatePct,
+    outOfSampleAvgAlphaVsNepsePct: res.outOfSampleStats.avgAlphaVsNepsePct,
+    uptrendWindowStats: res.uptrendWindowStats,
     regimeBreakdown: res.regimePerformance.map((reg) => {
       const w = Math.max(0, Math.min(reg.trades, Math.round((reg.winRatePct / 100) * reg.trades)));
       return {
@@ -158,7 +212,9 @@ function summarizeStrategyResult(
         winsCount: w,
         lossesCount: Math.max(0, reg.trades - w),
         winRatePct: reg.winRatePct,
+        beatNepseWinRatePct: reg.beatNepseWinRatePct,
         avgNetReturnPct: reg.avgNetReturnPct,
+        avgAlphaVsNepsePct: reg.avgAlphaVsNepsePct,
       };
     }),
     caveats: res.caveats,
@@ -290,18 +346,33 @@ export function runSymbolBacktestCheck(params: {
       winsCount: 0,
       lossesCount: 0,
       winRatePct: 0,
+      beatNepseWinRatePct: 0,
+      hugeMarginBeatRatePct: 0,
       avgWinPct: 0,
       avgLossPct: 0,
       avgNetReturnPct: 0,
+      avgAlphaVsNepsePct: 0,
+      benchmarkAvgReturnPct: 0,
       totalNetReturnPct: 0,
       profitFactor: null,
       bestTradePct: null,
       worstTradePct: null,
       avgHoldingDays: 0,
+      uptrendWindowStats: {
+        trades: 0,
+        rawWinRatePct: 0,
+        beatNepseWinRatePct: 0,
+        hugeMarginBeatRatePct: 0,
+        avgNetReturnPct: 0,
+        avgBenchmarkReturnPct: 0,
+        avgAlphaVsNepsePct: 0,
+      },
       recentTrades: [],
       note: `Only ${allRows.length} archived trading session(s) exist for ${sym}; at least 18 sessions are needed for causal backtesting.`,
     };
   }
+
+  const benchmarkCurve = buildNepseEquityBenchmarkCurve(params.marketStore);
 
   const warmupCount = Math.min(25, Math.max(8, Math.floor(allRows.length / 4)));
   const startIdx = Math.max(warmupCount, allRows.length - lookbackSessions);
@@ -329,8 +400,11 @@ export function runSymbolBacktestCheck(params: {
 
   const closes: number[] = [];
   const highs: number[] = [];
+  const lows: number[] = [];
   const volumes: number[] = [];
+  const turnovers: number[] = [];
   const trs: number[] = [];
+  const recentObs: Array<{ chg: number; vol: number }> = [];
   let avgGain14: number | null = null;
   let avgLoss14: number | null = null;
   let ema20: number | null = null;
@@ -380,6 +454,8 @@ export function runSymbolBacktestCheck(params: {
           cgtRate
         );
         const netRetPct = openPos.buyTotal > 0 ? round2((sell.netProfit / openPos.buyTotal) * 100) : 0;
+        const nepseRetPct = benchmarkCurve.returnBetweenDates(openPos.entryDate, r.date);
+        const alphaPct = round2(netRetPct - nepseRetPct);
         simCapital = Math.max(10_000, simCapital + sell.netProfit);
         trades.push({
           symbol: sym,
@@ -389,6 +465,10 @@ export function runSymbolBacktestCheck(params: {
           entryPrice: openPos.entryPrice,
           exitPrice: cleanExit,
           netReturnPct: netRetPct,
+          nepseReturnPct: nepseRetPct,
+          alphaVsNepsePct: alphaPct,
+          beatNepse: netRetPct > nepseRetPct,
+          hugeMarginBeat: alphaPct >= 5.0,
           netPnlNpr: round2(sell.netProfit),
           outcome: sell.netProfit > 0 ? 'Win' : 'Loss',
           exitReason,
@@ -422,16 +502,110 @@ export function runSymbolBacktestCheck(params: {
       Math.abs(r.high - prevRef),
       Math.abs(r.low - prevRef)
     );
+    const dayChg = r.diff_pct ?? (prevRef > 0 ? ((r.close - prevRef) / prevRef) * 100 : 0);
+
+    // Compute causal prior base features BEFORE pushing today's bar
+    let consol35RangePct: number | null = null;
+    let distFromConsol35AvgPct: number | null = null;
+    if (closes.length >= 25) {
+      const cLen = Math.min(35, closes.length);
+      const cHi = Math.max(...highs.slice(-cLen));
+      const cLo = Math.min(...lows.slice(-cLen));
+      if (cLo > 0) {
+        consol35RangePct = ((cHi - cLo) / cLo) * 100;
+        const cVols = volumes.slice(-cLen);
+        const cTurns = turnovers.slice(-cLen);
+        const vSum = cVols.reduce((a, b) => a + b, 0);
+        const tSum = cTurns.reduce((a, b) => a + b, 0);
+        const avgP =
+          vSum > 0
+            ? tSum / vSum
+            : closes.slice(-cLen).reduce((a, b) => a + b, 0) / Math.max(1, cLen);
+        if (avgP > 0) {
+          distFromConsol35AvgPct = ((r.close - avgP) / avgP) * 100;
+        }
+      }
+    }
+
+    let accumRisingSupportOk = false;
+    let accumBaseRangePct: number | null = null;
+    if (closes.length >= 24) {
+      const bLen = Math.min(45, closes.length);
+      const bLows = lows.slice(-bLen);
+      const bHighs = highs.slice(-bLen);
+      const third = Math.floor(bLen / 3);
+      if (third >= 5) {
+        const l1 = Math.min(...bLows.slice(0, third));
+        const l2 = Math.min(...bLows.slice(third, third * 2));
+        const l3 = Math.min(...bLows.slice(third * 2));
+        const bLo = Math.min(...bLows);
+        const bHi = Math.max(...bHighs);
+        if (bLo > 0) {
+          accumBaseRangePct = ((bHi - bLo) / bLo) * 100;
+          if (l1 > 0 && l2 >= l1 * 0.975 && l3 >= l2 * 0.99 && l3 >= l1 * 1.008) {
+            accumRisingSupportOk = true;
+          }
+        }
+      }
+    }
+
+    let reversalMatureBaseOk = false;
+    if (highs.length >= 30) {
+      const wLen = Math.min(80, highs.length);
+      const wHighs = highs.slice(-wLen);
+      const wLows = lows.slice(-wLen);
+      let peakIdx = 0;
+      let peakVal = -1;
+      const peakLimit = Math.max(6, wLen - 18);
+      for (let k = 0; k < peakLimit; k++) {
+        if (wHighs[k] > peakVal) {
+          peakVal = wHighs[k];
+          peakIdx = k;
+        }
+      }
+      let troughIdx = peakIdx;
+      let troughVal = Infinity;
+      for (let k = peakIdx + 1; k < wLen; k++) {
+        if (wLows[k] > 0 && wLows[k] < troughVal) {
+          troughVal = wLows[k];
+          troughIdx = k;
+        }
+      }
+      if (peakVal > 0 && Number.isFinite(troughVal) && troughVal > 0) {
+        const ddPct = ((peakVal - troughVal) / peakVal) * 100;
+        const barsSinceTrough = wLen - troughIdx;
+        const postLows = wLows.slice(troughIdx + 1);
+        const recentLow =
+          postLows.length >= 4 ? Math.min(...postLows.slice(-Math.min(8, postLows.length))) : 0;
+        if (
+          ddPct >= 17 &&
+          troughIdx - peakIdx >= 6 &&
+          barsSinceTrough >= 18 &&
+          r.close >= troughVal * 1.02 &&
+          recentLow >= troughVal * 1.005
+        ) {
+          reversalMatureBaseOk = true;
+        }
+      }
+    }
 
     closes.push(r.close);
     highs.push(r.high > 0 ? r.high : r.close);
+    lows.push(r.low > 0 ? r.low : r.close);
     volumes.push(Math.max(0, r.volume || 0));
+    turnovers.push(Math.max(0, r.turnover > 0 ? r.turnover : r.close * r.volume));
     trs.push(trToday);
+    recentObs.push({ chg: dayChg, vol: Math.max(0, r.volume || 0) });
     if (closes.length > 80) {
       closes.shift();
       highs.shift();
+      lows.shift();
       volumes.shift();
+      turnovers.shift();
       trs.shift();
+    }
+    if (recentObs.length > 25) {
+      recentObs.shift();
     }
 
     const rsiStep = calcStepRsi(avgGain14, avgLoss14, closes);
@@ -447,7 +621,7 @@ export function runSymbolBacktestCheck(params: {
       const nearCircuit = upperCircuit > 0 && r.close >= upperCircuit * 0.992;
 
       if (!nearCircuit) {
-        const chg = r.diff_pct ?? (refPrev > 0 ? ((r.close - refPrev) / refPrev) * 100 : 0);
+        const chg = dayChg;
         const range = Math.max(0.01, r.high - r.low);
         const closePos = ((r.close - r.low) / range) * 100;
         const vwap = r.vwap && r.vwap > 0 ? r.vwap : r.close;
@@ -494,6 +668,121 @@ export function runSymbolBacktestCheck(params: {
               ? fsNas >= 56
               : rvol >= 1.35 && chg >= -0.5 && chg <= 3.5 && closePos >= 58;
           matched = hasFsAccum && closePos >= 56 && rvol >= 1.0;
+        } else if (
+          strategyId === 'nepse_alpha_outperformer' ||
+          strategyId === 'triple_lock_win_max'
+        ) {
+          const ret20 =
+            closes.length >= 21 && closes[closes.length - 21] > 0
+              ? ((r.close - closes[closes.length - 21]) / closes[closes.length - 21]) * 100
+              : null;
+          const ret5 =
+            closes.length >= 6 && closes[closes.length - 6] > 0
+              ? ((r.close - closes[closes.length - 6]) / closes[closes.length - 6]) * 100
+              : null;
+          const nepse20 = benchmarkCurve.returnOverLookback(r.date, 20);
+          const nepse5 = benchmarkCurve.returnOverLookback(r.date, 5);
+          const rs20 = ret20 !== null ? ret20 - nepse20 : null;
+          const rs5 = ret5 !== null ? ret5 - nepse5 : null;
+          const last20 = recentObs.slice(-20);
+          let upV = 0;
+          let downV = 0;
+          let absSum = 0;
+          for (const o of last20) {
+            if (o.chg > 0.1) upV += o.vol;
+            else if (o.chg < -0.1) downV += o.vol;
+            absSum += Math.abs(o.chg);
+          }
+          const udv20 = last20.length >= 10 ? upV / Math.max(1, downV) : 1;
+          const avgAbs20 = last20.length > 0 ? absSum / last20.length : 0;
+          const avgTurn20 =
+            turnovers.length > 0
+              ? turnovers.slice(-20).reduce((a, b) => a + b, 0) / Math.min(20, turnovers.length)
+              : 0;
+          matched =
+            ema20 !== null &&
+            ema50 !== null &&
+            ema20 > ema50 &&
+            r.close >= ema20 * (strategyId === 'triple_lock_win_max' ? 0.98 : 0.97) &&
+            r.close <= ema20 * (strategyId === 'triple_lock_win_max' ? 1.045 : 1.05) &&
+            rs20 !== null &&
+            rs20 >= (strategyId === 'triple_lock_win_max' ? 2.0 : 1.5) &&
+            rs5 !== null &&
+            rs5 >= (strategyId === 'triple_lock_win_max' ? -0.5 : -0.8) &&
+            udv20 >= (strategyId === 'triple_lock_win_max' ? 1.25 : 1.15) &&
+            avgAbs20 <= (strategyId === 'triple_lock_win_max' ? 1.75 : 1.85) &&
+            chg >= (strategyId === 'triple_lock_win_max' ? -1.8 : -2.2) &&
+            chg <= 3.2 &&
+            avgTurn20 >= (strategyId === 'triple_lock_win_max' ? 2_500_000 : 1_000_000);
+        } else if (
+          strategyId === 'support_consol_2_3_breakout' ||
+          strategyId === 'accum_explosive_breakout' ||
+          strategyId === 'downtrend_reversal_confirmed'
+        ) {
+          const ret20 =
+            closes.length >= 21 && closes[closes.length - 21] > 0
+              ? ((r.close - closes[closes.length - 21]) / closes[closes.length - 21]) * 100
+              : null;
+          const nepse20 = benchmarkCurve.returnOverLookback(r.date, 20);
+          const rs20 = ret20 !== null ? ret20 - nepse20 : null;
+          const last20 = recentObs.slice(-20);
+          let upV = 0;
+          let downV = 0;
+          for (const o of last20) {
+            if (o.chg > 0.1) upV += o.vol;
+            else if (o.chg < -0.1) downV += o.vol;
+          }
+          const udv20 = last20.length >= 10 ? upV / Math.max(1, downV) : 1;
+          const avgTurn20 =
+            turnovers.length > 0
+              ? turnovers.slice(-20).reduce((a, b) => a + b, 0) / Math.min(20, turnovers.length)
+              : 0;
+
+          if (strategyId === 'support_consol_2_3_breakout') {
+            matched =
+              consol35RangePct !== null &&
+              consol35RangePct <= 24 &&
+              distFromConsol35AvgPct !== null &&
+              distFromConsol35AvgPct >= 1.5 &&
+              distFromConsol35AvgPct <= 4.2 &&
+              rvol >= 1.25 &&
+              chg > 0.3 &&
+              closePos >= 55 &&
+              ema20 !== null &&
+              ema50 !== null &&
+              ema20 > ema50 &&
+              r.close >= ema20 &&
+              rs20 !== null &&
+              rs20 >= 1.5 &&
+              udv20 >= 1.2 &&
+              avgTurn20 >= 2_500_000;
+          } else if (strategyId === 'accum_explosive_breakout') {
+            matched =
+              accumRisingSupportOk &&
+              accumBaseRangePct !== null &&
+              accumBaseRangePct <= 28 &&
+              ema20 !== null &&
+              ema50 !== null &&
+              ema20 > ema50 &&
+              r.close >= ema20 &&
+              r.close <= ema20 * 1.045 &&
+              rs20 !== null &&
+              rs20 >= 1.5 &&
+              udv20 >= 1.25 &&
+              rvol >= 1.05 &&
+              avgTurn20 >= 2_500_000;
+          } else {
+            matched =
+              reversalMatureBaseOk &&
+              ema20 !== null &&
+              ema50 !== null &&
+              ema20 > ema50 &&
+              r.close >= ema20 &&
+              rs20 !== null &&
+              rs20 >= 1.0 &&
+              udv20 >= 1.2 &&
+              avgTurn20 >= 2_000_000;
+          }
         }
 
         if (matched) {
@@ -528,6 +817,8 @@ export function runSymbolBacktestCheck(params: {
       cgtRate
     );
     const netRetPct = openPos.buyTotal > 0 ? round2((sell.netProfit / openPos.buyTotal) * 100) : 0;
+    const nepseRetPct = benchmarkCurve.returnBetweenDates(openPos.entryDate, last.date);
+    const alphaPct = round2(netRetPct - nepseRetPct);
     simCapital = Math.max(10_000, simCapital + sell.netProfit);
     trades.push({
       symbol: sym,
@@ -537,6 +828,10 @@ export function runSymbolBacktestCheck(params: {
       entryPrice: openPos.entryPrice,
       exitPrice: cleanExit,
       netReturnPct: netRetPct,
+      nepseReturnPct: nepseRetPct,
+      alphaVsNepsePct: alphaPct,
+      beatNepse: netRetPct > nepseRetPct,
+      hugeMarginBeat: alphaPct >= 5.0,
       netPnlNpr: round2(sell.netProfit),
       outcome: sell.netProfit > 0 ? 'Win' : 'Loss',
       exitReason: 'Mark-to-Close',
@@ -545,9 +840,13 @@ export function runSymbolBacktestCheck(params: {
 
   const wins = trades.filter((t) => t.outcome === 'Win');
   const losses = trades.filter((t) => t.outcome === 'Loss');
+  const beatNepseTrades = trades.filter((t) => t.beatNepse);
+  const hugeBeatTrades = trades.filter((t) => t.hugeMarginBeat);
   const grossWin = wins.reduce((s, t) => s + Math.max(0, t.netPnlNpr), 0);
   const grossLoss = Math.abs(losses.reduce((s, t) => s + Math.min(0, t.netPnlNpr), 0));
   const winRatePct = trades.length > 0 ? round2((wins.length / trades.length) * 100) : 0;
+  const beatNepseWinRatePct = trades.length > 0 ? round2((beatNepseTrades.length / trades.length) * 100) : 0;
+  const hugeMarginBeatRatePct = trades.length > 0 ? round2((hugeBeatTrades.length / trades.length) * 100) : 0;
   const avgWinPct =
     wins.length > 0 ? round2(wins.reduce((s, t) => s + t.netReturnPct, 0) / wins.length) : 0;
   const avgLossPct =
@@ -557,6 +856,14 @@ export function runSymbolBacktestCheck(params: {
   const avgNetReturnPct =
     trades.length > 0
       ? round2(trades.reduce((s, t) => s + t.netReturnPct, 0) / trades.length)
+      : 0;
+  const avgAlphaVsNepsePct =
+    trades.length > 0
+      ? round2(trades.reduce((s, t) => s + t.alphaVsNepsePct, 0) / trades.length)
+      : 0;
+  const benchmarkAvgReturnPct =
+    trades.length > 0
+      ? round2(trades.reduce((s, t) => s + t.nepseReturnPct, 0) / trades.length)
       : 0;
   const totalNetReturnPct = round2(((simCapital - 100_000) / 100_000) * 100);
   const profitFactor = grossLoss > 0 ? round2(grossWin / grossLoss) : grossWin > 0 ? null : 0;
@@ -574,7 +881,32 @@ export function runSymbolBacktestCheck(params: {
   const note =
     trades.length === 0
       ? `No prior ${strategyName} trigger occurred for ${sym} between ${evalFrom} and ${evalTo} (${evalRows.length} sessions).`
-      : `Causal simulation on ${sym} (${evalFrom} to ${evalTo}, ${evalRows.length} sessions, SL -${stopLossPct}% / TP +${takeProfitPct}%, max ${holdingDays}D hold, after NEPSE fees & 7.5% CGT): ${wins.length}W / ${losses.length}L (${winRatePct.toFixed(0)}% win rate).`;
+      : `Causal simulation on ${sym} (${evalFrom} to ${evalTo}, ${evalRows.length} sessions, SL -${stopLossPct}% / TP +${takeProfitPct}%, max ${holdingDays}D hold, after NEPSE fees & 7.5% CGT): ${wins.length}W / ${losses.length}L (${winRatePct.toFixed(0)}% raw WR · ${beatNepseWinRatePct.toFixed(0)}% Beat-NEPSE WR, avg ${avgAlphaVsNepsePct >= 0 ? '+' : ''}${avgAlphaVsNepsePct.toFixed(1)}% alpha).`;
+
+  const uptrendTrades = trades.filter((t) => t.nepseReturnPct > 0);
+  const uptrendWins = uptrendTrades.filter((t) => t.outcome === 'Win');
+  const uptrendBeats = uptrendTrades.filter((t) => t.beatNepse);
+  const uptrendHuge = uptrendTrades.filter((t) => t.hugeMarginBeat);
+  const uptrendWindowStats = {
+    trades: uptrendTrades.length,
+    rawWinRatePct: uptrendTrades.length > 0 ? round2((uptrendWins.length / uptrendTrades.length) * 100) : 0,
+    beatNepseWinRatePct:
+      uptrendTrades.length > 0 ? round2((uptrendBeats.length / uptrendTrades.length) * 100) : 0,
+    hugeMarginBeatRatePct:
+      uptrendTrades.length > 0 ? round2((uptrendHuge.length / uptrendTrades.length) * 100) : 0,
+    avgNetReturnPct:
+      uptrendTrades.length > 0
+        ? round2(uptrendTrades.reduce((a, b) => a + b.netReturnPct, 0) / uptrendTrades.length)
+        : 0,
+    avgBenchmarkReturnPct:
+      uptrendTrades.length > 0
+        ? round2(uptrendTrades.reduce((a, b) => a + b.nepseReturnPct, 0) / uptrendTrades.length)
+        : 0,
+    avgAlphaVsNepsePct:
+      uptrendTrades.length > 0
+        ? round2(uptrendTrades.reduce((a, b) => a + b.alphaVsNepsePct, 0) / uptrendTrades.length)
+        : 0,
+  };
 
   return {
     symbol: sym,
@@ -590,14 +922,19 @@ export function runSymbolBacktestCheck(params: {
     winsCount: wins.length,
     lossesCount: losses.length,
     winRatePct,
+    beatNepseWinRatePct,
+    hugeMarginBeatRatePct,
     avgWinPct,
     avgLossPct,
     avgNetReturnPct,
+    avgAlphaVsNepsePct,
+    benchmarkAvgReturnPct,
     totalNetReturnPct,
     profitFactor,
     bestTradePct,
     worstTradePct,
     avgHoldingDays,
+    uptrendWindowStats,
     recentTrades: trades.slice(-15).reverse(),
     note,
   };
@@ -628,21 +965,25 @@ export function evaluateCardBacktestVerdict(params: {
       (symbolBacktest.profitFactor === null || symbolBacktest.profitFactor >= 1.3)) ||
     (strategyBacktest.winRatePct >= 48 &&
       strategyBacktest.avgNetReturnPct > 0.4 &&
-      (symbolBacktest.totalTrades < 2 || symbolBacktest.winRatePct >= 50))
+      (symbolBacktest.totalTrades < 2 || symbolBacktest.winRatePct >= 50)) ||
+    (strategyBacktest.beatNepseWinRatePct >= 55 &&
+      strategyBacktest.avgAlphaVsNepsePct >= 1.2 &&
+      (symbolBacktest.totalTrades < 2 || symbolBacktest.beatNepseWinRatePct >= 50))
   ) {
     verdict = 'Strong Historical Edge';
-    verdictNote = `${symbol} logged ${symbolBacktest.winsCount}W/${symbolBacktest.lossesCount}L (${symbolBacktest.winRatePct.toFixed(0)}% WR, avg ${symbolBacktest.avgNetReturnPct >= 0 ? '+' : ''}${symbolBacktest.avgNetReturnPct.toFixed(1)}%) under ${strategyBacktest.strategyName}.`;
+    verdictNote = `${symbol} logged ${symbolBacktest.winsCount}W/${symbolBacktest.lossesCount}L (${symbolBacktest.winRatePct.toFixed(0)}% raw WR · ${symbolBacktest.beatNepseWinRatePct.toFixed(0)}% Beat-NEPSE, avg ${symbolBacktest.avgAlphaVsNepsePct >= 0 ? '+' : ''}${symbolBacktest.avgAlphaVsNepsePct.toFixed(1)}% alpha) under ${strategyBacktest.strategyName}.`;
   } else if (
     (symbolBacktest.totalTrades >= 2 &&
-      symbolBacktest.winRatePct >= 45 &&
-      symbolBacktest.avgNetReturnPct >= -0.2) ||
-    (strategyBacktest.winRatePct >= 38 && strategyBacktest.avgNetReturnPct >= 0)
+      (symbolBacktest.winRatePct >= 45 || symbolBacktest.beatNepseWinRatePct >= 50) &&
+      (symbolBacktest.avgNetReturnPct >= -0.2 || symbolBacktest.avgAlphaVsNepsePct >= 0.4)) ||
+    ((strategyBacktest.winRatePct >= 38 || strategyBacktest.beatNepseWinRatePct >= 48) &&
+      (strategyBacktest.avgNetReturnPct >= 0 || strategyBacktest.avgAlphaVsNepsePct >= 0.3))
   ) {
     verdict = 'Moderate Historical Edge';
-    verdictNote = `${symbol}: ${symbolBacktest.winsCount}W/${symbolBacktest.lossesCount}L (${symbolBacktest.winRatePct.toFixed(0)}% WR); NEPSE-wide strategy ${strategyBacktest.winsCount}W/${strategyBacktest.lossesCount}L (${strategyBacktest.winRatePct.toFixed(0)}% WR).`;
+    verdictNote = `${symbol}: ${symbolBacktest.winsCount}W/${symbolBacktest.lossesCount}L (${symbolBacktest.beatNepseWinRatePct.toFixed(0)}% Beat-NEPSE); NEPSE-wide strategy ${strategyBacktest.beatNepseWinRatePct.toFixed(0)}% Beat-NEPSE (avg ${strategyBacktest.avgAlphaVsNepsePct >= 0 ? '+' : ''}${strategyBacktest.avgAlphaVsNepsePct.toFixed(1)}% alpha).`;
   } else {
     verdict = 'Weak Historical Edge';
-    verdictNote = `Caution: ${strategyBacktest.strategyName} recorded ${strategyBacktest.winsCount}W/${strategyBacktest.lossesCount}L (${strategyBacktest.winRatePct.toFixed(0)}% WR, avg ${strategyBacktest.avgNetReturnPct.toFixed(1)}%) across recent NEPSE sessions${symbolBacktest.totalTrades > 0 ? `; ${symbol} ${symbolBacktest.winsCount}W/${symbolBacktest.lossesCount}L` : ''}. Require strict market-gate & broker confirmation.`;
+    verdictNote = `Caution: ${strategyBacktest.strategyName} recorded ${strategyBacktest.winsCount}W/${strategyBacktest.lossesCount}L (${strategyBacktest.winRatePct.toFixed(0)}% raw WR · ${strategyBacktest.beatNepseWinRatePct.toFixed(0)}% Beat-NEPSE, avg ${strategyBacktest.avgNetReturnPct.toFixed(1)}%) across recent NEPSE sessions${symbolBacktest.totalTrades > 0 ? `; ${symbol} ${symbolBacktest.winsCount}W/${symbolBacktest.lossesCount}L` : ''}. Require strict market-gate & broker confirmation.`;
   }
 
   return { verdict, verdictNote };
@@ -655,6 +996,7 @@ export function buildCardBacktestCheck(params: {
   methodId?: TradeDeskMethodId;
   setupLabel?: string;
   strategyMatches?: StrategyScannerId[];
+  primaryTab?: string;
   planEntry?: number;
   planStopLoss?: number;
   planTarget1?: number;
@@ -663,12 +1005,18 @@ export function buildCardBacktestCheck(params: {
     methodId: params.methodId,
     setupLabel: params.setupLabel,
     strategyMatches: params.strategyMatches,
+    primaryTab: params.primaryTab,
   });
 
+  const isAlphaStrat =
+    mapped.strategyId === 'nepse_alpha_outperformer' ||
+    mapped.strategyId === 'support_consol_2_3_breakout' ||
+    mapped.strategyId === 'accum_explosive_breakout' ||
+    mapped.strategyId === 'downtrend_reversal_confirmed';
   // Derive realistic SL% / TP% from the trade card plan when valid, clamped sensibly
-  let stopLossPct = 4.5;
-  let takeProfitPct = 9.5;
-  if (params.planEntry && params.planEntry > 0) {
+  let stopLossPct = isAlphaStrat ? 7.0 : 4.5;
+  let takeProfitPct = isAlphaStrat ? 22.0 : 9.5;
+  if (!isAlphaStrat && params.planEntry && params.planEntry > 0) {
     if (params.planStopLoss && params.planStopLoss > 0 && params.planStopLoss < params.planEntry) {
       const rawSl = ((params.planEntry - params.planStopLoss) / params.planEntry) * 100;
       stopLossPct = round2(Math.max(2.0, Math.min(12.0, rawSl)));
@@ -685,9 +1033,9 @@ export function buildCardBacktestCheck(params: {
     strategyId: mapped.strategyId,
     mappedFromLabel: mapped.mappedFromLabel,
     lookbackSessions: 120,
-    holdingDays: Math.min(10, mapped.defaultHoldingDays),
-    stopLossPct: 4.0,
-    takeProfitPct: 8.5,
+    holdingDays: isAlphaStrat ? 15 : Math.min(10, mapped.defaultHoldingDays),
+    stopLossPct: isAlphaStrat ? 7.0 : 4.0,
+    takeProfitPct: isAlphaStrat ? 22.0 : 8.5,
   });
 
   const symbolBacktest = runSymbolBacktestCheck({

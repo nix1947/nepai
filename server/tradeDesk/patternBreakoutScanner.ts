@@ -160,6 +160,9 @@ export interface PatternDetectorInput {
   sectorPositiveOrLeading?: boolean;
   dumpAlertActive?: boolean;
   sampleCapitalNpr?: number;
+  rsVsNepse20dPct?: number | null;
+  rsVsNepse5dPct?: number | null;
+  upsideCaptureRatio?: number | null;
 }
 
 export function normalizePatternSeries(input: PatternDetectorInput): AnalyzerBar[] {
@@ -401,6 +404,15 @@ function detectAccumulationToExplosive(
   }
   if (input.ltp <= 0 || input.dumpAlertActive) return null;
   if ((input.cdi ?? 0) >= 64) return null;
+  if (input.ema20 !== null && input.ltp < input.ema20 * 0.965) return null;
+  if (
+    input.ema20 !== null &&
+    input.ema50 !== null &&
+    input.ema20 < input.ema50 * 0.975 &&
+    input.ltp < input.ema50
+  ) {
+    return null;
+  }
 
   const evalLengths = [80, 60, 45, 32, 24].filter((len) => series.length >= len);
   if (evalLengths.length === 0) evalLengths.push(series.length);
@@ -446,20 +458,21 @@ function detectAccumulationToExplosive(
     const baseFloor = Math.min(...preRecent.map((b) => b.low));
     const baseCeiling = quantile(preRecent.map((b) => b.high), 0.93);
     const baseRangePct = baseFloor > 0 ? round2(((baseCeiling - baseFloor) / baseFloor) * 100) : 99;
-    if (baseRangePct > 32 || baseRangePct < 2) continue;
+    if (baseRangePct > 28 || baseRangePct < 2) continue;
 
     if (input.ltp < low3 * 0.975) continue;
 
     const tailStats = computeUpDownVolumeRatio(tail);
     const tail8Stats = computeUpDownVolumeRatio(tail8);
-    if (tailStats.greenRatioPct < 40 && tail8Stats.greenRatioPct < 50) continue;
+    if (tailStats.greenRatioPct < 42 && tail8Stats.greenRatioPct < 52) continue;
+    if (tailStats.upDownRatio < 1.08) continue;
 
     const earlyVols = win.slice(0, Math.floor(win.length * 0.65)).map((b) => b.volume).filter((v) => v > 0);
     const earlyBaseVol = Math.max(1, median(earlyVols));
     const last5AvgVol = win.slice(-5).reduce((s, b) => s + b.volume, 0) / 5;
     const recentVolExpansionRatio = round2(Math.max(input.volume, last5AvgVol) / earlyBaseVol);
 
-    if (recentVolExpansionRatio < 1.08 && tailStats.upDownRatio < 1.15) continue;
+    if (recentVolExpansionRatio < 1.1 && tailStats.upDownRatio < 1.2) continue;
 
     const confirmLevel = roundToNepseTick(Math.max(baseCeiling, low3 * 1.03));
     const distToConfirmPct = round2(((input.ltp - confirmLevel) / confirmLevel) * 100);
@@ -540,6 +553,31 @@ function detectAccumulationToExplosive(
 
     const earlyPenalty = stage === 'Extended' ? 28 : 0;
     const sectorBonus = input.sectorPositiveOrLeading ? 3 : 0;
+    const emaTrendAdj =
+      input.ema20 && input.ema50
+        ? input.ema20 > input.ema50
+          ? input.ltp >= input.ema20 && input.ltp <= input.ema20 * 1.045
+            ? 6
+            : 2
+          : -5
+        : 0;
+    const rsAdj =
+      input.rsVsNepse20dPct !== undefined && input.rsVsNepse20dPct !== null
+        ? input.rsVsNepse20dPct >= 1.5
+          ? 5
+          : input.rsVsNepse20dPct < -1.5
+            ? -7
+            : 0
+        : 0;
+    const upCapAdj =
+      input.upsideCaptureRatio !== undefined && input.upsideCaptureRatio !== null
+        ? input.upsideCaptureRatio >= 1.15
+          ? 4
+          : input.upsideCaptureRatio < 0.75
+            ? -4
+            : 0
+        : 0;
+    const chasePenalty = input.ema20 && input.ltp > input.ema20 * 1.06 ? 8 : 0;
     const compositeScore = round2(
       clamp(
         accumulationQuality * 0.24 +
@@ -547,8 +585,12 @@ function detectAccumulationToExplosive(
           priceStructure * 0.2 +
           breakoutPotential * 0.2 +
           riskRewardScore * 0.14 +
-          sectorBonus -
-          earlyPenalty,
+          sectorBonus +
+          emaTrendAdj +
+          rsAdj +
+          upCapAdj -
+          earlyPenalty -
+          chasePenalty,
         0,
         98
       )
@@ -557,8 +599,17 @@ function detectAccumulationToExplosive(
     const highlights: string[] = [
       `${win.length}D accumulation box (${baseRangePct.toFixed(1)}% range) with rising support +${supportSlopePct.toFixed(1)}%`,
       `Bullish candle density ${tailStats.greenRatioPct.toFixed(0)}% · Up/Down Vol ${tailStats.upDownRatio.toFixed(2)}x${tailStats.obvRising ? ' · Rising OBV' : ''}`,
-      `Volume expansion ${recentVolExpansionRatio.toFixed(2)}x vs quiet base · Confirm Rs ${confirmLevel.toFixed(1)} (${distToConfirmPct >= 0 ? '+' : ''}${distToConfirmPct.toFixed(1)}%)`,
+      `Volume expansion ${recentVolExpansionRatio.toFixed(2)}x vs quiet base · Confirm Rs ${confirmLevel.toFixed(1)} (${distToConfirmPct >= 0 ? '+' : ''}${distToConfirmPct.toFixed(1)}%)${input.rsVsNepse20dPct !== undefined && input.rsVsNepse20dPct !== null ? ` · RS20 ${input.rsVsNepse20dPct >= 0 ? '+' : ''}${input.rsVsNepse20dPct.toFixed(1)}%` : ''}`,
     ];
+
+    const alphaTriggerOk =
+      (input.ema20 === null || input.ltp >= input.ema20 * 0.995) &&
+      (input.ema20 === null || input.ema50 === null || input.ema20 >= input.ema50 * 0.992) &&
+      (input.rsVsNepse20dPct === undefined ||
+        input.rsVsNepse20dPct === null ||
+        input.rsVsNepse20dPct >= 0.5) &&
+      tailStats.upDownRatio >= 1.2 &&
+      distToConfirmPct <= 4.5;
 
     const miniBars = toMiniBars(win, 60);
     const cand: BullishPatternCandidateRead = {
@@ -567,9 +618,10 @@ function detectAccumulationToExplosive(
       stage,
       isPreSurge,
       isTriggered:
-        stage === 'Early Ignition' ||
-        stage === 'Breakout Confirmation' ||
-        (stage === 'Pre-Surge Coil' && distToConfirmPct >= -3.5 && recentVolExpansionRatio >= 1.2),
+        alphaTriggerOk &&
+        (stage === 'Early Ignition' ||
+          stage === 'Breakout Confirmation' ||
+          (stage === 'Pre-Surge Coil' && distToConfirmPct >= -3.5 && recentVolExpansionRatio >= 1.2)),
       entryZoneLow,
       entryZoneHigh,
       idealEntry,
@@ -866,6 +918,15 @@ function detectDowntrendToReversal(
   }
   if (input.ltp <= 0 || input.dumpAlertActive) return null;
   if ((input.cdi ?? 0) >= 70) return null;
+  if (input.ema20 !== null && input.ltp < input.ema20 * 0.985) return null;
+  if (
+    input.ema20 !== null &&
+    input.ema50 !== null &&
+    input.ema20 < input.ema50 * 0.96 &&
+    input.ltp < input.ema50
+  ) {
+    return null;
+  }
 
   const win = series.slice(-130);
   const n = win.length;
@@ -896,10 +957,10 @@ function detectDowntrendToReversal(
   if (peakToTroughBars < 10 || drawdownFromPeakPct < 17) return null;
 
   const barsSinceTrough = n - 1 - troughIdx;
-  if (barsSinceTrough < 4) return null;
+  if (barsSinceTrough < 10) return null;
 
   const postTrough = win.slice(troughIdx + 1);
-  if (input.ltp < troughLow * 1.015) return null;
+  if (input.ltp < troughLow * 1.018) return null;
   const postMinLow = Math.min(...postTrough.map((b) => b.low));
   if (postMinLow < troughLow * 0.985) return null;
 
@@ -944,7 +1005,7 @@ function detectDowntrendToReversal(
   const recentVolExpansionRatio = round2(
     Math.max(maxGreenBottomVol, recentVolAvg, input.volume) / downtrendMedianVol
   );
-  if (recentVolExpansionRatio < 1.18 || (bottomStats.upDownRatio < 1.0 && bottomVolClusterDays < 1)) {
+  if (recentVolExpansionRatio < 1.18 || bottomStats.upDownRatio < 1.1) {
     return null;
   }
 
@@ -1022,6 +1083,30 @@ function detectDowntrendToReversal(
 
   const earlyPenalty = stage === 'Extended' ? 30 : 0;
   const sectorBonus = input.sectorPositiveOrLeading ? 3 : 0;
+  const stage2Adj =
+    input.ema20 && input.ema50
+      ? input.ema20 > input.ema50 && input.ltp >= input.ema20
+        ? 7
+        : input.ltp >= input.ema50
+          ? 2
+          : -7
+      : 0;
+  const rsAdj =
+    input.rsVsNepse20dPct !== undefined && input.rsVsNepse20dPct !== null
+      ? input.rsVsNepse20dPct >= 1.0
+        ? 5
+        : input.rsVsNepse20dPct < -1.5
+          ? -6
+          : 0
+      : 0;
+  const upCapAdj =
+    input.upsideCaptureRatio !== undefined && input.upsideCaptureRatio !== null
+      ? input.upsideCaptureRatio >= 1.05
+        ? 4
+        : input.upsideCaptureRatio < 0.75
+          ? -4
+          : 0
+      : 0;
   const compositeScore = round2(
     clamp(
       accumulationQuality * 0.24 +
@@ -1029,7 +1114,10 @@ function detectDowntrendToReversal(
         priceStructure * 0.2 +
         breakoutPotential * 0.18 +
         riskRewardScore * 0.14 +
-        sectorBonus -
+        sectorBonus +
+        stage2Adj +
+        rsAdj +
+        upCapAdj -
         earlyPenalty,
       0,
       98
@@ -1038,8 +1126,8 @@ function detectDowntrendToReversal(
 
   const highlights: string[] = [
     `Reversing after -${drawdownFromPeakPct.toFixed(1)}% downtrend (Peak Rs ${peakHigh.toFixed(0)} → Bottom Rs ${troughLow.toFixed(0)})`,
-    `Confirmed Higher Low Rs ${recentSwingLow.toFixed(1)} (+${higherLowRatioPct.toFixed(1)}% above trough) · ${bottomVolClusterDays} green volume cluster day(s)`,
-    `Bottom Vol surge ${recentVolExpansionRatio.toFixed(2)}x vs downtrend quiet norm · Neckline Confirm Rs ${confirmLevel.toFixed(1)} (${distToConfirmPct >= 0 ? '+' : ''}${distToConfirmPct.toFixed(1)}%)`,
+    `Confirmed Higher Low Rs ${recentSwingLow.toFixed(1)} (+${higherLowRatioPct.toFixed(1)}% above trough, ${barsSinceTrough}D base) · ${bottomVolClusterDays} green volume cluster day(s)`,
+    `Bottom Vol surge ${recentVolExpansionRatio.toFixed(2)}x (Up/Down ${bottomStats.upDownRatio.toFixed(2)}x) · Neckline Confirm Rs ${confirmLevel.toFixed(1)} (${distToConfirmPct >= 0 ? '+' : ''}${distToConfirmPct.toFixed(1)}%)`,
   ];
 
   // Sample downtrend portion if peak-to-now exceeds 65 bars so peak + full bottom + reversal fit cleanly
@@ -1066,15 +1154,28 @@ function detectDowntrendToReversal(
   const relPeakIdx = selectedIndices.indexOf(peakIdx - startSlice);
   const relTroughIdx = selectedIndices.indexOf(troughIdx - startSlice);
 
+  const stage2TriggerOk =
+    barsSinceTrough >= 14 &&
+    (input.ema20 === null || input.ltp >= input.ema20) &&
+    (input.ema20 === null ||
+      input.ema50 === null ||
+      input.ema20 >= input.ema50 * 0.99 ||
+      input.ltp >= input.ema50 * 1.005) &&
+    bottomStats.upDownRatio >= 1.2 &&
+    (input.rsVsNepse20dPct === undefined ||
+      input.rsVsNepse20dPct === null ||
+      input.rsVsNepse20dPct >= 0.5);
+
   return {
     category: 'downtrend_reversal',
     patternTitle: 'Downtrend → Bullish Reversal',
     stage,
     isPreSurge,
     isTriggered:
-      stage === 'Early Ignition' ||
-      stage === 'Breakout Confirmation' ||
-      (stage === 'Pre-Surge Coil' && bottomVolClusterDays >= 1 && distToConfirmPct >= -4.5),
+      stage2TriggerOk &&
+      (stage === 'Early Ignition' ||
+        stage === 'Breakout Confirmation' ||
+        (stage === 'Pre-Surge Coil' && bottomVolClusterDays >= 1 && distToConfirmPct >= -4.5)),
     entryZoneLow,
     entryZoneHigh,
     idealEntry,

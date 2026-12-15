@@ -162,6 +162,7 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
   const { watchlist, addSymbol: addToWatchlist } = useWatchlist();
 
   const [activeDeskTab, setActiveDeskTab] = useState<DeskTab>('today');
+  const [activeSignalTab, setActiveSignalTab] = useState<RecommendationTabId>('top_picks');
   const [showMoreTools, setShowMoreTools] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -1697,7 +1698,7 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
         </div>
       )}
 
-      {/* Clean Primary Navigation (4 core workspaces + quiet More Tools drawer) */}
+      {/* Clean Primary Navigation (Core workspaces + More Tools drawer) */}
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -1705,6 +1706,13 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
               {(
                 [
                   { id: 'today', label: 'Trade Desk (Max 5)', icon: Zap },
+                  {
+                    id: 'nepse_alpha_shortcut',
+                    label: `NEPSE Alpha${intelData ? ` (${intelData.tabs.nepse_alpha_leaders?.length ?? 0})` : ''}`,
+                    icon: Sparkles,
+                  },
+                  { id: 'recommendations', label: 'Signal Tabs (14)', icon: TrendingUp },
+                  { id: 'backtest_radar', label: 'Backtest & Radar', icon: Crosshair },
                   { id: 'floorsheet_nd', label: `Broker & Float (${intelWindowDays}D)`, icon: Layers },
                   { id: 'holdings', label: `Holdings (${holdings.length})`, icon: ShieldCheck },
                   {
@@ -1713,19 +1721,42 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
                     icon: Award,
                   },
                   { id: 'journal', label: `Journal (${journal.length})`, icon: Scale },
-                ] as Array<{ id: DeskTab; label: string; icon: React.ComponentType<{ className?: string }> }>
+                ] as Array<{
+                  id: DeskTab | 'nepse_alpha_shortcut';
+                  label: string;
+                  icon: React.ComponentType<{ className?: string }>;
+                }>
               ).map((t) => {
                 const Icon = t.icon;
-                const active = activeDeskTab === t.id;
+                const active =
+                  t.id === 'nepse_alpha_shortcut'
+                    ? activeDeskTab === 'recommendations' && activeSignalTab === 'nepse_alpha_leaders'
+                    : t.id === 'recommendations'
+                      ? activeDeskTab === 'recommendations' && activeSignalTab !== 'nepse_alpha_leaders'
+                      : activeDeskTab === t.id;
                 return (
                   <button
                     key={t.id}
                     type="button"
-                    onClick={() => setActiveDeskTab(t.id)}
+                    onClick={() => {
+                      if (t.id === 'nepse_alpha_shortcut') {
+                        setActiveSignalTab('nepse_alpha_leaders');
+                        setActiveDeskTab('recommendations');
+                      } else {
+                        if (t.id === 'recommendations' && activeSignalTab === 'nepse_alpha_leaders') {
+                          setActiveSignalTab('top_picks');
+                        }
+                        setActiveDeskTab(t.id);
+                      }
+                    }}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium whitespace-nowrap shrink-0 transition-colors ${
                       active
-                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
-                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100'
+                        ? t.id === 'nepse_alpha_shortcut'
+                          ? 'bg-emerald-600 text-white shadow-xs'
+                          : 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs'
+                        : t.id === 'nepse_alpha_shortcut'
+                          ? 'text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50/80 dark:hover:bg-emerald-950/30'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -1740,9 +1771,7 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
               onClick={() => setShowMoreTools((v) => !v)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                 showMoreTools ||
-                activeDeskTab === 'recommendations' ||
                 activeDeskTab === 'multi_paper' ||
-                activeDeskTab === 'backtest_radar' ||
                 activeDeskTab === 'deployer'
                   ? 'border-blue-300 dark:border-blue-800 bg-blue-50/70 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300'
                   : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -1779,16 +1808,12 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
         </div>
 
         {(showMoreTools ||
-          activeDeskTab === 'recommendations' ||
           activeDeskTab === 'multi_paper' ||
-          activeDeskTab === 'backtest_radar' ||
           activeDeskTab === 'deployer') && (
           <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs">
             {(
               [
-                { id: 'recommendations', label: 'Signal Tabs', icon: TrendingUp },
                 { id: 'multi_paper', label: 'Multi-Paper Lab', icon: Briefcase },
-                { id: 'backtest_radar', label: 'Backtest & Radar', icon: Crosshair },
                 { id: 'deployer', label: 'Capital Deployer', icon: Rocket },
               ] as Array<{ id: DeskTab; label: string; icon: React.ComponentType<{ className?: string }> }>
             ).map((t) => {
@@ -1814,7 +1839,7 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
         )}
       </div>
 
-      {/* NEW: LIVE RECOMMENDATIONS 11-TAB CENTER */}
+      {/* NEW: LIVE RECOMMENDATIONS 14-TAB CENTER */}
       {activeDeskTab === 'recommendations' && (
         <LiveRecommendationsTabsPanel
           intel={intelData}
@@ -1833,6 +1858,8 @@ export const PortfolioTradeDeskView: React.FC<PortfolioTradeDeskViewProps> = ({
           onInspectInAnalyzer={onInspectInAnalyzer}
           onOpenValuation={onOpenValuation}
           onOpenRiskModal={(sym) => void openRiskModal(sym)}
+          activeTab={activeSignalTab}
+          onTabChange={setActiveSignalTab}
         />
       )}
 

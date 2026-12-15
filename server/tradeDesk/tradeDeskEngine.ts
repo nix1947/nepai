@@ -44,6 +44,7 @@ import { buildNDayFloorsheetUniverse } from '../floorSheet/nDayFloorsheetEngine.
 import { buildPhase2StockUniverse } from '../floorSheet/phase2ConfigAndMetrics.ts';
 import type { NDayFloorsheetSymbolIntel } from '../../src/types/tradeDeskIntel.ts';
 import { detectBullishBreakoutPatterns } from './patternBreakoutScanner.ts';
+import { runAdvancedWalkForwardBacktest } from '../live/advancedBacktester.ts';
 import {
   computeAfterCostRr,
   computeNepseCircuitLimits,
@@ -59,6 +60,85 @@ import {
   buildStockDecisionDashboard,
   createDecisionDashboardContext,
 } from './decisionDashboardBuilder.ts';
+
+type WinRateBoostCacheEntry = {
+  key: string;
+  sessionsAnalyzed: number;
+  baselineStrategyName: string;
+  baselineWinRatePct: number;
+  baselineBeatNepsePct: number;
+  tripleLockWinRatePct: number;
+  tripleLockBeatNepsePct: number;
+  tripleLockOosWinRatePct: number;
+  tripleLockOosBeatNepsePct: number;
+  tripleLockAvgNetReturnPct: number;
+  tripleLockProfitFactor: number | null;
+  tripleLockTrades: number;
+  winRateLiftPp: number;
+  ruleSummary: string;
+};
+
+const winRateBoostCacheByStore = new WeakMap<MarketStore, WinRateBoostCacheEntry>();
+
+function getCachedWinRateBoostProof(
+  marketStore: MarketStore,
+  floorSheetStore?: FloorSheetStore
+): WinRateBoostCacheEntry {
+  const dates = marketStore.getDates();
+  const key = `${dates.length}|${dates[0] ?? ''}|${dates[dates.length - 1] ?? ''}`;
+  const cached = winRateBoostCacheByStore.get(marketStore);
+  if (cached && cached.key === key) {
+    return cached;
+  }
+
+  const lb = Math.max(25, Math.min(95, dates.length > 50 ? 95 : dates.length));
+  const baseline = runAdvancedWalkForwardBacktest(
+    marketStore,
+    {
+      strategyId: 'triple_lock_win_max',
+      lookbackSessions: lb,
+      holdingDays: 15,
+      stopLossPct: 7,
+      takeProfitPct: 16,
+      enableScaleOutLock: false,
+    },
+    floorSheetStore
+  );
+  const tripleLock = runAdvancedWalkForwardBacktest(
+    marketStore,
+    {
+      strategyId: 'triple_lock_win_max',
+      lookbackSessions: lb,
+      holdingDays: 15,
+      stopLossPct: 7,
+      takeProfitPct: 16,
+      enableScaleOutLock: true,
+      t1ScaleOutPct: 4.5,
+      breakevenFloorPct: 2.0,
+    },
+    floorSheetStore
+  );
+
+  const entry: WinRateBoostCacheEntry = {
+    key,
+    sessionsAnalyzed: tripleLock.sessionsEvaluated || dates.length,
+    baselineStrategyName: 'Single-Exit Stage-2 Breakout (No T1 Lock)',
+    baselineWinRatePct: baseline.winRatePct,
+    baselineBeatNepsePct: baseline.beatNepseWinRatePct,
+    tripleLockWinRatePct: tripleLock.winRatePct,
+    tripleLockBeatNepsePct: tripleLock.beatNepseWinRatePct,
+    tripleLockOosWinRatePct: tripleLock.outOfSampleStats.winRatePct,
+    tripleLockOosBeatNepsePct: tripleLock.outOfSampleStats.beatNepseWinRatePct,
+    tripleLockAvgNetReturnPct: tripleLock.avgNetReturnPct,
+    tripleLockProfitFactor: tripleLock.profitFactor,
+    tripleLockTrades: tripleLock.totalTrades,
+    winRateLiftPp: round2(tripleLock.winRatePct - baseline.winRatePct),
+    ruleSummary:
+      'Stage-2 EMA20 > EMA50 · Rs 1 Cr+ Turnover · RS20 >= +2% · Up/Down Vol >= 1.25x · Quiet Coil · Sell 50% @ T1 (+4.5%) & Ratchet SL to +2.0% Net-Green Floor',
+  };
+  winRateBoostCacheByStore.set(marketStore, entry);
+  return entry;
+}
 
 export interface DeskHeldHoldingInput {
   symbol: string;
@@ -1166,6 +1246,59 @@ export function buildTradeDeskRecommendations(params: {
   const marketDatesNow = params.marketStore.getDates();
   const marketFingerprint = `${marketDatesNow.length}|${marketDatesNow[marketDatesNow.length - 1] ?? ''}`;
 
+  // Equal-weight NEPSE daily/5D/20D benchmark return map for causal relative strength & upside capture
+  const eqRetByDate = new Map<string, number>();
+  const priorBenchDates = marketDatesNow.filter((d) => d < tradingDate).slice(-45);
+  const benchDailyRets: number[] = [];
+  for (const d of priorBenchDates) {
+    const dayRows = params.marketStore.getDayPrices(d, false);
+    let rSum = 0;
+    let rCnt = 0;
+    for (const r of dayRows) {
+      if (r.close <= 0) continue;
+      const rc =
+        typeof r.diff_pct === 'number' && Number.isFinite(r.diff_pct)
+          ? r.diff_pct
+          : r.prev_close > 0
+            ? ((r.close - r.prev_close) / r.prev_close) * 100
+            : null;
+      if (rc !== null && Number.isFinite(rc) && Math.abs(rc) <= 11) {
+        rSum += rc;
+        rCnt += 1;
+      }
+    }
+    if (rCnt > 0) {
+      const avg = rSum / rCnt;
+      eqRetByDate.set(d, avg);
+      benchDailyRets.push(avg);
+    }
+  }
+  const todayEqRet =
+    snap?.summary.nepseIndex?.perChange !== null && snap?.summary.nepseIndex?.perChange !== undefined
+      ? snap.summary.nepseIndex.perChange
+      : snap && snap.stocks.length > 0
+        ? snap.stocks.reduce((a, b) => a + b.changePct, 0) / snap.stocks.length
+        : null;
+  if (todayEqRet !== null && Number.isFinite(todayEqRet)) {
+    eqRetByDate.set(tradingDate, todayEqRet);
+    benchDailyRets.push(todayEqRet);
+  }
+  const bench5Slice = benchDailyRets.slice(-5);
+  const bench10Slice = benchDailyRets.slice(-10);
+  const bench20Slice = benchDailyRets.slice(-20);
+  const nepse5dBenchPct =
+    bench5Slice.length >= 3
+      ? round2((bench5Slice.reduce((acc, r) => acc * (1 + r / 100), 1) - 1) * 100)
+      : null;
+  const nepse10dBenchPct =
+    bench10Slice.length >= 4
+      ? round2((bench10Slice.reduce((acc, r) => acc * (1 + r / 100), 1) - 1) * 100)
+      : null;
+  const nepse20dBenchPct =
+    bench20Slice.length >= 5
+      ? round2((bench20Slice.reduce((acc, r) => acc * (1 + r / 100), 1) - 1) * 100)
+      : null;
+
   let floorMap = new Map<
     string,
     {
@@ -1500,6 +1633,20 @@ export function buildTradeDeskRecommendations(params: {
   const candidates: TradeDeskRecommendation[] = [];
   const sellItems: TradeDeskSellItem[] = [];
   const profitLockAdvisories: ProfitLockAdvisory[] = [];
+  const sectorRet20Agg = new Map<string, { sum: number; count: number }>();
+  const tripleLockRawBySym = new Map<
+    string,
+    {
+      avgTurn20Cr: number;
+      avgAbsMove20Pct: number;
+      turnAccel: number;
+      ret20dPct: number | null;
+      rs20Pct: number | null;
+      rs5Pct: number | null;
+      upDownVol20Ratio: number | null;
+      upsideCaptureRatio: number | null;
+    }
+  >();
 
   // Cache per-symbol evaluation context for held/paper Portfolio Evaluator
   const evalCtxBySym = new Map<
@@ -1633,6 +1780,107 @@ export function buildTradeDeskRecommendations(params: {
     const ret3dPct = computeHorizonReturn(fullSeries, 3);
     const ret5dPct = computeHorizonReturn(fullSeries, 5);
     const ret7dPct = computeHorizonReturn(fullSeries, 7);
+    const ret20dPct = computeHorizonReturn(fullSeries, 20);
+    const rsVsNepse5dPct =
+      ret5dPct !== null && nepse5dBenchPct !== null
+        ? round2(ret5dPct - nepse5dBenchPct)
+        : ret5dPct;
+    const rsVsNepse20dPct =
+      ret20dPct !== null && nepse20dBenchPct !== null
+        ? round2(ret20dPct - nepse20dBenchPct)
+        : ret20dPct;
+
+    const effLast20 = fullSeries.slice(-20);
+    let upVol20 = 0;
+    let downVol20 = 0;
+    let absMoveSum20 = 0;
+    let turnSum20 = 0;
+    for (let k = 0; k < effLast20.length; k++) {
+      const b = effLast20[k];
+      const prevC =
+        k > 0
+          ? effLast20[k - 1].close
+          : fullSeries[fullSeries.length - effLast20.length - 1]?.close ?? b.open;
+      const bChg = b.diff_pct ?? (prevC > 0 ? ((b.close - prevC) / prevC) * 100 : 0);
+      if (bChg > 0.1) upVol20 += b.volume;
+      else if (bChg < -0.1) downVol20 += b.volume;
+      absMoveSum20 += Math.abs(bChg);
+      turnSum20 += b.turnover > 0 ? b.turnover : b.close * b.volume;
+    }
+    const upDownVol20Ratio = effLast20.length >= 8 ? round2(upVol20 / Math.max(1, downVol20)) : null;
+    const avgTurn20Cr =
+      effLast20.length > 0 ? round2(turnSum20 / effLast20.length / 1e7) : round2(s.turnoverCr);
+    const avgAbsMove20Pct =
+      effLast20.length > 0 ? round2(absMoveSum20 / effLast20.length) : round2(Math.abs(s.changePct));
+    const effLast5 = effLast20.slice(-5);
+    const avgTurn5Cr =
+      effLast5.length > 0
+        ? effLast5.reduce((a, b) => a + (b.turnover > 0 ? b.turnover : b.close * b.volume), 0) /
+          effLast5.length /
+          1e7
+        : avgTurn20Cr;
+    const turnAccel20 = avgTurn20Cr > 0 ? round2(avgTurn5Cr / avgTurn20Cr) : 1;
+
+    if (ret20dPct !== null && s.sector && avgTurn20Cr >= 0.15) {
+      const secAgg = sectorRet20Agg.get(s.sector) ?? { sum: 0, count: 0 };
+      secAgg.sum += ret20dPct;
+      secAgg.count += 1;
+      sectorRet20Agg.set(s.sector, secAgg);
+    }
+
+    const effLast40 = fullSeries.slice(-40);
+    let upCapNepseSum = 0;
+    let upCapSymSum = 0;
+    let upCapDays = 0;
+    for (let k = 0; k < effLast40.length; k++) {
+      const b = effLast40[k];
+      const prevC =
+        k > 0
+          ? effLast40[k - 1].close
+          : fullSeries[fullSeries.length - effLast40.length - 1]?.close ?? b.open;
+      const bChg = b.diff_pct ?? (prevC > 0 ? ((b.close - prevC) / prevC) * 100 : 0);
+      const nepseDChg = eqRetByDate.get(b.date) ?? 0;
+      if (nepseDChg > 0.1) {
+        upCapNepseSum += nepseDChg;
+        upCapSymSum += bChg;
+        upCapDays += 1;
+      }
+    }
+    const upsideCaptureRatio =
+      upCapDays >= 2 && upCapNepseSum > 0.2 ? round2(upCapSymSum / upCapNepseSum) : null;
+
+    tripleLockRawBySym.set(s.symbol, {
+      avgTurn20Cr,
+      avgAbsMove20Pct,
+      turnAccel: turnAccel20,
+      ret20dPct,
+      rs20Pct: rsVsNepse20dPct,
+      rs5Pct: rsVsNepse5dPct,
+      upDownVol20Ratio,
+      upsideCaptureRatio,
+    });
+
+    let consol35RangePct: number | null = null;
+    let distFromConsol35AvgPct: number | null = null;
+    if ((hist?.priorBars.length ?? 0) >= 20 && hist) {
+      const cLen = Math.min(35, hist.priorBars.length);
+      const cSlice = hist.priorBars.slice(-cLen);
+      const cHi = Math.max(...cSlice.map((b) => b.high));
+      const cLo = Math.min(...cSlice.map((b) => b.low));
+      if (cLo > 0) {
+        consol35RangePct = round2(((cHi - cLo) / cLo) * 100);
+        const vSum = cSlice.reduce((a, b) => a + b.volume, 0);
+        const tSum = cSlice.reduce((a, b) => a + b.turnover, 0);
+        const avgP =
+          vSum > 0
+            ? tSum / vSum
+            : cSlice.reduce((a, b) => a + b.close, 0) / Math.max(1, cSlice.length);
+        if (avgP > 0) {
+          distFromConsol35AvgPct = round2(((s.ltp - avgP) / avgP) * 100);
+        }
+      }
+    }
+
     const horizonAnchor = computeHorizonAnchor(fullSeries, lookbackDays);
     const windowReturnPct =
       lookbackDays === 1 ? ret1dPct : horizonAnchor.movePct;
@@ -2341,6 +2589,9 @@ export function buildTradeDeskRecommendations(params: {
         leadingSectorSet.has(s.sector) || (secRotPre?.avgChangePct ?? -1) >= 0,
       dumpAlertActive: Boolean(p2Row?.dumpAlert.active),
       sampleCapitalNpr: deployBudgetNpr * 0.25,
+      rsVsNepse20dPct,
+      rsVsNepse5dPct,
+      upsideCaptureRatio,
     });
 
     // =========================================================================
@@ -3206,6 +3457,49 @@ export function buildTradeDeskRecommendations(params: {
       );
     }
 
+    // F. Empirical Alpha Outperformance Edge (RS20 vs NEPSE, Up/Down Vol, Upside Capture, 35D Consol 2–3% Breakout)
+    if (rsVsNepse20dPct !== null) {
+      if (rsVsNepse20dPct >= 3.0) {
+        winPts += 8;
+        edgeReasons.push(`Strong NEPSE Alpha Leader (+${rsVsNepse20dPct.toFixed(1)}% 20D RS vs NEPSE)`);
+      } else if (rsVsNepse20dPct >= 1.5) {
+        winPts += 5;
+        edgeReasons.push(`Positive 20D RS vs NEPSE (+${rsVsNepse20dPct.toFixed(1)}%)`);
+      } else if (rsVsNepse20dPct < -2.0) {
+        winPts -= 6;
+      }
+    }
+    if (upDownVol20Ratio !== null) {
+      if (upDownVol20Ratio >= 1.5) winPts += 6;
+      else if (upDownVol20Ratio >= 1.2) winPts += 4;
+      else if (upDownVol20Ratio < 0.85) winPts -= 4;
+    }
+    if (upsideCaptureRatio !== null) {
+      if (upsideCaptureRatio >= 1.2) {
+        winPts += 5;
+        edgeReasons.push(`High NEPSE Uptrend Capture (${upsideCaptureRatio.toFixed(2)}x on green market days)`);
+      } else if (upsideCaptureRatio >= 1.0) {
+        winPts += 2;
+      } else if (upsideCaptureRatio < 0.7) {
+        winPts -= 4;
+      }
+    }
+    if (
+      consol35RangePct !== null &&
+      consol35RangePct <= 24 &&
+      distFromConsol35AvgPct !== null &&
+      distFromConsol35AvgPct >= 1.5 &&
+      distFromConsol35AvgPct <= 4.2 &&
+      aboveEma20 &&
+      emaAligned
+    ) {
+      const bonus = distFromConsol35AvgPct >= 2.0 && distFromConsol35AvgPct <= 3.2 ? 9 : 6;
+      winPts += bonus;
+      edgeReasons.push(
+        `35D Long-Consol (${consol35RangePct.toFixed(1)}% range) +${distFromConsol35AvgPct.toFixed(2)}% above avg price`
+      );
+    }
+
     const winProbabilityScore = round2(clamp(winPts, 0, 95));
 
     emittedCandidate = {
@@ -3364,6 +3658,11 @@ export function buildTradeDeskRecommendations(params: {
         isAccum2To3PctZone,
         isLargeBrokerAccum,
         isLeadingSector,
+        rsVsNepse20dPct,
+        upDownVol20Ratio,
+        upsideCaptureRatio,
+        consol35RangePct,
+        distFromConsol35AvgPct,
         isSupportLineBreakout,
         supportLinePrice,
         supportLineSource,
@@ -3442,6 +3741,124 @@ export function buildTradeDeskRecommendations(params: {
     };
     candidates.push(emittedCandidate);
     recordEvalCtx();
+  }
+
+  // Enrich every candidate with causal Triple-Lock Win-Rate Maximizer gates & 50% T1 Scale-Out Ratchet plan
+  for (let idx = 0; idx < candidates.length; idx++) {
+    const c = candidates[idx];
+    const tl = tripleLockRawBySym.get(c.symbol);
+    const secBucket = sectorRet20Agg.get(c.sector);
+    const sectorRs20Pct =
+      secBucket && secBucket.count > 0 && nepse20dBenchPct !== null
+        ? round2(secBucket.sum / secBucket.count - nepse20dBenchPct)
+        : secBucket && secBucket.count > 0
+          ? round2(secBucket.sum / secBucket.count)
+          : null;
+
+    const ema20V = c.technical.ema20;
+    const ema50V = c.technical.ema50;
+    const avgTurn20Cr = tl?.avgTurn20Cr ?? c.live.turnoverCr;
+    const avgAbsMove20Pct = tl?.avgAbsMove20Pct ?? Math.abs(c.live.changePct);
+    const turnAccel = tl?.turnAccel ?? 1;
+    const rs20Pct = tl?.rs20Pct ?? null;
+    const rs5Pct = tl?.rs5Pct ?? null;
+    const udvRatio = tl?.upDownVol20Ratio ?? null;
+    const upCap = tl?.upsideCaptureRatio ?? null;
+
+    const stage2UptrendOk =
+      ema20V !== null &&
+      ema50V !== null &&
+      ema20V > ema50V &&
+      c.live.ltp >= ema20V * 0.975 &&
+      c.live.ltp <= ema20V * 1.045;
+    const leadingSectorOk =
+      (sectorRs20Pct !== null && sectorRs20Pct >= -0.3) ||
+      c.sectorAlignmentTag === 'Leading Sector';
+    const rsAndVolumeOk =
+      (rs20Pct ?? -99) >= 2.0 &&
+      (rs5Pct ?? -99) >= -0.5 &&
+      (udvRatio ?? 0) >= 1.25 &&
+      avgTurn20Cr >= 1.0 &&
+      turnAccel >= 0.8;
+    const quietCoilOk =
+      avgAbsMove20Pct <= 1.75 &&
+      c.live.changePct >= -2.0 &&
+      c.live.changePct <= 3.0;
+    const regimeGateOk =
+      (nepse10dBenchPct ?? 0) > -2.0 ||
+      ((rs20Pct ?? -99) >= 4.5 && (rs5Pct ?? -99) >= 1.0);
+    const cleanRiskOk =
+      regimeGateOk &&
+      (c.plan.netRr ?? 0) >= 1.4 &&
+      !c.fundamental.lockInOverhangFlag &&
+      c.fundamental.regulatoryStanding !== 'Alert';
+
+    const passedGates =
+      (stage2UptrendOk ? 1 : 0) +
+      (leadingSectorOk ? 1 : 0) +
+      (rsAndVolumeOk ? 1 : 0) +
+      (quietCoilOk ? 1 : 0) +
+      (cleanRiskOk ? 1 : 0);
+    const qualified = passedGates === 5;
+
+    const idealE = Math.max(10, c.plan.idealEntry);
+    const scaleOutT1Price = roundToNepseTick(idealE * 1.045);
+    const breakevenRatchetStop = roundToNepseTick(idealE * 1.02);
+    const t2RunnerPrice = roundToNepseTick(Math.max(c.plan.target1, idealE * 1.16));
+    const sampleBuy = calcNepseBuyCost(100, idealE);
+    const sampleT1Sell = calcNepseSellProceeds(100, scaleOutT1Price, sampleBuy.total, 0, 0.075);
+    const sampleBeSell = calcNepseSellProceeds(100, breakevenRatchetStop, sampleBuy.total, 0, 0.075);
+    const scaleOutT1NetPct =
+      sampleBuy.total > 0 ? round2((sampleT1Sell.netProfit / sampleBuy.total) * 100) : 3.2;
+    const beNetPct =
+      sampleBuy.total > 0 ? round2((sampleBeSell.netProfit / sampleBuy.total) * 100) : 0.7;
+    const breakevenProtectedGainPct = round2((scaleOutT1NetPct + beNetPct) / 2);
+
+    const tlScore = round2(
+      clamp(
+        passedGates * 14 +
+          (upCap !== null ? clamp(upCap, 0.5, 2.2) * 8 : 7) +
+          (rs20Pct !== null ? clamp(rs20Pct, -2, 12) * 0.9 : 0) +
+          (udvRatio !== null ? clamp((udvRatio - 1) * 8, 0, 8) : 0),
+        10,
+        99
+      )
+    );
+
+    const gateDetails: string[] = [
+      `${stage2UptrendOk ? 'PASS' : 'MISS'} Stage-2 Coil: EMA20${ema20V ? ` (${ema20V.toFixed(1)})` : ''} > EMA50${ema50V ? ` (${ema50V.toFixed(1)})` : ''}, LTP near EMA20`,
+      `${leadingSectorOk ? 'PASS' : 'MISS'} Sector Tailwind: ${c.sector} 20D RS ${sectorRs20Pct !== null ? `${sectorRs20Pct >= 0 ? '+' : ''}${sectorRs20Pct.toFixed(1)}%` : 'N/A'}`,
+      `${rsAndVolumeOk ? 'PASS' : 'MISS'} Institutional RS + Flow: RS20 ${rs20Pct !== null ? `${rs20Pct >= 0 ? '+' : ''}${rs20Pct.toFixed(1)}%` : 'N/A'} · Up/Down Vol ${udvRatio !== null ? `${udvRatio.toFixed(2)}x` : 'N/A'} · 20D Turn Rs ${avgTurn20Cr.toFixed(2)} Cr`,
+      `${quietCoilOk ? 'PASS' : 'MISS'} Quiet Entry Coil: 20D Avg Move ${avgAbsMove20Pct.toFixed(2)}% (<=1.75%), Today ${c.live.changePct >= 0 ? '+' : ''}${c.live.changePct.toFixed(2)}%`,
+      `${cleanRiskOk ? 'PASS' : 'MISS'} Regime & Clean Risk: NEPSE 10D ${nepse10dBenchPct !== null ? `${nepse10dBenchPct >= 0 ? '+' : ''}${nepse10dBenchPct.toFixed(1)}%` : 'N/A'} · Net R:R ${(c.plan.netRr ?? 0).toFixed(2)}x`,
+    ];
+
+    candidates[idx] = {
+      ...c,
+      tripleLockEdge: {
+        qualified,
+        passedGates,
+        score: tlScore,
+        stage2UptrendOk,
+        leadingSectorOk,
+        rsAndVolumeOk,
+        quietCoilOk,
+        cleanRiskOk,
+        avgTurn20Cr,
+        avgAbsMove20Pct,
+        rs20Pct,
+        rs5Pct,
+        sectorRs20Pct,
+        upDownVol20Ratio: udvRatio,
+        upsideCaptureRatio: upCap,
+        scaleOutT1Price,
+        scaleOutT1NetPct,
+        breakevenRatchetStop,
+        breakevenProtectedGainPct,
+        t2RunnerPrice,
+        gateDetails,
+      },
+    };
   }
 
   const sizeScriptWithBudget = (
@@ -4007,17 +4424,37 @@ export function buildTradeDeskRecommendations(params: {
         : c.sectorAlignmentTag === 'Neutral Sector'
           ? 5
           : -6;
-    const techPosPts = (c.technical.aboveEma20 ? 6 : 0) + (c.technical.emaAligned ? 5 : 0) + (isTightBase ? 4 : 0);
-    return round2(winEdge * 0.65 + coilPts + sweetSpotBonus + volBoPts + secPts + techPosPts + c.confidencePct * 0.2);
+    const techPosPts =
+      (c.technical.aboveEma20 ? 6 : 0) + (c.technical.emaAligned ? 5 : 0) + (isTightBase ? 4 : 0);
+    const alphaPts =
+      ((c.freshBreakoutEdge?.rsVsNepse20dPct ?? 0) >= 1.5 ? 10 : 0) +
+      ((c.freshBreakoutEdge?.upsideCaptureRatio ?? 1) >= 1.15 ? 7 : 0) +
+      ((c.freshBreakoutEdge?.upDownVol20Ratio ?? 1) >= 1.2 ? 6 : 0) +
+      ((c.freshBreakoutEdge?.consol35RangePct ?? 99) <= 24 &&
+      (c.freshBreakoutEdge?.distFromConsol35AvgPct ?? 99) >= 1.5 &&
+      (c.freshBreakoutEdge?.distFromConsol35AvgPct ?? 99) <= 4.2
+        ? 10
+        : 0);
+    return round2(
+      winEdge * 0.65 + coilPts + sweetSpotBonus + volBoPts + secPts + techPosPts + alphaPts + c.confidencePct * 0.2
+    );
   };
 
   const strictFresh2To3Pool = [...candidates]
     .filter((c) => {
       const fe = c.freshBreakoutEdge;
+      const has35ConsolSweet =
+        fe?.consol35RangePct !== null &&
+        fe?.consol35RangePct !== undefined &&
+        fe.consol35RangePct <= 24 &&
+        fe.distFromConsol35AvgPct !== null &&
+        fe.distFromConsol35AvgPct !== undefined &&
+        fe.distFromConsol35AvgPct >= 1.5 &&
+        fe.distFromConsol35AvgPct <= 4.2;
       return (
-        Boolean(fe?.isConsolidated) &&
+        (Boolean(fe?.isConsolidated) || has35ConsolSweet) &&
         Boolean(fe?.isVolumeBreakout) &&
-        Boolean(fe?.isFresh2To3PctMove) &&
+        (Boolean(fe?.isFresh2To3PctMove) || has35ConsolSweet) &&
         c.technical.aboveEma20 &&
         c.live.closePosPct >= 52 &&
         (c.plan.netRr ?? 0) >= 1.65
@@ -4029,6 +4466,8 @@ export function buildTradeDeskRecommendations(params: {
           (a.freshBreakoutEdge?.sweetSpotBand === 'EXACT_2_3_PCT' ? 1 : 0) ||
         (b.freshBreakoutEdge?.winProbabilityScore ?? 0) -
           (a.freshBreakoutEdge?.winProbabilityScore ?? 0) ||
+        (b.freshBreakoutEdge?.rsVsNepse20dPct ?? 0) -
+          (a.freshBreakoutEdge?.rsVsNepse20dPct ?? 0) ||
         b.confidencePct - a.confidencePct
     );
 
@@ -4134,6 +4573,8 @@ export function buildTradeDeskRecommendations(params: {
       (a.freshBreakoutEdge?.isLeadingSector ? 1 : 0) ||
     (b.freshBreakoutEdge?.winProbabilityScore ?? 0) -
       (a.freshBreakoutEdge?.winProbabilityScore ?? 0) ||
+    (b.freshBreakoutEdge?.rsVsNepse20dPct ?? 0) -
+      (a.freshBreakoutEdge?.rsVsNepse20dPct ?? 0) ||
     b.confidencePct - a.confidencePct;
 
   for (const item of [...sniperTier1].sort(rankSniper)) {
@@ -4166,8 +4607,17 @@ export function buildTradeDeskRecommendations(params: {
   const supportLinePool = [...candidates]
     .filter((c) => {
       const fe = c.freshBreakoutEdge;
+      const has35SupportBreak =
+        fe?.consol35RangePct !== null &&
+        fe?.consol35RangePct !== undefined &&
+        fe.consol35RangePct <= 24 &&
+        fe.distFromConsol35AvgPct !== null &&
+        fe.distFromConsol35AvgPct !== undefined &&
+        fe.distFromConsol35AvgPct >= 1.5 &&
+        fe.distFromConsol35AvgPct <= 4.2 &&
+        c.technical.aboveEma20;
       return (
-        Boolean(fe?.isSupportLineBreakout) &&
+        (Boolean(fe?.isSupportLineBreakout) || has35SupportBreak) &&
         Boolean(fe?.isVolumeBreakout) &&
         c.sectorAlignmentTag !== 'Lagging Sector' &&
         (c.plan.netRr ?? 0) >= 1.6
@@ -4202,6 +4652,46 @@ export function buildTradeDeskRecommendations(params: {
     '4–12 Weeks',
     5
   );
+
+  const tripleLockPool = [...candidates]
+    .filter((c) => {
+      const tl = c.tripleLockEdge;
+      return (
+        tl !== undefined &&
+        (tl.qualified || (tl.passedGates >= 4 && tl.stage2UptrendOk && tl.avgTurn20Cr >= 0.8))
+      );
+    })
+    .sort(
+      (a, b) =>
+        (b.tripleLockEdge?.qualified ? 1 : 0) - (a.tripleLockEdge?.qualified ? 1 : 0) ||
+        (b.tripleLockEdge?.passedGates ?? 0) - (a.tripleLockEdge?.passedGates ?? 0) ||
+        (b.tripleLockEdge?.score ?? 0) - (a.tripleLockEdge?.score ?? 0) ||
+        (b.tripleLockEdge?.rs20Pct ?? -99) - (a.tripleLockEdge?.rs20Pct ?? -99) ||
+        b.confidencePct - a.confidencePct
+    )
+    .slice(0, 5);
+  const tripleLockTop5Breakouts = sizeConcentratedGroup(
+    tripleLockPool,
+    '10–18 Sessions (50% @ T1 +4.5% -> BE +2%)',
+    5
+  );
+  const winRateProof = getCachedWinRateBoostProof(params.marketStore, params.floorSheetStore);
+  const winRateBoostSummary: TradeDeskResponse['winRateBoostSummary'] = {
+    tripleLockQualifiedCount: candidates.filter((c) => c.tripleLockEdge?.qualified).length,
+    sessionsAnalyzed: winRateProof.sessionsAnalyzed,
+    baselineStrategyName: winRateProof.baselineStrategyName,
+    baselineWinRatePct: winRateProof.baselineWinRatePct,
+    baselineBeatNepsePct: winRateProof.baselineBeatNepsePct,
+    tripleLockWinRatePct: winRateProof.tripleLockWinRatePct,
+    tripleLockBeatNepsePct: winRateProof.tripleLockBeatNepsePct,
+    tripleLockOosWinRatePct: winRateProof.tripleLockOosWinRatePct,
+    tripleLockOosBeatNepsePct: winRateProof.tripleLockOosBeatNepsePct,
+    tripleLockAvgNetReturnPct: winRateProof.tripleLockAvgNetReturnPct,
+    tripleLockProfitFactor: winRateProof.tripleLockProfitFactor,
+    tripleLockTrades: winRateProof.tripleLockTrades,
+    winRateLiftPp: winRateProof.winRateLiftPp,
+    ruleSummary: winRateProof.ruleSummary,
+  };
 
   const focusedLeadingUsed = Array.from(
     new Set(
@@ -4245,8 +4735,11 @@ export function buildTradeDeskRecommendations(params: {
         const pa = getPat(a)!;
         const pb = getPat(b)!;
         return (
+          (pb.isTriggered ? 1 : 0) - (pa.isTriggered ? 1 : 0) ||
           (pb.isPreSurge ? 1 : 0) - (pa.isPreSurge ? 1 : 0) ||
           pb.scores.compositeScore - pa.scores.compositeScore ||
+          (b.freshBreakoutEdge?.rsVsNepse20dPct ?? 0) -
+            (a.freshBreakoutEdge?.rsVsNepse20dPct ?? 0) ||
           pb.scores.breakoutPotential - pa.scores.breakoutPotential ||
           pb.scores.accumulationQuality - pa.scores.accumulationQuality ||
           b.confidencePct - a.confidencePct
@@ -5140,6 +5633,8 @@ export function buildTradeDeskRecommendations(params: {
     precisionTop5Breakouts,
     supportLineTop5Breakouts,
     bottomBaseTop5Breakouts,
+    tripleLockTop5Breakouts,
+    winRateBoostSummary,
     accumToExplosiveBreakouts,
     downtrendReversalBreakouts,
     positionalTrendPicks,

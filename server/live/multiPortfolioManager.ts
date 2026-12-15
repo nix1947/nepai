@@ -66,7 +66,7 @@ function mapTabToMethodId(tabId?: RecommendationTabId): {
   if (tabId === 'pullback_opportunities') {
     return { methodId: 'pullback_vwap', methodLabel: TRADE_DESK_METHOD_LABELS.pullback_vwap };
   }
-  if (tabId === 'top_picks' || tabId === 'momentum_leaders') {
+  if (tabId === 'top_picks' || tabId === 'momentum_leaders' || tabId === 'nepse_alpha_leaders') {
     return { methodId: 'smart_deployer', methodLabel: TRADE_DESK_METHOD_LABELS.smart_deployer };
   }
   return { methodId: 'manual', methodLabel: TRADE_DESK_METHOD_LABELS.manual };

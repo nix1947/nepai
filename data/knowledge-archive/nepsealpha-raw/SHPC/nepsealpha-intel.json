@@ -3,25 +3,25 @@
   "companyName": "Sanima Mai Hydropower Ltd.",
   "searchUrl": "https://nepsealpha.com/search?q=SHPC",
   "infoUrl": "https://nepsealpha.com/stocks/SHPC/info",
-  "fetchedAt": "2026-12-03T15:10:09.802Z",
+  "fetchedAt": "2026-12-15T10:22:05.071Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hydro Power",
   "listedDate": "2014-01-15",
   "sentimentToday": null,
-  "ltp": 565.5,
-  "changePct": -0.35,
-  "volume": 105642,
-  "asOfDate": "2026-12-03",
-  "marketCapNpr": 21138354430,
+  "ltp": 567,
+  "changePct": -0.19,
+  "volume": 237726,
+  "asOfDate": "2026-12-15",
+  "marketCapNpr": 21194424336,
   "paidUpCapitalNpr": 3737993710,
   "week52HighAdj": 579,
   "week52LowAdj": 484.5,
   "epsTtm": 17.64,
   "epsReported": 56.8,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 32.05,
-  "peAvg3to5Yr": 45.5,
-  "pbRatio": 3.72,
+  "peRatioTtm": 32.14,
+  "peAvg3to5Yr": 45.53,
+  "pbRatio": 3.73,
   "pbAvg3to5Yr": 2.71,
   "roeTtmPct": 11.92,
   "bookValueAdj": 152.11,
@@ -40,25 +40,9 @@
     "lockedShares": 0,
     "lockInEndDate": "2016-10-31",
     "allSharesPublicUnlocked": true,
-    "topBrokers1Y": [
-      {
-        "brokerId": "B55",
-        "unitsLabel": "181K",
-        "estimatedUnits": 180565
-      },
-      {
-        "brokerId": "B94",
-        "unitsLabel": "173K",
-        "estimatedUnits": 173194
-      },
-      {
-        "brokerId": "B92",
-        "unitsLabel": "159K",
-        "estimatedUnits": 158783
-      }
-    ],
-    "mutualFundHoldingLabel": "1.70M",
-    "mutualFundUnits": 1703379
+    "topBrokers1Y": [],
+    "mutualFundHoldingLabel": "1.71M",
+    "mutualFundUnits": 1707822
   },
   "quarterlyPerformance": [
     {
@@ -257,38 +241,49 @@
       "url": "https://nepsealpha.com/announcement/dividend-declaration-np-news-alert-shpc2026-11-18",
       "publishedDate": "2026-11-18",
       "bodyText": null
+    },
+    {
+      "title": "Director change",
+      "url": "https://nepsealpha.com/announcement/director-change-np-news-alert-shpc2026-03-13",
+      "publishedDate": "2026-03-13",
+      "bodyText": null
+    },
+    {
+      "title": "Appointment of Directors",
+      "url": "https://nepsealpha.com/announcement/appointment-of-directors-np-news-alert-shpc2026-04-15",
+      "publishedDate": "2026-04-15",
+      "bodyText": null
     }
   ],
-  "summary": "Sanima Mai Hydropower Ltd. (SHPC) · Hydro Power · LTP Rs 565.5 (-0.35%) · EPS TTM Rs 17.64 / Reported Rs 56.8 (FY-083-084/Q1) · P/E TTM 32.05x vs 3-5Y Avg 45.5x · P/B 3.72x vs 3-5Y Avg 2.71x · 100% Public Free-Float (Lock-in completed)",
+  "summary": "Sanima Mai Hydropower Ltd. (SHPC) · Hydro Power · LTP Rs 567 (-0.19%) · EPS TTM Rs 17.64 / Reported Rs 56.8 (FY-083-084/Q1) · P/E TTM 32.14x vs 3-5Y Avg 45.53x · P/B 3.73x vs 3-5Y Avg 2.71x · 100% Public Free-Float (Lock-in completed)",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 17.64 (+130.15% YoY), BVPS Rs 152.11.",
     "083-084/Q1 Cumulative: Net Profit Rs 53.08 Cr (+222.12% YoY), Revenue Rs 57.84 Cr (+161.37% YoY).",
     "TTM Profitability (083-084/Q1): ROE 11.92%, ROA 10.98%, Net Margin 63.45%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 245.73 · MFI(14) 60.42 · Dividend Yield 2.65%.",
-    "NepseAlpha Valuation: P/E TTM 32.05x (3-5Y Avg 45.5x), P/B 3.72x (3-5Y Avg 2.71x).",
+    "Quant Signals: Graham Number Rs 245.73 · MFI(14) 47.41 · Dividend Yield 2.65%.",
+    "NepseAlpha Valuation: P/E TTM 32.14x (3-5Y Avg 45.53x), P/B 3.73x (3-5Y Avg 2.71x).",
     "52-Week Book-Close Adj Range: Rs 484.5 – Rs 579."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: 100% Public Free-Float (Lock-in completed on 2016-10-31; all shares unified into tradable public pool).",
-    "Top 3 1Y Net Holding Brokers: B55 (181K), B94 (173K), B92 (159K).",
-    "Mutual Fund Holding: 1.70M.",
+    "Mutual Fund Holding: 1.71M.",
     "Governance: Management Head Mr. Grishma Ojha · Registrar Sanima Capital Limited.",
     "NepseAlpha Announcement (2026-01-27): Unclaimed Dividend Notice",
     "NepseAlpha Announcement (2026-02-23): End of force majeure and resumption of Mai & Cascade Plant",
     "NepseAlpha Announcement (2026-11-18): Dividend Declaration"
   ],
   "extractedMetrics": {
-    "ltp": 565.5,
-    "changePct": -0.35,
-    "marketCapNpr": 21138354430,
+    "ltp": 567,
+    "changePct": -0.19,
+    "marketCapNpr": 21194424336,
     "paidUpCapitalNpr": 3737993710,
     "epsTtm": 17.64,
     "epsReported": 56.8,
-    "peRatioTtm": 32.05,
-    "peAvg3to5Yr": 45.5,
-    "pbRatio": 3.72,
+    "peRatioTtm": 32.14,
+    "peAvg3to5Yr": 45.53,
+    "pbRatio": 3.73,
     "pbAvg3to5Yr": 2.71,
     "roeTtmPct": 11.92,
     "bookValueAdj": 152.11,
@@ -297,11 +292,11 @@
     "promoterPct": 0,
     "publicPct": 100,
     "lockedPct": 0,
-    "mutualFundUnits": 1703379,
+    "mutualFundUnits": 1707822,
     "managementHead": "Mr. Grishma Ojha",
     "shareRegistrar": "Sanima Capital Limited",
     "grahamNumber": 245.73,
-    "mfi14": 60.42,
+    "mfi14": 47.41,
     "dividendYieldPct": 2.65,
     "roaTtmPct": 10.98
   },
@@ -322,6 +317,14 @@
     {
       "title": "Dividend Declaration",
       "uri": "https://nepsealpha.com/announcement/dividend-declaration-np-news-alert-shpc2026-11-18"
+    },
+    {
+      "title": "Director change",
+      "uri": "https://nepsealpha.com/announcement/director-change-np-news-alert-shpc2026-03-13"
+    },
+    {
+      "title": "Appointment of Directors",
+      "uri": "https://nepsealpha.com/announcement/appointment-of-directors-np-news-alert-shpc2026-04-15"
     }
   ],
   "warning": null

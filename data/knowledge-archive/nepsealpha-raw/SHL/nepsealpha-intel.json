@@ -3,26 +3,26 @@
   "companyName": "Soaltee Hotel Limited",
   "searchUrl": "https://nepsealpha.com/search?q=SHL",
   "infoUrl": "https://nepsealpha.com/stocks/SHL/info",
-  "fetchedAt": "2026-12-13T04:43:24.227Z",
+  "fetchedAt": "2026-12-15T10:23:15.980Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hotels",
   "listedDate": "1998-10-13",
   "sentimentToday": null,
-  "ltp": 561.4,
-  "changePct": -0.64,
-  "volume": 62975,
-  "asOfDate": "2026-12-11",
-  "marketCapNpr": 65970680956,
+  "ltp": 562,
+  "changePct": 0.72,
+  "volume": 159060,
+  "asOfDate": "2026-12-15",
+  "marketCapNpr": 66041187562,
   "paidUpCapitalNpr": 11751100990,
   "week52HighAdj": 565,
   "week52LowAdj": 478.6,
   "epsTtm": 6.64,
   "epsReported": 4.85,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 84.59,
-  "peAvg3to5Yr": 45.85,
-  "pbRatio": 18.77,
-  "pbAvg3to5Yr": 17.17,
+  "peRatioTtm": 84.68,
+  "peAvg3to5Yr": 46.37,
+  "pbRatio": 18.79,
+  "pbAvg3to5Yr": 17.18,
   "roeTtmPct": 24.62,
   "bookValueAdj": 29.92,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B16",
-        "unitsLabel": "300K",
-        "estimatedUnits": 299756
+        "unitsLabel": "297K",
+        "estimatedUnits": 297103
       },
       {
         "brokerId": "B20",
-        "unitsLabel": "170K",
-        "estimatedUnits": 170077
+        "unitsLabel": "176K",
+        "estimatedUnits": 175932
       },
       {
         "brokerId": "B34",
         "unitsLabel": "82K",
-        "estimatedUnits": 81716
+        "estimatedUnits": 81586
       }
     ],
     "mutualFundHoldingLabel": "1.20M",
@@ -271,20 +271,20 @@
       "bodyText": null
     }
   ],
-  "summary": "Soaltee Hotel Limited (SHL) · Hotels · LTP Rs 561.4 (-0.64%) · EPS TTM Rs 6.64 / Reported Rs 4.85 (FY-083-084/Q1) · P/E TTM 84.59x vs 3-5Y Avg 45.85x · P/B 18.77x vs 3-5Y Avg 17.17x · Promoter/Public 69%/31%",
+  "summary": "Soaltee Hotel Limited (SHL) · Hotels · LTP Rs 562 (+0.72%) · EPS TTM Rs 6.64 / Reported Rs 4.85 (FY-083-084/Q1) · P/E TTM 84.68x vs 3-5Y Avg 46.37x · P/B 18.79x vs 3-5Y Avg 17.18x · Promoter/Public 69%/31%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 6.64 (+15.85% YoY), BVPS Rs 29.92.",
     "083-084/Q1 Cumulative: Net Profit Rs 14.24 Cr (+15.2% YoY), Revenue Rs 72.14 Cr (+14.89% YoY).",
     "TTM Profitability (083-084/Q1): ROE 24.62%, ROA 23.86%, Net Margin 24.06%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 66.84 · MFI(14) 61.1 · Dividend Yield 0.66%.",
-    "NepseAlpha Valuation: P/E TTM 84.59x (3-5Y Avg 45.85x), P/B 18.77x (3-5Y Avg 17.17x).",
+    "Quant Signals: Graham Number Rs 66.84 · MFI(14) 51.23 · Dividend Yield 6.56%.",
+    "NepseAlpha Valuation: P/E TTM 84.68x (3-5Y Avg 46.37x), P/B 18.79x (3-5Y Avg 17.18x).",
     "52-Week Book-Close Adj Range: Rs 478.6 – Rs 565."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 69% / Public Tradable 31% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B16 (300K), B20 (170K), B34 (82K).",
+    "Top 3 1Y Net Holding Brokers: B16 (297K), B20 (176K), B34 (82K).",
     "Mutual Fund Holding: 1.20M.",
     "Governance: Management Head Upal Majumadar · Registrar NIBL Ace Capital Limited.",
     "NepseAlpha Announcement (2026-11-24): Recommendation of Cash Dividend & Bonus Share By the Board",
@@ -292,16 +292,16 @@
     "NepseAlpha Announcement (2026-03-03): Listing 15% Bonus Shares of Soaltee Hotel Limited"
   ],
   "extractedMetrics": {
-    "ltp": 561.4,
-    "changePct": -0.64,
-    "marketCapNpr": 65970680956,
+    "ltp": 562,
+    "changePct": 0.72,
+    "marketCapNpr": 66041187562,
     "paidUpCapitalNpr": 11751100990,
     "epsTtm": 6.64,
     "epsReported": 4.85,
-    "peRatioTtm": 84.59,
-    "peAvg3to5Yr": 45.85,
-    "pbRatio": 18.77,
-    "pbAvg3to5Yr": 17.17,
+    "peRatioTtm": 84.68,
+    "peAvg3to5Yr": 46.37,
+    "pbRatio": 18.79,
+    "pbAvg3to5Yr": 17.18,
     "roeTtmPct": 24.62,
     "bookValueAdj": 29.92,
     "week52HighAdj": 565,
@@ -313,8 +313,8 @@
     "managementHead": "Upal Majumadar",
     "shareRegistrar": "NIBL Ace Capital Limited",
     "grahamNumber": 66.84,
-    "mfi14": 61.1,
-    "dividendYieldPct": 0.66,
+    "mfi14": 51.23,
+    "dividendYieldPct": 6.56,
     "roaTtmPct": 23.86
   },
   "rawTextExcerpt": "Soaltee Hotel Limited (SHL), a pioneer in Nepal's hospitality sector, owns the Soaltee Kathmandu, a 12-acre five-star deluxe hotel. A landmark in the city of Kathmandu with a rich heritage, the hotel is the proud recipient of several prestigious awards and accolades over the years. Soaltee Hotel Limited is renowned for its rich history as a pioneer in Nepal’s tourism industry with its contribution of luxurious properties and legendary hospitality across the region.",

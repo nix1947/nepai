@@ -3,25 +3,25 @@
   "companyName": "Central Finance Co. Ltd.",
   "searchUrl": "https://nepsealpha.com/search?q=CFCL",
   "infoUrl": "https://nepsealpha.com/stocks/CFCL/info",
-  "fetchedAt": "2026-12-12T06:00:06.435Z",
+  "fetchedAt": "2026-12-15T10:21:53.451Z",
   "sourceMode": "jina_reader_html",
   "sector": "Finance",
   "listedDate": "2017-06-15",
   "sentimentToday": null,
-  "ltp": 572.1,
-  "changePct": -2.21,
-  "volume": 128785,
-  "asOfDate": "2026-12-11",
-  "marketCapNpr": 5428516499,
+  "ltp": 537,
+  "changePct": -4.45,
+  "volume": 342103,
+  "asOfDate": "2026-12-15",
+  "marketCapNpr": 5095461213,
   "paidUpCapitalNpr": 948875459,
   "week52HighAdj": 680,
   "week52LowAdj": 462.1,
   "epsTtm": 13.71,
   "epsReported": 8.83,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 41.74,
-  "peAvg3to5Yr": -117.79,
-  "pbRatio": 4.73,
+  "peRatioTtm": 39.18,
+  "peAvg3to5Yr": -117.9,
+  "pbRatio": 4.44,
   "pbAvg3to5Yr": 3.74,
   "roeTtmPct": 11.7,
   "bookValueAdj": 121.06,
@@ -40,23 +40,7 @@
     "lockedShares": null,
     "lockInEndDate": null,
     "allSharesPublicUnlocked": false,
-    "topBrokers1Y": [
-      {
-        "brokerId": "B88",
-        "unitsLabel": "342K",
-        "estimatedUnits": 342193
-      },
-      {
-        "brokerId": "B39",
-        "unitsLabel": "202K",
-        "estimatedUnits": 201976
-      },
-      {
-        "brokerId": "B41",
-        "unitsLabel": "166K",
-        "estimatedUnits": 165502
-      }
-    ],
+    "topBrokers1Y": [],
     "mutualFundHoldingLabel": null,
     "mutualFundUnits": null
   },
@@ -271,35 +255,34 @@
       "bodyText": null
     }
   ],
-  "summary": "Central Finance Co. Ltd. (CFCL) · Finance · LTP Rs 572.1 (-2.21%) · EPS TTM Rs 13.71 / Reported Rs 8.83 (FY-083-084/Q1) · P/E TTM 41.74x vs 3-5Y Avg -117.79x · P/B 4.73x vs 3-5Y Avg 3.74x · Promoter/Public 51.24%/48.76%",
+  "summary": "Central Finance Co. Ltd. (CFCL) · Finance · LTP Rs 537 (-4.45%) · EPS TTM Rs 13.71 / Reported Rs 8.83 (FY-083-084/Q1) · P/E TTM 39.18x vs 3-5Y Avg -117.9x · P/B 4.44x vs 3-5Y Avg 3.74x · Promoter/Public 51.24%/48.76%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 13.71 (+123.91% YoY), BVPS Rs 121.06.",
     "083-084/Q1 Cumulative: Net Profit Rs 2.09 Cr (+13.54% YoY), Revenue Rs 14.21 Cr (-4.04% YoY).",
     "TTM Profitability (083-084/Q1): ROE 11.7%, ROA 1.34%, Net Margin 20.53%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 193.21 · MFI(14) 70.97 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 41.74x (3-5Y Avg -117.79x), P/B 4.73x (3-5Y Avg 3.74x).",
+    "Quant Signals: Graham Number Rs 193.21 · MFI(14) 60.17 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 39.18x (3-5Y Avg -117.9x), P/B 4.44x (3-5Y Avg 3.74x).",
     "52-Week Book-Close Adj Range: Rs 462.1 – Rs 680."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 51.24% / Public Tradable 48.76% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B88 (342K), B39 (202K), B41 (166K).",
     "Governance: Management Head Rajoj Man Shrestha · Registrar NMB Capital Limited.",
     "NepseAlpha Announcement (2026-01-18): Regarding External Auditor Appointment",
     "NepseAlpha Announcement (2026-04-27): NRB approves dividend",
     "NepseAlpha Announcement (2025-12-21): Information"
   ],
   "extractedMetrics": {
-    "ltp": 572.1,
-    "changePct": -2.21,
-    "marketCapNpr": 5428516499,
+    "ltp": 537,
+    "changePct": -4.45,
+    "marketCapNpr": 5095461213,
     "paidUpCapitalNpr": 948875459,
     "epsTtm": 13.71,
     "epsReported": 8.83,
-    "peRatioTtm": 41.74,
-    "peAvg3to5Yr": -117.79,
-    "pbRatio": 4.73,
+    "peRatioTtm": 39.18,
+    "peAvg3to5Yr": -117.9,
+    "pbRatio": 4.44,
     "pbAvg3to5Yr": 3.74,
     "roeTtmPct": 11.7,
     "bookValueAdj": 121.06,
@@ -312,7 +295,7 @@
     "managementHead": "Rajoj Man Shrestha",
     "shareRegistrar": "NMB Capital Limited",
     "grahamNumber": 193.21,
-    "mfi14": 70.97,
+    "mfi14": 60.17,
     "dividendYieldPct": 0,
     "roaTtmPct": 1.34
   },

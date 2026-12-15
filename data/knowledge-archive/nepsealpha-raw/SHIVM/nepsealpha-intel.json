@@ -3,26 +3,26 @@
   "companyName": "SHIVAM CEMENTS LTD",
   "searchUrl": "https://nepsealpha.com/search?q=SHIVM",
   "infoUrl": "https://nepsealpha.com/stocks/SHIVM/info",
-  "fetchedAt": "2026-12-01T08:01:20.480Z",
+  "fetchedAt": "2026-12-15T10:22:16.975Z",
   "sourceMode": "jina_reader_html",
   "sector": "Manufacturing And Processing",
   "listedDate": "2019-03-17",
   "sentimentToday": null,
-  "ltp": 663,
-  "changePct": 0.09,
-  "volume": 68525,
-  "asOfDate": "2026-11-30",
-  "marketCapNpr": 37083106364,
+  "ltp": 661.8,
+  "changePct": -0.12,
+  "volume": 199108,
+  "asOfDate": "2026-12-15",
+  "marketCapNpr": 37015987619,
   "paidUpCapitalNpr": 5593228713,
   "week52HighAdj": 720,
-  "week52LowAdj": 572,
+  "week52LowAdj": 575,
   "epsTtm": 11.54,
   "epsReported": 5.05,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 57.45,
-  "peAvg3to5Yr": 26.74,
-  "pbRatio": 3.49,
-  "pbAvg3to5Yr": 3.28,
+  "peRatioTtm": 57.35,
+  "peAvg3to5Yr": 26.91,
+  "pbRatio": 3.48,
+  "pbAvg3to5Yr": 3.26,
   "roeTtmPct": 6.19,
   "bookValueAdj": 190.03,
   "generalInfo": {
@@ -40,25 +40,9 @@
     "lockedShares": 0,
     "lockInEndDate": "2022-03-06",
     "allSharesPublicUnlocked": true,
-    "topBrokers1Y": [
-      {
-        "brokerId": "B4",
-        "unitsLabel": "712K",
-        "estimatedUnits": 712489
-      },
-      {
-        "brokerId": "B14",
-        "unitsLabel": "449K",
-        "estimatedUnits": 449368
-      },
-      {
-        "brokerId": "B50",
-        "unitsLabel": "387K",
-        "estimatedUnits": 387151
-      }
-    ],
-    "mutualFundHoldingLabel": "2.75M",
-    "mutualFundUnits": 2754296
+    "topBrokers1Y": [],
+    "mutualFundHoldingLabel": "2.80M",
+    "mutualFundUnits": 2796469
   },
   "quarterlyPerformance": [
     {
@@ -253,56 +237,67 @@
       "bodyText": null
     },
     {
+      "title": "Bonus Distribution",
+      "url": "https://nepsealpha.com/announcement/bonus-distribution-np-news-alert-shivm2026-12-09",
+      "publishedDate": "2026-12-09",
+      "bodyText": null
+    },
+    {
       "title": "AGM (2081/082) Meeting Minute",
       "url": "https://nepsealpha.com/announcement/agm-2081082-meeting-minute-np-news-alert-shivm2026-01-01",
       "publishedDate": "2026-01-01",
       "bodyText": null
+    },
+    {
+      "title": "11th AGM",
+      "url": "https://nepsealpha.com/announcement/11th-agm-np-news-alert-shivm2026-12-11",
+      "publishedDate": "2026-12-11",
+      "bodyText": null
     }
   ],
-  "summary": "SHIVAM CEMENTS LTD (SHIVM) · Manufacturing And Processing · LTP Rs 663 (+0.09%) · EPS TTM Rs 11.54 / Reported Rs 5.05 (FY-083-084/Q1) · P/E TTM 57.45x vs 3-5Y Avg 26.74x · P/B 3.49x vs 3-5Y Avg 3.28x · 100% Public Free-Float (Lock-in completed)",
+  "summary": "SHIVAM CEMENTS LTD (SHIVM) · Manufacturing And Processing · LTP Rs 661.8 (-0.12%) · EPS TTM Rs 11.54 / Reported Rs 5.05 (FY-083-084/Q1) · P/E TTM 57.35x vs 3-5Y Avg 26.91x · P/B 3.48x vs 3-5Y Avg 3.26x · 100% Public Free-Float (Lock-in completed)",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 11.54 (-34.87% YoY), BVPS Rs 190.03.",
     "083-084/Q1 Cumulative: Net Profit Rs 7.06 Cr (-66.31% YoY), Revenue Rs 178.93 Cr (+16.69% YoY).",
     "TTM Profitability (083-084/Q1): ROE 6.19%, ROA 4.92%, Net Margin 8.99%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 222.13 · MFI(14) 35.57 · Dividend Yield 1.89%.",
-    "NepseAlpha Valuation: P/E TTM 57.45x (3-5Y Avg 26.74x), P/B 3.49x (3-5Y Avg 3.28x).",
-    "52-Week Book-Close Adj Range: Rs 572 – Rs 720."
+    "Quant Signals: Graham Number Rs 222.13 · MFI(14) 27.55 · Dividend Yield 1.91%.",
+    "NepseAlpha Valuation: P/E TTM 57.35x (3-5Y Avg 26.91x), P/B 3.48x (3-5Y Avg 3.26x).",
+    "52-Week Book-Close Adj Range: Rs 575 – Rs 720."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: 100% Public Free-Float (Lock-in completed on 2022-03-06; all shares unified into tradable public pool).",
-    "Top 3 1Y Net Holding Brokers: B4 (712K), B14 (449K), B50 (387K).",
-    "Mutual Fund Holding: 2.75M.",
+    "Mutual Fund Holding: 2.80M.",
     "Governance: Management Head — · Registrar Siddhartha Capital Limited.",
     "NepseAlpha Announcement (2026-03-19): Resignation of Independent Director",
     "NepseAlpha Announcement (2026-02-18): Listing 2.5% Bonus Shares",
-    "NepseAlpha Announcement (2026-01-01): AGM (2081/082) Meeting Minute"
+    "NepseAlpha Announcement (2026-12-09): Bonus Distribution"
   ],
   "extractedMetrics": {
-    "ltp": 663,
-    "changePct": 0.09,
-    "marketCapNpr": 37083106364,
+    "ltp": 661.8,
+    "changePct": -0.12,
+    "marketCapNpr": 37015987619,
     "paidUpCapitalNpr": 5593228713,
     "epsTtm": 11.54,
     "epsReported": 5.05,
-    "peRatioTtm": 57.45,
-    "peAvg3to5Yr": 26.74,
-    "pbRatio": 3.49,
-    "pbAvg3to5Yr": 3.28,
+    "peRatioTtm": 57.35,
+    "peAvg3to5Yr": 26.91,
+    "pbRatio": 3.48,
+    "pbAvg3to5Yr": 3.26,
     "roeTtmPct": 6.19,
     "bookValueAdj": 190.03,
     "week52HighAdj": 720,
-    "week52LowAdj": 572,
+    "week52LowAdj": 575,
     "promoterPct": 0,
     "publicPct": 100,
     "lockedPct": 0,
-    "mutualFundUnits": 2754296,
+    "mutualFundUnits": 2796469,
     "managementHead": null,
     "shareRegistrar": "Siddhartha Capital Limited",
     "grahamNumber": 222.13,
-    "mfi14": 35.57,
-    "dividendYieldPct": 1.89,
+    "mfi14": 27.55,
+    "dividendYieldPct": 1.91,
     "roaTtmPct": 4.92
   },
   "rawTextExcerpt": "Shivam Cement was founded in the year 2003. It began commercial production from the year 2011 and is the largest manufacturing Greenfield project in Nepal. It is currently producing 3000 TPD cement and 1900 TPD clinker from the company’s self-owned limestone quarries. With a broad vision of business, Shivam Cement Private Limited was converted into Public Limited Company in the year 2015 to provide its customers and the stakeholders to be a part of the company. Established with a vision to provide quality OPC cement to the Nepalese market which was sustaining over the imported cement from India, company took the initiatives to explore the Nepalese limestone for manufacturing of international quality cement in Nepal and began the journey with manufacturing of Ordinary Portland Cement (OPC) 43 Grade cement in Nepal and subsequently added OPC 53 Grade Cement.",
@@ -320,8 +315,16 @@
       "uri": "https://nepsealpha.com/announcement/listing-25-bonus-shares-np-news-alert-shivm2026-02-18"
     },
     {
+      "title": "Bonus Distribution",
+      "uri": "https://nepsealpha.com/announcement/bonus-distribution-np-news-alert-shivm2026-12-09"
+    },
+    {
       "title": "AGM (2081/082) Meeting Minute",
       "uri": "https://nepsealpha.com/announcement/agm-2081082-meeting-minute-np-news-alert-shivm2026-01-01"
+    },
+    {
+      "title": "11th AGM",
+      "uri": "https://nepsealpha.com/announcement/11th-agm-np-news-alert-shivm2026-12-11"
     }
   ],
   "warning": null

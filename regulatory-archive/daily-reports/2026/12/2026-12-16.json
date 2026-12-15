@@ -1,0 +1,50 @@
+{
+  "report_date": "2026-12-16",
+  "generated_at": "2026-12-16T01:24:12.476907+05:45",
+  "headline": "NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE",
+  "no_material_change": false,
+  "new_count": 1,
+  "updated_count": 0,
+  "new_doc_ids": [
+    "nrb-278204ab18fc"
+  ],
+  "updated_doc_ids": [],
+  "source_stats": {
+    "cdsc": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "nrb": {
+      "discovered": 36,
+      "new": 1,
+      "updated": 0,
+      "unchanged": 9,
+      "failed": 0,
+      "errors": []
+    },
+    "nia": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "sebon": {
+      "discovered": 56,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    }
+  },
+  "tls_notes": [
+    "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+  ],
+  "markdown_summary": "# NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE\n\n- **Report Date (Nepal Time)**: 2026-12-16\n- **Generated At**: 2026-12-16T01:24:12.476864+05:45\n- **New Documents Archived**: 1\n- **Amended / Updated Documents**: 0\n\n## New & Updated Regulatory Documents\n\n### [NEW] Nepal Rastra Bank (NRB) — Invitation of Bid for The Procurement of Cleaning Service at Thapathali.\n- **Category / Section**: Public Notices\n- **Published Date**: 2026-12-15 (BS 2083-08-29) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `894cb34585d87ade...`\n- **Official Source**: https://www.nrb.org.np/bkd/invitation-of-bid-for-the-procurement-of-cleaning-service-at-thapathali/?utm_source=rss&utm_medium=rss&utm_campaign=invitation-of-bid-for-the-procurement-of-cleaning-service-at-thapathali\n- **Excerpt**: Invitation for Bids Nepal Rastra Bank, Banking Department, Thapathali, Kathmandu Invitation for Bids No: NRB_BD/BANKING/KHARID/OTHERSERVICES/01/NCB/083/84 Date of publication: 2083/08/29 1. Nepal Rastra Bank, Banking Department, Thapathali, Kathmandu invites electronic only bids from eligible bidders for the procurement of Cleaning Services under National co\n\n## Per-Regulator Scan Health\n\n- **CDSC**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **NRB**: discovered=36, new=1, updated=0, unchanged=9, errors=0\n- **NIA**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **SEBON**: discovered=56, new=0, updated=0, unchanged=10, errors=0\n\n## TLS / Verification Notes\n- TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+}

@@ -512,3 +512,104 @@ test('Read-only bundle mount opens populated nepse.sqlite directly without copyi
     fs.rmSync(roDir, { recursive: true, force: true });
   }
 });
+
+test('prepare-bundle-db.mjs extracts .gz in DELETE journal mode with zero sidecars and is idempotent', () => {
+  const dataDir = makeTempDir('nepse-prep-db-');
+  try {
+    // 1. Seed a WAL-mode nepse.sqlite -> compress to nepse.sqlite.gz -> delete nepse.sqlite
+    const archive = new Phase5ArchiveStore(dataDir);
+    archive.init();
+    archive.upsertCompany({ symbol: 'NABIL', companyName: 'Nabil Bank Limited' });
+    archive.checkpointWal();
+    closeAllAppDbs();
+
+    const rawSqlite = fs.readFileSync(path.join(dataDir, 'nepse.sqlite'));
+    // Ensure seeded DB has WAL header bytes [2, 2]
+    assert.equal(rawSqlite[18], 2);
+    assert.equal(rawSqlite[19], 2);
+
+    fs.writeFileSync(path.join(dataDir, 'nepse.sqlite.gz'), zlib.gzipSync(rawSqlite));
+    fs.rmSync(path.join(dataDir, 'nepse.sqlite'), { force: true });
+    fs.rmSync(path.join(dataDir, 'nepse.sqlite-wal'), { force: true });
+    fs.rmSync(path.join(dataDir, 'nepse.sqlite-shm'), { force: true });
+
+    // 2. Run prepare-bundle-db.mjs -> extracts and normalizes to DELETE mode ([1, 1])
+    const run1 = spawnSync(process.execPath, [path.resolve('scripts/prepare-bundle-db.mjs')], {
+      cwd: process.cwd(),
+      env: { ...process.env, NEPSE_DATA: dataDir },
+      encoding: 'utf8',
+    });
+    assert.equal(run1.status, 0, run1.stderr || run1.stdout);
+    assert.match(run1.stdout, /DELETE journal mode/);
+
+    const extractedPath = path.join(dataDir, 'nepse.sqlite');
+    assert.equal(fs.existsSync(extractedPath), true);
+    assert.equal(fs.existsSync(`${extractedPath}.extracted.sha256`), true);
+    assert.equal(fs.existsSync(`${extractedPath}-wal`), false);
+    assert.equal(fs.existsSync(`${extractedPath}-shm`), false);
+
+    const header = fs.readFileSync(extractedPath).subarray(18, 20);
+    assert.equal(header[0], 1);
+    assert.equal(header[1], 1);
+
+    // 3. Second run should detect matching SHA and skip re-extracting
+    const run2 = spawnSync(process.execPath, [path.resolve('scripts/prepare-bundle-db.mjs')], {
+      cwd: process.cwd(),
+      env: { ...process.env, NEPSE_DATA: dataDir },
+      encoding: 'utf8',
+    });
+    assert.equal(run2.status, 0, run2.stderr || run2.stdout);
+    assert.match(run2.stdout, /already up to date/);
+  } finally {
+    closeAllAppDbs();
+    fs.rmSync(dataDir, { recursive: true, force: true });
+  }
+});
+
+test('gunzipFileToTemp streams via Node fallback when gzip CLI is absent', () => {
+  const sourceDir = makeTempDir('nepse-nogzip-src-');
+  const runtimeDir = makeTempDir('nepse-nogzip-run-');
+  const prevPath = process.env.PATH;
+  const prevRuntime = process.env.NEPSE_SQLITE_RUNTIME_DIR;
+  try {
+    const archive = new Phase5ArchiveStore(sourceDir);
+    archive.init();
+    archive.upsertCompany({ symbol: 'SCB', companyName: 'Standard Chartered Bank Nepal Limited' });
+    archive.checkpointWal();
+    closeAllAppDbs();
+
+    fs.writeFileSync(
+      path.join(sourceDir, 'nepse.sqlite.gz'),
+      zlib.gzipSync(fs.readFileSync(path.join(sourceDir, 'nepse.sqlite')))
+    );
+    fs.rmSync(path.join(sourceDir, 'nepse.sqlite'), { force: true });
+    fs.rmSync(path.join(sourceDir, 'nepse.sqlite-wal'), { force: true });
+    fs.rmSync(path.join(sourceDir, 'nepse.sqlite-shm'), { force: true });
+
+    // Remove PATH so `gzip` binary cannot be spawned -> exercises Node streaming child fallback
+    process.env.PATH = '';
+    process.env.NEPSE_SQLITE_RUNTIME_DIR = runtimeDir;
+
+    const reopened = new Phase5ArchiveStore(sourceDir);
+    reopened.init();
+    assert.equal(reopened.sqliteDbPath, path.join(runtimeDir, 'nepse.sqlite'));
+    assert.deepEqual(
+      reopened.getAllCompanies().map((c) => c.symbol),
+      ['SCB']
+    );
+  } finally {
+    if (prevPath === undefined) {
+      delete process.env.PATH;
+    } else {
+      process.env.PATH = prevPath;
+    }
+    if (prevRuntime === undefined) {
+      delete process.env.NEPSE_SQLITE_RUNTIME_DIR;
+    } else {
+      process.env.NEPSE_SQLITE_RUNTIME_DIR = prevRuntime;
+    }
+    closeAllAppDbs();
+    fs.rmSync(sourceDir, { recursive: true, force: true });
+    fs.rmSync(runtimeDir, { recursive: true, force: true });
+  }
+});

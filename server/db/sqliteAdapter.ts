@@ -3,7 +3,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import zlib from 'zlib';
+import { pathToFileURL } from 'url';
 import { DatabaseSync, type StatementSync } from 'node:sqlite';
 import type { DbAdapter, DbPrimitive, DbRow, DbRunResult, DbStatement } from './types.ts';
 
@@ -52,6 +52,160 @@ function getAvailableDiskBytes(dirPath: string): number {
   return Number.POSITIVE_INFINITY;
 }
 
+function resolveNearestExistingDir(targetPath: string): string {
+  let curr = path.resolve(targetPath);
+  while (!fs.existsSync(curr)) {
+    const parent = path.dirname(curr);
+    if (parent === curr) break;
+    curr = parent;
+  }
+  try {
+    return fs.realpathSync(curr);
+  } catch {
+    return curr;
+  }
+}
+
+function getFilesystemTypeForPath(targetPath: string): string | null {
+  try {
+    if (!fs.existsSync('/proc/mounts')) return null;
+    const resolved = resolveNearestExistingDir(targetPath);
+    const lines = fs.readFileSync('/proc/mounts', 'utf8').split('\n');
+    let bestMountLen = -1;
+    let bestFsType: string | null = null;
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const parts = line.split(/\s+/);
+      if (parts.length < 3) continue;
+      const mountPoint = parts[1].replace(/\\040/g, ' ');
+      const fsType = parts[2].toLowerCase();
+      const matches =
+        mountPoint === '/' ||
+        resolved === mountPoint ||
+        resolved.startsWith(mountPoint + path.sep);
+      if (matches && mountPoint.length > bestMountLen) {
+        bestMountLen = mountPoint.length;
+        bestFsType = fsType;
+      }
+    }
+    return bestFsType;
+  } catch {
+    return null;
+  }
+}
+
+function isRamBackedFilesystem(targetPath: string): boolean {
+  const fsType = getFilesystemTypeForPath(targetPath);
+  return fsType === 'tmpfs' || fsType === 'ramfs' || fsType === 'shmem';
+}
+
+function readNumericSysFile(filePath: string): number | null {
+  try {
+    if (!fs.existsSync(filePath)) return null;
+    const raw = fs.readFileSync(filePath, 'utf8').trim();
+    if (!raw || raw === 'max') return null;
+    const parsed = Number(raw);
+    if (!Number.isFinite(parsed) || parsed <= 0 || parsed > 1e15) {
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function getContainerMemoryBudget(): { effectiveTotalBytes: number; availableBytes: number } {
+  const osTotal = os.totalmem();
+  const cgroupV2Limit = readNumericSysFile('/sys/fs/cgroup/memory.max');
+  const cgroupV1Limit = readNumericSysFile('/sys/fs/cgroup/memory/memory.limit_in_bytes');
+  const cgroupLimit = cgroupV2Limit ?? cgroupV1Limit;
+  const effectiveTotalBytes =
+    cgroupLimit !== null && osTotal > 0
+      ? Math.min(osTotal, cgroupLimit)
+      : cgroupLimit ?? osTotal;
+
+  let availableBytes = os.freemem();
+  try {
+    if (fs.existsSync('/proc/meminfo')) {
+      const meminfo = fs.readFileSync('/proc/meminfo', 'utf8');
+      const availMatch = meminfo.match(/^MemAvailable:\s+(\d+)\s+kB/m);
+      const freeMatch = meminfo.match(/^MemFree:\s+(\d+)\s+kB/m);
+      const kb = availMatch ? Number(availMatch[1]) : freeMatch ? Number(freeMatch[1]) : 0;
+      if (Number.isFinite(kb) && kb > 0) {
+        availableBytes = kb * 1024;
+      }
+    }
+  } catch {
+    // ignore meminfo read failure
+  }
+
+  const cgroupUsage =
+    readNumericSysFile('/sys/fs/cgroup/memory.current') ??
+    readNumericSysFile('/sys/fs/cgroup/memory/memory.usage_in_bytes');
+  if (cgroupLimit !== null && cgroupUsage !== null) {
+    const cgroupAvail = Math.max(0, cgroupLimit - cgroupUsage);
+    availableBytes = Math.min(availableBytes, cgroupAvail);
+  }
+
+  return { effectiveTotalBytes, availableBytes };
+}
+
+function estimateUncompressedGzBytes(gzPath: string): number {
+  try {
+    const st = fs.statSync(gzPath);
+    if (st.size >= 4) {
+      const fd = fs.openSync(gzPath, 'r');
+      try {
+        const trailer = Buffer.allocUnsafe(4);
+        const bytesRead = fs.readSync(fd, trailer, 0, 4, st.size - 4);
+        if (bytesRead === 4) {
+          const isize = trailer.readUInt32LE(0);
+          if (isize > st.size) {
+            return isize;
+          }
+        }
+      } finally {
+        fs.closeSync(fd);
+      }
+    }
+    return st.size * 6;
+  } catch {
+    return 0;
+  }
+}
+
+function shouldSkipFallbackGzExtraction(bundleDbPath: string, targetDbPath: string): string | null {
+  const gzPath = `${bundleDbPath}.gz`;
+  if (!fs.existsSync(gzPath) || fs.existsSync(targetDbPath)) {
+    return null;
+  }
+  const estimatedBytes = estimateUncompressedGzBytes(gzPath);
+  if (estimatedBytes < 32 * 1024 * 1024) {
+    return null;
+  }
+  const targetDir = path.dirname(targetDbPath);
+  const ramBacked = isRamBackedFilesystem(targetDir);
+  const { effectiveTotalBytes, availableBytes } = getContainerMemoryBudget();
+
+  if (
+    ramBacked &&
+    effectiveTotalBytes > 0 &&
+    (estimatedBytes >= effectiveTotalBytes * 0.35 || estimatedBytes >= availableBytes * 0.5)
+  ) {
+    return `fallback dir ${targetDir} is RAM-backed (${getFilesystemTypeForPath(targetDir)}) and uncompressed DB (~${(estimatedBytes / (1024 * 1024)).toFixed(0)} MB) exceeds safe RAM budget (${(availableBytes / (1024 * 1024)).toFixed(0)} MB free / ${(effectiveTotalBytes / (1024 * 1024)).toFixed(0)} MB limit)`;
+  }
+
+  if (
+    effectiveTotalBytes > 0 &&
+    effectiveTotalBytes <= 1.5 * 1024 * 1024 * 1024 &&
+    estimatedBytes >= effectiveTotalBytes * 0.25
+  ) {
+    return `container memory limit (${(effectiveTotalBytes / (1024 * 1024)).toFixed(0)} MB) is too constrained to copy uncompressed DB (~${(estimatedBytes / (1024 * 1024)).toFixed(0)} MB) into ${targetDir}`;
+  }
+
+  return null;
+}
+
 function resolveFallbackRuntimeDir(sourceDataDir: string): string {
   const override = (process.env.NEPSE_SQLITE_RUNTIME_DIR || '').trim();
   if (override) {
@@ -62,13 +216,16 @@ function resolveFallbackRuntimeDir(sourceDataDir: string): string {
     new Set([os.tmpdir(), '/var/tmp'].map((d) => path.resolve(d)))
   );
   let bestBase = os.tmpdir();
-  let bestAvail = -1;
+  let bestScore = -1;
   for (const base of candidates) {
     const candidate = path.join(base, 'nepse-sqlite-runtime', hash);
     if (!isDirectoryWritable(candidate)) continue;
     const avail = getAvailableDiskBytes(candidate);
-    if (avail > bestAvail) {
-      bestAvail = avail;
+    const ramBacked = isRamBackedFilesystem(candidate);
+    // Strongly prefer disk-backed mounts over RAM-backed tmpfs/shmem
+    const score = (ramBacked ? 0 : 1e15) + Math.min(avail, 1e14);
+    if (score > bestScore) {
+      bestScore = score;
       bestBase = base;
     }
   }
@@ -103,7 +260,7 @@ function gunzipFileToTemp(gzPath: string, tmpPath: string): void {
   const outFd = fs.openSync(tmpPath, 'w');
   let usedStreamGzip = false;
   try {
-    // Stream decompression directly to fd via system gzip (~2MB RAM instead of 280MB+ JS Buffers)
+    // 1. Stream decompression directly to fd via system gzip (~2MB RAM)
     const res = spawnSync('gzip', ['-dc', gzPath], {
       stdio: ['ignore', outFd, 'pipe'],
       maxBuffer: 1024 * 1024,
@@ -125,8 +282,28 @@ function gunzipFileToTemp(gzPath: string, tmpPath: string): void {
     // ignore cleanup error
   }
 
-  const decompressed = zlib.gunzipSync(fs.readFileSync(gzPath));
-  fs.writeFileSync(tmpPath, decompressed);
+  // 2. Streaming Node fallback (~10-15 MB peak RAM, never loads full DB buffer into JS heap)
+  const streamScript =
+    'const fs=require("fs"),zlib=require("zlib"),{pipeline}=require("stream/promises");' +
+    'pipeline(fs.createReadStream(process.argv[1],{highWaterMark:65536}),zlib.createGunzip({chunkSize:65536}),fs.createWriteStream(process.argv[2],{highWaterMark:65536}))' +
+    '.catch((e)=>{console.error(e);process.exit(1);});';
+  const nodeRes = spawnSync(
+    process.execPath,
+    ['--max-old-space-size=64', '-e', streamScript, gzPath, tmpPath],
+    {
+      stdio: ['ignore', 'ignore', 'pipe'],
+      encoding: 'utf8',
+    }
+  );
+  if (nodeRes.status !== 0 || nodeRes.error) {
+    try {
+      if (fs.existsSync(tmpPath)) fs.rmSync(tmpPath, { force: true });
+    } catch {
+      // ignore cleanup error
+    }
+    const detail = nodeRes.error?.message || nodeRes.stderr || `exit ${nodeRes.status}`;
+    throw new Error(`Streaming gunzip failed for ${gzPath}: ${detail}`);
+  }
 }
 
 function removeWalSidecars(dbPath: string): void {
@@ -155,12 +332,16 @@ function hasPopulatedBundleSqlite(bundleDbPath: string): boolean {
   }
 }
 
-function ensureSqliteBootstrapped(sourceDbPath: string, targetDbPath: string): void {
+function ensureSqliteBootstrapped(
+  sourceDbPath: string,
+  targetDbPath: string,
+  skipGzExtraction = false
+): void {
   const gzPath = `${sourceDbPath}.gz`;
   const extractedMarkerPath = `${targetDbPath}.extracted.sha256`;
   const targetExists = fs.existsSync(targetDbPath);
 
-  if (fs.existsSync(gzPath)) {
+  if (!skipGzExtraction && fs.existsSync(gzPath)) {
     let shouldExtract = !targetExists;
     let currentSha: string | null = null;
 
@@ -311,12 +492,20 @@ export class SqliteDatabase implements DbAdapter {
     this.readOnly = false;
     const fallbackDir = resolveFallbackRuntimeDir(this.dataDir);
     const fallbackDbPath = path.resolve(fallbackDir, dbFileName);
-    this.db = this.openAndConfigureDb(fallbackDbPath, bundleDbPath, false);
+    const skipReason = shouldSkipFallbackGzExtraction(bundleDbPath, fallbackDbPath);
+    if (skipReason) {
+      console.error(
+        `[sqlite] OOM protection triggered (${skipReason}). Opening empty fallback database at ${fallbackDbPath} instead of extracting bundle .gz into RAM.`
+      );
+    }
+    this.db = this.openAndConfigureDb(fallbackDbPath, bundleDbPath, false, Boolean(skipReason));
     this.location = fallbackDbPath;
   }
 
   private openBundleReadOnly(bundleDbPath: string): DatabaseSync {
+    const fileUrlImmutable = `${pathToFileURL(bundleDbPath).href}?immutable=1`;
     const candidates = [
+      fileUrlImmutable,
       bundleDbPath,
       `file:${encodeURI(bundleDbPath)}?immutable=1`,
     ];
@@ -343,10 +532,11 @@ export class SqliteDatabase implements DbAdapter {
   private openAndConfigureDb(
     targetDbPath: string,
     bundleDbPath: string,
-    allowWalRethrow: boolean
+    allowWalRethrow: boolean,
+    skipGzExtraction = false
   ): DatabaseSync {
     fs.mkdirSync(path.dirname(targetDbPath), { recursive: true });
-    ensureSqliteBootstrapped(bundleDbPath, targetDbPath);
+    ensureSqliteBootstrapped(bundleDbPath, targetDbPath, skipGzExtraction);
     const db = new DatabaseSync(targetDbPath);
     try {
       this.configurePragmas(db, allowWalRethrow);

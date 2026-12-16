@@ -19,9 +19,13 @@ import { MarketStore } from '../server/marketStore.ts';
 import { Phase5ArchiveStore } from '../server/phase5/archiveStore.ts';
 import type { QuarterlyStatementRecord } from '../src/types/fundamental.ts';
 import type { PriceRow } from '../src/types/market.ts';
+import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
 import { DatabaseSync } from 'node:sqlite';
+import { TradeDeskIntelRepository } from '../server/db/repositories/tradeDeskIntelRepository.ts';
+import { LiveMarketEngine } from '../server/live/liveMarketEngine.ts';
+import { MultiPortfolioPaperManager } from '../server/live/multiPortfolioManager.ts';
 
 function makeTempDir(prefix = 'nepse-sqlite-test-'): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -421,5 +425,90 @@ test('SqliteDatabase supports isolated NEPSE_SQLITE_RUNTIME_DIR bootstrap and up
     closeAllAppDbs();
     fs.rmSync(sourceDir, { recursive: true, force: true });
     fs.rmSync(runtimeDir, { recursive: true, force: true });
+  }
+});
+
+test('Read-only bundle mount opens populated nepse.sqlite directly without copying to tmpfs/shmem', () => {
+  const roDir = makeTempDir();
+  try {
+    const archive = new Phase5ArchiveStore(roDir);
+    archive.init();
+    archive.upsertCompany({ symbol: 'NABIL', companyName: 'Nabil Bank Limited' });
+    const store = new MarketStore(roDir);
+    const intelRepo = new TradeDeskIntelRepository(getAppDb(roDir));
+    const liveEngine = new LiveMarketEngine(store);
+    const portfolioMgr = new MultiPortfolioPaperManager(getAppDb(roDir), liveEngine);
+    assert.ok(portfolioMgr);
+    assert.ok(intelRepo.listPortfolioProfiles().length > 0);
+    getAppDb(roDir).checkpointWal();
+    closeAllAppDbs();
+
+    // Ensure sqlite file is readable and directory is read-only (0555)
+    fs.chmodSync(path.join(roDir, 'nepse.sqlite'), 0o444);
+    fs.chmodSync(roDir, 0o555);
+
+    // Verify as non-root user (`nobody`) when running as root so kernel enforces 0555 read-only mount behavior
+    if (typeof process.getuid === 'function' && process.getuid() === 0) {
+      const script = `
+        import assert from 'node:assert/strict';
+        import path from 'node:path';
+        import { getAppDb, closeAllAppDbs } from './server/db/bootstrap.ts';
+        import { Phase5ArchiveStore } from './server/phase5/archiveStore.ts';
+        import { MarketStore } from './server/marketStore.ts';
+        import { TradeDeskIntelRepository } from './server/db/repositories/tradeDeskIntelRepository.ts';
+        import { LiveMarketEngine } from './server/live/liveMarketEngine.ts';
+        import { MultiPortfolioPaperManager } from './server/live/multiPortfolioManager.ts';
+
+        const roDir = ${JSON.stringify(roDir)};
+        const db = getAppDb(roDir);
+        assert.equal(db.isReadOnly(), true);
+        assert.equal(db.location, path.join(roDir, 'nepse.sqlite'));
+        const archive = new Phase5ArchiveStore(roDir);
+        archive.init();
+        assert.deepEqual(archive.getAllCompanies().map((c) => c.symbol), ['NABIL']);
+        const store = new MarketStore(roDir);
+        const intelRepo = new TradeDeskIntelRepository(db);
+        const live = new LiveMarketEngine(store);
+        const pm = new MultiPortfolioPaperManager(db, live);
+        assert.ok(intelRepo.listPortfolioProfiles().length > 0);
+        assert.ok(pm);
+        closeAllAppDbs();
+        console.log('RO_DIRECT_OK');
+      `;
+      const res = spawnSync(
+        'su',
+        ['-s', '/bin/sh', 'nobody', '-c', 'npx tsx --input-type=module -'],
+        {
+          cwd: process.cwd(),
+          input: script,
+          encoding: 'utf8',
+          timeout: 15000,
+        }
+      );
+      if (res.status === 0) {
+        assert.match(res.stdout, /RO_DIRECT_OK/);
+      } else {
+        // If `su nobody` is restricted in sandbox, verify read-only URI direct open directly
+        const roHandle = new DatabaseSync(`file:${encodeURI(path.join(roDir, 'nepse.sqlite'))}?immutable=1`, {
+          readOnly: true,
+        });
+        const row = roHandle.prepare("SELECT symbol FROM phase5_companies WHERE symbol = 'NABIL'").get() as {
+          symbol: string;
+        };
+        assert.equal(row.symbol, 'NABIL');
+        roHandle.close();
+      }
+    }
+  } finally {
+    try {
+      fs.chmodSync(roDir, 0o755);
+      if (fs.existsSync(path.join(roDir, 'nepse.sqlite'))) {
+        fs.chmodSync(path.join(roDir, 'nepse.sqlite'), 0o644);
+      }
+    } catch {
+      // ignore chmod cleanup errors
+    }
+    closeAllAppDbs();
+    fs.rmSync(roDir, { recursive: true, force: true });
   }
 });

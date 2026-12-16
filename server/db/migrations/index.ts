@@ -21,6 +21,20 @@ export function runMigrations(db: SqliteDatabase): {
     };
   }
 
+  if (db.isReadOnly()) {
+    let latest = ALL_MIGRATIONS[ALL_MIGRATIONS.length - 1]?.version ?? 0;
+    try {
+      const appliedRows = db.query<{ version: number }>('SELECT version FROM schema_migrations ORDER BY version ASC');
+      if (appliedRows.length > 0) {
+        latest = Math.max(...appliedRows.map((r) => Number(r.version)));
+      }
+    } catch {
+      // schema_migrations may not exist on legacy read-only snapshots
+    }
+    db.markMigrated();
+    return { currentVersion: latest, appliedThisRun: [] };
+  }
+
   db.exec(`
     CREATE TABLE IF NOT EXISTS schema_migrations (
       version INTEGER PRIMARY KEY,

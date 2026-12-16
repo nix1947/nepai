@@ -92,6 +92,7 @@ export class MultiPortfolioPaperManager {
   }
 
   private ensureAllAccountsSeeded(): void {
+    if (this.liveRepo.isReadOnly()) return;
     const profiles = this.intelRepo.listPortfolioProfiles();
     for (const p of profiles) {
       if (p.accountId === 'default') continue;

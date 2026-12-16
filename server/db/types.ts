@@ -15,6 +15,7 @@ export interface DbStatement {
 export interface DbAdapter {
   readonly engine: 'sqlite' | 'postgres';
   readonly location: string;
+  isReadOnly?(): boolean;
   exec(sql: string): void;
   prepare(sql: string): DbStatement;
   query<T = DbRow>(sql: string, params?: DbPrimitive[]): T[];

@@ -55,6 +55,10 @@ export class LiveTradingRepository {
     this.db = db;
   }
 
+  public isReadOnly(): boolean {
+    return this.db.isReadOnly();
+  }
+
   // ---- Intraday Ticks ----
 
   public countIntradayTicks(tradingDate?: string): number {

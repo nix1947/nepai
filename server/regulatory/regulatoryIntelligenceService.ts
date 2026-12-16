@@ -116,11 +116,18 @@ export class RegulatoryIntelligenceService {
         updatedAt: doc.lastUpdatedAt || payload.generatedAt,
       }))
     );
-    const dir = path.dirname(this.distilledCachePath);
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    const tmp = `${this.distilledCachePath}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify(payload, null, 2), 'utf8');
-    fs.renameSync(tmp, this.distilledCachePath);
+    try {
+      const dir = path.dirname(this.distilledCachePath);
+      if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+      const tmp = `${this.distilledCachePath}.tmp`;
+      fs.writeFileSync(tmp, JSON.stringify(payload, null, 2), 'utf8');
+      fs.renameSync(tmp, this.distilledCachePath);
+    } catch (err) {
+      const code = (err as NodeJS.ErrnoException)?.code;
+      if (code !== 'EROFS' && code !== 'EACCES' && code !== 'EPERM' && code !== 'EIO') {
+        throw err;
+      }
+    }
   }
 
   public syncDistilledIndex(params: {

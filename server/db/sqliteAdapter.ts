@@ -1,3 +1,4 @@
+import { spawnSync } from 'child_process';
 import crypto from 'crypto';
 import fs from 'fs';
 import os from 'os';
@@ -6,8 +7,22 @@ import zlib from 'zlib';
 import { DatabaseSync, type StatementSync } from 'node:sqlite';
 import type { DbAdapter, DbPrimitive, DbRow, DbRunResult, DbStatement } from './types.ts';
 
+const MIN_POPULATED_SQLITE_BYTES = 32 * 1024;
+
 function sha256File(filePath: string): string {
-  return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+  const hash = crypto.createHash('sha256');
+  const fd = fs.openSync(filePath, 'r');
+  try {
+    const buf = Buffer.allocUnsafe(64 * 1024);
+    while (true) {
+      const n = fs.readSync(fd, buf, 0, buf.length, null);
+      if (n <= 0) break;
+      hash.update(n === buf.length ? buf : buf.subarray(0, n));
+    }
+    return hash.digest('hex');
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 function isDirectoryWritable(dirPath: string): boolean {
@@ -24,13 +39,40 @@ function isDirectoryWritable(dirPath: string): boolean {
   }
 }
 
+function getAvailableDiskBytes(dirPath: string): number {
+  try {
+    const statfs = (fs as unknown as { statfsSync?: (p: string) => { bavail: number; bsize: number } }).statfsSync;
+    if (typeof statfs === 'function') {
+      const info = statfs(dirPath);
+      return Number(info.bavail) * Number(info.bsize);
+    }
+  } catch {
+    // ignore statfs unavailability
+  }
+  return Number.POSITIVE_INFINITY;
+}
+
 function resolveFallbackRuntimeDir(sourceDataDir: string): string {
   const override = (process.env.NEPSE_SQLITE_RUNTIME_DIR || '').trim();
   if (override) {
     return path.resolve(override);
   }
   const hash = crypto.createHash('sha1').update(path.resolve(sourceDataDir)).digest('hex').slice(0, 12);
-  return path.join(os.tmpdir(), 'nepse-sqlite-runtime', hash);
+  const candidates = Array.from(
+    new Set([os.tmpdir(), '/var/tmp'].map((d) => path.resolve(d)))
+  );
+  let bestBase = os.tmpdir();
+  let bestAvail = -1;
+  for (const base of candidates) {
+    const candidate = path.join(base, 'nepse-sqlite-runtime', hash);
+    if (!isDirectoryWritable(candidate)) continue;
+    const avail = getAvailableDiskBytes(candidate);
+    if (avail > bestAvail) {
+      bestAvail = avail;
+      bestBase = base;
+    }
+  }
+  return path.join(bestBase, 'nepse-sqlite-runtime', hash);
 }
 
 function isSqliteIoOrReadonlyError(err: unknown): boolean {
@@ -58,6 +100,31 @@ function isSqliteIoOrReadonlyError(err: unknown): boolean {
 }
 
 function gunzipFileToTemp(gzPath: string, tmpPath: string): void {
+  const outFd = fs.openSync(tmpPath, 'w');
+  let usedStreamGzip = false;
+  try {
+    // Stream decompression directly to fd via system gzip (~2MB RAM instead of 280MB+ JS Buffers)
+    const res = spawnSync('gzip', ['-dc', gzPath], {
+      stdio: ['ignore', outFd, 'pipe'],
+      maxBuffer: 1024 * 1024,
+    });
+    if (res.status === 0 && !res.error) {
+      usedStreamGzip = true;
+    }
+  } catch {
+    // fallback below
+  } finally {
+    fs.closeSync(outFd);
+  }
+
+  if (usedStreamGzip) return;
+
+  try {
+    if (fs.existsSync(tmpPath)) fs.rmSync(tmpPath, { force: true });
+  } catch {
+    // ignore cleanup error
+  }
+
   const decompressed = zlib.gunzipSync(fs.readFileSync(gzPath));
   fs.writeFileSync(tmpPath, decompressed);
 }
@@ -72,6 +139,19 @@ function removeWalSidecars(dbPath: string): void {
     } catch {
       // ignore cleanup failures
     }
+  }
+}
+
+function hasPopulatedBundleSqlite(bundleDbPath: string): boolean {
+  try {
+    if (!fs.existsSync(bundleDbPath)) return false;
+    const st = fs.statSync(bundleDbPath);
+    if (!st.isFile()) return false;
+    if (st.size >= MIN_POPULATED_SQLITE_BYTES) return true;
+    // If there is no .gz companion, any non-empty existing sqlite file is the primary bundle DB
+    return st.size > 0 && !fs.existsSync(`${bundleDbPath}.gz`);
+  } catch {
+    return false;
   }
 }
 
@@ -129,9 +209,11 @@ function ensureSqliteBootstrapped(sourceDbPath: string, targetDbPath: string): v
 
 class SqliteStatementWrapper implements DbStatement {
   private readonly stmt: StatementSync;
+  private readonly readOnly: boolean;
 
-  constructor(stmt: StatementSync) {
+  constructor(stmt: StatementSync, readOnly = false) {
     this.stmt = stmt;
+    this.readOnly = readOnly;
   }
 
   private normalizeParams(params: DbPrimitive[]): DbPrimitive[] {
@@ -147,6 +229,9 @@ class SqliteStatementWrapper implements DbStatement {
   }
 
   public run(...params: DbPrimitive[]): DbRunResult {
+    if (this.readOnly) {
+      return { changes: 0, lastInsertRowid: 0 };
+    }
     const res = this.stmt.run(...this.normalizeParams(params));
     return {
       changes: Number(res.changes ?? 0),
@@ -159,6 +244,7 @@ export class SqliteDatabase implements DbAdapter {
   public readonly engine = 'sqlite' as const;
   public readonly location: string;
   public readonly dataDir: string;
+  public readonly readOnly: boolean;
   private readonly db: DatabaseSync;
   private readonly stmtCache = new Map<string, SqliteStatementWrapper>();
   private inTransaction = false;
@@ -175,6 +261,7 @@ export class SqliteDatabase implements DbAdapter {
     const runtimeOverride = (process.env.NEPSE_SQLITE_RUNTIME_DIR || '').trim();
     if (runtimeOverride) {
       const targetPath = path.resolve(runtimeOverride, dbFileName);
+      this.readOnly = false;
       this.db = this.openAndConfigureDb(targetPath, bundleDbPath, false);
       this.location = targetPath;
       return;
@@ -182,6 +269,7 @@ export class SqliteDatabase implements DbAdapter {
 
     if (isDirectoryWritable(this.dataDir)) {
       try {
+        this.readOnly = false;
         this.db = this.openAndConfigureDb(bundleDbPath, bundleDbPath, true);
         this.location = bundleDbPath;
         return;
@@ -191,19 +279,65 @@ export class SqliteDatabase implements DbAdapter {
         }
         const msg = err instanceof Error ? err.message : String(err);
         console.warn(
-          `[sqlite] Primary path ${bundleDbPath} hit storage/I/O constraint (${msg}); falling back to writable runtime temp directory.`
+          `[sqlite] Primary path ${bundleDbPath} hit storage/I/O constraint (${msg}); trying read-only direct open or writable runtime fallback.`
         );
       }
     } else {
       console.warn(
-        `[sqlite] Data directory ${this.dataDir} is read-only or unavailable; falling back to writable runtime temp directory.`
+        `[sqlite] Data directory ${this.dataDir} is read-only or unavailable.`
       );
     }
 
+    // Critical memory safety on read-only mounts (e.g., tmpfs/shmem microVMs):
+    // If nepse.sqlite already exists in the read-only bundle, open it directly read-only
+    // rather than copying/decompressing 200+ MB into RAM-backed /tmp.
+    if (hasPopulatedBundleSqlite(bundleDbPath)) {
+      try {
+        this.readOnly = true;
+        this.db = this.openBundleReadOnly(bundleDbPath);
+        this.location = bundleDbPath;
+        console.warn(
+          `[sqlite] Opened bundled SQLite directly in zero-copy read-only mode: ${bundleDbPath}`
+        );
+        return;
+      } catch (roErr) {
+        const roMsg = roErr instanceof Error ? roErr.message : String(roErr);
+        console.warn(
+          `[sqlite] Direct read-only open of ${bundleDbPath} failed (${roMsg}); falling back to writable runtime temp directory.`
+        );
+      }
+    }
+
+    this.readOnly = false;
     const fallbackDir = resolveFallbackRuntimeDir(this.dataDir);
     const fallbackDbPath = path.resolve(fallbackDir, dbFileName);
     this.db = this.openAndConfigureDb(fallbackDbPath, bundleDbPath, false);
     this.location = fallbackDbPath;
+  }
+
+  private openBundleReadOnly(bundleDbPath: string): DatabaseSync {
+    const candidates = [
+      bundleDbPath,
+      `file:${encodeURI(bundleDbPath)}?immutable=1`,
+    ];
+    let lastErr: unknown = null;
+    for (const target of candidates) {
+      let db: DatabaseSync | null = null;
+      try {
+        db = new DatabaseSync(target, { readOnly: true });
+        this.configureReadOnlyPragmas(db);
+        db.prepare('SELECT 1 AS ok').get();
+        return db;
+      } catch (err) {
+        lastErr = err;
+        try {
+          db?.close();
+        } catch {
+          // ignore close error
+        }
+      }
+    }
+    throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
   }
 
   private openAndConfigureDb(
@@ -228,11 +362,33 @@ export class SqliteDatabase implements DbAdapter {
     }
   }
 
+  private configureReadOnlyPragmas(db: DatabaseSync): void {
+    const safePragmas = [
+      'PRAGMA query_only = ON;',
+      'PRAGMA busy_timeout = 5000;',
+      'PRAGMA cache_size = -8000;',
+      'PRAGMA temp_store = DEFAULT;',
+      'PRAGMA mmap_size = 0;',
+    ];
+    for (const pragma of safePragmas) {
+      try {
+        db.exec(pragma);
+      } catch {
+        // ignore unsupported pragmas in immutable/read-only mode
+      }
+    }
+  }
+
   private configurePragmas(db: DatabaseSync, allowWalRethrow: boolean): void {
     const isRender = process.env.RENDER === 'true';
     const isBun = typeof (process.versions as Record<string, string | undefined>)?.bun === 'string';
-    const cacheSize = isRender ? -16000 : -64000;
-    const mmapSize = isRender ? 33554432 : 268435456;
+    const totalMemBytes = os.totalmem();
+    const isLowMemory = totalMemBytes > 0 && totalMemBytes <= 1.5 * 1024 * 1024 * 1024;
+    const isVeryLowMemory = totalMemBytes > 0 && totalMemBytes <= 768 * 1024 * 1024;
+
+    const cacheSize = isVeryLowMemory ? -8000 : isRender || isLowMemory ? -16000 : -64000;
+    const mmapSize = isLowMemory ? 0 : isRender ? 33554432 : 134217728;
+    const tempStore = isLowMemory || isRender ? 'DEFAULT' : 'MEMORY';
 
     try {
       db.exec('PRAGMA journal_mode = WAL;');
@@ -252,7 +408,7 @@ export class SqliteDatabase implements DbAdapter {
       'PRAGMA synchronous = NORMAL;',
       'PRAGMA foreign_keys = ON;',
       `PRAGMA cache_size = ${cacheSize};`,
-      'PRAGMA temp_store = MEMORY;',
+      `PRAGMA temp_store = ${tempStore};`,
     ];
     for (const pragma of safePragmas) {
       try {
@@ -271,6 +427,10 @@ export class SqliteDatabase implements DbAdapter {
     }
   }
 
+  public isReadOnly(): boolean {
+    return this.readOnly;
+  }
+
   public isMigrated(): boolean {
     return this.migrated;
   }
@@ -280,13 +440,16 @@ export class SqliteDatabase implements DbAdapter {
   }
 
   public exec(sql: string): void {
+    if (this.readOnly) {
+      return;
+    }
     this.db.exec(sql);
   }
 
   public prepare(sql: string): DbStatement {
     let cached = this.stmtCache.get(sql);
     if (!cached) {
-      cached = new SqliteStatementWrapper(this.db.prepare(sql));
+      cached = new SqliteStatementWrapper(this.db.prepare(sql), this.readOnly);
       if (this.stmtCache.size >= 400) {
         this.stmtCache.clear();
       }
@@ -304,11 +467,14 @@ export class SqliteDatabase implements DbAdapter {
   }
 
   public run(sql: string, params: DbPrimitive[] = []): DbRunResult {
+    if (this.readOnly) {
+      return { changes: 0, lastInsertRowid: 0 };
+    }
     return this.prepare(sql).run(...params);
   }
 
   public transaction<T>(fn: () => T): T {
-    if (this.inTransaction) {
+    if (this.readOnly || this.inTransaction) {
       return fn();
     }
     this.inTransaction = true;
@@ -342,6 +508,9 @@ export class SqliteDatabase implements DbAdapter {
   }
 
   public bumpMetaVersion(scope: string): number {
+    if (this.readOnly) {
+      return this.getMetaVersion(scope);
+    }
     const key = `ver:${scope}`;
     const now = new Date().toISOString();
     this.run(
@@ -369,6 +538,9 @@ export class SqliteDatabase implements DbAdapter {
   }
 
   public setMetaValue(key: string, value: unknown): void {
+    if (this.readOnly) {
+      return;
+    }
     const now = new Date().toISOString();
     const json = value === null || value === undefined ? null : JSON.stringify(value);
     this.run(
@@ -383,7 +555,7 @@ export class SqliteDatabase implements DbAdapter {
   }
 
   public checkpointWal(): void {
-    if (!this.closed) {
+    if (!this.closed && !this.readOnly) {
       try {
         this.db.exec('PRAGMA wal_checkpoint(TRUNCATE);');
       } catch {

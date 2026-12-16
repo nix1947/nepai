@@ -108,22 +108,24 @@ export class Phase5ArchiveStore {
 
     const db = getAppDb(this.dataDir);
     this.sqliteDbPath = db.location;
-    this.importLegacyPhase5SqliteIfNeeded(db);
+    if (!db.isReadOnly()) {
+      this.importLegacyPhase5SqliteIfNeeded(db);
 
-    const insertHealth = db.prepare(`
-      INSERT OR IGNORE INTO phase5_source_health (source_portal, base_url, status)
-      VALUES (?, ?, 'Idle')
-    `);
-    for (const [portal, baseUrl] of Object.entries(PORTAL_META)) {
-      insertHealth.run(portal, baseUrl);
+      const insertHealth = db.prepare(`
+        INSERT OR IGNORE INTO phase5_source_health (source_portal, base_url, status)
+        VALUES (?, ?, 'Idle')
+      `);
+      for (const [portal, baseUrl] of Object.entries(PORTAL_META)) {
+        insertHealth.run(portal, baseUrl);
+      }
+
+      // Recover any collection runs left in 'running' state by an interrupted server restart
+      db.prepare(
+        `UPDATE phase5_collection_runs
+         SET status = 'partial', finished_at = COALESCE(finished_at, ?)
+         WHERE status = 'running'`
+      ).run(new Date().toISOString());
     }
-
-    // Recover any collection runs left in 'running' state by an interrupted server restart
-    db.prepare(
-      `UPDATE phase5_collection_runs
-       SET status = 'partial', finished_at = COALESCE(finished_at, ?)
-       WHERE status = 'running'`
-    ).run(new Date().toISOString());
 
     this.db = db;
     this.initialized = true;

@@ -96,6 +96,7 @@ export class TradeDeskIntelRepository {
   }
 
   public ensurePortfolioProfiles(): void {
+    if (this.db.isReadOnly()) return;
     const now = new Date().toISOString();
     this.db.transaction(() => {
       for (const p of DEFAULT_PORTFOLIO_PROFILES) {

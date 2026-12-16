@@ -1,40 +1,238 @@
 {
   "symbol": "RLEL",
-  "companyName": "RLEL",
-  "searchUrl": "https://www.nepsealpha.com/search?q=RLEL",
-  "infoUrl": "https://www.nepsealpha.com/stocks/RLEL/info",
-  "fetchedAt": "2026-12-05T04:00:24.661Z",
-  "sourceMode": "cloudflare_blocked",
-  "sector": "Trading & Others",
-  "listedDate": null,
+  "companyName": "Ridge Line Energy Limited",
+  "searchUrl": "https://nepsealpha.com/search?q=RLEL",
+  "infoUrl": "https://nepsealpha.com/stocks/RLEL/info",
+  "fetchedAt": "2026-12-16T21:16:52.879Z",
+  "sourceMode": "jina_reader_html",
+  "sector": "Hydro Power",
+  "listedDate": "2026-03-25",
   "sentimentToday": null,
-  "ltp": null,
-  "changePct": null,
-  "volume": null,
-  "asOfDate": null,
-  "marketCapNpr": null,
-  "paidUpCapitalNpr": null,
-  "week52HighAdj": null,
-  "week52LowAdj": null,
-  "epsTtm": null,
-  "epsReported": null,
-  "epsReportedPeriod": null,
-  "peRatioTtm": null,
-  "peAvg3to5Yr": null,
-  "pbRatio": null,
-  "pbAvg3to5Yr": null,
-  "roeTtmPct": null,
-  "bookValueAdj": null,
-  "generalInfo": null,
-  "quarterlyPerformance": [],
+  "ltp": 569,
+  "changePct": -0.18,
+  "volume": 3697,
+  "asOfDate": "2026-12-16",
+  "marketCapNpr": 6742650000,
+  "paidUpCapitalNpr": 1185000000,
+  "week52HighAdj": 1400,
+  "week52LowAdj": 330,
+  "epsTtm": 13.86,
+  "epsReported": 13.86,
+  "epsReportedPeriod": "FY-083-084/Q1",
+  "peRatioTtm": 41.04,
+  "peAvg3to5Yr": 71.29,
+  "pbRatio": 4.29,
+  "pbAvg3to5Yr": 6.37,
+  "roeTtmPct": 10.44,
+  "bookValueAdj": 132.76,
+  "generalInfo": {
+    "shareRegistrar": "Prabhu Capital Limited",
+    "website": "https://ridgeline.com.np/",
+    "email": "info@ridgeline.com.np",
+    "contactNo": "+977015900114",
+    "headOffice": "Kupondole, Lalitpur Metropolitan Municipality Ward no. 1, Nepal",
+    "managementHead": "Roshan Paudel",
+    "promoterHoldingPct": 78,
+    "promoterShares": 9243000,
+    "publicHoldingPct": 11.76,
+    "publicShares": 1393560,
+    "lockedHoldingPct": 10.24,
+    "lockedShares": null,
+    "lockInEndDate": "2029-02-27",
+    "allSharesPublicUnlocked": false,
+    "topBrokers1Y": [
+      {
+        "brokerId": "B74",
+        "unitsLabel": "25K",
+        "estimatedUnits": 25460
+      },
+      {
+        "brokerId": "B62",
+        "unitsLabel": "25K",
+        "estimatedUnits": 24657
+      },
+      {
+        "brokerId": "B28",
+        "unitsLabel": "18K",
+        "estimatedUnits": 17539
+      }
+    ],
+    "mutualFundHoldingLabel": "44K",
+    "mutualFundUnits": 44494
+  },
+  "quarterlyPerformance": [
+    {
+      "period": "082-083/Q3",
+      "peRatio": 108.39,
+      "pbRatio": 9.16,
+      "psRatio": null,
+      "roeTtmPct": 8.45,
+      "roaTtmPct": 4.68,
+      "netMarginTtmPct": 39.66,
+      "assetTurnoverTtmPct": 11.8,
+      "epsTtm": 10.56,
+      "epsTtmYoyPct": 0,
+      "bvps": 125.06,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": 9.39,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 23.68,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": 12.52,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 31.56,
+      "revenueTtmYoyPct": 0
+    },
+    {
+      "period": "082-083/Q4",
+      "peRatio": 80.94,
+      "pbRatio": 6.84,
+      "psRatio": 32.09,
+      "roeTtmPct": 9.47,
+      "roaTtmPct": 5.44,
+      "netMarginTtmPct": 42.99,
+      "assetTurnoverTtmPct": 12.64,
+      "epsTtm": 12.24,
+      "epsTtmYoyPct": 0,
+      "bvps": 129.2,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": 14.5,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 33.73,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": 14.5,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 33.73,
+      "revenueTtmYoyPct": 0
+    },
+    {
+      "period": "083-084/Q1",
+      "peRatio": 50.68,
+      "pbRatio": 4.8,
+      "psRatio": 21.96,
+      "roeTtmPct": 10.44,
+      "roaTtmPct": 6.09,
+      "netMarginTtmPct": 46.93,
+      "assetTurnoverTtmPct": 12.98,
+      "epsTtm": 13.86,
+      "epsTtmYoyPct": 0,
+      "bvps": 132.76,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": 4.11,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 8.75,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": 16.43,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 35.01,
+      "revenueTtmYoyPct": 0
+    }
+  ],
   "recentPriceHistory": [],
-  "announcements": [],
-  "summary": null,
-  "quarterlySignals": [],
-  "valuationAndTechnicalNotes": [],
-  "dividendAndCorporateNotes": [],
-  "extractedMetrics": null,
-  "rawTextExcerpt": null,
-  "citations": [],
-  "warning": "Skipped during ShareSansar-only harvest."
+  "announcements": [
+    {
+      "title": "SECOND EOGM NOTICE",
+      "url": "https://nepsealpha.com/announcement/second-eogm-notice-np-news-alert-rlel2026-08-27",
+      "publishedDate": "2026-08-27",
+      "bodyText": null
+    },
+    {
+      "title": "SECOND EOGM INFORMATION LETTER WITH MINUTE",
+      "url": "https://nepsealpha.com/announcement/second-eogm-information-letter-with-minute-np-news-alert-rlel2026-09-21",
+      "publishedDate": "2026-09-21",
+      "bodyText": null
+    },
+    {
+      "title": "NOTIFICATION REGARDING MUTUAL FUND LOCK-IN END PUBLICATION DATE REVISION",
+      "url": "https://nepsealpha.com/announcement/notification-regarding-mutual-fund-lock-in-end-publication-date-revision-np-news-alert-rlel2026-08-02",
+      "publishedDate": "2026-08-02",
+      "bodyText": null
+    },
+    {
+      "title": "NOTICE LETTER OF RLEL FIFTH AGM COMPLETION",
+      "url": "https://nepsealpha.com/announcement/notice-letter-of-rlel-fifth-agm-completion-np-news-alert-rlel2026-11-04",
+      "publishedDate": "2026-11-04",
+      "bodyText": null
+    },
+    {
+      "title": "Mutual Fund Lock-In End Notice Publication Notification",
+      "url": "https://nepsealpha.com/announcement/mutual-fund-lock-in-end-notice-publication-notification-np-news-alert-rlel2026-07-27",
+      "publishedDate": "2026-07-27",
+      "bodyText": null
+    }
+  ],
+  "summary": "Ridge Line Energy Limited (RLEL) · Hydro Power · LTP Rs 569 (-0.18%) · EPS TTM Rs 13.86 / Reported Rs 13.86 (FY-083-084/Q1) · P/E TTM 41.04x vs 3-5Y Avg 71.29x · P/B 4.29x vs 3-5Y Avg 6.37x · Promoter/Public 78%/11.76%",
+  "quarterlySignals": [
+    "NepseAlpha 083-084/Q1: EPS TTM Rs 13.86 (+0% YoY), BVPS Rs 132.76.",
+    "083-084/Q1 Cumulative: Net Profit Rs 4.11 Cr (+0% YoY), Revenue Rs 8.75 Cr (+0% YoY).",
+    "TTM Profitability (083-084/Q1): ROE 10.44%, ROA 6.09%, Net Margin 46.93%."
+  ],
+  "valuationAndTechnicalNotes": [
+    "Quant Signals: Graham Number Rs 203.51 · MFI(14) 35.56 · Dividend Yield 1.85%.",
+    "NepseAlpha Valuation: P/E TTM 41.04x (3-5Y Avg 71.29x), P/B 4.29x (3-5Y Avg 6.37x).",
+    "52-Week Book-Close Adj Range: Rs 330 – Rs 1400."
+  ],
+  "dividendAndCorporateNotes": [
+    "Shareholding Structure: Promoter 78% / Public Tradable 11.76% / Locked 10.24%.",
+    "Top 3 1Y Net Holding Brokers: B74 (25K), B62 (25K), B28 (18K).",
+    "Mutual Fund Holding: 44K.",
+    "Governance: Management Head Roshan Paudel · Registrar Prabhu Capital Limited.",
+    "NepseAlpha Announcement (2026-08-27): SECOND EOGM NOTICE",
+    "NepseAlpha Announcement (2026-09-21): SECOND EOGM INFORMATION LETTER WITH MINUTE",
+    "NepseAlpha Announcement (2026-08-02): NOTIFICATION REGARDING MUTUAL FUND LOCK-IN END PUBLICATION DATE REVISION"
+  ],
+  "extractedMetrics": {
+    "ltp": 569,
+    "changePct": -0.18,
+    "marketCapNpr": 6742650000,
+    "paidUpCapitalNpr": 1185000000,
+    "epsTtm": 13.86,
+    "epsReported": 13.86,
+    "peRatioTtm": 41.04,
+    "peAvg3to5Yr": 71.29,
+    "pbRatio": 4.29,
+    "pbAvg3to5Yr": 6.37,
+    "roeTtmPct": 10.44,
+    "bookValueAdj": 132.76,
+    "week52HighAdj": 1400,
+    "week52LowAdj": 330,
+    "promoterPct": 78,
+    "publicPct": 11.76,
+    "lockedPct": 10.24,
+    "mutualFundUnits": 44494,
+    "managementHead": "Roshan Paudel",
+    "shareRegistrar": "Prabhu Capital Limited",
+    "grahamNumber": 203.51,
+    "mfi14": 35.56,
+    "dividendYieldPct": 1.85,
+    "roaTtmPct": 6.09
+  },
+  "rawTextExcerpt": "Established in 2017 (2074 B.S.), Ridge Line Energy Ltd. is a forward-looking renewable energy company dedicated to unlocking Nepal’s hydropower potential sustainably and responsibly. The hydropower team combines young, dynamic leadership with experienced technical and managerial professionals to deliver reliable, environmentally conscious hydropower solutions.The company specialize in the design, construction, financing, and operation of clean energy projects. Flagship initiatives like the Super Chepe Hydropower Project (9.05 MW) and investment in the Doodhpokhari Chepe Hydropower Project (11 MW) exemplify commitment to driving Nepal’s transition to renewable energy.",
+  "citations": [
+    {
+      "title": "NepseAlpha RLEL",
+      "uri": "https://nepsealpha.com/stocks/RLEL/info"
+    },
+    {
+      "title": "SECOND EOGM NOTICE",
+      "uri": "https://nepsealpha.com/announcement/second-eogm-notice-np-news-alert-rlel2026-08-27"
+    },
+    {
+      "title": "SECOND EOGM INFORMATION LETTER WITH MINUTE",
+      "uri": "https://nepsealpha.com/announcement/second-eogm-information-letter-with-minute-np-news-alert-rlel2026-09-21"
+    },
+    {
+      "title": "NOTIFICATION REGARDING MUTUAL FUND LOCK-IN END PUBLICATION DATE REVISION",
+      "uri": "https://nepsealpha.com/announcement/notification-regarding-mutual-fund-lock-in-end-publication-date-revision-np-news-alert-rlel2026-08-02"
+    },
+    {
+      "title": "NOTICE LETTER OF RLEL FIFTH AGM COMPLETION",
+      "uri": "https://nepsealpha.com/announcement/notice-letter-of-rlel-fifth-agm-completion-np-news-alert-rlel2026-11-04"
+    },
+    {
+      "title": "Mutual Fund Lock-In End Notice Publication Notification",
+      "uri": "https://nepsealpha.com/announcement/mutual-fund-lock-in-end-notice-publication-notification-np-news-alert-rlel2026-07-27"
+    }
+  ],
+  "warning": null
 }

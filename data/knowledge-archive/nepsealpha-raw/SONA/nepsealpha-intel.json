@@ -3,7 +3,7 @@
   "companyName": null,
   "searchUrl": "https://nepsealpha.com/search?q=SONA",
   "infoUrl": "https://nepsealpha.com/stocks/SONA/info",
-  "fetchedAt": "2026-12-16T06:01:17.992Z",
+  "fetchedAt": "2026-12-16T21:17:36.191Z",
   "sourceMode": "cloudflare_blocked",
   "sector": null,
   "listedDate": null,
@@ -41,5 +41,5 @@
       "uri": "https://nepsealpha.com/stocks/SONA/info"
     }
   ],
-  "warning": "Direct NepseAlpha fetch returned HTTP 403."
+  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/search?q=SONA"
 }

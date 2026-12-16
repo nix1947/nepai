@@ -1,46 +1,58 @@
 {
   "symbol": "SANVI",
   "companyName": "Sanvi Energy Limited",
-  "generatedAt": "2026-12-05T04:01:36.272Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "86c8b82bd1d9c7960af2f9cca4eb501d30225ab1f9180343642da035d4f83e83",
-  "executiveDigest": "Sanvi Energy Limited has shown volatile financial performance, moving from a net profit of Rs 50.87 million in Q1 2083/84 to reporting net losses across the middle quarters of FY 2082/83. The company’s operational stability is frequently threatened by environmental disruptions, specifically severe rainfall and landslides in Ilam impacting its Jogmai Cascade and Jogmai Khola projects. Governance indicators remain active with regular AGM cycles and auditor appointments, though the company’s capital structure has been expanded through recent IPOs and mutual fund lock-in expirations. Investors should monitor the company's ability to maintain consistent power generation amidst recurring climate-related physical infrastructure damage.",
+  "generatedAt": "2026-12-16T21:17:22.560Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "374e1b259cb35a46bf39242d106dbee53dc9cfa8f06669907133954a7894e38d",
+  "executiveDigest": "Sanvi Energy Limited (SANVI) [Hydropower]: EPS TTM Rs -6.27 (Reported Rs 23.12 FY-083-084/Q1), P/E -76.1x, P/B 4.27x, ROE 0%. Archived 15 ShareSansar news, 20 events, 19 announcements, 1 dividend records, 3 AGMs, and 1 NepseAlpha alerts. Holdings stand at 56.93% Promoter / 42.41% Public (Top brokers: B33 27K, B17 26K, B56 25K; MF: 33K).",
   "quarterlyTakeaways": [
-    "Q1 2083/84: Reported net profit of Rs 50.87 million.",
-    "FY 2082/83 Q4: Posted a significant net loss of Rs 67.90 million.",
-    "FY 2082/83 Q3: Posted a net loss of Rs 56.07 million.",
-    "FY 2082/83 Q2: Posted a net loss of Rs 44.26 million.",
-    "FY 2082/83 Q1: Posted a net profit of Rs 38.12 million."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 5.09 Cr (+33.45% YoY), Revenue cumulative Rs 12.48 Cr (+12.68% YoY), EPS TTM Rs -6.27.",
+    "Multi-quarter TTM trajectory (081-082/Q4 → 083-084/Q1): ROE 2.76% → 0%, Net Margin 11.96% → -23.33%, P/E 214.48x → -77.22x.",
+    "2026-11-16: Sanvi Energy Limited has posted a net profit of Rs 50.87 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-08-15: Sanvi Energy Limited has posted a net loss of Rs 67.90 million and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-05-13: Sanvi Energy Limited has posted a net loss of Rs 56.07 million and published its 3rd quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM -76.1x vs 3-5Y avg 2.96x; P/B 4.27x vs 3-5Y avg 5.85x; ROE TTM 0%; Adj BVPS Rs 111.64.",
+    "Ownership & Liquidity Structure: Promoter 56.93%, Public Tradable 42.41%, Locked 0.66%; Top 1Y brokers B33 (27K), B17 (26K), B56 (25K); Mutual Fund 33K.",
+    "Corporate Registrar & Leadership: Management Head —; Share Registrar Nepal SBI Merchant Banking Limited (https://www.sanvienergy.com/)."
+  ],
   "tailwinds": [
-    "Successful restoration and resumption of power generation at both the 5.2 MW Jogmai Cascade and 7.6 MW Jogmai Khola projects.",
-    "Strong retail investor demand during the IPO phase, which was oversubscribed 7.82 times.",
-    "Fully operational status of small hydroelectric projects providing consistent, if weather-dependent, revenue streams."
+    "Dividend track record: FY Latest declared 5.25% total (0% bonus, 5.25% cash).",
+    "2026-11-16 Sanvi Energy Limited has posted a net profit of Rs 50.87 million and published its 1st quarter company analysis of the fiscal year 2083/84. Sanvi Energy Limited has posted a net profit of Rs 50.87 million and ",
+    "2025-11-16 Sanvi Energy Limited has posted a net profit of Rs 38.12 million and published its 1st quarter company analysis of the fiscal year 2082/83. Sanvi Energy Limited has posted a net profit of Rs 38.12 million and ",
+    "2025-08-15 Sanvi Energy Limited has posted a net profit of Rs 27.64 million and published its 4th quarter company analysis of the fiscal year 2081/82."
   ],
   "riskFlags": [
-    "High climate vulnerability: Physical infrastructure in Ilam has faced multiple forced shutdowns due to incessant rainfall, flooding, and landslides.",
-    "Significant financial volatility: The company shifted from profitability to consecutive quarterly losses during the 2082/83 fiscal year.",
-    "Shareholder dilution and lock-in pressure: Expiration of 145,500 units of mutual fund shares as of 25th Mangsir 2082 may impact market liquidity."
+    "2026-07-09 Jogmai Cascade Hydropower Project Resumes Power Generation After Restoration Sanvi Energy Limited has announced that electricity generation from its's 5.2 Mw Jogmai Cascade Hydropower Project in Ilam district,",
+    "2026-06-15 Sanvi Energy Resumes Power Generation from 7.6 MW Jogmai Khola Small Hydroelectric Project Sanvi Energy Ltd. has announced that electricity generation from its 7.6 MW Jogmai Khola Small Hydroelectric Project l",
+    "2025-12-08 Comprehensive Data Compilation on Lock-In Periods of Hydropower Companies Listed on NEPSE A lock-in period refers to a set timeframe during which investors are not allowed to sell or transfer their shares, a r",
+    "2025-11-11 Lock-in Period of 1,45,500 Units of Sanvi Energy Limited Shares Held by Mutual Funds to Expire on Mangsir 25 Sanvi Energy Limited (SANVI) has informed that the lock-in period of 1,45,500 ordinary shares alloca",
+    "2025-10-06 Sanvi Energy Ltd. Reports Significant Damage to Hydropower Plants Due to Landslides and Floods Sanvi Energy Ltd. has informed that, as per prior warnings issued by the Government of Nepal and relevant authorit",
+    "2025-06-09 Sanvi Energy Limited IPO Allotment Concludes: Lucky 241,530 Applicants Allotted 10 Units Each via Lottery System Sanvi Energy Limited's IPO allotment was concluded today at the premises of the issue manager, N"
   ],
   "upcomingCatalysts": [
-    "Ongoing operational performance monitoring following the 2082 B.S. monsoon recovery.",
-    "Future financial reporting cycles (Q2 2083/84) to determine if the Q1 profit rebound is sustainable."
+    "AGM Disclosure: 6th AGM on 2026-01-13 (Book Close 2025-12-31).",
+    "2025-10-06 Sanvi Energy Ltd. Reports Significant Damage to Hydropower Plants Due to Landslides and Floods Sanvi Energy Ltd. has informed that, as per prior warnings issued by the Government of Nepal a",
+    "2026-01-14 Appointment of Directors [SANVI] Appointment of Directors [SANVI] https://www.nepalstock.com/api/nots/security/fetchFiles?fileLocation=Sanvi_Energy_Limited/Company%20News/2026-01-14/letter%",
+    "2026-01-13 6th AGM of Sanvi Energy Limited. 6th AGM of Sanvi Energy Limited. AGM Date: 29th Poush, 2082 Time: 3:00 PM (Attendance Book will be kept open from 2:00 PM onwards) Venue: Kwality Banquet, B",
+    "2025-12-31 Book Closure Date for 6th AGM of Sanvi Energy Limited. Book Closure Date for 6th AGM of Sanvi Energy Limited. AGM Date: 29th Poush, 2082 Time: 3:00 PM (Attendance Book will be kept open fro",
+    "2025-12-22 AGM [SANVI] AGM [SANVI] Annual General Meeting of SANVI Fiscal Year: 2081-2082 AGM Date: 1/13/2026 AGM No: 6 Book Close Date: 12/31/2025 https://www.nepalstock.com/api/nots/security/fetchFi"
   ],
   "regulatoryStanding": "Watch",
   "ratingMention": "CARE-NP BB+",
-  "keyDisclosuresSummary": "The company has disclosed significant physical damages to its hydropower projects caused by severe weather events in Ashwin 2082 BS. Additionally, it has fulfilled its regulatory obligations regarding mutual fund lock-in expirations and the timely appointment of share registrars and auditors.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs 5.09 Cr (+33.45% YoY), Revenue cumulative Rs 12.48 Cr (+12.68% YoY), EPS TTM Rs -6.27. Dividend track record: FY Latest declared 5.25% total (0% bonus, 5.25% cash). 2026-07-09 Jogmai Cascade Hydropower Project Resumes Power Generation After Restoration Sanvi Energy Limited has announced that electricity generation from its's 5.2 Mw Jogmai Cascade Hydropower Project in Ilam district,",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/SANVI/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/sanvi",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

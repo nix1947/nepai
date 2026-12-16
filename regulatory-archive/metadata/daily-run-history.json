@@ -1,6 +1,67 @@
 [
   {
     "report_date": "2026-12-16",
+    "started_at": "2026-12-16T17:31:51.718413+05:45",
+    "finished_at": "2026-12-16T17:41:22.740552+05:45",
+    "sources": [
+      "cdsc",
+      "nrb",
+      "nia",
+      "sebon"
+    ],
+    "new_count": 2,
+    "updated_count": 0,
+    "unchanged_count": 28,
+    "failed_count": 0,
+    "total_archived_documents": 50,
+    "source_stats": {
+      "cdsc": {
+        "discovered": 40,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "nrb": {
+        "discovered": 34,
+        "new": 2,
+        "updated": 0,
+        "unchanged": 8,
+        "failed": 0,
+        "errors": []
+      },
+      "nia": {
+        "discovered": 0,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 0,
+        "failed": 0,
+        "errors": [
+          "NIA [Insurance Directives] /law/directive: Failed fetching https://www.nia.gov.np/law/directive after 2 attempts: <urlopen error timed out>",
+          "NIA [Insurance Circulars] /law/circular: Failed fetching https://www.nia.gov.np/law/circular after 2 attempts: <urlopen error timed out>",
+          "NIA [Insurance Policies] /law/policy: Failed fetching https://www.nia.gov.np/law/policy after 2 attempts: <urlopen error timed out>",
+          "NIA [Press Releases] /event/press-release: Failed fetching https://www.nia.gov.np/event/press-release after 2 attempts: <urlopen error timed out>",
+          "NIA [Press Release Notices] /event/press/release: Failed fetching https://www.nia.gov.np/event/press/release after 2 attempts: <urlopen error timed out>",
+          "NIA [Insurer Transactions & Statistics] /business-transaction-insurers: Failed fetching https://www.nia.gov.np/business-transaction-insurers after 2 attempts: <urlopen error timed out>"
+        ]
+      },
+      "sebon": {
+        "discovered": 56,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      }
+    },
+    "tls_notes": [],
+    "daily_report_md": "regulatory-archive/daily-reports/2026/12/2026-12-16.md",
+    "daily_report_json": "regulatory-archive/daily-reports/2026/12/2026-12-16.json",
+    "dry_run": false
+  },
+  {
+    "report_date": "2026-12-16",
     "started_at": "2026-12-16T01:20:00.555360+05:45",
     "finished_at": "2026-12-16T01:24:12.477266+05:45",
     "sources": [

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T01:24:12.477322+05:45",
+  "updated_at": "2026-12-16T17:41:22.740614+05:45",
   "hashes": {
     "d633c0e1a52e3f2df059fdb192df8c682b2208229b3c0e7033e3432af7c384cd": {
       "doc_id": "cdsc-62ba469d25dd",
@@ -215,9 +215,41 @@
       "doc_id": "nrb-278204ab18fc",
       "version": "v1",
       "collected_at": "2026-12-16T01:21:11.867979+05:45"
+    },
+    "c536343ccdfce1a92fc8262e7aea09c48b0bf55236a0e174018652da5d08b8c8": {
+      "doc_id": "nrb-45e2d3fbd945",
+      "version": "v1",
+      "collected_at": "2026-12-16T17:33:02.263719+05:45"
+    },
+    "a8acbeb110cd90f6b4845647e15ba69f5d19fc4edc3a1552436b8790a20153dc": {
+      "doc_id": "nrb-635f9092ef60",
+      "version": "v1",
+      "collected_at": "2026-12-16T17:33:06.668118+05:45"
     }
   },
   "items": [
+    {
+      "doc_id": "nrb-635f9092ef60",
+      "source_id": "nrb",
+      "title": "पुस १ गते रु.२० अर्बको १३ दिने निक्षेप संकलन बोलकबोल सम्बन्धी सूचना ।",
+      "published_date_ad": "2026-12-16",
+      "published_date_bs": "2083-09-01",
+      "latest_version": "v1",
+      "latest_sha256": "a8acbeb110cd90f6b4845647e15ba69f5d19fc4edc3a1552436b8790a20153dc",
+      "archive_rel_dir": "nrb/2026/12/nrb-635f9092ef60-notice",
+      "last_updated_at": "2026-12-16T17:33:06.668118+05:45"
+    },
+    {
+      "doc_id": "nrb-45e2d3fbd945",
+      "source_id": "nrb",
+      "title": "परिपत्र नं. ७. (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इजाजतपत्रप्राप्त संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप ( मिति २०८३/०९/०१) ।",
+      "published_date_ad": "2026-12-16",
+      "published_date_bs": "2083-09-01",
+      "latest_version": "v1",
+      "latest_sha256": "c536343ccdfce1a92fc8262e7aea09c48b0bf55236a0e174018652da5d08b8c8",
+      "archive_rel_dir": "nrb/2026/12/nrb-45e2d3fbd945-notice",
+      "last_updated_at": "2026-12-16T17:33:02.263719+05:45"
+    },
     {
       "doc_id": "nrb-278204ab18fc",
       "source_id": "nrb",

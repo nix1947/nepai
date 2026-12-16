@@ -1,40 +1,184 @@
 {
   "symbol": "SOPL",
-  "companyName": "SOPL",
-  "searchUrl": "https://www.nepsealpha.com/search?q=SOPL",
-  "infoUrl": "https://www.nepsealpha.com/stocks/SOPL/info",
-  "fetchedAt": "2026-12-05T03:21:09.892Z",
-  "sourceMode": "cloudflare_blocked",
-  "sector": "Trading & Others",
-  "listedDate": null,
+  "companyName": "Sopan Pharmaceuticals Limited",
+  "searchUrl": "https://nepsealpha.com/search?q=SOPL",
+  "infoUrl": "https://nepsealpha.com/stocks/SOPL/info",
+  "fetchedAt": "2026-12-16T06:01:20.565Z",
+  "sourceMode": "jina_reader_html",
+  "sector": "Manufacturing And Processing",
+  "listedDate": "2026-06-05",
   "sentimentToday": null,
-  "ltp": null,
-  "changePct": null,
-  "volume": null,
-  "asOfDate": null,
-  "marketCapNpr": null,
-  "paidUpCapitalNpr": null,
-  "week52HighAdj": null,
-  "week52LowAdj": null,
-  "epsTtm": null,
-  "epsReported": null,
-  "epsReportedPeriod": null,
-  "peRatioTtm": null,
-  "peAvg3to5Yr": null,
-  "pbRatio": null,
-  "pbAvg3to5Yr": null,
-  "roeTtmPct": null,
-  "bookValueAdj": null,
-  "generalInfo": null,
-  "quarterlyPerformance": [],
+  "ltp": 491,
+  "changePct": -2.58,
+  "volume": 22154,
+  "asOfDate": "2026-12-15",
+  "marketCapNpr": 8425560000,
+  "paidUpCapitalNpr": 1716000000,
+  "week52HighAdj": 1120,
+  "week52LowAdj": 304.1,
+  "epsTtm": 0.52,
+  "epsReported": 0.52,
+  "epsReportedPeriod": "FY-082-083/Q4",
+  "peRatioTtm": 943.69,
+  "peAvg3to5Yr": 1088.19,
+  "pbRatio": 4.04,
+  "pbAvg3to5Yr": 4.67,
+  "roeTtmPct": 0.43,
+  "bookValueAdj": 121.41,
+  "generalInfo": {
+    "shareRegistrar": "NMB Capital Limited",
+    "website": "https://sopanpharma.com/",
+    "email": "info@sopanpharma.com",
+    "contactNo": "+977-01-5671212 ,01-5671211",
+    "headOffice": "Subidhanagar, Tinkune, Kathamndu",
+    "managementHead": "Mr. Rajiv Kumar Sharma",
+    "promoterHoldingPct": 75,
+    "promoterShares": 12870000,
+    "publicHoldingPct": 24,
+    "publicShares": 4118400,
+    "lockedHoldingPct": 1,
+    "lockedShares": null,
+    "lockInEndDate": "2029-04-30",
+    "allSharesPublicUnlocked": false,
+    "topBrokers1Y": [
+      {
+        "brokerId": "B42",
+        "unitsLabel": "36K",
+        "estimatedUnits": 35630
+      },
+      {
+        "brokerId": "B59",
+        "unitsLabel": "19K",
+        "estimatedUnits": 19088
+      },
+      {
+        "brokerId": "B16",
+        "unitsLabel": "19K",
+        "estimatedUnits": 18865
+      }
+    ],
+    "mutualFundHoldingLabel": "178K",
+    "mutualFundUnits": 177518
+  },
+  "quarterlyPerformance": [
+    {
+      "period": "082-083/Q4",
+      "peRatio": null,
+      "pbRatio": null,
+      "psRatio": null,
+      "roeTtmPct": 0.43,
+      "roaTtmPct": 0.33,
+      "netMarginTtmPct": 1.75,
+      "assetTurnoverTtmPct": 18.89,
+      "epsTtm": 0.52,
+      "epsTtmYoyPct": 0,
+      "bvps": 121.41,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": 0.89,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 51.15,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": 0.89,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 51.15,
+      "revenueTtmYoyPct": 0
+    }
+  ],
   "recentPriceHistory": [],
-  "announcements": [],
-  "summary": null,
-  "quarterlySignals": [],
-  "valuationAndTechnicalNotes": [],
-  "dividendAndCorporateNotes": [],
-  "extractedMetrics": null,
-  "rawTextExcerpt": null,
-  "citations": [],
-  "warning": "Skipped during ShareSansar-only harvest."
+  "announcements": [
+    {
+      "title": "Resignation and Appointment of Company Secretary",
+      "url": "https://nepsealpha.com/announcement/resignation-and-appointment-of-company-secretary-np-news-alert-sopl2026-08-02",
+      "publishedDate": "2026-08-02",
+      "bodyText": null
+    },
+    {
+      "title": "लक इन (Lock In) अवधि समाप्त हुने तथा फुकुवा गरिदिने बारे ।",
+      "url": "https://nepsealpha.com/announcement/lka-ina-lock-in-avathha-samapata-hana-tatha-fakava-garathana-bra-np-news-alert-sopl2026-10-01",
+      "publishedDate": "2026-10-01",
+      "bodyText": null
+    },
+    {
+      "title": "Listing IPO Share 2026-06-05 11:04:36",
+      "url": "https://nepsealpha.com/announcement/listing-ipo-share-2026-06-05-110436-np-news-alert-sopl2026-06-07",
+      "publishedDate": "2026-06-05",
+      "bodyText": null
+    },
+    {
+      "title": "Appointment of Chief Executive Officer",
+      "url": "https://nepsealpha.com/announcement/appointment-of-chief-executive-officer-np-news-alert-sopl2026-08-02",
+      "publishedDate": "2026-08-02",
+      "bodyText": null
+    }
+  ],
+  "summary": "Sopan Pharmaceuticals Limited (SOPL) · Manufacturing And Processing · LTP Rs 491 (-2.58%) · EPS TTM Rs 0.52 / Reported Rs 0.52 (FY-082-083/Q4) · P/E TTM 943.69x vs 3-5Y Avg 1088.19x · P/B 4.04x vs 3-5Y Avg 4.67x · Promoter/Public 75%/24%",
+  "quarterlySignals": [
+    "NepseAlpha 082-083/Q4: EPS TTM Rs 0.52 (+0% YoY), BVPS Rs 121.41.",
+    "082-083/Q4 Cumulative: Net Profit Rs 0.89 Cr (+0% YoY), Revenue Rs 51.15 Cr (+0% YoY).",
+    "TTM Profitability (082-083/Q4): ROE 0.43%, ROA 0.33%, Net Margin 1.75%."
+  ],
+  "valuationAndTechnicalNotes": [
+    "Quant Signals: Graham Number Rs 37.7 · MFI(14) 17.17 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 943.69x (3-5Y Avg 1088.19x), P/B 4.04x (3-5Y Avg 4.67x).",
+    "52-Week Book-Close Adj Range: Rs 304.1 – Rs 1120."
+  ],
+  "dividendAndCorporateNotes": [
+    "Shareholding Structure: Promoter 75% / Public Tradable 24% / Locked 1%.",
+    "Top 3 1Y Net Holding Brokers: B42 (36K), B59 (19K), B16 (19K).",
+    "Mutual Fund Holding: 178K.",
+    "Governance: Management Head Mr. Rajiv Kumar Sharma · Registrar NMB Capital Limited.",
+    "NepseAlpha Announcement (2026-08-02): Resignation and Appointment of Company Secretary",
+    "NepseAlpha Announcement (2026-10-01): लक इन (Lock In) अवधि समाप्त हुने तथा फुकुवा गरिदिने बारे ।",
+    "NepseAlpha Announcement (2026-06-05): Listing IPO Share 2026-06-05 11:04:36"
+  ],
+  "extractedMetrics": {
+    "ltp": 491,
+    "changePct": -2.58,
+    "marketCapNpr": 8425560000,
+    "paidUpCapitalNpr": 1716000000,
+    "epsTtm": 0.52,
+    "epsReported": 0.52,
+    "peRatioTtm": 943.69,
+    "peAvg3to5Yr": 1088.19,
+    "pbRatio": 4.04,
+    "pbAvg3to5Yr": 4.67,
+    "roeTtmPct": 0.43,
+    "bookValueAdj": 121.41,
+    "week52HighAdj": 1120,
+    "week52LowAdj": 304.1,
+    "promoterPct": 75,
+    "publicPct": 24,
+    "lockedPct": 1,
+    "mutualFundUnits": 177518,
+    "managementHead": "Mr. Rajiv Kumar Sharma",
+    "shareRegistrar": "NMB Capital Limited",
+    "grahamNumber": 37.7,
+    "mfi14": 17.17,
+    "dividendYieldPct": 0,
+    "roaTtmPct": 0.33
+  },
+  "rawTextExcerpt": "Sopan Pharmaceuticals Limited, an esteemed entity in the pharmaceutical industry, derives its roots from the well-established and influential Sopan Multiple Company Limited. The inception of Sopan Multiple Company Limited can be attributed to the visionary collaboration of renowned Non-Resident Nepalese (NRNs), distinguished businessmen, accomplished entrepreneurs, and seasoned professionals who hail from the vibrant and dynamic business landscape of Nepal.With a motive to manufacture a broad range of quality pharmaceutical products, Sopan Pharmaceuticals Ltd formally inaugurated its first ever commercial batch production in the year 2078 BS. Sopan Pharmaceuticals Ltd is a pharmaceutical company situated in Mahalaxmi Municipality -8, Lalitpur. As a well-known fact of how medicines are directly linked with peoples' health, and also as a quintessential requirement for any pharmaceutical industry, Sopan Pharmaceuticals Ltd has made sure from day one that all the activities carried out in the factory have been in accordance with cGMP conditions.",
+  "citations": [
+    {
+      "title": "NepseAlpha SOPL",
+      "uri": "https://nepsealpha.com/stocks/SOPL/info"
+    },
+    {
+      "title": "Resignation and Appointment of Company Secretary",
+      "uri": "https://nepsealpha.com/announcement/resignation-and-appointment-of-company-secretary-np-news-alert-sopl2026-08-02"
+    },
+    {
+      "title": "लक इन (Lock In) अवधि समाप्त हुने तथा फुकुवा गरिदिने बारे ।",
+      "uri": "https://nepsealpha.com/announcement/lka-ina-lock-in-avathha-samapata-hana-tatha-fakava-garathana-bra-np-news-alert-sopl2026-10-01"
+    },
+    {
+      "title": "Listing IPO Share 2026-06-05 11:04:36",
+      "uri": "https://nepsealpha.com/announcement/listing-ipo-share-2026-06-05-110436-np-news-alert-sopl2026-06-07"
+    },
+    {
+      "title": "Appointment of Chief Executive Officer",
+      "uri": "https://nepsealpha.com/announcement/appointment-of-chief-executive-officer-np-news-alert-sopl2026-08-02"
+    }
+  ],
+  "warning": null
 }

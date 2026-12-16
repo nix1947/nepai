@@ -1,45 +1,60 @@
 {
   "symbol": "PFL",
   "companyName": "Pokhara Finance Limited",
-  "generatedAt": "2026-12-05T04:23:52.594Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "20e564772e170e0f5aee367314e7f25bb74b68d9662252b8b7fb12351b6ab61b",
-  "executiveDigest": "Pokhara Finance Limited (PFL) recently completed a 1:1 merger with Samriddhi Finance Company Limited (SFCL), resulting in a combined paid-up capital of Rs. 1.83 Arba and the listing of 19,014,680 shares. Financial performance shows high volatility, with a strong profit of Rs. 254.29 million in Q4 FY 2082/83, followed by a net loss of Rs. 47.07 million in Q1 FY 2083/84. Governance activity remains high with active board restructuring and recurring promoter share divestment notices. The entity operates under a unified structure as of Ashadh 26, 2083.",
+  "generatedAt": "2026-12-16T06:02:33.425Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "1a1eb02c0f3e974928e0b5a1e4eb643b008821b3495591d7c75977991e79372f",
+  "executiveDigest": "Pokhara Finance Limited (PFL) [Finance]: EPS TTM Rs 14.29 (Reported Rs -9.9 FY-083-084/Q1), P/E 20.15x, P/B 4.29x, ROE 29.15%. Archived 30 ShareSansar news, 30 events, 30 announcements, 10 dividend records, 14 AGMs, and 1 NepseAlpha alerts. Holdings stand at 60% Promoter / 40% Public (Top brokers: B42 36K, B41 17K, B49 16K; MF: —).",
   "quarterlyTakeaways": [
-    "Q4 FY 2082/83 net profit reported at Rs. 254.29 million.",
-    "Q1 FY 2083/84 net loss reported at Rs. 47.07 million.",
-    "Combined paid-up capital post-merger finalized at Rs. 1.83 Arba.",
-    "Total shares listed on NEPSE following merger: 19,014,680."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs -4.71 Cr (+0% YoY), Revenue cumulative Rs 14.96 Cr (+0.28% YoY), EPS TTM Rs 14.29.",
+    "Multi-quarter TTM trajectory (081-082/Q2 → 083-084/Q1): ROE 0% → 29.15%, Net Margin -61.77% → 49.42%, P/E -46.15x → 24.45x.",
+    "2026-11-18: Pokhara Finance Limited has posted a net loss of Rs 47.07 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-08-15: Pokhara Finance Limited has posted a net profit of Rs 254.29 million and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-04-28: Pokhara Finance Limited has posted a net profit of Rs 73.07 million and published its 3rd quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM 20.15x vs 3-5Y avg 20.89x; P/B 4.29x vs 3-5Y avg 4.65x; ROE TTM 29.15%; Adj BVPS Rs 67.17.",
+    "Ownership & Liquidity Structure: Promoter 60%, Public Tradable 40%, Locked 0%; Top 1Y brokers B42 (36K), B41 (17K), B49 (16K).",
+    "Corporate Registrar & Leadership: Management Head Rabi Chandra Gurung; Share Registrar Prabhu Capital Limited (https://www.pokharafinance.com.np/)."
+  ],
   "tailwinds": [
-    "Successful completion of merger with Samriddhi Finance increasing capital base.",
-    "Unified operation under the Pokhara Finance brand allows for integrated business scale.",
-    "Regulatory final approval received from Nepal Rastra Bank and Company Registrar."
+    "Dividend track record: FY Latest declared 4.21% total (4% bonus, 0.21% cash) · Book Close 2023-01-03.",
+    "2023-01-31 Net Profit of Finance Companies Decreased in Q2; Find Out the Performance of the Listed Finance Companies",
+    "2026-08-15 Pokhara Finance Limited has posted a net profit of Rs 254.29 million and published its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-04-28 Pokhara Finance Limited has posted a net profit of Rs 73.07 million and published its 3rd quarter company analysis of the fiscal year 2082/83.",
+    "2026-01-30 Pokhara Finance Limited has posted a net profit of Rs 233.82 million and published its corrected 2nd quarter company analysis of the fiscal year 2082/83.",
+    "2026-01-29 Pokhara Finance Limited has posted a net profit of Rs 29.50 million and published its 2nd quarter company analysis of the fiscal year 2082/83."
   ],
   "riskFlags": [
-    "Significant profitability volatility, evidenced by shifting from FY 2082/83 Q4 profit to Q1 2083/84 net loss.",
-    "Recurring promoter share sell-offs (e.g., 2,23,568.11 shares in October 2026).",
-    "Integration challenges post-merger impacting short-term bottom-line performance."
+    "2026-08-19 Finance Sector Profits Surge 97% to NPR 1.64 Billion in Q4 2082/83; Best Finance Leads the Growth Listed finance companies on NEPSE saw total net profit jump 97% to NPR 1,640.30 million in Q4 FY 2082/83, up fr",
+    "2026-07-09 NEPSE Suspends Trading of Pokhara Finance and Samriddhi Finance Shares Ahead of Merger The Nepal Stock Exchange (NEPSE) has suspended the trading of shares of Pokhara Finance Limited (PFL) and Samriddhi Financ",
+    "2026-06-26 Pokhara Finance and Samriddhi Finance to Begin Unified Operations from Ashadh 26 After Merger Approval Pokhara Finance Limited (PFL) and Samriddhi Finance Company Limited (SFCL) have announced that they will c",
+    "2026-05-13 NRB Grants Final Approval for Merger of Samriddhi Finance and Pokhara Finance Nepal Rastra Bank has granted final approval to the merger of Samriddhi Finance Company Limited and Pokhara Finance Limited, paving",
+    "2026-04-30 Finance Sector Analysis: Manjushree Leads the Sector While Nepal Finance Struggles at the Bottom The financial report till the month of Chaitra reveals a significant shift in total sector volume, rising from 1",
+    "2026-01-06 Pokhara Finance Limited Calls 28th and 29th AGM With These Agendas? When's the Book Closure? Pokhara Finance Limited (PFL) has called its 28th and 29th AGM on Magh 14, 2082. The meeting will be held in Durbart"
   ],
   "upcomingCatalysts": [
-    "Ongoing implementation of monthly interest rate adjustments for deposit and loan products.",
-    "Continued monitoring of post-merger operational efficiency and recovery from Q1 losses."
+    "AGM Disclosure: 28th and 29th AGM on 2026-01-28 (Book Close 2026-01-14).",
+    "2026-04-30 Finance Sector Analysis: Manjushree Leads the Sector While Nepal Finance Struggles at the Bottom The financial report till the month of Chaitra reveals a significant shift in total sector v",
+    "2026-01-06 Pokhara Finance Limited Calls 28th and 29th AGM With These Agendas? When's the Book Closure? Pokhara Finance Limited (PFL) has called its 28th and 29th AGM on Magh 14, 2082. The meeting wil",
+    "2024-08-13 Comparative Analysis of Finance Companies in Q4 FY 2080/81: Profits, Capital, and Ratios Unveiled The fourth-quarter reports for the fiscal year 2080/81 have recently been unveiled by 15 fi",
+    "2023-12-21 No Dividends to The Shareholders of Pokhara Finance Limited Pokhara Finance Limited (PFL) has declared that it will not be distributing any dividends for the Fiscal Year 2079/80. The decisi",
+    "2023-04-21 Pokhara Finance Distributed 4% Bonus Shares to Demat Accounts Pokhara Finance Limited (PFL) has distributed 4% bonus shares directly to the DEMAT account of its shareholders respectively an"
   ],
-  "regulatoryStanding": "Watch",
+  "regulatoryStanding": "Positive",
   "ratingMention": null,
-  "keyDisclosuresSummary": "PFL successfully merged with SFCL in 2083 BS at a 1:1 swap ratio to consolidate operations and capital. The company frequently publishes interest rate revisions and continues to manage internal governance through audit committee formations and board restructuring.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs -4.71 Cr (+0% YoY), Revenue cumulative Rs 14.96 Cr (+0.28% YoY), EPS TTM Rs 14.29. Dividend track record: FY Latest declared 4.21% total (4% bonus, 0.21% cash) · Book Close 2023-01-03. 2026-08-19 Finance Sector Profits Surge 97% to NPR 1.64 Billion in Q4 2082/83; Best Finance Leads the Growth Listed finance companies on NEPSE saw total net profit jump 97% to NPR 1,640.30 million in Q4 FY 2082/83, up fr",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/PFL/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/pfl",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

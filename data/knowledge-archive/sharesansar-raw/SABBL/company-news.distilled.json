@@ -1,45 +1,56 @@
 {
   "symbol": "SABBL",
   "companyName": "Salapa Bikas Bank Limited",
-  "generatedAt": "2026-12-05T03:59:33.214Z",
-  "model": "gemini-3.1-flash-lite",
-  "aiDistilled": true,
-  "contentHash": "581fb07fa26b3f41705f8937a8faf844daabb07232c5e654371a2798faa22c97",
-  "executiveDigest": "Salapa Bikas Bank Limited (SABBL) recently reported a shift in financial performance, moving from a net profit of Rs. 7.60 million in Q4 2082/83 to a net loss of Rs. 17.42 million in Q1 2083/84. The bank successfully concluded its 14th AGM on 29th June 2026, where it discussed expanding operations into four additional districts. Corporate governance activity remains active through consistent monthly interest rate adjustments and the recent expiration of mutual fund share lock-ins. Future growth is tethered to its ability to reverse Q1 losses and successfully execute its geographical expansion strategy.",
+  "generatedAt": "2026-12-16T06:02:14.884Z",
+  "model": "deterministic-parser",
+  "aiDistilled": false,
+  "contentHash": "6148028e6f3eb2fbd29d7b3fccd5ea84ee57c555625e64232e0cd8d1ef51d6b0",
+  "executiveDigest": "Salapa Bikas Bank Limited (SABBL) [Development Bank]: EPS TTM Rs -13.34 (Reported Rs -13.34 FY-083-084/Q1), P/E -56.13x, P/B 7.58x, ROE 0%. Archived 28 ShareSansar news, 17 events, 30 announcements, 0 dividend records, 13 AGMs. Holdings stand at 67% Promoter / 33% Public (Top brokers: B1 23K, B13 22K, B53 13K; MF: 27K).",
   "quarterlyTakeaways": [
-    "Reported a net loss of Rs. 17.42 million in the first quarter of fiscal year 2083/84.",
-    "Reported a net profit of Rs. 7.60 million for the fiscal year 2082/83 (Q4 report).",
-    "Issued capital stands at Rs. 52.23 Crores, consisting of 17,23,880 units.",
-    "Completed 14th AGM on 29th June 2026, addressing financial statements for FY 2081/82."
+    "Latest reported quarter (083-084/Q1): Net profit cumulative Rs -1.74 Cr (+0% YoY), Revenue cumulative Rs 3.31 Cr (+0% YoY), EPS TTM Rs -13.34.",
+    "Multi-quarter TTM trajectory (082-083/Q3 → 083-084/Q1): ROE 0% → 0%, Net Margin -2.83% → -52.7%, P/E -1830.33x → -60.55x.",
+    "2026-11-01: Salapa Bikas Bank Limited has posted a net loss of Rs 17.42 million and published its 1st quarter company analysis of the fiscal year 2083/84.",
+    "2026-08-16: Salapa Bikas Bank Limited has made correction on its 4th quarter company analysis of the fiscal year 2082/83.",
+    "2026-08-14: Salapa Bikas Bank Limited has posted a net profit of Rs 7.60 million and published its 4th quarter company analysis of the fiscal year 2082/83."
   ],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Valuation Multiples: P/E TTM -56.13x vs 3-5Y avg -525.12x; P/B 7.58x vs 3-5Y avg 9.4x; ROE TTM 0%; Adj BVPS Rs 98.83.",
+    "Ownership & Liquidity Structure: Promoter 67%, Public Tradable 33%, Locked 0%; Top 1Y brokers B1 (23K), B13 (22K), B53 (13K); Mutual Fund 27K.",
+    "Corporate Registrar & Leadership: Management Head Yogendra Pun; Share Registrar — (https://salapabikasbank.com.np/)."
+  ],
   "tailwinds": [
-    "Formal strategy approved at the 14th AGM to expand banking operations into four additional districts.",
-    "Successful completion of IPO process in early 2026, increasing public participation in capital.",
-    "Consistent regulatory engagement through regular interest rate filings for deposit and loan products."
+    "2026-08-31 Top 10 Low Float Development Banks in NEPSE: Key EPS, P/E, and NPL Insights Currently, there are 17 Class B development banks operating in Nepal, all of which are listed on the Nepal Stock Exchange (NEPSE). In",
+    "2026-08-14 Salapa Bikas Bank Limited has posted a net profit of Rs 7.60 million and published its 4th quarter company analysis of the fiscal year 2082/83."
   ],
   "riskFlags": [
-    "Turned loss-making in Q1 2083/84 with a net loss of Rs. 17.42 million.",
-    "Expiration of 86,194 units of mutual fund lock-in shares on 24th Ashadh 2083, increasing floating supply.",
-    "High volatility in earnings performance evidenced by the swing from annual profit to quarterly loss."
+    "2026-11-03 Decoding Development Bank Q1 Report: Know Top Performers Across 5 Key Financial Parameters Currently, there are 17 Class B development banks operating in Nepal, all of which are listed on the Nepal Stock Excha",
+    "2026-08-31 10 NEPSE Companies with the Lowest Public Float; When Will Promoter Shares Be Unlocked? A review of companies listed on the Nepal Stock Exchange (NEPSE) shows that some recently listed companies have only a sm",
+    "2026-08-17 Nepal’s Development Banks’ Net Profit Surges 55.19% to NPR 9.32 Arba in Q4 2082/83; Garima Bikas Bank Leads Earnings Out of 16 development banks, categorized into National and Regional levels. Overall, the ind",
+    "2026-07-13 NRB Unveils Net Profit Data of Commercial and Development Banks up to Jestha; Commercial Banks Earn Rs. 64.56 Arba Nepal Rastra Bank has released the financial performance report for commercial and development",
+    "2026-06-18 Lock-in Period of 86,194 Units of Salapa Bikas Bank Limited Shares Held by Mutual Funds to Expire on Ashadh 24 Salapa Bikas Bank Limited (SABBL) has informed that the lock-in period of 86,194 ordinary shares a",
+    "2026-06-08 Salapa Bikas Bank Limited Calls 14th AGM With These Agendas? When's the Book Closure? Salapa Bikas Bank Limited (SABBL) has called its 14th AGM on 15th Ashad, 2083. The meeting will be held in Diktel Rupakot M"
   ],
   "upcomingCatalysts": [
-    "Implementation of the strategic plan to expand physical presence into four new districts as approved in the 14th AGM.",
-    "Continued monthly adjustments to interest rate products for deposits and loans to adapt to market liquidity."
+    "AGM Disclosure: 14th AGM on 2026-06-29 (Book Close 2026-06-17).",
+    "2026-07-13 NRB Unveils Net Profit Data of Commercial and Development Banks up to Jestha; Commercial Banks Earn Rs. 64.56 Arba Nepal Rastra Bank has released the financial performance report for commer",
+    "2026-06-08 Salapa Bikas Bank Limited Calls 14th AGM With These Agendas? When's the Book Closure? Salapa Bikas Bank Limited (SABBL) has called its 14th AGM on 15th Ashad, 2083. The meeting will be held",
+    "2026-06-02 From Offer Letter to Balance Sheet: How Nepal's IPO Companies Actually Performed? Among the 27 companies that issued IPO to the general public in this F.Y. 2082/83, Solu Hydropower Limited ",
+    "2026-04-08 NRB Unveils Net Profit Data of Commercial and Development Banks up to Falgun; How Much Banks Earned up to Falgun? Nepal Rastra Bank has released the financial performance report for commerc",
+    "2026-03-15 NRB Report Highlights Commercial and Development Banks' Net Profits up to Magh; NABIL Tops the Charts Once More Nepal Rastra Bank has released the financial performance report for commercia"
   ],
   "regulatoryStanding": "Watch",
   "ratingMention": null,
-  "keyDisclosuresSummary": "SABBL has prioritized ongoing disclosures regarding monthly interest rate revisions and the completion of its 14th AGM. The bank also publicly clarified its Q4 2082/83 financial analysis through a correction notice and disclosed the expiry of mutual fund lock-in shares.",
+  "keyDisclosuresSummary": "Latest reported quarter (083-084/Q1): Net profit cumulative Rs -1.74 Cr (+0% YoY), Revenue cumulative Rs 3.31 Cr (+0% YoY), EPS TTM Rs -13.34. 2026-08-31 Top 10 Low Float Development Banks in NEPSE: Key EPS, P/E, and NPL Insights Currently, there are 17 Class B development banks operating in Nepal, all of which are listed on the Nepal Stock Exchange (NEPSE). In 2026-11-03 Decoding Development Bank Q1 Report: Know Top Performers Across 5 Key Financial Parameters Currently, there are 17 Class B development banks operating in Nepal, all of which are listed on the Nepal Stock Excha",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/SABBL/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/sabbl",
       "mode": "direct_ajax"
-    },
-    {
-      "source": "Gemini",
-      "url": "https://ai.google.dev",
-      "mode": "gemini-3.1-flash-lite"
     }
   ]
 }

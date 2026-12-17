@@ -1,0 +1,50 @@
+{
+  "report_date": "2026-12-17",
+  "generated_at": "2026-12-17T11:43:12.948140+05:45",
+  "headline": "NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE",
+  "no_material_change": false,
+  "new_count": 1,
+  "updated_count": 0,
+  "new_doc_ids": [
+    "sebon-6925eee86b75"
+  ],
+  "updated_doc_ids": [],
+  "source_stats": {
+    "cdsc": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "nrb": {
+      "discovered": 34,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "nia": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "sebon": {
+      "discovered": 56,
+      "new": 1,
+      "updated": 0,
+      "unchanged": 9,
+      "failed": 0,
+      "errors": []
+    }
+  },
+  "tls_notes": [
+    "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+  ],
+  "markdown_summary": "# NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE\n\n- **Report Date (Nepal Time)**: 2026-12-17\n- **Generated At**: 2026-12-17T11:43:12.948096+05:45\n- **New Documents Archived**: 1\n- **Amended / Updated Documents**: 0\n\n## New & Updated Regulatory Documents\n\n### [NEW] Securities Board of Nepal (SEBON) — दरभाउपत्र स्वीकृत गर्ने आशयको सूचना\n- **Category / Section**: SEBON Notices\n- **Published Date**: 2026-12-17 (BS 2083-09-02) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `8b5706f120dac3bb...`\n- **Official Source**: https://www.sebon.gov.np/uploads/2026/12/17/gXcir9t25VXklSCqZcXXvVYM5AQnYemQ3Gq19o1s.jpg\n- **Excerpt**: ���� \u0010JFIF \u0001\u0001\u0001 ` ` �� C \u0003\u0002\u0002\u0003\u0002\u0002\u0003\u0003\u0003\u0003\u0004\u0003\u0003\u0004\u0005\b\u0005\u0005\u0004\u0004\u0005 \u0007\u0007\u0006\b \u000e\u0012\u0010 \u000e\u0011\u000e \u0010\u0016\u0010\u0011\u0013\u0014\u0015\u0015\u0015 \u000f\u0017\u0018\u0016\u0014\u0018\u0012\u0014\u0015\u0014�� C\u0001\u0003\u0004\u0004\u0005\u0004\u0005 \u0005\u0005 \u0014 \u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014\u0014�� \u0011\b\u0001.\u0001�\u0003\u0001\" \u0002\u0011\u0001\u0003\u0011\u0001�� \u0001\u0005\u0001\u0001\u0001\u0001\u0001\u0001 \u0001\u0002\u0003\u0004\u0005\u0006\u0007\b �� �\u0010 \u0002\u0001\u0003\u0003\u0002\u0004\u0003\u0005\u0005\u0004\u0004 \u0001}\u0001\u0002\u0003 \u0004\u0011\u0005\u0012!1A\u0006\u0013Qa\u0007\"q\u00142���\b#B��\u0015R��$3br� \u0016\u0017\u0018\u0019\u001a%&'()*456789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz������������������������������������������������������������������\n\n## Per-Regulator Scan Health\n\n- **CDSC**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **NRB**: discovered=34, new=0, updated=0, unchanged=10, errors=0\n- **NIA**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **SEBON**: discovered=56, new=1, updated=0, unchanged=9, errors=0\n\n## TLS / Verification Notes\n- TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+}

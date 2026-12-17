@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T17:41:22.740614+05:45",
+  "updated_at": "2026-12-17T11:43:12.948589+05:45",
   "hashes": {
     "d633c0e1a52e3f2df059fdb192df8c682b2208229b3c0e7033e3432af7c384cd": {
       "doc_id": "cdsc-62ba469d25dd",
@@ -225,9 +225,25 @@
       "doc_id": "nrb-635f9092ef60",
       "version": "v1",
       "collected_at": "2026-12-16T17:33:06.668118+05:45"
+    },
+    "8b5706f120dac3bb04a2f63a068ca4ee26a80b0d89ece9d0cac46cbd03e75380": {
+      "doc_id": "sebon-6925eee86b75",
+      "version": "v1",
+      "collected_at": "2026-12-17T11:42:53.732502+05:45"
     }
   },
   "items": [
+    {
+      "doc_id": "sebon-6925eee86b75",
+      "source_id": "sebon",
+      "title": "दरभाउपत्र स्वीकृत गर्ने आशयको सूचना",
+      "published_date_ad": "2026-12-17",
+      "published_date_bs": "2083-09-02",
+      "latest_version": "v1",
+      "latest_sha256": "8b5706f120dac3bb04a2f63a068ca4ee26a80b0d89ece9d0cac46cbd03e75380",
+      "archive_rel_dir": "sebon/2026/12/sebon-6925eee86b75-notice",
+      "last_updated_at": "2026-12-17T11:42:53.732502+05:45"
+    },
     {
       "doc_id": "nrb-635f9092ef60",
       "source_id": "nrb",

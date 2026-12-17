@@ -3,7 +3,7 @@
   "companyName": null,
   "searchUrl": "https://nepsealpha.com/search?q=MKCL",
   "infoUrl": "https://nepsealpha.com/stocks/MKCL/info",
-  "fetchedAt": "2026-12-16T21:17:29.667Z",
+  "fetchedAt": "2026-12-17T17:59:12.867Z",
   "sourceMode": "cloudflare_blocked",
   "sector": null,
   "listedDate": null,
@@ -41,5 +41,5 @@
       "uri": "https://nepsealpha.com/stocks/MKCL/info"
     }
   ],
-  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/MKCL/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/search?q=MKCL"
+  "warning": "Direct NepseAlpha fetch returned HTTP 403."
 }

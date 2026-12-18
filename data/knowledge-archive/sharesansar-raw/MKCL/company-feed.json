@@ -4,13 +4,13 @@
   "companyName": "Muktinath Krishi Company Limited",
   "sector": "Others",
   "sourceUrl": "https://www.sharesansar.com/company/mkcl",
-  "lastScrapedAt": "2026-12-17T17:59:10.272Z",
+  "lastScrapedAt": "2026-12-18T17:47:32.797Z",
   "counts": {
     "news": 30,
     "events": 30,
     "announcements": 30,
     "dividends": 1,
-    "agms": 3,
+    "agms": 4,
     "rightShares": 0,
     "auctions": 0,
     "archivedArticleBodies": 52
@@ -965,6 +965,14 @@
   ],
   "agms": [
     {
+      "agm": "8th AGM",
+      "agmLabel": "8th AGM",
+      "venueTime": "Yeti Events and Conferene Center, Basundhara, Kathmandu (11:30 AM)",
+      "bookCloseDate": "2027-01-01",
+      "meetingDate": "2027-01-08",
+      "agenda": "Financial Highlight of 2082/83, Consolidated Financial Statement of the Assisting Companies of 2082/83, Appointment of Auditor, Approval on appointment of Directors, Issuance of Agriculture Debenture, To acquire companies with similar objectives, Ammendment in Articles of Association"
+    },
+    {
       "agm": "7th AGM",
       "agmLabel": "7th AGM",
       "venueTime": "Silver Oak Banquet and Events, Gairidhara, Kathmandu (11:30 AM)",
@@ -992,6 +1000,16 @@
   "rightShares": [],
   "auctions": [],
   "recentPriceHistory": [
+    {
+      "date": "2026-12-18",
+      "open": 524,
+      "high": 524,
+      "low": 515,
+      "close": 518,
+      "changePct": -1.15,
+      "volume": 23171,
+      "turnover": 12012397.4
+    },
     {
       "date": "2026-12-17",
       "open": 523,
@@ -1231,16 +1249,6 @@
       "changePct": -3.07,
       "volume": 3707,
       "turnover": 2671815.5
-    },
-    {
-      "date": "2026-11-06",
-      "open": 724.1,
-      "high": 745,
-      "low": 720,
-      "close": 744.9,
-      "changePct": 2.89,
-      "volume": 2058,
-      "turnover": 1500206.1
     }
   ]
 }

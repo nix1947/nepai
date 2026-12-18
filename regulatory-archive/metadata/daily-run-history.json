@@ -1,5 +1,71 @@
 [
   {
+    "report_date": "2026-12-18",
+    "started_at": "2026-12-18T11:10:56.584896+05:45",
+    "finished_at": "2026-12-18T11:20:54.861829+05:45",
+    "sources": [
+      "cdsc",
+      "nrb",
+      "nia",
+      "sebon"
+    ],
+    "new_count": 1,
+    "updated_count": 0,
+    "unchanged_count": 30,
+    "failed_count": 9,
+    "total_archived_documents": 52,
+    "source_stats": {
+      "cdsc": {
+        "discovered": 40,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "nrb": {
+        "discovered": 34,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 1,
+        "failed": 9,
+        "errors": [
+          "पुस ०३ गते रु.३० अर्बको १ बर्षे नेपाल राष्ट्र बैंक ऋणपत्र निष्कासन सम्बन्धी सूचन: Failed fetching https://www.nrb.org.np/pdm/%e0%a4%aa%e0%a5%81%e0%a4%b8-%e0%a5%a6%e0%a5%a9-%e0%a4%97%e0%a4%a4%e0%a5%87-%e0%a4%b0%e0%a5%81-%e0%a5%a9%e0%a5%a6-%e0%a4%85%e0%a4%b0%e0%a5%8d%e0%a4%ac%e0%a4%95%e0%a5%8b-%e0%a5%a7-%e0%a4%ac%e0%a4%b0/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a5%2581%25e0%25a4%25b8-%25e0%25a5%25a6%25e0%25a5%25a9-%25e0%25a4%2597%25e0%25a4%25a4%25e0%25a5%2587-%25e0%25a4%25b0%25e0%25a5%2581-%25e0%25a5%25a9%25e0%25a5%25a6-%25e0%25a4%2585%25e0%25a4%25b0%25e0%25a5%258d%25e0%25a4%25ac%25e0%25a4%2595%25e0%25a5%258b-%25e0%25a5%25a7-%25e0%25a4%25ac%25e0%25a4%25b0 after 2 attempts: <urlopen error timed out>",
+          "Amendment to the “Invitation for Bids from Pre-qualified Security Minting Compan: Failed fetching https://www.nrb.org.np/cmd/amendment-to-the-invitation-for-bids-from-pre-qualified-security-minting-companies-for-the-procurement-of-designing-minting-supply-and-delivery-of-150-million-pieces-of-nepalese-rupees-5-f/?utm_source=rss&utm_medium=rss&utm_campaign=amendment-to-the-invitation-for-bids-from-pre-qualified-security-minting-companies-for-the-procurement-of-designing-minting-supply-and-delivery-of-150-million-pieces-of-nepalese-rupees-5-f after 2 attempts: <urlopen error timed out>",
+          "परिपत्र नं. ७. (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इज: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ad-%e0%a4%95-%e0%a4%96-%e0%a4%97-%e0%a5%a8%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%a8/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ad-%25e0%25a4%2595-%25e0%25a4%2596-%25e0%25a4%2597-%25e0%25a5%25a8%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8 after 2 attempts: <urlopen error timed out>",
+          "पुस १ गते रु.२० अर्बको १३ दिने निक्षेप संकलन बोलकबोल सम्बन्धी सूचना ।: Failed fetching https://www.nrb.org.np/pdm/%e0%a4%aa%e0%a5%81%e0%a4%b8-%e0%a5%a7-%e0%a4%97%e0%a4%a4%e0%a5%87-%e0%a4%b0%e0%a5%81-%e0%a5%a8%e0%a5%a6-%e0%a4%85%e0%a4%b0%e0%a5%8d%e0%a4%ac%e0%a4%95%e0%a5%8b-%e0%a5%a7%e0%a5%a9-%e0%a4%a6%e0%a4%bf/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a5%2581%25e0%25a4%25b8-%25e0%25a5%25a7-%25e0%25a4%2597%25e0%25a4%25a4%25e0%25a5%2587-%25e0%25a4%25b0%25e0%25a5%2581-%25e0%25a5%25a8%25e0%25a5%25a6-%25e0%25a4%2585%25e0%25a4%25b0%25e0%25a5%258d%25e0%25a4%25ac%25e0%25a4%2595%25e0%25a5%258b-%25e0%25a5%25a7%25e0%25a5%25a9-%25e0%25a4%25a6%25e0%25a4%25bf after 2 attempts: <urlopen error timed out>",
+          "Invitation of Bid for The Procurement of Cleaning Service at Thapathali.: Failed fetching https://www.nrb.org.np/bkd/invitation-of-bid-for-the-procurement-of-cleaning-service-at-thapathali/?utm_source=rss&utm_medium=rss&utm_campaign=invitation-of-bid-for-the-procurement-of-cleaning-service-at-thapathali after 2 attempts: <urlopen error timed out>",
+          "परिपत्र नं. ६ (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इजा: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ac-%e0%a4%95-%e0%a4%96-%e0%a4%97-%e0%a5%a8%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%a8/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ac-%25e0%25a4%2595-%25e0%25a4%2596-%25e0%25a4%2597-%25e0%25a5%25a8%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8 after 2 attempts: <urlopen error timed out>",
+          "परिपत्र नं. ५ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाह: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ab-%e0%a4%98-%e0%a5%ae%e0%a5%a9%e0%a5%a4%e0%a5%ae%e0%a5%aa-%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ab-%25e0%25a4%2598-%25e0%25a5%25ae%25e0%25a5%25a9%25e0%25a5%25a4%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2 after 2 attempts: <urlopen error timed out>",
+          "परिपत्र नं. ४ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाह: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%aa-%e0%a4%98-%e0%a5%ae%e0%a5%a9%e0%a5%a4%e0%a5%ae%e0%a5%aa-%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25aa-%25e0%25a4%2598-%25e0%25a5%25ae%25e0%25a5%25a9%25e0%25a5%25a4%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2 after 2 attempts: <urlopen error timed out>",
+          "Monetary Policy 2083-84 1st Quarter Review: Failed fetching https://www.nrb.org.np/ofg/monetary-policy-2083-84-1st-quarter-review/?utm_source=rss&utm_medium=rss&utm_campaign=monetary-policy-2083-84-1st-quarter-review after 2 attempts: <urlopen error timed out>"
+        ]
+      },
+      "nia": {
+        "discovered": 40,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "sebon": {
+        "discovered": 56,
+        "new": 1,
+        "updated": 0,
+        "unchanged": 9,
+        "failed": 0,
+        "errors": []
+      }
+    },
+    "tls_notes": [
+      "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+    ],
+    "daily_report_md": "regulatory-archive/daily-reports/2026/12/2026-12-18.md",
+    "daily_report_json": "regulatory-archive/daily-reports/2026/12/2026-12-18.json",
+    "dry_run": false
+  },
+  {
     "report_date": "2026-12-17",
     "started_at": "2026-12-17T11:39:34.784399+05:45",
     "finished_at": "2026-12-17T11:43:12.948522+05:45",

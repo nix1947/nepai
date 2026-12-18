@@ -3,26 +3,26 @@
   "companyName": "Sanigad Hydro Limited",
   "searchUrl": "https://nepsealpha.com/search?q=SGHL",
   "infoUrl": "https://nepsealpha.com/stocks/SGHL/info",
-  "fetchedAt": "2026-12-16T21:17:48.329Z",
+  "fetchedAt": "2026-12-18T08:27:16.074Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hydro Power",
   "listedDate": "2026-07-01",
   "sentimentToday": null,
-  "ltp": 442.8,
-  "changePct": -0.11,
-  "volume": 53281,
-  "asOfDate": "2026-12-16",
-  "marketCapNpr": 12619800000,
+  "ltp": 453,
+  "changePct": 2.3,
+  "volume": 54765,
+  "asOfDate": "2026-12-17",
+  "marketCapNpr": 12910500000,
   "paidUpCapitalNpr": 2850000000,
   "week52HighAdj": 552,
   "week52LowAdj": 344.1,
   "epsTtm": 32.11,
   "epsReported": 32.11,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 13.79,
-  "peAvg3to5Yr": 39.12,
-  "pbRatio": 3.7,
-  "pbAvg3to5Yr": 4.21,
+  "peRatioTtm": 14.11,
+  "peAvg3to5Yr": 38.8,
+  "pbRatio": 3.78,
+  "pbAvg3to5Yr": 4.2,
   "roeTtmPct": 26.8,
   "bookValueAdj": 119.83,
   "generalInfo": {
@@ -43,13 +43,13 @@
     "topBrokers1Y": [
       {
         "brokerId": "B67",
-        "unitsLabel": "59K",
-        "estimatedUnits": 59246
+        "unitsLabel": "57K",
+        "estimatedUnits": 56894
       },
       {
         "brokerId": "B3",
-        "unitsLabel": "49K",
-        "estimatedUnits": 49244
+        "unitsLabel": "48K",
+        "estimatedUnits": 47969
       },
       {
         "brokerId": "B68",
@@ -107,42 +107,34 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "AGM Notice regarding Sanigad Hydro Ltd.",
-      "url": "https://nepsealpha.com/announcement/agm-notice-regarding-sanigad-hydro-ltd-np-news-alert-sghl2026-12-10",
-      "publishedDate": "2026-12-10",
-      "bodyText": null
-    }
-  ],
-  "summary": "Sanigad Hydro Limited (SGHL) · Hydro Power · LTP Rs 442.8 (-0.11%) · EPS TTM Rs 32.11 / Reported Rs 32.11 (FY-083-084/Q1) · P/E TTM 13.79x vs 3-5Y Avg 39.12x · P/B 3.7x vs 3-5Y Avg 4.21x · Promoter/Public 70%/18.4%",
+  "announcements": [],
+  "summary": "Sanigad Hydro Limited (SGHL) · Hydro Power · LTP Rs 453 (+2.3%) · EPS TTM Rs 32.11 / Reported Rs 32.11 (FY-083-084/Q1) · P/E TTM 14.11x vs 3-5Y Avg 38.8x · P/B 3.78x vs 3-5Y Avg 4.2x · Promoter/Public 70%/18.4%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 32.11 (+0% YoY), BVPS Rs 119.83.",
     "083-084/Q1 Cumulative: Net Profit Rs 22.88 Cr (+0% YoY), Revenue Rs 41.29 Cr (+0% YoY).",
     "TTM Profitability (083-084/Q1): ROE 26.8%, ROA 10.82%, Net Margin 55.42%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 294.26 · MFI(14) 15.95 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 13.79x (3-5Y Avg 39.12x), P/B 3.7x (3-5Y Avg 4.21x).",
+    "Quant Signals: Graham Number Rs 294.26 · MFI(14) 29.97 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 14.11x (3-5Y Avg 38.8x), P/B 3.78x (3-5Y Avg 4.2x).",
     "52-Week Book-Close Adj Range: Rs 344.1 – Rs 552."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 70% / Public Tradable 18.4% / Locked 11.6%.",
-    "Top 3 1Y Net Holding Brokers: B67 (59K), B3 (49K), B68 (47K).",
-    "Mutual Fund Holding: 267K.",
-    "NepseAlpha Announcement (2026-12-10): AGM Notice regarding Sanigad Hydro Ltd."
+    "Top 3 1Y Net Holding Brokers: B67 (57K), B3 (48K), B68 (47K).",
+    "Mutual Fund Holding: 267K."
   ],
   "extractedMetrics": {
-    "ltp": 442.8,
-    "changePct": -0.11,
-    "marketCapNpr": 12619800000,
+    "ltp": 453,
+    "changePct": 2.3,
+    "marketCapNpr": 12910500000,
     "paidUpCapitalNpr": 2850000000,
     "epsTtm": 32.11,
     "epsReported": 32.11,
-    "peRatioTtm": 13.79,
-    "peAvg3to5Yr": 39.12,
-    "pbRatio": 3.7,
-    "pbAvg3to5Yr": 4.21,
+    "peRatioTtm": 14.11,
+    "peAvg3to5Yr": 38.8,
+    "pbRatio": 3.78,
+    "pbAvg3to5Yr": 4.2,
     "roeTtmPct": 26.8,
     "bookValueAdj": 119.83,
     "week52HighAdj": 552,
@@ -154,7 +146,7 @@
     "managementHead": null,
     "shareRegistrar": null,
     "grahamNumber": 294.26,
-    "mfi14": 15.95,
+    "mfi14": 29.97,
     "dividendYieldPct": 0,
     "roaTtmPct": 10.82
   },
@@ -163,10 +155,6 @@
     {
       "title": "NepseAlpha SGHL",
       "uri": "https://nepsealpha.com/stocks/SGHL/info"
-    },
-    {
-      "title": "AGM Notice regarding Sanigad Hydro Ltd.",
-      "uri": "https://nepsealpha.com/announcement/agm-notice-regarding-sanigad-hydro-ltd-np-news-alert-sghl2026-12-10"
     }
   ],
   "warning": null

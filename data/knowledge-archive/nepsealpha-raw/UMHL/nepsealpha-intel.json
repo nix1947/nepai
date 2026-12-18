@@ -3,25 +3,25 @@
   "companyName": "United Modi Hydropower Ltd.",
   "searchUrl": "https://nepsealpha.com/search?q=UMHL",
   "infoUrl": "https://nepsealpha.com/stocks/UMHL/info",
-  "fetchedAt": "2026-12-14T03:54:25.459Z",
+  "fetchedAt": "2026-12-18T08:26:41.850Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hydro Power",
   "listedDate": "2017-05-30",
   "sentimentToday": null,
-  "ltp": 504.9,
-  "changePct": -0.22,
-  "volume": 10424,
-  "asOfDate": "2026-12-11",
-  "marketCapNpr": 6647690115,
+  "ltp": 510,
+  "changePct": 3.24,
+  "volume": 39882,
+  "asOfDate": "2026-12-17",
+  "marketCapNpr": 6714838500,
   "paidUpCapitalNpr": 1316635000,
   "week52HighAdj": 642.06,
-  "week52LowAdj": 504.9,
+  "week52LowAdj": 494,
   "epsTtm": 5.99,
   "epsReported": 6.83,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 84.29,
-  "peAvg3to5Yr": 44.08,
-  "pbRatio": 4.69,
+  "peRatioTtm": 85.14,
+  "peAvg3to5Yr": 44.01,
+  "pbRatio": 4.74,
   "pbAvg3to5Yr": 3.48,
   "roeTtmPct": 5.69,
   "bookValueAdj": 107.66,
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B62",
-        "unitsLabel": "784K",
-        "estimatedUnits": 783952
+        "unitsLabel": "776K",
+        "estimatedUnits": 775679
       },
       {
         "brokerId": "B34",
-        "unitsLabel": "213K",
-        "estimatedUnits": 212871
+        "unitsLabel": "243K",
+        "estimatedUnits": 242782
       },
       {
         "brokerId": "B58",
-        "unitsLabel": "165K",
-        "estimatedUnits": 165154
+        "unitsLabel": "155K",
+        "estimatedUnits": 154921
       }
     ],
     "mutualFundHoldingLabel": "90K",
@@ -245,41 +245,55 @@
       "url": "https://nepsealpha.com/announcement/resignation-of-director-np-news-alert-umhl2026-03-25",
       "publishedDate": "2026-03-25",
       "bodyText": null
+    },
+    {
+      "title": "Prior Approval of Right Share",
+      "url": "https://nepsealpha.com/announcement/prior-approval-of-right-share-np-news-alert-umhl2026-09-17",
+      "publishedDate": "2026-09-17",
+      "bodyText": null
+    },
+    {
+      "title": "Price Adjusted",
+      "url": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-umhl2026-04-17",
+      "publishedDate": "2026-04-17",
+      "bodyText": null
     }
   ],
-  "summary": "United Modi Hydropower Ltd. (UMHL) · Hydro Power · LTP Rs 504.9 (-0.22%) · EPS TTM Rs 5.99 / Reported Rs 6.83 (FY-083-084/Q1) · P/E TTM 84.29x vs 3-5Y Avg 44.08x · P/B 4.69x vs 3-5Y Avg 3.48x · 100% Public Free-Float (Lock-in completed)",
+  "summary": "United Modi Hydropower Ltd. (UMHL) · Hydro Power · LTP Rs 510 (+3.24%) · EPS TTM Rs 5.99 / Reported Rs 6.83 (FY-083-084/Q1) · P/E TTM 85.14x vs 3-5Y Avg 44.01x · P/B 4.74x vs 3-5Y Avg 3.48x · 100% Public Free-Float (Lock-in completed)",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 5.99 (+102.33% YoY), BVPS Rs 107.66.",
     "083-084/Q1 Cumulative: Net Profit Rs 2.25 Cr (+17.25% YoY), Revenue Rs 7.89 Cr (+3.31% YoY).",
     "TTM Profitability (083-084/Q1): ROE 5.69%, ROA 3.6%, Net Margin 37.29%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 120.46 · MFI(14) 37.75 · Dividend Yield 1.39%.",
-    "NepseAlpha Valuation: P/E TTM 84.29x (3-5Y Avg 44.08x), P/B 4.69x (3-5Y Avg 3.48x).",
-    "52-Week Book-Close Adj Range: Rs 504.9 – Rs 642.06."
+    "Quant Signals: Graham Number Rs 120.46 · MFI(14) 15.83 · Dividend Yield 1.44%.",
+    "NepseAlpha Valuation: P/E TTM 85.14x (3-5Y Avg 44.01x), P/B 4.74x (3-5Y Avg 3.48x).",
+    "52-Week Book-Close Adj Range: Rs 494 – Rs 642.06."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: 100% Public Free-Float (Lock-in completed on 2019-10-06; all shares unified into tradable public pool).",
-    "Top 3 1Y Net Holding Brokers: B62 (784K), B34 (213K), B58 (165K).",
+    "Top 3 1Y Net Holding Brokers: B62 (776K), B34 (243K), B58 (155K).",
     "Mutual Fund Holding: 90K.",
     "Governance: Management Head Mr. Manish Pandey · Registrar CBIL Capital Limited.",
-    "NepseAlpha Announcement (2026-03-25): Resignation of Director"
+    "NepseAlpha Announcement (2026-03-25): Resignation of Director",
+    "NepseAlpha Announcement (2026-09-17): Prior Approval of Right Share",
+    "NepseAlpha Announcement (2026-04-17): Price Adjusted"
   ],
   "extractedMetrics": {
-    "ltp": 504.9,
-    "changePct": -0.22,
-    "marketCapNpr": 6647690115,
+    "ltp": 510,
+    "changePct": 3.24,
+    "marketCapNpr": 6714838500,
     "paidUpCapitalNpr": 1316635000,
     "epsTtm": 5.99,
     "epsReported": 6.83,
-    "peRatioTtm": 84.29,
-    "peAvg3to5Yr": 44.08,
-    "pbRatio": 4.69,
+    "peRatioTtm": 85.14,
+    "peAvg3to5Yr": 44.01,
+    "pbRatio": 4.74,
     "pbAvg3to5Yr": 3.48,
     "roeTtmPct": 5.69,
     "bookValueAdj": 107.66,
     "week52HighAdj": 642.06,
-    "week52LowAdj": 504.9,
+    "week52LowAdj": 494,
     "promoterPct": 0,
     "publicPct": 100,
     "lockedPct": 0,
@@ -287,8 +301,8 @@
     "managementHead": "Mr. Manish Pandey",
     "shareRegistrar": "CBIL Capital Limited",
     "grahamNumber": 120.46,
-    "mfi14": 37.75,
-    "dividendYieldPct": 1.39,
+    "mfi14": 15.83,
+    "dividendYieldPct": 1.44,
     "roaTtmPct": 3.6
   },
   "rawTextExcerpt": "United Modi Hydropower Ltd. is a registered public limited company established under the companies Act 2063 of Nepal, with an objective of promoting hydropower in Nepal through private investment. It was registered as a private limited company on 5th Mangsir 2064 (21st Nov, 2007) at Office of the Company Registrar, Nepal Government. It was later converted into a Public Limited company on 28th Chaitra 2070 (11th Apr, 2014). The central office is located at Kamaladi, Kathmandu. The site office is located at Kushma, Parbat. The company has two projects in hand. The first is the Lower Modi-1 Hydropower Project (10 MW) which is in operation since November 2012. The second is the Lower Modi-2 Hydropower Project (10.5 MW), which is the cascade of the first project. Both of these projects are located at Modi Khola, along the Pokhara – Baglung Highway in Parbat District in Dhaulagiri Zone of Western Dev. Region of Nepal.",
@@ -300,6 +314,14 @@
     {
       "title": "Resignation of Director",
       "uri": "https://nepsealpha.com/announcement/resignation-of-director-np-news-alert-umhl2026-03-25"
+    },
+    {
+      "title": "Prior Approval of Right Share",
+      "uri": "https://nepsealpha.com/announcement/prior-approval-of-right-share-np-news-alert-umhl2026-09-17"
+    },
+    {
+      "title": "Price Adjusted",
+      "uri": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-umhl2026-04-17"
     }
   ],
   "warning": null

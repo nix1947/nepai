@@ -1,45 +1,215 @@
 {
   "symbol": "KAHL",
-  "companyName": null,
+  "companyName": "Kalanga Hydro Limited",
   "searchUrl": "https://nepsealpha.com/search?q=KAHL",
   "infoUrl": "https://nepsealpha.com/stocks/KAHL/info",
-  "fetchedAt": "2026-12-18T08:27:10.495Z",
-  "sourceMode": "cloudflare_blocked",
-  "sector": null,
-  "listedDate": null,
+  "fetchedAt": "2026-12-18T15:47:01.457Z",
+  "sourceMode": "jina_reader_html",
+  "sector": "Hydro Power",
+  "listedDate": "2026-07-01",
   "sentimentToday": null,
-  "ltp": null,
-  "changePct": null,
-  "volume": null,
-  "asOfDate": null,
-  "marketCapNpr": null,
-  "paidUpCapitalNpr": null,
-  "week52HighAdj": null,
-  "week52LowAdj": null,
-  "epsTtm": null,
-  "epsReported": null,
-  "epsReportedPeriod": null,
-  "peRatioTtm": null,
-  "peAvg3to5Yr": null,
-  "pbRatio": null,
-  "pbAvg3to5Yr": null,
-  "roeTtmPct": null,
-  "bookValueAdj": null,
-  "generalInfo": null,
-  "quarterlyPerformance": [],
+  "ltp": 411.5,
+  "changePct": 3.65,
+  "volume": 21837,
+  "asOfDate": "2026-12-18",
+  "marketCapNpr": 5761000000,
+  "paidUpCapitalNpr": 1400000000,
+  "week52HighAdj": 601.2,
+  "week52LowAdj": 339.7,
+  "epsTtm": 19.24,
+  "epsReported": 19.24,
+  "epsReportedPeriod": "FY-083-084/Q1",
+  "peRatioTtm": 21.38,
+  "peAvg3to5Yr": 87.91,
+  "pbRatio": 3.86,
+  "pbAvg3to5Yr": 4.4,
+  "roeTtmPct": 18.04,
+  "bookValueAdj": 106.67,
+  "generalInfo": {
+    "shareRegistrar": null,
+    "website": "https://kalangahydro.com.np/",
+    "email": "hydrokalanga@gmail.com",
+    "contactNo": "01-529927",
+    "headOffice": "Kalanga Complex, Dhobighat, Lalitpur-03",
+    "managementHead": null,
+    "promoterHoldingPct": 65,
+    "promoterShares": 9100000,
+    "publicHoldingPct": 23,
+    "publicShares": 3220000,
+    "lockedHoldingPct": 12,
+    "lockedShares": null,
+    "lockInEndDate": "2029-06-09",
+    "allSharesPublicUnlocked": false,
+    "topBrokers1Y": [
+      {
+        "brokerId": "B48",
+        "unitsLabel": "23K",
+        "estimatedUnits": 22925
+      },
+      {
+        "brokerId": "B5",
+        "unitsLabel": "17K",
+        "estimatedUnits": 16979
+      },
+      {
+        "brokerId": "B42",
+        "unitsLabel": "17K",
+        "estimatedUnits": 16876
+      }
+    ],
+    "mutualFundHoldingLabel": "161K",
+    "mutualFundUnits": 161153
+  },
+  "quarterlyPerformance": [
+    {
+      "period": "082-083/Q4",
+      "peRatio": null,
+      "pbRatio": null,
+      "psRatio": null,
+      "roeTtmPct": 3.68,
+      "roaTtmPct": 1.22,
+      "netMarginTtmPct": 10.24,
+      "assetTurnoverTtmPct": 11.95,
+      "epsTtm": 3.75,
+      "epsTtmYoyPct": 0,
+      "bvps": 101.85,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": 5.25,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 51.2,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": 5.25,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 51.2,
+      "revenueTtmYoyPct": 0
+    },
+    {
+      "period": "083-084/Q1",
+      "peRatio": 22.61,
+      "pbRatio": 4.08,
+      "psRatio": 11.59,
+      "roeTtmPct": 18.04,
+      "roaTtmPct": 6.23,
+      "netMarginTtmPct": 40.87,
+      "assetTurnoverTtmPct": 15.24,
+      "epsTtm": 19.24,
+      "epsTtmYoyPct": 0,
+      "bvps": 106.67,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": 6.73,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 16.48,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": 26.94,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 65.91,
+      "revenueTtmYoyPct": 0
+    }
+  ],
   "recentPriceHistory": [],
-  "announcements": [],
-  "summary": null,
-  "quarterlySignals": [],
-  "valuationAndTechnicalNotes": [],
-  "dividendAndCorporateNotes": [],
-  "extractedMetrics": null,
-  "rawTextExcerpt": null,
+  "announcements": [
+    {
+      "title": "Notice Regarding 6th AGM of Kalanga Hydro Ltd.",
+      "url": "https://nepsealpha.com/announcement/notice-regarding-6th-agm-of-kalanga-hydro-ltd-np-news-alert-kahl2026-12-10",
+      "publishedDate": "2026-12-10",
+      "bodyText": null
+    },
+    {
+      "title": "Mutual Fund Lock In Period End Notice",
+      "url": "https://nepsealpha.com/announcement/mutual-fund-lock-in-period-end-notice-np-news-alert-kahl2026-11-05",
+      "publishedDate": "2026-11-05",
+      "bodyText": null
+    },
+    {
+      "title": "Listing IPO Share",
+      "url": "https://nepsealpha.com/announcement/listing-ipo-share-np-news-alert-kahl2026-07-02",
+      "publishedDate": "2026-07-02",
+      "bodyText": null
+    },
+    {
+      "title": "Death of representative in BOD",
+      "url": "https://nepsealpha.com/announcement/death-of-representative-in-bod-np-news-alert-kahl2026-09-23",
+      "publishedDate": "2026-09-23",
+      "bodyText": null
+    },
+    {
+      "title": "Appointment of Independent Director",
+      "url": "https://nepsealpha.com/announcement/appointment-of-independent-director-np-news-alert-kahl2026-12-15",
+      "publishedDate": "2026-12-15",
+      "bodyText": null
+    }
+  ],
+  "summary": "Kalanga Hydro Limited (KAHL) · Hydro Power · LTP Rs 411.5 (+3.65%) · EPS TTM Rs 19.24 / Reported Rs 19.24 (FY-083-084/Q1) · P/E TTM 21.38x vs 3-5Y Avg 87.91x · P/B 3.86x vs 3-5Y Avg 4.4x · Promoter/Public 65%/23%",
+  "quarterlySignals": [
+    "NepseAlpha 083-084/Q1: EPS TTM Rs 19.24 (+0% YoY), BVPS Rs 106.67.",
+    "083-084/Q1 Cumulative: Net Profit Rs 6.73 Cr (+0% YoY), Revenue Rs 16.48 Cr (+0% YoY).",
+    "TTM Profitability (083-084/Q1): ROE 18.04%, ROA 6.23%, Net Margin 40.87%."
+  ],
+  "valuationAndTechnicalNotes": [
+    "Quant Signals: Graham Number Rs 214.9 · MFI(14) 33.63 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 21.38x (3-5Y Avg 87.91x), P/B 3.86x (3-5Y Avg 4.4x).",
+    "52-Week Book-Close Adj Range: Rs 339.7 – Rs 601.2."
+  ],
+  "dividendAndCorporateNotes": [
+    "Shareholding Structure: Promoter 65% / Public Tradable 23% / Locked 12%.",
+    "Top 3 1Y Net Holding Brokers: B48 (23K), B5 (17K), B42 (17K).",
+    "Mutual Fund Holding: 161K.",
+    "NepseAlpha Announcement (2026-12-10): Notice Regarding 6th AGM of Kalanga Hydro Ltd.",
+    "NepseAlpha Announcement (2026-11-05): Mutual Fund Lock In Period End Notice",
+    "NepseAlpha Announcement (2026-07-02): Listing IPO Share"
+  ],
+  "extractedMetrics": {
+    "ltp": 411.5,
+    "changePct": 3.65,
+    "marketCapNpr": 5761000000,
+    "paidUpCapitalNpr": 1400000000,
+    "epsTtm": 19.24,
+    "epsReported": 19.24,
+    "peRatioTtm": 21.38,
+    "peAvg3to5Yr": 87.91,
+    "pbRatio": 3.86,
+    "pbAvg3to5Yr": 4.4,
+    "roeTtmPct": 18.04,
+    "bookValueAdj": 106.67,
+    "week52HighAdj": 601.2,
+    "week52LowAdj": 339.7,
+    "promoterPct": 65,
+    "publicPct": 23,
+    "lockedPct": 12,
+    "mutualFundUnits": 161153,
+    "managementHead": null,
+    "shareRegistrar": null,
+    "grahamNumber": 214.9,
+    "mfi14": 33.63,
+    "dividendYieldPct": 0,
+    "roaTtmPct": 6.23
+  },
+  "rawTextExcerpt": "Kalanga Gad Hydro Electric Project, a monumental endeavor nestled amidst the tranquil landscapes of Sunkuda and Khiratadi VDCs in Nepal’s Bajhang district. Embarking on its journey in 2009 under the stewardship of Kalanga Hydro Limited, This run of river project is situated along the right bank of the Kalanga River. The project features a 725m box culvert, a 3320m headrace tunnel, and a 475m penstock pipe, powering two generating units to yield a commendable net salable annual energy of 97.962842GWh.",
   "citations": [
     {
       "title": "NepseAlpha KAHL",
       "uri": "https://nepsealpha.com/stocks/KAHL/info"
+    },
+    {
+      "title": "Notice Regarding 6th AGM of Kalanga Hydro Ltd.",
+      "uri": "https://nepsealpha.com/announcement/notice-regarding-6th-agm-of-kalanga-hydro-ltd-np-news-alert-kahl2026-12-10"
+    },
+    {
+      "title": "Mutual Fund Lock In Period End Notice",
+      "uri": "https://nepsealpha.com/announcement/mutual-fund-lock-in-period-end-notice-np-news-alert-kahl2026-11-05"
+    },
+    {
+      "title": "Listing IPO Share",
+      "uri": "https://nepsealpha.com/announcement/listing-ipo-share-np-news-alert-kahl2026-07-02"
+    },
+    {
+      "title": "Death of representative in BOD",
+      "uri": "https://nepsealpha.com/announcement/death-of-representative-in-bod-np-news-alert-kahl2026-09-23"
+    },
+    {
+      "title": "Appointment of Independent Director",
+      "uri": "https://nepsealpha.com/announcement/appointment-of-independent-director-np-news-alert-kahl2026-12-15"
     }
   ],
-  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/KAHL/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/KAHL/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/search?q=KAHL"
+  "warning": null
 }

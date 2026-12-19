@@ -3,26 +3,26 @@
   "companyName": "Asha Laghubitta Bittiya Sanstha Ltd",
   "searchUrl": "https://nepsealpha.com/search?q=ALBSL",
   "infoUrl": "https://nepsealpha.com/stocks/ALBSL/info",
-  "fetchedAt": "2026-12-11T18:21:50.286Z",
+  "fetchedAt": "2026-12-19T08:03:19.146Z",
   "sourceMode": "jina_reader_html",
   "sector": "Microfinance",
   "listedDate": "2019-03-10",
   "sentimentToday": null,
-  "ltp": 1048.9,
-  "changePct": -0.77,
-  "volume": 12031,
-  "asOfDate": "2026-12-11",
-  "marketCapNpr": 8419370062,
+  "ltp": 1080,
+  "changePct": 8,
+  "volume": 14742,
+  "asOfDate": "2026-12-18",
+  "marketCapNpr": 8669005307,
   "paidUpCapitalNpr": 802685677,
   "week52HighAdj": 1295,
-  "week52LowAdj": 1023,
+  "week52LowAdj": 999.9,
   "epsTtm": 32.36,
   "epsReported": 10.02,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 32.42,
-  "peAvg3to5Yr": 19.9,
-  "pbRatio": 5.93,
-  "pbAvg3to5Yr": 6.24,
+  "peRatioTtm": 33.38,
+  "peAvg3to5Yr": 19.92,
+  "pbRatio": 6.1,
+  "pbAvg3to5Yr": 6.23,
   "roeTtmPct": 19.39,
   "bookValueAdj": 177.01,
   "generalInfo": {
@@ -44,17 +44,17 @@
       {
         "brokerId": "B44",
         "unitsLabel": "73K",
-        "estimatedUnits": 73094
+        "estimatedUnits": 72579
       },
       {
         "brokerId": "B96",
-        "unitsLabel": "55K",
-        "estimatedUnits": 55150
+        "unitsLabel": "56K",
+        "estimatedUnits": 55630
       },
       {
-        "brokerId": "B64",
-        "unitsLabel": "33K",
-        "estimatedUnits": 33456
+        "brokerId": "B59",
+        "unitsLabel": "25K",
+        "estimatedUnits": 25289
       }
     ],
     "mutualFundHoldingLabel": "25K",
@@ -259,26 +259,32 @@
       "bodyText": null
     },
     {
+      "title": "Information about Proposed Dividend 2082.83",
+      "url": "https://nepsealpha.com/announcement/information-about-proposed-dividend-208283-np-news-alert-albsl2026-12-16",
+      "publishedDate": "2026-12-16",
+      "bodyText": null
+    },
+    {
       "title": "Information about MOU",
       "url": "https://nepsealpha.com/announcement/information-about-mou-np-news-alert-albsl2026-03-22",
       "publishedDate": "2026-03-22",
       "bodyText": null
     }
   ],
-  "summary": "Asha Laghubitta Bittiya Sanstha Ltd (ALBSL) · Microfinance · LTP Rs 1048.9 (-0.77%) · EPS TTM Rs 32.36 / Reported Rs 10.02 (FY-083-084/Q1) · P/E TTM 32.42x vs 3-5Y Avg 19.9x · P/B 5.93x vs 3-5Y Avg 6.24x · Promoter/Public 67.5%/32.5%",
+  "summary": "Asha Laghubitta Bittiya Sanstha Ltd (ALBSL) · Microfinance · LTP Rs 1080 (+8%) · EPS TTM Rs 32.36 / Reported Rs 10.02 (FY-083-084/Q1) · P/E TTM 33.38x vs 3-5Y Avg 19.92x · P/B 6.1x vs 3-5Y Avg 6.23x · Promoter/Public 67.5%/32.5%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 32.36 (-8.87% YoY), BVPS Rs 177.01.",
     "083-084/Q1 Cumulative: Net Profit Rs 2.01 Cr (-9.93% YoY), Revenue Rs 36.4 Cr (+5.34% YoY).",
     "TTM Profitability (083-084/Q1): ROE 19.39%, ROA 2.18%, Net Margin 16.69%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 358.98 · MFI(14) 34.37 · Dividend Yield 0.91%.",
-    "NepseAlpha Valuation: P/E TTM 32.42x (3-5Y Avg 19.9x), P/B 5.93x (3-5Y Avg 6.24x).",
-    "52-Week Book-Close Adj Range: Rs 1023 – Rs 1295."
+    "Quant Signals: Graham Number Rs 358.98 · MFI(14) 34.57 · Dividend Yield 0.46%.",
+    "NepseAlpha Valuation: P/E TTM 33.38x (3-5Y Avg 19.92x), P/B 6.1x (3-5Y Avg 6.23x).",
+    "52-Week Book-Close Adj Range: Rs 999.9 – Rs 1295."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 67.5% / Public Tradable 32.5% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B44 (73K), B96 (55K), B64 (33K).",
+    "Top 3 1Y Net Holding Brokers: B44 (73K), B96 (56K), B59 (25K).",
     "Mutual Fund Holding: 25K.",
     "Governance: Management Head Badri Prasad Dulal · Registrar Prabhu Capital Limited.",
     "NepseAlpha Announcement (2026-02-18): Listing 9.5% Bonus",
@@ -286,20 +292,20 @@
     "NepseAlpha Announcement (2026-03-24): Information about reappointment of Auditor, BOD appointment and Chairman Selection- 5th AGM"
   ],
   "extractedMetrics": {
-    "ltp": 1048.9,
-    "changePct": -0.77,
-    "marketCapNpr": 8419370062,
+    "ltp": 1080,
+    "changePct": 8,
+    "marketCapNpr": 8669005307,
     "paidUpCapitalNpr": 802685677,
     "epsTtm": 32.36,
     "epsReported": 10.02,
-    "peRatioTtm": 32.42,
-    "peAvg3to5Yr": 19.9,
-    "pbRatio": 5.93,
-    "pbAvg3to5Yr": 6.24,
+    "peRatioTtm": 33.38,
+    "peAvg3to5Yr": 19.92,
+    "pbRatio": 6.1,
+    "pbAvg3to5Yr": 6.23,
     "roeTtmPct": 19.39,
     "bookValueAdj": 177.01,
     "week52HighAdj": 1295,
-    "week52LowAdj": 1023,
+    "week52LowAdj": 999.9,
     "promoterPct": 67.5,
     "publicPct": 32.5,
     "lockedPct": 0,
@@ -307,8 +313,8 @@
     "managementHead": "Badri Prasad Dulal",
     "shareRegistrar": "Prabhu Capital Limited",
     "grahamNumber": 358.98,
-    "mfi14": 34.37,
-    "dividendYieldPct": 0.91,
+    "mfi14": 34.57,
+    "dividendYieldPct": 0.46,
     "roaTtmPct": 2.18
   },
   "rawTextExcerpt": "Asha Laghubitta Bittiya Sanstha Ltd established in Nuwakot District under the Bank and Financial Institution act, 2063 as national level Microfinance Institution. Idea behind promoting this laghubitta bittiya sanstha is to provide demand driven, locally adaptable, diversified and financially sustainable quality microfinance services. We believe that participation of the private sector is essential for increasing outreach and providing quality services.",
@@ -328,6 +334,10 @@
     {
       "title": "Information about reappointment of Auditor, BOD appointment and Chairman Selection- 5th AGM",
       "uri": "https://nepsealpha.com/announcement/information-about-reappointment-of-auditor-bod-appointment-and-chairman-selection-5th-agm-np-news-alert-albsl2026-03-24"
+    },
+    {
+      "title": "Information about Proposed Dividend 2082.83",
+      "uri": "https://nepsealpha.com/announcement/information-about-proposed-dividend-208283-np-news-alert-albsl2026-12-16"
     },
     {
       "title": "Information about MOU",

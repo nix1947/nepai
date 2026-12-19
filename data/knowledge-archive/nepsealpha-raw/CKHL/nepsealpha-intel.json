@@ -3,26 +3,26 @@
   "companyName": "Chirkhwa Hydropower Limited",
   "searchUrl": "https://nepsealpha.com/search?q=CKHL",
   "infoUrl": "https://nepsealpha.com/stocks/CKHL/info",
-  "fetchedAt": "2026-12-15T06:39:48.743Z",
+  "fetchedAt": "2026-12-19T08:03:29.898Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hydro Power",
   "listedDate": "2023-12-20",
   "sentimentToday": null,
-  "ltp": 428.7,
-  "changePct": 7.23,
-  "volume": 138645,
-  "asOfDate": "2026-12-14",
-  "marketCapNpr": 1714800000,
+  "ltp": 462,
+  "changePct": 6.82,
+  "volume": 121396,
+  "asOfDate": "2026-12-18",
+  "marketCapNpr": 1848000000,
   "paidUpCapitalNpr": 400000000,
   "week52HighAdj": 774,
   "week52LowAdj": 394,
   "epsTtm": 16.12,
   "epsReported": 28.99,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 26.6,
-  "peAvg3to5Yr": -217.69,
-  "pbRatio": 3.99,
-  "pbAvg3to5Yr": 6.77,
+  "peRatioTtm": 28.66,
+  "peAvg3to5Yr": -216.07,
+  "pbRatio": 4.3,
+  "pbAvg3to5Yr": 6.75,
   "roeTtmPct": 16.62,
   "bookValueAdj": 107.44,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B82",
-        "unitsLabel": "45K",
-        "estimatedUnits": 45177
+        "unitsLabel": "57K",
+        "estimatedUnits": 56847
+      },
+      {
+        "brokerId": "B32",
+        "unitsLabel": "41K",
+        "estimatedUnits": 40689
       },
       {
         "brokerId": "B84",
-        "unitsLabel": "32K",
-        "estimatedUnits": 31915
-      },
-      {
-        "brokerId": "B92",
-        "unitsLabel": "31K",
-        "estimatedUnits": 31353
+        "unitsLabel": "39K",
+        "estimatedUnits": 39261
       }
     ],
     "mutualFundHoldingLabel": "7K",
@@ -263,38 +263,44 @@
       "url": "https://nepsealpha.com/announcement/dambar-bahadur-karki-np-news-alert-ckhl2026-11-26",
       "publishedDate": "2026-11-26",
       "bodyText": null
+    },
+    {
+      "title": "8th Agm",
+      "url": "https://nepsealpha.com/announcement/8th-agm-np-news-alert-ckhl2026-12-16",
+      "publishedDate": "2026-12-16",
+      "bodyText": null
     }
   ],
-  "summary": "Chirkhwa Hydropower Limited (CKHL) · Hydro Power · LTP Rs 428.7 (+7.23%) · EPS TTM Rs 16.12 / Reported Rs 28.99 (FY-083-084/Q1) · P/E TTM 26.6x vs 3-5Y Avg -217.69x · P/B 3.99x vs 3-5Y Avg 6.77x · Promoter/Public 70%/24.48%",
+  "summary": "Chirkhwa Hydropower Limited (CKHL) · Hydro Power · LTP Rs 462 (+6.82%) · EPS TTM Rs 16.12 / Reported Rs 28.99 (FY-083-084/Q1) · P/E TTM 28.66x vs 3-5Y Avg -216.07x · P/B 4.3x vs 3-5Y Avg 6.75x · Promoter/Public 70%/24.48%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 16.12 (+0% YoY), BVPS Rs 107.44.",
     "083-084/Q1 Cumulative: Net Profit Rs 2.9 Cr (+65.42% YoY), Revenue Rs 4.73 Cr (+0.11% YoY).",
     "TTM Profitability (083-084/Q1): ROE 16.62%, ROA 5.42%, Net Margin 49.04%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 197.39 · MFI(14) 73.2 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 26.6x (3-5Y Avg -217.69x), P/B 3.99x (3-5Y Avg 6.77x).",
+    "Quant Signals: Graham Number Rs 197.39 · MFI(14) 86.82 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 28.66x (3-5Y Avg -216.07x), P/B 4.3x (3-5Y Avg 6.75x).",
     "52-Week Book-Close Adj Range: Rs 394 – Rs 774."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 70% / Public Tradable 24.48% / Locked 5.52%.",
-    "Top 3 1Y Net Holding Brokers: B82 (45K), B84 (32K), B92 (31K).",
+    "Top 3 1Y Net Holding Brokers: B82 (57K), B32 (41K), B84 (39K).",
     "Mutual Fund Holding: 7K.",
     "NepseAlpha Announcement (2026-11-17): Resignation of director and Independent Director",
     "NepseAlpha Announcement (2026-10-01): Lock-In अवधि समाप्ती सम्बन्धी सूचना प्रकाशन सम्बन्धमा",
     "NepseAlpha Announcement (2026-11-04): Intention to sell shares"
   ],
   "extractedMetrics": {
-    "ltp": 428.7,
-    "changePct": 7.23,
-    "marketCapNpr": 1714800000,
+    "ltp": 462,
+    "changePct": 6.82,
+    "marketCapNpr": 1848000000,
     "paidUpCapitalNpr": 400000000,
     "epsTtm": 16.12,
     "epsReported": 28.99,
-    "peRatioTtm": 26.6,
-    "peAvg3to5Yr": -217.69,
-    "pbRatio": 3.99,
-    "pbAvg3to5Yr": 6.77,
+    "peRatioTtm": 28.66,
+    "peAvg3to5Yr": -216.07,
+    "pbRatio": 4.3,
+    "pbAvg3to5Yr": 6.75,
     "roeTtmPct": 16.62,
     "bookValueAdj": 107.44,
     "week52HighAdj": 774,
@@ -306,11 +312,11 @@
     "managementHead": null,
     "shareRegistrar": null,
     "grahamNumber": 197.39,
-    "mfi14": 73.2,
+    "mfi14": 86.82,
     "dividendYieldPct": 0,
     "roaTtmPct": 5.42
   },
-  "rawTextExcerpt": "Chirkhwa Hydropower Limited (CKHL) · Hydro Power · LTP Rs 428.7 (+7.23%) · EPS TTM Rs 16.12 / Reported Rs 28.99 (FY-083-084/Q1) · P/E TTM 26.6x vs 3-5Y Avg -217.69x · P/B 3.99x vs 3-5Y Avg 6.77x · Promoter/Public 70%/24.48%",
+  "rawTextExcerpt": "Chirkhwa Hydropower Limited (CKHL) · Hydro Power · LTP Rs 462 (+6.82%) · EPS TTM Rs 16.12 / Reported Rs 28.99 (FY-083-084/Q1) · P/E TTM 28.66x vs 3-5Y Avg -216.07x · P/B 4.3x vs 3-5Y Avg 6.75x · Promoter/Public 70%/24.48%",
   "citations": [
     {
       "title": "NepseAlpha CKHL",
@@ -331,6 +337,10 @@
     {
       "title": "Dambar Bahadur Karki",
       "uri": "https://nepsealpha.com/announcement/dambar-bahadur-karki-np-news-alert-ckhl2026-11-26"
+    },
+    {
+      "title": "8th Agm",
+      "uri": "https://nepsealpha.com/announcement/8th-agm-np-news-alert-ckhl2026-12-16"
     }
   ],
   "warning": null

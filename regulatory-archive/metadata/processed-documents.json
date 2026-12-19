@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T11:20:54.861869+05:45",
+  "updated_at": "2026-12-19T11:05:33.457963+05:45",
   "hashes": {
     "d633c0e1a52e3f2df059fdb192df8c682b2208229b3c0e7033e3432af7c384cd": {
       "doc_id": "cdsc-62ba469d25dd",
@@ -230,9 +230,57 @@
       "doc_id": "sebon-6925eee86b75",
       "version": "v1",
       "collected_at": "2026-12-17T11:42:53.732502+05:45"
+    },
+    "4e0fa57825691f7b7a9d4c76d23a575f4cad9b8c269119123872218215841430": {
+      "doc_id": "cdsc-8f7bfb8b65ba",
+      "version": "v1",
+      "collected_at": "2026-12-19T11:02:00.870107+05:45"
+    },
+    "6477572793da0c60e118732f3d2e1ed2a7bd40c442cea22a8a6ce5212267b134": {
+      "doc_id": "nrb-17bdf83237d8",
+      "version": "v1",
+      "collected_at": "2026-12-19T11:02:49.725112+05:45"
+    },
+    "ad9543443a1d7d1a91b8e6b62cc683698f45121f02db53a7b2c5c948bad041f2": {
+      "doc_id": "nrb-d700841b238c",
+      "version": "v1",
+      "collected_at": "2026-12-19T11:02:55.727641+05:45"
     }
   },
   "items": [
+    {
+      "doc_id": "nrb-17bdf83237d8",
+      "source_id": "nrb",
+      "title": "पुस ०३ गते रु.३० अर्बको १ बर्षे नेपाल राष्ट्र बैंक ऋणपत्र निष्कासन सम्बन्धी सूचना ।",
+      "published_date_ad": "2026-12-18",
+      "published_date_bs": "2083-09-03",
+      "latest_version": "v1",
+      "latest_sha256": "6477572793da0c60e118732f3d2e1ed2a7bd40c442cea22a8a6ce5212267b134",
+      "archive_rel_dir": "nrb/2026/12/nrb-17bdf83237d8-notice",
+      "last_updated_at": "2026-12-19T11:02:49.725112+05:45"
+    },
+    {
+      "doc_id": "cdsc-8f7bfb8b65ba",
+      "source_id": "cdsc",
+      "title": "मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा-2083-09-03",
+      "published_date_ad": "2026-12-18",
+      "published_date_bs": "2083-09-03",
+      "latest_version": "v1",
+      "latest_sha256": "4e0fa57825691f7b7a9d4c76d23a575f4cad9b8c269119123872218215841430",
+      "archive_rel_dir": "cdsc/2026/12/cdsc-8f7bfb8b65ba-2083-09-03",
+      "last_updated_at": "2026-12-19T11:02:00.870107+05:45"
+    },
+    {
+      "doc_id": "nrb-d700841b238c",
+      "source_id": "nrb",
+      "title": "Amendment to the “Invitation for Bids from Pre-qualified Security Minting Companies for the Procurement of Designing, Minting, Supply and Delivery of 150 Million Pieces of Nepalese Rupees 5 (Five) Denomination Circulation Coins and Related Services” IFB No: NRB/CMD/COINS/ICB/G-03/083/84",
+      "published_date_ad": "2026-12-17",
+      "published_date_bs": "2083-09-02",
+      "latest_version": "v1",
+      "latest_sha256": "ad9543443a1d7d1a91b8e6b62cc683698f45121f02db53a7b2c5c948bad041f2",
+      "archive_rel_dir": "nrb/2026/12/nrb-d700841b238c-amendment-to-the-invitation-for-bids-from",
+      "last_updated_at": "2026-12-19T11:02:55.727641+05:45"
+    },
     {
       "doc_id": "sebon-d24dfc2c71c6",
       "source_id": "sebon",

@@ -1,0 +1,101 @@
+{
+  "symbol": "SKBBL",
+  "updatedAt": "2026-12-20T17:30:10.591Z",
+  "verdict": "High-Quality Business at Fair Value",
+  "verdictRationale": "Overall Intelligence Score 47.8/100 reflects sound business execution, while current pricing (-106.6% MoS) sits within fair-value range.",
+  "intrinsicValueBase": 346.6,
+  "marginOfSafetyPct": -106.6,
+  "intelligence": {
+    "symbol": "SKBBL",
+    "latestFiscalYear": "2083/84",
+    "generatedAt": "2026-12-20T17:30:10.590Z",
+    "modelUsed": null,
+    "searchGrounded": false,
+    "majorSurprises": [],
+    "hiddenOpportunities": [],
+    "criticalInformation": [
+      {
+        "id": "SKBBL:regulatory-capital-npl",
+        "title": "Regulatory Capital & Credit Quality Snapshot",
+        "category": "critical_info",
+        "sentiment": "neutral",
+        "severity": "high",
+        "shortExplanation": "Reported NPL: 3.19% · CAR: 17.14%.",
+        "whyInvestorsCare": "NRB capital adequacy and NPL directly govern BFI dividend approvals and loan growth capacity.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "NRB Regulatory Key Ratios",
+        "supportingEvidence": "ShareSansar quarterly ratio disclosure.",
+        "financialImpact": "Dictates loan-loss provisioning and distributable retained earnings.",
+        "valuationImpact": "Key driver for P/B multiple expansion or discount.",
+        "confidence": "high",
+        "dateIdentified": "2026-12-19",
+        "factType": "Reported Fact"
+      }
+    ],
+    "redFlags": [],
+    "managementInsights": [],
+    "competitiveAdvantages": [
+      {
+        "id": "SKBBL:reserves-cushion",
+        "title": "Reserve Compounding Cushion (0.89x Paid-Up Capital)",
+        "category": "competitive_advantage",
+        "sentiment": "positive",
+        "severity": "medium",
+        "shortExplanation": "Accumulated reserves of Rs 437.54 Cr against Rs 492.72 Cr paid-up capital.",
+        "whyInvestorsCare": "Strong reserves support bonus/cash dividends and absorb cyclical shocks without equity dilution.",
+        "fiscalYear": "2083/84",
+        "reportingPeriod": "Q1 FY 2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Balance Sheet Equity",
+        "supportingEvidence": "Reported Balance Sheet Reserves & Share Capital.",
+        "financialImpact": "Enhances book value per share resilience.",
+        "valuationImpact": "Supports Book Value floor.",
+        "confidence": "high",
+        "dateIdentified": "2026-12-19",
+        "factType": "Reported Fact"
+      }
+    ],
+    "moatTrajectory": "Stable",
+    "yoyChanges": [],
+    "whatChangedMyMind": [
+      {
+        "id": "SKBBL:wcmm-baseline",
+        "topic": "Annual Report Footnotes Needed for Thesis Shift Check",
+        "previousBelief": "Quantitative ShareSansar ratios provide quarterly earnings and balance-sheet baselines.",
+        "newDiscovery": "No full audited Annual Report PDF has been ingested for 2083/84 yet; automated comparative thesis tracking is primed once a report PDF/URL is analyzed.",
+        "whyItMatters": "Subsidiary profit/loss, contingent liabilities, related-party transactions, and auditor notes live in full Annual Report PDFs.",
+        "thesisImpact": "Mixed / Reassess",
+        "intrinsicValueImpact": "No valuation override applied pending full annual disclosure ingestion.",
+        "fiscalYear": "2083/84",
+        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+        "pageOrSection": "Knowledge Base Baseline",
+        "confidence": "medium",
+        "dateIdentified": "2026-12-20"
+      }
+    ],
+    "valuationImpacts": [],
+    "whatMarketMightBeMissing": {
+      "mostOverlooked": "Full audited annual footnotes (contingent claims, subsidiary performance) are not yet reflected in summary ratios.",
+      "biggestUpsideCatalyst": "NPL normalization + interest rate easing expanding net interest margin and distributable profit.",
+      "biggestHiddenRisk": "Unaudited quarterly disclosures can be revised in audited annual reports or AGM bonus adjustments.",
+      "multibaggerPath": "Requires step-change in capital efficiency and verified revenue growth acceleration before qualifying as a compounder.",
+      "permanentImpairmentRisk": "Moderate/Contained based on currently disclosed capital and leverage ratios, pending full annual audit verification.",
+      "pricedInAssessment": "Optimistic growth assumptions appear already priced into current multiples.",
+      "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
+    },
+    "verdict": "High-Quality Business at Fair Value",
+    "verdictRationale": "Overall Intelligence Score 47.8/100 reflects sound business execution, while current pricing (-106.6% MoS) sits within fair-value range.",
+    "verdictAssumptions": [
+      "Discount Rate: 13.0% WACC / 13.0% Cost of Equity (Nepal FD baseline 6.5%).",
+      "Explicit 10-year growth starting at 10.0% tapering to 4.0% terminal.",
+      "Scenario bounds: Bear (-22% stress) vs Bull (+24% upside).",
+      "Cost of Equity (ke): 13.0% (Nepal benchmark FD/risk-free 6.5% + equity risk premium).",
+      "Justified P/B = (ROE 6.6% - g 2.5%) / (ke 13.0% - g) = 0.45x."
+    ],
+    "verdictSources": [
+      "ShareSansar (Q1 FY 2083/84)"
+    ]
+  }
+}

@@ -1,45 +1,238 @@
 {
   "symbol": "BJHL",
-  "companyName": null,
+  "companyName": "Bhujung Hydropower Limited",
   "searchUrl": "https://nepsealpha.com/search?q=BJHL",
   "infoUrl": "https://nepsealpha.com/stocks/BJHL/info",
-  "fetchedAt": "2026-12-20T08:21:30.882Z",
-  "sourceMode": "cloudflare_blocked",
-  "sector": null,
-  "listedDate": null,
+  "fetchedAt": "2026-12-20T15:16:44.561Z",
+  "sourceMode": "jina_reader_html",
+  "sector": "Hydro Power",
+  "listedDate": "2026-03-19",
   "sentimentToday": null,
-  "ltp": null,
-  "changePct": null,
-  "volume": null,
-  "asOfDate": null,
-  "marketCapNpr": null,
-  "paidUpCapitalNpr": null,
-  "week52HighAdj": null,
-  "week52LowAdj": null,
-  "epsTtm": null,
-  "epsReported": null,
-  "epsReportedPeriod": null,
-  "peRatioTtm": null,
-  "peAvg3to5Yr": null,
-  "pbRatio": null,
-  "pbAvg3to5Yr": null,
-  "roeTtmPct": null,
-  "bookValueAdj": null,
-  "generalInfo": null,
-  "quarterlyPerformance": [],
+  "ltp": 483,
+  "changePct": 2.77,
+  "volume": 2829,
+  "asOfDate": "2026-12-18",
+  "marketCapNpr": 4830000000,
+  "paidUpCapitalNpr": 1000000000,
+  "week52HighAdj": 1286,
+  "week52LowAdj": 297.1,
+  "epsTtm": 3.32,
+  "epsReported": 3.32,
+  "epsReportedPeriod": "FY-083-084/Q1",
+  "peRatioTtm": 145.4,
+  "peAvg3to5Yr": -177.35,
+  "pbRatio": 2.69,
+  "pbAvg3to5Yr": 7.24,
+  "roeTtmPct": 1.85,
+  "bookValueAdj": 179.86,
+  "generalInfo": {
+    "shareRegistrar": "Kumari Capital Limited",
+    "website": "https://bhujunghydro.com/",
+    "email": "bhujung.hydro@gmail.com",
+    "contactNo": "01-4970176",
+    "headOffice": "Tokha-10, Kathmandu,Nepal",
+    "managementHead": null,
+    "promoterHoldingPct": 80,
+    "promoterShares": 8000000,
+    "publicHoldingPct": 9.8,
+    "publicShares": 980000,
+    "lockedHoldingPct": 10.2,
+    "lockedShares": null,
+    "lockInEndDate": "2029-02-12",
+    "allSharesPublicUnlocked": false,
+    "topBrokers1Y": [
+      {
+        "brokerId": "B47",
+        "unitsLabel": "14K",
+        "estimatedUnits": 14432
+      },
+      {
+        "brokerId": "B60",
+        "unitsLabel": "12K",
+        "estimatedUnits": 12257
+      },
+      {
+        "brokerId": "B1",
+        "unitsLabel": "10K",
+        "estimatedUnits": 10267
+      }
+    ],
+    "mutualFundHoldingLabel": "24K",
+    "mutualFundUnits": 24317
+  },
+  "quarterlyPerformance": [
+    {
+      "period": "082-083/Q3",
+      "peRatio": null,
+      "pbRatio": null,
+      "psRatio": null,
+      "roeTtmPct": 0,
+      "roaTtmPct": -1.78,
+      "netMarginTtmPct": -19.69,
+      "assetTurnoverTtmPct": 9.06,
+      "epsTtm": -3.26,
+      "epsTtmYoyPct": 0,
+      "bvps": 88.82,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": -2.44,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 12.41,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": -3.26,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 16.54,
+      "revenueTtmYoyPct": 0
+    },
+    {
+      "period": "082-083/Q4",
+      "peRatio": -210.97,
+      "pbRatio": 7.73,
+      "psRatio": 41.35,
+      "roeTtmPct": 0,
+      "roaTtmPct": -1.43,
+      "netMarginTtmPct": -15.28,
+      "assetTurnoverTtmPct": 9.33,
+      "epsTtm": -2.6,
+      "epsTtmYoyPct": 0,
+      "bvps": 88.95,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": -2.6,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 17.01,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": -2.6,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 17.01,
+      "revenueTtmYoyPct": 0
+    },
+    {
+      "period": "083-084/Q1",
+      "peRatio": -214.29,
+      "pbRatio": 6.26,
+      "psRatio": 32.51,
+      "roeTtmPct": 1.85,
+      "roaTtmPct": 1.82,
+      "netMarginTtmPct": 16.15,
+      "assetTurnoverTtmPct": 11.29,
+      "epsTtm": 3.32,
+      "epsTtmYoyPct": 0,
+      "bvps": 179.86,
+      "bvpsYoyPct": 0,
+      "netProfitTillQtrCr": 0.83,
+      "netProfitTillQtrYoyPct": 0,
+      "revenueTillQtrCr": 5.14,
+      "revenueTillQtrYoyPct": 0,
+      "netProfitTtmCr": 3.32,
+      "netProfitTtmYoyPct": 0,
+      "revenueTtmCr": 20.56,
+      "revenueTtmYoyPct": 0
+    }
+  ],
   "recentPriceHistory": [],
-  "announcements": [],
-  "summary": null,
-  "quarterlySignals": [],
-  "valuationAndTechnicalNotes": [],
-  "dividendAndCorporateNotes": [],
-  "extractedMetrics": null,
-  "rawTextExcerpt": null,
+  "announcements": [
+    {
+      "title": "Regarding Information",
+      "url": "https://nepsealpha.com/announcement/regarding-information-np-news-alert-bjhl2026-05-19",
+      "publishedDate": "2026-05-19",
+      "bodyText": null
+    },
+    {
+      "title": "Lock in period",
+      "url": "https://nepsealpha.com/announcement/lock-in-period-np-news-alert-bjhl2026-07-08",
+      "publishedDate": "2026-07-08",
+      "bodyText": null
+    },
+    {
+      "title": "Listing IPO Share",
+      "url": "https://nepsealpha.com/announcement/listing-ipo-share-np-news-alert-bjhl2026-03-19",
+      "publishedDate": "2026-03-19",
+      "bodyText": null
+    },
+    {
+      "title": "Information regarding AGM 2081/82",
+      "url": "https://nepsealpha.com/announcement/information-regarding-agm-208182-np-news-alert-bjhl2026-06-11",
+      "publishedDate": "2026-06-11",
+      "bodyText": null
+    },
+    {
+      "title": "Information",
+      "url": "https://nepsealpha.com/announcement/information-np-news-alert-bjhl2026-06-12",
+      "publishedDate": "2026-06-12",
+      "bodyText": null
+    }
+  ],
+  "summary": "Bhujung Hydropower Limited (BJHL) · Hydro Power · LTP Rs 483 (+2.77%) · EPS TTM Rs 3.32 / Reported Rs 3.32 (FY-083-084/Q1) · P/E TTM 145.4x vs 3-5Y Avg -177.35x · P/B 2.69x vs 3-5Y Avg 7.24x · Promoter/Public 80%/9.8%",
+  "quarterlySignals": [
+    "NepseAlpha 083-084/Q1: EPS TTM Rs 3.32 (+0% YoY), BVPS Rs 179.86.",
+    "083-084/Q1 Cumulative: Net Profit Rs 0.83 Cr (+0% YoY), Revenue Rs 5.14 Cr (+0% YoY).",
+    "TTM Profitability (083-084/Q1): ROE 1.85%, ROA 1.82%, Net Margin 16.15%."
+  ],
+  "valuationAndTechnicalNotes": [
+    "Quant Signals: Graham Number Rs 115.94 · MFI(14) 67.36 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 145.4x (3-5Y Avg -177.35x), P/B 2.69x (3-5Y Avg 7.24x).",
+    "52-Week Book-Close Adj Range: Rs 297.1 – Rs 1286."
+  ],
+  "dividendAndCorporateNotes": [
+    "Shareholding Structure: Promoter 80% / Public Tradable 9.8% / Locked 10.2%.",
+    "Top 3 1Y Net Holding Brokers: B47 (14K), B60 (12K), B1 (10K).",
+    "Mutual Fund Holding: 24K.",
+    "Governance: Management Head — · Registrar Kumari Capital Limited.",
+    "NepseAlpha Announcement (2026-05-19): Regarding Information",
+    "NepseAlpha Announcement (2026-07-08): Lock in period",
+    "NepseAlpha Announcement (2026-03-19): Listing IPO Share"
+  ],
+  "extractedMetrics": {
+    "ltp": 483,
+    "changePct": 2.77,
+    "marketCapNpr": 4830000000,
+    "paidUpCapitalNpr": 1000000000,
+    "epsTtm": 3.32,
+    "epsReported": 3.32,
+    "peRatioTtm": 145.4,
+    "peAvg3to5Yr": -177.35,
+    "pbRatio": 2.69,
+    "pbAvg3to5Yr": 7.24,
+    "roeTtmPct": 1.85,
+    "bookValueAdj": 179.86,
+    "week52HighAdj": 1286,
+    "week52LowAdj": 297.1,
+    "promoterPct": 80,
+    "publicPct": 9.8,
+    "lockedPct": 10.2,
+    "mutualFundUnits": 24317,
+    "managementHead": null,
+    "shareRegistrar": "Kumari Capital Limited",
+    "grahamNumber": 115.94,
+    "mfi14": 67.36,
+    "dividendYieldPct": 0,
+    "roaTtmPct": 1.82
+  },
+  "rawTextExcerpt": "Bhujung Hydropower (P.) Ltd is the hydropower development company founded in 2072 Jestha as a private company and later on 2078 Falgun, it was converted to Public Company. The central office of company is located at Tokha -10, Kathmandu. The company has developed Upper Midim Hydropower Project (UMHPP), a run-of-river type project with the licensed capacity of 7.5 MW. The project is located in Kwhlosothar Rural Municipality, Lamjung district of Nepal lies in Gandaki province. The Company has concluded its power purchase agreement on 2074/05/29 with Nepal Electricity Authority. Company received generation licensee on 2076/05/26 which is valid till 2111/05/25. The commercial operation from 2081 Baishak 06.",
   "citations": [
     {
       "title": "NepseAlpha BJHL",
       "uri": "https://nepsealpha.com/stocks/BJHL/info"
+    },
+    {
+      "title": "Regarding Information",
+      "uri": "https://nepsealpha.com/announcement/regarding-information-np-news-alert-bjhl2026-05-19"
+    },
+    {
+      "title": "Lock in period",
+      "uri": "https://nepsealpha.com/announcement/lock-in-period-np-news-alert-bjhl2026-07-08"
+    },
+    {
+      "title": "Listing IPO Share",
+      "uri": "https://nepsealpha.com/announcement/listing-ipo-share-np-news-alert-bjhl2026-03-19"
+    },
+    {
+      "title": "Information regarding AGM 2081/82",
+      "uri": "https://nepsealpha.com/announcement/information-regarding-agm-208182-np-news-alert-bjhl2026-06-11"
+    },
+    {
+      "title": "Information",
+      "uri": "https://nepsealpha.com/announcement/information-np-news-alert-bjhl2026-06-12"
     }
   ],
-  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/BJHL/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/stocks/BJHL/info | Jina HTML bypass HTTP 429 for https://r.jina.ai/https://nepsealpha.com/search?q=BJHL"
+  "warning": null
 }

@@ -1,13 +1,15 @@
 {
   "symbol": "RBBD2088",
   "companyName": "7% RBBL Debenture 2088",
-  "generatedAt": "2026-12-20T08:21:30.398Z",
+  "generatedAt": "2026-12-20T15:16:39.855Z",
   "model": "deterministic-parser",
   "aiDistilled": false,
-  "contentHash": "9f25383ec688e55823d177d206bacbff9414b0a71399a054bc76faef18b34676",
-  "executiveDigest": "7% RBBL Debenture 2088 (RBBD2088) [Corporate Debentures]: Archived 5 ShareSansar news, 3 events, 6 announcements, 0 dividend records, 0 AGMs.",
+  "contentHash": "b70c66209d1b2862854db96051dd2d14c816a7c6946a916b58590a30f457fa49",
+  "executiveDigest": "7% RBBL Debenture 2088 (RBBD2088) [Corporate Debentures]: Archived 5 ShareSansar news, 3 events, 6 announcements, 0 dividend records, 0 AGMs. Holdings stand at —% Promoter / —% Public (Top brokers: —; MF: —).",
   "quarterlyTakeaways": [],
-  "valuationAndHoldingsDigest": [],
+  "valuationAndHoldingsDigest": [
+    "Ownership & Liquidity Structure: Promoter —%, Public Tradable —%, Locked 0%."
+  ],
   "tailwinds": [],
   "riskFlags": [
     "2025-04-25 Public Issue of \"7% RBBL Debenture 2088\" Closing Today Rastriya Banijya Bank Limited is closing the issue of 25,00,000 units of \"7% RBBL Debenture 2088\" to the general public and institutions from today, 12th ",
@@ -22,6 +24,11 @@
   "ratingMention": null,
   "keyDisclosuresSummary": "2025-04-25 Public Issue of \"7% RBBL Debenture 2088\" Closing Today Rastriya Banijya Bank Limited is closing the issue of 25,00,000 units of \"7% RBBL Debenture 2088\" to the general public and institutions from today, 12th ",
   "sourceAttribution": [
+    {
+      "source": "NepseAlpha",
+      "url": "https://nepsealpha.com/stocks/RBBD2088/info",
+      "mode": "jina_reader_html"
+    },
     {
       "source": "ShareSansar",
       "url": "https://www.sharesansar.com/company/rbbd2088",

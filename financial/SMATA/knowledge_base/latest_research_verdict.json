@@ -1,14 +1,14 @@
 {
   "symbol": "SMATA",
-  "updatedAt": "2026-12-08T05:41:44.508Z",
+  "updatedAt": "2026-12-21T02:20:40+05:45",
   "verdict": "High Risk – Avoid Further Consideration",
-  "verdictRationale": "Triggered 1 critical risk/governance flag(s) with Risk Control 52/100 and Governance 34/100. Downside capital impairment risk outweighs valuation appeal.",
+  "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 1 thesis-change item(s), 1 risk flag(s).",
   "intrinsicValueBase": 362.1,
   "marginOfSafetyPct": -63.8,
   "intelligence": {
     "symbol": "SMATA",
     "latestFiscalYear": "2083/84",
-    "generatedAt": "2026-12-08T05:41:44.506Z",
+    "generatedAt": "2026-12-21T02:20:40+05:45",
     "modelUsed": "gemini-3.1-flash-lite",
     "searchGrounded": false,
     "majorSurprises": [],
@@ -56,36 +56,20 @@
     ],
     "redFlags": [
       {
-        "id": "SMATA:elevated-npl",
-        "title": "Elevated Non-Performing Loans (NPL)",
+        "id": "SMATA:npl-2083_84",
+        "title": "Elevated Non-Performing Loans (20.50%)",
         "flagType": "Asset Quality / Credit Risk",
         "riskLevel": "Critical",
-        "shortExplanation": "Reported NPL ratio is 20.50%, putting pressure on provisioning and distributable profit.",
-        "supportingEvidence": "Disclosed NPL ratio in Q1 FY 2083/84.",
-        "financialImplications": "Higher loan-loss provisions reduce ROE, dividend capacity, and regulatory CAR headroom.",
+        "shortExplanation": "Reported NPL ratio reached 20.50% in FY 2083/84.",
+        "supportingEvidence": "NPL Ratio = 20.50%.",
+        "financialImplications": "Higher loan-loss provisioning compresses distributable equity and capital buffers.",
         "fiscalYear": "2083/84",
-        "reportingPeriod": "Q1 FY 2083/84",
-        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
-        "pageOrSection": "Key Ratios / Asset Quality",
+        "reportingPeriod": "FY 2083/84",
+        "sourceReport": "FY 2083/84 Key Ratios",
+        "pageOrSection": "Asset Quality",
         "confidence": "high",
-        "dateIdentified": "2026-11-27",
-        "verificationDisclaimer": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
-      },
-      {
-        "id": "SMATA:audit-rf-1",
-        "title": "Disclosed Fundamental Warning",
-        "flagType": "Internal Control / Disclosure Gap",
-        "riskLevel": "Medium",
-        "shortExplanation": "Downside technical pressure with price trading significantly below 120-day and 180-day moving averages.",
-        "supportingEvidence": "Audit / Search disclosure (Q1 FY 2081/82).",
-        "financialImplications": "Requires conservative haircut or verification before committing long-term capital.",
-        "fiscalYear": "2083/84",
-        "reportingPeriod": "Q1 FY 2081/82",
-        "sourceReport": "Filing Research",
-        "pageOrSection": "Notes to Accounts / Risk Disclosures",
-        "confidence": "low",
-        "dateIdentified": "2026-11-26",
-        "verificationDisclaimer": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
+        "dateIdentified": "2026-12-21",
+        "verificationDisclaimer": "Verify audited provisioning coverage in the official NRB/NEPSE filing."
       }
     ],
     "managementInsights": [
@@ -133,39 +117,40 @@
     "moatTrajectory": "Stable",
     "yoyChanges": [
       {
-        "id": "SMATA:period-shift",
-        "title": "Financial Shift (Q1 FY 2081/82 → Q1 FY 2083/84)",
+        "id": "SMATA:yoy-np-2083_84",
         "category": "yoy_change",
-        "sentiment": "negative",
-        "severity": "medium",
-        "shortExplanation": "EPS 11.96 → -0.38 | NPL 8.85% → 20.50%",
-        "whyInvestorsCare": "Tracks sequential & YoY momentum across profitability, capital return, and asset quality.",
+        "title": "Net Profit YoY shift: -124.1% vs FY 2081/82",
+        "shortExplanation": "Reported net profit changed from Rs 1.05 Cr (2081/82) to Rs -0.25 Cr (2083/84).",
+        "whyInvestorsCare": "Sustained earnings trajectory directly anchors forward EPS and intrinsic value.",
         "fiscalYear": "2083/84",
-        "reportingPeriod": "Q1 FY 2083/84",
-        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
-        "pageOrSection": "Multi-Period Ledger",
-        "supportingEvidence": "Compared Q1 FY 2083/84 vs Q1 FY 2081/82.",
-        "financialImpact": "Updates run-rate earnings base.",
-        "valuationImpact": "Refreshes intrinsic value multiples.",
+        "reportingPeriod": "FY 2083/84",
+        "sourceReport": "Distilled FY 2083/84 Statement",
+        "pageOrSection": "Profit & Loss",
+        "supportingEvidence": "Net profit Rs -0.25 Cr vs prior Rs 1.05 Cr.",
+        "financialImpact": "-124.1% YoY net profit movement.",
+        "valuationImpact": "Updates baseline earnings power in DCF and relative P/E checks.",
         "confidence": "high",
-        "dateIdentified": "2026-11-27",
-        "factType": "Reported Fact"
+        "sentiment": "negative",
+        "severity": "high",
+        "dateIdentified": "2026-12-21",
+        "factType": "Calculated Figure",
+        "isNewVsPriorYear": true
       }
     ],
     "whatChangedMyMind": [
       {
-        "id": "SMATA:wcmm-npl",
-        "topic": "Credit Asset Quality Deterioration",
-        "previousBelief": "Prior period (Q1 FY 2081/82) reflected 8.85% NPL.",
-        "newDiscovery": "Q1 FY 2083/84 reported NPL shifted +11.65pp to 20.50%.",
-        "whyItMatters": "Rising NPL signals upcoming impairment charges and constrains dividend capacity.",
+        "id": "SMATA:wcm-contraction-2083_84",
+        "topic": "Earnings Contraction (2083/84)",
+        "previousBelief": "Earnings stability near Rs 1.05 Cr.",
+        "newDiscovery": "Net profit contracted -124.1% YoY to Rs -0.25 Cr.",
+        "whyItMatters": "Requires margin, credit cost, and impairment verification.",
         "thesisImpact": "Weakens",
-        "intrinsicValueImpact": "Applies higher risk discount on justified P/B.",
+        "intrinsicValueImpact": "Requires downward DCF and relative valuation revision.",
         "fiscalYear": "2083/84",
-        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
-        "pageOrSection": "Key Ratios",
+        "sourceReport": "FY 2083/84 Statement",
+        "pageOrSection": "Profit & Loss",
         "confidence": "high",
-        "dateIdentified": "2026-11-27"
+        "dateIdentified": "2026-12-21"
       }
     ],
     "valuationImpacts": [
@@ -214,7 +199,7 @@
       "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
     },
     "verdict": "High Risk – Avoid Further Consideration",
-    "verdictRationale": "Triggered 1 critical risk/governance flag(s) with Risk Control 52/100 and Governance 34/100. Downside capital impairment risk outweighs valuation appeal.",
+    "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 1 thesis-change item(s), 1 risk flag(s).",
     "verdictAssumptions": [
       "Discount Rate: 12.0% WACC / 12.0% Cost of Equity (Nepal FD baseline 6.5%).",
       "Explicit 10-year growth starting at 9.0% tapering to 4.0% terminal.",

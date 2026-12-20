@@ -1,14 +1,14 @@
 {
   "symbol": "MLBSL",
-  "updatedAt": "2026-12-10T06:53:52.942Z",
+  "updatedAt": "2026-12-21T02:20:42+05:45",
   "verdict": "High Risk – Avoid Further Consideration",
-  "verdictRationale": "Triggered 2 critical risk/governance flag(s) with Risk Control 32/100 and Governance 6/100. Downside capital impairment risk outweighs valuation appeal.",
+  "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 0 thesis-change item(s), 1 risk flag(s).",
   "intrinsicValueBase": 1022.2,
   "marginOfSafetyPct": null,
   "intelligence": {
     "symbol": "MLBSL",
     "latestFiscalYear": "2083/84",
-    "generatedAt": "2026-12-10T06:53:52.940Z",
+    "generatedAt": "2026-12-21T02:20:42+05:45",
     "modelUsed": null,
     "searchGrounded": false,
     "majorSurprises": [],
@@ -36,36 +36,20 @@
     ],
     "redFlags": [
       {
-        "id": "MLBSL:elevated-npl",
-        "title": "Elevated Non-Performing Loans (NPL)",
+        "id": "MLBSL:npl-2083_84",
+        "title": "Elevated Non-Performing Loans (13.21%)",
         "flagType": "Asset Quality / Credit Risk",
         "riskLevel": "Critical",
-        "shortExplanation": "Reported NPL ratio is 13.21%, putting pressure on provisioning and distributable profit.",
-        "supportingEvidence": "Disclosed NPL ratio in Q1 FY 2083/84.",
-        "financialImplications": "Higher loan-loss provisions reduce ROE, dividend capacity, and regulatory CAR headroom.",
+        "shortExplanation": "Reported NPL ratio reached 13.21% in FY 2083/84.",
+        "supportingEvidence": "NPL Ratio = 13.21%.",
+        "financialImplications": "Higher loan-loss provisioning compresses distributable equity and capital buffers.",
         "fiscalYear": "2083/84",
-        "reportingPeriod": "Q1 FY 2083/84",
-        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
-        "pageOrSection": "Key Ratios / Asset Quality",
+        "reportingPeriod": "FY 2083/84",
+        "sourceReport": "FY 2083/84 Key Ratios",
+        "pageOrSection": "Asset Quality",
         "confidence": "high",
-        "dateIdentified": "2026-11-27",
-        "verificationDisclaimer": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
-      },
-      {
-        "id": "MLBSL:tight-car",
-        "title": "Tight Regulatory Capital Adequacy (CAR)",
-        "flagType": "Leverage & Coverage Stress",
-        "riskLevel": "Critical",
-        "shortExplanation": "Capital Adequacy Ratio (5.33%) sits near NRB regulatory minimum floors.",
-        "supportingEvidence": "Capital Fund to RWA reported in Q1 FY 2083/84.",
-        "financialImplications": "Constrains loan book growth and restricts cash dividend distribution until capital buffers rebuild.",
-        "fiscalYear": "2083/84",
-        "reportingPeriod": "Q1 FY 2083/84",
-        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
-        "pageOrSection": "Key Ratios / Capital Adequacy",
-        "confidence": "high",
-        "dateIdentified": "2026-11-27",
-        "verificationDisclaimer": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
+        "dateIdentified": "2026-12-21",
+        "verificationDisclaimer": "Verify audited provisioning coverage in the official NRB/NEPSE filing."
       }
     ],
     "managementInsights": [],
@@ -154,7 +138,7 @@
       "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
     },
     "verdict": "High Risk – Avoid Further Consideration",
-    "verdictRationale": "Triggered 2 critical risk/governance flag(s) with Risk Control 32/100 and Governance 6/100. Downside capital impairment risk outweighs valuation appeal.",
+    "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 0 thesis-change item(s), 1 risk flag(s).",
     "verdictAssumptions": [
       "Discount Rate: 12.0% WACC / 12.0% Cost of Equity (Nepal FD baseline 6.5%).",
       "Explicit 10-year growth starting at 9.0% tapering to 4.0% terminal.",

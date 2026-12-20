@@ -7,12 +7,14 @@
   "expectedAnnualReportMonths": "Kartik – Poush (Oct – Jan)",
   "latestAvailableFy": "2083/84",
   "latestQuarter": "Q1",
-  "latestPublicationDate": null,
+  "latestPublicationDate": "2026-12-14",
   "lastAgmDate": null,
-  "lastAnalysisUpdate": "2026-12-10T06:53:52.942Z",
+  "lastAnalysisUpdate": "2026-12-21T02:20:42+05:45",
   "officialWebsiteUrl": null,
   "investorRelationsUrl": null,
-  "processedReportHashes": [],
+  "processedReportHashes": [
+    "f87ca0f97ce01c1ebe5289b97f99a5c9333885a8e1eed4e804669f17aa494546"
+  ],
   "fyDirectories": [
     "FY_2083_84"
   ],
@@ -20,6 +22,16 @@
     "Q1_2083_84.json"
   ],
   "versionHistory": [
+    {
+      "version": 2,
+      "timestamp": "2026-12-21T02:20:42+05:45",
+      "fiscalYear": "2083/84",
+      "eventType": "New Report Processed",
+      "summary": "Distilled Quarterly Report (2083/84) via daily pipeline.",
+      "verdictAfter": "High Risk – Avoid Further Consideration",
+      "intrinsicValueAfter": 1022.2,
+      "reportHash": "f87ca0f97ce01c1ebe5289b97f99a5c9333885a8e1eed4e804669f17aa494546"
+    },
     {
       "version": 1,
       "timestamp": "2026-12-10T06:53:52.942Z",

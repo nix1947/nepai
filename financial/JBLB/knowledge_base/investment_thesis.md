@@ -1,4 +1,4 @@
-# JBLB — Cumulative Investment Thesis (Updated 2026-12-14)
+# JBLB — Cumulative Investment Thesis (Updated 2026-12-21)
 **Latest FY:** 2083/84 · **Verdict:** High-Quality Business at Fair Value
 
 ## Latest What Changed My Mind (2083/84)

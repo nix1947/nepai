@@ -1,6 +1,6 @@
 # ANLB — FY 2083/84 Financial Distillation
-- Updated: 2026-12-14T12:48:42+05:45 (Asia/Kathmandu)
-- Document: Quarterly Report · Hash: `55e20df7f02b` · Validation: Verified
+- Updated: 2026-12-21T02:20:43+05:45 (Asia/Kathmandu)
+- Document: Quarterly Report · Hash: `6b1ea4529793` · Validation: Verified
 - Verdict: **High Risk – Avoid Further Consideration**
 
 ## Major Surprises & Hidden Opportunities

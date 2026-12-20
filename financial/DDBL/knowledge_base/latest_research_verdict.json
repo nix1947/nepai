@@ -1,14 +1,14 @@
 {
   "symbol": "DDBL",
-  "updatedAt": "2026-11-27T15:25:23.362Z",
+  "updatedAt": "2026-12-21T02:20:43+05:45",
   "verdict": "High Risk – Avoid Further Consideration",
-  "verdictRationale": "Triggered 1 critical risk/governance flag(s) with Risk Control 58/100 and Governance 34/100. Downside capital impairment risk outweighs valuation appeal.",
+  "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 0 thesis-change item(s), 1 risk flag(s).",
   "intrinsicValueBase": 636.5,
   "marginOfSafetyPct": -34.7,
   "intelligence": {
     "symbol": "DDBL",
     "latestFiscalYear": "2083/84",
-    "generatedAt": "2026-11-27T15:25:23.359Z",
+    "generatedAt": "2026-12-21T02:20:43+05:45",
     "modelUsed": null,
     "searchGrounded": false,
     "majorSurprises": [],
@@ -36,20 +36,20 @@
     ],
     "redFlags": [
       {
-        "id": "DDBL:elevated-npl",
-        "title": "Elevated Non-Performing Loans (NPL)",
+        "id": "DDBL:npl-2083_84",
+        "title": "Elevated Non-Performing Loans (6.70%)",
         "flagType": "Asset Quality / Credit Risk",
         "riskLevel": "Critical",
-        "shortExplanation": "Reported NPL ratio is 6.70%, putting pressure on provisioning and distributable profit.",
-        "supportingEvidence": "Disclosed NPL ratio in Q1 FY 2083/84.",
-        "financialImplications": "Higher loan-loss provisions reduce ROE, dividend capacity, and regulatory CAR headroom.",
+        "shortExplanation": "Reported NPL ratio reached 6.70% in FY 2083/84.",
+        "supportingEvidence": "NPL Ratio = 6.70%.",
+        "financialImplications": "Higher loan-loss provisioning compresses distributable equity and capital buffers.",
         "fiscalYear": "2083/84",
-        "reportingPeriod": "Q1 FY 2083/84",
-        "sourceReport": "ShareSansar (Q1 FY 2083/84)",
-        "pageOrSection": "Key Ratios / Asset Quality",
+        "reportingPeriod": "FY 2083/84",
+        "sourceReport": "FY 2083/84 Key Ratios",
+        "pageOrSection": "Asset Quality",
         "confidence": "high",
-        "dateIdentified": "2026-11-27",
-        "verificationDisclaimer": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
+        "dateIdentified": "2026-12-21",
+        "verificationDisclaimer": "Verify audited provisioning coverage in the official NRB/NEPSE filing."
       }
     ],
     "managementInsights": [],
@@ -121,7 +121,7 @@
       "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
     },
     "verdict": "High Risk – Avoid Further Consideration",
-    "verdictRationale": "Triggered 1 critical risk/governance flag(s) with Risk Control 58/100 and Governance 34/100. Downside capital impairment risk outweighs valuation appeal.",
+    "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 0 thesis-change item(s), 1 risk flag(s).",
     "verdictAssumptions": [
       "Discount Rate: 12.0% WACC / 12.0% Cost of Equity (Nepal FD baseline 6.5%).",
       "Explicit 10-year growth starting at 9.0% tapering to 4.0% terminal.",

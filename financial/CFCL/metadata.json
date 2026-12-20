@@ -7,16 +7,27 @@
   "expectedAnnualReportMonths": "Kartik – Poush (Oct – Jan)",
   "latestAvailableFy": "2083/84",
   "latestQuarter": "Q1",
-  "latestPublicationDate": "2026-12-12",
-  "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
+  "latestPublicationDate": "2026-12-15",
+  "lastAnalysisUpdate": "2026-12-21T02:20:43+05:45",
   "processedReportHashes": [
-    "1b09acf36523bdd501c2008c4678b2a97195b122958424ec28b227970f59cd66"
+    "1b09acf36523bdd501c2008c4678b2a97195b122958424ec28b227970f59cd66",
+    "821274c9870dd90d7c21b9de8f3726a62521850517bc7d309e3f7b01a859bce9"
   ],
   "fyDirectories": [
     "FY_2083_84"
   ],
   "quarterlyFiles": [],
   "versionHistory": [
+    {
+      "version": 2,
+      "timestamp": "2026-12-21T02:20:43+05:45",
+      "fiscalYear": "2083/84",
+      "eventType": "New Report Processed",
+      "summary": "Distilled Quarterly Report (2083/84) via daily pipeline.",
+      "verdictAfter": "High Risk – Avoid Further Consideration",
+      "intrinsicValueAfter": null,
+      "reportHash": "821274c9870dd90d7c21b9de8f3726a62521850517bc7d309e3f7b01a859bce9"
+    },
     {
       "version": 1,
       "timestamp": "2026-12-14T12:48:41+05:45",

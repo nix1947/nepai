@@ -7,14 +7,14 @@
   "latestQuarterInFy": "Q1",
   "statementBasis": "Standalone",
   "currency": "NPR",
-  "publicationDate": null,
+  "publicationDate": "2026-12-14",
   "agmDate": null,
-  "lastUpdated": "2026-12-10T06:53:53.078Z",
+  "lastUpdated": "2026-12-21T02:20:40+05:45",
   "metrics": {
-    "revenueNpr": 298017580,
-    "operatingProfitNpr": 154924750,
+    "revenueNpr": 261585180.0,
+    "operatingProfitNpr": 154924750.0,
     "ebitdaNpr": 156124510,
-    "netProfitNpr": 108447330,
+    "netProfitNpr": 108447330.0,
     "epsNpr": 39.21,
     "bvpsNpr": 164.09,
     "dividendPct": null,
@@ -60,5 +60,7 @@
   "notes": [
     "Balance sheet identity (Assets ≈ Liabilities + Equity) verified.",
     "Operating Cash Flow not disclosed in summary statement."
-  ]
+  ],
+  "validationStatus": "Verified",
+  "sourceHash": "52df01b490a0a7d1400e92484165416944971b6353936783d8743ebfdf11512f"
 }

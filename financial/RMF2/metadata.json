@@ -1,0 +1,31 @@
+{
+  "symbol": "RMF2",
+  "companyName": "RBB Mutual Fund 2",
+  "sector": "Unknown",
+  "sectorGroup": "Other",
+  "fiscalYearEndConvention": "Ashad End (Mid-July, Nepal BS)",
+  "expectedAnnualReportMonths": "Kartik – Poush (Oct – Jan)",
+  "latestAvailableFy": "Latest",
+  "latestQuarter": null,
+  "latestPublicationDate": "2026-12-15",
+  "lastAnalysisUpdate": "2026-12-21T02:20:41+05:45",
+  "processedReportHashes": [
+    "d58198bfbe6b729e3b319706bd408709f2ced4762ef970a9383d63dc38c17836"
+  ],
+  "fyDirectories": [
+    "FY_Latest"
+  ],
+  "quarterlyFiles": [],
+  "versionHistory": [
+    {
+      "version": 1,
+      "timestamp": "2026-12-21T02:20:41+05:45",
+      "fiscalYear": "Latest",
+      "eventType": "New Report Processed",
+      "summary": "Distilled Quarterly Report (Latest) via daily pipeline.",
+      "verdictAfter": "High-Quality Business at Fair Value",
+      "intrinsicValueAfter": null,
+      "reportHash": "d58198bfbe6b729e3b319706bd408709f2ced4762ef970a9383d63dc38c17836"
+    }
+  ]
+}

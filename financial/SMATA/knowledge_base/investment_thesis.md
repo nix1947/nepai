@@ -1,17 +1,8 @@
-# SMATA (Samata Gharelu Laghubitta Bittiya Sanstha Limited) — Investment Thesis
-- **Verdict**: High Risk – Avoid Further Consideration
-- **Intrinsic Value (Bear / Base / Bull)**: Rs 213.5 / Rs 362.1 / Rs 491.1
-- **Current Market Price**: Rs 593
-- **Margin of Safety**: -63.8%
+# SMATA — Cumulative Investment Thesis (Updated 2026-12-21)
+**Latest FY:** 2083/84 · **Verdict:** High Risk – Avoid Further Consideration
 
-## Verdict Rationale
-Triggered 1 critical risk/governance flag(s) with Risk Control 52/100 and Governance 34/100. Downside capital impairment risk outweighs valuation appeal.
+## Latest What Changed My Mind (2083/84)
+- [Weakens] Earnings Contraction (2083/84): Net profit contracted -124.1% YoY to Rs -0.25 Cr.
 
-## What Changed My Mind?
-- **Credit Asset Quality Deterioration** [Weakens]: Q1 FY 2083/84 reported NPL shifted +11.65pp to 20.50%.
-
-## What the Market Might Be Missing
-- **Overlooked**: Elevated Non-Performing Loans (NPL): Reported NPL ratio is 20.50%, putting pressure on provisioning and distributable profit.
-- **Catalyst**: NPL normalization + interest rate easing expanding net interest margin and distributable profit.
-- **Hidden Risk**: Reported NPL ratio is 20.50%, putting pressure on provisioning and distributable profit.
-- **Thesis Invalidation**: Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification.
+## Active Red Flags (1)
+- [Critical] Elevated Non-Performing Loans (20.50%)

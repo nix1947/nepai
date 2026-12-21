@@ -1,0 +1,46 @@
+{
+  "runId": "run_1797843983745_aoreg",
+  "mode": "incremental",
+  "trigger": "cli",
+  "startedAt": "2026-12-21T09:06:23.745Z",
+  "finishedAt": "2026-12-21T09:08:14.604Z",
+  "status": "partial",
+  "sourcesAttempted": [
+    "sharesansar",
+    "merolagani",
+    "nepsealpha"
+  ],
+  "documentsDiscovered": 185,
+  "documentsArchived": 55,
+  "documentsUpdated": 8,
+  "documentsSkippedUnchanged": 0,
+  "unmatchedQueued": 134,
+  "failuresCount": 12,
+  "sourceStats": {
+    "sharesansar": {
+      "status": "ok",
+      "discovered": 135,
+      "archived": 19750,
+      "updated": 8,
+      "failures": 0,
+      "errorMessage": null
+    },
+    "merolagani": {
+      "status": "ok",
+      "discovered": 74,
+      "archived": 35,
+      "updated": 0,
+      "failures": 0,
+      "errorMessage": null
+    },
+    "nepsealpha": {
+      "status": "blocked",
+      "discovered": 16755,
+      "archived": 0,
+      "updated": 0,
+      "failures": 12,
+      "errorMessage": "Cloudflare / anti-bot challenge blocked direct access"
+    }
+  },
+  "notes": []
+}

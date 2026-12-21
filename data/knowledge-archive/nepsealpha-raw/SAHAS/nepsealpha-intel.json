@@ -3,25 +3,25 @@
   "companyName": "Sahas Urja Limited",
   "searchUrl": "https://nepsealpha.com/search?q=SAHAS",
   "infoUrl": "https://nepsealpha.com/stocks/SAHAS/info",
-  "fetchedAt": "2026-12-03T15:10:50.147Z",
+  "fetchedAt": "2026-12-21T09:58:53.689Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hydro Power",
   "listedDate": "2021-10-29",
   "sentimentToday": null,
-  "ltp": 748.2,
-  "changePct": -0.27,
-  "volume": 89188,
-  "asOfDate": "2026-12-03",
-  "marketCapNpr": 34221171600,
+  "ltp": 771.4,
+  "changePct": 0.94,
+  "volume": 45,
+  "asOfDate": "2026-12-21",
+  "marketCapNpr": 35282293200,
   "paidUpCapitalNpr": 4573800000,
-  "week52HighAdj": 757,
-  "week52LowAdj": 538,
+  "week52HighAdj": 764.2,
+  "week52LowAdj": 541.5,
   "epsTtm": 32,
   "epsReported": 52.4,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 23.38,
-  "peAvg3to5Yr": 38.08,
-  "pbRatio": 3.86,
+  "peRatioTtm": 23.88,
+  "peAvg3to5Yr": 37.93,
+  "pbRatio": 3.95,
   "pbAvg3to5Yr": 3.21,
   "roeTtmPct": 18.09,
   "bookValueAdj": 193.71,
@@ -42,23 +42,23 @@
     "allSharesPublicUnlocked": true,
     "topBrokers1Y": [
       {
-        "brokerId": "B44",
-        "unitsLabel": "316K",
-        "estimatedUnits": 316339
-      },
-      {
         "brokerId": "B20",
-        "unitsLabel": "290K",
-        "estimatedUnits": 289577
+        "unitsLabel": "291K",
+        "estimatedUnits": 291466
       },
       {
-        "brokerId": "B75",
-        "unitsLabel": "198K",
-        "estimatedUnits": 197634
+        "brokerId": "B44",
+        "unitsLabel": "291K",
+        "estimatedUnits": 291268
+      },
+      {
+        "brokerId": "B64",
+        "unitsLabel": "226K",
+        "estimatedUnits": 225720
       }
     ],
-    "mutualFundHoldingLabel": "1.81M",
-    "mutualFundUnits": 1811336
+    "mutualFundHoldingLabel": "1.91M",
+    "mutualFundUnits": 1907483
   },
   "quarterlyPerformance": [
     {
@@ -257,52 +257,64 @@
       "url": "https://nepsealpha.com/announcement/auditor-appointment-np-news-alert-sahas2026-01-09",
       "publishedDate": "2026-01-09",
       "bodyText": null
+    },
+    {
+      "title": "Approval of 1:1 Right from ERC",
+      "url": "https://nepsealpha.com/announcement/approval-of-11-right-from-erc-np-news-alert-sahas2026-04-01",
+      "publishedDate": "2026-04-01",
+      "bodyText": null
+    },
+    {
+      "title": "Appointment of Auditor",
+      "url": "https://nepsealpha.com/announcement/appointment-of-auditor-np-news-alert-sahas2025-12-11",
+      "publishedDate": "2025-12-11",
+      "bodyText": null
     }
   ],
-  "summary": "Sahas Urja Limited (SAHAS) · Hydro Power · LTP Rs 748.2 (-0.27%) · EPS TTM Rs 32 / Reported Rs 52.4 (FY-083-084/Q1) · P/E TTM 23.38x vs 3-5Y Avg 38.08x · P/B 3.86x vs 3-5Y Avg 3.21x · 100% Public Free-Float (Lock-in completed)",
+  "summary": "Sahas Urja Limited (SAHAS) · Hydro Power · LTP Rs 771.4 (+0.94%) · EPS TTM Rs 32 / Reported Rs 52.4 (FY-083-084/Q1) · P/E TTM 23.88x vs 3-5Y Avg 37.93x · P/B 3.95x vs 3-5Y Avg 3.21x · 100% Public Free-Float (Lock-in completed)",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 32.00 (+46.72% YoY), BVPS Rs 193.71.",
     "083-084/Q1 Cumulative: Net Profit Rs 59.91 Cr (+21.06% YoY), Revenue Rs 96.04 Cr (+3.8% YoY).",
     "TTM Profitability (083-084/Q1): ROE 18.09%, ROA 7.9%, Net Margin 50.82%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 373.43 · MFI(14) 72.19 · Dividend Yield 2.94%.",
-    "NepseAlpha Valuation: P/E TTM 23.38x (3-5Y Avg 38.08x), P/B 3.86x (3-5Y Avg 3.21x).",
-    "52-Week Book-Close Adj Range: Rs 538 – Rs 757."
+    "Quant Signals: Graham Number Rs 373.43 · MFI(14) 50.47 · Dividend Yield 2.89%.",
+    "NepseAlpha Valuation: P/E TTM 23.88x (3-5Y Avg 37.93x), P/B 3.95x (3-5Y Avg 3.21x).",
+    "52-Week Book-Close Adj Range: Rs 541.5 – Rs 764.2."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: 100% Public Free-Float (Lock-in completed on 2024-10-03; all shares unified into tradable public pool).",
-    "Top 3 1Y Net Holding Brokers: B44 (316K), B20 (290K), B75 (198K).",
-    "Mutual Fund Holding: 1.81M.",
+    "Top 3 1Y Net Holding Brokers: B20 (291K), B44 (291K), B64 (226K).",
+    "Mutual Fund Holding: 1.91M.",
     "Governance: Management Head Mr. Sushil Thapa · Registrar NIBL Ace Capital Limited.",
     "NepseAlpha Announcement (2026-10-27): Press Note regarding Flood in Budhigandaki",
     "NepseAlpha Announcement (2026-02-10): Listing 21% Bonus Shares",
     "NepseAlpha Announcement (2026-01-09): Auditor Appointment"
   ],
   "extractedMetrics": {
-    "ltp": 748.2,
-    "changePct": -0.27,
-    "marketCapNpr": 34221171600,
+    "ltp": 771.4,
+    "changePct": 0.94,
+    "marketCapNpr": 35282293200,
     "paidUpCapitalNpr": 4573800000,
     "epsTtm": 32,
     "epsReported": 52.4,
-    "peRatioTtm": 23.38,
-    "peAvg3to5Yr": 38.08,
-    "pbRatio": 3.86,
+    "peRatioTtm": 23.88,
+    "peAvg3to5Yr": 37.93,
+    "pbRatio": 3.95,
     "pbAvg3to5Yr": 3.21,
     "roeTtmPct": 18.09,
     "bookValueAdj": 193.71,
-    "week52HighAdj": 757,
-    "week52LowAdj": 538,
+    "week52HighAdj": 764.2,
+    "week52LowAdj": 541.5,
     "promoterPct": 0,
     "publicPct": 100,
     "lockedPct": 0,
-    "mutualFundUnits": 1811336,
+    "mutualFundUnits": 1907483,
     "managementHead": "Mr. Sushil Thapa",
     "shareRegistrar": "NIBL Ace Capital Limited",
     "grahamNumber": 373.43,
-    "mfi14": 72.19,
-    "dividendYieldPct": 2.94,
+    "mfi14": 50.47,
+    "dividendYieldPct": 2.89,
     "roaTtmPct": 7.9
   },
   "rawTextExcerpt": "Sahas Urja Limited established on Magh 2070 B.S as private limited company later converted to public limited company on Bhadra 2071 B.S., comprises of a group of veterans in the field of entrepreneurship having innovative ideas of modern enterprises with advanced development strategies and management concepts. Sahas Urja Limited completed Upper Hugdi Hydropower Project ( 5 MW), promoted by Ru Ru Jalabidhyut Pariyojana Pvt. Ltd. with 85% share of Sahas Hydro Power Company Ltd, in Gulmi district of Nepal. The company from its very beginning was focusing on the development of the 86 MW Solu Khola (Dudh Koshi) Hydroelectric Project. The company had completed Feasibility Study, Environmental Impact Assessment and Connection Agreement, obtained Generation License from Department of Energy Development (DoED) and finally concluded a Power Purchase Agreement (PPA) with Nepal Electricity Authority on 25th February 2015. Regardless of the license of the Solu Khola (Dudh Koshi) Hydroelectric Project under Hydro Venture Pvt. Ltd., (a 100% subsidiary of Sahas Urja Ltd) the project was being developed by the Sahas Urja Limited. Hydro Venture Pvt. Ltd. has been completely acquired by Sahas Urja Ltd. and licenses transferring process to Sahas Urja was completed on 2074/1/29 B.S. The company issued IPO on 6th Aswin, 2078 B.S.",
@@ -322,6 +334,14 @@
     {
       "title": "Auditor Appointment",
       "uri": "https://nepsealpha.com/announcement/auditor-appointment-np-news-alert-sahas2026-01-09"
+    },
+    {
+      "title": "Approval of 1:1 Right from ERC",
+      "uri": "https://nepsealpha.com/announcement/approval-of-11-right-from-erc-np-news-alert-sahas2026-04-01"
+    },
+    {
+      "title": "Appointment of Auditor",
+      "uri": "https://nepsealpha.com/announcement/appointment-of-auditor-np-news-alert-sahas2025-12-11"
     }
   ],
   "warning": null

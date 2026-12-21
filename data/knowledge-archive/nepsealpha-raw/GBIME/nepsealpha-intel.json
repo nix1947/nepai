@@ -3,26 +3,26 @@
   "companyName": "Global IME Bank Limited",
   "searchUrl": "https://nepsealpha.com/search?q=GBIME",
   "infoUrl": "https://nepsealpha.com/stocks/GBIME/info",
-  "fetchedAt": "2026-12-03T15:09:46.535Z",
+  "fetchedAt": "2026-12-21T10:00:36.096Z",
   "sourceMode": "jina_reader_html",
   "sector": "Commercial Banks",
   "listedDate": "2017-07-26",
   "sentimentToday": null,
-  "ltp": 288.3,
-  "changePct": 2.23,
-  "volume": 574624,
-  "asOfDate": "2026-12-03",
-  "marketCapNpr": 114283524316,
+  "ltp": 284.9,
+  "changePct": 0.49,
+  "volume": 10,
+  "asOfDate": "2026-12-21",
+  "marketCapNpr": 112935747755,
   "paidUpCapitalNpr": 39640487102,
   "week52HighAdj": 288.3,
   "week52LowAdj": 212.6,
   "epsTtm": 16.86,
   "epsReported": 23.35,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 17.1,
+  "peRatioTtm": 16.82,
   "peAvg3to5Yr": 13.26,
-  "pbRatio": 1.64,
-  "pbAvg3to5Yr": 1.43,
+  "pbRatio": 1.61,
+  "pbAvg3to5Yr": 1.42,
   "roeTtmPct": 9.75,
   "bookValueAdj": 175.77,
   "generalInfo": {
@@ -43,22 +43,22 @@
     "topBrokers1Y": [
       {
         "brokerId": "B44",
-        "unitsLabel": "1.85M",
-        "estimatedUnits": 1845804
+        "unitsLabel": "2.09M",
+        "estimatedUnits": 2086436
       },
       {
         "brokerId": "B77",
-        "unitsLabel": "719K",
-        "estimatedUnits": 719339
+        "unitsLabel": "879K",
+        "estimatedUnits": 878754
       },
       {
         "brokerId": "B64",
-        "unitsLabel": "581K",
-        "estimatedUnits": 580599
+        "unitsLabel": "619K",
+        "estimatedUnits": 618599
       }
     ],
-    "mutualFundHoldingLabel": "5.00M",
-    "mutualFundUnits": 5004649
+    "mutualFundHoldingLabel": "6.28M",
+    "mutualFundUnits": 6281465
   },
   "quarterlyPerformance": [
     {
@@ -257,39 +257,51 @@
       "url": "https://nepsealpha.com/announcement/independent-director-appointment-np-news-alert-gbime2026-06-12",
       "publishedDate": "2026-06-12",
       "bodyText": null
+    },
+    {
+      "title": "Dividend Declaration",
+      "url": "https://nepsealpha.com/announcement/dividend-declaration-np-news-alert-gbime2026-09-02",
+      "publishedDate": "2026-09-02",
+      "bodyText": null
+    },
+    {
+      "title": "Appointment of Statutory Auditor for FY 2083-84",
+      "url": "https://nepsealpha.com/announcement/appointment-of-statutory-auditor-for-fy-2083-84-np-news-alert-gbime2026-10-07",
+      "publishedDate": "2026-10-07",
+      "bodyText": null
     }
   ],
-  "summary": "Global IME Bank Limited (GBIME) · Commercial Banks · LTP Rs 288.3 (+2.23%) · EPS TTM Rs 16.86 / Reported Rs 23.35 (FY-083-084/Q1) · P/E TTM 17.1x vs 3-5Y Avg 13.26x · P/B 1.64x vs 3-5Y Avg 1.43x · Promoter/Public 51.2%/48.8%",
+  "summary": "Global IME Bank Limited (GBIME) · Commercial Banks · LTP Rs 284.9 (+0.49%) · EPS TTM Rs 16.86 / Reported Rs 23.35 (FY-083-084/Q1) · P/E TTM 16.82x vs 3-5Y Avg 13.26x · P/B 1.61x vs 3-5Y Avg 1.42x · Promoter/Public 51.2%/48.8%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 16.86 (+2% YoY), BVPS Rs 175.77.",
     "083-084/Q1 Cumulative: Net Profit Rs 231.38 Cr (+24.49% YoY), Revenue Rs 1013.56 Cr (-1.8% YoY).",
     "TTM Profitability (083-084/Q1): ROE 9.75%, ROA 0.85%, Net Margin 16.66%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 258.2 · MFI(14) 62.24 · Dividend Yield 3.47%.",
-    "NepseAlpha Valuation: P/E TTM 17.1x (3-5Y Avg 13.26x), P/B 1.64x (3-5Y Avg 1.43x).",
+    "Quant Signals: Graham Number Rs 258.2 · MFI(14) 53.67 · Dividend Yield 3.53%.",
+    "NepseAlpha Valuation: P/E TTM 16.82x (3-5Y Avg 13.26x), P/B 1.61x (3-5Y Avg 1.42x).",
     "52-Week Book-Close Adj Range: Rs 212.6 – Rs 288.3."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 51.2% / Public Tradable 48.8% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B44 (1.85M), B77 (719K), B64 (581K).",
-    "Mutual Fund Holding: 5.00M.",
+    "Top 3 1Y Net Holding Brokers: B44 (2.09M), B77 (879K), B64 (619K).",
+    "Mutual Fund Holding: 6.28M.",
     "Governance: Management Head Ratna Raj Bajracharya · Registrar Global IME Capital Limited.",
     "NepseAlpha Announcement (2026-09-21): Price Adjusted",
     "NepseAlpha Announcement (2026-11-01): Minutes of 20th Annual General Meeting",
     "NepseAlpha Announcement (2026-06-12): independent director appointment"
   ],
   "extractedMetrics": {
-    "ltp": 288.3,
-    "changePct": 2.23,
-    "marketCapNpr": 114283524316,
+    "ltp": 284.9,
+    "changePct": 0.49,
+    "marketCapNpr": 112935747755,
     "paidUpCapitalNpr": 39640487102,
     "epsTtm": 16.86,
     "epsReported": 23.35,
-    "peRatioTtm": 17.1,
+    "peRatioTtm": 16.82,
     "peAvg3to5Yr": 13.26,
-    "pbRatio": 1.64,
-    "pbAvg3to5Yr": 1.43,
+    "pbRatio": 1.61,
+    "pbAvg3to5Yr": 1.42,
     "roeTtmPct": 9.75,
     "bookValueAdj": 175.77,
     "week52HighAdj": 288.3,
@@ -297,12 +309,12 @@
     "promoterPct": 51.2,
     "publicPct": 48.8,
     "lockedPct": 0,
-    "mutualFundUnits": 5004649,
+    "mutualFundUnits": 6281465,
     "managementHead": "Ratna Raj Bajracharya",
     "shareRegistrar": "Global IME Capital Limited",
     "grahamNumber": 258.2,
-    "mfi14": 62.24,
-    "dividendYieldPct": 3.47,
+    "mfi14": 53.67,
+    "dividendYieldPct": 3.53,
     "roaTtmPct": 0.85
   },
   "rawTextExcerpt": "Global IME Bank Ltd. (GIBL) emerged after successful merger of Global Bank Ltd (an “A” class commercial bank), IME Financial Institution (a “C” class finance company) and Lord Buddha Finance Ltd. (a “C” class finance company) in year 2012. Two more “B” class development banks (Social Development Bank and Gulmi Bikas Bank) merged with Global IME Bank Ltd in year 2013. Later, in the year 2014, Global IME Bank made another merger with Commerz and Trust Bank Nepal Ltd. (an “A” class commercial bank). During 2015-16, Global IME Bank Limited acquired Pacific Development Bank Limited (a \"B\" Class Development Bank) and Reliable Development Bank Limited (a \"B\" Class Development Bank). During 2019-20, Global IME Bank Limited acquired Hathway Finance Limited (a “C” class finance company) and merged with Janata Bank Nepal Limited (an “A” class commercial bank). Global Bank Limited (GBL) was established in 2007 as an ‘A’ class commercial bank in Nepal which provided entire commercial banking services. The bank was established with the largest capital base at the time with paid up capital of NPR 1.0 billion. The paid up capital of the bank has since been increased to NPR 23.79 billion. The bank's shares are publicly traded as an 'A' category company in the Nepal Stock Exchange.",
@@ -322,6 +334,14 @@
     {
       "title": "independent director appointment",
       "uri": "https://nepsealpha.com/announcement/independent-director-appointment-np-news-alert-gbime2026-06-12"
+    },
+    {
+      "title": "Dividend Declaration",
+      "uri": "https://nepsealpha.com/announcement/dividend-declaration-np-news-alert-gbime2026-09-02"
+    },
+    {
+      "title": "Appointment of Statutory Auditor for FY 2083-84",
+      "uri": "https://nepsealpha.com/announcement/appointment-of-statutory-auditor-for-fy-2083-84-np-news-alert-gbime2026-10-07"
     }
   ],
   "warning": null

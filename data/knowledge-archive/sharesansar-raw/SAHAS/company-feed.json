@@ -4,7 +4,7 @@
   "companyName": "Sahas Urja Limited",
   "sector": "Hydropower",
   "sourceUrl": "https://www.sharesansar.com/company/sahas",
-  "lastScrapedAt": "2026-12-03T15:10:51.763Z",
+  "lastScrapedAt": "2026-12-21T09:59:01.637Z",
   "counts": {
     "news": 30,
     "events": 30,
@@ -933,6 +933,9 @@
       "bonusSharePct": 21,
       "cashDividendPct": 1.1053,
       "totalDividendPct": 22.1053,
+      "bonusPct": 21,
+      "cashPct": 1.1053,
+      "totalPct": 22.1053,
       "announcementDate": "2025-11-11",
       "distributionDate": null,
       "bookCloseDate": "2025-11-21",
@@ -943,6 +946,9 @@
       "bonusSharePct": 8,
       "cashDividendPct": 0.421,
       "totalDividendPct": 8.421,
+      "bonusPct": 8,
+      "cashPct": 0.421,
+      "totalPct": 8.421,
       "announcementDate": "2024-09-18",
       "distributionDate": null,
       "bookCloseDate": "2024-09-29",
@@ -951,6 +957,7 @@
   ],
   "agms": [
     {
+      "agm": "12th AGM",
       "agmLabel": "12th AGM",
       "venueTime": "Karki Banquet, Babarmahal, Kathmandu (11:00 AM)",
       "bookCloseDate": "2025-11-21",
@@ -958,6 +965,7 @@
       "agenda": "Financial Highlights of 2081/82, Appointment of Auditor, 21% Bonus Share, 1.1053% Cash Dividend, Issuance of 1:1 Ratio Right Share, Amendment on Memorandum and Articles of association"
     },
     {
+      "agm": "AGM",
       "agmLabel": "AGM",
       "venueTime": "Karki Banquet, Babarmahal, Kathmandu (11:00 AM)",
       "bookCloseDate": "2024-09-29",
@@ -965,6 +973,7 @@
       "agenda": "Financial Highlights of 2077/78, 2078/79, 2079/80, and 2080/81, Appointment of Auditor, Election of Directors, 8% Bonus Share, 0.421% Cash Dividend, Appointed of Independent Director, Approval on Additional Loan for the projects, Issuance of 1:1 Ratio Right Share, Amendment on Memorandum and Articles of association"
     },
     {
+      "agm": "AGM",
       "agmLabel": "AGM",
       "venueTime": "Karki Banquet, Babarmahal, Kathmandu (12:30 PM)",
       "bookCloseDate": null,
@@ -972,6 +981,7 @@
       "agenda": "Financial Highlights of 2075/76 & 2076/77, Appointment of auditor."
     },
     {
+      "agm": "5th",
       "agmLabel": "5th",
       "venueTime": "Karki Banquet, Babarmahal, Kathmandu (10:30 AM)",
       "bookCloseDate": null,
@@ -979,6 +989,7 @@
       "agenda": "Financial Highlight 2074/75, Appointment of Auditor, IPO Issue"
     },
     {
+      "agm": "3rd",
       "agmLabel": "3rd",
       "venueTime": "Karki Banquets, Babarmahal Height, Kathmandu (11:00 AM)",
       "bookCloseDate": null,
@@ -989,6 +1000,126 @@
   "rightShares": [],
   "auctions": [],
   "recentPriceHistory": [
+    {
+      "date": "2026-12-21",
+      "open": 765,
+      "high": 787,
+      "low": 764.2,
+      "close": 771.4,
+      "changePct": 0.94,
+      "volume": 138399,
+      "turnover": 107184287.3
+    },
+    {
+      "date": "2026-12-18",
+      "open": 750,
+      "high": 764.2,
+      "low": 750,
+      "close": 764.2,
+      "changePct": 1.49,
+      "volume": 96808,
+      "turnover": 73578111.1
+    },
+    {
+      "date": "2026-12-17",
+      "open": 746,
+      "high": 754,
+      "low": 745,
+      "close": 753,
+      "changePct": 0.84,
+      "volume": 70242,
+      "turnover": 52723433.7
+    },
+    {
+      "date": "2026-12-16",
+      "open": 744,
+      "high": 748,
+      "low": 740.1,
+      "close": 746.7,
+      "changePct": 0.63,
+      "volume": 65020,
+      "turnover": 48407402.8
+    },
+    {
+      "date": "2026-12-15",
+      "open": 740,
+      "high": 745.5,
+      "low": 740,
+      "close": 742,
+      "changePct": -0.27,
+      "volume": 63565,
+      "turnover": 47222546.8
+    },
+    {
+      "date": "2026-12-14",
+      "open": 747,
+      "high": 749,
+      "low": 743.8,
+      "close": 744,
+      "changePct": -0.43,
+      "volume": 65089,
+      "turnover": 48504519.8
+    },
+    {
+      "date": "2026-12-11",
+      "open": 752,
+      "high": 752,
+      "low": 746.5,
+      "close": 747.2,
+      "changePct": -0.36,
+      "volume": 57766,
+      "turnover": 43189143.8
+    },
+    {
+      "date": "2026-12-10",
+      "open": 751,
+      "high": 752.9,
+      "low": 749,
+      "close": 749.9,
+      "changePct": 0.04,
+      "volume": 50971,
+      "turnover": 38261164.6
+    },
+    {
+      "date": "2026-12-09",
+      "open": 750,
+      "high": 755,
+      "low": 748.1,
+      "close": 749.6,
+      "changePct": -0.19,
+      "volume": 30439,
+      "turnover": 22811170
+    },
+    {
+      "date": "2026-12-08",
+      "open": 746,
+      "high": 751.5,
+      "low": 746,
+      "close": 751,
+      "changePct": 0.27,
+      "volume": 61107,
+      "turnover": 45789789.8
+    },
+    {
+      "date": "2026-12-07",
+      "open": 750,
+      "high": 752,
+      "low": 747,
+      "close": 749,
+      "changePct": -0.16,
+      "volume": 63903,
+      "turnover": 47918692
+    },
+    {
+      "date": "2026-12-04",
+      "open": 751,
+      "high": 755,
+      "low": 746.5,
+      "close": 750.2,
+      "changePct": 0.27,
+      "volume": 91187,
+      "turnover": 68343717.6
+    },
     {
       "date": "2026-12-03",
       "open": 787.7,
@@ -1118,126 +1249,6 @@
       "changePct": 0.18,
       "volume": 106565,
       "turnover": 77621900.4
-    },
-    {
-      "date": "2026-11-13",
-      "open": 717.1,
-      "high": 727,
-      "low": 717.1,
-      "close": 725,
-      "changePct": 0.42,
-      "volume": 33557,
-      "turnover": 24280821.2
-    },
-    {
-      "date": "2026-11-06",
-      "open": 715,
-      "high": 725,
-      "low": 715,
-      "close": 722,
-      "changePct": 0.98,
-      "volume": 67565,
-      "turnover": 48617764.7
-    },
-    {
-      "date": "2026-11-05",
-      "open": 717,
-      "high": 719.8,
-      "low": 707,
-      "close": 715,
-      "changePct": -0.28,
-      "volume": 77215,
-      "turnover": 55057672.6
-    },
-    {
-      "date": "2026-11-04",
-      "open": 730,
-      "high": 732,
-      "low": 714,
-      "close": 717,
-      "changePct": -1.38,
-      "volume": 124125,
-      "turnover": 89551853.7
-    },
-    {
-      "date": "2026-11-03",
-      "open": 725,
-      "high": 730,
-      "low": 720,
-      "close": 727,
-      "changePct": -0.14,
-      "volume": 56100,
-      "turnover": 40639078.6
-    },
-    {
-      "date": "2026-11-02",
-      "open": 730,
-      "high": 732,
-      "low": 718,
-      "close": 728,
-      "changePct": 1.25,
-      "volume": 190302,
-      "turnover": 138159040.6
-    },
-    {
-      "date": "2026-10-30",
-      "open": 718.9,
-      "high": 725,
-      "low": 716,
-      "close": 719,
-      "changePct": 0.14,
-      "volume": 144288,
-      "turnover": 104023236.8
-    },
-    {
-      "date": "2026-10-29",
-      "open": 710,
-      "high": 720,
-      "low": 707,
-      "close": 718,
-      "changePct": 1.21,
-      "volume": 99073,
-      "turnover": 70903236.2
-    },
-    {
-      "date": "2026-10-28",
-      "open": 709,
-      "high": 711.9,
-      "low": 705.1,
-      "close": 709.4,
-      "changePct": 0.55,
-      "volume": 97885,
-      "turnover": 69374804.6
-    },
-    {
-      "date": "2026-10-27",
-      "open": 703,
-      "high": 709.8,
-      "low": 703,
-      "close": 705.5,
-      "changePct": 0.21,
-      "volume": 56120,
-      "turnover": 39620642.8
-    },
-    {
-      "date": "2026-10-26",
-      "open": 700,
-      "high": 707,
-      "low": 696.2,
-      "close": 704,
-      "changePct": 0.57,
-      "volume": 69244,
-      "turnover": 48697305.8
-    },
-    {
-      "date": "2026-10-16",
-      "open": 698,
-      "high": 709.9,
-      "low": 698,
-      "close": 700,
-      "changePct": 0.16,
-      "volume": 77195,
-      "turnover": 54142348.8
     }
   ]
 }

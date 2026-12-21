@@ -1,31 +1,5 @@
 [
   {
-    "tradingDate": "2026-12-02",
-    "collectedAt": "2026-12-02T16:45:39.661Z",
-    "source": "NEPSE Official",
-    "sourceUrl": "https://nepalstock.com.np/floor-sheet",
-    "rawRowCount": 48001,
-    "validRowCount": 47995,
-    "duplicateContractCount": 0,
-    "rejectedRowCount": 6,
-    "missingFieldsCount": 6,
-    "missingFieldsNotes": [
-      "Rejected row #4082: missing symbol",
-      "Rejected row #11898: missing symbol",
-      "Rejected row #11947: missing symbol",
-      "Rejected row #15192: missing symbol",
-      "Rejected row #29373: missing symbol",
-      "Rejected row #43036: missing symbol"
-    ],
-    "status": "Complete",
-    "totalVolume": 14366825,
-    "totalTurnover": 5213898126.38,
-    "totalTransactions": 47995,
-    "uniqueSymbols": 362,
-    "uniqueBuyBrokers": 90,
-    "uniqueSellBrokers": 91
-  },
-  {
     "tradingDate": "2026-12-03",
     "collectedAt": "2026-12-04T00:44:08.382Z",
     "source": "NEPSE Official",
@@ -307,6 +281,28 @@
     "totalTurnover": 2854404548.37,
     "totalTransactions": 29989,
     "uniqueSymbols": 358,
+    "uniqueBuyBrokers": 90,
+    "uniqueSellBrokers": 91
+  },
+  {
+    "tradingDate": "2026-12-21",
+    "collectedAt": "2026-12-21T09:56:32.124Z",
+    "source": "NEPSE Official",
+    "sourceUrl": "https://nepalstock.com.np/floor-sheet",
+    "rawRowCount": 34727,
+    "validRowCount": 34725,
+    "duplicateContractCount": 0,
+    "rejectedRowCount": 2,
+    "missingFieldsCount": 2,
+    "missingFieldsNotes": [
+      "Rejected row #24112: missing symbol",
+      "Rejected row #29393: missing symbol"
+    ],
+    "status": "Complete",
+    "totalVolume": 8152437,
+    "totalTurnover": 3143506036.05,
+    "totalTransactions": 34725,
+    "uniqueSymbols": 351,
     "uniqueBuyBrokers": 90,
     "uniqueSellBrokers": 91
   }

@@ -3,26 +3,26 @@
   "companyName": "Yambling Hydropower Company  Limited",
   "searchUrl": "https://nepsealpha.com/search?q=YMHL",
   "infoUrl": "https://nepsealpha.com/stocks/YMHL/info",
-  "fetchedAt": "2026-12-21T09:07:13.468Z",
+  "fetchedAt": "2026-12-21T18:59:41.183Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hydro Power",
   "listedDate": "2026-06-19",
   "sentimentToday": null,
-  "ltp": 428,
-  "changePct": 4.65,
-  "volume": 18507,
-  "asOfDate": "2026-12-18",
-  "marketCapNpr": 2996000000,
+  "ltp": 440,
+  "changePct": 2.8,
+  "volume": 31767,
+  "asOfDate": "2026-12-21",
+  "marketCapNpr": 3080000000,
   "paidUpCapitalNpr": 700000000,
   "week52HighAdj": 693.6,
   "week52LowAdj": 345,
   "epsTtm": 10.92,
   "epsReported": 10.92,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 39.18,
-  "peAvg3to5Yr": 38.89,
-  "pbRatio": 4.5,
-  "pbAvg3to5Yr": 4.47,
+  "peRatioTtm": 40.28,
+  "peAvg3to5Yr": 38.94,
+  "pbRatio": 4.63,
+  "pbAvg3to5Yr": 4.48,
   "roeTtmPct": 11.49,
   "bookValueAdj": 95.08,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B74",
-        "unitsLabel": "19K",
-        "estimatedUnits": 19044
+        "unitsLabel": "17K",
+        "estimatedUnits": 16987
       },
       {
         "brokerId": "B14",
         "unitsLabel": "16K",
-        "estimatedUnits": 15719
+        "estimatedUnits": 15655
       },
       {
-        "brokerId": "B35",
-        "unitsLabel": "14K",
-        "estimatedUnits": 13909
+        "brokerId": "B41",
+        "unitsLabel": "15K",
+        "estimatedUnits": 15489
       }
     ],
     "mutualFundHoldingLabel": "98K",
@@ -111,20 +111,20 @@
       "bodyText": null
     }
   ],
-  "summary": "Yambling Hydropower Company  Limited (YMHL) · Hydro Power · LTP Rs 428 (+4.65%) · EPS TTM Rs 10.92 / Reported Rs 10.92 (FY-083-084/Q1) · P/E TTM 39.18x vs 3-5Y Avg 38.89x · P/B 4.5x vs 3-5Y Avg 4.47x · Promoter/Public 60%/29.4%",
+  "summary": "Yambling Hydropower Company  Limited (YMHL) · Hydro Power · LTP Rs 440 (+2.8%) · EPS TTM Rs 10.92 / Reported Rs 10.92 (FY-083-084/Q1) · P/E TTM 40.28x vs 3-5Y Avg 38.94x · P/B 4.63x vs 3-5Y Avg 4.48x · Promoter/Public 60%/29.4%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 10.92 (+0% YoY), BVPS Rs 95.08.",
     "083-084/Q1 Cumulative: Net Profit Rs 1.91 Cr (+0% YoY), Revenue Rs 7 Cr (+0% YoY).",
     "TTM Profitability (083-084/Q1): ROE 11.49%, ROA 4.08%, Net Margin 27.32%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 152.87 · MFI(14) 56.34 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 39.18x (3-5Y Avg 38.89x), P/B 4.5x (3-5Y Avg 4.47x).",
+    "Quant Signals: Graham Number Rs 152.87 · MFI(14) 59.49 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 40.28x (3-5Y Avg 38.94x), P/B 4.63x (3-5Y Avg 4.48x).",
     "52-Week Book-Close Adj Range: Rs 345 – Rs 693.6."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 60% / Public Tradable 29.4% / Locked 10.6%.",
-    "Top 3 1Y Net Holding Brokers: B74 (19K), B14 (16K), B35 (14K).",
+    "Top 3 1Y Net Holding Brokers: B74 (17K), B14 (16K), B41 (15K).",
     "Mutual Fund Holding: 98K.",
     "Governance: Management Head — · Registrar Muktinath Capital Limited.",
     "NepseAlpha Announcement (2026-10-27): Lock in period completion of Mutual Funds",
@@ -132,16 +132,16 @@
     "NepseAlpha Announcement (2026-11-23): Book Close"
   ],
   "extractedMetrics": {
-    "ltp": 428,
-    "changePct": 4.65,
-    "marketCapNpr": 2996000000,
+    "ltp": 440,
+    "changePct": 2.8,
+    "marketCapNpr": 3080000000,
     "paidUpCapitalNpr": 700000000,
     "epsTtm": 10.92,
     "epsReported": 10.92,
-    "peRatioTtm": 39.18,
-    "peAvg3to5Yr": 38.89,
-    "pbRatio": 4.5,
-    "pbAvg3to5Yr": 4.47,
+    "peRatioTtm": 40.28,
+    "peAvg3to5Yr": 38.94,
+    "pbRatio": 4.63,
+    "pbAvg3to5Yr": 4.48,
     "roeTtmPct": 11.49,
     "bookValueAdj": 95.08,
     "week52HighAdj": 693.6,
@@ -153,7 +153,7 @@
     "managementHead": null,
     "shareRegistrar": "Muktinath Capital Limited",
     "grahamNumber": 152.87,
-    "mfi14": 56.34,
+    "mfi14": 59.49,
     "dividendYieldPct": 0,
     "roaTtmPct": 4.08
   },

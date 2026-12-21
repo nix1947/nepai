@@ -4,7 +4,7 @@
   "companyName": "Bhujung Hydropower Limited",
   "sector": "Hydropower",
   "sourceUrl": "https://www.sharesansar.com/company/bjhl",
-  "lastScrapedAt": "2026-12-21T09:07:41.476Z",
+  "lastScrapedAt": "2026-12-21T19:00:00.173Z",
   "counts": {
     "news": 23,
     "events": 21,
@@ -749,6 +749,16 @@
   "auctions": [],
   "recentPriceHistory": [
     {
+      "date": "2026-12-21",
+      "open": 470,
+      "high": 495,
+      "low": 470,
+      "close": 494.7,
+      "changePct": 2.42,
+      "volume": 4764,
+      "turnover": 2333487.3
+    },
+    {
       "date": "2026-12-18",
       "open": 470,
       "high": 483,
@@ -987,16 +997,6 @@
       "changePct": 0.72,
       "volume": 4489,
       "turnover": 2498342
-    },
-    {
-      "date": "2026-11-13",
-      "open": 540,
-      "high": 556,
-      "low": 536,
-      "close": 553,
-      "changePct": 1.47,
-      "volume": 1629,
-      "turnover": 887155
     }
   ]
 }

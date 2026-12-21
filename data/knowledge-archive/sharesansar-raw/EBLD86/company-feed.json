@@ -4,7 +4,7 @@
   "companyName": "8.5% Everest Bank Debenture",
   "sector": "Corporate Debentures",
   "sourceUrl": "https://www.sharesansar.com/company/ebld86",
-  "lastScrapedAt": "2026-12-15T21:49:46.332Z",
+  "lastScrapedAt": "2026-12-21T18:59:32.494Z",
   "counts": {
     "news": 6,
     "events": 3,
@@ -13,7 +13,7 @@
     "agms": 0,
     "rightShares": 0,
     "auctions": 0,
-    "archivedArticleBodies": 12
+    "archivedArticleBodies": 13
   },
   "news": [
     {
@@ -147,7 +147,7 @@
       "slug": "everest-bank-limited-is-opening-2000000-units-at-rs1000-per-unit-85-everest-bank-limited-debenture-2086-to-the-general-public-from-3rd-magh-2078-today-2022-01-17",
       "url": "https://www.sharesansar.com/announcementdetail/everest-bank-limited-is-opening-2000000-units-at-rs1000-per-unit-85-everest-bank-limited-debenture-2086-to-the-general-public-from-3rd-magh-2078-today-2022-01-17",
       "publishedDate": "2022-01-17",
-      "bodyText": null,
+      "bodyText": "Everest Bank Limited is opening (20,00,000 units @ Rs.1000 per unit) \"8.5% Everest Bank Limited Debenture, 2086\" to the general public from 3rd Magh, 2078 (today).",
       "attachedFileUrls": []
     },
     {
@@ -166,6 +166,26 @@
   "rightShares": [],
   "auctions": [],
   "recentPriceHistory": [
+    {
+      "date": "2026-12-21",
+      "open": 1135,
+      "high": 1149.9,
+      "low": 1135,
+      "close": 1140,
+      "changePct": 2.96,
+      "volume": 110,
+      "turnover": 125124
+    },
+    {
+      "date": "2026-12-16",
+      "open": 1107.2,
+      "high": 1107.2,
+      "low": 1107.2,
+      "close": 1107.2,
+      "changePct": -2.71,
+      "volume": 25,
+      "turnover": 27680
+    },
     {
       "date": "2026-12-15",
       "open": 1135,
@@ -395,26 +415,6 @@
       "changePct": -2.84,
       "volume": 25,
       "turnover": 26475
-    },
-    {
-      "date": "2026-09-22",
-      "open": 1058.6,
-      "high": 1090,
-      "low": 1058.6,
-      "close": 1090,
-      "changePct": -0.09,
-      "volume": 55,
-      "turnover": 59165
-    },
-    {
-      "date": "2026-09-18",
-      "open": 1091,
-      "high": 1091,
-      "low": 1091,
-      "close": 1091,
-      "changePct": 2.96,
-      "volume": 25,
-      "turnover": 27275
     }
   ]
 }

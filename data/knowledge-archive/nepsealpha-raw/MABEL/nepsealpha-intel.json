@@ -3,26 +3,26 @@
   "companyName": "Mabilung Energy Ltd",
   "searchUrl": "https://nepsealpha.com/search?q=MABEL",
   "infoUrl": "https://nepsealpha.com/stocks/MABEL/info",
-  "fetchedAt": "2026-12-14T00:55:47.483Z",
+  "fetchedAt": "2026-12-21T18:59:52.705Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hydro Power",
   "listedDate": "2025-11-03",
   "sentimentToday": null,
-  "ltp": 474.9,
-  "changePct": 6.94,
-  "volume": 20117,
-  "asOfDate": "2026-12-11",
-  "marketCapNpr": 1832278176,
+  "ltp": 471,
+  "changePct": 2.61,
+  "volume": 12054,
+  "asOfDate": "2026-12-21",
+  "marketCapNpr": 1817231040,
   "paidUpCapitalNpr": 385824000,
   "week52HighAdj": 884.8,
   "week52LowAdj": 440,
   "epsTtm": 2.98,
   "epsReported": 14.86,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 159.48,
-  "peAvg3to5Yr": -173.94,
-  "pbRatio": 4.54,
-  "pbAvg3to5Yr": 6.37,
+  "peRatioTtm": 158.17,
+  "peAvg3to5Yr": -166.09,
+  "pbRatio": 4.5,
+  "pbAvg3to5Yr": 6.32,
   "roeTtmPct": 2.84,
   "bookValueAdj": 104.72,
   "generalInfo": {
@@ -42,19 +42,19 @@
     "allSharesPublicUnlocked": false,
     "topBrokers1Y": [
       {
-        "brokerId": "B41",
-        "unitsLabel": "27K",
-        "estimatedUnits": 26665
+        "brokerId": "B44",
+        "unitsLabel": "21K",
+        "estimatedUnits": 20629
       },
       {
-        "brokerId": "B44",
-        "unitsLabel": "23K",
-        "estimatedUnits": 22669
+        "brokerId": "B41",
+        "unitsLabel": "19K",
+        "estimatedUnits": 19340
       },
       {
         "brokerId": "B49",
-        "unitsLabel": "15K",
-        "estimatedUnits": 14786
+        "unitsLabel": "16K",
+        "estimatedUnits": 15555
       }
     ],
     "mutualFundHoldingLabel": "9K",
@@ -205,20 +205,20 @@
       "bodyText": null
     }
   ],
-  "summary": "Mabilung Energy Ltd (MABEL) · Hydro Power · LTP Rs 474.9 (+6.94%) · EPS TTM Rs 2.98 / Reported Rs 14.86 (FY-083-084/Q1) · P/E TTM 159.48x vs 3-5Y Avg -173.94x · P/B 4.54x vs 3-5Y Avg 6.37x · Promoter/Public 51%/38.22%",
+  "summary": "Mabilung Energy Ltd (MABEL) · Hydro Power · LTP Rs 471 (+2.61%) · EPS TTM Rs 2.98 / Reported Rs 14.86 (FY-083-084/Q1) · P/E TTM 158.17x vs 3-5Y Avg -166.09x · P/B 4.5x vs 3-5Y Avg 6.32x · Promoter/Public 51%/38.22%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 2.98 (+0% YoY), BVPS Rs 104.72.",
     "083-084/Q1 Cumulative: Net Profit Rs 1.43 Cr (+0% YoY), Revenue Rs 4.37 Cr (+2509794.83% YoY).",
     "TTM Profitability (083-084/Q1): ROE 2.84%, ROA 0.91%, Net Margin 6.79%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 83.76 · MFI(14) 49.24 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 159.48x (3-5Y Avg -173.94x), P/B 4.54x (3-5Y Avg 6.37x).",
+    "Quant Signals: Graham Number Rs 83.76 · MFI(14) 69.71 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 158.17x (3-5Y Avg -166.09x), P/B 4.5x (3-5Y Avg 6.32x).",
     "52-Week Book-Close Adj Range: Rs 440 – Rs 884.8."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 51% / Public Tradable 38.22% / Locked 10.78%.",
-    "Top 3 1Y Net Holding Brokers: B41 (27K), B44 (23K), B49 (15K).",
+    "Top 3 1Y Net Holding Brokers: B44 (21K), B41 (19K), B49 (16K).",
     "Mutual Fund Holding: 9K.",
     "Governance: Management Head — · Registrar LS Capital Limited.",
     "NepseAlpha Announcement (2026-01-21): Mutual Fund Lock In Release Date",
@@ -226,16 +226,16 @@
     "NepseAlpha Announcement (2026-12-03): Book Close Notice"
   ],
   "extractedMetrics": {
-    "ltp": 474.9,
-    "changePct": 6.94,
-    "marketCapNpr": 1832278176,
+    "ltp": 471,
+    "changePct": 2.61,
+    "marketCapNpr": 1817231040,
     "paidUpCapitalNpr": 385824000,
     "epsTtm": 2.98,
     "epsReported": 14.86,
-    "peRatioTtm": 159.48,
-    "peAvg3to5Yr": -173.94,
-    "pbRatio": 4.54,
-    "pbAvg3to5Yr": 6.37,
+    "peRatioTtm": 158.17,
+    "peAvg3to5Yr": -166.09,
+    "pbRatio": 4.5,
+    "pbAvg3to5Yr": 6.32,
     "roeTtmPct": 2.84,
     "bookValueAdj": 104.72,
     "week52HighAdj": 884.8,
@@ -247,7 +247,7 @@
     "managementHead": null,
     "shareRegistrar": "LS Capital Limited",
     "grahamNumber": 83.76,
-    "mfi14": 49.24,
+    "mfi14": 69.71,
     "dividendYieldPct": 0,
     "roaTtmPct": 0.91
   },

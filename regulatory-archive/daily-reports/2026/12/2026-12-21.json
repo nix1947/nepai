@@ -1,0 +1,54 @@
+{
+  "report_date": "2026-12-21",
+  "generated_at": "2026-12-21T11:33:30.800964+05:45",
+  "headline": "NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE",
+  "no_material_change": false,
+  "new_count": 1,
+  "updated_count": 0,
+  "new_doc_ids": [
+    "nrb-68f59dd6842f"
+  ],
+  "updated_doc_ids": [],
+  "source_stats": {
+    "cdsc": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "nrb": {
+      "discovered": 24,
+      "new": 1,
+      "updated": 0,
+      "unchanged": 8,
+      "failed": 1,
+      "errors": [
+        "NRB [Monetary Policy] https://www.nrb.org.np/category/monetary-policy/feed/: Failed fetching https://www.nrb.org.np/category/monetary-policy/feed/ after 2 attempts: Remote end closed connection without response",
+        "NRB [Payment Systems Circulars] https://www.nrb.org.np/category/circulars/feed/?department=psd: Failed fetching https://www.nrb.org.np/category/circulars/feed/?department=psd after 2 attempts: Remote end closed connection without response",
+        "नेपाल राष्ट्र बैंक खरिद विनियमावली, २०७१ (पाँचौ संशोधन, २०७९ समेत मिलाइएको रुपमा: Failed fetching https://www.nrb.org.np/lgd/%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2-%e0%a4%b0%e0%a4%be%e0%a4%b7%e0%a5%8d%e0%a4%9f%e0%a5%8d%e0%a4%b0-%e0%a4%ac%e0%a5%88%e0%a4%82%e0%a4%95-%e0%a4%96%e0%a4%b0%e0%a4%bf%e0%a4%a6-%e0%a4%b5-2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2-%25e0%25a4%25b0%25e0%25a4%25be%25e0%25a4%25b7%25e0%25a5%258d%25e0%25a4%259f%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25ac%25e0%25a5%2588%25e0%25a4%2582%25e0%25a4%2595-%25e0%25a4%2596%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25a6-%25e0%25a4%25b5-2 after 2 attempts: Remote end closed connection without response"
+      ]
+    },
+    "nia": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "sebon": {
+      "discovered": 56,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    }
+  },
+  "tls_notes": [
+    "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+  ],
+  "markdown_summary": "# NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE\n\n- **Report Date (Nepal Time)**: 2026-12-21\n- **Generated At**: 2026-12-21T11:33:30.800926+05:45\n- **New Documents Archived**: 1\n- **Amended / Updated Documents**: 0\n\n## New & Updated Regulatory Documents\n\n### [NEW] Nepal Rastra Bank (NRB) — सूचना नं. १२/०८३ –८४ : भन्सार जाँचपास गर्ने प्रयोजनको लागि आवश्यक बैंकिङ सेवा सुचारु गर्ने सम्बन्धमा ।\n- **Category / Section**: Banking Directives & Circulars\n- **Published Date**: 2026-11-06 (BS 2083-07-20) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `ff69602309d927e2...`\n- **Official Source**: https://www.nrb.org.np/bfr/%e0%a4%b8%e0%a5%82%e0%a4%9a%e0%a4%a8%e0%a4%be-%e0%a4%a8%e0%a4%82-%e0%a5%a7%e0%a5%a8-%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%ad%e0%a4%a8%e0%a5%8d%e0%a4%b8%e0%a4%be%e0%a4%b0/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25b8%25e0%25a5%2582%25e0%25a4%259a%25e0%25a4%25a8%25e0%25a4%25be-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25a7%25e0%25a5%25a8-%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25ad%25e0%25a4%25a8%25e0%25a5%258d%25e0%25a4%25b8%25e0%25a4%25be%25e0%25a4%25b0\n- **Excerpt**: 7 iÕcscÿ ûµÐøT]ðå©\u0014jÝÛ¬ÞXþ Ëµ ã?\u0001Ùx¶Þ ¢ (¢ ç|[á¼S¥Gl×\u0012Ú][Ì·\u0016Q}è&_ºÞõÑQ@ 6üGøu'tC¯j~ ¼Õõ+¸íÕæO-B²·÷ø¼µ{Å½Â|\u001að§,ín&ºÖ-aÂ¤LÅ=­µÚÝ·þ\u0003^óaiªYKe}o ö²®Ù\"w+ ­¦èú~cggkh±Ãi \u0006ï£_fo9MSáõ¯|\u0001¤è:³I\u0005Õ´*²ÂÛ)\u00165Vÿ yk«m&ÞO\u000fcÌÆKv¶û+7ñ2íÛZP\u0007Ì~'ñ\u0007´-=ü\u000fm+B 3_iûÄ\u0006ÝÈÒmÿ V»d_ø\u0015z×Â\u0019õ«¿\u0002Cs¬ÜµÓÍ3µ´²KæHÐöÜßï\u0006®Cð® XÝÛYÚ.Ý¤¸i¥iY¿¼ÍËRxoÂºG¬d³Ñ­Þ\b$ÊÊÓ\n\n## Per-Regulator Scan Health\n\n- **CDSC**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **NRB**: discovered=24, new=1, updated=0, unchanged=8, errors=3\n- **NIA**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **SEBON**: discovered=56, new=0, updated=0, unchanged=10, errors=0\n\n## TLS / Verification Notes\n- TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+}

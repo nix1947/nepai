@@ -1,5 +1,65 @@
 [
   {
+    "report_date": "2026-12-21",
+    "started_at": "2026-12-21T11:29:53.337128+05:45",
+    "finished_at": "2026-12-21T11:33:30.801361+05:45",
+    "sources": [
+      "cdsc",
+      "nrb",
+      "nia",
+      "sebon"
+    ],
+    "new_count": 1,
+    "updated_count": 0,
+    "unchanged_count": 38,
+    "failed_count": 1,
+    "total_archived_documents": 56,
+    "source_stats": {
+      "cdsc": {
+        "discovered": 40,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "nrb": {
+        "discovered": 24,
+        "new": 1,
+        "updated": 0,
+        "unchanged": 8,
+        "failed": 1,
+        "errors": [
+          "NRB [Monetary Policy] https://www.nrb.org.np/category/monetary-policy/feed/: Failed fetching https://www.nrb.org.np/category/monetary-policy/feed/ after 2 attempts: Remote end closed connection without response",
+          "NRB [Payment Systems Circulars] https://www.nrb.org.np/category/circulars/feed/?department=psd: Failed fetching https://www.nrb.org.np/category/circulars/feed/?department=psd after 2 attempts: Remote end closed connection without response",
+          "नेपाल राष्ट्र बैंक खरिद विनियमावली, २०७१ (पाँचौ संशोधन, २०७९ समेत मिलाइएको रुपमा: Failed fetching https://www.nrb.org.np/lgd/%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2-%e0%a4%b0%e0%a4%be%e0%a4%b7%e0%a5%8d%e0%a4%9f%e0%a5%8d%e0%a4%b0-%e0%a4%ac%e0%a5%88%e0%a4%82%e0%a4%95-%e0%a4%96%e0%a4%b0%e0%a4%bf%e0%a4%a6-%e0%a4%b5-2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2-%25e0%25a4%25b0%25e0%25a4%25be%25e0%25a4%25b7%25e0%25a5%258d%25e0%25a4%259f%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25ac%25e0%25a5%2588%25e0%25a4%2582%25e0%25a4%2595-%25e0%25a4%2596%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25a6-%25e0%25a4%25b5-2 after 2 attempts: Remote end closed connection without response"
+        ]
+      },
+      "nia": {
+        "discovered": 40,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "sebon": {
+        "discovered": 56,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      }
+    },
+    "tls_notes": [
+      "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+    ],
+    "daily_report_md": "regulatory-archive/daily-reports/2026/12/2026-12-21.md",
+    "daily_report_json": "regulatory-archive/daily-reports/2026/12/2026-12-21.json",
+    "dry_run": false
+  },
+  {
     "report_date": "2026-12-20",
     "started_at": "2026-12-20T10:49:49.645741+05:45",
     "finished_at": "2026-12-20T10:58:38.604513+05:45",

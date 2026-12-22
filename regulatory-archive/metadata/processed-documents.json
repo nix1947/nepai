@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T11:33:30.801456+05:45",
+  "updated_at": "2026-12-22T12:35:34.190452+05:45",
   "hashes": {
     "d633c0e1a52e3f2df059fdb192df8c682b2208229b3c0e7033e3432af7c384cd": {
       "doc_id": "cdsc-62ba469d25dd",
@@ -72,9 +72,9 @@
       "collected_at": "2026-12-04T09:26:07.450597+05:45"
     },
     "5e5de366bc9351743269c5d133a7fca3e4691ea94fa9b18425ed06f2d69f7b32": {
-      "doc_id": "sebon-d24dfc2c71c6",
+      "doc_id": "sebon-d673ba9938e3",
       "version": "v1",
-      "collected_at": "2026-12-18T11:20:38.183214+05:45"
+      "collected_at": "2026-12-22T12:35:14.502794+05:45"
     },
     "1659d30c66e9eb2380c5c230dc8e4fdade9de52f8c55bae7850bb39077cbfd9f": {
       "doc_id": "sebon-852401aae1e7",
@@ -250,9 +250,84 @@
       "doc_id": "nrb-68f59dd6842f",
       "version": "v1",
       "collected_at": "2026-12-21T11:31:41.287873+05:45"
+    },
+    "844979782e03640c9fa3899145dbf791cadac5e90913263cdce25351e7807a40": {
+      "doc_id": "nrb-a557761ac91e",
+      "version": "v1",
+      "collected_at": "2026-12-22T12:32:54.610596+05:45"
+    },
+    "4d6b37210d9688e06aedecac9b7563bb0b252876768cf841b4c281855c7aa56a": {
+      "doc_id": "nrb-05c718df9808",
+      "version": "v1",
+      "collected_at": "2026-12-22T12:33:00.170865+05:45"
+    },
+    "b4f907b86f7c085a6d8feea854e6c91523bc5e9af0590636905dcfc73ea50dbe": {
+      "doc_id": "nrb-24f78f0341cb",
+      "version": "v1",
+      "collected_at": "2026-12-22T12:33:04.778614+05:45"
+    },
+    "954ae3e9eb742080094ab3c655d787f5ee5b83d5f8828407801f7266c2ba5530": {
+      "doc_id": "nrb-43bc79c512a6",
+      "version": "v1",
+      "collected_at": "2026-12-22T12:33:11.124844+05:45"
     }
   },
   "items": [
+    {
+      "doc_id": "nrb-a557761ac91e",
+      "source_id": "nrb",
+      "title": "पुस ७ गते रु.३० अर्बको १७ दिने निक्षेप संकलन बोलकबोल सम्बन्धी सूचना ।",
+      "published_date_ad": "2026-12-22",
+      "published_date_bs": "2083-09-07",
+      "latest_version": "v1",
+      "latest_sha256": "844979782e03640c9fa3899145dbf791cadac5e90913263cdce25351e7807a40",
+      "archive_rel_dir": "nrb/2026/12/nrb-a557761ac91e-notice",
+      "last_updated_at": "2026-12-22T12:32:54.610596+05:45"
+    },
+    {
+      "doc_id": "sebon-d673ba9938e3",
+      "source_id": "sebon",
+      "title": "कानून व्यवसायी तथा न्याय क्षेत्रका सरोकारवालाहरूका लागि पूँजी बजारसम्बन्धी प्रशिक्षण तथा अन्तरक्रिया कार्यक्रम सम्पन्न",
+      "published_date_ad": "2026-12-21",
+      "published_date_bs": "2083-09-06",
+      "latest_version": "v1",
+      "latest_sha256": "5e5de366bc9351743269c5d133a7fca3e4691ea94fa9b18425ed06f2d69f7b32",
+      "archive_rel_dir": "sebon/2026/12/sebon-d673ba9938e3-notice",
+      "last_updated_at": "2026-12-22T12:35:14.502794+05:45"
+    },
+    {
+      "doc_id": "nrb-43bc79c512a6",
+      "source_id": "nrb",
+      "title": "Letter of Intent regarding the Procurement of Salary and Wage Index (SWI) Software",
+      "published_date_ad": "2026-12-21",
+      "published_date_bs": "2083-09-06",
+      "latest_version": "v1",
+      "latest_sha256": "954ae3e9eb742080094ab3c655d787f5ee5b83d5f8828407801f7266c2ba5530",
+      "archive_rel_dir": "nrb/2026/12/nrb-43bc79c512a6-letter-of-intent-regarding-the-procurement",
+      "last_updated_at": "2026-12-22T12:33:11.124844+05:45"
+    },
+    {
+      "doc_id": "nrb-24f78f0341cb",
+      "source_id": "nrb",
+      "title": "Notice for Bid Addendum for The Procurement of Supply and Delivery of Electric Battery Operated Car (EV) – 8 Units (IFB NO.: NRB/SAWARI/GOODS/NCB/01/083/84)",
+      "published_date_ad": "2026-12-21",
+      "published_date_bs": "2083-09-06",
+      "latest_version": "v1",
+      "latest_sha256": "b4f907b86f7c085a6d8feea854e6c91523bc5e9af0590636905dcfc73ea50dbe",
+      "archive_rel_dir": "nrb/2026/12/nrb-24f78f0341cb-notice-for-bid-addendum-for-the-procuremen",
+      "last_updated_at": "2026-12-22T12:33:04.778614+05:45"
+    },
+    {
+      "doc_id": "nrb-05c718df9808",
+      "source_id": "nrb",
+      "title": "सिलबन्दी दरभाउपत्र स्वीकृत गर्ने आशयकाे सुचना",
+      "published_date_ad": "2026-12-21",
+      "published_date_bs": "2083-09-06",
+      "latest_version": "v1",
+      "latest_sha256": "4d6b37210d9688e06aedecac9b7563bb0b252876768cf841b4c281855c7aa56a",
+      "archive_rel_dir": "nrb/2026/12/nrb-05c718df9808-notice",
+      "last_updated_at": "2026-12-22T12:33:00.170865+05:45"
+    },
     {
       "doc_id": "nrb-17bdf83237d8",
       "source_id": "nrb",

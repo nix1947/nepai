@@ -3,7 +3,7 @@
   "companyName": "Taragaon Regency Hotel Limited",
   "sector": "Hotels & Tourism",
   "sectorGroup": "Other",
-  "updatedAt": "2026-11-27T08:56:37.913Z",
+  "updatedAt": "2026-12-23T19:13:02.463Z",
   "records": [
     {
       "id": "TRH:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:36.678Z",
+      "collectionDate": "2026-12-23T19:13:02.462Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/trh",
       "validationStatus": "Verified",
@@ -40,9 +40,11 @@
           "source": "ShareSansar"
         },
         "revenue": {
-          "value": null,
+          "value": 7501600,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "operatingProfit": {
           "value": null,
@@ -55,9 +57,11 @@
           "provenance": "Unavailable"
         },
         "netProfitMarginPct": {
-          "value": null,
+          "value": -434.11,
           "unit": "%",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Net Profit / Revenue",
+          "period": "Q1 FY 2083/84"
         },
         "roePct": {
           "value": 0,
@@ -79,23 +83,25 @@
           "provenance": "Unavailable"
         },
         "bvps": {
-          "value": 117046.07,
-          "unit": "NPR",
-          "provenance": "Calculated",
-          "note": "Net Worth / Outstanding Shares",
-          "period": "Q1 FY 2083/84"
-        },
-        "netWorth": {
-          "value": 2296584469000,
+          "value": 117.05,
           "unit": "NPR",
           "provenance": "Reported",
           "period": "Q1 FY 2083/84",
           "source": "ShareSansar"
         },
-        "totalAssets": {
-          "value": null,
+        "netWorth": {
+          "value": 2296584469,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Corrected 1000x Key Ratios unit distortion against Balance Sheet Equity",
+          "period": "Q1 FY 2083/84"
+        },
+        "totalAssets": {
+          "value": 3839844310,
+          "unit": "NPR",
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "totalLiabilities": {
           "value": null,
@@ -103,9 +109,11 @@
           "provenance": "Unavailable"
         },
         "reserves": {
-          "value": null,
+          "value": 334464310,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "retainedEarnings": {
           "value": null,
@@ -127,9 +135,11 @@
           "source": "ShareSansar"
         },
         "totalDebt": {
-          "value": null,
+          "value": 536593890,
           "unit": "NPR",
-          "provenance": "Unavailable"
+          "provenance": "Reported",
+          "period": "Q1 FY 2083/84",
+          "source": "ShareSansar"
         },
         "cashAndEquivalents": {
           "value": null,
@@ -151,9 +161,11 @@
           "source": "ShareSansar"
         },
         "debtToEquity": {
-          "value": null,
+          "value": 0.23,
           "unit": "x",
-          "provenance": "Unavailable"
+          "provenance": "Calculated",
+          "note": "Total Debt / Net Worth",
+          "period": "Q1 FY 2083/84"
         },
         "operatingCashFlow": {
           "value": null,

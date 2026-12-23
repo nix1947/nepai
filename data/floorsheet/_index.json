@@ -359,5 +359,33 @@
     "uniqueSymbols": 352,
     "uniqueBuyBrokers": 90,
     "uniqueSellBrokers": 90
+  },
+  {
+    "tradingDate": "2026-12-23",
+    "collectedAt": "2026-12-23T16:50:38.484Z",
+    "source": "NEPSE Official",
+    "sourceUrl": "https://nepalstock.com.np/floor-sheet",
+    "rawRowCount": 42339,
+    "validRowCount": 42328,
+    "duplicateContractCount": 0,
+    "rejectedRowCount": 11,
+    "missingFieldsCount": 11,
+    "missingFieldsNotes": [
+      "Rejected row #8941: missing symbol",
+      "Rejected row #8942: missing symbol",
+      "Rejected row #27937: missing symbol",
+      "Rejected row #28066: missing symbol",
+      "Rejected row #30343: missing symbol",
+      "Rejected row #30344: missing symbol",
+      "Rejected row #30361: missing symbol",
+      "Rejected row #35320: missing symbol"
+    ],
+    "status": "Complete",
+    "totalVolume": 12606519,
+    "totalTurnover": 4312779633.92,
+    "totalTransactions": 42328,
+    "uniqueSymbols": 356,
+    "uniqueBuyBrokers": 90,
+    "uniqueSellBrokers": 91
   }
 ]

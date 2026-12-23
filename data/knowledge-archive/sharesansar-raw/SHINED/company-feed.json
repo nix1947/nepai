@@ -4,7 +4,7 @@
   "companyName": "Shine Resunga Debenture",
   "sector": "Corporate Debentures",
   "sourceUrl": "https://www.sharesansar.com/company/shined",
-  "lastScrapedAt": "2026-12-16T19:29:19.179Z",
+  "lastScrapedAt": "2026-12-23T08:55:39.876Z",
   "counts": {
     "news": 8,
     "events": 3,
@@ -179,6 +179,36 @@
   "rightShares": [],
   "auctions": [],
   "recentPriceHistory": [
+    {
+      "date": "2026-12-22",
+      "open": 1175,
+      "high": 1210,
+      "low": 1175,
+      "close": 1210,
+      "changePct": 2.98,
+      "volume": 717,
+      "turnover": 852457.4
+    },
+    {
+      "date": "2026-12-18",
+      "open": 1172,
+      "high": 1175,
+      "low": 1172,
+      "close": 1175,
+      "changePct": 0.69,
+      "volume": 75,
+      "turnover": 87975
+    },
+    {
+      "date": "2026-12-17",
+      "open": 1180,
+      "high": 1180,
+      "low": 1180,
+      "close": 1167,
+      "changePct": -2.66,
+      "volume": 12,
+      "turnover": 14134
+    },
     {
       "date": "2026-12-16",
       "open": 1185,
@@ -398,36 +428,6 @@
       "changePct": -0.43,
       "volume": 225,
       "turnover": 258100
-    },
-    {
-      "date": "2026-10-13",
-      "open": 1149,
-      "high": 1150,
-      "low": 1149,
-      "close": 1150,
-      "changePct": 1.77,
-      "volume": 400,
-      "turnover": 459950
-    },
-    {
-      "date": "2026-10-12",
-      "open": 1135,
-      "high": 1135,
-      "low": 1130,
-      "close": 1130,
-      "changePct": -1.82,
-      "volume": 50,
-      "turnover": 56625
-    },
-    {
-      "date": "2026-10-08",
-      "open": 1160,
-      "high": 1160.5,
-      "low": 1151,
-      "close": 1151,
-      "changePct": 2.04,
-      "volume": 800,
-      "turnover": 925400
     }
   ]
 }

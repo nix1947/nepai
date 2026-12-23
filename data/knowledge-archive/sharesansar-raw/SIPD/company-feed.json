@@ -4,7 +4,7 @@
   "companyName": "Shikhar Power Development Limited",
   "sector": "Hydropower",
   "sourceUrl": "https://www.sharesansar.com/company/sipd",
-  "lastScrapedAt": "2026-12-21T18:58:56.651Z",
+  "lastScrapedAt": "2026-12-23T08:55:23.093Z",
   "counts": {
     "news": 25,
     "events": 18,
@@ -716,6 +716,16 @@
   "auctions": [],
   "recentPriceHistory": [
     {
+      "date": "2026-12-22",
+      "open": 565,
+      "high": 590,
+      "low": 551.1,
+      "close": 582.9,
+      "changePct": 3.17,
+      "volume": 80545,
+      "turnover": 46271207.7
+    },
+    {
       "date": "2026-12-21",
       "open": 530,
       "high": 566,
@@ -954,16 +964,6 @@
       "changePct": -0.4,
       "volume": 5338,
       "turnover": 2616633.1
-    },
-    {
-      "date": "2026-11-17",
-      "open": 490.7,
-      "high": 512,
-      "low": 490.7,
-      "close": 496,
-      "changePct": -0.4,
-      "volume": 9262,
-      "turnover": 4616010.1
     }
   ]
 }

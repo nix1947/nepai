@@ -3,26 +3,26 @@
   "companyName": "Super Khudi Hydropower Limited",
   "searchUrl": "https://nepsealpha.com/search?q=SKHL",
   "infoUrl": "https://nepsealpha.com/stocks/SKHL/info",
-  "fetchedAt": "2026-12-16T06:02:07.798Z",
+  "fetchedAt": "2026-12-23T08:55:42.657Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hydro Power",
   "listedDate": "2026-03-24",
   "sentimentToday": null,
-  "ltp": 589.5,
-  "changePct": -0.08,
-  "volume": 5430,
-  "asOfDate": "2026-12-15",
-  "marketCapNpr": 9137250000,
+  "ltp": 617.9,
+  "changePct": 2.98,
+  "volume": 8686,
+  "asOfDate": "2026-12-22",
+  "marketCapNpr": 9577450000,
   "paidUpCapitalNpr": 1550000000,
   "week52HighAdj": 1285,
   "week52LowAdj": 330,
   "epsTtm": 16.35,
   "epsReported": 16.35,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 36.05,
-  "peAvg3to5Yr": 47.78,
-  "pbRatio": 3.95,
-  "pbAvg3to5Yr": 5.64,
+  "peRatioTtm": 37.78,
+  "peAvg3to5Yr": 47.38,
+  "pbRatio": 4.14,
+  "pbAvg3to5Yr": 5.59,
   "roeTtmPct": 10.95,
   "bookValueAdj": 149.38,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B3",
-        "unitsLabel": "25K",
-        "estimatedUnits": 24782
+        "unitsLabel": "24K",
+        "estimatedUnits": 24422
       },
       {
         "brokerId": "B42",
-        "unitsLabel": "19K",
-        "estimatedUnits": 19312
+        "unitsLabel": "20K",
+        "estimatedUnits": 20211
       },
       {
         "brokerId": "B57",
-        "unitsLabel": "12K",
-        "estimatedUnits": 12345
+        "unitsLabel": "13K",
+        "estimatedUnits": 13300
       }
     ],
     "mutualFundHoldingLabel": "50K",
@@ -129,35 +129,50 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [],
-  "summary": "Super Khudi Hydropower Limited (SKHL) · Hydro Power · LTP Rs 589.5 (-0.08%) · EPS TTM Rs 16.35 / Reported Rs 16.35 (FY-083-084/Q1) · P/E TTM 36.05x vs 3-5Y Avg 47.78x · P/B 3.95x vs 3-5Y Avg 5.64x · Promoter/Public 80%/9.8%",
+  "announcements": [
+    {
+      "title": "Mutual Fund Lock-In End Notice",
+      "url": "https://nepsealpha.com/announcement/mutual-fund-lock-in-end-notice-np-news-alert-skhl2026-08-02",
+      "publishedDate": "2026-08-02",
+      "bodyText": null
+    },
+    {
+      "title": "Listing IPO Share",
+      "url": "https://nepsealpha.com/announcement/listing-ipo-share-np-news-alert-skhl2026-03-25",
+      "publishedDate": "2026-03-25",
+      "bodyText": null
+    }
+  ],
+  "summary": "Super Khudi Hydropower Limited (SKHL) · Hydro Power · LTP Rs 617.9 (+2.98%) · EPS TTM Rs 16.35 / Reported Rs 16.35 (FY-083-084/Q1) · P/E TTM 37.78x vs 3-5Y Avg 47.38x · P/B 4.14x vs 3-5Y Avg 5.59x · Promoter/Public 80%/9.8%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 16.35 (+0% YoY), BVPS Rs 149.38.",
     "083-084/Q1 Cumulative: Net Profit Rs 6.34 Cr (+0% YoY), Revenue Rs 51.53 Cr (+0% YoY).",
     "TTM Profitability (083-084/Q1): ROE 10.95%, ROA 3.75%, Net Margin 12.3%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 234.45 · MFI(14) 31.35 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 36.05x (3-5Y Avg 47.78x), P/B 3.95x (3-5Y Avg 5.64x).",
+    "Quant Signals: Graham Number Rs 234.45 · MFI(14) 53.1 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 37.78x (3-5Y Avg 47.38x), P/B 4.14x (3-5Y Avg 5.59x).",
     "52-Week Book-Close Adj Range: Rs 330 – Rs 1285."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 80% / Public Tradable 9.8% / Locked 10.2%.",
-    "Top 3 1Y Net Holding Brokers: B3 (25K), B42 (19K), B57 (12K).",
+    "Top 3 1Y Net Holding Brokers: B3 (24K), B42 (20K), B57 (13K).",
     "Mutual Fund Holding: 50K.",
-    "Governance: Management Head — · Registrar Muktinath Capital Limited."
+    "Governance: Management Head — · Registrar Muktinath Capital Limited.",
+    "NepseAlpha Announcement (2026-08-02): Mutual Fund Lock-In End Notice",
+    "NepseAlpha Announcement (2026-03-25): Listing IPO Share"
   ],
   "extractedMetrics": {
-    "ltp": 589.5,
-    "changePct": -0.08,
-    "marketCapNpr": 9137250000,
+    "ltp": 617.9,
+    "changePct": 2.98,
+    "marketCapNpr": 9577450000,
     "paidUpCapitalNpr": 1550000000,
     "epsTtm": 16.35,
     "epsReported": 16.35,
-    "peRatioTtm": 36.05,
-    "peAvg3to5Yr": 47.78,
-    "pbRatio": 3.95,
-    "pbAvg3to5Yr": 5.64,
+    "peRatioTtm": 37.78,
+    "peAvg3to5Yr": 47.38,
+    "pbRatio": 4.14,
+    "pbAvg3to5Yr": 5.59,
     "roeTtmPct": 10.95,
     "bookValueAdj": 149.38,
     "week52HighAdj": 1285,
@@ -169,7 +184,7 @@
     "managementHead": null,
     "shareRegistrar": "Muktinath Capital Limited",
     "grahamNumber": 234.45,
-    "mfi14": 31.35,
+    "mfi14": 53.1,
     "dividendYieldPct": 0,
     "roaTtmPct": 3.75
   },
@@ -178,6 +193,14 @@
     {
       "title": "NepseAlpha SKHL",
       "uri": "https://nepsealpha.com/stocks/SKHL/info"
+    },
+    {
+      "title": "Mutual Fund Lock-In End Notice",
+      "uri": "https://nepsealpha.com/announcement/mutual-fund-lock-in-end-notice-np-news-alert-skhl2026-08-02"
+    },
+    {
+      "title": "Listing IPO Share",
+      "uri": "https://nepsealpha.com/announcement/listing-ipo-share-np-news-alert-skhl2026-03-25"
     }
   ],
   "warning": null

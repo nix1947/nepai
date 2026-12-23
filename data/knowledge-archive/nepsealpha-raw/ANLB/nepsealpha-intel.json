@@ -3,26 +3,26 @@
   "companyName": "Aatmanirbhar Laghubitta Bittiya Sanstha Limited",
   "searchUrl": "https://nepsealpha.com/search?q=ANLB",
   "infoUrl": "https://nepsealpha.com/stocks/ANLB/info",
-  "fetchedAt": "2026-12-18T08:26:28.262Z",
+  "fetchedAt": "2026-12-23T08:55:00.006Z",
   "sourceMode": "jina_reader_html",
   "sector": "Microfinance",
   "listedDate": "2023-04-30",
   "sentimentToday": null,
-  "ltp": 4840,
-  "changePct": 3.84,
-  "volume": 962,
-  "asOfDate": "2026-12-17",
-  "marketCapNpr": 4332148437,
+  "ltp": 5049,
+  "changePct": 4.1,
+  "volume": 1952,
+  "asOfDate": "2026-12-22",
+  "marketCapNpr": 4519218483,
   "paidUpCapitalNpr": 89507199,
   "week52HighAdj": 7200,
   "week52LowAdj": 4382.5,
   "epsTtm": 80.75,
   "epsReported": 95.37,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 59.94,
-  "peAvg3to5Yr": 151.68,
-  "pbRatio": 12.68,
-  "pbAvg3to5Yr": 10.96,
+  "peRatioTtm": 62.53,
+  "peAvg3to5Yr": 151.36,
+  "pbRatio": 13.22,
+  "pbAvg3to5Yr": 10.97,
   "roeTtmPct": 21.27,
   "bookValueAdj": 381.79,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B62",
-        "unitsLabel": "10K",
-        "estimatedUnits": 10286
+        "unitsLabel": "12K",
+        "estimatedUnits": 11819
       },
       {
         "brokerId": "B60",
         "unitsLabel": "3K",
-        "estimatedUnits": 2650
+        "estimatedUnits": 2788
       },
       {
         "brokerId": "B69",
         "unitsLabel": "2K",
-        "estimatedUnits": 1822
+        "estimatedUnits": 1700
       }
     ],
     "mutualFundHoldingLabel": null,
@@ -253,42 +253,54 @@
       "bodyText": null
     },
     {
+      "title": "Dividend Declaration",
+      "url": "https://nepsealpha.com/announcement/dividend-declaration-np-news-alert-anlb2026-03-26",
+      "publishedDate": "2026-03-26",
+      "bodyText": null
+    },
+    {
       "title": "Deceleration of Annual General Meeting",
       "url": "https://nepsealpha.com/announcement/deceleration-of-annual-general-meeting-np-news-alert-anlb2026-12-15",
       "publishedDate": "2026-12-15",
       "bodyText": null
+    },
+    {
+      "title": "Corporate Governance Report",
+      "url": "https://nepsealpha.com/announcement/corporate-governance-report-np-news-alert-anlb2026-03-26",
+      "publishedDate": "2026-03-26",
+      "bodyText": null
     }
   ],
-  "summary": "Aatmanirbhar Laghubitta Bittiya Sanstha Limited (ANLB) · Microfinance · LTP Rs 4840 (+3.84%) · EPS TTM Rs 80.75 / Reported Rs 95.37 (FY-083-084/Q1) · P/E TTM 59.94x vs 3-5Y Avg 151.68x · P/B 12.68x vs 3-5Y Avg 10.96x · Promoter/Public 67.37%/32.63%",
+  "summary": "Aatmanirbhar Laghubitta Bittiya Sanstha Limited (ANLB) · Microfinance · LTP Rs 5049 (+4.1%) · EPS TTM Rs 80.75 / Reported Rs 95.37 (FY-083-084/Q1) · P/E TTM 62.53x vs 3-5Y Avg 151.36x · P/B 13.22x vs 3-5Y Avg 10.97x · Promoter/Public 67.37%/32.63%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 80.75 (+19.4% YoY), BVPS Rs 381.79.",
     "083-084/Q1 Cumulative: Net Profit Rs 2.13 Cr (+86.14% YoY), Revenue Rs 6.96 Cr (+26.86% YoY).",
     "TTM Profitability (083-084/Q1): ROE 21.27%, ROA 3.52%, Net Margin 29.19%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 832.85 · MFI(14) 52.37 · Dividend Yield 0.31%.",
-    "NepseAlpha Valuation: P/E TTM 59.94x (3-5Y Avg 151.68x), P/B 12.68x (3-5Y Avg 10.96x).",
+    "Quant Signals: Graham Number Rs 832.85 · MFI(14) 68.74 · Dividend Yield 0.3%.",
+    "NepseAlpha Valuation: P/E TTM 62.53x (3-5Y Avg 151.36x), P/B 13.22x (3-5Y Avg 10.97x).",
     "52-Week Book-Close Adj Range: Rs 4382.5 – Rs 7200."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 67.37% / Public Tradable 32.63% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B62 (10K), B60 (3K), B69 (2K).",
+    "Top 3 1Y Net Holding Brokers: B62 (12K), B60 (3K), B69 (2K).",
     "Governance: Management Head Shogat Bir Chaudhari · Registrar BOK Capital Limited.",
     "NepseAlpha Announcement (2026-04-10): Price Adjusted",
     "NepseAlpha Announcement (2026-09-18): Listing 14.25% Bonus Shares",
-    "NepseAlpha Announcement (2026-12-15): Deceleration of Annual General Meeting"
+    "NepseAlpha Announcement (2026-03-26): Dividend Declaration"
   ],
   "extractedMetrics": {
-    "ltp": 4840,
-    "changePct": 3.84,
-    "marketCapNpr": 4332148437,
+    "ltp": 5049,
+    "changePct": 4.1,
+    "marketCapNpr": 4519218483,
     "paidUpCapitalNpr": 89507199,
     "epsTtm": 80.75,
     "epsReported": 95.37,
-    "peRatioTtm": 59.94,
-    "peAvg3to5Yr": 151.68,
-    "pbRatio": 12.68,
-    "pbAvg3to5Yr": 10.96,
+    "peRatioTtm": 62.53,
+    "peAvg3to5Yr": 151.36,
+    "pbRatio": 13.22,
+    "pbAvg3to5Yr": 10.97,
     "roeTtmPct": 21.27,
     "bookValueAdj": 381.79,
     "week52HighAdj": 7200,
@@ -300,8 +312,8 @@
     "managementHead": "Shogat Bir Chaudhari",
     "shareRegistrar": "BOK Capital Limited",
     "grahamNumber": 832.85,
-    "mfi14": 52.37,
-    "dividendYieldPct": 0.31,
+    "mfi14": 68.74,
+    "dividendYieldPct": 0.3,
     "roaTtmPct": 3.52
   },
   "rawTextExcerpt": "On November 29, 2018, Aatmanirbhar Laghubitta Bittiya Sanstha Limited (Aatmanirbhar LBS) was founded under the supervision of Nepal's Ministry of Industry and Commerce Supplies. It functions as a class \"D\" bank in the Lumbini province, having been approved by Nepal Rastra Bank. Its headquarters are located in the Dang district's Ghorahi-Sub-Metropolis-15. It serves the Dang, Banke, and Bardiya districts through 21 branches. Aatmanirbhar LBS was founded by Gramin Mahila Utthan Kendra (Rural Women Development Center-RWDC), which was originally intended to be a non-governmental organization to promote the development of rural women. In 2060 BS, the organization received a license from Nepal Rastra Bank to operate as a financial intermediary institution. Its main objectives were to organize savings groups and provide microloans to low-income households using group collateral. It eventually developed into an independent provider of microfinance services, and in 2019 (2075 BS), under Aatmanirbhar LBS, it was formally recognized as a distinct banking organization. With the goal of empowering people through micro-entrepreneurship and microloans that improve living conditions and livelihoods, the company aims to uplift impoverished rural communities.",
@@ -319,8 +331,16 @@
       "uri": "https://nepsealpha.com/announcement/listing-1425-bonus-shares-np-news-alert-anlb2026-09-18"
     },
     {
+      "title": "Dividend Declaration",
+      "uri": "https://nepsealpha.com/announcement/dividend-declaration-np-news-alert-anlb2026-03-26"
+    },
+    {
       "title": "Deceleration of Annual General Meeting",
       "uri": "https://nepsealpha.com/announcement/deceleration-of-annual-general-meeting-np-news-alert-anlb2026-12-15"
+    },
+    {
+      "title": "Corporate Governance Report",
+      "uri": "https://nepsealpha.com/announcement/corporate-governance-report-np-news-alert-anlb2026-03-26"
     }
   ],
   "warning": null

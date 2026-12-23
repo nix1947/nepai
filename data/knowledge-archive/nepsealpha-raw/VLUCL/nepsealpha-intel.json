@@ -3,26 +3,26 @@
   "companyName": "Vision Lumbini Urja Company Limited",
   "searchUrl": "https://nepsealpha.com/search?q=VLUCL",
   "infoUrl": "https://nepsealpha.com/stocks/VLUCL/info",
-  "fetchedAt": "2026-12-14T03:55:00.919Z",
+  "fetchedAt": "2026-12-23T08:55:09.996Z",
   "sourceMode": "jina_reader_html",
   "sector": "Hydro Power",
   "listedDate": "2023-12-20",
   "sentimentToday": null,
-  "ltp": 300,
-  "changePct": -2.85,
-  "volume": 78125,
-  "asOfDate": "2026-12-11",
-  "marketCapNpr": 5737500000,
+  "ltp": 311,
+  "changePct": 3.67,
+  "volume": 227348,
+  "asOfDate": "2026-12-22",
+  "marketCapNpr": 5947875000,
   "paidUpCapitalNpr": 1912500000,
   "week52HighAdj": 620.9,
-  "week52LowAdj": 300,
+  "week52LowAdj": 297.3,
   "epsTtm": 10.29,
   "epsReported": 2.43,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 29.16,
-  "peAvg3to5Yr": 41.45,
-  "pbRatio": 2.14,
-  "pbAvg3to5Yr": 4.14,
+  "peRatioTtm": 30.23,
+  "peAvg3to5Yr": 41.32,
+  "pbRatio": 2.22,
+  "pbAvg3to5Yr": 4.12,
   "roeTtmPct": 7.7,
   "bookValueAdj": 140.11,
   "generalInfo": {
@@ -42,19 +42,19 @@
     "allSharesPublicUnlocked": true,
     "topBrokers1Y": [
       {
-        "brokerId": "B42",
-        "unitsLabel": "50K",
-        "estimatedUnits": 50369
+        "brokerId": "B58",
+        "unitsLabel": "86K",
+        "estimatedUnits": 85987
       },
       {
-        "brokerId": "B58",
-        "unitsLabel": "50K",
-        "estimatedUnits": 49532
+        "brokerId": "B42",
+        "unitsLabel": "70K",
+        "estimatedUnits": 70022
       },
       {
         "brokerId": "B36",
-        "unitsLabel": "44K",
-        "estimatedUnits": 44207
+        "unitsLabel": "50K",
+        "estimatedUnits": 49885
       }
     ],
     "mutualFundHoldingLabel": "13K",
@@ -241,45 +241,71 @@
   "recentPriceHistory": [],
   "announcements": [
     {
+      "title": "शेयर बिक्री गर्ने मनसाय सम्बन्धी जानकारी",
+      "url": "https://nepsealpha.com/announcement/shayara-bkara-garana-manasaya-samabnathha-janakara-np-news-alert-vlucl2026-12-11",
+      "publishedDate": "2026-12-11",
+      "bodyText": null
+    },
+    {
+      "title": "Regarding Investment",
+      "url": "https://nepsealpha.com/announcement/regarding-investment-np-news-alert-vlucl2026-07-21",
+      "publishedDate": "2026-07-21",
+      "bodyText": null
+    },
+    {
+      "title": "Regarding Information",
+      "url": "https://nepsealpha.com/announcement/regarding-information-np-news-alert-vlucl2026-05-12",
+      "publishedDate": "2026-05-12",
+      "bodyText": null
+    },
+    {
       "title": "Public Notice - Lock-in Period Expiry",
       "url": "https://nepsealpha.com/announcement/public-notice-lock-in-period-expiry-np-news-alert-vlucl2026-10-27",
       "publishedDate": "2026-10-27",
       "bodyText": null
+    },
+    {
+      "title": "Lock-in Period Expiry Notice",
+      "url": "https://nepsealpha.com/announcement/lock-in-period-expiry-notice-np-news-alert-vlucl2026-10-27",
+      "publishedDate": "2026-10-27",
+      "bodyText": null
     }
   ],
-  "summary": "Vision Lumbini Urja Company Limited (VLUCL) · Hydro Power · LTP Rs 300 (-2.85%) · EPS TTM Rs 10.29 / Reported Rs 2.43 (FY-083-084/Q1) · P/E TTM 29.16x vs 3-5Y Avg 41.45x · P/B 2.14x vs 3-5Y Avg 4.14x · 100% Public Free-Float (Lock-in completed)",
+  "summary": "Vision Lumbini Urja Company Limited (VLUCL) · Hydro Power · LTP Rs 311 (+3.67%) · EPS TTM Rs 10.29 / Reported Rs 2.43 (FY-083-084/Q1) · P/E TTM 30.23x vs 3-5Y Avg 41.32x · P/B 2.22x vs 3-5Y Avg 4.12x · 100% Public Free-Float (Lock-in completed)",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 10.29 (+0% YoY), BVPS Rs 140.11.",
     "083-084/Q1 Cumulative: Net Profit Rs 1.16 Cr (+0% YoY), Revenue Rs 19.36 Cr (+99.01% YoY).",
     "TTM Profitability (083-084/Q1): ROE 7.7%, ROA 2.98%, Net Margin 27.29%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 180.08 · MFI(14) 39.64 · Dividend Yield 1.23%.",
-    "NepseAlpha Valuation: P/E TTM 29.16x (3-5Y Avg 41.45x), P/B 2.14x (3-5Y Avg 4.14x).",
-    "52-Week Book-Close Adj Range: Rs 300 – Rs 620.9."
+    "Quant Signals: Graham Number Rs 180.08 · MFI(14) 49.34 · Dividend Yield 1.18%.",
+    "NepseAlpha Valuation: P/E TTM 30.23x (3-5Y Avg 41.32x), P/B 2.22x (3-5Y Avg 4.12x).",
+    "52-Week Book-Close Adj Range: Rs 297.3 – Rs 620.9."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: 100% Public Free-Float (Lock-in completed on 2026-11-20; all shares unified into tradable public pool).",
-    "Top 3 1Y Net Holding Brokers: B42 (50K), B58 (50K), B36 (44K).",
+    "Top 3 1Y Net Holding Brokers: B58 (86K), B42 (70K), B36 (50K).",
     "Mutual Fund Holding: 13K.",
     "Governance: Management Head — · Registrar Muktinath Capital Limited.",
-    "NepseAlpha Announcement (2026-10-27): Public Notice - Lock-in Period Expiry"
+    "NepseAlpha Announcement (2026-12-11): शेयर बिक्री गर्ने मनसाय सम्बन्धी जानकारी",
+    "NepseAlpha Announcement (2026-07-21): Regarding Investment",
+    "NepseAlpha Announcement (2026-05-12): Regarding Information"
   ],
   "extractedMetrics": {
-    "ltp": 300,
-    "changePct": -2.85,
-    "marketCapNpr": 5737500000,
+    "ltp": 311,
+    "changePct": 3.67,
+    "marketCapNpr": 5947875000,
     "paidUpCapitalNpr": 1912500000,
     "epsTtm": 10.29,
     "epsReported": 2.43,
-    "peRatioTtm": 29.16,
-    "peAvg3to5Yr": 41.45,
-    "pbRatio": 2.14,
-    "pbAvg3to5Yr": 4.14,
+    "peRatioTtm": 30.23,
+    "peAvg3to5Yr": 41.32,
+    "pbRatio": 2.22,
+    "pbAvg3to5Yr": 4.12,
     "roeTtmPct": 7.7,
     "bookValueAdj": 140.11,
     "week52HighAdj": 620.9,
-    "week52LowAdj": 300,
+    "week52LowAdj": 297.3,
     "promoterPct": 0,
     "publicPct": 100,
     "lockedPct": 0,
@@ -287,19 +313,35 @@
     "managementHead": null,
     "shareRegistrar": "Muktinath Capital Limited",
     "grahamNumber": 180.08,
-    "mfi14": 39.64,
-    "dividendYieldPct": 1.23,
+    "mfi14": 49.34,
+    "dividendYieldPct": 1.18,
     "roaTtmPct": 2.98
   },
-  "rawTextExcerpt": "Vision Lumbini Urja Company Limited (VLUCL) · Hydro Power · LTP Rs 300 (-2.85%) · EPS TTM Rs 10.29 / Reported Rs 2.43 (FY-083-084/Q1) · P/E TTM 29.16x vs 3-5Y Avg 41.45x · P/B 2.14x vs 3-5Y Avg 4.14x · 100% Public Free-Float (Lock-in completed)",
+  "rawTextExcerpt": "Vision Lumbini Urja Company Limited (VLUCL) · Hydro Power · LTP Rs 311 (+3.67%) · EPS TTM Rs 10.29 / Reported Rs 2.43 (FY-083-084/Q1) · P/E TTM 30.23x vs 3-5Y Avg 41.32x · P/B 2.22x vs 3-5Y Avg 4.12x · 100% Public Free-Float (Lock-in completed)",
   "citations": [
     {
       "title": "NepseAlpha VLUCL",
       "uri": "https://nepsealpha.com/stocks/VLUCL/info"
     },
     {
+      "title": "शेयर बिक्री गर्ने मनसाय सम्बन्धी जानकारी",
+      "uri": "https://nepsealpha.com/announcement/shayara-bkara-garana-manasaya-samabnathha-janakara-np-news-alert-vlucl2026-12-11"
+    },
+    {
+      "title": "Regarding Investment",
+      "uri": "https://nepsealpha.com/announcement/regarding-investment-np-news-alert-vlucl2026-07-21"
+    },
+    {
+      "title": "Regarding Information",
+      "uri": "https://nepsealpha.com/announcement/regarding-information-np-news-alert-vlucl2026-05-12"
+    },
+    {
       "title": "Public Notice - Lock-in Period Expiry",
       "uri": "https://nepsealpha.com/announcement/public-notice-lock-in-period-expiry-np-news-alert-vlucl2026-10-27"
+    },
+    {
+      "title": "Lock-in Period Expiry Notice",
+      "uri": "https://nepsealpha.com/announcement/lock-in-period-expiry-notice-np-news-alert-vlucl2026-10-27"
     }
   ],
   "warning": null

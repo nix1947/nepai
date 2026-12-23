@@ -4,7 +4,7 @@
   "companyName": "8.5% Everest Bank Debenture",
   "sector": "Corporate Debentures",
   "sourceUrl": "https://www.sharesansar.com/company/ebld86",
-  "lastScrapedAt": "2026-12-21T18:59:32.494Z",
+  "lastScrapedAt": "2026-12-23T08:55:38.184Z",
   "counts": {
     "news": 6,
     "events": 3,
@@ -166,6 +166,16 @@
   "rightShares": [],
   "auctions": [],
   "recentPriceHistory": [
+    {
+      "date": "2026-12-22",
+      "open": 1165,
+      "high": 1174,
+      "low": 1165,
+      "close": 1174,
+      "changePct": 2.98,
+      "volume": 600,
+      "turnover": 703775
+    },
     {
       "date": "2026-12-21",
       "open": 1135,
@@ -405,16 +415,6 @@
       "changePct": 1.56,
       "volume": 50,
       "turnover": 54155
-    },
-    {
-      "date": "2026-09-23",
-      "open": 1059,
-      "high": 1059,
-      "low": 1059,
-      "close": 1059,
-      "changePct": -2.84,
-      "volume": 25,
-      "turnover": 26475
     }
   ]
 }

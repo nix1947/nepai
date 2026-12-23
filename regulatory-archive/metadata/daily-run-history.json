@@ -1,5 +1,69 @@
 [
   {
+    "report_date": "2026-12-23",
+    "started_at": "2026-12-23T11:49:00.345945+05:45",
+    "finished_at": "2026-12-23T11:52:41.115895+05:45",
+    "sources": [
+      "cdsc",
+      "nrb",
+      "nia",
+      "sebon"
+    ],
+    "new_count": 0,
+    "updated_count": 0,
+    "unchanged_count": 34,
+    "failed_count": 6,
+    "total_archived_documents": 61,
+    "source_stats": {
+      "cdsc": {
+        "discovered": 40,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "nrb": {
+        "discovered": 35,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 5,
+        "failed": 5,
+        "errors": [
+          "पुस ८ गते रु.२५ अर्बको १ बर्षे नेपाल राष्ट्र बैंक ऋणपत्र निष्कासन सम्बन्धी सूचना: Failed fetching https://www.nrb.org.np/pdm/%e0%a4%aa%e0%a5%81%e0%a4%b8-%e0%a5%ae-%e0%a4%97%e0%a4%a4%e0%a5%87-%e0%a4%b0%e0%a5%81-%e0%a5%a8%e0%a5%ab-%e0%a4%85%e0%a4%b0%e0%a5%8d%e0%a4%ac%e0%a4%95%e0%a5%8b-%e0%a5%a7-%e0%a4%ac%e0%a4%b0%e0%a5%8d/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a5%2581%25e0%25a4%25b8-%25e0%25a5%25ae-%25e0%25a4%2597%25e0%25a4%25a4%25e0%25a5%2587-%25e0%25a4%25b0%25e0%25a5%2581-%25e0%25a5%25a8%25e0%25a5%25ab-%25e0%25a4%2585%25e0%25a4%25b0%25e0%25a5%258d%25e0%25a4%25ac%25e0%25a4%2595%25e0%25a5%258b-%25e0%25a5%25a7-%25e0%25a4%25ac%25e0%25a4%25b0%25e0%25a5%258d after 2 attempts: Remote end closed connection without response",
+          "Invitation for Bids for The Procurement of Repair and Maintenance works of drive: Failed fetching https://www.nrb.org.np/gsd/invitation-for-bids-for-the-procurement-of-repair-and-maintenance-works-of-driver-and-security-guard-building-near-water-tank-at-baluwatar-kathmandu-nrb-works-ncb-07-083-84/?utm_source=rss&utm_medium=rss&utm_campaign=invitation-for-bids-for-the-procurement-of-repair-and-maintenance-works-of-driver-and-security-guard-building-near-water-tank-at-baluwatar-kathmandu-nrb-works-ncb-07-083-84 after 2 attempts: Remote end closed connection without response",
+          "परिपत्र नं. ७. (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इज: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ad-%e0%a4%95-%e0%a4%96-%e0%a4%97-%e0%a5%a8%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%a8/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ad-%25e0%25a4%2595-%25e0%25a4%2596-%25e0%25a4%2597-%25e0%25a5%25a8%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8 after 2 attempts: Remote end closed connection without response",
+          "परिपत्र नं. ६ (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इजा: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ac-%e0%a4%95-%e0%a4%96-%e0%a4%97-%e0%a5%a8%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%a8/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ac-%25e0%25a4%2595-%25e0%25a4%2596-%25e0%25a4%2597-%25e0%25a5%25a8%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8 after 2 attempts: Remote end closed connection without response",
+          "परिपत्र नं. ५ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाह: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ab-%e0%a4%98-%e0%a5%ae%e0%a5%a9%e0%a5%a4%e0%a5%ae%e0%a5%aa-%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ab-%25e0%25a4%2598-%25e0%25a5%25ae%25e0%25a5%25a9%25e0%25a5%25a4%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2 after 2 attempts: Remote end closed connection without response"
+        ]
+      },
+      "nia": {
+        "discovered": 40,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "sebon": {
+        "discovered": 56,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 9,
+        "failed": 1,
+        "errors": [
+          "नेपाल धितोपत्र बोर्डको आर्थिक वर्ष २०८२/८३ को वार्षिक प्रतिवेदन।: Failed fetching https://www.sebon.gov.np/uploads/2026/12/21/B1auPTY7NAbYuGHmriCVTNbFBLD6uvSpu6Y2rUnI.pdf after 2 attempts: Download exceeded 20971520 bytes limit for https://www.sebon.gov.np/uploads/2026/12/21/B1auPTY7NAbYuGHmriCVTNbFBLD6uvSpu6Y2rUnI.pdf"
+        ]
+      }
+    },
+    "tls_notes": [
+      "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+    ],
+    "daily_report_md": "regulatory-archive/daily-reports/2026/12/2026-12-23.md",
+    "daily_report_json": "regulatory-archive/daily-reports/2026/12/2026-12-23.json",
+    "dry_run": false
+  },
+  {
     "report_date": "2026-12-22",
     "started_at": "2026-12-22T12:31:46.809293+05:45",
     "finished_at": "2026-12-22T12:35:34.190382+05:45",

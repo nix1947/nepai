@@ -3,7 +3,7 @@
   "companyName": "CYC Nepal Laghubitta Bittiya Sanstha Limited",
   "sector": "Microfinance",
   "sectorGroup": "Microfinance",
-  "updatedAt": "2026-12-12T05:59:15.895Z",
+  "updatedAt": "2026-12-24T19:02:41.030Z",
   "records": [
     {
       "id": "CYCL:2083/84:Q1",
@@ -16,7 +16,7 @@
       "periodLabel": "Q1 FY 2083/84",
       "sortKey": 20831,
       "publicationDate": null,
-      "collectionDate": "2026-11-27T08:31:12.173Z",
+      "collectionDate": "2026-12-24T19:02:41.029Z",
       "dataSource": "ShareSansar",
       "sourceUrl": "https://www.sharesansar.com/company/cycl",
       "validationStatus": "Verified",
@@ -1162,5 +1162,11 @@
       "lineItemsCount": 0
     }
   ],
-  "officialSources": []
+  "officialSources": [
+    {
+      "title": "CYCL ShareSansar Financials",
+      "uri": "https://www.sharesansar.com/company/cycl",
+      "category": "NEPSE Portal"
+    }
+  ]
 }

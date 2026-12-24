@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T11:52:41.115966+05:45",
+  "updated_at": "2026-12-24T11:57:21.237957+05:45",
   "hashes": {
     "d633c0e1a52e3f2df059fdb192df8c682b2208229b3c0e7033e3432af7c384cd": {
       "doc_id": "cdsc-62ba469d25dd",
@@ -270,9 +270,73 @@
       "doc_id": "nrb-43bc79c512a6",
       "version": "v1",
       "collected_at": "2026-12-22T12:33:11.124844+05:45"
+    },
+    "bca6b5a33dc1ea8d2d9e7708713b2a4801734b4021bde8a4e92644ee6a99bfef": {
+      "doc_id": "nrb-1f4e91462f59",
+      "version": "v1",
+      "collected_at": "2026-12-24T11:54:54.056425+05:45"
+    },
+    "94d252ccf1155b215ae1534164b8b67e0a35649b4224c82d50b359030bb13e49": {
+      "doc_id": "nrb-b7505ab72db2",
+      "version": "v1",
+      "collected_at": "2026-12-24T11:55:00.275889+05:45"
+    },
+    "60595af11ed6455e2b56f7422edd256c228ce7cdb3e3f2b833072b6009f04abf": {
+      "doc_id": "nrb-1d41619ca29a",
+      "version": "v1",
+      "collected_at": "2026-12-24T11:55:04.528714+05:45"
+    },
+    "57fe52c0b29595f3a1b4ea43a226191beffb73944569b71c05eb0e8c8ba208ff": {
+      "doc_id": "nrb-b8355b214e83",
+      "version": "v1",
+      "collected_at": "2026-12-24T11:55:10.104412+05:45"
     }
   },
   "items": [
+    {
+      "doc_id": "nrb-1d41619ca29a",
+      "source_id": "nrb",
+      "title": "पुस ८ गते रु.२५ अर्बको १ बर्षे नेपाल राष्ट्र बैंक ऋणपत्र निष्कासन सम्बन्धी सूचना ।",
+      "published_date_ad": "2026-12-23",
+      "published_date_bs": "2083-09-08",
+      "latest_version": "v1",
+      "latest_sha256": "60595af11ed6455e2b56f7422edd256c228ce7cdb3e3f2b833072b6009f04abf",
+      "archive_rel_dir": "nrb/2026/12/nrb-1d41619ca29a-notice",
+      "last_updated_at": "2026-12-24T11:55:04.528714+05:45"
+    },
+    {
+      "doc_id": "nrb-b7505ab72db2",
+      "source_id": "nrb",
+      "title": "अनलाइन (online) दरखास्त फारामको अपुग कागजात सम्बन्धी सूचना (२०८३/०९/०८)",
+      "published_date_ad": "2026-12-23",
+      "published_date_bs": "2083-09-08",
+      "latest_version": "v1",
+      "latest_sha256": "94d252ccf1155b215ae1534164b8b67e0a35649b4224c82d50b359030bb13e49",
+      "archive_rel_dir": "nrb/2026/12/nrb-b7505ab72db2-online",
+      "last_updated_at": "2026-12-24T11:55:00.275889+05:45"
+    },
+    {
+      "doc_id": "nrb-1f4e91462f59",
+      "source_id": "nrb",
+      "title": "सूचना नं. १३/०८३ –८४ : राजस्व संकलन सम्बन्धी आवश्यक बैंकिङ सेवा सुचारु गर्ने सम्बन्धमा ।",
+      "published_date_ad": "2026-12-23",
+      "published_date_bs": "2083-09-08",
+      "latest_version": "v1",
+      "latest_sha256": "bca6b5a33dc1ea8d2d9e7708713b2a4801734b4021bde8a4e92644ee6a99bfef",
+      "archive_rel_dir": "nrb/2026/12/nrb-1f4e91462f59-notice",
+      "last_updated_at": "2026-12-24T11:54:54.056425+05:45"
+    },
+    {
+      "doc_id": "nrb-b8355b214e83",
+      "source_id": "nrb",
+      "title": "Invitation for Bids for The Procurement of Repair and Maintenance works of driver and security guard building (near water tank) at Baluwatar, Kathmandu (NRB/WORKS/NCB/07/083/84)",
+      "published_date_ad": "2026-12-22",
+      "published_date_bs": "2083-09-07",
+      "latest_version": "v1",
+      "latest_sha256": "57fe52c0b29595f3a1b4ea43a226191beffb73944569b71c05eb0e8c8ba208ff",
+      "archive_rel_dir": "nrb/2026/12/nrb-b8355b214e83-invitation-for-bids-for-the-procurement-of",
+      "last_updated_at": "2026-12-24T11:55:10.104412+05:45"
+    },
     {
       "doc_id": "nrb-a557761ac91e",
       "source_id": "nrb",

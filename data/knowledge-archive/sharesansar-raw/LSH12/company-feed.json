@@ -4,16 +4,16 @@
   "companyName": "LS Horizon 12",
   "sector": "Mutual Fund",
   "sourceUrl": "https://www.sharesansar.com/company/lsh12",
-  "lastScrapedAt": "2026-12-18T08:26:19.072Z",
+  "lastScrapedAt": "2026-12-24T09:03:56.000Z",
   "counts": {
     "news": 18,
     "events": 3,
-    "announcements": 12,
+    "announcements": 13,
     "dividends": 0,
     "agms": 0,
     "rightShares": 0,
     "auctions": 0,
-    "archivedArticleBodies": 16
+    "archivedArticleBodies": 17
   },
   "news": [
     {
@@ -233,6 +233,16 @@
   ],
   "announcements": [
     {
+      "id": "5e70743014",
+      "category": "announcement",
+      "title": "LS Capital Limited has published the “LS Horizon 12” Net Asset Value (NAV) till Mangsir, 2083.",
+      "slug": "ls-capital-limited-has-published-the-ls-horizon-12-net-asset-value-nav-till-mangsir-2083-2026-12-23",
+      "url": "https://www.sharesansar.com/announcementdetail/ls-capital-limited-has-published-the-ls-horizon-12-net-asset-value-nav-till-mangsir-2083-2026-12-23",
+      "publishedDate": "2026-12-23",
+      "bodyText": "LS Capital Limited has published the “LS Horizon 12” Net Asset Value (NAV) till Mangsir, 2083.",
+      "attachedFileUrls": []
+    },
+    {
       "id": "21b60b9e5f",
       "category": "announcement",
       "title": "LS Capital Limited has published the “LS Horizon 12” Net Asset Value (NAV) till Kartik, 2083.",
@@ -358,6 +368,46 @@
   "rightShares": [],
   "auctions": [],
   "recentPriceHistory": [
+    {
+      "date": "2026-12-23",
+      "open": 9.05,
+      "high": 9.38,
+      "low": 9.05,
+      "close": 9.38,
+      "changePct": 3.65,
+      "volume": 2400,
+      "turnover": 22398
+    },
+    {
+      "date": "2026-12-22",
+      "open": 9.01,
+      "high": 9.28,
+      "low": 9.01,
+      "close": 9.05,
+      "changePct": -0.33,
+      "volume": 5900,
+      "turnover": 53204
+    },
+    {
+      "date": "2026-12-21",
+      "open": 8.57,
+      "high": 9.23,
+      "low": 8.57,
+      "close": 9.08,
+      "changePct": 0.67,
+      "volume": 900,
+      "turnover": 8105
+    },
+    {
+      "date": "2026-12-18",
+      "open": 9.22,
+      "high": 9.22,
+      "low": 9.01,
+      "close": 9.02,
+      "changePct": -4.85,
+      "volume": 1600,
+      "turnover": 14511
+    },
     {
       "date": "2026-12-17",
       "open": 8.96,
@@ -567,46 +617,6 @@
       "changePct": -1.51,
       "volume": 1350,
       "turnover": 12319.5
-    },
-    {
-      "date": "2026-11-18",
-      "open": 9.22,
-      "high": 9.27,
-      "low": 9.22,
-      "close": 9.27,
-      "changePct": 0.54,
-      "volume": 1720,
-      "turnover": 15877.6
-    },
-    {
-      "date": "2026-11-17",
-      "open": 9,
-      "high": 9.22,
-      "low": 9,
-      "close": 9.22,
-      "changePct": 0.22,
-      "volume": 2800,
-      "turnover": 25781
-    },
-    {
-      "date": "2026-11-13",
-      "open": 9.2,
-      "high": 9.25,
-      "low": 9.06,
-      "close": 9.2,
-      "changePct": -0.54,
-      "volume": 2800,
-      "turnover": 25781
-    },
-    {
-      "date": "2026-11-06",
-      "open": 9.21,
-      "high": 9.25,
-      "low": 9.21,
-      "close": 9.25,
-      "changePct": 0.54,
-      "volume": 2800,
-      "turnover": 25890
     }
   ]
 }

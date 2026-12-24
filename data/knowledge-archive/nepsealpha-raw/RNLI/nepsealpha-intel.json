@@ -3,15 +3,15 @@
   "companyName": "Reliable Nepal Life Insurance Limited",
   "searchUrl": "https://nepsealpha.com/search?q=RNLI",
   "infoUrl": "https://nepsealpha.com/stocks/RNLI/info",
-  "fetchedAt": "2026-12-16T21:16:45.524Z",
+  "fetchedAt": "2026-12-24T09:04:33.024Z",
   "sourceMode": "jina_reader_html",
   "sector": "Life Insurance",
   "listedDate": "2023-09-13",
   "sentimentToday": null,
   "ltp": 443,
-  "changePct": 0.45,
-  "volume": 5791,
-  "asOfDate": "2026-12-16",
+  "changePct": 2.55,
+  "volume": 64056,
+  "asOfDate": "2026-12-23",
   "marketCapNpr": 23021824000,
   "paidUpCapitalNpr": 5196800000,
   "week52HighAdj": 520.2,
@@ -20,7 +20,7 @@
   "epsReported": 17.63,
   "epsReportedPeriod": "FY-083-084/Q1",
   "peRatioTtm": 41.62,
-  "peAvg3to5Yr": 44.27,
+  "peAvg3to5Yr": 44.25,
   "pbRatio": 2.91,
   "pbAvg3to5Yr": 3.09,
   "roeTtmPct": 7.13,
@@ -42,19 +42,19 @@
     "allSharesPublicUnlocked": false,
     "topBrokers1Y": [
       {
-        "brokerId": "B66",
-        "unitsLabel": "135K",
-        "estimatedUnits": 134782
+        "brokerId": "B20",
+        "unitsLabel": "139K",
+        "estimatedUnits": 139006
       },
       {
-        "brokerId": "B20",
-        "unitsLabel": "100K",
-        "estimatedUnits": 99924
+        "brokerId": "B66",
+        "unitsLabel": "132K",
+        "estimatedUnits": 132069
       },
       {
         "brokerId": "B75",
-        "unitsLabel": "85K",
-        "estimatedUnits": 84652
+        "unitsLabel": "87K",
+        "estimatedUnits": 87215
       }
     ],
     "mutualFundHoldingLabel": "695K",
@@ -239,67 +239,33 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Share Sell",
-      "url": "https://nepsealpha.com/announcement/share-sell-np-news-alert-rnli2026-11-19",
-      "publishedDate": "2026-11-19",
-      "bodyText": null
-    },
-    {
-      "title": "Share Ratio",
-      "url": "https://nepsealpha.com/announcement/share-ratio-np-news-alert-rnli2026-09-15",
-      "publishedDate": "2026-09-15",
-      "bodyText": null
-    },
-    {
-      "title": "Lock-In Period",
-      "url": "https://nepsealpha.com/announcement/lock-in-period-np-news-alert-rnli2026-07-10",
-      "publishedDate": "2026-07-10",
-      "bodyText": null
-    },
-    {
-      "title": "Director Appointment",
-      "url": "https://nepsealpha.com/announcement/director-appointment-np-news-alert-rnli2025-12-23",
-      "publishedDate": "2025-12-23",
-      "bodyText": null
-    },
-    {
-      "title": "Audit Committee",
-      "url": "https://nepsealpha.com/announcement/audit-committee-np-news-alert-rnli2026-07-16",
-      "publishedDate": "2026-07-16",
-      "bodyText": null
-    }
-  ],
-  "summary": "Reliable Nepal Life Insurance Limited (RNLI) · Life Insurance · LTP Rs 443 (+0.45%) · EPS TTM Rs 10.64 / Reported Rs 17.63 (FY-083-084/Q1) · P/E TTM 41.62x vs 3-5Y Avg 44.27x · P/B 2.91x vs 3-5Y Avg 3.09x · Promoter/Public 70%/30%",
+  "announcements": [],
+  "summary": "Reliable Nepal Life Insurance Limited (RNLI) · Life Insurance · LTP Rs 443 (+2.55%) · EPS TTM Rs 10.64 / Reported Rs 17.63 (FY-083-084/Q1) · P/E TTM 41.62x vs 3-5Y Avg 44.25x · P/B 2.91x vs 3-5Y Avg 3.09x · Promoter/Public 70%/30%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 10.64 (-12.1% YoY), BVPS Rs 152.45.",
     "083-084/Q1 Cumulative: Net Profit Rs 22.91 Cr (-11.39% YoY), Revenue Rs 186.27 Cr (+23.06% YoY).",
     "TTM Profitability (083-084/Q1): ROE 7.13%, ROA 2.21%, Net Margin 7.92%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 191.08 · MFI(14) 48.65 · Dividend Yield 2.71%.",
-    "NepseAlpha Valuation: P/E TTM 41.62x (3-5Y Avg 44.27x), P/B 2.91x (3-5Y Avg 3.09x).",
+    "Quant Signals: Graham Number Rs 191.08 · MFI(14) 36.11 · Dividend Yield 2.71%.",
+    "NepseAlpha Valuation: P/E TTM 41.62x (3-5Y Avg 44.25x), P/B 2.91x (3-5Y Avg 3.09x).",
     "52-Week Book-Close Adj Range: Rs 406.5 – Rs 520.2."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 70% / Public Tradable 30% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B66 (135K), B20 (100K), B75 (85K).",
+    "Top 3 1Y Net Holding Brokers: B20 (139K), B66 (132K), B75 (87K).",
     "Mutual Fund Holding: 695K.",
-    "Governance: Management Head Narayan B. Lohani · Registrar Reliable Nepal Life Insurance Limited.",
-    "NepseAlpha Announcement (2026-11-19): Share Sell",
-    "NepseAlpha Announcement (2026-09-15): Share Ratio",
-    "NepseAlpha Announcement (2026-07-10): Lock-In Period"
+    "Governance: Management Head Narayan B. Lohani · Registrar Reliable Nepal Life Insurance Limited."
   ],
   "extractedMetrics": {
     "ltp": 443,
-    "changePct": 0.45,
+    "changePct": 2.55,
     "marketCapNpr": 23021824000,
     "paidUpCapitalNpr": 5196800000,
     "epsTtm": 10.64,
     "epsReported": 17.63,
     "peRatioTtm": 41.62,
-    "peAvg3to5Yr": 44.27,
+    "peAvg3to5Yr": 44.25,
     "pbRatio": 2.91,
     "pbAvg3to5Yr": 3.09,
     "roeTtmPct": 7.13,
@@ -313,7 +279,7 @@
     "managementHead": "Narayan B. Lohani",
     "shareRegistrar": "Reliable Nepal Life Insurance Limited",
     "grahamNumber": 191.08,
-    "mfi14": 48.65,
+    "mfi14": 36.11,
     "dividendYieldPct": 2.71,
     "roaTtmPct": 2.21
   },
@@ -322,26 +288,6 @@
     {
       "title": "NepseAlpha RNLI",
       "uri": "https://nepsealpha.com/stocks/RNLI/info"
-    },
-    {
-      "title": "Share Sell",
-      "uri": "https://nepsealpha.com/announcement/share-sell-np-news-alert-rnli2026-11-19"
-    },
-    {
-      "title": "Share Ratio",
-      "uri": "https://nepsealpha.com/announcement/share-ratio-np-news-alert-rnli2026-09-15"
-    },
-    {
-      "title": "Lock-In Period",
-      "uri": "https://nepsealpha.com/announcement/lock-in-period-np-news-alert-rnli2026-07-10"
-    },
-    {
-      "title": "Director Appointment",
-      "uri": "https://nepsealpha.com/announcement/director-appointment-np-news-alert-rnli2025-12-23"
-    },
-    {
-      "title": "Audit Committee",
-      "uri": "https://nepsealpha.com/announcement/audit-committee-np-news-alert-rnli2026-07-16"
     }
   ],
   "warning": null

@@ -4,7 +4,7 @@
   "companyName": "11% LBBL Debenture 2089",
   "sector": "Corporate Debentures",
   "sourceUrl": "https://www.sharesansar.com/company/lbbld89",
-  "lastScrapedAt": "2026-12-15T21:50:04.566Z",
+  "lastScrapedAt": "2026-12-24T09:04:04.164Z",
   "counts": {
     "news": 8,
     "events": 3,
@@ -158,6 +158,26 @@
   "rightShares": [],
   "auctions": [],
   "recentPriceHistory": [
+    {
+      "date": "2026-12-23",
+      "open": 1343.5,
+      "high": 1344.1,
+      "low": 1343.5,
+      "close": 1344,
+      "changePct": 2.99,
+      "volume": 175,
+      "turnover": 235190
+    },
+    {
+      "date": "2026-12-22",
+      "open": 1305,
+      "high": 1305,
+      "low": 1305,
+      "close": 1305,
+      "changePct": -2.81,
+      "volume": 25,
+      "turnover": 32625
+    },
     {
       "date": "2026-12-15",
       "open": 1342.7,
@@ -387,26 +407,6 @@
       "changePct": 0.23,
       "volume": 205,
       "turnover": 267650.5
-    },
-    {
-      "date": "2026-07-15",
-      "open": 1305,
-      "high": 1305,
-      "low": 1305,
-      "close": 1305,
-      "changePct": 0,
-      "volume": 5,
-      "turnover": 6525
-    },
-    {
-      "date": "2026-07-14",
-      "open": 1318,
-      "high": 1318,
-      "low": 1305,
-      "close": 1305,
-      "changePct": -0.76,
-      "volume": 60966,
-      "turnover": 80214672.5
     }
   ]
 }

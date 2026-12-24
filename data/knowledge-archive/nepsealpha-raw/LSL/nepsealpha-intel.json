@@ -3,26 +3,26 @@
   "companyName": "Laxmi Sunrise Bank Limited",
   "searchUrl": "https://nepsealpha.com/search?q=LSL",
   "infoUrl": "https://nepsealpha.com/stocks/LSL/info",
-  "fetchedAt": "2026-12-02T11:01:39.637Z",
+  "fetchedAt": "2026-12-24T09:04:24.512Z",
   "sourceMode": "jina_reader_html",
   "sector": "Commercial Banks",
   "listedDate": "2017-03-28",
   "sentimentToday": null,
-  "ltp": 280.5,
-  "changePct": -0.5,
-  "volume": 266747,
-  "asOfDate": "2026-12-02",
-  "marketCapNpr": 78877222188,
+  "ltp": 291.9,
+  "changePct": 2.78,
+  "volume": 527526,
+  "asOfDate": "2026-12-23",
+  "marketCapNpr": 82082927475,
   "paidUpCapitalNpr": 28120221814,
-  "week52HighAdj": 281.9,
+  "week52HighAdj": 291.9,
   "week52LowAdj": 194.29,
   "epsTtm": 12.23,
   "epsReported": 9.76,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 22.94,
-  "peAvg3to5Yr": 22.51,
-  "pbRatio": 1.65,
-  "pbAvg3to5Yr": 1.22,
+  "peRatioTtm": 23.87,
+  "peAvg3to5Yr": 22.52,
+  "pbRatio": 1.72,
+  "pbAvg3to5Yr": 1.23,
   "roeTtmPct": 7.43,
   "bookValueAdj": 169.52,
   "generalInfo": {
@@ -42,23 +42,23 @@
     "allSharesPublicUnlocked": false,
     "topBrokers1Y": [
       {
-        "brokerId": "B33",
-        "unitsLabel": "691K",
-        "estimatedUnits": 691103
-      },
-      {
         "brokerId": "B50",
-        "unitsLabel": "678K",
-        "estimatedUnits": 677935
+        "unitsLabel": "902K",
+        "estimatedUnits": 902183
       },
       {
-        "brokerId": "B14",
-        "unitsLabel": "594K",
-        "estimatedUnits": 594041
+        "brokerId": "B33",
+        "unitsLabel": "682K",
+        "estimatedUnits": 681699
+      },
+      {
+        "brokerId": "B77",
+        "unitsLabel": "533K",
+        "estimatedUnits": 533362
       }
     ],
-    "mutualFundHoldingLabel": "1.75M",
-    "mutualFundUnits": 1748185
+    "mutualFundHoldingLabel": "1.87M",
+    "mutualFundUnits": 1868166
   },
   "quarterlyPerformance": [
     {
@@ -224,7 +224,7 @@
       "roaTtmPct": 0.7,
       "netMarginTtmPct": 13.15,
       "assetTurnoverTtmPct": 5.32,
-      "epsTtm": 12.84,
+      "epsTtm": 12.23,
       "epsTtmYoyPct": -12.13,
       "bvps": 169.52,
       "bvpsYoyPct": 5.9,
@@ -239,109 +239,55 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Price Adjusted",
-      "url": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-lsl2026-11-29",
-      "publishedDate": "2026-11-29",
-      "bodyText": null
-    },
-    {
-      "title": "Price Adjusted",
-      "url": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-lsl2025-12-16",
-      "publishedDate": "2025-12-16",
-      "bodyText": null
-    },
-    {
-      "title": "Listing 10% Bonus Shares",
-      "url": "https://nepsealpha.com/announcement/listing-10-bonus-shares-np-news-alert-lsl2026-03-20",
-      "publishedDate": "2026-03-20",
-      "bodyText": null
-    },
-    {
-      "title": "Dividend declaration",
-      "url": "https://nepsealpha.com/announcement/dividend-declaration-np-news-alert-lsl2026-11-01",
-      "publishedDate": "2026-11-01",
-      "bodyText": null
-    },
-    {
-      "title": "Auditor appointment",
-      "url": "https://nepsealpha.com/announcement/auditor-appointment-np-news-alert-lsl2026-01-02",
-      "publishedDate": "2026-01-02",
-      "bodyText": null
-    }
-  ],
-  "summary": "Laxmi Sunrise Bank Limited (LSL) · Commercial Banks · LTP Rs 280.5 (-0.5%) · EPS TTM Rs 12.23 / Reported Rs 9.76 (FY-083-084/Q1) · P/E TTM 22.94x vs 3-5Y Avg 22.51x · P/B 1.65x vs 3-5Y Avg 1.22x · Promoter/Public 51.05%/48.95%",
+  "announcements": [],
+  "summary": "Laxmi Sunrise Bank Limited (LSL) · Commercial Banks · LTP Rs 291.9 (+2.78%) · EPS TTM Rs 12.23 / Reported Rs 9.76 (FY-083-084/Q1) · P/E TTM 23.87x vs 3-5Y Avg 22.52x · P/B 1.72x vs 3-5Y Avg 1.23x · Promoter/Public 51.05%/48.95%",
   "quarterlySignals": [
-    "NepseAlpha 083-084/Q1: EPS TTM Rs 12.84 (-12.13% YoY), BVPS Rs 169.52.",
+    "NepseAlpha 083-084/Q1: EPS TTM Rs 12.23 (-12.13% YoY), BVPS Rs 169.52.",
     "083-084/Q1 Cumulative: Net Profit Rs 65.34 Cr (+96.61% YoY), Revenue Rs 644.88 Cr (-3.89% YoY).",
     "TTM Profitability (083-084/Q1): ROE 7.43%, ROA 0.7%, Net Margin 13.15%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 215.95 · MFI(14) 65.1 · Dividend Yield 1.78%.",
-    "NepseAlpha Valuation: P/E TTM 22.94x (3-5Y Avg 22.51x), P/B 1.65x (3-5Y Avg 1.22x).",
-    "52-Week Book-Close Adj Range: Rs 194.29 – Rs 281.9."
+    "Quant Signals: Graham Number Rs 215.95 · MFI(14) 56.57 · Dividend Yield 1.8%.",
+    "NepseAlpha Valuation: P/E TTM 23.87x (3-5Y Avg 22.52x), P/B 1.72x (3-5Y Avg 1.23x).",
+    "52-Week Book-Close Adj Range: Rs 194.29 – Rs 291.9."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 51.05% / Public Tradable 48.95% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B33 (691K), B50 (678K), B14 (594K).",
-    "Mutual Fund Holding: 1.75M.",
-    "Governance: Management Head Mr. Sumod Bhattarai · Registrar Laxmi Sunrise Bank Limited.",
-    "NepseAlpha Announcement (2026-11-29): Price Adjusted",
-    "NepseAlpha Announcement (2025-12-16): Price Adjusted",
-    "NepseAlpha Announcement (2026-03-20): Listing 10% Bonus Shares"
+    "Top 3 1Y Net Holding Brokers: B50 (902K), B33 (682K), B77 (533K).",
+    "Mutual Fund Holding: 1.87M.",
+    "Governance: Management Head Mr. Sumod Bhattarai · Registrar Laxmi Sunrise Bank Limited."
   ],
   "extractedMetrics": {
-    "ltp": 280.5,
-    "changePct": -0.5,
-    "marketCapNpr": 78877222188,
+    "ltp": 291.9,
+    "changePct": 2.78,
+    "marketCapNpr": 82082927475,
     "paidUpCapitalNpr": 28120221814,
     "epsTtm": 12.23,
     "epsReported": 9.76,
-    "peRatioTtm": 22.94,
-    "peAvg3to5Yr": 22.51,
-    "pbRatio": 1.65,
-    "pbAvg3to5Yr": 1.22,
+    "peRatioTtm": 23.87,
+    "peAvg3to5Yr": 22.52,
+    "pbRatio": 1.72,
+    "pbAvg3to5Yr": 1.23,
     "roeTtmPct": 7.43,
     "bookValueAdj": 169.52,
-    "week52HighAdj": 281.9,
+    "week52HighAdj": 291.9,
     "week52LowAdj": 194.29,
     "promoterPct": 51.05,
     "publicPct": 48.95,
     "lockedPct": 0,
-    "mutualFundUnits": 1748185,
+    "mutualFundUnits": 1868166,
     "managementHead": "Mr. Sumod Bhattarai",
     "shareRegistrar": "Laxmi Sunrise Bank Limited",
     "grahamNumber": 215.95,
-    "mfi14": 65.1,
-    "dividendYieldPct": 1.78,
+    "mfi14": 56.57,
+    "dividendYieldPct": 1.8,
     "roaTtmPct": 0.7
   },
-  "rawTextExcerpt": "Laxmi Sunrise Bank Limited (LSL) · Commercial Banks · LTP Rs 280.5 (-0.5%) · EPS TTM Rs 12.23 / Reported Rs 9.76 (FY-083-084/Q1) · P/E TTM 22.94x vs 3-5Y Avg 22.51x · P/B 1.65x vs 3-5Y Avg 1.22x · Promoter/Public 51.05%/48.95%",
+  "rawTextExcerpt": "Laxmi Sunrise Bank Limited (LSL) · Commercial Banks · LTP Rs 291.9 (+2.78%) · EPS TTM Rs 12.23 / Reported Rs 9.76 (FY-083-084/Q1) · P/E TTM 23.87x vs 3-5Y Avg 22.52x · P/B 1.72x vs 3-5Y Avg 1.23x · Promoter/Public 51.05%/48.95%",
   "citations": [
     {
       "title": "NepseAlpha LSL",
       "uri": "https://nepsealpha.com/stocks/LSL/info"
-    },
-    {
-      "title": "Price Adjusted",
-      "uri": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-lsl2026-11-29"
-    },
-    {
-      "title": "Price Adjusted",
-      "uri": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-lsl2025-12-16"
-    },
-    {
-      "title": "Listing 10% Bonus Shares",
-      "uri": "https://nepsealpha.com/announcement/listing-10-bonus-shares-np-news-alert-lsl2026-03-20"
-    },
-    {
-      "title": "Dividend declaration",
-      "uri": "https://nepsealpha.com/announcement/dividend-declaration-np-news-alert-lsl2026-11-01"
-    },
-    {
-      "title": "Auditor appointment",
-      "uri": "https://nepsealpha.com/announcement/auditor-appointment-np-news-alert-lsl2026-01-02"
     }
   ],
   "warning": null

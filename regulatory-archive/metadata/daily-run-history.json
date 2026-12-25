@@ -1,5 +1,63 @@
 [
   {
+    "report_date": "2026-12-25",
+    "started_at": "2026-12-25T11:48:00.195915+05:45",
+    "finished_at": "2026-12-25T11:51:37.509303+05:45",
+    "sources": [
+      "cdsc",
+      "nrb",
+      "nia",
+      "sebon"
+    ],
+    "new_count": 0,
+    "updated_count": 0,
+    "unchanged_count": 39,
+    "failed_count": 1,
+    "total_archived_documents": 65,
+    "source_stats": {
+      "cdsc": {
+        "discovered": 40,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "nrb": {
+        "discovered": 34,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "nia": {
+        "discovered": 40,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 10,
+        "failed": 0,
+        "errors": []
+      },
+      "sebon": {
+        "discovered": 56,
+        "new": 0,
+        "updated": 0,
+        "unchanged": 9,
+        "failed": 1,
+        "errors": [
+          "नेपाल धितोपत्र बोर्डको आर्थिक वर्ष २०८२/८३ को वार्षिक प्रतिवेदन।: Failed fetching https://www.sebon.gov.np/uploads/2026/12/21/B1auPTY7NAbYuGHmriCVTNbFBLD6uvSpu6Y2rUnI.pdf after 2 attempts: Download exceeded 20971520 bytes limit for https://www.sebon.gov.np/uploads/2026/12/21/B1auPTY7NAbYuGHmriCVTNbFBLD6uvSpu6Y2rUnI.pdf"
+        ]
+      }
+    },
+    "tls_notes": [
+      "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+    ],
+    "daily_report_md": "regulatory-archive/daily-reports/2026/12/2026-12-25.md",
+    "daily_report_json": "regulatory-archive/daily-reports/2026/12/2026-12-25.json",
+    "dry_run": false
+  },
+  {
     "report_date": "2026-12-24",
     "started_at": "2026-12-24T11:53:49.071242+05:45",
     "finished_at": "2026-12-24T11:57:21.237913+05:45",

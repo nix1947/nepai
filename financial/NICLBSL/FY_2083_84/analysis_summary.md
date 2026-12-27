@@ -1,6 +1,6 @@
 # NICLBSL — FY 2083/84 Financial Distillation
-- Updated: 2026-12-21T02:20:42+05:45 (Asia/Kathmandu)
-- Document: Quarterly Report · Hash: `c2f80e1e780d` · Validation: Verified
+- Updated: 2026-12-28T03:13:55+05:45 (Asia/Kathmandu)
+- Document: Quarterly Report · Hash: `d968b12f364f` · Validation: Verified
 - Verdict: **High Risk – Avoid Further Consideration**
 
 ## Major Surprises & Hidden Opportunities

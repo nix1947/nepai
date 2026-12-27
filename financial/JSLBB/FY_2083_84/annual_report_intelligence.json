@@ -1,0 +1,223 @@
+{
+  "symbol": "JSLBB",
+  "latestFiscalYear": "2083/84",
+  "generatedAt": "2026-12-28T03:13:55+05:45",
+  "modelUsed": "gemini-3.1-flash-lite",
+  "searchGrounded": false,
+  "majorSurprises": [],
+  "hiddenOpportunities": [
+    {
+      "id": "JSLBB:audit-opp-0",
+      "title": "Sector Consolidation",
+      "category": "hidden_opportunity",
+      "sentiment": "positive",
+      "severity": "medium",
+      "shortExplanation": "Potential for M&A activity to optimize operational costs.",
+      "whyInvestorsCare": "Potential fundamental catalyst identified in company filings and sector disclosures.",
+      "fiscalYear": "2083/84",
+      "reportingPeriod": "Q1 FY 2081/82",
+      "sourceReport": "Filing Search",
+      "pageOrSection": "Regulatory push for mergers",
+      "supportingEvidence": "Regulatory push for mergers",
+      "financialImpact": "Can expand future revenue or asset utilization.",
+      "valuationImpact": "Upside optionality if execution materializes.",
+      "confidence": "low",
+      "dateIdentified": "2026-11-26",
+      "factType": "AI Interpretation"
+    }
+  ],
+  "criticalInformation": [
+    {
+      "id": "JSLBB:regulatory-capital-npl",
+      "title": "Regulatory Capital & Credit Quality Snapshot",
+      "category": "critical_info",
+      "sentiment": "negative",
+      "severity": "high",
+      "shortExplanation": "Reported NPL: 19.15% · CAR: 8.24%.",
+      "whyInvestorsCare": "NRB capital adequacy and NPL directly govern BFI dividend approvals and loan growth capacity.",
+      "fiscalYear": "2083/84",
+      "reportingPeriod": "Q1 FY 2083/84",
+      "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+      "pageOrSection": "NRB Regulatory Key Ratios",
+      "supportingEvidence": "ShareSansar quarterly ratio disclosure.",
+      "financialImpact": "Dictates loan-loss provisioning and distributable retained earnings.",
+      "valuationImpact": "Key driver for P/B multiple expansion or discount.",
+      "confidence": "high",
+      "dateIdentified": "2026-11-27",
+      "factType": "Reported Fact"
+    }
+  ],
+  "redFlags": [
+    {
+      "id": "JSLBB:npl-2083_84",
+      "title": "Elevated Non-Performing Loans (19.15%)",
+      "flagType": "Asset Quality / Credit Risk",
+      "riskLevel": "Critical",
+      "shortExplanation": "Reported NPL ratio reached 19.15% in FY 2083/84.",
+      "supportingEvidence": "NPL Ratio = 19.15%.",
+      "financialImplications": "Higher loan-loss provisioning compresses distributable equity and capital buffers.",
+      "fiscalYear": "2083/84",
+      "reportingPeriod": "FY 2083/84",
+      "sourceReport": "FY 2083/84 Key Ratios",
+      "pageOrSection": "Asset Quality",
+      "confidence": "high",
+      "dateIdentified": "2026-12-28",
+      "verificationDisclaimer": "Verify audited provisioning coverage in the official NRB/NEPSE filing."
+    }
+  ],
+  "managementInsights": [
+    {
+      "id": "JSLBB:mgmt-execution",
+      "title": "Operating Execution & Capital Stewardship Overview",
+      "category": "management_insight",
+      "sentiment": "neutral",
+      "severity": "medium",
+      "shortExplanation": "JSLBB is in a defensive mode, focusing on NPL recovery rather than aggressive expansion.",
+      "whyInvestorsCare": "Management capital allocation discipline governs whether ROE compounds per share.",
+      "fiscalYear": "2083/84",
+      "reportingPeriod": "Q1 FY 2081/82",
+      "sourceReport": "Filing Research",
+      "pageOrSection": "Management Discussion",
+      "supportingEvidence": "FY 2080/81 results showed significant pressure on bottom-line vs FY 2079/80.",
+      "financialImpact": "Governs cost efficiency and reinvestment returns.",
+      "valuationImpact": "Affects long-term compounding confidence.",
+      "confidence": "low",
+      "dateIdentified": "2026-11-26",
+      "factType": "AI Interpretation"
+    }
+  ],
+  "competitiveAdvantages": [
+    {
+      "id": "JSLBB:reserves-cushion",
+      "title": "Reserve Compounding Cushion (0.73x Paid-Up Capital)",
+      "category": "competitive_advantage",
+      "sentiment": "positive",
+      "severity": "medium",
+      "shortExplanation": "Accumulated reserves of Rs 12.38 Cr against Rs 17.01 Cr paid-up capital.",
+      "whyInvestorsCare": "Strong reserves support bonus/cash dividends and absorb cyclical shocks without equity dilution.",
+      "fiscalYear": "2083/84",
+      "reportingPeriod": "Q1 FY 2083/84",
+      "sourceReport": "ShareSansar (Q1 FY 2083/84)",
+      "pageOrSection": "Balance Sheet Equity",
+      "supportingEvidence": "Reported Balance Sheet Reserves & Share Capital.",
+      "financialImpact": "Enhances book value per share resilience.",
+      "valuationImpact": "Supports Book Value floor.",
+      "confidence": "high",
+      "dateIdentified": "2026-11-27",
+      "factType": "Reported Fact"
+    }
+  ],
+  "moatTrajectory": "Stable",
+  "yoyChanges": [
+    {
+      "id": "JSLBB:yoy-np-2083_84",
+      "category": "yoy_change",
+      "title": "Net Profit YoY shift: -206.0% vs FY 2081/82",
+      "shortExplanation": "Reported net profit changed from Rs 1.01 Cr (2081/82) to Rs -1.07 Cr (2083/84).",
+      "whyInvestorsCare": "Sustained earnings trajectory directly anchors forward EPS and intrinsic value.",
+      "fiscalYear": "2083/84",
+      "reportingPeriod": "FY 2083/84",
+      "sourceReport": "Distilled FY 2083/84 Statement",
+      "pageOrSection": "Profit & Loss",
+      "supportingEvidence": "Net profit Rs -1.07 Cr vs prior Rs 1.01 Cr.",
+      "financialImpact": "-206.0% YoY net profit movement.",
+      "valuationImpact": "Updates baseline earnings power in DCF and relative P/E checks.",
+      "confidence": "high",
+      "sentiment": "negative",
+      "severity": "high",
+      "dateIdentified": "2026-12-28",
+      "factType": "Calculated Figure",
+      "isNewVsPriorYear": true
+    }
+  ],
+  "whatChangedMyMind": [
+    {
+      "id": "JSLBB:wcm-contraction-2083_84",
+      "topic": "Earnings Contraction (2083/84)",
+      "previousBelief": "Earnings stability near Rs 1.01 Cr.",
+      "newDiscovery": "Net profit contracted -206.0% YoY to Rs -1.07 Cr.",
+      "whyItMatters": "Requires margin, credit cost, and impairment verification.",
+      "thesisImpact": "Weakens",
+      "intrinsicValueImpact": "Requires downward DCF and relative valuation revision.",
+      "fiscalYear": "2083/84",
+      "sourceReport": "FY 2083/84 Statement",
+      "pageOrSection": "Profit & Loss",
+      "confidence": "high",
+      "dateIdentified": "2026-12-28"
+    }
+  ],
+  "valuationImpacts": [
+    {
+      "findingId": "JSLBB:elevated-npl",
+      "findingTitle": "Elevated Non-Performing Loans (NPL)",
+      "whatWasDiscovered": "Reported NPL ratio is 19.15%, putting pressure on provisioning and distributable profit.",
+      "whereFound": "ShareSansar (Q1 FY 2083/84) · Key Ratios / Asset Quality",
+      "whyImportant": "Higher loan-loss provisions reduce ROE, dividend capacity, and regulatory CAR headroom.",
+      "sentiment": "negative",
+      "recurrence": "Recurring",
+      "potentialFinancialImpact": "Higher loan-loss provisions reduce ROE, dividend capacity, and regulatory CAR headroom.",
+      "affectedDrivers": [
+        "Margins"
+      ],
+      "changesIntrinsicValue": true,
+      "affectsMarginOfSafety": true,
+      "monitorNext": "Inspect audited notes for Asset Quality / Credit Risk before assuming intrinsic discount.",
+      "speculativeNote": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
+    },
+    {
+      "findingId": "JSLBB:tight-car",
+      "findingTitle": "Tight Regulatory Capital Adequacy (CAR)",
+      "whatWasDiscovered": "Capital Adequacy Ratio (8.24%) sits near NRB regulatory minimum floors.",
+      "whereFound": "ShareSansar (Q1 FY 2083/84) · Key Ratios / Capital Adequacy",
+      "whyImportant": "Constrains loan book growth and restricts cash dividend distribution until capital buffers rebuild.",
+      "sentiment": "negative",
+      "recurrence": "Recurring",
+      "potentialFinancialImpact": "Constrains loan book growth and restricts cash dividend distribution until capital buffers rebuild.",
+      "affectedDrivers": [
+        "Debt"
+      ],
+      "changesIntrinsicValue": true,
+      "affectsMarginOfSafety": true,
+      "monitorNext": "Inspect audited notes for Leverage & Coverage Stress before assuming intrinsic discount.",
+      "speculativeNote": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
+    },
+    {
+      "findingId": "JSLBB:audit-rf-1",
+      "findingTitle": "Disclosed Fundamental Warning",
+      "whatWasDiscovered": "Declining trend in net interest income growth compared to previous fiscal years",
+      "whereFound": "Filing Research · Notes to Accounts / Risk Disclosures",
+      "whyImportant": "Requires conservative haircut or verification before committing long-term capital.",
+      "sentiment": "negative",
+      "recurrence": "Recurring",
+      "potentialFinancialImpact": "Requires conservative haircut or verification before committing long-term capital.",
+      "affectedDrivers": [
+        "Margins"
+      ],
+      "changesIntrinsicValue": false,
+      "affectsMarginOfSafety": true,
+      "monitorNext": "Inspect audited notes for Internal Control / Disclosure Gap before assuming intrinsic discount.",
+      "speculativeNote": "Quantitative anomaly or disclosure signal identified for deeper due diligence; requires verification against audited footnotes and auditor reports—not a claim of wrongdoing."
+    }
+  ],
+  "whatMarketMightBeMissing": {
+    "mostOverlooked": "Elevated Non-Performing Loans (NPL): Reported NPL ratio is 19.15%, putting pressure on provisioning and distributable profit.",
+    "biggestUpsideCatalyst": "Q2/Q3 Financial Results",
+    "biggestHiddenRisk": "Reported NPL ratio is 19.15%, putting pressure on provisioning and distributable profit.",
+    "multibaggerPath": "Requires step-change in capital efficiency and verified revenue growth acceleration before qualifying as a compounder.",
+    "permanentImpairmentRisk": "Elevated: Critical balance-sheet, NPL/CAR, or governance warnings could permanently impair equity value.",
+    "pricedInAssessment": "Optimistic growth assumptions appear already priced into current multiples.",
+    "thesisInvalidationEvidence": "Consecutive contraction in core ROE/operating margin, rising NPL/leverage breach, or adverse auditor qualification."
+  },
+  "verdict": "High Risk – Avoid Further Consideration",
+  "verdictRationale": "Daily distillation processed Quarterly Report (2083/84); 1 thesis-change item(s), 1 risk flag(s).",
+  "verdictAssumptions": [
+    "Discount Rate: 13.0% WACC / 13.0% Cost of Equity (Nepal FD baseline 6.5%).",
+    "Explicit 10-year growth starting at 10.0% tapering to 4.0% terminal.",
+    "Scenario bounds: Bear (-22% stress) vs Bull (+24% upside).",
+    "Cost of Equity (ke): 13.0% (Nepal benchmark FD/risk-free 6.5% + equity risk premium).",
+    "Justified P/B = (ROE 0.0% - g 2.5%) / (ke 13.0% - g) = 0.45x."
+  ],
+  "verdictSources": [
+    "ShareSansar (Q1 FY 2083/84)"
+  ]
+}

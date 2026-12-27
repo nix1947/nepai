@@ -1,0 +1,31 @@
+{
+  "symbol": "RBBF40",
+  "companyName": "RBB Focus 40",
+  "sector": "Unknown",
+  "sectorGroup": "Other",
+  "fiscalYearEndConvention": "Ashad End (Mid-July, Nepal BS)",
+  "expectedAnnualReportMonths": "Kartik – Poush (Oct – Jan)",
+  "latestAvailableFy": "Latest",
+  "latestQuarter": null,
+  "latestPublicationDate": "2026-12-23",
+  "lastAnalysisUpdate": "2026-12-28T03:13:54+05:45",
+  "processedReportHashes": [
+    "c62febd1d9530fa3beaaf83f0cdee149319b5f2dda044afbecea5d38d1cd6664"
+  ],
+  "fyDirectories": [
+    "FY_Latest"
+  ],
+  "quarterlyFiles": [],
+  "versionHistory": [
+    {
+      "version": 1,
+      "timestamp": "2026-12-28T03:13:54+05:45",
+      "fiscalYear": "Latest",
+      "eventType": "New Report Processed",
+      "summary": "Distilled Quarterly Report (Latest) via daily pipeline.",
+      "verdictAfter": "High-Quality Business at Fair Value",
+      "intrinsicValueAfter": null,
+      "reportHash": "c62febd1d9530fa3beaaf83f0cdee149319b5f2dda044afbecea5d38d1cd6664"
+    }
+  ]
+}

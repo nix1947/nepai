@@ -7,13 +7,14 @@
   "expectedAnnualReportMonths": "Kartik – Poush (Oct – Jan)",
   "latestAvailableFy": "2083/84",
   "latestQuarter": "Q1",
-  "latestPublicationDate": "2026-12-14",
+  "latestPublicationDate": "2026-12-21",
   "lastAgmDate": null,
-  "lastAnalysisUpdate": "2026-12-21T02:20:40+05:45",
+  "lastAnalysisUpdate": "2026-12-28T03:13:55+05:45",
   "officialWebsiteUrl": null,
   "investorRelationsUrl": null,
   "processedReportHashes": [
-    "84ad86937924cffa023964ffda7e657a8979a0e717885b3ac08856440b6828d5"
+    "84ad86937924cffa023964ffda7e657a8979a0e717885b3ac08856440b6828d5",
+    "1c613db0be4f0b2a5ac262d840d6450af18274f3116374632aaed4b3da2f2d21"
   ],
   "fyDirectories": [
     "FY_2083_84"
@@ -22,6 +23,16 @@
     "Q1_2083_84.json"
   ],
   "versionHistory": [
+    {
+      "version": 3,
+      "timestamp": "2026-12-28T03:13:55+05:45",
+      "fiscalYear": "2083/84",
+      "eventType": "New Report Processed",
+      "summary": "Distilled Quarterly Report (2083/84) via daily pipeline.",
+      "verdictAfter": "High-Quality Business at Fair Value",
+      "intrinsicValueAfter": 814.6,
+      "reportHash": "1c613db0be4f0b2a5ac262d840d6450af18274f3116374632aaed4b3da2f2d21"
+    },
     {
       "version": 2,
       "timestamp": "2026-12-21T02:20:40+05:45",

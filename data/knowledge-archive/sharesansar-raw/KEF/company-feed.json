@@ -4,7 +4,7 @@
   "companyName": "Kumari Equity Fund",
   "sector": "Mutual Fund",
   "sourceUrl": "https://www.sharesansar.com/company/kef",
-  "lastScrapedAt": "2026-12-28T09:57:34.853Z",
+  "lastScrapedAt": "2026-12-28T20:03:18.096Z",
   "counts": {
     "news": 30,
     "events": 18,
@@ -885,6 +885,16 @@
   "auctions": [],
   "recentPriceHistory": [
     {
+      "date": "2026-12-28",
+      "open": 9.67,
+      "high": 9.9,
+      "low": 9.66,
+      "close": 9.66,
+      "changePct": -2.72,
+      "volume": 3000,
+      "turnover": 29082
+    },
+    {
       "date": "2026-12-23",
       "open": 9.5,
       "high": 9.93,
@@ -1123,16 +1133,6 @@
       "changePct": 0,
       "volume": 11120,
       "turnover": 110221.8
-    },
-    {
-      "date": "2026-11-19",
-      "open": 9.58,
-      "high": 9.93,
-      "low": 9.58,
-      "close": 9.93,
-      "changePct": 0.81,
-      "volume": 1330,
-      "turnover": 12845
     }
   ]
 }

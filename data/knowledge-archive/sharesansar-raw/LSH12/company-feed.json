@@ -4,7 +4,7 @@
   "companyName": "LS Horizon 12",
   "sector": "Mutual Fund",
   "sourceUrl": "https://www.sharesansar.com/company/lsh12",
-  "lastScrapedAt": "2026-12-28T09:57:10.927Z",
+  "lastScrapedAt": "2026-12-28T20:02:58.402Z",
   "counts": {
     "news": 18,
     "events": 3,
@@ -369,6 +369,16 @@
   "auctions": [],
   "recentPriceHistory": [
     {
+      "date": "2026-12-28",
+      "open": 9.1,
+      "high": 9.1,
+      "low": 8.25,
+      "close": 8.74,
+      "changePct": -6.82,
+      "volume": 700,
+      "turnover": 6081
+    },
+    {
       "date": "2026-12-23",
       "open": 9.05,
       "high": 9.38,
@@ -607,16 +617,6 @@
       "changePct": 0.55,
       "volume": 1200,
       "turnover": 11006
-    },
-    {
-      "date": "2026-11-19",
-      "open": 9.11,
-      "high": 9.13,
-      "low": 9.11,
-      "close": 9.13,
-      "changePct": -1.51,
-      "volume": 1350,
-      "turnover": 12319.5
     }
   ]
 }

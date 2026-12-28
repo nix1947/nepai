@@ -4,7 +4,7 @@
   "companyName": "Nabil Balanced Fund - 2",
   "sector": "Mutual Fund",
   "sourceUrl": "https://www.sharesansar.com/company/nbf2",
-  "lastScrapedAt": "2026-12-28T09:57:40.597Z",
+  "lastScrapedAt": "2026-12-28T20:03:23.838Z",
   "counts": {
     "news": 30,
     "events": 26,
@@ -999,6 +999,16 @@
   "auctions": [],
   "recentPriceHistory": [
     {
+      "date": "2026-12-28",
+      "open": 9.2,
+      "high": 9.2,
+      "low": 9.2,
+      "close": 9.2,
+      "changePct": -0.54,
+      "volume": 200,
+      "turnover": 1840
+    },
+    {
       "date": "2026-12-23",
       "open": 9,
       "high": 9.3,
@@ -1237,16 +1247,6 @@
       "changePct": 0,
       "volume": 200,
       "turnover": 1823
-    },
-    {
-      "date": "2026-11-18",
-      "open": 9.13,
-      "high": 9.13,
-      "low": 9.12,
-      "close": 9.12,
-      "changePct": 0,
-      "volume": 10000,
-      "turnover": 91201
     }
   ]
 }

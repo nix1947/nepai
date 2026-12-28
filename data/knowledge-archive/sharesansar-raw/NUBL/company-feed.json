@@ -4,7 +4,7 @@
   "companyName": "Nirdhan Utthan Laghubitta Bittiya Sanstha Limited",
   "sector": "Microfinance",
   "sourceUrl": "https://www.sharesansar.com/company/nubl",
-  "lastScrapedAt": "2026-12-27T18:10:42.422Z",
+  "lastScrapedAt": "2026-12-28T22:49:22.621Z",
   "counts": {
     "news": 30,
     "events": 30,
@@ -13,7 +13,7 @@
     "agms": 15,
     "rightShares": 0,
     "auctions": 3,
-    "archivedArticleBodies": 72
+    "archivedArticleBodies": 73
   },
   "news": [
     {
@@ -318,6 +318,18 @@
     }
   ],
   "events": [
+    {
+      "id": "82b6de3d15",
+      "category": "event",
+      "title": "Book Close [NUBL]",
+      "slug": "book-close-nubl-2026-12-28",
+      "url": "https://www.sharesansar.com/eventdetail/book-close-nubl-2026-12-28",
+      "publishedDate": "2026-12-28",
+      "bodyText": "Book Close [NUBL] Book Close of NUBL Book Close Date : 23/09/2083 Cash Dividend: 3.15% https://www.nepalstock.com/api/nots/security/fetchFiles?fileLocation=nubl_user/2026-12-28/Nepse%20Book%20Close%20Final_1798429346783.pdf",
+      "attachedFileUrls": [
+        "https://www.nepalstock.com/api/nots/security/fetchFiles?fileLocation=nubl_user/2026-12-28/Nepse%20Book%20Close%20Final_1798429346783.pdf"
+      ]
+    },
     {
       "id": "32027a85c4",
       "category": "event",
@@ -629,16 +641,6 @@
       "slug": "company-secretary-appointment-nubl-nubl-2023-08-08",
       "url": "https://www.sharesansar.com/eventdetail/company-secretary-appointment-nubl-nubl-2023-08-08",
       "publishedDate": "2023-08-08",
-      "bodyText": null,
-      "attachedFileUrls": []
-    },
-    {
-      "id": "aace88b901",
-      "category": "event",
-      "title": "Director Appointment [NUBL]",
-      "slug": "director-appointment-nubl-2023-08-04",
-      "url": "https://www.sharesansar.com/eventdetail/director-appointment-nubl-2023-08-04",
-      "publishedDate": "2023-08-04",
       "bodyText": null,
       "attachedFileUrls": []
     }
@@ -1292,6 +1294,16 @@
   ],
   "recentPriceHistory": [
     {
+      "date": "2026-12-28",
+      "open": 543,
+      "high": 543,
+      "low": 528.1,
+      "close": 531.9,
+      "changePct": -2.04,
+      "volume": 11199,
+      "turnover": 5952842
+    },
+    {
       "date": "2026-12-23",
       "open": 543.2,
       "high": 550.1,
@@ -1530,16 +1542,6 @@
       "changePct": -0.46,
       "volume": 2741,
       "turnover": 1619316.2
-    },
-    {
-      "date": "2026-11-19",
-      "open": 600,
-      "high": 600,
-      "low": 592,
-      "close": 592.7,
-      "changePct": -1.22,
-      "volume": 5171,
-      "turnover": 3098503.1
     }
   ]
 }

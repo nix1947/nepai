@@ -3,7 +3,7 @@
   "companyName": null,
   "searchUrl": "https://nepsealpha.com/search?q=SKBBL",
   "infoUrl": "https://nepsealpha.com/stocks/SKBBL/info",
-  "fetchedAt": "2026-12-27T18:10:35.779Z",
+  "fetchedAt": "2026-12-28T22:49:19.249Z",
   "sourceMode": "cloudflare_blocked",
   "sector": null,
   "listedDate": null,
@@ -41,5 +41,5 @@
       "uri": "https://nepsealpha.com/stocks/SKBBL/info"
     }
   ],
-  "warning": "Direct NepseAlpha fetch returned HTTP 403."
+  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/SKBBL/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/SKBBL/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/search?q=SKBBL"
 }

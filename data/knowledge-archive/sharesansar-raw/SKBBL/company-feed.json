@@ -4,13 +4,13 @@
   "companyName": "Sana Kisan Bikas Laghubitta Bittiya Sanstha Limited",
   "sector": "Microfinance",
   "sourceUrl": "https://www.sharesansar.com/company/skbbl",
-  "lastScrapedAt": "2026-12-27T18:10:31.530Z",
+  "lastScrapedAt": "2026-12-28T22:49:18.919Z",
   "counts": {
     "news": 30,
     "events": 30,
     "announcements": 30,
     "dividends": 14,
-    "agms": 15,
+    "agms": 16,
     "rightShares": 1,
     "auctions": 8,
     "archivedArticleBodies": 65
@@ -956,7 +956,7 @@
       "totalPct": 12,
       "announcementDate": "2026-12-14",
       "distributionDate": null,
-      "bookCloseDate": null,
+      "bookCloseDate": "2027-01-01",
       "bonusListingDate": null
     },
     {
@@ -1130,6 +1130,14 @@
     }
   ],
   "agms": [
+    {
+      "agm": "25th AGM",
+      "agmLabel": "25th AGM",
+      "venueTime": "Karki Banquet, Babarmahal, Kathmandu (11:00 AM)",
+      "bookCloseDate": "2027-01-01",
+      "meetingDate": "2027-01-13",
+      "agenda": "Financial Highlight of 2082/83, Appointment of Auditor, 5% Cash Dividend, 7% Bonus Shares, Adjustment on Fraction Share, Increment on Company's Authorized and Issued Capital, Authority to the Board of Directors, Amendment on Memorandum and Articles of association"
+    },
     {
       "agm": "24th AGM",
       "agmLabel": "24th AGM",
@@ -1366,6 +1374,16 @@
     }
   ],
   "recentPriceHistory": [
+    {
+      "date": "2026-12-28",
+      "open": 708,
+      "high": 708,
+      "low": 701,
+      "close": 702.5,
+      "changePct": -0.78,
+      "volume": 13412,
+      "turnover": 9414892.6
+    },
     {
       "date": "2026-12-23",
       "open": 710.1,
@@ -1605,16 +1623,6 @@
       "changePct": -0.84,
       "volume": 4203,
       "turnover": 3173295.6
-    },
-    {
-      "date": "2026-11-19",
-      "open": 753,
-      "high": 762.8,
-      "low": 752,
-      "close": 760,
-      "changePct": 0.58,
-      "volume": 5820,
-      "turnover": 4403859.8
     }
   ]
 }

@@ -3,7 +3,7 @@
   "companyName": null,
   "searchUrl": "https://nepsealpha.com/search?q=JSLBB",
   "infoUrl": "https://nepsealpha.com/stocks/JSLBB/info",
-  "fetchedAt": "2026-12-28T20:03:17.315Z",
+  "fetchedAt": "2026-12-28T22:49:24.330Z",
   "sourceMode": "cloudflare_blocked",
   "sector": null,
   "listedDate": null,
@@ -41,5 +41,5 @@
       "uri": "https://nepsealpha.com/stocks/JSLBB/info"
     }
   ],
-  "warning": "Direct NepseAlpha fetch returned HTTP 403."
+  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/JSLBB/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/JSLBB/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/search?q=JSLBB"
 }

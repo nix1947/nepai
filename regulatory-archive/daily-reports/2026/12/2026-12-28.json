@@ -1,0 +1,59 @@
+{
+  "report_date": "2026-12-28",
+  "generated_at": "2026-12-28T12:28:13.865157+05:45",
+  "headline": "NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE",
+  "no_material_change": false,
+  "new_count": 2,
+  "updated_count": 0,
+  "new_doc_ids": [
+    "nrb-26ae9c52992d",
+    "nrb-de3b848c1dac"
+  ],
+  "updated_doc_ids": [],
+  "source_stats": {
+    "cdsc": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "nrb": {
+      "discovered": 34,
+      "new": 2,
+      "updated": 0,
+      "unchanged": 4,
+      "failed": 4,
+      "errors": [
+        "NRB [Banking Directives & Circulars] https://www.nrb.org.np/category/circulars/feed/?department=bfr: Failed fetching https://www.nrb.org.np/category/circulars/feed/?department=bfr after 2 attempts: Remote end closed connection without response",
+        "सूचना नं. १३/०८३ –८४ : राजस्व संकलन सम्बन्धी आवश्यक बैंकिङ सेवा सुचारु गर्ने सम्: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%b8%e0%a5%82%e0%a4%9a%e0%a4%a8%e0%a4%be-%e0%a4%a8%e0%a4%82-%e0%a5%a7%e0%a5%a9-%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%b0%e0%a4%be%e0%a4%9c%e0%a4%b8%e0%a5%8d%e0%a4%b5/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25b8%25e0%25a5%2582%25e0%25a4%259a%25e0%25a4%25a8%25e0%25a4%25be-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25a7%25e0%25a5%25a9-%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25b0%25e0%25a4%25be%25e0%25a4%259c%25e0%25a4%25b8%25e0%25a5%258d%25e0%25a4%25b5 after 2 attempts: Remote end closed connection without response",
+        "पुस ८ गते रु.२५ अर्बको १ बर्षे नेपाल राष्ट्र बैंक ऋणपत्र निष्कासन सम्बन्धी सूचना: Failed fetching https://www.nrb.org.np/pdm/%e0%a4%aa%e0%a5%81%e0%a4%b8-%e0%a5%ae-%e0%a4%97%e0%a4%a4%e0%a5%87-%e0%a4%b0%e0%a5%81-%e0%a5%a8%e0%a5%ab-%e0%a4%85%e0%a4%b0%e0%a5%8d%e0%a4%ac%e0%a4%95%e0%a5%8b-%e0%a5%a7-%e0%a4%ac%e0%a4%b0%e0%a5%8d/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a5%2581%25e0%25a4%25b8-%25e0%25a5%25ae-%25e0%25a4%2597%25e0%25a4%25a4%25e0%25a5%2587-%25e0%25a4%25b0%25e0%25a5%2581-%25e0%25a5%25a8%25e0%25a5%25ab-%25e0%25a4%2585%25e0%25a4%25b0%25e0%25a5%258d%25e0%25a4%25ac%25e0%25a4%2595%25e0%25a5%258b-%25e0%25a5%25a7-%25e0%25a4%25ac%25e0%25a4%25b0%25e0%25a5%258d after 2 attempts: Remote end closed connection without response",
+        "परिपत्र नं. ५ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाह: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ab-%e0%a4%98-%e0%a5%ae%e0%a5%a9%e0%a5%a4%e0%a5%ae%e0%a5%aa-%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ab-%25e0%25a4%2598-%25e0%25a5%25ae%25e0%25a5%25a9%25e0%25a5%25a4%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2 after 2 attempts: Remote end closed connection without response",
+        "Monetary Policy 2083-84 1st Quarter Review: Failed fetching https://www.nrb.org.np/ofg/monetary-policy-2083-84-1st-quarter-review/?utm_source=rss&utm_medium=rss&utm_campaign=monetary-policy-2083-84-1st-quarter-review after 2 attempts: Remote end closed connection without response"
+      ]
+    },
+    "nia": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "sebon": {
+      "discovered": 56,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 9,
+      "failed": 1,
+      "errors": [
+        "नेपाल धितोपत्र बोर्डको आर्थिक वर्ष २०८२/८३ को वार्षिक प्रतिवेदन।: Failed fetching https://www.sebon.gov.np/uploads/2026/12/21/B1auPTY7NAbYuGHmriCVTNbFBLD6uvSpu6Y2rUnI.pdf after 2 attempts: Download exceeded 20971520 bytes limit for https://www.sebon.gov.np/uploads/2026/12/21/B1auPTY7NAbYuGHmriCVTNbFBLD6uvSpu6Y2rUnI.pdf"
+      ]
+    }
+  },
+  "tls_notes": [
+    "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+  ],
+  "markdown_summary": "# NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE\n\n- **Report Date (Nepal Time)**: 2026-12-28\n- **Generated At**: 2026-12-28T12:28:13.865107+05:45\n- **New Documents Archived**: 2\n- **Amended / Updated Documents**: 0\n\n## New & Updated Regulatory Documents\n\n### [NEW] Nepal Rastra Bank (NRB) — पुस १३ गते रु.४० अर्बको ३ महिने निक्षेप संकलन बोलकबोल सम्बन्धी सूचना ।\n- **Category / Section**: Public Notices\n- **Published Date**: 2026-12-28 (BS 2083-09-13) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `1f4eb797266efd68...`\n- **Official Source**: https://www.nrb.org.np/pdm/%e0%a4%aa%e0%a5%81%e0%a4%b8-%e0%a5%a7%e0%a5%a9-%e0%a4%97%e0%a4%a4%e0%a5%87-%e0%a4%b0%e0%a5%81-%e0%a5%aa%e0%a5%a6-%e0%a4%85%e0%a4%b0%e0%a5%8d%e0%a4%ac%e0%a4%95%e0%a5%8b-%e0%a5%a9-%e0%a4%ae%e0%a4%b9/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a5%2581%25e0%25a4%25b8-%25e0%25a5%25a7%25e0%25a5%25a9-%25e0%25a4%2597%25e0%25a4%25a4%25e0%25a5%2587-%25e0%25a4%25b0%25e0%25a5%2581-%25e0%25a5%25aa%25e0%25a5%25a6-%25e0%25a4%2585%25e0%25a4%25b0%25e0%25a5%258d%25e0%25a4%25ac%25e0%25a4%2595%25e0%25a5%258b-%25e0%25a5%25a9-%25e0%25a4%25ae%25e0%25a4%25b9\n- **Excerpt**: g]kfn /fi6« a}+s df}lb|s Joj:yfkg ljefu yfkfynL, sf7df8f}+ ldlt @)*# k'; !# ut] ?=$) ca{sf] # dlxg] lgIf]k ;+sng af]nsaf]n x'g] af/]sf] ;\"rgf o; a}+sn] b]xfo adf]lhdsf ljz]iftf Pj+ zt{x¿ sfod u/L (# lbgsf] nflu lgIf]k ;+sng pks/0fsf] af]nsaf]n tyf lgisfzg ug]{ ePsf]n] ;DalGwt ;a}sf] hfgsf/Lsf] nflu of] ;\"rgf k|sflzt ul/Psf] 5 . != -s_ pks/0fsf] gfd M # dlxg]\n\n### [NEW] Nepal Rastra Bank (NRB) — Invitation for Bids for The Procurement of Supply and Delivery of Double Cab Diesel Pick-up – 1 Unit (NRB/SAWARI/GOODS/NCB/03/083/84)\n- **Category / Section**: Public Notices\n- **Published Date**: 2026-12-27 (BS 2083-09-12) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `c53061dd7f16b53f...`\n- **Official Source**: https://www.nrb.org.np/gsd/invitation-for-bids-for-the-procurement-of-supply-and-delivery-of-double-cab-diesel-pick-up-1-unit-nrb-sawari-goods-ncb-03-083-84/?utm_source=rss&utm_medium=rss&utm_campaign=invitation-for-bids-for-the-procurement-of-supply-and-delivery-of-double-cab-diesel-pick-up-1-unit-nrb-sawari-goods-ncb-03-083-84\n- **Excerpt**: Invitation for Bids Nepal Rastra Bank, Assets and Service Management Department Invitation for Bids No: NRB/SAWARI/GOODS/NCB/03/083/84 Date of Publication:2083/09/13 1. Nepal Rastra Bank has allocated funds from Internal Sources towards the cost of Supply and Delivery of Double Cab Diesel Pick-up – 1 Unit and intends to apply part of the funds to cover eligi\n\n## Per-Regulator Scan Health\n\n- **CDSC**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **NRB**: discovered=34, new=2, updated=0, unchanged=4, errors=5\n- **NIA**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **SEBON**: discovered=56, new=0, updated=0, unchanged=9, errors=1\n\n## TLS / Verification Notes\n- TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+}

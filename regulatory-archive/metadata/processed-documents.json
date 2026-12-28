@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T11:37:59.219939+05:45",
+  "updated_at": "2026-12-28T12:28:13.865556+05:45",
   "hashes": {
     "d633c0e1a52e3f2df059fdb192df8c682b2208229b3c0e7033e3432af7c384cd": {
       "doc_id": "cdsc-62ba469d25dd",
@@ -290,9 +290,41 @@
       "doc_id": "nrb-b8355b214e83",
       "version": "v1",
       "collected_at": "2026-12-24T11:55:10.104412+05:45"
+    },
+    "1f4eb797266efd68e7b0d2e0311c46e9896acf7a70709381d3b8f679dedafd95": {
+      "doc_id": "nrb-26ae9c52992d",
+      "version": "v1",
+      "collected_at": "2026-12-28T12:25:45.162213+05:45"
+    },
+    "c53061dd7f16b53f52eb489f447d1d756481ab09156c7f019404f6cd73012be5": {
+      "doc_id": "nrb-de3b848c1dac",
+      "version": "v1",
+      "collected_at": "2026-12-28T12:25:51.225709+05:45"
     }
   },
   "items": [
+    {
+      "doc_id": "nrb-26ae9c52992d",
+      "source_id": "nrb",
+      "title": "पुस १३ गते रु.४० अर्बको ३ महिने निक्षेप संकलन बोलकबोल सम्बन्धी सूचना ।",
+      "published_date_ad": "2026-12-28",
+      "published_date_bs": "2083-09-13",
+      "latest_version": "v1",
+      "latest_sha256": "1f4eb797266efd68e7b0d2e0311c46e9896acf7a70709381d3b8f679dedafd95",
+      "archive_rel_dir": "nrb/2026/12/nrb-26ae9c52992d-notice",
+      "last_updated_at": "2026-12-28T12:25:45.162213+05:45"
+    },
+    {
+      "doc_id": "nrb-de3b848c1dac",
+      "source_id": "nrb",
+      "title": "Invitation for Bids for The Procurement of Supply and Delivery of Double Cab Diesel Pick-up – 1 Unit (NRB/SAWARI/GOODS/NCB/03/083/84)",
+      "published_date_ad": "2026-12-27",
+      "published_date_bs": "2083-09-12",
+      "latest_version": "v1",
+      "latest_sha256": "c53061dd7f16b53f52eb489f447d1d756481ab09156c7f019404f6cd73012be5",
+      "archive_rel_dir": "nrb/2026/12/nrb-de3b848c1dac-invitation-for-bids-for-the-procurement-of",
+      "last_updated_at": "2026-12-28T12:25:51.225709+05:45"
+    },
     {
       "doc_id": "nrb-1d41619ca29a",
       "source_id": "nrb",

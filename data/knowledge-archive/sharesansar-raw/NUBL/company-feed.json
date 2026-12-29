@@ -4,13 +4,13 @@
   "companyName": "Nirdhan Utthan Laghubitta Bittiya Sanstha Limited",
   "sector": "Microfinance",
   "sourceUrl": "https://www.sharesansar.com/company/nubl",
-  "lastScrapedAt": "2026-12-28T22:49:22.621Z",
+  "lastScrapedAt": "2026-12-29T20:15:07.659Z",
   "counts": {
     "news": 30,
     "events": 30,
     "announcements": 30,
     "dividends": 14,
-    "agms": 15,
+    "agms": 16,
     "rightShares": 0,
     "auctions": 3,
     "archivedArticleBodies": 73
@@ -958,7 +958,7 @@
       "totalPct": 3.15,
       "announcementDate": "2026-12-16",
       "distributionDate": null,
-      "bookCloseDate": null,
+      "bookCloseDate": "2027-01-07",
       "bonusListingDate": null
     },
     {
@@ -1133,6 +1133,14 @@
   ],
   "agms": [
     {
+      "agm": "28th AGM",
+      "agmLabel": "28th AGM",
+      "venueTime": "Company's Central Office, Bhagawatibahal, Naxal, Kathmandu (10:00 AM)",
+      "bookCloseDate": "2027-01-07",
+      "meetingDate": "2027-01-14",
+      "agenda": "Financial Highlight of 2082/83, Appointment of Auditor, 3.15% Cash Dividend, Appointment of Director"
+    },
+    {
       "agm": "27th AGM",
       "agmLabel": "27th AGM",
       "venueTime": "Company's Central Office, Naxal, Kathmandu (10:00 AM)",
@@ -1293,6 +1301,16 @@
     }
   ],
   "recentPriceHistory": [
+    {
+      "date": "2026-12-29",
+      "open": 528.4,
+      "high": 542,
+      "low": 522,
+      "close": 522,
+      "changePct": -1.86,
+      "volume": 11635,
+      "turnover": 6142576.5
+    },
     {
       "date": "2026-12-28",
       "open": 543,
@@ -1532,16 +1550,6 @@
       "changePct": 0.68,
       "volume": 2950,
       "turnover": 1743606.3
-    },
-    {
-      "date": "2026-11-20",
-      "open": 585,
-      "high": 602,
-      "low": 585,
-      "close": 590,
-      "changePct": -0.46,
-      "volume": 2741,
-      "turnover": 1619316.2
     }
   ]
 }

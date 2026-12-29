@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T12:28:13.865556+05:45",
+  "updated_at": "2026-12-29T12:59:52.172327+05:45",
   "hashes": {
     "d633c0e1a52e3f2df059fdb192df8c682b2208229b3c0e7033e3432af7c384cd": {
       "doc_id": "cdsc-62ba469d25dd",
@@ -300,9 +300,73 @@
       "doc_id": "nrb-de3b848c1dac",
       "version": "v1",
       "collected_at": "2026-12-28T12:25:51.225709+05:45"
+    },
+    "fe462b8f1bee8994c08f7bd29fa3793c54806d713c3e0b2001a7e84e59e9ca4d": {
+      "doc_id": "cdsc-3fd67e4ad6ff",
+      "version": "v1",
+      "collected_at": "2026-12-29T12:56:37.132844+05:45"
+    },
+    "0c748c647a479205eaf78cd3c8dc848026dcfeefb38eddb7931486a40ad1332a": {
+      "doc_id": "nrb-b12fdd69338f",
+      "version": "v1",
+      "collected_at": "2026-12-29T12:57:32.618902+05:45"
+    },
+    "c5a4b0c2d8b9bade1790872f68ef348dc0bc6bc965a3b29c4c14950a04ad94e2": {
+      "doc_id": "nrb-cb2fc0d9311a",
+      "version": "v1",
+      "collected_at": "2026-12-29T12:57:39.172508+05:45"
+    },
+    "1056199f13e413cc3ffc532f70e62784ff024f41d0f30c8c8e97118424d8c4e5": {
+      "doc_id": "nrb-230a68760f66",
+      "version": "v1",
+      "collected_at": "2026-12-29T12:57:43.927853+05:45"
     }
   },
   "items": [
+    {
+      "doc_id": "cdsc-3fd67e4ad6ff",
+      "source_id": "cdsc",
+      "title": "मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा 2083-09-14",
+      "published_date_ad": "2026-12-29",
+      "published_date_bs": "2083-09-14",
+      "latest_version": "v1",
+      "latest_sha256": "fe462b8f1bee8994c08f7bd29fa3793c54806d713c3e0b2001a7e84e59e9ca4d",
+      "archive_rel_dir": "cdsc/2026/12/cdsc-3fd67e4ad6ff-2083-09-14",
+      "last_updated_at": "2026-12-29T12:56:37.132844+05:45"
+    },
+    {
+      "doc_id": "nrb-230a68760f66",
+      "source_id": "nrb",
+      "title": "बोलपत्र स्वीकृत हुने आशयको सूचना (IFB No:NRB/KHARID/GOODS/NCB/03/083/84) – Laser Printer (106 Sets)",
+      "published_date_ad": "2026-12-28",
+      "published_date_bs": "2083-09-13",
+      "latest_version": "v1",
+      "latest_sha256": "1056199f13e413cc3ffc532f70e62784ff024f41d0f30c8c8e97118424d8c4e5",
+      "archive_rel_dir": "nrb/2026/12/nrb-230a68760f66-ifb-no-nrb-kharid-goods-ncb-03-083-84-lase",
+      "last_updated_at": "2026-12-29T12:57:43.927853+05:45"
+    },
+    {
+      "doc_id": "nrb-cb2fc0d9311a",
+      "source_id": "nrb",
+      "title": "परिपत्र नं. ८ (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इजाजतपत्रप्राप्त संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप ।",
+      "published_date_ad": "2026-12-28",
+      "published_date_bs": "2083-09-13",
+      "latest_version": "v1",
+      "latest_sha256": "c5a4b0c2d8b9bade1790872f68ef348dc0bc6bc965a3b29c4c14950a04ad94e2",
+      "archive_rel_dir": "nrb/2026/12/nrb-cb2fc0d9311a-notice",
+      "last_updated_at": "2026-12-29T12:57:39.172508+05:45"
+    },
+    {
+      "doc_id": "nrb-b12fdd69338f",
+      "source_id": "nrb",
+      "title": "परिपत्र नं. ६ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप ।",
+      "published_date_ad": "2026-12-28",
+      "published_date_bs": "2083-09-13",
+      "latest_version": "v1",
+      "latest_sha256": "0c748c647a479205eaf78cd3c8dc848026dcfeefb38eddb7931486a40ad1332a",
+      "archive_rel_dir": "nrb/2026/12/nrb-b12fdd69338f-notice",
+      "last_updated_at": "2026-12-29T12:57:32.618902+05:45"
+    },
     {
       "doc_id": "nrb-26ae9c52992d",
       "source_id": "nrb",

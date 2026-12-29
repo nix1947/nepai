@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T12:28:13.865556+05:45",
+  "updated_at": "2026-12-29T12:59:52.172327+05:45",
   "documents": {
     "cdsc-62ba469d25dd": {
       "doc_id": "cdsc-62ba469d25dd",
@@ -2932,6 +2932,178 @@
           "raw_file": "v1/source.pdf",
           "extracted_text_file": "v1/extracted.txt",
           "extracted_chars": 3235,
+          "page_count": 1,
+          "extraction_method": "pypdf",
+          "ocr_applied": false,
+          "ocr_available": true,
+          "sanitized_flag": false,
+          "tls_verify_mode": "verified",
+          "diff_summary": null
+        }
+      ]
+    },
+    "cdsc-3fd67e4ad6ff": {
+      "doc_id": "cdsc-3fd67e4ad6ff",
+      "source_id": "cdsc",
+      "agency_name": "CDS and Clearing Limited (CDSC)",
+      "sub_category": "News & Notices",
+      "title": "मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा 2083-09-14",
+      "detail_url": "https://cdsc.com.np/news_notice_files/2026_12_29_11_35_44_मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा 2083-09-14.pdf",
+      "document_urls": [
+        "https://cdsc.com.np/news_notice_files/2026_12_29_11_35_44_मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा 2083-09-14.pdf"
+      ],
+      "discovery_page_url": "https://cdsc.com.np/Home/news",
+      "published_date_ad": "2026-12-29",
+      "published_date_bs": "2083-09-14",
+      "date_source": "explicit_gregorian",
+      "language": "bilingual",
+      "archive_rel_dir": "cdsc/2026/12/cdsc-3fd67e4ad6ff-2083-09-14",
+      "latest_version": "v1",
+      "latest_sha256": "fe462b8f1bee8994c08f7bd29fa3793c54806d713c3e0b2001a7e84e59e9ca4d",
+      "first_discovered_at": "2026-12-29T12:56:37.132844+05:45",
+      "last_updated_at": "2026-12-29T12:56:37.132844+05:45",
+      "raw_snippet": "1 | मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा 2083-09-14 | 2026-12-29",
+      "extracted_text_excerpt": "icrd ftrfrq-{ st$src ar{qfu qrw C.fu.;t. 1R\\ey-i(\\e/qc\nCDSC fufu, Roclzoq,zlv\nftqq ; {qft fretror orftr tir-q{* TRTFI Bil-Fn;T rrt<\\rihi <rsrerrTT I\nrqre\\,-{rM wrrfr qzrcemm w-qfum fufu Rocl /oc,/ ?{ Trffi frriqT\"qqr\nlf qffi qrFT +-trq F.y? +.-ts +i {6fr fre}q rFi iqTq 11-q.fi6-4rE,,6,,\nT{iET Swlrkl w-R 4rfu-'q ++-il{Eld tsqqfer rRl-$r qH {_d-fr frry}-rqir ffi\nqTGr<{ f\\Tq-q-* rrt'futd ?ocl ,to\\/ ?o rrfr Til{qR qirs-v:oo q-fr qrq TREI\niqr lt;i fq-6 a-+-6rel{ emira rrM e r\nMItrc\\rq qu-g f6[qfq\n5-d-fms-+. ordqru-d, iqrd\nulq1 q-fr-qu +ufdTm .FraRT,\nShare Markets Commercial (lonrr-rlex\nTd-fi-rczF, zrnrqrd, tweT I\nI)rrtqlislr:lol< l(..f1-'--^,r,{,, NI -..^l\nD\nFsk\\r( q'.'g I{FFTRH kms\n({crq qraT?T-f +af+ra i1p}r\nand Cleari.g Limited\n(.\\n [.Indertaking of (]overnutent oINr,Pal)\nCDSC\ntrr {qr :\n=f*ffft;i. :\nCDS\no c? I ,alqq fqa",
+      "nepali_text_excerpt": "",
+      "versions": [
+        {
+          "version": "v1",
+          "collected_at": "2026-12-29T12:56:37.132844+05:45",
+          "content_sha256": "fe462b8f1bee8994c08f7bd29fa3793c54806d713c3e0b2001a7e84e59e9ca4d",
+          "downloaded_url": "https://cdsc.com.np/news_notice_files/2026_12_29_11_35_44_%E0%A4%AE%E0%A5%81%E0%A4%A6%E0%A5%8D%E0%A4%A6%E0%A4%A4%E0%A5%80%20%E0%A4%A8%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A5%87%E0%A4%AA%E0%A4%95%E0%A4%BE%20%E0%A4%B2%E0%A4%BE%E0%A4%97%E0%A4%BF%20%E0%A4%B6%E0%A4%BF%E0%A4%B2%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%20%E0%A4%86%E0%A4%B9%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A8%20%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%8F%E0%A4%95%E0%A5%8B%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A4%AE%E0%A4%BE%202083-09-14.pdf",
+          "content_type": "application/pdf",
+          "raw_file": "v1/source.pdf",
+          "extracted_text_file": "v1/extracted.txt",
+          "extracted_chars": 829,
+          "page_count": 1,
+          "extraction_method": "pypdf",
+          "ocr_applied": false,
+          "ocr_available": true,
+          "sanitized_flag": false,
+          "tls_verify_mode": "verified",
+          "diff_summary": null
+        }
+      ]
+    },
+    "nrb-b12fdd69338f": {
+      "doc_id": "nrb-b12fdd69338f",
+      "source_id": "nrb",
+      "agency_name": "Nepal Rastra Bank (NRB)",
+      "sub_category": "Banking Directives & Circulars",
+      "title": "परिपत्र नं. ६ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप ।",
+      "detail_url": "https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ac-%e0%a4%98-%e0%a5%ae%e0%a5%a9%e0%a5%a4%e0%a5%ae%e0%a5%aa-%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ac-%25e0%25a4%2598-%25e0%25a5%25ae%25e0%25a5%25a9%25e0%25a5%25a4%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2",
+      "document_urls": [
+        "https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ac-%e0%a4%98-%e0%a5%ae%e0%a5%a9%e0%a5%a4%e0%a5%ae%e0%a5%aa-%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ac-%25e0%25a4%2598-%25e0%25a5%25ae%25e0%25a5%25a9%25e0%25a5%25a4%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2"
+      ],
+      "discovery_page_url": "https://www.nrb.org.np/category/circulars/feed/?department=bfr",
+      "published_date_ad": "2026-12-28",
+      "published_date_bs": "2083-09-13",
+      "date_source": "explicit_gregorian",
+      "language": "bilingual",
+      "archive_rel_dir": "nrb/2026/12/nrb-b12fdd69338f-notice",
+      "latest_version": "v1",
+      "latest_sha256": "0c748c647a479205eaf78cd3c8dc848026dcfeefb38eddb7931486a40ad1332a",
+      "first_discovered_at": "2026-12-29T12:57:32.618902+05:45",
+      "last_updated_at": "2026-12-29T12:57:32.618902+05:45",
+      "raw_snippet": "The post परिपत्र नं. ६ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप । appeared first on the official site of the Central Bank of Nepal .\nThe post परिपत्र नं. ६ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप । appeared first on the official site of the Central Bank of Nepal .",
+      "extracted_text_excerpt": "o; a}+saf6 æ3Æ ju{sf] Ohfhtkqk|fKt n3'ljQ ljQLo ;+:yfx?nfO{ hf/L ul/Psf] PsLs[t lgb{]zg, @)*@ Dff\n;+zf]wg÷kl/dfh{g÷yk .\nqm=;= Joj:yf g+= ljBdfg Joj:yf ;+zf]lwt Joj:yf\n1= lgb]{zg g+= @÷)*@ df\na'Fbf g+= !^ yk u/L\nqmd;+Vof ldnfg ul/Psf] .\nxfn g/x]sf] .\n-!^_ af9Laf6 k|efljt C0fLsf] juL{s/0f ug'{kg]{ .\n-!_ n3'ljQ ljQLo ;+:Yffn] /;'jf–ef]6]sf]zL af9Laf6 k|efljt ePsf C0fLnfO{\nb]xfoadf]lhd juL{s/0f ug'{kg]{5 M\ns_ k\"0f{ jf uDeL/ Iflt ePsf] C0fL\nv_ cf+lzs Iflt ePsf] C0fL\nu_ Go\"g Iflt ePsf] C0fL .\nk|i6Ls/0f M\ns_ k\"0f{ jf uDeL/ Iflt ePsf C0fL M\n1) C0fLsf] d[To' ePsf] jf x/fPsf], jf\n2) a;f]af;sf] :yfg u'dfPsf], jf\n3) af9Lsf] sf/0f C0fLsf] Joj;fo jf cfDbfgL k\"0f{?kdf Iflt ePsf] jf %)\nk|ltzteGbf a9L Iflt ePsf], jf\n4) lwtf] shf{sf] xsdf lwtf] k'g/d\"Nof+sg ubf{ ;fljssf] d\"Nof+sg /sddf &%\nk|ltzteGbf a9Ln] sd x'g] b]lvPsf] .\nv_ cf+lzs Iflt ePsf C0fL M\n1) af9Lsf] sf/0f C0fLsf] Joj;fo jf cfDbfgLdf @) k|ltztb]lv %) k|ltzt;Dd\nIflt ePsf], jf\n2) lwtf] shf{sf] xsdf lwtf] k'g/d\"Nof+sg ubf{ ;fljs d\"Nof+sg /sddf &%\nk|ltzt;Ddn] sd x'g] b]lvPsf] .\nu_ Go\"g Iflt ePsf C0fL M\n1) af9Lsf] sf/0f C0fLsf] Joj;fo jf cfDbfgLdf @) k|ltzt;Ddn] Iflt ePsf], jf\n2) cu|–k[i7 ;DaGwsf sf/0f C0fLsf] cfDbfgLdf sdL cfPsf] .\no; a}+saf6 æ3Æ ju{sf] Ohfhtkqk|fKt n3'ljQ ljQLo ;+:yfx?nfO{ hf/L ul/Psf] PsLs[t lgb{]zg, @)*@ Dff\n;+zf]wg÷kl/dfh{g÷yk .\nqm=;= Joj:yf g+= ljBdfg Joj:yf ;+zf]lwt Joj:yf\n-@_ pka'Fbf -!_ adf]lhdsf] juL{s/0f ubf{ Ohfhtkqk|fKt ;+:yfn] sDtLdf b]xfosf ljj/0f\nclen]v u/L /fVg'kg]{5 .\ns_ C0fLsf] cj:yf -d[To' ePsf], x/fPsf], a;f]af;sf] :yfg u'dfPsf]_\nv_ af9Laf6 ePsf] Ifltsf] ljj/0f,\nu_ Joj;fo÷cfDbfgLdf k/]sf] k|efj,\n3_ aLdf bfaL] e'QmfgLsf] cj:yf,\nª_ Joj;fo k'gM ;~rfng x'g ;Sg]÷g;Sg] cfwf/,\nr_ C0fLsf] ljutsf] e'QmfgLsf] cj:yf / shf{ ;b'kof]lutf,\n5_ ;+:yfn] cfjZos 7fg]sf cGo ljj/0f .\n2= lgb]{zg g+= @÷)*@ df\na'Fbf g+= !& yk u/L\nqmd;+Vof ldnfg ul/Psf] .\nxfn g/x]sf] . -!&_ /;'jf–ef]6]sfzL af9Laf6 ePsf] Iflt, C0fLsf] ljQLo Ifdtf, k'g?Tyfg cjlw\nnufotsf cfwf/df ;DalGwt n3'ljQ ljQLo ;+:yfsf] ;~rfns ;ldltn] dfkb08\nagfO{ C0fLsf] shf{sf] ls:tf e'QmfgL @)*$ c;f/d;fGt;Dd ;fg{ ;Sg]5g\\ . o;\ncjlwdf Ohfhtkqk|fKt ;+:yfn] af9Laf6 C0fLnfO{ ePsf] Ifltsf] d\"Nof+sg¸ aLdf bfaL\ne'QmfgL¸ Joj;fo k'gM;~rfng÷k'g?Tyfgsf] ;Defjgf / k'gM;~rfng÷k'g?Tyfgsf\nnflu nfUg] ;do tyf nfut cflb d\"Nof+sg u/L b]xfoadf]lhd ug{ ;Sg]5g\\ M\n!= k\"0f{ jf uDeL/ Iflt ePsf C0fLsf] ;DaGwdf M\na) k'g:yf{kgfsf nflu ;DefJo C0fLsf] shf{sf] k'g/;+/rgf÷k'g/tflnsLs/0f ug{\n;Sg]5g\\ .\nb) C0fLsf] d[To' ePsf] jf x/fO/x]sf] cj:yfdf lghsf] kl/jf/ ;Dks{df cfO{\nJoj;fo÷kl/of]hgf k'gM;~rfng ug{ k|:tfj u/]df lghx?sf] k|:tfj d\"Nofs+g\nu/L cg'/f]wadf]lhd shf{sf] k'g/;+/rgf÷k'g/tflnsLs/0f ug{ ;Sg]5g\\ .\no; a}+saf6 æ3Æ ju{sf] Ohfhtkqk|fKt n3'ljQ ljQLo ;+:yfx?nfO{ hf/L ul/Psf] PsLs[t lgb{]zg, @)*@ Dff\n;+zf]wg÷kl/dfh{g÷yk .\nqm=;= Joj:yf g+= ljBdfg Joj:yf ;+zf]lwt Joj:yf\nc) Joj;fo k'g:yf{kgfsf nflu ;do cfjZos ePsf C0fLsf]] xsdf k'gM\n;~rfngsf nflu nfUg] cjlwsf] cfwf/df u|]; cjlw pknAw u/fpg ;Sg]5g\\\n/ o:tf] shf{nfO{ k'g/;+/rgf u/]sf] dflgg] 5}g .\n@= cf+lzs Iflt ePsf C0fLsf] ;DaGwdf M\na) C0fLsf] s'n shf{dWo] af9Lsf sf/0fn] k/]sf] ljQLo k|efj / C0fLsf] ljQLo\nIfdtf ljZn]if0f u/L efvf gf3]sf] Aofhsf] lglZrt k|ltzt c;'n pk/ u/L\nshf{ k'g/;+/rgf÷k'g/tflnsLs/0f ug{ ;Sg]5g\\ .\n#= Go\"g Iflt ePsf C0fLsf] ;DaGwdf M\na) cfjlws ?kdf a'emfpg' kg]{ ls:tfsf] efvf ggf3]sf C0fLn] ls:tfsf] /sd\nkl/jt{g ug{ rfx]df n3'ljQ ljQLo ;+:yfn] C0fLsf] ljQLo Ifdtf ljZn]if0f\nu/L Ps k6ssf nflu ls:tfsf] /sd kl/jt{g ug{ ;Sg]]5g\\ . o;/L cjlw\nyk u/]df o:tf] shf{nfO{ k'g/;+/rgf÷k'g/tflnsLs/0f u/]sf] dflgg] 5}g .\nb) shf{sf] efvf gf3]sf] xsdf C0fLsf] ljQLo Ifdtf ljZn]if0f u/L efvf gf3]sf]\nAofhsf] lglZrt k|ltzt c;'n pk/ u/L shf{ k'g/;+/rgf÷k'g/tflnsLs/0f\nug{ ;lsg]5 .\n$= dfly pNn]v u/]adf]lhdsf shf{sf] k'g/tflnsLs/0f÷k'g/;+/rgf b]xfoadf]lhd\nug'{kg]{5 M\na) o:tf] k'g/tflnsLs/0f÷k'g/;+/rgf C0fLsf] cg'/f]wdf @)*$ c;f/d;fGt\nleq ul/;Sg'kg]{5 .\nb) pko'{Qmadf]lhd k'g/tflnsLs/0f÷k'g/;+/rgf ul/Psf shf{ @)*# c;f/\nd;fGtdf h'g ju{df /x]sf] 5 sDtLdf ;f]xL ju{sf] shf{ gf]S;fgL Joj:yf\no; a}+saf6 æ3Æ ju{sf] Ohfhtkqk|fKt n3'ljQ ljQLo ;+:yfx?nfO{ hf/L ul/Psf] PsLs[t lgb{]zg, @)*@ Dff\n;+zf]wg÷kl/dfh{g÷yk .\nqm=;= Joj:yf g+= ljBdfg Joj:yf ;+zf]lwt Joj:yf\nsfod ug'{kg]{5 . o:tf] shf{nfO{ k'g/tflnsLs/0f÷k'g/;+/rgf ju{df\njuL{s/0f ug'{kg]{5 .\n3= lgb]{zg g+= @÷)*@ df\na'Fbf g+= !* yk u/L\nqmd;+Vof ldnfg ul/Psf] .\nxfn g/x]sf] . -!*_ Joj;fo jf kl/of]hgf jf lwtf]df Iflt ePsf] t/ k'gM ;~rfng x'g] ;Defjgf ePsf\nkl/of]hgf÷Joj;fosf] xsdf n3'ljQ ljQLo ;+:yfn] b]xfoadf]lhd ug{ ;Sg]5g\\ M\na) C0fLn] Joj;fo k'g;~rfngsf nflu yk shf{ lng",
+      "nepali_text_excerpt": "",
+      "versions": [
+        {
+          "version": "v1",
+          "collected_at": "2026-12-29T12:57:32.618902+05:45",
+          "content_sha256": "0c748c647a479205eaf78cd3c8dc848026dcfeefb38eddb7931486a40ad1332a",
+          "downloaded_url": "https://www.nrb.org.np/contents/uploads/2026/12/D-Class-Circular-06.pdf",
+          "content_type": "application/pdf",
+          "raw_file": "v1/source.pdf",
+          "extracted_text_file": "v1/extracted.txt",
+          "extracted_chars": 5855,
+          "page_count": 5,
+          "extraction_method": "pypdf",
+          "ocr_applied": false,
+          "ocr_available": true,
+          "sanitized_flag": false,
+          "tls_verify_mode": "verified",
+          "diff_summary": null
+        }
+      ]
+    },
+    "nrb-cb2fc0d9311a": {
+      "doc_id": "nrb-cb2fc0d9311a",
+      "source_id": "nrb",
+      "agency_name": "Nepal Rastra Bank (NRB)",
+      "sub_category": "Banking Directives & Circulars",
+      "title": "परिपत्र नं. ८ (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इजाजतपत्रप्राप्त संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप ।",
+      "detail_url": "https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ae-%e0%a4%95-%e0%a4%96-%e0%a4%97-%e0%a5%a8%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%a8/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ae-%25e0%25a4%2595-%25e0%25a4%2596-%25e0%25a4%2597-%25e0%25a5%25a8%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8",
+      "document_urls": [
+        "https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ae-%e0%a4%95-%e0%a4%96-%e0%a4%97-%e0%a5%a8%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%a8/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ae-%25e0%25a4%2595-%25e0%25a4%2596-%25e0%25a4%2597-%25e0%25a5%25a8%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8"
+      ],
+      "discovery_page_url": "https://www.nrb.org.np/category/circulars/feed/?department=bfr",
+      "published_date_ad": "2026-12-28",
+      "published_date_bs": "2083-09-13",
+      "date_source": "explicit_gregorian",
+      "language": "bilingual",
+      "archive_rel_dir": "nrb/2026/12/nrb-cb2fc0d9311a-notice",
+      "latest_version": "v1",
+      "latest_sha256": "c5a4b0c2d8b9bade1790872f68ef348dc0bc6bc965a3b29c4c14950a04ad94e2",
+      "first_discovered_at": "2026-12-29T12:57:39.172508+05:45",
+      "last_updated_at": "2026-12-29T12:57:39.172508+05:45",
+      "raw_snippet": "The post परिपत्र नं. ८ (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इजाजतपत्रप्राप्त संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप । appeared first on the official site of the Central Bank of Nepal .\nThe post परिपत्र नं. ८ (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इजाजतपत्रप्राप्त संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप । appeared first on the official site of the Central Bank of Nepal .",
+      "extracted_text_excerpt": "o; a}+saf6 æsÆ ævÆ / æuÆ ju{sf] Ohfhtkqk|fKt a}+s tyf ljQLo ;+:yfx?nfO{ hf/L ul/Psf] PsLs[t lgb{]zg, @)*@ Dff\n;+zf]wg÷kl/dfh{g÷yk .\nqm=;= Joj:yf g+= ljBdfg Joj:yf ;+zf]lwt Joj:yf\n1= O=k|f= lgb]{zg g+= @÷)*@ sf]\na'Fbf g+= %! yk u/L\nqmd;+Vof ldnfg ul/Psf] .\nxfn g/x]sf] .\n%!= af9Laf6 k|efljt C0fLsf] juL{s/0f ug'{kg]{ .\n-!_ a}+s tyf ljQLo ;+:Yffn] /;'jf–ef]6]sf]zL af9Laf6 k|efljt ePsf C0fLnfO{ b]xfoadf]lhd\njuL{s/0f ug'{kg]{5 M\ns_ k\"0f{ jf uDeL/ Iflt ePsf] C0fL\nv_ cf+lzs Iflt ePsf] C0fL\nu_ Go\"g Iflt ePsf] C0fL .\nk|i6Ls/0f M\ns_ k\"0f{ jf uDeL/ Iflt ePsf C0fL M\nc_ ;+:yfut C0fLsf] xsdf\n1) af9Lsf] sf/0f kl/of]hgf÷pBf]u÷Joj;fo k\"0f{?kdf Iflt ePsf] jf %)\nk|ltzteGbf a9L ef}lts Iflt ePsf], jf\n2) kl/of]hgf÷pBf]u÷Joj;fo ;~rfng ug]{ k|f]k|fO6/÷;fem]bf/÷;~rfnssf]\nd[To' eO{ xfnsf] cj:yfdf g} kl/of]hgf÷pBf]u÷Joj;fo ;~rfng ug{\n;lsg] cj:yf g/x]sf], jf\n3) af9Lsf sf/0f kl/of]hgfdf Iflt k'u]sf] sf/0f pBf]u÷Joj;fo÷kl/of]hgfsf]\npTkfbg÷cfDbfgL d\"Nofs+g cjlwe/df cl3Nnf] cfly{s jif{sf] ;f]xL\ncjlwsf] t'ngfdf %) k|ltzteGbf a9Ln] 36]sf] .\ncf_ JolQmut C0fLsf] xsdf\n1) C0fLsf] d[To' ePsf] jf x/fPsf], jf\no; a}+saf6 æsÆ ævÆ / æuÆ ju{sf] Ohfhtkqk|fKt a}+s tyf ljQLo ;+:yfx?nfO{ hf/L ul/Psf] PsLs[t lgb{]zg, @)*@ Dff\n;+zf]wg÷kl/dfh{g÷yk .\nqm=;= Joj:yf g+= ljBdfg Joj:yf ;+zf]lwt Joj:yf\n2) lwtf] k'g/d\"Nof+sg ubf{ ;fljssf] d\"Nof+sg /sddf &% k|ltzteGbf a9Ln]\nsd x'g] b]lvPsf], jf\n3) /f]huf/bftf ;+:yf af9Lsf sf/0f k\"0f{ Iflt eO{ cfo cfh{gsf] ;|f]t u'd]sf] .\nv_ cf+lzs Iflt ePsf C0fL M\nc_ ;+:yfut C0fLsf] xsdf\n1) af9Lsf sf/0f kl/of]hgf÷pBf]u÷Joj;fodf @) k|ltztb]lv %) k|ltzt;Dd\nef}lts Iflt ePsf], jf\n2) af9Lsf sf/0f kl/of]hgf÷pBf]u÷Joj;fosf] pTkfbg÷cfDbfgL d\"Nofs+g\ncjlwe/df cl3Nnf] cfly{s jif{sf] ;f]xL cjlwsf] t'ngfdf @) k|ltztb]lv\n%) k|ltzt;Ddn] 36]sf] .\ncf_ JolQmut C0fLsf] xsdf\n1) lwtf] k'g/d\"Nof+sg ubf{ ;fljs d\"Nof+sg /sddf &% k|ltzt;Ddn] sd\nx'g], jf\n2) /f]huf/bftf ;+:yf af9Lsf sf/0f Iflt eO{ cfo cfh{g u'dfPsf] jf sdL\ncfPsf] .\nu_ Go\"g Iflt ePsf C0fL M\n1) af9Lsf sf/0f kl/of]hgf÷pBf]u÷Joj;fodf Iflt k'u]sf sf/0fn]\npTkfbg÷cfDbfgL d\"Nofs+g cjlwe/df cl3Nnf] cfly{s jif{sf] ;f]xL\ncjlwsf] t'ngfdf @) k|ltzt;Ddn] sdL cfPsf], jf\no; a}+saf6 æsÆ ævÆ / æuÆ ju{sf] Ohfhtkqk|fKt a}+s tyf ljQLo ;+:yfx?nfO{ hf/L ul/Psf] PsLs[t lgb{]zg, @)*@ Dff\n;+zf]wg÷kl/dfh{g÷yk .\nqm=;= Joj:yf g+= ljBdfg Joj:yf ;+zf]lwt Joj:yf\n2) af9Laf6 k|efljt C0fL;Fu cu|–k[i7 ;DaGwsf sf/0f pTkfbg÷cfDbfgLdf\nsdL cfPsf ;+:yfut÷JolQmut C0fL .\n-@_ pka'Fbf -!_ adf]lhdsf] juL{s/0f ubf{ Ohfhtkqk|fKt ;+:yfn] sDtLdf b]xfosf ljj/0f\nclen]v u/L /fVg'kg]{5 M\ns_ C0fLsf] cj:yf -d[To' ePsf], x/fPsf], a;f]af;sf] :yfg u'dfPsf]_\nv_ af9Laf6 ePsf] Ifltsf] ljj/0f,\nu_ Joj;fo÷cfDbfgLdf k/]sf] k|efj,\n3_ aLdf bfaL e'QmfgLsf] cj:yf,\nª_ kl/of]hgf÷pBf]u÷Joj;fo k'gM ;~rfng x'g ;Sg]÷g;Sg] cfwf/,\nr_ C0fLsf] ljutsf] e'QmfgLsf] cj:yf / shf{ ;b'kof]lutf,\n5_ ;+:yfn] cfjZos 7fg]sf cGo ljj/0f .\n2= O=k|f= lgb]{zg g+= @÷)*@ sf]\na'Fbf g+= %@ yk u/L\nqmd;+Vof ldnfg ul/Psf] .\nxfn g/x]sf] . %@= /;'jf–ef]6]sfzL af9Laf6 k|efljt C0fLsf ;DaGwdf M\naf9Ln] Iflt k'u]sf s[lif, ;]jf, pBf]u, Jofkf/, Joj;fo, xf]6n, l/;f]6{, Jofj;flos\nk|of]hgdf /x]sf ejg, oftfoftsf ;fwg, hnljB't cfof]hgf, /;'jf eG;f/df cfwfl/t\ncfoft÷lgof{t nufotsf Joj;fodf k|jfx ePsf] shf{{sf] xsdf af9Laf6 k'u]sf] Iflt,\nC0fLsf] ljQLo Ifdtf, k'g?Tyfg cjlw nufotsf cfwf/df ;DalGwt Ohfhtkqk|fKt\n;+:yfsf] ;~rfns ;ldltn] dfkb08 agfO{ shf{sf] ls:tf e'QmfgL @)*$\nc;f/d;fGt;Dd ;fg{ ;Sg]5g\\ . o; cjlwdf Ohfhtkqk|fKt ;+:yfn] af9Laf6 C0fLnfO{\nk'u]sf] Ifltsf] d\"Nof+sg, aLdf bfaL e'QmfgL, kl/of]hgf k'g?Tyfgsf] ;Defjgf /\no; a}+saf6 æsÆ ævÆ / æuÆ ju{sf] Ohfhtkqk|fKt a}+s tyf ljQLo ;+:yfx?nfO{ hf/L ul/Psf] PsLs[t lgb{]zg, @)*@ Dff\n;+zf]wg÷kl/dfh{g÷yk .\nqm=;= Joj:yf g+= ljBdfg Joj:yf ;+zf]lwt Joj:yf\nk'g?Tyfgsf nflu nfUg] ;do tyf nfutnufotsf ljifosf] d\"Nof+sg u/L\nb]xfoadf]lhd ug{ ;Sg]5g\\ M\n1) k\"0f{ jf uDeL/ Iflt ePsf C0fLsf] ;DaGwdf M\ns_ k'g:yf{kgfsf nflu ;DefJo C0fLsf] shf{sf] k'g/;+/rgf÷k'g/tflnsLs/0f\nug{ ;Sg]5g\\ .\nv_ C0fLsf] d[To' ePsf] jf x/fO/x]sf] cj:yfdf lghsf] kl/jf/ ;Dks{df cfO{\nJoj;fo jf kl/of]hgf k'gM;~rfng ug{ k|:tfj u/]df lghx?sf] k|:tfj\nd\"Nofs+g u/L shf{sf] k'g/;+/rgf÷ k'g/tflnsLs/0f ug{ ;Sg]5g\\ .\nu_ kl/of]hgf÷pBf]u÷Joj;fosf z]o/wgLsf] d[To' eO{ k'g;~rfngsf]\n;Defjgf g/x]sf] cj:yfdf gofF z]o/wgLn] k'gM;~rfng ug{ rfx]df To:tf]\n;+:yf jf JolQm;Fusf] ;xdltdf Joj;fo ;~rfng x'g] kof{Kt cfwf/\nb]lvPdf shf{sf] k'g/;+/rgf÷k'g/tflnsLs/0f ug{ ;Sg]5g\\ .\n3_ k'g:yf{kgfsf nflu nfdf] ;do cfjZos ePsf hnljB't, xf]6n nufotsf\nkl/of]hgfx?sf] xsdf k'gM ;~rfngsf nflu nfUg] cjlwsf] cfwf/df\nOhfhtkqk|fKt ;+:yfn] gLlt agfO{ u|]; cjlw pknAw u",
+      "nepali_text_excerpt": "",
+      "versions": [
+        {
+          "version": "v1",
+          "collected_at": "2026-12-29T12:57:39.172508+05:45",
+          "content_sha256": "c5a4b0c2d8b9bade1790872f68ef348dc0bc6bc965a3b29c4c14950a04ad94e2",
+          "downloaded_url": "https://www.nrb.org.np/contents/uploads/2026/12/ABC-Circular-08.pdf",
+          "content_type": "application/pdf",
+          "raw_file": "v1/source.pdf",
+          "extracted_text_file": "v1/extracted.txt",
+          "extracted_chars": 12947,
+          "page_count": 10,
+          "extraction_method": "pypdf",
+          "ocr_applied": false,
+          "ocr_available": true,
+          "sanitized_flag": false,
+          "tls_verify_mode": "verified",
+          "diff_summary": null
+        }
+      ]
+    },
+    "nrb-230a68760f66": {
+      "doc_id": "nrb-230a68760f66",
+      "source_id": "nrb",
+      "agency_name": "Nepal Rastra Bank (NRB)",
+      "sub_category": "Public Notices",
+      "title": "बोलपत्र स्वीकृत हुने आशयको सूचना (IFB No:NRB/KHARID/GOODS/NCB/03/083/84) – Laser Printer (106 Sets)",
+      "detail_url": "https://www.nrb.org.np/gsd/%e0%a4%ac%e0%a5%8b%e0%a4%b2%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%b8%e0%a5%8d%e0%a4%b5%e0%a5%80%e0%a4%95%e0%a5%83%e0%a4%a4-%e0%a4%b9%e0%a5%81%e0%a4%a8%e0%a5%87-%e0%a4%86%e0%a4%b6%e0%a4%af-21/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25ac%25e0%25a5%258b%25e0%25a4%25b2%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25b8%25e0%25a5%258d%25e0%25a4%25b5%25e0%25a5%2580%25e0%25a4%2595%25e0%25a5%2583%25e0%25a4%25a4-%25e0%25a4%25b9%25e0%25a5%2581%25e0%25a4%25a8%25e0%25a5%2587-%25e0%25a4%2586%25e0%25a4%25b6%25e0%25a4%25af-21",
+      "document_urls": [
+        "https://www.nrb.org.np/gsd/%e0%a4%ac%e0%a5%8b%e0%a4%b2%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%b8%e0%a5%8d%e0%a4%b5%e0%a5%80%e0%a4%95%e0%a5%83%e0%a4%a4-%e0%a4%b9%e0%a5%81%e0%a4%a8%e0%a5%87-%e0%a4%86%e0%a4%b6%e0%a4%af-21/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25ac%25e0%25a5%258b%25e0%25a4%25b2%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25b8%25e0%25a5%258d%25e0%25a4%25b5%25e0%25a5%2580%25e0%25a4%2595%25e0%25a5%2583%25e0%25a4%25a4-%25e0%25a4%25b9%25e0%25a5%2581%25e0%25a4%25a8%25e0%25a5%2587-%25e0%25a4%2586%25e0%25a4%25b6%25e0%25a4%25af-21"
+      ],
+      "discovery_page_url": "https://www.nrb.org.np/category/notices/feed/",
+      "published_date_ad": "2026-12-28",
+      "published_date_bs": "2083-09-13",
+      "date_source": "explicit_gregorian",
+      "language": "bilingual",
+      "archive_rel_dir": "nrb/2026/12/nrb-230a68760f66-ifb-no-nrb-kharid-goods-ncb-03-083-84-lase",
+      "latest_version": "v1",
+      "latest_sha256": "1056199f13e413cc3ffc532f70e62784ff024f41d0f30c8c8e97118424d8c4e5",
+      "first_discovered_at": "2026-12-29T12:57:43.927853+05:45",
+      "last_updated_at": "2026-12-29T12:57:43.927853+05:45",
+      "raw_snippet": "The post बोलपत्र स्वीकृत हुने आशयको सूचना (IFB No:NRB/KHARID/GOODS/NCB/03/083/84) – Laser Printer (106 Sets) appeared first on the official site of the Central Bank of Nepal .\nThe post बोलपत्र स्वीकृत हुने आशयको सूचना (IFB No:NRB/KHARID/GOODS/NCB/03/083/84) – Laser Printer (106 Sets) appeared first on the official site of the Central Bank of Nepal .",
+      "extracted_text_excerpt": "af]nkq :jLs[t ug]{ cfzosf] ;'rgf\nk|sflzt ldlt M 2083÷09÷13\no; a}+ssf] nflu cfjZos 106 yfg Laser Printer af]nkqsf] dfWodaf^ vl/b ug]{\n;DaGwdf ldlt 2083÷06÷16 df k|sflzt af]nkq cfXjfgsf] ;'rgf adf]lhd k]z\nePsf af]nkqx? u|fXotf, k')f{tfsf] k/LIf)f, k|fljlws kIf, Jofkfl/s kIf tyf cfly{s\nkIfsf] d'Nof°gdf ;d]t ;kmn af]nkqx?dWo] ;fj{hlgs vl/b P]g, 2063 -bf];|f] ;+zf]wg_\nsf] bkmf 25 sf] pkbkmf -5s_ adf]lhd d'Nof°g ubf{ b]xfo adf]lhdsf] af]nkq\n:jLs[ltsf] nflu %gf}^ ePsfn] ;fj{hlgs vl/b P]g, 2063 -bf];|f] ;+zf]wg_ sf] bkmf\n27 sf] Joj:yf adf]lhd af]nkq :jLs[t ug]{ cfzosf]] ;'rgf k|sflzt ul/Psf] % .\nIFB No. dfn;fdfgsf] ljj/)f %gf]^ ePsf] sDkgL sf] gfd / &]ufgf k|:tfljt /sd -d'=c=s/ ;lxt_\nNRB/KHARID/GO\nODS/NCB/03/083/\n84\nThe Procurement of\nSupply and Delivery\nof Laser Printer –\n106 Sets\n>L Himmcom\nInternational,\nDhobighat, Lalitpur\n?=&^,^@,@)^.*@\n-cIf/]kL 5oQ/\nnfv a};¶L xhf/\nb'O{ ;o 5 ?k}oFf /\nk};f aof;L dfq_\nsf=d\"= sfo{sf/L lgb{]zs",
+      "nepali_text_excerpt": "",
+      "versions": [
+        {
+          "version": "v1",
+          "collected_at": "2026-12-29T12:57:43.927853+05:45",
+          "content_sha256": "1056199f13e413cc3ffc532f70e62784ff024f41d0f30c8c8e97118424d8c4e5",
+          "downloaded_url": "https://www.nrb.org.np/contents/uploads/2026/12/Asayako-Suchana-LOI-Laser-Printer.pdf",
+          "content_type": "application/pdf",
+          "raw_file": "v1/source.pdf",
+          "extracted_text_file": "v1/extracted.txt",
+          "extracted_chars": 933,
           "page_count": 1,
           "extraction_method": "pypdf",
           "ocr_applied": false,

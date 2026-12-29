@@ -1,0 +1,61 @@
+{
+  "report_date": "2026-12-29",
+  "generated_at": "2026-12-29T12:59:52.171986+05:45",
+  "headline": "NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE",
+  "no_material_change": false,
+  "new_count": 4,
+  "updated_count": 0,
+  "new_doc_ids": [
+    "cdsc-3fd67e4ad6ff",
+    "nrb-b12fdd69338f",
+    "nrb-cb2fc0d9311a",
+    "nrb-230a68760f66"
+  ],
+  "updated_doc_ids": [],
+  "source_stats": {
+    "cdsc": {
+      "discovered": 40,
+      "new": 1,
+      "updated": 0,
+      "unchanged": 9,
+      "failed": 0,
+      "errors": []
+    },
+    "nrb": {
+      "discovered": 28,
+      "new": 3,
+      "updated": 0,
+      "unchanged": 3,
+      "failed": 4,
+      "errors": [
+        "NRB [Payment Systems Circulars] https://www.nrb.org.np/category/circulars/feed/?department=psd: Failed fetching https://www.nrb.org.np/category/circulars/feed/?department=psd after 2 attempts: Remote end closed connection without response",
+        "पुस १४ गते रु.२५ अर्बको १ बर्षे नेपाल राष्ट्र बैंक ऋणपत्र निष्कासन सम्बन्धी सूचन: Failed fetching https://www.nrb.org.np/pdm/%e0%a4%aa%e0%a5%81%e0%a4%b8-%e0%a5%a7%e0%a5%aa-%e0%a4%97%e0%a4%a4%e0%a5%87-%e0%a4%b0%e0%a5%81-%e0%a5%a8%e0%a5%ab-%e0%a4%85%e0%a4%b0%e0%a5%8d%e0%a4%ac%e0%a4%95%e0%a5%8b-%e0%a5%a7-%e0%a4%ac%e0%a4%b0-2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a5%2581%25e0%25a4%25b8-%25e0%25a5%25a7%25e0%25a5%25aa-%25e0%25a4%2597%25e0%25a4%25a4%25e0%25a5%2587-%25e0%25a4%25b0%25e0%25a5%2581-%25e0%25a5%25a8%25e0%25a5%25ab-%25e0%25a4%2585%25e0%25a4%25b0%25e0%25a5%258d%25e0%25a4%25ac%25e0%25a4%2595%25e0%25a5%258b-%25e0%25a5%25a7-%25e0%25a4%25ac%25e0%25a4%25b0-2 after 2 attempts: Remote end closed connection without response",
+        "सूचना नं. १३/०८३ –८४ : राजस्व संकलन सम्बन्धी आवश्यक बैंकिङ सेवा सुचारु गर्ने सम्: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%b8%e0%a5%82%e0%a4%9a%e0%a4%a8%e0%a4%be-%e0%a4%a8%e0%a4%82-%e0%a5%a7%e0%a5%a9-%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%b0%e0%a4%be%e0%a4%9c%e0%a4%b8%e0%a5%8d%e0%a4%b5/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25b8%25e0%25a5%2582%25e0%25a4%259a%25e0%25a4%25a8%25e0%25a4%25be-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25a7%25e0%25a5%25a9-%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25b0%25e0%25a4%25be%25e0%25a4%259c%25e0%25a4%25b8%25e0%25a5%258d%25e0%25a4%25b5 after 2 attempts: Remote end closed connection without response",
+        "परिपत्र नं. ६ (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इजा: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ac-%e0%a4%95-%e0%a4%96-%e0%a4%97-%e0%a5%a8%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%a8/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ac-%25e0%25a4%2595-%25e0%25a4%2596-%25e0%25a4%2597-%25e0%25a5%25a8%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8 after 2 attempts: Remote end closed connection without response",
+        "नेपाल राष्ट्र बैंक खरिद विनियमावली, २०७१ (पाँचौ संशोधन, २०७९ समेत मिलाइएको रुपमा: Failed fetching https://www.nrb.org.np/lgd/%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2-%e0%a4%b0%e0%a4%be%e0%a4%b7%e0%a5%8d%e0%a4%9f%e0%a5%8d%e0%a4%b0-%e0%a4%ac%e0%a5%88%e0%a4%82%e0%a4%95-%e0%a4%96%e0%a4%b0%e0%a4%bf%e0%a4%a6-%e0%a4%b5-2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2-%25e0%25a4%25b0%25e0%25a4%25be%25e0%25a4%25b7%25e0%25a5%258d%25e0%25a4%259f%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25ac%25e0%25a5%2588%25e0%25a4%2582%25e0%25a4%2595-%25e0%25a4%2596%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25a6-%25e0%25a4%25b5-2 after 2 attempts: Remote end closed connection without response"
+      ]
+    },
+    "nia": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "sebon": {
+      "discovered": 56,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 9,
+      "failed": 1,
+      "errors": [
+        "नेपाल धितोपत्र बोर्डको आर्थिक वर्ष २०८२/८३ को वार्षिक प्रतिवेदन।: Failed fetching https://www.sebon.gov.np/uploads/2026/12/21/B1auPTY7NAbYuGHmriCVTNbFBLD6uvSpu6Y2rUnI.pdf after 2 attempts: Download exceeded 20971520 bytes limit for https://www.sebon.gov.np/uploads/2026/12/21/B1auPTY7NAbYuGHmriCVTNbFBLD6uvSpu6Y2rUnI.pdf"
+      ]
+    }
+  },
+  "tls_notes": [
+    "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+  ],
+  "markdown_summary": "# NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE\n\n- **Report Date (Nepal Time)**: 2026-12-29\n- **Generated At**: 2026-12-29T12:59:52.171949+05:45\n- **New Documents Archived**: 4\n- **Amended / Updated Documents**: 0\n\n## New & Updated Regulatory Documents\n\n### [NEW] CDS and Clearing Limited (CDSC) — मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा 2083-09-14\n- **Category / Section**: News & Notices\n- **Published Date**: 2026-12-29 (BS 2083-09-14) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `fe462b8f1bee8994...`\n- **Official Source**: https://cdsc.com.np/news_notice_files/2026_12_29_11_35_44_मुद्दती निक्षेपका लागि शिलबन्दी प्रस्ताव आह्वान गरिएको सम्बन्धमा 2083-09-14.pdf\n- **Excerpt**: icrd ftrfrq-{ st$src ar{qfu qrw C.fu.;t. 1R\\ey-i(\\e/qc CDSC fufu, Roclzoq,zlv ftqq ; {qft fretror orftr tir-q{* TRTFI Bil-Fn;T rrt<\\rihi <rsrerrTT I rqre\\,-{rM wrrfr qzrcemm w-qfum fufu Rocl /oc,/ ?{ Trffi frriqT\"qqr lf qffi qrFT +-trq F.y? +.-ts +i {6fr fre}q rFi iqTq 11-q.fi6-4rE,,6,, T{iET Swlrkl w-R 4rfu-'q ++-il{Eld tsqqfer rRl-$r qH {_d-fr frry}-rqir f\n\n### [NEW] Nepal Rastra Bank (NRB) — परिपत्र नं. ६ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप ।\n- **Category / Section**: Banking Directives & Circulars\n- **Published Date**: 2026-12-28 (BS 2083-09-13) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `0c748c647a479205...`\n- **Official Source**: https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ac-%e0%a4%98-%e0%a5%ae%e0%a5%a9%e0%a5%a4%e0%a5%ae%e0%a5%aa-%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ac-%25e0%25a4%2598-%25e0%25a5%25ae%25e0%25a5%25a9%25e0%25a5%25a4%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2\n- **Excerpt**: o; a}+saf6 æ3Æ ju{sf] Ohfhtkqk|fKt n3'ljQ ljQLo ;+:yfx?nfO{ hf/L ul/Psf] PsLs[t lgb{]zg, @)*@ Dff ;+zf]wg÷kl/dfh{g÷yk . qm=;= Joj:yf g+= ljBdfg Joj:yf ;+zf]lwt Joj:yf 1= lgb]{zg g+= @÷)*@ df a'Fbf g+= !^ yk u/L qmd;+Vof ldnfg ul/Psf] . xfn g/x]sf] . -!^_ af9Laf6 k|efljt C0fLsf] juL{s/0f ug'{kg]{ . -!_ n3'ljQ ljQLo ;+:Yffn] /;'jf–ef]6]sf]zL af9Laf6 k|efljt eP\n\n### [NEW] Nepal Rastra Bank (NRB) — परिपत्र नं. ८ (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इजाजतपत्रप्राप्त संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप ।\n- **Category / Section**: Banking Directives & Circulars\n- **Published Date**: 2026-12-28 (BS 2083-09-13) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `c5a4b0c2d8b9bade...`\n- **Official Source**: https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ae-%e0%a4%95-%e0%a4%96-%e0%a4%97-%e0%a5%a8%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%a8/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ae-%25e0%25a4%2595-%25e0%25a4%2596-%25e0%25a4%2597-%25e0%25a5%25a8%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8\n- **Excerpt**: o; a}+saf6 æsÆ ævÆ / æuÆ ju{sf] Ohfhtkqk|fKt a}+s tyf ljQLo ;+:yfx?nfO{ hf/L ul/Psf] PsLs[t lgb{]zg, @)*@ Dff ;+zf]wg÷kl/dfh{g÷yk . qm=;= Joj:yf g+= ljBdfg Joj:yf ;+zf]lwt Joj:yf 1= O=k|f= lgb]{zg g+= @÷)*@ sf] a'Fbf g+= %! yk u/L qmd;+Vof ldnfg ul/Psf] . xfn g/x]sf] . %!= af9Laf6 k|efljt C0fLsf] juL{s/0f ug'{kg]{ . -!_ a}+s tyf ljQLo ;+:Yffn] /;'jf–ef]6]sf]\n\n### [NEW] Nepal Rastra Bank (NRB) — बोलपत्र स्वीकृत हुने आशयको सूचना (IFB No:NRB/KHARID/GOODS/NCB/03/083/84) – Laser Printer (106 Sets)\n- **Category / Section**: Public Notices\n- **Published Date**: 2026-12-28 (BS 2083-09-13) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `1056199f13e413cc...`\n- **Official Source**: https://www.nrb.org.np/gsd/%e0%a4%ac%e0%a5%8b%e0%a4%b2%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%b8%e0%a5%8d%e0%a4%b5%e0%a5%80%e0%a4%95%e0%a5%83%e0%a4%a4-%e0%a4%b9%e0%a5%81%e0%a4%a8%e0%a5%87-%e0%a4%86%e0%a4%b6%e0%a4%af-21/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25ac%25e0%25a5%258b%25e0%25a4%25b2%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25b8%25e0%25a5%258d%25e0%25a4%25b5%25e0%25a5%2580%25e0%25a4%2595%25e0%25a5%2583%25e0%25a4%25a4-%25e0%25a4%25b9%25e0%25a5%2581%25e0%25a4%25a8%25e0%25a5%2587-%25e0%25a4%2586%25e0%25a4%25b6%25e0%25a4%25af-21\n- **Excerpt**: af]nkq :jLs[t ug]{ cfzosf] ;'rgf k|sflzt ldlt M 2083÷09÷13 o; a}+ssf] nflu cfjZos 106 yfg Laser Printer af]nkqsf] dfWodaf^ vl/b ug]{ ;DaGwdf ldlt 2083÷06÷16 df k|sflzt af]nkq cfXjfgsf] ;'rgf adf]lhd k]z ePsf af]nkqx? u|fXotf, k')f{tfsf] k/LIf)f, k|fljlws kIf, Jofkfl/s kIf tyf cfly{s kIfsf] d'Nof°gdf ;d]t ;kmn af]nkqx?dWo] ;fj{hlgs vl/b P]g, 2063 -bf];|f] ;+z\n\n## Per-Regulator Scan Health\n\n- **CDSC**: discovered=40, new=1, updated=0, unchanged=9, errors=0\n- **NRB**: discovered=28, new=3, updated=0, unchanged=3, errors=5\n- **NIA**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **SEBON**: discovered=56, new=0, updated=0, unchanged=9, errors=1\n\n## TLS / Verification Notes\n- TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+}

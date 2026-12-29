@@ -3,26 +3,26 @@
   "companyName": "Nabil Bank Limited",
   "searchUrl": "https://nepsealpha.com/search?q=NABIL",
   "infoUrl": "https://nepsealpha.com/stocks/NABIL/info",
-  "fetchedAt": "2026-12-04T21:01:04.454Z",
+  "fetchedAt": "2026-12-29T09:46:31.661Z",
   "sourceMode": "jina_reader_html",
   "sector": "Commercial Banks",
   "listedDate": "1985-11-24",
   "sentimentToday": null,
-  "ltp": 549,
-  "changePct": -1.35,
-  "volume": 40921,
-  "asOfDate": "2026-12-04",
-  "marketCapNpr": 155970059207,
+  "ltp": 556,
+  "changePct": -2.46,
+  "volume": 152,
+  "asOfDate": "2026-12-29",
+  "marketCapNpr": 157958748486,
   "paidUpCapitalNpr": 28409846850,
-  "week52HighAdj": 559,
+  "week52HighAdj": 570,
   "week52LowAdj": 463.81,
   "epsTtm": 28.87,
   "epsReported": 34.54,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 19.02,
-  "peAvg3to5Yr": 24.51,
-  "pbRatio": 2.35,
-  "pbAvg3to5Yr": 2.94,
+  "peRatioTtm": 19.74,
+  "peAvg3to5Yr": 24.16,
+  "pbRatio": 2.44,
+  "pbAvg3to5Yr": 2.89,
   "roeTtmPct": 12.31,
   "bookValueAdj": 233.9,
   "generalInfo": {
@@ -42,19 +42,19 @@
     "allSharesPublicUnlocked": false,
     "topBrokers1Y": [
       {
-        "brokerId": "B52",
-        "unitsLabel": "421K",
-        "estimatedUnits": 421084
-      },
-      {
         "brokerId": "B75",
-        "unitsLabel": "417K",
-        "estimatedUnits": 417277
+        "unitsLabel": "434K",
+        "estimatedUnits": 434433
       },
       {
-        "brokerId": "B66",
-        "unitsLabel": "248K",
-        "estimatedUnits": 247735
+        "brokerId": "B52",
+        "unitsLabel": "411K",
+        "estimatedUnits": 410816
+      },
+      {
+        "brokerId": "B28",
+        "unitsLabel": "276K",
+        "estimatedUnits": 276466
       }
     ],
     "mutualFundHoldingLabel": "2.61M",
@@ -239,72 +239,38 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Regarding the AGM, Appointment of Directors and Statutory Auditor",
-      "url": "https://nepsealpha.com/announcement/regarding-the-agm-appointment-of-directors-and-statutory-auditor-np-news-alert-nabil2026-10-27",
-      "publishedDate": "2026-10-27",
-      "bodyText": null
-    },
-    {
-      "title": "Price Adjusted",
-      "url": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-nabil2026-10-01",
-      "publishedDate": "2026-10-01",
-      "bodyText": null
-    },
-    {
-      "title": "Notice Regarding 42nd AGM",
-      "url": "https://nepsealpha.com/announcement/notice-regarding-42nd-agm-np-news-alert-nabil2026-09-16",
-      "publishedDate": "2026-09-16",
-      "bodyText": null
-    },
-    {
-      "title": "Minutes of 42nd Annual General Meeting",
-      "url": "https://nepsealpha.com/announcement/minutes-of-42nd-annual-general-meeting-np-news-alert-nabil2026-11-03",
-      "publishedDate": "2026-11-03",
-      "bodyText": null
-    },
-    {
-      "title": "Minutes of 41st Annual General Meeting",
-      "url": "https://nepsealpha.com/announcement/minutes-of-41st-annual-general-meeting-np-news-alert-nabil2026-02-10",
-      "publishedDate": "2026-02-10",
-      "bodyText": null
-    }
-  ],
-  "summary": "Nabil Bank Limited (NABIL) · Commercial Banks · LTP Rs 549 (-1.35%) · EPS TTM Rs 28.87 / Reported Rs 34.54 (FY-083-084/Q1) · P/E TTM 19.02x vs 3-5Y Avg 24.51x · P/B 2.35x vs 3-5Y Avg 2.94x · Promoter/Public 60%/40%",
+  "announcements": [],
+  "summary": "Nabil Bank Limited (NABIL) · Commercial Banks · LTP Rs 556 (-2.46%) · EPS TTM Rs 28.87 / Reported Rs 34.54 (FY-083-084/Q1) · P/E TTM 19.74x vs 3-5Y Avg 24.16x · P/B 2.44x vs 3-5Y Avg 2.89x · Promoter/Public 60%/40%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 28.87 (+20.12% YoY), BVPS Rs 233.90.",
     "083-084/Q1 Cumulative: Net Profit Rs 245.32 Cr (+39.62% YoY), Revenue Rs 950.99 Cr (-2.97% YoY).",
     "TTM Profitability (083-084/Q1): ROE 12.31%, ROA 1.14%, Net Margin 22.01%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 389.79 · MFI(14) 67.88 · Dividend Yield 2.73%.",
-    "NepseAlpha Valuation: P/E TTM 19.02x (3-5Y Avg 24.51x), P/B 2.35x (3-5Y Avg 2.94x).",
-    "52-Week Book-Close Adj Range: Rs 463.81 – Rs 559."
+    "Quant Signals: Graham Number Rs 389.79 · MFI(14) 54.65 · Dividend Yield 2.77%.",
+    "NepseAlpha Valuation: P/E TTM 19.74x (3-5Y Avg 24.16x), P/B 2.44x (3-5Y Avg 2.89x).",
+    "52-Week Book-Close Adj Range: Rs 463.81 – Rs 570."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 60% / Public Tradable 40% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B52 (421K), B75 (417K), B66 (248K).",
+    "Top 3 1Y Net Holding Brokers: B75 (434K), B52 (411K), B28 (276K).",
     "Mutual Fund Holding: 2.61M.",
-    "Governance: Management Head Mr. Manoj Kumar Gyawali · Registrar Nabil Investment Banking Limited.",
-    "NepseAlpha Announcement (2026-10-27): Regarding the AGM, Appointment of Directors and Statutory Auditor",
-    "NepseAlpha Announcement (2026-10-01): Price Adjusted",
-    "NepseAlpha Announcement (2026-09-16): Notice Regarding 42nd AGM"
+    "Governance: Management Head Mr. Manoj Kumar Gyawali · Registrar Nabil Investment Banking Limited."
   ],
   "extractedMetrics": {
-    "ltp": 549,
-    "changePct": -1.35,
-    "marketCapNpr": 155970059207,
+    "ltp": 556,
+    "changePct": -2.46,
+    "marketCapNpr": 157958748486,
     "paidUpCapitalNpr": 28409846850,
     "epsTtm": 28.87,
     "epsReported": 34.54,
-    "peRatioTtm": 19.02,
-    "peAvg3to5Yr": 24.51,
-    "pbRatio": 2.35,
-    "pbAvg3to5Yr": 2.94,
+    "peRatioTtm": 19.74,
+    "peAvg3to5Yr": 24.16,
+    "pbRatio": 2.44,
+    "pbAvg3to5Yr": 2.89,
     "roeTtmPct": 12.31,
     "bookValueAdj": 233.9,
-    "week52HighAdj": 559,
+    "week52HighAdj": 570,
     "week52LowAdj": 463.81,
     "promoterPct": 60,
     "publicPct": 40,
@@ -313,8 +279,8 @@
     "managementHead": "Mr. Manoj Kumar Gyawali",
     "shareRegistrar": "Nabil Investment Banking Limited",
     "grahamNumber": 389.79,
-    "mfi14": 67.88,
-    "dividendYieldPct": 2.73,
+    "mfi14": 54.65,
+    "dividendYieldPct": 2.77,
     "roaTtmPct": 1.14
   },
   "rawTextExcerpt": "Truly a pioneer in the Domestic Banking Sector, Nabil Bank’s mission is to become the Bank of 1st choice of all its stakeholders - including all strata of customers of retail, SME, corporate, state-owned enterprises, non-profit entities, multinational development agencies, along with the Bank’s employees and shareholders. The Bank strives to be a one-stop solutions provider by offering a complete line of commercial banking products such as branch banking, treasury, trade, cards, remittance, and investment banking. The expert team of highly skilled professionals provides industry-specific guidance and advisory for efficient financial management, resulting in higher customer profitability.",
@@ -322,26 +288,6 @@
     {
       "title": "NepseAlpha NABIL",
       "uri": "https://nepsealpha.com/stocks/NABIL/info"
-    },
-    {
-      "title": "Regarding the AGM, Appointment of Directors and Statutory Auditor",
-      "uri": "https://nepsealpha.com/announcement/regarding-the-agm-appointment-of-directors-and-statutory-auditor-np-news-alert-nabil2026-10-27"
-    },
-    {
-      "title": "Price Adjusted",
-      "uri": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-nabil2026-10-01"
-    },
-    {
-      "title": "Notice Regarding 42nd AGM",
-      "uri": "https://nepsealpha.com/announcement/notice-regarding-42nd-agm-np-news-alert-nabil2026-09-16"
-    },
-    {
-      "title": "Minutes of 42nd Annual General Meeting",
-      "uri": "https://nepsealpha.com/announcement/minutes-of-42nd-annual-general-meeting-np-news-alert-nabil2026-11-03"
-    },
-    {
-      "title": "Minutes of 41st Annual General Meeting",
-      "uri": "https://nepsealpha.com/announcement/minutes-of-41st-annual-general-meeting-np-news-alert-nabil2026-02-10"
     }
   ],
   "warning": null

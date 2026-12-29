@@ -3,26 +3,26 @@
   "companyName": "Citizen Bank International Limited",
   "searchUrl": "https://nepsealpha.com/search?q=CZBIL",
   "infoUrl": "https://nepsealpha.com/stocks/CZBIL/info",
-  "fetchedAt": "2026-12-12T06:00:17.865Z",
+  "fetchedAt": "2026-12-29T09:46:00.548Z",
   "sourceMode": "jina_reader_html",
   "sector": "Commercial Banks",
   "listedDate": "2017-01-10",
   "sentimentToday": null,
-  "ltp": 224,
-  "changePct": -0.71,
-  "volume": 113625,
-  "asOfDate": "2026-12-11",
-  "marketCapNpr": 36062160715,
+  "ltp": 234,
+  "changePct": -1.27,
+  "volume": 4195,
+  "asOfDate": "2026-12-29",
+  "marketCapNpr": 37672078604,
   "paidUpCapitalNpr": 16099178891,
-  "week52HighAdj": 229.6,
+  "week52HighAdj": 237,
   "week52LowAdj": 180.25,
   "epsTtm": 15.07,
   "epsReported": 2.68,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 14.86,
-  "peAvg3to5Yr": 19.18,
-  "pbRatio": 1.44,
-  "pbAvg3to5Yr": 1.39,
+  "peRatioTtm": 15.72,
+  "peAvg3to5Yr": 19.12,
+  "pbRatio": 1.53,
+  "pbAvg3to5Yr": 1.38,
   "roeTtmPct": 10.11,
   "bookValueAdj": 155.41,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B42",
-        "unitsLabel": "451K",
-        "estimatedUnits": 451182
-      },
-      {
-        "brokerId": "B33",
-        "unitsLabel": "410K",
-        "estimatedUnits": 409516
+        "unitsLabel": "488K",
+        "estimatedUnits": 487842
       },
       {
         "brokerId": "B45",
-        "unitsLabel": "267K",
-        "estimatedUnits": 266568
+        "unitsLabel": "326K",
+        "estimatedUnits": 326148
+      },
+      {
+        "brokerId": "B64",
+        "unitsLabel": "264K",
+        "estimatedUnits": 264494
       }
     ],
     "mutualFundHoldingLabel": "958K",
@@ -239,46 +239,38 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Preference Share",
-      "url": "https://nepsealpha.com/announcement/preference-share-np-news-alert-czbil2026-06-17",
-      "publishedDate": "2026-06-17",
-      "bodyText": null
-    }
-  ],
-  "summary": "Citizen Bank International Limited (CZBIL) · Commercial Banks · LTP Rs 224 (-0.71%) · EPS TTM Rs 15.07 / Reported Rs 2.68 (FY-083-084/Q1) · P/E TTM 14.86x vs 3-5Y Avg 19.18x · P/B 1.44x vs 3-5Y Avg 1.39x · Promoter/Public 51%/49%",
+  "announcements": [],
+  "summary": "Citizen Bank International Limited (CZBIL) · Commercial Banks · LTP Rs 234 (-1.27%) · EPS TTM Rs 15.07 / Reported Rs 2.68 (FY-083-084/Q1) · P/E TTM 15.72x vs 3-5Y Avg 19.12x · P/B 1.53x vs 3-5Y Avg 1.38x · Promoter/Public 51%/49%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 15.07 (+177.44% YoY), BVPS Rs 155.41.",
     "083-084/Q1 Cumulative: Net Profit Rs 10.77 Cr (+0% YoY), Revenue Rs 363.31 Cr (-10.65% YoY).",
     "TTM Profitability (083-084/Q1): ROE 10.11%, ROA 0.94%, Net Margin 16.65%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 229.58 · MFI(14) 62.13 · Dividend Yield 1.79%.",
-    "NepseAlpha Valuation: P/E TTM 14.86x (3-5Y Avg 19.18x), P/B 1.44x (3-5Y Avg 1.39x).",
-    "52-Week Book-Close Adj Range: Rs 180.25 – Rs 229.6."
+    "Quant Signals: Graham Number Rs 229.58 · MFI(14) 77.66 · Dividend Yield 1.69%.",
+    "NepseAlpha Valuation: P/E TTM 15.72x (3-5Y Avg 19.12x), P/B 1.53x (3-5Y Avg 1.38x).",
+    "52-Week Book-Close Adj Range: Rs 180.25 – Rs 237."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 51% / Public Tradable 49% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B42 (451K), B33 (410K), B45 (267K).",
+    "Top 3 1Y Net Holding Brokers: B42 (488K), B45 (326K), B64 (264K).",
     "Mutual Fund Holding: 958K.",
-    "Governance: Management Head Ganesh Raj Pokharel · Registrar CBIL Capital Limited.",
-    "NepseAlpha Announcement (2026-06-17): Preference Share"
+    "Governance: Management Head Ganesh Raj Pokharel · Registrar CBIL Capital Limited."
   ],
   "extractedMetrics": {
-    "ltp": 224,
-    "changePct": -0.71,
-    "marketCapNpr": 36062160715,
+    "ltp": 234,
+    "changePct": -1.27,
+    "marketCapNpr": 37672078604,
     "paidUpCapitalNpr": 16099178891,
     "epsTtm": 15.07,
     "epsReported": 2.68,
-    "peRatioTtm": 14.86,
-    "peAvg3to5Yr": 19.18,
-    "pbRatio": 1.44,
-    "pbAvg3to5Yr": 1.39,
+    "peRatioTtm": 15.72,
+    "peAvg3to5Yr": 19.12,
+    "pbRatio": 1.53,
+    "pbAvg3to5Yr": 1.38,
     "roeTtmPct": 10.11,
     "bookValueAdj": 155.41,
-    "week52HighAdj": 229.6,
+    "week52HighAdj": 237,
     "week52LowAdj": 180.25,
     "promoterPct": 51,
     "publicPct": 49,
@@ -287,8 +279,8 @@
     "managementHead": "Ganesh Raj Pokharel",
     "shareRegistrar": "CBIL Capital Limited",
     "grahamNumber": 229.58,
-    "mfi14": 62.13,
-    "dividendYieldPct": 1.79,
+    "mfi14": 77.66,
+    "dividendYieldPct": 1.69,
     "roaTtmPct": 0.94
   },
   "rawTextExcerpt": "Citizens Bank International Limited has been established as a reliable and trustworthy partner for all financial solutions. Institutionalized by a highly professional and experienced team, we have gained credibility in the banking sector through quality financial service. Established on April 20, 2007 (2064/01/07) as 20th commercial bank of the nation, “Citizens Bank International Limited”, has its corporate office at the heart of the financial sector of the country, Narayanhiti Path, Kathmandu. It is promoted by eminent personalities, business and industrial houses and reputed individuals having high social standing and has been managed by a team of experienced bankers and professionals.",
@@ -296,10 +288,6 @@
     {
       "title": "NepseAlpha CZBIL",
       "uri": "https://nepsealpha.com/stocks/CZBIL/info"
-    },
-    {
-      "title": "Preference Share",
-      "uri": "https://nepsealpha.com/announcement/preference-share-np-news-alert-czbil2026-06-17"
     }
   ],
   "warning": null

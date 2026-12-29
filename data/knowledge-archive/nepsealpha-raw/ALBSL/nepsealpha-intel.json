@@ -3,26 +3,26 @@
   "companyName": "Asha Laghubitta Bittiya Sanstha Ltd",
   "searchUrl": "https://nepsealpha.com/search?q=ALBSL",
   "infoUrl": "https://nepsealpha.com/stocks/ALBSL/info",
-  "fetchedAt": "2026-12-21T09:06:45.744Z",
+  "fetchedAt": "2026-12-29T09:45:21.806Z",
   "sourceMode": "jina_reader_html",
   "sector": "Microfinance",
   "listedDate": "2019-03-10",
   "sentimentToday": null,
-  "ltp": 1080,
-  "changePct": 8,
-  "volume": 14742,
-  "asOfDate": "2026-12-18",
-  "marketCapNpr": 8669005307,
+  "ltp": 989,
+  "changePct": -8.34,
+  "volume": 40,
+  "asOfDate": "2026-12-29",
+  "marketCapNpr": 7938561342,
   "paidUpCapitalNpr": 802685677,
   "week52HighAdj": 1295,
-  "week52LowAdj": 999.9,
+  "week52LowAdj": 989,
   "epsTtm": 32.36,
   "epsReported": 10.02,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 33.38,
+  "peRatioTtm": 33.35,
   "peAvg3to5Yr": 19.92,
   "pbRatio": 6.1,
-  "pbAvg3to5Yr": 6.23,
+  "pbAvg3to5Yr": 6.21,
   "roeTtmPct": 19.39,
   "bookValueAdj": 177.01,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B44",
-        "unitsLabel": "73K",
-        "estimatedUnits": 72579
+        "unitsLabel": "74K",
+        "estimatedUnits": 74452
       },
       {
         "brokerId": "B96",
         "unitsLabel": "56K",
-        "estimatedUnits": 55630
+        "estimatedUnits": 55730
       },
       {
         "brokerId": "B59",
-        "unitsLabel": "25K",
-        "estimatedUnits": 25289
+        "unitsLabel": "26K",
+        "estimatedUnits": 25918
       }
     ],
     "mutualFundHoldingLabel": "25K",
@@ -239,73 +239,39 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Listing 9.5% Bonus",
-      "url": "https://nepsealpha.com/announcement/listing-95-bonus-np-news-alert-albsl2026-02-18",
-      "publishedDate": "2026-02-18",
-      "bodyText": null
-    },
-    {
-      "title": "Information regarding Appointment of Independent Director",
-      "url": "https://nepsealpha.com/announcement/information-regarding-appointment-of-independent-director-np-news-alert-albsl2026-03-22",
-      "publishedDate": "2026-03-22",
-      "bodyText": null
-    },
-    {
-      "title": "Information about reappointment of Auditor, BOD appointment and Chairman Selection- 5th AGM",
-      "url": "https://nepsealpha.com/announcement/information-about-reappointment-of-auditor-bod-appointment-and-chairman-selection-5th-agm-np-news-alert-albsl2026-03-24",
-      "publishedDate": "2026-03-24",
-      "bodyText": null
-    },
-    {
-      "title": "Information about Proposed Dividend 2082.83",
-      "url": "https://nepsealpha.com/announcement/information-about-proposed-dividend-208283-np-news-alert-albsl2026-12-16",
-      "publishedDate": "2026-12-16",
-      "bodyText": null
-    },
-    {
-      "title": "Information about MOU",
-      "url": "https://nepsealpha.com/announcement/information-about-mou-np-news-alert-albsl2026-03-22",
-      "publishedDate": "2026-03-22",
-      "bodyText": null
-    }
-  ],
-  "summary": "Asha Laghubitta Bittiya Sanstha Ltd (ALBSL) · Microfinance · LTP Rs 1080 (+8%) · EPS TTM Rs 32.36 / Reported Rs 10.02 (FY-083-084/Q1) · P/E TTM 33.38x vs 3-5Y Avg 19.92x · P/B 6.1x vs 3-5Y Avg 6.23x · Promoter/Public 67.5%/32.5%",
+  "announcements": [],
+  "summary": "Asha Laghubitta Bittiya Sanstha Ltd (ALBSL) · Microfinance · LTP Rs 989 (-8.34%) · EPS TTM Rs 32.36 / Reported Rs 10.02 (FY-083-084/Q1) · P/E TTM 33.35x vs 3-5Y Avg 19.92x · P/B 6.1x vs 3-5Y Avg 6.21x · Promoter/Public 67.5%/32.5%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 32.36 (-8.87% YoY), BVPS Rs 177.01.",
     "083-084/Q1 Cumulative: Net Profit Rs 2.01 Cr (-9.93% YoY), Revenue Rs 36.4 Cr (+5.34% YoY).",
     "TTM Profitability (083-084/Q1): ROE 19.39%, ROA 2.18%, Net Margin 16.69%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 358.98 · MFI(14) 34.57 · Dividend Yield 0.46%.",
-    "NepseAlpha Valuation: P/E TTM 33.38x (3-5Y Avg 19.92x), P/B 6.1x (3-5Y Avg 6.23x).",
-    "52-Week Book-Close Adj Range: Rs 999.9 – Rs 1295."
+    "Quant Signals: Graham Number Rs 358.98 · MFI(14) 45.88 · Dividend Yield 0.46%.",
+    "NepseAlpha Valuation: P/E TTM 33.35x (3-5Y Avg 19.92x), P/B 6.1x (3-5Y Avg 6.21x).",
+    "52-Week Book-Close Adj Range: Rs 989 – Rs 1295."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 67.5% / Public Tradable 32.5% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B44 (73K), B96 (56K), B59 (25K).",
+    "Top 3 1Y Net Holding Brokers: B44 (74K), B96 (56K), B59 (26K).",
     "Mutual Fund Holding: 25K.",
-    "Governance: Management Head Badri Prasad Dulal · Registrar Prabhu Capital Limited.",
-    "NepseAlpha Announcement (2026-02-18): Listing 9.5% Bonus",
-    "NepseAlpha Announcement (2026-03-22): Information regarding Appointment of Independent Director",
-    "NepseAlpha Announcement (2026-03-24): Information about reappointment of Auditor, BOD appointment and Chairman Selection- 5th AGM"
+    "Governance: Management Head Badri Prasad Dulal · Registrar Prabhu Capital Limited."
   ],
   "extractedMetrics": {
-    "ltp": 1080,
-    "changePct": 8,
-    "marketCapNpr": 8669005307,
+    "ltp": 989,
+    "changePct": -8.34,
+    "marketCapNpr": 7938561342,
     "paidUpCapitalNpr": 802685677,
     "epsTtm": 32.36,
     "epsReported": 10.02,
-    "peRatioTtm": 33.38,
+    "peRatioTtm": 33.35,
     "peAvg3to5Yr": 19.92,
     "pbRatio": 6.1,
-    "pbAvg3to5Yr": 6.23,
+    "pbAvg3to5Yr": 6.21,
     "roeTtmPct": 19.39,
     "bookValueAdj": 177.01,
     "week52HighAdj": 1295,
-    "week52LowAdj": 999.9,
+    "week52LowAdj": 989,
     "promoterPct": 67.5,
     "publicPct": 32.5,
     "lockedPct": 0,
@@ -313,7 +279,7 @@
     "managementHead": "Badri Prasad Dulal",
     "shareRegistrar": "Prabhu Capital Limited",
     "grahamNumber": 358.98,
-    "mfi14": 34.57,
+    "mfi14": 45.88,
     "dividendYieldPct": 0.46,
     "roaTtmPct": 2.18
   },
@@ -322,26 +288,6 @@
     {
       "title": "NepseAlpha ALBSL",
       "uri": "https://nepsealpha.com/stocks/ALBSL/info"
-    },
-    {
-      "title": "Listing 9.5% Bonus",
-      "uri": "https://nepsealpha.com/announcement/listing-95-bonus-np-news-alert-albsl2026-02-18"
-    },
-    {
-      "title": "Information regarding Appointment of Independent Director",
-      "uri": "https://nepsealpha.com/announcement/information-regarding-appointment-of-independent-director-np-news-alert-albsl2026-03-22"
-    },
-    {
-      "title": "Information about reappointment of Auditor, BOD appointment and Chairman Selection- 5th AGM",
-      "uri": "https://nepsealpha.com/announcement/information-about-reappointment-of-auditor-bod-appointment-and-chairman-selection-5th-agm-np-news-alert-albsl2026-03-24"
-    },
-    {
-      "title": "Information about Proposed Dividend 2082.83",
-      "uri": "https://nepsealpha.com/announcement/information-about-proposed-dividend-208283-np-news-alert-albsl2026-12-16"
-    },
-    {
-      "title": "Information about MOU",
-      "uri": "https://nepsealpha.com/announcement/information-about-mou-np-news-alert-albsl2026-03-22"
     }
   ],
   "warning": null

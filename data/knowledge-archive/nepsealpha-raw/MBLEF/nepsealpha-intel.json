@@ -3,15 +3,15 @@
   "companyName": "MBL Equity Fund",
   "searchUrl": "https://nepsealpha.com/search?q=MBLEF",
   "infoUrl": "https://nepsealpha.com/stocks/MBLEF/info",
-  "fetchedAt": "2026-12-15T21:49:16.620Z",
+  "fetchedAt": "2026-12-29T09:46:21.224Z",
   "sourceMode": "jina_reader_html",
   "sector": "Mutual Fund",
   "listedDate": null,
   "sentimentToday": null,
-  "ltp": 9.9,
-  "changePct": 4.21,
-  "volume": 2740,
-  "asOfDate": "2026-12-15",
+  "ltp": 9.55,
+  "changePct": -1.55,
+  "volume": 100,
+  "asOfDate": "2026-12-29",
   "marketCapNpr": null,
   "paidUpCapitalNpr": null,
   "week52HighAdj": null,
@@ -46,31 +46,16 @@
   },
   "quarterlyPerformance": [],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Dividend Declaration",
-      "url": "https://nepsealpha.com/announcement/dividend-declaration-np-news-alert-mblef2026-08-07",
-      "publishedDate": "2026-08-07",
-      "bodyText": null
-    },
-    {
-      "title": "Book Close",
-      "url": "https://nepsealpha.com/announcement/book-close-np-news-alert-mblef2026-08-07",
-      "publishedDate": "2026-08-07",
-      "bodyText": null
-    }
-  ],
-  "summary": "MBL Equity Fund (MBLEF) · Mutual Fund · LTP Rs 9.9 (+4.21%) · Promoter/Public —%/—%",
+  "announcements": [],
+  "summary": "MBL Equity Fund (MBLEF) · Mutual Fund · LTP Rs 9.55 (-1.55%) · Promoter/Public —%/—%",
   "quarterlySignals": [],
   "valuationAndTechnicalNotes": [],
   "dividendAndCorporateNotes": [
-    "Mutual Fund Holding: 4.07M.",
-    "NepseAlpha Announcement (2026-08-07): Dividend Declaration",
-    "NepseAlpha Announcement (2026-08-07): Book Close"
+    "Mutual Fund Holding: 4.07M."
   ],
   "extractedMetrics": {
-    "ltp": 9.9,
-    "changePct": 4.21,
+    "ltp": 9.55,
+    "changePct": -1.55,
     "marketCapNpr": null,
     "paidUpCapitalNpr": null,
     "epsTtm": null,
@@ -90,19 +75,11 @@
     "managementHead": null,
     "shareRegistrar": null
   },
-  "rawTextExcerpt": "MBL Equity Fund (MBLEF) · Mutual Fund · LTP Rs 9.9 (+4.21%) · Promoter/Public —%/—%",
+  "rawTextExcerpt": "MBL Equity Fund (MBLEF) · Mutual Fund · LTP Rs 9.55 (-1.55%) · Promoter/Public —%/—%",
   "citations": [
     {
       "title": "NepseAlpha MBLEF",
       "uri": "https://nepsealpha.com/stocks/MBLEF/info"
-    },
-    {
-      "title": "Dividend Declaration",
-      "uri": "https://nepsealpha.com/announcement/dividend-declaration-np-news-alert-mblef2026-08-07"
-    },
-    {
-      "title": "Book Close",
-      "uri": "https://nepsealpha.com/announcement/book-close-np-news-alert-mblef2026-08-07"
     }
   ],
   "warning": null

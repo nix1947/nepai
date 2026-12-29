@@ -3,26 +3,26 @@
   "companyName": "Machhapuchhre Bank Limited",
   "searchUrl": "https://nepsealpha.com/search?q=MBL",
   "infoUrl": "https://nepsealpha.com/stocks/MBL/info",
-  "fetchedAt": "2026-12-12T06:00:22.641Z",
+  "fetchedAt": "2026-12-29T09:46:10.457Z",
   "sourceMode": "jina_reader_html",
   "sector": "Commercial Banks",
   "listedDate": "2003-05-28",
   "sentimentToday": null,
-  "ltp": 280.7,
-  "changePct": -0.11,
-  "volume": 65100,
-  "asOfDate": "2026-12-11",
-  "marketCapNpr": 34943775736,
+  "ltp": 287.9,
+  "changePct": -1.74,
+  "volume": 1515,
+  "asOfDate": "2026-12-29",
+  "marketCapNpr": 35840089186,
   "paidUpCapitalNpr": 12448797911,
-  "week52HighAdj": 281,
-  "week52LowAdj": 208.25,
+  "week52HighAdj": 293,
+  "week52LowAdj": 215.44,
   "epsTtm": 15.56,
   "epsReported": 3.93,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 18.04,
-  "peAvg3to5Yr": 15.19,
-  "pbRatio": 1.71,
-  "pbAvg3to5Yr": 1.57,
+  "peRatioTtm": 18.83,
+  "peAvg3to5Yr": 15.2,
+  "pbRatio": 1.78,
+  "pbAvg3to5Yr": 1.56,
   "roeTtmPct": 9.73,
   "bookValueAdj": 164.37,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B75",
-        "unitsLabel": "750K",
-        "estimatedUnits": 749599
+        "unitsLabel": "661K",
+        "estimatedUnits": 660841
       },
       {
         "brokerId": "B64",
-        "unitsLabel": "502K",
-        "estimatedUnits": 502086
+        "unitsLabel": "544K",
+        "estimatedUnits": 543812
       },
       {
         "brokerId": "B44",
-        "unitsLabel": "404K",
-        "estimatedUnits": 404460
+        "unitsLabel": "432K",
+        "estimatedUnits": 432310
       }
     ],
     "mutualFundHoldingLabel": "4.11M",
@@ -239,54 +239,39 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Reformation of Audit Committee",
-      "url": "https://nepsealpha.com/announcement/reformation-of-audit-committee-np-news-alert-mbl2026-12-03",
-      "publishedDate": "2026-12-03",
-      "bodyText": null
-    },
-    {
-      "title": "Reformation of Audit Committee",
-      "url": "https://nepsealpha.com/announcement/reformation-of-audit-committee-np-news-alert-mbl2026-03-25",
-      "publishedDate": "2026-03-25",
-      "bodyText": null
-    }
-  ],
-  "summary": "Machhapuchhre Bank Limited (MBL) · Commercial Banks · LTP Rs 280.7 (-0.11%) · EPS TTM Rs 15.56 / Reported Rs 3.93 (FY-083-084/Q1) · P/E TTM 18.04x vs 3-5Y Avg 15.19x · P/B 1.71x vs 3-5Y Avg 1.57x · Promoter/Public 51%/49%",
+  "announcements": [],
+  "summary": "Machhapuchhre Bank Limited (MBL) · Commercial Banks · LTP Rs 287.9 (-1.74%) · EPS TTM Rs 15.56 / Reported Rs 3.93 (FY-083-084/Q1) · P/E TTM 18.83x vs 3-5Y Avg 15.2x · P/B 1.78x vs 3-5Y Avg 1.56x · Promoter/Public 51%/49%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 15.56 (+0.55% YoY), BVPS Rs 164.37.",
     "083-084/Q1 Cumulative: Net Profit Rs 48.81 Cr (+16.78% YoY), Revenue Rs 347.67 Cr (-0.25% YoY).",
     "TTM Profitability (083-084/Q1): ROE 9.73%, ROA 0.78%, Net Margin 14.12%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 239.87 · MFI(14) 49.56 · Dividend Yield 2.14%.",
-    "NepseAlpha Valuation: P/E TTM 18.04x (3-5Y Avg 15.19x), P/B 1.71x (3-5Y Avg 1.57x).",
-    "52-Week Book-Close Adj Range: Rs 208.25 – Rs 281."
+    "Quant Signals: Graham Number Rs 239.87 · MFI(14) 52.28 · Dividend Yield 2.05%.",
+    "NepseAlpha Valuation: P/E TTM 18.83x (3-5Y Avg 15.2x), P/B 1.78x (3-5Y Avg 1.56x).",
+    "52-Week Book-Close Adj Range: Rs 215.44 – Rs 293."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 51% / Public Tradable 49% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B75 (750K), B64 (502K), B44 (404K).",
+    "Top 3 1Y Net Holding Brokers: B75 (661K), B64 (544K), B44 (432K).",
     "Mutual Fund Holding: 4.11M.",
-    "Governance: Management Head Santosh Koirala · Registrar Machhapuchchhre Bank Limited.",
-    "NepseAlpha Announcement (2026-12-03): Reformation of Audit Committee",
-    "NepseAlpha Announcement (2026-03-25): Reformation of Audit Committee"
+    "Governance: Management Head Santosh Koirala · Registrar Machhapuchchhre Bank Limited."
   ],
   "extractedMetrics": {
-    "ltp": 280.7,
-    "changePct": -0.11,
-    "marketCapNpr": 34943775736,
+    "ltp": 287.9,
+    "changePct": -1.74,
+    "marketCapNpr": 35840089186,
     "paidUpCapitalNpr": 12448797911,
     "epsTtm": 15.56,
     "epsReported": 3.93,
-    "peRatioTtm": 18.04,
-    "peAvg3to5Yr": 15.19,
-    "pbRatio": 1.71,
-    "pbAvg3to5Yr": 1.57,
+    "peRatioTtm": 18.83,
+    "peAvg3to5Yr": 15.2,
+    "pbRatio": 1.78,
+    "pbAvg3to5Yr": 1.56,
     "roeTtmPct": 9.73,
     "bookValueAdj": 164.37,
-    "week52HighAdj": 281,
-    "week52LowAdj": 208.25,
+    "week52HighAdj": 293,
+    "week52LowAdj": 215.44,
     "promoterPct": 51,
     "publicPct": 49,
     "lockedPct": 0,
@@ -294,8 +279,8 @@
     "managementHead": "Santosh Koirala",
     "shareRegistrar": "Machhapuchchhre Bank Limited",
     "grahamNumber": 239.87,
-    "mfi14": 49.56,
-    "dividendYieldPct": 2.14,
+    "mfi14": 52.28,
+    "dividendYieldPct": 2.05,
     "roaTtmPct": 0.78
   },
   "rawTextExcerpt": "Machhapuchchhre Bank Limited was registered in 1998 as the first regional commercial bank from the western region of Nepal and started its banking operations from Pokhara since year 2000. The Bank facilitates it's customers' need by delivering the best of services in combination with the latest state of the art technologies and prudent international practices.The bank provides modern banking facilities such as Any Branch Banking, Internet Banking, Mobile Banking, Safe Deposit Locker facilities, Utility Bill payment (Telephone & Mobile), ATM (VISA Debit Cards) to its valued customers. Besides these, the Bank is providing 365 Days Banking and Evening Counter services to the customers through many of its offices.",
@@ -303,14 +288,6 @@
     {
       "title": "NepseAlpha MBL",
       "uri": "https://nepsealpha.com/stocks/MBL/info"
-    },
-    {
-      "title": "Reformation of Audit Committee",
-      "uri": "https://nepsealpha.com/announcement/reformation-of-audit-committee-np-news-alert-mbl2026-12-03"
-    },
-    {
-      "title": "Reformation of Audit Committee",
-      "uri": "https://nepsealpha.com/announcement/reformation-of-audit-committee-np-news-alert-mbl2026-03-25"
     }
   ],
   "warning": null

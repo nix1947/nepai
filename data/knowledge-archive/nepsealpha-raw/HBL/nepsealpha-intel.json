@@ -3,25 +3,25 @@
   "companyName": "Himalayan Bank Limited",
   "searchUrl": "https://nepsealpha.com/search?q=HBL",
   "infoUrl": "https://nepsealpha.com/stocks/HBL/info",
-  "fetchedAt": "2026-12-08T09:55:18.105Z",
+  "fetchedAt": "2026-12-29T09:46:26.520Z",
   "sourceMode": "jina_reader_html",
   "sector": "Commercial Banks",
   "listedDate": "1988-07-04",
   "sentimentToday": null,
-  "ltp": 205.8,
-  "changePct": 0.39,
-  "volume": 100,
-  "asOfDate": "2026-12-08",
-  "marketCapNpr": 46473061487,
+  "ltp": 212.5,
+  "changePct": -1.16,
+  "volume": 5070,
+  "asOfDate": "2026-12-29",
+  "marketCapNpr": 47986032876,
   "paidUpCapitalNpr": 22581662530,
   "week52HighAdj": 234.2,
   "week52LowAdj": 185.2,
   "epsTtm": 6.34,
   "epsReported": 11.6,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 32.32,
-  "peAvg3to5Yr": 21.07,
-  "pbRatio": 1.14,
+  "peRatioTtm": 33.9,
+  "peAvg3to5Yr": 21.21,
+  "pbRatio": 1.19,
   "pbAvg3to5Yr": 1.35,
   "roeTtmPct": 3.6,
   "bookValueAdj": 180.42,
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B42",
-        "unitsLabel": "317K",
-        "estimatedUnits": 317404
+        "unitsLabel": "356K",
+        "estimatedUnits": 355930
       },
       {
         "brokerId": "B88",
-        "unitsLabel": "298K",
-        "estimatedUnits": 298162
+        "unitsLabel": "270K",
+        "estimatedUnits": 269927
       },
       {
         "brokerId": "B20",
-        "unitsLabel": "215K",
-        "estimatedUnits": 215222
+        "unitsLabel": "210K",
+        "estimatedUnits": 209940
       }
     ],
     "mutualFundHoldingLabel": "605K",
@@ -239,68 +239,34 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Resignation of Director",
-      "url": "https://nepsealpha.com/announcement/resignation-of-director-np-news-alert-hbl2026-03-25",
-      "publishedDate": "2026-03-25",
-      "bodyText": null
-    },
-    {
-      "title": "No dividend for fiscal Year 2081-2082",
-      "url": "https://nepsealpha.com/announcement/no-dividend-for-fiscal-year-2081-2082-np-news-alert-hbl2025-12-25",
-      "publishedDate": "2025-12-25",
-      "bodyText": null
-    },
-    {
-      "title": "Minute of 33rd AGM",
-      "url": "https://nepsealpha.com/announcement/minute-of-33rd-agm-np-news-alert-hbl2026-05-22",
-      "publishedDate": "2026-05-22",
-      "bodyText": null
-    },
-    {
-      "title": "Issuance of Right Share",
-      "url": "https://nepsealpha.com/announcement/issuance-of-right-share-np-news-alert-hbl2026-12-03",
-      "publishedDate": "2026-12-03",
-      "bodyText": null
-    },
-    {
-      "title": "Discontinuation of Director - Mr. Jeetendra Dhital",
-      "url": "https://nepsealpha.com/announcement/discontinuation-of-director-mr-jeetendra-dhital-np-news-alert-hbl2026-06-10",
-      "publishedDate": "2026-06-10",
-      "bodyText": null
-    }
-  ],
-  "summary": "Himalayan Bank Limited (HBL) · Commercial Banks · LTP Rs 205.8 (+0.39%) · EPS TTM Rs 6.34 / Reported Rs 11.6 (FY-083-084/Q1) · P/E TTM 32.32x vs 3-5Y Avg 21.07x · P/B 1.14x vs 3-5Y Avg 1.35x · Promoter/Public 72.99%/27.01%",
+  "announcements": [],
+  "summary": "Himalayan Bank Limited (HBL) · Commercial Banks · LTP Rs 212.5 (-1.16%) · EPS TTM Rs 6.34 / Reported Rs 11.6 (FY-083-084/Q1) · P/E TTM 33.9x vs 3-5Y Avg 21.21x · P/B 1.19x vs 3-5Y Avg 1.35x · Promoter/Public 72.99%/27.01%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 6.34 (-3.81% YoY), BVPS Rs 180.42.",
     "083-084/Q1 Cumulative: Net Profit Rs 65.48 Cr (-6.84% YoY), Revenue Rs 546.94 Cr (-12.13% YoY).",
     "TTM Profitability (083-084/Q1): ROE 3.6%, ROA 0.43%, Net Margin 6.51%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 160.46 · MFI(14) 70.75 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 32.32x (3-5Y Avg 21.07x), P/B 1.14x (3-5Y Avg 1.35x).",
+    "Quant Signals: Graham Number Rs 160.46 · MFI(14) 71.62 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 33.9x (3-5Y Avg 21.21x), P/B 1.19x (3-5Y Avg 1.35x).",
     "52-Week Book-Close Adj Range: Rs 185.2 – Rs 234.2."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 72.99% / Public Tradable 27.01% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B42 (317K), B88 (298K), B20 (215K).",
+    "Top 3 1Y Net Holding Brokers: B42 (356K), B88 (270K), B20 (210K).",
     "Mutual Fund Holding: 605K.",
-    "Governance: Management Head Mr. Tulasi Prasad Gautam · Registrar Himalayan Capital Limited.",
-    "NepseAlpha Announcement (2026-03-25): Resignation of Director",
-    "NepseAlpha Announcement (2025-12-25): No dividend for fiscal Year 2081-2082",
-    "NepseAlpha Announcement (2026-05-22): Minute of 33rd AGM"
+    "Governance: Management Head Mr. Tulasi Prasad Gautam · Registrar Himalayan Capital Limited."
   ],
   "extractedMetrics": {
-    "ltp": 205.8,
-    "changePct": 0.39,
-    "marketCapNpr": 46473061487,
+    "ltp": 212.5,
+    "changePct": -1.16,
+    "marketCapNpr": 47986032876,
     "paidUpCapitalNpr": 22581662530,
     "epsTtm": 6.34,
     "epsReported": 11.6,
-    "peRatioTtm": 32.32,
-    "peAvg3to5Yr": 21.07,
-    "pbRatio": 1.14,
+    "peRatioTtm": 33.9,
+    "peAvg3to5Yr": 21.21,
+    "pbRatio": 1.19,
     "pbAvg3to5Yr": 1.35,
     "roeTtmPct": 3.6,
     "bookValueAdj": 180.42,
@@ -313,7 +279,7 @@
     "managementHead": "Mr. Tulasi Prasad Gautam",
     "shareRegistrar": "Himalayan Capital Limited",
     "grahamNumber": 160.46,
-    "mfi14": 70.75,
+    "mfi14": 71.62,
     "dividendYieldPct": 0,
     "roaTtmPct": 0.43
   },
@@ -322,26 +288,6 @@
     {
       "title": "NepseAlpha HBL",
       "uri": "https://nepsealpha.com/stocks/HBL/info"
-    },
-    {
-      "title": "Resignation of Director",
-      "uri": "https://nepsealpha.com/announcement/resignation-of-director-np-news-alert-hbl2026-03-25"
-    },
-    {
-      "title": "No dividend for fiscal Year 2081-2082",
-      "uri": "https://nepsealpha.com/announcement/no-dividend-for-fiscal-year-2081-2082-np-news-alert-hbl2025-12-25"
-    },
-    {
-      "title": "Minute of 33rd AGM",
-      "uri": "https://nepsealpha.com/announcement/minute-of-33rd-agm-np-news-alert-hbl2026-05-22"
-    },
-    {
-      "title": "Issuance of Right Share",
-      "uri": "https://nepsealpha.com/announcement/issuance-of-right-share-np-news-alert-hbl2026-12-03"
-    },
-    {
-      "title": "Discontinuation of Director - Mr. Jeetendra Dhital",
-      "uri": "https://nepsealpha.com/announcement/discontinuation-of-director-mr-jeetendra-dhital-np-news-alert-hbl2026-06-10"
     }
   ],
   "warning": null

@@ -3,26 +3,26 @@
   "companyName": "Prabhu Bank Limited",
   "searchUrl": "https://nepsealpha.com/search?q=PRVU",
   "infoUrl": "https://nepsealpha.com/stocks/PRVU/info",
-  "fetchedAt": "2026-12-14T03:54:00.985Z",
+  "fetchedAt": "2026-12-29T09:45:37.956Z",
   "sourceMode": "jina_reader_html",
   "sector": "Commercial Banks",
   "listedDate": "2017-01-15",
   "sentimentToday": null,
-  "ltp": 187.2,
-  "changePct": -0.95,
-  "volume": 163708,
-  "asOfDate": "2026-12-11",
-  "marketCapNpr": 44071541280,
+  "ltp": 195,
+  "changePct": -2.89,
+  "volume": 1697,
+  "asOfDate": "2026-12-29",
+  "marketCapNpr": 45907855500,
   "paidUpCapitalNpr": 23542490000,
   "week52HighAdj": 231,
   "week52LowAdj": 175.5,
   "epsTtm": -0.83,
   "epsReported": 10.26,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": -224.85,
-  "peAvg3to5Yr": 1.27,
-  "pbRatio": 1.3,
-  "pbAvg3to5Yr": 1.37,
+  "peRatioTtm": -241.18,
+  "peAvg3to5Yr": -0.7,
+  "pbRatio": 1.4,
+  "pbAvg3to5Yr": 1.36,
   "roeTtmPct": 0,
   "bookValueAdj": 143.64,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B64",
-        "unitsLabel": "720K",
-        "estimatedUnits": 719595
+        "unitsLabel": "999K",
+        "estimatedUnits": 999343
       },
       {
         "brokerId": "B42",
-        "unitsLabel": "480K",
-        "estimatedUnits": 480085
+        "unitsLabel": "507K",
+        "estimatedUnits": 506604
       },
       {
         "brokerId": "B80",
-        "unitsLabel": "419K",
-        "estimatedUnits": 418682
+        "unitsLabel": "446K",
+        "estimatedUnits": 445789
       }
     ],
     "mutualFundHoldingLabel": "1.61M",
@@ -239,69 +239,35 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Minute 24th AGM",
-      "url": "https://nepsealpha.com/announcement/minute-24th-agm-np-news-alert-prvu2026-02-11",
-      "publishedDate": "2026-02-11",
-      "bodyText": null
-    },
-    {
-      "title": "Information regarding resignation of CEO",
-      "url": "https://nepsealpha.com/announcement/information-regarding-resignation-of-ceo-np-news-alert-prvu2026-02-03",
-      "publishedDate": "2026-02-03",
-      "bodyText": null
-    },
-    {
-      "title": "Information regarding appointment of Chief Executive Officer.",
-      "url": "https://nepsealpha.com/announcement/information-regarding-appointment-of-chief-executive-officer-np-news-alert-prvu2026-02-03",
-      "publishedDate": "2026-02-03",
-      "bodyText": null
-    },
-    {
-      "title": "Information Regarding AGM & Book Closer",
-      "url": "https://nepsealpha.com/announcement/information-regarding-agm-book-closer-np-news-alert-prvu2025-12-25",
-      "publishedDate": "2025-12-25",
-      "bodyText": null
-    },
-    {
-      "title": "Completion of Annual General Meeting",
-      "url": "https://nepsealpha.com/announcement/completion-of-annual-general-meeting-np-news-alert-prvu2026-01-16",
-      "publishedDate": "2026-01-16",
-      "bodyText": null
-    }
-  ],
-  "summary": "Prabhu Bank Limited (PRVU) · Commercial Banks · LTP Rs 187.2 (-0.95%) · EPS TTM Rs -0.83 / Reported Rs 10.26 (FY-083-084/Q1) · P/E TTM -224.85x vs 3-5Y Avg 1.27x · P/B 1.3x vs 3-5Y Avg 1.37x · Promoter/Public 51%/49%",
+  "announcements": [],
+  "summary": "Prabhu Bank Limited (PRVU) · Commercial Banks · LTP Rs 195 (-2.89%) · EPS TTM Rs -0.83 / Reported Rs 10.26 (FY-083-084/Q1) · P/E TTM -241.18x vs 3-5Y Avg -0.7x · P/B 1.4x vs 3-5Y Avg 1.36x · Promoter/Public 51%/49%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs -0.83 (+0% YoY), BVPS Rs 143.64.",
     "083-084/Q1 Cumulative: Net Profit Rs 60.37 Cr (+8.1% YoY), Revenue Rs 524.52 Cr (-18.8% YoY).",
     "TTM Profitability (083-084/Q1): ROE 0%, ROA -0.05%, Net Margin -0.94%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: MFI(14) 61.28 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM -224.85x (3-5Y Avg 1.27x), P/B 1.3x (3-5Y Avg 1.37x).",
+    "Quant Signals: MFI(14) 78.46 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM -241.18x (3-5Y Avg -0.7x), P/B 1.4x (3-5Y Avg 1.36x).",
     "52-Week Book-Close Adj Range: Rs 175.5 – Rs 231."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 51% / Public Tradable 49% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B64 (720K), B42 (480K), B80 (419K).",
+    "Top 3 1Y Net Holding Brokers: B64 (999K), B42 (507K), B80 (446K).",
     "Mutual Fund Holding: 1.61M.",
-    "Governance: Management Head Ashok Sherchan · Registrar Prabhu Capital Limited.",
-    "NepseAlpha Announcement (2026-02-11): Minute 24th AGM",
-    "NepseAlpha Announcement (2026-02-03): Information regarding resignation of CEO",
-    "NepseAlpha Announcement (2026-02-03): Information regarding appointment of Chief Executive Officer."
+    "Governance: Management Head Ashok Sherchan · Registrar Prabhu Capital Limited."
   ],
   "extractedMetrics": {
-    "ltp": 187.2,
-    "changePct": -0.95,
-    "marketCapNpr": 44071541280,
+    "ltp": 195,
+    "changePct": -2.89,
+    "marketCapNpr": 45907855500,
     "paidUpCapitalNpr": 23542490000,
     "epsTtm": -0.83,
     "epsReported": 10.26,
-    "peRatioTtm": -224.85,
-    "peAvg3to5Yr": 1.27,
-    "pbRatio": 1.3,
-    "pbAvg3to5Yr": 1.37,
+    "peRatioTtm": -241.18,
+    "peAvg3to5Yr": -0.7,
+    "pbRatio": 1.4,
+    "pbAvg3to5Yr": 1.36,
     "roeTtmPct": 0,
     "bookValueAdj": 143.64,
     "week52HighAdj": 231,
@@ -313,7 +279,7 @@
     "managementHead": "Ashok Sherchan",
     "shareRegistrar": "Prabhu Capital Limited",
     "grahamNumber": null,
-    "mfi14": 61.28,
+    "mfi14": 78.46,
     "dividendYieldPct": 0,
     "roaTtmPct": -0.05
   },
@@ -322,26 +288,6 @@
     {
       "title": "NepseAlpha PRVU",
       "uri": "https://nepsealpha.com/stocks/PRVU/info"
-    },
-    {
-      "title": "Minute 24th AGM",
-      "uri": "https://nepsealpha.com/announcement/minute-24th-agm-np-news-alert-prvu2026-02-11"
-    },
-    {
-      "title": "Information regarding resignation of CEO",
-      "uri": "https://nepsealpha.com/announcement/information-regarding-resignation-of-ceo-np-news-alert-prvu2026-02-03"
-    },
-    {
-      "title": "Information regarding appointment of Chief Executive Officer.",
-      "uri": "https://nepsealpha.com/announcement/information-regarding-appointment-of-chief-executive-officer-np-news-alert-prvu2026-02-03"
-    },
-    {
-      "title": "Information Regarding AGM & Book Closer",
-      "uri": "https://nepsealpha.com/announcement/information-regarding-agm-book-closer-np-news-alert-prvu2025-12-25"
-    },
-    {
-      "title": "Completion of Annual General Meeting",
-      "uri": "https://nepsealpha.com/announcement/completion-of-annual-general-meeting-np-news-alert-prvu2026-01-16"
     }
   ],
   "warning": null

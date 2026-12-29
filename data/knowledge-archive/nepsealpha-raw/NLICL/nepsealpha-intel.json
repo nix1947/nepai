@@ -3,26 +3,26 @@
   "companyName": "National Life Insurance Co. Ltd.",
   "searchUrl": "https://nepsealpha.com/search?q=NLICL",
   "infoUrl": "https://nepsealpha.com/stocks/NLICL/info",
-  "fetchedAt": "2026-12-21T21:13:39.845Z",
+  "fetchedAt": "2026-12-29T09:45:52.925Z",
   "sourceMode": "jina_reader_html",
   "sector": "Life Insurance",
   "listedDate": "2003-01-22",
   "sentimentToday": null,
-  "ltp": 549,
-  "changePct": -1.61,
-  "volume": 17313,
-  "asOfDate": "2026-12-21",
-  "marketCapNpr": 31247154710,
+  "ltp": 575,
+  "changePct": 1.25,
+  "volume": 4504,
+  "asOfDate": "2026-12-29",
+  "marketCapNpr": 32726983530,
   "paidUpCapitalNpr": 5691649310,
   "week52HighAdj": 632,
   "week52LowAdj": 538.4,
   "epsTtm": 6.24,
   "epsReported": 8.83,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 87.92,
+  "peRatioTtm": 90.94,
   "peAvg3to5Yr": 75.63,
-  "pbRatio": 4.22,
-  "pbAvg3to5Yr": 4.91,
+  "pbRatio": 4.36,
+  "pbAvg3to5Yr": 4.9,
   "roeTtmPct": 4.86,
   "bookValueAdj": 130.19,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B20",
-        "unitsLabel": "194K",
-        "estimatedUnits": 194470
+        "unitsLabel": "190K",
+        "estimatedUnits": 189819
       },
       {
         "brokerId": "B6",
-        "unitsLabel": "85K",
-        "estimatedUnits": 85432
+        "unitsLabel": "89K",
+        "estimatedUnits": 88682
       },
       {
         "brokerId": "B100",
         "unitsLabel": "81K",
-        "estimatedUnits": 81263
+        "estimatedUnits": 81206
       }
     ],
     "mutualFundHoldingLabel": "3.25M",
@@ -239,69 +239,35 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Price Adjusted",
-      "url": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-nlicl2026-01-01",
-      "publishedDate": "2026-01-01",
-      "bodyText": null
-    },
-    {
-      "title": "New Elected Directors",
-      "url": "https://nepsealpha.com/announcement/new-elected-directors-np-news-alert-nlicl2026-01-20",
-      "publishedDate": "2026-01-20",
-      "bodyText": null
-    },
-    {
-      "title": "New Director Appointment",
-      "url": "https://nepsealpha.com/announcement/new-director-appointment-np-news-alert-nlicl2026-04-30",
-      "publishedDate": "2026-04-30",
-      "bodyText": null
-    },
-    {
-      "title": "Listing 4% Bonus Shares 2026-03-22 16:00:42 2026-03-22 16:01:02",
-      "url": "https://nepsealpha.com/announcement/listing-4-bonus-shares-2026-03-22-160042-2026-03-22-160102-np-news-alert-nlicl2026-03-23",
-      "publishedDate": "2026-03-22",
-      "bodyText": null
-    },
-    {
-      "title": "DIVIDEND",
-      "url": "https://nepsealpha.com/announcement/dividend-np-news-alert-nlicl2026-01-20",
-      "publishedDate": "2026-01-20",
-      "bodyText": null
-    }
-  ],
-  "summary": "National Life Insurance Co. Ltd. (NLICL) · Life Insurance · LTP Rs 549 (-1.61%) · EPS TTM Rs 6.24 / Reported Rs 8.83 (FY-083-084/Q1) · P/E TTM 87.92x vs 3-5Y Avg 75.63x · P/B 4.22x vs 3-5Y Avg 4.91x · Promoter/Public 65%/35%",
+  "announcements": [],
+  "summary": "National Life Insurance Co. Ltd. (NLICL) · Life Insurance · LTP Rs 575 (+1.25%) · EPS TTM Rs 6.24 / Reported Rs 8.83 (FY-083-084/Q1) · P/E TTM 90.94x vs 3-5Y Avg 75.63x · P/B 4.36x vs 3-5Y Avg 4.9x · Promoter/Public 65%/35%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 6.24 (-14.43% YoY), BVPS Rs 130.19.",
     "083-084/Q1 Cumulative: Net Profit Rs 12.57 Cr (-10.79% YoY), Revenue Rs 739.73 Cr (+29.31% YoY).",
     "TTM Profitability (083-084/Q1): ROE 4.86%, ROA 0.31%, Net Margin 1.34%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 135.25 · MFI(14) 26.7 · Dividend Yield 2.28%.",
-    "NepseAlpha Valuation: P/E TTM 87.92x (3-5Y Avg 75.63x), P/B 4.22x (3-5Y Avg 4.91x).",
+    "Quant Signals: Graham Number Rs 135.25 · MFI(14) 68.48 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 90.94x (3-5Y Avg 75.63x), P/B 4.36x (3-5Y Avg 4.9x).",
     "52-Week Book-Close Adj Range: Rs 538.4 – Rs 632."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 65% / Public Tradable 35% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B20 (194K), B6 (85K), B100 (81K).",
+    "Top 3 1Y Net Holding Brokers: B20 (190K), B6 (89K), B100 (81K).",
     "Mutual Fund Holding: 3.25M.",
-    "Governance: Management Head Mr. Suresh Prasad Khatri · Registrar National Life Insurance Company Limited.",
-    "NepseAlpha Announcement (2026-01-01): Price Adjusted",
-    "NepseAlpha Announcement (2026-01-20): New Elected Directors",
-    "NepseAlpha Announcement (2026-04-30): New Director Appointment"
+    "Governance: Management Head Mr. Suresh Prasad Khatri · Registrar National Life Insurance Company Limited."
   ],
   "extractedMetrics": {
-    "ltp": 549,
-    "changePct": -1.61,
-    "marketCapNpr": 31247154710,
+    "ltp": 575,
+    "changePct": 1.25,
+    "marketCapNpr": 32726983530,
     "paidUpCapitalNpr": 5691649310,
     "epsTtm": 6.24,
     "epsReported": 8.83,
-    "peRatioTtm": 87.92,
+    "peRatioTtm": 90.94,
     "peAvg3to5Yr": 75.63,
-    "pbRatio": 4.22,
-    "pbAvg3to5Yr": 4.91,
+    "pbRatio": 4.36,
+    "pbAvg3to5Yr": 4.9,
     "roeTtmPct": 4.86,
     "bookValueAdj": 130.19,
     "week52HighAdj": 632,
@@ -313,8 +279,8 @@
     "managementHead": "Mr. Suresh Prasad Khatri",
     "shareRegistrar": "National Life Insurance Company Limited",
     "grahamNumber": 135.25,
-    "mfi14": 26.7,
-    "dividendYieldPct": 2.28,
+    "mfi14": 68.48,
+    "dividendYieldPct": 0,
     "roaTtmPct": 0.31
   },
   "rawTextExcerpt": "National Life Insurance Company Limited (formerly known as National life & General Insurance Co.Ltd.) was incorporated in 1988 A.D. under Nepal Company Act 1964 and the insurance Act 1968 of Nepal with prime objective to meet growing insurance requirements of the country.",
@@ -322,26 +288,6 @@
     {
       "title": "NepseAlpha NLICL",
       "uri": "https://nepsealpha.com/stocks/NLICL/info"
-    },
-    {
-      "title": "Price Adjusted",
-      "uri": "https://nepsealpha.com/announcement/price-adjusted-np-news-alert-nlicl2026-01-01"
-    },
-    {
-      "title": "New Elected Directors",
-      "uri": "https://nepsealpha.com/announcement/new-elected-directors-np-news-alert-nlicl2026-01-20"
-    },
-    {
-      "title": "New Director Appointment",
-      "uri": "https://nepsealpha.com/announcement/new-director-appointment-np-news-alert-nlicl2026-04-30"
-    },
-    {
-      "title": "Listing 4% Bonus Shares 2026-03-22 16:00:42 2026-03-22 16:01:02",
-      "uri": "https://nepsealpha.com/announcement/listing-4-bonus-shares-2026-03-22-160042-2026-03-22-160102-np-news-alert-nlicl2026-03-23"
-    },
-    {
-      "title": "DIVIDEND",
-      "uri": "https://nepsealpha.com/announcement/dividend-np-news-alert-nlicl2026-01-20"
     }
   ],
   "warning": null

@@ -3,26 +3,26 @@
   "companyName": "Himalayan Reinsurance Limited",
   "searchUrl": "https://nepsealpha.com/search?q=HRL",
   "infoUrl": "https://nepsealpha.com/stocks/HRL/info",
-  "fetchedAt": "2026-12-13T04:44:07.842Z",
+  "fetchedAt": "2026-12-29T09:45:26.199Z",
   "sourceMode": "jina_reader_html",
   "sector": "Others",
   "listedDate": "2024-01-07",
   "sentimentToday": null,
-  "ltp": 433,
-  "changePct": -1.39,
-  "volume": 80632,
-  "asOfDate": "2026-12-11",
-  "marketCapNpr": 47058440000,
+  "ltp": 427.3,
+  "changePct": -2,
+  "volume": 2868,
+  "asOfDate": "2026-12-29",
+  "marketCapNpr": 46438964000,
   "paidUpCapitalNpr": 10868000000,
   "week52HighAdj": 944.7,
-  "week52LowAdj": 433,
+  "week52LowAdj": 402.1,
   "epsTtm": -22.8,
   "epsReported": 3.82,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": -18.99,
-  "peAvg3to5Yr": 68.76,
-  "pbRatio": 3.8,
-  "pbAvg3to5Yr": 5.12,
+  "peRatioTtm": -19.12,
+  "peAvg3to5Yr": 67.55,
+  "pbRatio": 3.82,
+  "pbAvg3to5Yr": 5.1,
   "roeTtmPct": 0,
   "bookValueAdj": 114.08,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B42",
-        "unitsLabel": "290K",
-        "estimatedUnits": 290280
+        "unitsLabel": "269K",
+        "estimatedUnits": 269085
       },
       {
         "brokerId": "B58",
-        "unitsLabel": "270K",
-        "estimatedUnits": 269648
+        "unitsLabel": "257K",
+        "estimatedUnits": 257187
       },
       {
         "brokerId": "B57",
-        "unitsLabel": "187K",
-        "estimatedUnits": 187394
+        "unitsLabel": "150K",
+        "estimatedUnits": 149863
       }
     ],
     "mutualFundHoldingLabel": "1.30M",
@@ -239,73 +239,39 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "शेयर रजिष्ट्रार परिवर्तन",
-      "url": "https://nepsealpha.com/announcement/shayara-rajashhatarara-paravaratana-np-news-alert-hrl2026-11-01",
-      "publishedDate": "2026-11-01",
-      "bodyText": null
-    },
-    {
-      "title": "संचालक समितिको अध्यक्ष/संचालकको राजीनामा सम्बन्धमा",
-      "url": "https://nepsealpha.com/announcement/sacalka-samataka-athhayakashhasacalkaka-rajanama-samabnathhama-np-news-alert-hrl2026-09-03",
-      "publishedDate": "2026-09-03",
-      "bodyText": null
-    },
-    {
-      "title": "संचालक समितिको अध्यक्षको नियुक्ति",
-      "url": "https://nepsealpha.com/announcement/sacalka-samataka-athhayakashhaka-nayakata-np-news-alert-hrl2026-10-05",
-      "publishedDate": "2026-10-05",
-      "bodyText": null
-    },
-    {
-      "title": "संचालक समिति पुनर्गठन",
-      "url": "https://nepsealpha.com/announcement/sacalka-samata-panaragathana-np-news-alert-hrl2026-04-21",
-      "publishedDate": "2026-04-21",
-      "bodyText": null
-    },
-    {
-      "title": "Resignation of Director",
-      "url": "https://nepsealpha.com/announcement/resignation-of-director-np-news-alert-hrl2026-06-26",
-      "publishedDate": "2026-06-26",
-      "bodyText": null
-    }
-  ],
-  "summary": "Himalayan Reinsurance Limited (HRL) · Others · LTP Rs 433 (-1.39%) · EPS TTM Rs -22.8 / Reported Rs 3.82 (FY-083-084/Q1) · P/E TTM -18.99x vs 3-5Y Avg 68.76x · P/B 3.8x vs 3-5Y Avg 5.12x · Promoter/Public 70%/29.4%",
+  "announcements": [],
+  "summary": "Himalayan Reinsurance Limited (HRL) · Others · LTP Rs 427.3 (-2%) · EPS TTM Rs -22.8 / Reported Rs 3.82 (FY-083-084/Q1) · P/E TTM -19.12x vs 3-5Y Avg 67.55x · P/B 3.82x vs 3-5Y Avg 5.1x · Promoter/Public 70%/29.4%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs -22.80 (+0% YoY), BVPS Rs 114.08.",
     "083-084/Q1 Cumulative: Net Profit Rs 10.37 Cr (-57.82% YoY), Revenue Rs 79.61 Cr (-36.17% YoY).",
     "TTM Profitability (083-084/Q1): ROE 0%, ROA -9.7%, Net Margin -570.82%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: MFI(14) 22.29 · Dividend Yield 1.04%.",
-    "NepseAlpha Valuation: P/E TTM -18.99x (3-5Y Avg 68.76x), P/B 3.8x (3-5Y Avg 5.12x).",
-    "52-Week Book-Close Adj Range: Rs 433 – Rs 944.7."
+    "Quant Signals: MFI(14) 23.63 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM -19.12x (3-5Y Avg 67.55x), P/B 3.82x (3-5Y Avg 5.1x).",
+    "52-Week Book-Close Adj Range: Rs 402.1 – Rs 944.7."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 70% / Public Tradable 29.4% / Locked 0.6%.",
-    "Top 3 1Y Net Holding Brokers: B42 (290K), B58 (270K), B57 (187K).",
+    "Top 3 1Y Net Holding Brokers: B42 (269K), B58 (257K), B57 (150K).",
     "Mutual Fund Holding: 1.30M.",
-    "Governance: Management Head Ms. Upasana Poudel · Registrar NMB Capital Limited.",
-    "NepseAlpha Announcement (2026-11-01): शेयर रजिष्ट्रार परिवर्तन",
-    "NepseAlpha Announcement (2026-09-03): संचालक समितिको अध्यक्ष/संचालकको राजीनामा सम्बन्धमा",
-    "NepseAlpha Announcement (2026-10-05): संचालक समितिको अध्यक्षको नियुक्ति"
+    "Governance: Management Head Ms. Upasana Poudel · Registrar NMB Capital Limited."
   ],
   "extractedMetrics": {
-    "ltp": 433,
-    "changePct": -1.39,
-    "marketCapNpr": 47058440000,
+    "ltp": 427.3,
+    "changePct": -2,
+    "marketCapNpr": 46438964000,
     "paidUpCapitalNpr": 10868000000,
     "epsTtm": -22.8,
     "epsReported": 3.82,
-    "peRatioTtm": -18.99,
-    "peAvg3to5Yr": 68.76,
-    "pbRatio": 3.8,
-    "pbAvg3to5Yr": 5.12,
+    "peRatioTtm": -19.12,
+    "peAvg3to5Yr": 67.55,
+    "pbRatio": 3.82,
+    "pbAvg3to5Yr": 5.1,
     "roeTtmPct": 0,
     "bookValueAdj": 114.08,
     "week52HighAdj": 944.7,
-    "week52LowAdj": 433,
+    "week52LowAdj": 402.1,
     "promoterPct": 70,
     "publicPct": 29.4,
     "lockedPct": 0.6,
@@ -313,8 +279,8 @@
     "managementHead": "Ms. Upasana Poudel",
     "shareRegistrar": "NMB Capital Limited",
     "grahamNumber": null,
-    "mfi14": 22.29,
-    "dividendYieldPct": 1.04,
+    "mfi14": 23.63,
+    "dividendYieldPct": 0,
     "roaTtmPct": -9.7
   },
   "rawTextExcerpt": "Himalayan Re, the first private reinsurance company in Nepal, offers vital reinsurance support to international and domestic general and life insurance companies. It possesses an issued capital of NPR 10 billion (USD 85 million) and a paid-up capital of NPR 7 billion (USD 60 million), with an authorized capital of NPR 21 billion (roughly USD 175 million). 70% of the company is owned by its promoters, who are valued at NPR 7 billion (USD 60 million). The remaining NPR 3 billion (USD 25 million) has been distributed to public through initial public offering (IPO) in accordance with Nepali regulations. Leading Nepalese financial and business organizations, including the Golchha Group, Shanker Group, Infinity Holdings, Lucky Group, and others, are among the company's notable backers. The key government-owned commercial banks, such as Nepal Bank Limited and Rastriya Banijya Bank Limited, who have significant influence in Nepal's various economic sectors, are also strongly involved.",
@@ -322,26 +288,6 @@
     {
       "title": "NepseAlpha HRL",
       "uri": "https://nepsealpha.com/stocks/HRL/info"
-    },
-    {
-      "title": "शेयर रजिष्ट्रार परिवर्तन",
-      "uri": "https://nepsealpha.com/announcement/shayara-rajashhatarara-paravaratana-np-news-alert-hrl2026-11-01"
-    },
-    {
-      "title": "संचालक समितिको अध्यक्ष/संचालकको राजीनामा सम्बन्धमा",
-      "uri": "https://nepsealpha.com/announcement/sacalka-samataka-athhayakashhasacalkaka-rajanama-samabnathhama-np-news-alert-hrl2026-09-03"
-    },
-    {
-      "title": "संचालक समितिको अध्यक्षको नियुक्ति",
-      "uri": "https://nepsealpha.com/announcement/sacalka-samataka-athhayakashhaka-nayakata-np-news-alert-hrl2026-10-05"
-    },
-    {
-      "title": "संचालक समिति पुनर्गठन",
-      "uri": "https://nepsealpha.com/announcement/sacalka-samata-panaragathana-np-news-alert-hrl2026-04-21"
-    },
-    {
-      "title": "Resignation of Director",
-      "uri": "https://nepsealpha.com/announcement/resignation-of-director-np-news-alert-hrl2026-06-26"
     }
   ],
   "warning": null

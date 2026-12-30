@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T12:59:52.172327+05:45",
+  "updated_at": "2026-12-30T12:21:44.270618+05:45",
   "hashes": {
     "d633c0e1a52e3f2df059fdb192df8c682b2208229b3c0e7033e3432af7c384cd": {
       "doc_id": "cdsc-62ba469d25dd",
@@ -320,9 +320,121 @@
       "doc_id": "nrb-230a68760f66",
       "version": "v1",
       "collected_at": "2026-12-29T12:57:43.927853+05:45"
+    },
+    "7aa2a28bcbc86e1cad75529932f61a6ea8b222b751b0a634ca53e5fa9bedaf67": {
+      "doc_id": "cdsc-ea13afca6f1a",
+      "version": "v1",
+      "collected_at": "2026-12-30T12:18:22.514875+05:45"
+    },
+    "efcf2158f0aafdfc1e584630962a7de52ce64bdadda34be637b0ae1b45e96de2": {
+      "doc_id": "cdsc-5a0e76ccc3a3",
+      "version": "v1",
+      "collected_at": "2026-12-30T12:18:25.649780+05:45"
+    },
+    "44a9b1c79f40f45bb256814b23ecf27bba51eed1c1cb9d27b7e80d50054c488c": {
+      "doc_id": "nrb-0fe1918017af",
+      "version": "v1",
+      "collected_at": "2026-12-30T12:19:08.820316+05:45"
+    },
+    "bf3cb9298082ad70195c03a431414f8b649f2f8324a8d362ccb9cff3a6186e8d": {
+      "doc_id": "nrb-18eb53e4d3ba",
+      "version": "v1",
+      "collected_at": "2026-12-30T12:19:13.951137+05:45"
+    },
+    "29878d03da575decccf2c50910176604e660f84dd6f14ad26cf532c4a99c08a0": {
+      "doc_id": "nrb-9d47ad0305ef",
+      "version": "v1",
+      "collected_at": "2026-12-30T12:19:20.197773+05:45"
+    },
+    "fb46e695c35c45fbebc2063f8d899f396010c99cd4934b6418b7f0e824e89543": {
+      "doc_id": "nrb-0090f98d4dcc",
+      "version": "v1",
+      "collected_at": "2026-12-30T12:19:24.387670+05:45"
+    },
+    "0d3a63bab46529d2f04097778515d91696283abe37af6f14f89e0359cd7d60dd": {
+      "doc_id": "nrb-727cc5db1915",
+      "version": "v1",
+      "collected_at": "2026-12-30T12:19:29.338065+05:45"
     }
   },
   "items": [
+    {
+      "doc_id": "cdsc-5a0e76ccc3a3",
+      "source_id": "cdsc",
+      "title": "सिडिएस एण्ड क्लियरिङ्ग लिमिटेडको प्रमुख कार्यकारी अधिकृतको छनौट तथा सिफारिस सम्बन्धी कार्यविधि, २०८३",
+      "published_date_ad": "2026-12-30",
+      "published_date_bs": "2083-09-15",
+      "latest_version": "v1",
+      "latest_sha256": "efcf2158f0aafdfc1e584630962a7de52ce64bdadda34be637b0ae1b45e96de2",
+      "archive_rel_dir": "cdsc/2026/12/cdsc-5a0e76ccc3a3-notice",
+      "last_updated_at": "2026-12-30T12:18:25.649780+05:45"
+    },
+    {
+      "doc_id": "cdsc-ea13afca6f1a",
+      "source_id": "cdsc",
+      "title": "सिडिएस एण्ड क्लियरिङ्ग लिमिटेडको प्रमुख कार्यकारी अधिकृत छनौट तथा सिफारिस सम्बन्धी सूचन !",
+      "published_date_ad": "2026-12-30",
+      "published_date_bs": "2083-09-15",
+      "latest_version": "v1",
+      "latest_sha256": "7aa2a28bcbc86e1cad75529932f61a6ea8b222b751b0a634ca53e5fa9bedaf67",
+      "archive_rel_dir": "cdsc/2026/12/cdsc-ea13afca6f1a-notice",
+      "last_updated_at": "2026-12-30T12:18:22.514875+05:45"
+    },
+    {
+      "doc_id": "nrb-727cc5db1915",
+      "source_id": "nrb",
+      "title": "खरिद सम्झौता भएको सुचना (IFB No. NRB/PRESS/NCB/01/083/84)",
+      "published_date_ad": "2026-12-29",
+      "published_date_bs": "2083-09-14",
+      "latest_version": "v1",
+      "latest_sha256": "0d3a63bab46529d2f04097778515d91696283abe37af6f14f89e0359cd7d60dd",
+      "archive_rel_dir": "nrb/2026/12/nrb-727cc5db1915-ifb-no-nrb-press-ncb-01-083-84",
+      "last_updated_at": "2026-12-30T12:19:29.338065+05:45"
+    },
+    {
+      "doc_id": "nrb-0090f98d4dcc",
+      "source_id": "nrb",
+      "title": "सूचना नं. १४/०८३ –८४ : लघुवित्त वित्तीय संस्थाबाट प्रवाह हुने कर्जाको लक्षित वर्ग, ऋण प्राप्त गर्ने मापदण्ड तथा ऋणीको योग्यता सम्बन्धी मार्गदर्शन, २०८३ सम्बन्धमा ।",
+      "published_date_ad": "2026-12-29",
+      "published_date_bs": "2083-09-14",
+      "latest_version": "v1",
+      "latest_sha256": "fb46e695c35c45fbebc2063f8d899f396010c99cd4934b6418b7f0e824e89543",
+      "archive_rel_dir": "nrb/2026/12/nrb-0090f98d4dcc-notice",
+      "last_updated_at": "2026-12-30T12:19:24.387670+05:45"
+    },
+    {
+      "doc_id": "nrb-9d47ad0305ef",
+      "source_id": "nrb",
+      "title": "खरिद सम्झौता भएको सूचना (IFB No:NRB/KHARID/GOODS/NCB/04/083/84)",
+      "published_date_ad": "2026-12-29",
+      "published_date_bs": "2083-09-14",
+      "latest_version": "v1",
+      "latest_sha256": "29878d03da575decccf2c50910176604e660f84dd6f14ad26cf532c4a99c08a0",
+      "archive_rel_dir": "nrb/2026/12/nrb-9d47ad0305ef-ifb-no-nrb-kharid-goods-ncb-04-083-84",
+      "last_updated_at": "2026-12-30T12:19:20.197773+05:45"
+    },
+    {
+      "doc_id": "nrb-18eb53e4d3ba",
+      "source_id": "nrb",
+      "title": "खरिद सम्झौता भएको सूचना (IFB No:NRB/KHARID/GOODS/NCB/05/083/84)",
+      "published_date_ad": "2026-12-29",
+      "published_date_bs": "2083-09-14",
+      "latest_version": "v1",
+      "latest_sha256": "bf3cb9298082ad70195c03a431414f8b649f2f8324a8d362ccb9cff3a6186e8d",
+      "archive_rel_dir": "nrb/2026/12/nrb-18eb53e4d3ba-ifb-no-nrb-kharid-goods-ncb-05-083-84",
+      "last_updated_at": "2026-12-30T12:19:13.951137+05:45"
+    },
+    {
+      "doc_id": "nrb-0fe1918017af",
+      "source_id": "nrb",
+      "title": "परिपत्र नं. ७ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाहरुलाई जारी गरिएको एकीकृत निर्देशन, २०८२ मा संशोधन/परिमार्जन/थप ।",
+      "published_date_ad": "2026-12-29",
+      "published_date_bs": "2083-09-14",
+      "latest_version": "v1",
+      "latest_sha256": "44a9b1c79f40f45bb256814b23ecf27bba51eed1c1cb9d27b7e80d50054c488c",
+      "archive_rel_dir": "nrb/2026/12/nrb-0fe1918017af-notice",
+      "last_updated_at": "2026-12-30T12:19:08.820316+05:45"
+    },
     {
       "doc_id": "cdsc-3fd67e4ad6ff",
       "source_id": "cdsc",

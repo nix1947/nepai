@@ -1,0 +1,60 @@
+{
+  "report_date": "2026-12-31",
+  "generated_at": "2026-12-31T12:14:57.779270+05:45",
+  "headline": "NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE",
+  "no_material_change": false,
+  "new_count": 1,
+  "updated_count": 0,
+  "new_doc_ids": [
+    "sebon-a00231fe1c2b"
+  ],
+  "updated_doc_ids": [],
+  "source_stats": {
+    "cdsc": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "nrb": {
+      "discovered": 33,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 4,
+      "failed": 6,
+      "errors": [
+        "NRB [Banking Directives & Circulars] https://www.nrb.org.np/category/circulars/feed/?department=bfr: Failed fetching https://www.nrb.org.np/category/circulars/feed/?department=bfr after 2 attempts: Remote end closed connection without response",
+        "पुस १६ गते रु.२५ अर्बको १ वर्षे नेपाल राष्ट्र बैंक ऋणपत्र निष्कासन सम्बन्धी सूचन: Failed fetching https://www.nrb.org.np/pdm/%e0%a4%aa%e0%a5%81%e0%a4%b8-%e0%a5%a7%e0%a5%ac-%e0%a4%97%e0%a4%a4%e0%a5%87-%e0%a4%b0%e0%a5%81-%e0%a5%a8%e0%a5%ab-%e0%a4%85%e0%a4%b0%e0%a5%8d%e0%a4%ac%e0%a4%95%e0%a5%8b-%e0%a5%a7-%e0%a4%ac%e0%a4%b0-2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a5%2581%25e0%25a4%25b8-%25e0%25a5%25a7%25e0%25a5%25ac-%25e0%25a4%2597%25e0%25a4%25a4%25e0%25a5%2587-%25e0%25a4%25b0%25e0%25a5%2581-%25e0%25a5%25a8%25e0%25a5%25ab-%25e0%25a4%2585%25e0%25a4%25b0%25e0%25a5%258d%25e0%25a4%25ac%25e0%25a4%2595%25e0%25a5%258b-%25e0%25a5%25a7-%25e0%25a4%25ac%25e0%25a4%25b0-2 after 2 attempts: Remote end closed connection without response",
+        "परिपत्र नं. ७ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाह: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ad-%e0%a4%98-%e0%a5%ae%e0%a5%a9%e0%a5%a4%e0%a5%ae%e0%a5%aa-%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ad-%25e0%25a4%2598-%25e0%25a5%25ae%25e0%25a5%25a9%25e0%25a5%25a4%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2 after 2 attempts: Remote end closed connection without response",
+        "सूचना नं. १४/०८३ –८४ : लघुवित्त वित्तीय संस्थाबाट प्रवाह हुने कर्जाको लक्षित वर्: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%b8%e0%a5%82%e0%a4%9a%e0%a4%a8%e0%a4%be-%e0%a4%a8%e0%a4%82-%e0%a5%a7%e0%a5%aa-%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%b2%e0%a4%98%e0%a5%81%e0%a4%b5%e0%a4%bf%e0%a4%a4/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25b8%25e0%25a5%2582%25e0%25a4%259a%25e0%25a4%25a8%25e0%25a4%25be-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25a7%25e0%25a5%25aa-%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25b2%25e0%25a4%2598%25e0%25a5%2581%25e0%25a4%25b5%25e0%25a4%25bf%25e0%25a4%25a4 after 2 attempts: Remote end closed connection without response",
+        "परिपत्र नं. ६ (घ) ८३।८४: नेपाल राष्ट्र बैंकबाट घ वर्गका लघुवित्त वित्तीय संस्थाह: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ac-%e0%a4%98-%e0%a5%ae%e0%a5%a9%e0%a5%a4%e0%a5%ae%e0%a5%aa-%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ac-%25e0%25a4%2598-%25e0%25a5%25ae%25e0%25a5%25a9%25e0%25a5%25a4%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2 after 2 attempts: Remote end closed connection without response",
+        "परिपत्र नं. ८ (क, ख, ग) २०८३/८४: नेपाल राष्ट्र बैंकबाट “क”, “ख” र “ग” वर्गका इजा: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%a8%e0%a4%82-%e0%a5%ae-%e0%a4%95-%e0%a4%96-%e0%a4%97-%e0%a5%a8%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%a8/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25ae-%25e0%25a4%2595-%25e0%25a4%2596-%25e0%25a4%2597-%25e0%25a5%25a8%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25a8 after 2 attempts: Remote end closed connection without response",
+        "नेपाल राष्ट्र बैंक खरिद विनियमावली, २०७१ (पाँचौ संशोधन, २०७९ समेत मिलाइएको रुपमा: Failed fetching https://www.nrb.org.np/lgd/%e0%a4%a8%e0%a5%87%e0%a4%aa%e0%a4%be%e0%a4%b2-%e0%a4%b0%e0%a4%be%e0%a4%b7%e0%a5%8d%e0%a4%9f%e0%a5%8d%e0%a4%b0-%e0%a4%ac%e0%a5%88%e0%a4%82%e0%a4%95-%e0%a4%96%e0%a4%b0%e0%a4%bf%e0%a4%a6-%e0%a4%b5-2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25a8%25e0%25a5%2587%25e0%25a4%25aa%25e0%25a4%25be%25e0%25a4%25b2-%25e0%25a4%25b0%25e0%25a4%25be%25e0%25a4%25b7%25e0%25a5%258d%25e0%25a4%259f%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25ac%25e0%25a5%2588%25e0%25a4%2582%25e0%25a4%2595-%25e0%25a4%2596%25e0%25a4%25b0%25e0%25a4%25bf%25e0%25a4%25a6-%25e0%25a4%25b5-2 after 2 attempts: Remote end closed connection without response"
+      ]
+    },
+    "nia": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "sebon": {
+      "discovered": 56,
+      "new": 1,
+      "updated": 0,
+      "unchanged": 8,
+      "failed": 1,
+      "errors": [
+        "नेपाल धितोपत्र बोर्डको आर्थिक वर्ष २०८२/८३ को वार्षिक प्रतिवेदन।: Failed fetching https://www.sebon.gov.np/uploads/2026/12/21/B1auPTY7NAbYuGHmriCVTNbFBLD6uvSpu6Y2rUnI.pdf after 2 attempts: Download exceeded 20971520 bytes limit for https://www.sebon.gov.np/uploads/2026/12/21/B1auPTY7NAbYuGHmriCVTNbFBLD6uvSpu6Y2rUnI.pdf"
+      ]
+    }
+  },
+  "tls_notes": [
+    "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+  ],
+  "markdown_summary": "# NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE\n\n- **Report Date (Nepal Time)**: 2026-12-31\n- **Generated At**: 2026-12-31T12:14:57.779219+05:45\n- **New Documents Archived**: 1\n- **Amended / Updated Documents**: 0\n\n## New & Updated Regulatory Documents\n\n### [NEW] Securities Board of Nepal (SEBON) — नेपाल धितोपत्र बोर्ड तथा गैरआवासीय नेपाली संघका पदाधिकारीबीच छलफल तथा अन्तरक्रिया कार्यक्रम सम्पन्न।\n- **Category / Section**: Market News\n- **Published Date**: 2026-12-31 (BS 2083-09-16) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `5e5de366bc935174...`\n- **Official Source**: https://www.sebon.gov.np/news/नेपाल-धितोपत्र-बोर्ड-तथा-गैरआवासीय-नेपाली-संघका-पदाधिकारीबीच-छलफल-तथा-अन्तरक्रिया-कार्यक्रम-सम्पन्न।1\n- **Excerpt**: नागरिक वडापत्र १) धितोपत्र धनयमन महाशाखा क) शेयि दताा तथा धनष्काशन शाखा क्र.सं. सेवाको ववविण पेश गननापने कागजात सम्पका अधिकािी लाग्ने समय शनल्क÷दस्तनि जजम्मेवाि अधिकािी गननासो सनन्ने अधिकािी १ धितोपत्र दताा धितोपत्र दताा तथा धनष्काशन धनयमावली, २०७३ को धनयम ३ बमोजजमको कागजातहरु धनदेशक, शेयि दताा तथा धनष्काशन शाखा दताा दस्तनि बनझाएको ७ काया ददन ÷ प्राप्त ववविण\n\n## Per-Regulator Scan Health\n\n- **CDSC**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **NRB**: discovered=33, new=0, updated=0, unchanged=4, errors=7\n- **NIA**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **SEBON**: discovered=56, new=1, updated=0, unchanged=8, errors=1\n\n## TLS / Verification Notes\n- TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+}

@@ -4,7 +4,7 @@
   "companyName": "Muktinath Krishi Company Limited",
   "sector": "Others",
   "sourceUrl": "https://www.sharesansar.com/company/mkcl",
-  "lastScrapedAt": "2026-12-30T19:46:41.320Z",
+  "lastScrapedAt": "2026-12-31T20:02:06.120Z",
   "counts": {
     "news": 30,
     "events": 30,
@@ -13,7 +13,7 @@
     "agms": 4,
     "rightShares": 0,
     "auctions": 0,
-    "archivedArticleBodies": 52
+    "archivedArticleBodies": 53
   },
   "news": [
     {
@@ -318,6 +318,16 @@
     }
   ],
   "events": [
+    {
+      "id": "89ceeac4fc",
+      "category": "event",
+      "title": "Book Closure Date for 8th AGM of Muktinath Krishi Company Limited.",
+      "slug": "book-closure-date-for-8th-agm-of-muktinath-krishi-company-limited-2026-12-18",
+      "url": "https://www.sharesansar.com/eventdetail/book-closure-date-for-8th-agm-of-muktinath-krishi-company-limited-2026-12-18",
+      "publishedDate": "2027-01-01",
+      "bodyText": "Book Closure Date for 8th AGM of Muktinath Krishi Company Limited. AGM Date: 24th Poush, 2083 Time: 11:30 AM Venue: Yeti Events and Conferene Center, Basundhara, Kathmandu Agenda: Financial Highlight of 2082/83 Consolidated Financial Statement of the Assisting Companies of 2082/83 Appointment of Auditor Approval on appointment of Directors Issuance of Agriculture Debenture To acquire companies with similar objectives Ammendment in Articles of Association AGM Notice",
+      "attachedFileUrls": []
+    },
     {
       "id": "24d62b5b93",
       "category": "event",
@@ -632,16 +642,6 @@
       "slug": "listing-ipo-shares-of-muktinath-krishi-company-limited-mkcl-2023-12-13",
       "url": "https://www.sharesansar.com/eventdetail/listing-ipo-shares-of-muktinath-krishi-company-limited-mkcl-2023-12-13",
       "publishedDate": "2023-12-13",
-      "bodyText": null,
-      "attachedFileUrls": []
-    },
-    {
-      "id": "d681765c56",
-      "category": "event",
-      "title": "Closing Day of 11,48,000 units IPO shares of Muktinath Krishi Company Limited to the general public.",
-      "slug": "closing-day-of-1148000-units-ipo-shares-of-muktinath-krishi-company-limited-to-the-general-public-2023-11-21",
-      "url": "https://www.sharesansar.com/eventdetail/closing-day-of-1148000-units-ipo-shares-of-muktinath-krishi-company-limited-to-the-general-public-2023-11-21",
-      "publishedDate": "2023-11-28",
       "bodyText": null,
       "attachedFileUrls": []
     }
@@ -1001,6 +1001,16 @@
   "auctions": [],
   "recentPriceHistory": [
     {
+      "date": "2026-12-31",
+      "open": 505.3,
+      "high": 505.3,
+      "low": 491,
+      "close": 495,
+      "changePct": -2.15,
+      "volume": 18830,
+      "turnover": 9380611.7
+    },
+    {
       "date": "2026-12-29",
       "open": 510,
       "high": 514,
@@ -1239,16 +1249,6 @@
       "changePct": -3.17,
       "volume": 4693,
       "turnover": 2855903
-    },
-    {
-      "date": "2026-11-23",
-      "open": 652,
-      "high": 652,
-      "low": 630,
-      "close": 630,
-      "changePct": -2.78,
-      "volume": 4469,
-      "turnover": 2843167.8
     }
   ]
 }

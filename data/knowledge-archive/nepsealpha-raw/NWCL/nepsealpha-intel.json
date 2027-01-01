@@ -3,26 +3,26 @@
   "companyName": "Nepal Warehousing Company Ltd",
   "searchUrl": "https://nepsealpha.com/search?q=NWCL",
   "infoUrl": "https://nepsealpha.com/stocks/NWCL/info",
-  "fetchedAt": "2026-12-24T19:02:07.954Z",
+  "fetchedAt": "2027-01-01T17:27:13.513Z",
   "sourceMode": "jina_reader_html",
   "sector": "Others",
   "listedDate": "2023-12-20",
   "sentimentToday": null,
-  "ltp": 366,
-  "changePct": -0.54,
-  "volume": 8726,
-  "asOfDate": "2026-12-23",
-  "marketCapNpr": 2516250000,
+  "ltp": 361.7,
+  "changePct": 2.46,
+  "volume": 2864,
+  "asOfDate": "2027-01-01",
+  "marketCapNpr": 2486687500,
   "paidUpCapitalNpr": 687500000,
   "week52HighAdj": 1020,
-  "week52LowAdj": 365,
+  "week52LowAdj": 353,
   "epsTtm": -5.57,
   "epsReported": -2.81,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": -65.74,
-  "peAvg3to5Yr": -166.78,
-  "pbRatio": 3.76,
-  "pbAvg3to5Yr": 9.9,
+  "peRatioTtm": -64.96,
+  "peAvg3to5Yr": -166.17,
+  "pbRatio": 3.72,
+  "pbAvg3to5Yr": 9.87,
   "roeTtmPct": 0,
   "bookValueAdj": 97.27,
   "generalInfo": {
@@ -44,17 +44,17 @@
       {
         "brokerId": "B65",
         "unitsLabel": "16K",
-        "estimatedUnits": 16083
+        "estimatedUnits": 16093
       },
       {
         "brokerId": "B45",
-        "unitsLabel": "11K",
-        "estimatedUnits": 11174
+        "unitsLabel": "12K",
+        "estimatedUnits": 12008
       },
       {
         "brokerId": "B41",
         "unitsLabel": "11K",
-        "estimatedUnits": 10922
+        "estimatedUnits": 11224
       }
     ],
     "mutualFundHoldingLabel": "8K",
@@ -240,38 +240,38 @@
   ],
   "recentPriceHistory": [],
   "announcements": [],
-  "summary": "Nepal Warehousing Company Ltd (NWCL) · Others · LTP Rs 366 (-0.54%) · EPS TTM Rs -5.57 / Reported Rs -2.81 (FY-083-084/Q1) · P/E TTM -65.74x vs 3-5Y Avg -166.78x · P/B 3.76x vs 3-5Y Avg 9.9x · 100% Public Free-Float (Lock-in completed)",
+  "summary": "Nepal Warehousing Company Ltd (NWCL) · Others · LTP Rs 361.7 (+2.46%) · EPS TTM Rs -5.57 / Reported Rs -2.81 (FY-083-084/Q1) · P/E TTM -64.96x vs 3-5Y Avg -166.17x · P/B 3.72x vs 3-5Y Avg 9.87x · 100% Public Free-Float (Lock-in completed)",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs -5.57 (+0% YoY), BVPS Rs 97.27.",
     "083-084/Q1 Cumulative: Net Profit Rs -0.48 Cr (+0% YoY), Revenue Rs 3.47 Cr (+35.06% YoY).",
     "TTM Profitability (083-084/Q1): ROE 0%, ROA -2.2%, Net Margin -11.73%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: MFI(14) 25.73 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM -65.74x (3-5Y Avg -166.78x), P/B 3.76x (3-5Y Avg 9.9x).",
-    "52-Week Book-Close Adj Range: Rs 365 – Rs 1020."
+    "Quant Signals: MFI(14) 22.14 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM -64.96x (3-5Y Avg -166.17x), P/B 3.72x (3-5Y Avg 9.87x).",
+    "52-Week Book-Close Adj Range: Rs 353 – Rs 1020."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: 100% Public Free-Float (Lock-in completed on 2026-12-05; all shares unified into tradable public pool).",
-    "Top 3 1Y Net Holding Brokers: B65 (16K), B45 (11K), B41 (11K).",
+    "Top 3 1Y Net Holding Brokers: B65 (16K), B45 (12K), B41 (11K).",
     "Mutual Fund Holding: 8K.",
     "Governance: Management Head — · Registrar Himalayan Capital Limited."
   ],
   "extractedMetrics": {
-    "ltp": 366,
-    "changePct": -0.54,
-    "marketCapNpr": 2516250000,
+    "ltp": 361.7,
+    "changePct": 2.46,
+    "marketCapNpr": 2486687500,
     "paidUpCapitalNpr": 687500000,
     "epsTtm": -5.57,
     "epsReported": -2.81,
-    "peRatioTtm": -65.74,
-    "peAvg3to5Yr": -166.78,
-    "pbRatio": 3.76,
-    "pbAvg3to5Yr": 9.9,
+    "peRatioTtm": -64.96,
+    "peAvg3to5Yr": -166.17,
+    "pbRatio": 3.72,
+    "pbAvg3to5Yr": 9.87,
     "roeTtmPct": 0,
     "bookValueAdj": 97.27,
     "week52HighAdj": 1020,
-    "week52LowAdj": 365,
+    "week52LowAdj": 353,
     "promoterPct": 0,
     "publicPct": 100,
     "lockedPct": 0,
@@ -279,7 +279,7 @@
     "managementHead": null,
     "shareRegistrar": "Himalayan Capital Limited",
     "grahamNumber": null,
-    "mfi14": 25.73,
+    "mfi14": 22.14,
     "dividendYieldPct": 0,
     "roaTtmPct": -2.2
   },

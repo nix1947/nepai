@@ -3,25 +3,25 @@
   "companyName": "Upakar Laghubitta Bittiya Sanstha Limited",
   "searchUrl": "https://nepsealpha.com/search?q=ULBSL",
   "infoUrl": "https://nepsealpha.com/stocks/ULBSL/info",
-  "fetchedAt": "2026-12-31T09:36:18.821Z",
+  "fetchedAt": "2027-01-01T17:27:33.917Z",
   "sourceMode": "jina_reader_html",
   "sector": "Microfinance",
   "listedDate": "2022-05-26",
   "sentimentToday": null,
-  "ltp": 2461,
-  "changePct": -0.04,
-  "volume": 520,
-  "asOfDate": "2026-12-31",
-  "marketCapNpr": 2612302280,
+  "ltp": 2510,
+  "changePct": 1.99,
+  "volume": 3126,
+  "asOfDate": "2027-01-01",
+  "marketCapNpr": 2664314800,
   "paidUpCapitalNpr": 106148000,
   "week52HighAdj": 3493.5,
   "week52LowAdj": 2311,
   "epsTtm": 47.84,
   "epsReported": 8.78,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 51.46,
-  "peAvg3to5Yr": 82.1,
-  "pbRatio": 10.46,
+  "peRatioTtm": 52.46,
+  "peAvg3to5Yr": 82.04,
+  "pbRatio": 10.66,
   "pbAvg3to5Yr": 11.07,
   "roeTtmPct": 17.5,
   "bookValueAdj": 235.47,
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B38",
-        "unitsLabel": "5K",
-        "estimatedUnits": 4927
+        "unitsLabel": "6K",
+        "estimatedUnits": 5687
       },
       {
         "brokerId": "B57",
         "unitsLabel": "2K",
-        "estimatedUnits": 2311
+        "estimatedUnits": 2305
       },
       {
-        "brokerId": "B58",
+        "brokerId": "B45",
         "unitsLabel": "2K",
-        "estimatedUnits": 1715
+        "estimatedUnits": 1845
       }
     ],
     "mutualFundHoldingLabel": null,
@@ -240,32 +240,32 @@
   ],
   "recentPriceHistory": [],
   "announcements": [],
-  "summary": "Upakar Laghubitta Bittiya Sanstha Limited (ULBSL) · Microfinance · LTP Rs 2461 (-0.04%) · EPS TTM Rs 47.84 / Reported Rs 8.78 (FY-083-084/Q1) · P/E TTM 51.46x vs 3-5Y Avg 82.1x · P/B 10.46x vs 3-5Y Avg 11.07x · Promoter/Public 64%/36%",
+  "summary": "Upakar Laghubitta Bittiya Sanstha Limited (ULBSL) · Microfinance · LTP Rs 2510 (+1.99%) · EPS TTM Rs 47.84 / Reported Rs 8.78 (FY-083-084/Q1) · P/E TTM 52.46x vs 3-5Y Avg 82.04x · P/B 10.66x vs 3-5Y Avg 11.07x · Promoter/Public 64%/36%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 47.84 (+29.57% YoY), BVPS Rs 235.47.",
     "083-084/Q1 Cumulative: Net Profit Rs 0.23 Cr (-69.86% YoY), Revenue Rs 7.23 Cr (-14.78% YoY).",
     "TTM Profitability (083-084/Q1): ROE 17.5%, ROA 1.67%, Net Margin 18.23%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 503.46 · MFI(14) 30.7 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 51.46x (3-5Y Avg 82.1x), P/B 10.46x (3-5Y Avg 11.07x).",
+    "Quant Signals: Graham Number Rs 503.46 · MFI(14) 50.41 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 52.46x (3-5Y Avg 82.04x), P/B 10.66x (3-5Y Avg 11.07x).",
     "52-Week Book-Close Adj Range: Rs 2311 – Rs 3493.5."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 64% / Public Tradable 36% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B38 (5K), B57 (2K), B58 (2K).",
+    "Top 3 1Y Net Holding Brokers: B38 (6K), B57 (2K), B45 (2K).",
     "Governance: Management Head Ms. Bimal Khanal · Registrar Nepal SBI Merchant Banking Limited."
   ],
   "extractedMetrics": {
-    "ltp": 2461,
-    "changePct": -0.04,
-    "marketCapNpr": 2612302280,
+    "ltp": 2510,
+    "changePct": 1.99,
+    "marketCapNpr": 2664314800,
     "paidUpCapitalNpr": 106148000,
     "epsTtm": 47.84,
     "epsReported": 8.78,
-    "peRatioTtm": 51.46,
-    "peAvg3to5Yr": 82.1,
-    "pbRatio": 10.46,
+    "peRatioTtm": 52.46,
+    "peAvg3to5Yr": 82.04,
+    "pbRatio": 10.66,
     "pbAvg3to5Yr": 11.07,
     "roeTtmPct": 17.5,
     "bookValueAdj": 235.47,
@@ -278,7 +278,7 @@
     "managementHead": "Ms. Bimal Khanal",
     "shareRegistrar": "Nepal SBI Merchant Banking Limited",
     "grahamNumber": 503.46,
-    "mfi14": 30.7,
+    "mfi14": 50.41,
     "dividendYieldPct": 0,
     "roaTtmPct": 1.67
   },

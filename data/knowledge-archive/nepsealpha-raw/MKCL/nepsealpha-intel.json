@@ -3,7 +3,7 @@
   "companyName": null,
   "searchUrl": "https://nepsealpha.com/search?q=MKCL",
   "infoUrl": "https://nepsealpha.com/stocks/MKCL/info",
-  "fetchedAt": "2027-01-01T06:06:06.384Z",
+  "fetchedAt": "2027-01-01T20:09:57.543Z",
   "sourceMode": "cloudflare_blocked",
   "sector": null,
   "listedDate": null,
@@ -41,5 +41,5 @@
       "uri": "https://nepsealpha.com/stocks/MKCL/info"
     }
   ],
-  "warning": "Direct NepseAlpha fetch returned HTTP 403. | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/MKCL/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/stocks/MKCL/info | Jina HTML bypass HTTP 401 for https://r.jina.ai/https://nepsealpha.com/search?q=MKCL | Gemini fallback error: {\"error\":{\"code\":400,\"message\":\"API key not valid. Please pass a valid API key.\",\"status\":\"INVALID_ARGUMENT\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\""
+  "warning": "Direct NepseAlpha fetch returned HTTP 403."
 }

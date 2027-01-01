@@ -4,7 +4,7 @@
   "companyName": "Muktinath Krishi Company Limited",
   "sector": "Others",
   "sourceUrl": "https://www.sharesansar.com/company/mkcl",
-  "lastScrapedAt": "2027-01-01T06:06:06.281Z",
+  "lastScrapedAt": "2027-01-01T20:09:54.617Z",
   "counts": {
     "news": 30,
     "events": 30,
@@ -1001,6 +1001,16 @@
   "auctions": [],
   "recentPriceHistory": [
     {
+      "date": "2027-01-01",
+      "open": 502,
+      "high": 517,
+      "low": 490.1,
+      "close": 493,
+      "changePct": -0.4,
+      "volume": 26529,
+      "turnover": 13127644
+    },
+    {
       "date": "2026-12-31",
       "open": 505.3,
       "high": 505.3,
@@ -1239,16 +1249,6 @@
       "changePct": 10.98,
       "volume": 8586,
       "turnover": 5528626.1
-    },
-    {
-      "date": "2026-11-24",
-      "open": 615,
-      "high": 619,
-      "low": 597,
-      "close": 610,
-      "changePct": -3.17,
-      "volume": 4693,
-      "turnover": 2855903
     }
   ]
 }

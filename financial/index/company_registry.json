@@ -1,5 +1,22 @@
 [
   {
+    "symbol": "SAHAS",
+    "companyName": "Sahas Urja Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-03",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-14T12:48:40+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 2,
+    "hasAiIntelligence": false,
+    "verdict": "Potential Undervalued Opportunity",
+    "overallIntelligenceScore": 73.2
+  },
+  {
     "symbol": "SHPC",
     "companyName": "Sanima Mai Hydropower Limited",
     "sector": "Hydropower",
@@ -68,23 +85,6 @@
     "overallIntelligenceScore": 66
   },
   {
-    "symbol": "SAHAS",
-    "companyName": "Sahas Urja Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-03",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-14T12:48:40+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 2,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 66
-  },
-  {
     "symbol": "TPC",
     "companyName": "Terhathum Power Company Limited",
     "sector": "Hydropower",
@@ -119,23 +119,6 @@
     "overallIntelligenceScore": 65.1
   },
   {
-    "symbol": "MAKAR",
-    "companyName": "Makar Jitumaya Suri Hydropower Company Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-11-27",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-11-27T21:28:10+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 54.4
-  },
-  {
     "symbol": "USHEC",
     "companyName": "Upper Solu Hydro Electric Company Limited",
     "sector": "Hydropower",
@@ -150,7 +133,7 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 64.9
+    "overallIntelligenceScore": 65.1
   },
   {
     "symbol": "HPPL",
@@ -170,6 +153,23 @@
     "overallIntelligenceScore": 65.1
   },
   {
+    "symbol": "MAKAR",
+    "companyName": "Makar Jitumaya Suri Hydropower Company Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-11-27",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-11-27T21:28:10+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 54.4
+  },
+  {
     "symbol": "SPC",
     "companyName": "Samling Power Company Limited",
     "sector": "Hydropower",
@@ -184,24 +184,7 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 54.2
-  },
-  {
-    "symbol": "HURJA",
-    "companyName": "Himalaya Urja Bikas Company Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-02",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 2,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 68.5
+    "overallIntelligenceScore": 54.4
   },
   {
     "symbol": "TAMOR",
@@ -219,6 +202,23 @@
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 54.4
+  },
+  {
+    "symbol": "HURJA",
+    "companyName": "Himalaya Urja Bikas Company Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-02",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 2,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 68.5
   },
   {
     "symbol": "SOHL",
@@ -286,7 +286,7 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 62.3
+    "overallIntelligenceScore": 62.1
   },
   {
     "symbol": "SHEL",
@@ -337,7 +337,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 62.1
+    "overallIntelligenceScore": 62.3
   },
   {
     "symbol": "PHCL",
@@ -354,7 +354,7 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 51
+    "overallIntelligenceScore": 54.4
   },
   {
     "symbol": "MSHL",
@@ -371,7 +371,7 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 58.7
+    "overallIntelligenceScore": 58.5
   },
   {
     "symbol": "KPCL",
@@ -388,7 +388,7 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 59.6
+    "overallIntelligenceScore": 59.4
   },
   {
     "symbol": "BHL",
@@ -439,7 +439,7 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 58.9
+    "overallIntelligenceScore": 58.7
   },
   {
     "symbol": "SMHL",
@@ -459,6 +459,23 @@
     "overallIntelligenceScore": 51
   },
   {
+    "symbol": "CHL",
+    "companyName": "Chhyangdi Hydropower Company Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-08T05:41:44.119Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 2,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 57.3
+  },
+  {
     "symbol": "EBL",
     "companyName": "Everest Bank Limited",
     "sector": "Commercial Banks",
@@ -476,23 +493,6 @@
     "overallIntelligenceScore": 56.4
   },
   {
-    "symbol": "CHL",
-    "companyName": "Chhyangdi Hydropower Company Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-08T05:41:44.119Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 2,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 57.1
-  },
-  {
     "symbol": "NHDL",
     "companyName": "Nepal Hydro Developer Limited",
     "sector": "Hydropower",
@@ -507,7 +507,7 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 61.4
+    "overallIntelligenceScore": 61.2
   },
   {
     "symbol": "SCB",
@@ -525,6 +525,23 @@
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 55.3
+  },
+  {
+    "symbol": "CKHL",
+    "companyName": "Chirkhwa Hydro Power Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-08T05:41:43.945Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 2,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 58.9
   },
   {
     "symbol": "SMB",
@@ -561,23 +578,6 @@
     "overallIntelligenceScore": 50.4
   },
   {
-    "symbol": "CKHL",
-    "companyName": "Chirkhwa Hydro Power Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-08T05:41:43.945Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 2,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 58.9
-  },
-  {
     "symbol": "ICFC",
     "companyName": "ICFC Finance Limited",
     "sector": "Finance",
@@ -609,21 +609,38 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 54.4
+    "overallIntelligenceScore": 54.2
   },
   {
-    "symbol": "DDBL",
-    "companyName": "Deprosc Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "sectorGroup": "Microfinance",
+    "symbol": "MHL",
+    "companyName": "Mandakini Hydropower Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
     "latestAvailableFy": "2083/84",
     "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-17",
+    "latestPublicationDate": "2026-11-27",
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-21T02:20:43+05:45",
+    "lastAnalysisUpdate": "2026-11-27T21:28:10+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 54.9
+  },
+  {
+    "symbol": "LBBL",
+    "companyName": "Lumbini Bikas Bank Limited",
+    "sector": "Development Banks",
+    "sectorGroup": "Banking",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-01",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
     "fyCount": 1,
     "quarterlyCount": 1,
-    "reportsTracked": 3,
+    "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
     "overallIntelligenceScore": 44
@@ -646,21 +663,21 @@
     "overallIntelligenceScore": 48.2
   },
   {
-    "symbol": "MHL",
-    "companyName": "Mandakini Hydropower Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
+    "symbol": "DDBL",
+    "companyName": "Deprosc Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "sectorGroup": "Microfinance",
     "latestAvailableFy": "2083/84",
     "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-11-27",
+    "latestPublicationDate": "2026-12-17",
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-11-27T21:28:10+05:45",
+    "lastAnalysisUpdate": "2026-12-21T02:20:43+05:45",
     "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 3,
     "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 54.9
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 44
   },
   {
     "symbol": "MKHC",
@@ -672,23 +689,6 @@
     "latestPublicationDate": "2026-12-14",
     "lastAgmDate": null,
     "lastAnalysisUpdate": "2026-12-21T02:20:42+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 2,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 44
-  },
-  {
-    "symbol": "LBBL",
-    "companyName": "Lumbini Bikas Bank Limited",
-    "sector": "Development Banks",
-    "sectorGroup": "Banking",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-01",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 2,
@@ -773,47 +773,13 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.575Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.738Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 55
-  },
-  {
-    "symbol": "SNLI",
-    "companyName": "Sun Nepal Life Insurance Company Limited",
-    "sector": "Life Insurance",
-    "sectorGroup": "Insurance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-01",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-14T12:48:39+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 2,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 55.4
-  },
-  {
-    "symbol": "EHPL",
-    "companyName": "Eastern Hydropower Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.579Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 55.5
   },
   {
     "symbol": "MLBBL",
@@ -833,21 +799,38 @@
     "overallIntelligenceScore": 44
   },
   {
-    "symbol": "RURU",
-    "companyName": "Ru Ru Jalbidhyut Pariyojana Limited",
+    "symbol": "EHPL",
+    "companyName": "Eastern Hydropower Limited",
     "sector": "Hydropower",
     "sectorGroup": "Hydropower",
     "latestAvailableFy": "2083/84",
     "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-14",
+    "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-21T02:20:41+05:45",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.742Z",
     "fyCount": 1,
     "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 55.5
+  },
+  {
+    "symbol": "SNLI",
+    "companyName": "Sun Nepal Life Insurance Company Limited",
+    "sector": "Life Insurance",
+    "sectorGroup": "Insurance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-01",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-14T12:48:39+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 59.4
+    "overallIntelligenceScore": 55.4
   },
   {
     "symbol": "MLBSL",
@@ -867,6 +850,23 @@
     "overallIntelligenceScore": 44
   },
   {
+    "symbol": "RURU",
+    "companyName": "Ru Ru Jalbidhyut Pariyojana Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-14",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-21T02:20:41+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 2,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 59.2
+  },
+  {
     "symbol": "RFPL",
     "companyName": "River Falls Power Limited",
     "sector": "Hydropower",
@@ -884,6 +884,23 @@
     "overallIntelligenceScore": 53.8
   },
   {
+    "symbol": "JBLB",
+    "companyName": "Jeevan Bikas Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "sectorGroup": "Microfinance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-14",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-21T02:20:43+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 3,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 47.9
+  },
+  {
     "symbol": "HHL",
     "companyName": "Himalayan Hydropower Limited",
     "sector": "Hydropower",
@@ -898,7 +915,7 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 55.4
+    "overallIntelligenceScore": 55.2
   },
   {
     "symbol": "SMH",
@@ -916,23 +933,6 @@
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 60.5
-  },
-  {
-    "symbol": "JBLB",
-    "companyName": "Jeevan Bikas Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "sectorGroup": "Microfinance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-14",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-21T02:20:43+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 3,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 47.9
   },
   {
     "symbol": "KSBBL",
@@ -983,7 +983,24 @@
     "reportsTracked": 3,
     "hasAiIntelligence": true,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 58.6
+    "overallIntelligenceScore": 58.4
+  },
+  {
+    "symbol": "PRIN",
+    "companyName": "Prabhu Insurance Company Limited",
+    "sector": "Non-Life Insurance",
+    "sectorGroup": "Insurance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-14",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-21T02:20:41+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 2,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 49.4
   },
   {
     "symbol": "SNORL",
@@ -1001,23 +1018,6 @@
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 56.6
-  },
-  {
-    "symbol": "PRIN",
-    "companyName": "Prabhu Insurance Company Limited",
-    "sector": "Non-Life Insurance",
-    "sectorGroup": "Insurance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-14",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-21T02:20:41+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 2,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 49.2
   },
   {
     "symbol": "NBL",
@@ -1051,7 +1051,24 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 54
+    "overallIntelligenceScore": 53.8
+  },
+  {
+    "symbol": "BUNGAL",
+    "companyName": "Bungal Hydro Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.774Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 50.8
   },
   {
     "symbol": "PCBL",
@@ -1071,21 +1088,21 @@
     "overallIntelligenceScore": 42.4
   },
   {
-    "symbol": "BUNGAL",
-    "companyName": "Bungal Hydro Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
+    "symbol": "GUFL",
+    "companyName": "Gurkhas Finance Limited",
+    "sector": "Finance",
+    "sectorGroup": "Banking",
     "latestAvailableFy": "2083/84",
     "latestQuarter": "Q1",
-    "latestPublicationDate": null,
+    "latestPublicationDate": "2026-12-24",
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.601Z",
+    "lastAnalysisUpdate": "2026-12-28T03:13:55+05:45",
     "fyCount": 1,
     "quarterlyCount": 1,
-    "reportsTracked": 1,
+    "reportsTracked": 3,
     "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 51
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 44
   },
   {
     "symbol": "NMBMF",
@@ -1139,21 +1156,21 @@
     "overallIntelligenceScore": 58.7
   },
   {
-    "symbol": "GUFL",
-    "companyName": "Gurkhas Finance Limited",
-    "sector": "Finance",
-    "sectorGroup": "Banking",
+    "symbol": "CIT",
+    "companyName": "Citizen Investment Trust",
+    "sector": "Investment",
+    "sectorGroup": "Other",
     "latestAvailableFy": "2083/84",
     "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-24",
+    "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-28T03:13:55+05:45",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.787Z",
     "fyCount": 1,
     "quarterlyCount": 1,
-    "reportsTracked": 3,
+    "reportsTracked": 1,
     "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 44
+    "verdict": "Potential Value Trap",
+    "overallIntelligenceScore": 55.4
   },
   {
     "symbol": "SMFBS",
@@ -1207,23 +1224,6 @@
     "overallIntelligenceScore": 41.1
   },
   {
-    "symbol": "CBBL",
-    "companyName": "Chhimek Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "sectorGroup": "Microfinance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-14",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-21T02:20:43+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 3,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 55.4
-  },
-  {
     "symbol": "NMB",
     "companyName": "NMB Bank Limited",
     "sector": "Commercial Banks",
@@ -1239,6 +1239,23 @@
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 47.7
+  },
+  {
+    "symbol": "CBBL",
+    "companyName": "Chhimek Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "sectorGroup": "Microfinance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-14",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-21T02:20:43+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 3,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 55.4
   },
   {
     "symbol": "BNT",
@@ -1258,23 +1275,6 @@
     "overallIntelligenceScore": 44
   },
   {
-    "symbol": "CIT",
-    "companyName": "Citizen Investment Trust",
-    "sector": "Investment",
-    "sectorGroup": "Other",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.618Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "Potential Value Trap",
-    "overallIntelligenceScore": 55.4
-  },
-  {
     "symbol": "MDB",
     "companyName": "Miteri Development Bank Limited",
     "sector": "Development Banks",
@@ -1289,7 +1289,7 @@
     "reportsTracked": 3,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 50.8
+    "overallIntelligenceScore": 51
   },
   {
     "symbol": "GFCL",
@@ -1304,23 +1304,6 @@
     "fyCount": 1,
     "quarterlyCount": 0,
     "reportsTracked": 2,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 44
-  },
-  {
-    "symbol": "DHPL",
-    "companyName": "Dibyashwari Hydropower Company Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.622Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
     "overallIntelligenceScore": 44
@@ -1343,6 +1326,40 @@
     "overallIntelligenceScore": 54.5
   },
   {
+    "symbol": "MABEL",
+    "companyName": "Mabilung Energy Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-11-27",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-11-27T21:28:10+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 45.2
+  },
+  {
+    "symbol": "DHPL",
+    "companyName": "Dibyashwari Hydropower Company Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.811Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 44
+  },
+  {
     "symbol": "UPCL",
     "companyName": "Universal Power Company Limited",
     "sector": "Hydropower",
@@ -1351,7 +1368,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.624Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.814Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -1375,23 +1392,6 @@
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
     "overallIntelligenceScore": 41.1
-  },
-  {
-    "symbol": "MABEL",
-    "companyName": "Mabilung Energy Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-11-27",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-11-27T21:28:10+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 45.2
   },
   {
     "symbol": "RNLI",
@@ -1453,7 +1453,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.632Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.824Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -1476,7 +1476,7 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 50.6
+    "overallIntelligenceScore": 50.4
   },
   {
     "symbol": "SKBBL",
@@ -1496,6 +1496,23 @@
     "overallIntelligenceScore": 47.8
   },
   {
+    "symbol": "GILB",
+    "companyName": "Global IME Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "sectorGroup": "Microfinance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.830Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 44
+  },
+  {
     "symbol": "DORDI",
     "companyName": "Dordi Khola Hydropower Company Limited",
     "sector": "Hydropower",
@@ -1513,40 +1530,6 @@
     "overallIntelligenceScore": 47.3
   },
   {
-    "symbol": "MHNL",
-    "companyName": "Mountain Hydro Nepal Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-11-27",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-11-27T21:28:10+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 46.1
-  },
-  {
-    "symbol": "GILB",
-    "companyName": "Global IME Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "sectorGroup": "Microfinance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.639Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 44
-  },
-  {
     "symbol": "MBL",
     "companyName": "Machhapuchchhre Bank Limited",
     "sector": "Commercial Banks",
@@ -1562,6 +1545,23 @@
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 44.3
+  },
+  {
+    "symbol": "MHNL",
+    "companyName": "Mountain Hydro Nepal Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-11-27",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-11-27T21:28:10+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 46.1
   },
   {
     "symbol": "SBL",
@@ -1632,6 +1632,23 @@
     "overallIntelligenceScore": 44
   },
   {
+    "symbol": "KBSH",
+    "companyName": "Kutheli Bukhari Small Hydropower Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.846Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 53.4
+  },
+  {
     "symbol": "SHINE",
     "companyName": "Shine Resunga Development Bank Limited",
     "sector": "Development Banks",
@@ -1647,23 +1664,6 @@
     "hasAiIntelligence": true,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 51.4
-  },
-  {
-    "symbol": "KBSH",
-    "companyName": "Kutheli Bukhari Small Hydropower Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.649Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 53.4
   },
   {
     "symbol": "YMHL",
@@ -1717,6 +1717,23 @@
     "overallIntelligenceScore": 48.8
   },
   {
+    "symbol": "MERO",
+    "companyName": "Mero Microfinance Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "sectorGroup": "Microfinance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-25",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-28T03:13:55+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 2,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 43.3
+  },
+  {
     "symbol": "MSLB",
     "companyName": "Mahuli Laghubitta Bittiya Sanstha Limited",
     "sector": "Microfinance",
@@ -1731,7 +1748,7 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 43.8
+    "overallIntelligenceScore": 43.6
   },
   {
     "symbol": "LLBS",
@@ -1768,21 +1785,21 @@
     "overallIntelligenceScore": 58.3
   },
   {
-    "symbol": "MERO",
-    "companyName": "Mero Microfinance Laghubitta Bittiya Sanstha Limited",
+    "symbol": "SLBBL",
+    "companyName": "Swarojgar Laghubitta Bittiya Sanstha Limited",
     "sector": "Microfinance",
     "sectorGroup": "Microfinance",
     "latestAvailableFy": "2083/84",
     "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-25",
+    "latestPublicationDate": "2026-12-21",
     "lastAgmDate": null,
     "lastAnalysisUpdate": "2026-12-28T03:13:55+05:45",
     "fyCount": 1,
     "quarterlyCount": 0,
-    "reportsTracked": 2,
+    "reportsTracked": 3,
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 43.5
+    "overallIntelligenceScore": 44
   },
   {
     "symbol": "BHDC",
@@ -1793,30 +1810,13 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.660Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.868Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 44.4
-  },
-  {
-    "symbol": "HBL",
-    "companyName": "Himalayan Bank Limited",
-    "sector": "Commercial Banks",
-    "sectorGroup": "Banking",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-05",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 2,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 31.9
   },
   {
     "symbol": "UNHPL",
@@ -1836,6 +1836,23 @@
     "overallIntelligenceScore": 49.1
   },
   {
+    "symbol": "HBL",
+    "companyName": "Himalayan Bank Limited",
+    "sector": "Commercial Banks",
+    "sectorGroup": "Banking",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-05",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 2,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 31.9
+  },
+  {
     "symbol": "UMHL",
     "companyName": "United Modi Hydropower Limited",
     "sector": "Hydropower",
@@ -1851,40 +1868,6 @@
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 47.2
-  },
-  {
-    "symbol": "SIFC",
-    "companyName": "Shree Investment Finance Company Limited",
-    "sector": "Finance",
-    "sectorGroup": "Banking",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-16",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-21T02:20:42+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 2,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 47.2
-  },
-  {
-    "symbol": "SLBBL",
-    "companyName": "Swarojgar Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "sectorGroup": "Microfinance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-21",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-28T03:13:55+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 3,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 44
   },
   {
     "symbol": "MHCL",
@@ -1912,7 +1895,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.670Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.878Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -1936,6 +1919,23 @@
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
     "overallIntelligenceScore": 37.9
+  },
+  {
+    "symbol": "SIFC",
+    "companyName": "Shree Investment Finance Company Limited",
+    "sector": "Finance",
+    "sectorGroup": "Banking",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-16",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-21T02:20:42+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 2,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 47.2
   },
   {
     "symbol": "SGHL",
@@ -1980,7 +1980,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.675Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.888Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -1997,30 +1997,13 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.676Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.890Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 43.9
-  },
-  {
-    "symbol": "NLG",
-    "companyName": "NLG Insurance Company Limited",
-    "sector": "Non-Life Insurance",
-    "sectorGroup": "Insurance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-14",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-21T02:20:42+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 42.4
   },
   {
     "symbol": "RADHI",
@@ -2054,7 +2037,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 46.4
+    "overallIntelligenceScore": 46.6
   },
   {
     "symbol": "AVYAN",
@@ -2074,6 +2057,23 @@
     "overallIntelligenceScore": 36.7
   },
   {
+    "symbol": "NLG",
+    "companyName": "NLG Insurance Company Limited",
+    "sector": "Non-Life Insurance",
+    "sectorGroup": "Insurance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-14",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-21T02:20:42+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 42.6
+  },
+  {
     "symbol": "USHL",
     "companyName": "Upper Syange Hydropower Limited",
     "sector": "Hydropower",
@@ -2088,7 +2088,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 46.2
+    "overallIntelligenceScore": 46.4
   },
   {
     "symbol": "AHL",
@@ -2099,7 +2099,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.685Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.902Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -2150,7 +2150,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.689Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.910Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -2210,23 +2210,6 @@
     "overallIntelligenceScore": 48
   },
   {
-    "symbol": "ILI",
-    "companyName": "IME Life Insurance Company Limited",
-    "sector": "Life Insurance",
-    "sectorGroup": "Insurance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.695Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 47.1
-  },
-  {
     "symbol": "AHPC",
     "companyName": "Arun Valley Hydropower Development Company Limited",
     "sector": "Hydropower",
@@ -2235,13 +2218,30 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.696Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.918Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 48
+  },
+  {
+    "symbol": "ILI",
+    "companyName": "IME Life Insurance Company Limited",
+    "sector": "Life Insurance",
+    "sectorGroup": "Insurance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.920Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 47.1
   },
   {
     "symbol": "RAWA",
@@ -2261,23 +2261,6 @@
     "overallIntelligenceScore": 43.3
   },
   {
-    "symbol": "NUBL",
-    "companyName": "Nirdhan Utthan Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "sectorGroup": "Microfinance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-19",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-21T02:20:41+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 33.6
-  },
-  {
     "symbol": "SSHL",
     "companyName": "Shiva Shree Hydropower Limited",
     "sector": "Hydropower",
@@ -2293,6 +2276,23 @@
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 42.4
+  },
+  {
+    "symbol": "NUBL",
+    "companyName": "Nirdhan Utthan Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "sectorGroup": "Microfinance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-19",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-21T02:20:41+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 33.6
   },
   {
     "symbol": "SGHC",
@@ -2343,7 +2343,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 48.3
+    "overallIntelligenceScore": 48.1
   },
   {
     "symbol": "NIFRA",
@@ -2361,6 +2361,23 @@
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
     "overallIntelligenceScore": 36.2
+  },
+  {
+    "symbol": "SRLI",
+    "companyName": "Sanima Reliance Life Insurance Limited",
+    "sector": "Life Insurance",
+    "sectorGroup": "Insurance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-14",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-21T02:20:40+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 49.6
   },
   {
     "symbol": "NHPC",
@@ -2388,47 +2405,13 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.708Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.940Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 42.9
-  },
-  {
-    "symbol": "SRLI",
-    "companyName": "Sanima Reliance Life Insurance Limited",
-    "sector": "Life Insurance",
-    "sectorGroup": "Insurance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-14",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-21T02:20:40+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 49.6
-  },
-  {
-    "symbol": "ULHC",
-    "companyName": "Upper Lohore Khola Hydropower Company Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-14",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-21T02:20:40+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 41.6
   },
   {
     "symbol": "RSDC",
@@ -2446,6 +2429,23 @@
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 40.9
+  },
+  {
+    "symbol": "ULHC",
+    "companyName": "Upper Lohore Khola Hydropower Company Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-14",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-21T02:20:40+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 41.6
   },
   {
     "symbol": "LSL",
@@ -2479,7 +2479,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 42
+    "overallIntelligenceScore": 41.8
   },
   {
     "symbol": "ILBS",
@@ -2490,7 +2490,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.715Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.950Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -2524,13 +2524,30 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.719Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.953Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 42.2
+  },
+  {
+    "symbol": "HLBSL",
+    "companyName": "Himalayan Laghubitta Bittiya Sanstha Limited (Former Civil Laghubitta)",
+    "sector": "Microfinance",
+    "sectorGroup": "Microfinance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-24",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-28T03:13:55+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 2,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 38.9
   },
   {
     "symbol": "RBCL",
@@ -2558,30 +2575,13 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.722Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.962Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 43.4
-  },
-  {
-    "symbol": "HLBSL",
-    "companyName": "Himalayan Laghubitta Bittiya Sanstha Limited (Former Civil Laghubitta)",
-    "sector": "Microfinance",
-    "sectorGroup": "Microfinance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-24",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-28T03:13:55+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 2,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 38.9
+    "overallIntelligenceScore": 43.2
   },
   {
     "symbol": "PRVU",
@@ -2601,23 +2601,6 @@
     "overallIntelligenceScore": 33.3
   },
   {
-    "symbol": "RSML",
-    "companyName": "Reliance Spinning Mills Limited",
-    "sector": "Manufacturing & Processing",
-    "sectorGroup": "Manufacturing",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-02",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-14T12:48:40+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 53.2
-  },
-  {
     "symbol": "SMPDA",
     "companyName": "Sampada Laghubitta Bittiya Sanstha Limited",
     "sector": "Microfinance",
@@ -2633,6 +2616,23 @@
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
     "overallIntelligenceScore": 27.2
+  },
+  {
+    "symbol": "RSML",
+    "companyName": "Reliance Spinning Mills Limited",
+    "sector": "Manufacturing & Processing",
+    "sectorGroup": "Manufacturing",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-02",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-14T12:48:40+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 53.2
   },
   {
     "symbol": "SICL",
@@ -2660,7 +2660,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.729Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.972Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -2677,7 +2677,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.731Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.973Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -2711,7 +2711,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.733Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.977Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -2737,6 +2737,23 @@
     "overallIntelligenceScore": 49.5
   },
   {
+    "symbol": "BFC",
+    "companyName": "Best Finance Company Limited",
+    "sector": "Finance",
+    "sectorGroup": "Banking",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2027-01-01T20:19:36.981Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 35.6
+  },
+  {
     "symbol": "CFCL",
     "companyName": "Central Finance Limited",
     "sector": "Finance",
@@ -2752,23 +2769,6 @@
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
     "overallIntelligenceScore": 35.2
-  },
-  {
-    "symbol": "SJLIC",
-    "companyName": "SuryaJyoti Life Insurance Company Limited",
-    "sector": "Life Insurance",
-    "sectorGroup": "Insurance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-05",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-14T12:48:39+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 42.1
   },
   {
     "symbol": "MKHL",
@@ -2788,21 +2788,21 @@
     "overallIntelligenceScore": 44.4
   },
   {
-    "symbol": "BFC",
-    "companyName": "Best Finance Company Limited",
-    "sector": "Finance",
-    "sectorGroup": "Banking",
+    "symbol": "SJLIC",
+    "companyName": "SuryaJyoti Life Insurance Company Limited",
+    "sector": "Life Insurance",
+    "sectorGroup": "Insurance",
     "latestAvailableFy": "2083/84",
     "latestQuarter": "Q1",
-    "latestPublicationDate": null,
+    "latestPublicationDate": "2026-12-05",
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.742Z",
+    "lastAnalysisUpdate": "2026-12-14T12:48:39+05:45",
     "fyCount": 1,
-    "quarterlyCount": 1,
+    "quarterlyCount": 0,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 35.6
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 42.1
   },
   {
     "symbol": "UNLB",
@@ -2822,6 +2822,40 @@
     "overallIntelligenceScore": 25.5
   },
   {
+    "symbol": "BNL",
+    "companyName": "Bottlers Nepal Limited (Balaju)",
+    "sector": "Manufacturing & Processing",
+    "sectorGroup": "Manufacturing",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-01",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 37.9
+  },
+  {
+    "symbol": "SWBBL",
+    "companyName": "Swabalamban Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "sectorGroup": "Microfinance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-25",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-28T03:13:55+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 2,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 28.4
+  },
+  {
     "symbol": "MEL",
     "companyName": "Modi Energy Limited",
     "sector": "Hydropower",
@@ -2836,7 +2870,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 39.5
+    "overallIntelligenceScore": 39.3
   },
   {
     "symbol": "IHL",
@@ -2847,7 +2881,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.746Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.004Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -2890,40 +2924,6 @@
     "overallIntelligenceScore": 33.7
   },
   {
-    "symbol": "SWBBL",
-    "companyName": "Swabalamban Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "sectorGroup": "Microfinance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-25",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-28T03:13:55+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 2,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 28.6
-  },
-  {
-    "symbol": "BNL",
-    "companyName": "Bottlers Nepal Limited (Balaju)",
-    "sector": "Manufacturing & Processing",
-    "sectorGroup": "Manufacturing",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-01",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 40.2
-  },
-  {
     "symbol": "AKPL",
     "companyName": "Arun Kabeli Power Limited",
     "sector": "Hydropower",
@@ -2932,7 +2932,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.753Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.010Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -2958,6 +2958,57 @@
     "overallIntelligenceScore": 39.1
   },
   {
+    "symbol": "DOLTI",
+    "companyName": "Dolti Power Company Ltd",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.014Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 30.5
+  },
+  {
+    "symbol": "CHCL",
+    "companyName": "Chilime Hydro power Company Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.018Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 45
+  },
+  {
+    "symbol": "DLBS",
+    "companyName": "Dhaulagiri Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "sectorGroup": "Microfinance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.020Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 28.9
+  },
+  {
     "symbol": "NLICL",
     "companyName": "National Life Insurance Company Limited",
     "sector": "Life Insurance",
@@ -2973,57 +3024,6 @@
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 42.4
-  },
-  {
-    "symbol": "CHCL",
-    "companyName": "Chilime Hydro power Company Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.757Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 45
-  },
-  {
-    "symbol": "DOLTI",
-    "companyName": "Dolti Power Company Ltd",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.759Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 30.5
-  },
-  {
-    "symbol": "DLBS",
-    "companyName": "Dhaulagiri Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "sectorGroup": "Microfinance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.760Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 28.9
   },
   {
     "symbol": "SHLB",
@@ -3051,7 +3051,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.763Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.026Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -3094,6 +3094,23 @@
     "overallIntelligenceScore": 22.4
   },
   {
+    "symbol": "GMFBS",
+    "companyName": "Ganapati Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "sectorGroup": "Microfinance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.032Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 23.2
+  },
+  {
     "symbol": "GBLBS",
     "companyName": "Grameen Bikas Laghubitta Bittiya Sanstha Limited",
     "sector": "Microfinance",
@@ -3102,7 +3119,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.767Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.034Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -3128,23 +3145,6 @@
     "overallIntelligenceScore": 47.9
   },
   {
-    "symbol": "GMFBS",
-    "companyName": "Ganapati Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "sectorGroup": "Microfinance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.769Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 23.2
-  },
-  {
     "symbol": "MPFL",
     "companyName": "Multipurpose Finance Company Limited",
     "sector": "Finance",
@@ -3159,7 +3159,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 39.3
+    "overallIntelligenceScore": 39.5
   },
   {
     "symbol": "HLI",
@@ -3170,7 +3170,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.772Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.040Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -3204,30 +3204,13 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.774Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.043Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 39.7
-  },
-  {
-    "symbol": "SWASTIK",
-    "companyName": "Swastik Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "sectorGroup": "Microfinance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-14",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-21T02:20:40+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 28.9
   },
   {
     "symbol": "RIDI",
@@ -3262,6 +3245,23 @@
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
     "overallIntelligenceScore": 41.3
+  },
+  {
+    "symbol": "SWASTIK",
+    "companyName": "Swastik Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "sectorGroup": "Microfinance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-14",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-21T02:20:40+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 28.9
   },
   {
     "symbol": "NRN",
@@ -3306,7 +3306,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.782Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.056Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -3380,7 +3380,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "Potential Value Trap",
-    "overallIntelligenceScore": 43.4
+    "overallIntelligenceScore": 46.2
   },
   {
     "symbol": "SALICO",
@@ -3459,13 +3459,47 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.795Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.077Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "Potential Value Trap",
-    "overallIntelligenceScore": 46
+    "overallIntelligenceScore": 46.2
+  },
+  {
+    "symbol": "BEDC",
+    "companyName": "Bhugol Energy Development Company Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.079Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 25.9
+  },
+  {
+    "symbol": "HEI",
+    "companyName": "Himalayan Everest Insurance Limited",
+    "sector": "Non-Life Insurance",
+    "sectorGroup": "Insurance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": null,
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.081Z",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 37.9
   },
   {
     "symbol": "NICL",
@@ -3479,40 +3513,6 @@
     "lastAnalysisUpdate": "2026-12-21T02:20:42+05:45",
     "fyCount": 1,
     "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 38.1
-  },
-  {
-    "symbol": "BEDC",
-    "companyName": "Bhugol Energy Development Company Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.797Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 25.7
-  },
-  {
-    "symbol": "HEI",
-    "companyName": "Himalayan Everest Insurance Limited",
-    "sector": "Non-Life Insurance",
-    "sectorGroup": "Insurance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": null,
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.798Z",
-    "fyCount": 1,
-    "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
@@ -3536,6 +3536,23 @@
     "overallIntelligenceScore": 36.6
   },
   {
+    "symbol": "GHL",
+    "companyName": "Ghalemdi Hydro Limited",
+    "sector": "Hydropower",
+    "sectorGroup": "Hydropower",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-01",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High-Quality Business at Fair Value",
+    "overallIntelligenceScore": 40.8
+  },
+  {
     "symbol": "KDL",
     "companyName": "Kalinchowk Darshan Limited",
     "sector": "Hotels & Tourism",
@@ -3544,13 +3561,13 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.801Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.089Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "Potential Value Trap",
-    "overallIntelligenceScore": 48.4
+    "overallIntelligenceScore": 48.2
   },
   {
     "symbol": "ULBSL",
@@ -3570,21 +3587,21 @@
     "overallIntelligenceScore": 20
   },
   {
-    "symbol": "TRH",
-    "companyName": "Taragaon Regency Hotel Limited",
-    "sector": "Hotels & Tourism",
+    "symbol": "HATHY",
+    "companyName": "Hathway Investment Nepal Limited",
+    "sector": "Investment",
     "sectorGroup": "Other",
     "latestAvailableFy": "2083/84",
     "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-23",
+    "latestPublicationDate": "2026-12-13",
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-28T03:13:54+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 1,
-    "reportsTracked": 2,
-    "hasAiIntelligence": false,
+    "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
+    "fyCount": 2,
+    "quarterlyCount": 2,
+    "reportsTracked": 3,
+    "hasAiIntelligence": true,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 39.7
+    "overallIntelligenceScore": 39
   },
   {
     "symbol": "EDBL",
@@ -3601,41 +3618,24 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 33
+    "overallIntelligenceScore": 33.2
   },
   {
-    "symbol": "GHL",
-    "companyName": "Ghalemdi Hydro Limited",
-    "sector": "Hydropower",
-    "sectorGroup": "Hydropower",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-01",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 40.8
-  },
-  {
-    "symbol": "HATHY",
-    "companyName": "Hathway Investment Nepal Limited",
-    "sector": "Investment",
+    "symbol": "TRH",
+    "companyName": "Taragaon Regency Hotel Limited",
+    "sector": "Hotels & Tourism",
     "sectorGroup": "Other",
     "latestAvailableFy": "2083/84",
     "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-13",
+    "latestPublicationDate": "2026-12-23",
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-14T12:48:41+05:45",
-    "fyCount": 2,
-    "quarterlyCount": 2,
-    "reportsTracked": 3,
-    "hasAiIntelligence": true,
+    "lastAnalysisUpdate": "2026-12-28T03:13:54+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 1,
+    "reportsTracked": 2,
+    "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 39
+    "overallIntelligenceScore": 39.5
   },
   {
     "symbol": "SADBL",
@@ -3686,7 +3686,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 18.3
+    "overallIntelligenceScore": 18.1
   },
   {
     "symbol": "HDHPC",
@@ -3697,7 +3697,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.813Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.105Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -3731,13 +3731,13 @@
     "latestQuarter": "Q4",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.816Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.109Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 47.9
+    "overallIntelligenceScore": 47.7
   },
   {
     "symbol": "NADEP",
@@ -3782,7 +3782,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.819Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.115Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -3799,13 +3799,13 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.821Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.116Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 37
+    "overallIntelligenceScore": 37.2
   },
   {
     "symbol": "BJHL",
@@ -3816,7 +3816,7 @@
     "latestQuarter": "Q4",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.822Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.118Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -3833,7 +3833,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.823Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.120Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -3867,7 +3867,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.827Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.126Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -3907,7 +3907,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 35
+    "overallIntelligenceScore": 35.2
   },
   {
     "symbol": "JHAPA",
@@ -3918,7 +3918,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.831Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.132Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -4037,7 +4037,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.840Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.146Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -4054,7 +4054,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.841Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.147Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -4094,7 +4094,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 35.7
+    "overallIntelligenceScore": 35.5
   },
   {
     "symbol": "GMFIL",
@@ -4105,13 +4105,13 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.845Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.153Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 28.5
+    "overallIntelligenceScore": 28.3
   },
   {
     "symbol": "SJCL",
@@ -4190,7 +4190,7 @@
     "latestQuarter": "Q4",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.851Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.163Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
@@ -4230,24 +4230,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 31.5
-  },
-  {
-    "symbol": "NMLBBL",
-    "companyName": "Nerude Mirmire Laghubitta Bittiya Sanstha Limited",
-    "sector": "Microfinance",
-    "sectorGroup": "Microfinance",
-    "latestAvailableFy": "2083/84",
-    "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-14",
-    "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-21T02:20:41+05:45",
-    "fyCount": 1,
-    "quarterlyCount": 0,
-    "reportsTracked": 1,
-    "hasAiIntelligence": false,
-    "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 16
+    "overallIntelligenceScore": 31.7
   },
   {
     "symbol": "SLBSL",
@@ -4281,21 +4264,21 @@
     "reportsTracked": 4,
     "hasAiIntelligence": true,
     "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 20.4
+    "overallIntelligenceScore": 20.6
   },
   {
-    "symbol": "ACLBSL",
-    "companyName": "Aarambha Chautari Laghubitta Bittiya Sanstha Limited",
+    "symbol": "NMLBBL",
+    "companyName": "Nerude Mirmire Laghubitta Bittiya Sanstha Limited",
     "sector": "Microfinance",
     "sectorGroup": "Microfinance",
     "latestAvailableFy": "2083/84",
     "latestQuarter": "Q1",
-    "latestPublicationDate": "2026-12-11",
+    "latestPublicationDate": "2026-12-14",
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-14T12:48:42+05:45",
+    "lastAnalysisUpdate": "2026-12-21T02:20:41+05:45",
     "fyCount": 1,
     "quarterlyCount": 0,
-    "reportsTracked": 2,
+    "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
     "overallIntelligenceScore": 16
@@ -4313,6 +4296,23 @@
     "fyCount": 1,
     "quarterlyCount": 0,
     "reportsTracked": 1,
+    "hasAiIntelligence": false,
+    "verdict": "High Risk – Avoid Further Consideration",
+    "overallIntelligenceScore": 16
+  },
+  {
+    "symbol": "ACLBSL",
+    "companyName": "Aarambha Chautari Laghubitta Bittiya Sanstha Limited",
+    "sector": "Microfinance",
+    "sectorGroup": "Microfinance",
+    "latestAvailableFy": "2083/84",
+    "latestQuarter": "Q1",
+    "latestPublicationDate": "2026-12-11",
+    "lastAgmDate": null,
+    "lastAnalysisUpdate": "2026-12-14T12:48:42+05:45",
+    "fyCount": 1,
+    "quarterlyCount": 0,
+    "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
     "overallIntelligenceScore": 16
@@ -4349,7 +4349,7 @@
     "reportsTracked": 3,
     "hasAiIntelligence": true,
     "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 26.2
+    "overallIntelligenceScore": 26
   },
   {
     "symbol": "JSLBB",
@@ -4377,13 +4377,13 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.867Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.187Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 22.6
+    "overallIntelligenceScore": 22.4
   },
   {
     "symbol": "NYADI",
@@ -4417,7 +4417,7 @@
     "reportsTracked": 1,
     "hasAiIntelligence": false,
     "verdict": "High-Quality Business at Fair Value",
-    "overallIntelligenceScore": 31.7
+    "overallIntelligenceScore": 35
   },
   {
     "symbol": "NFS",
@@ -4434,7 +4434,7 @@
     "reportsTracked": 2,
     "hasAiIntelligence": false,
     "verdict": "High Risk – Avoid Further Consideration",
-    "overallIntelligenceScore": 25.1
+    "overallIntelligenceScore": 24.9
   },
   {
     "symbol": "TVCL",
@@ -4479,7 +4479,7 @@
     "latestQuarter": "Q1",
     "latestPublicationDate": null,
     "lastAgmDate": null,
-    "lastAnalysisUpdate": "2026-12-31T22:43:12.875Z",
+    "lastAnalysisUpdate": "2027-01-01T20:19:37.199Z",
     "fyCount": 1,
     "quarterlyCount": 1,
     "reportsTracked": 1,

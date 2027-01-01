@@ -3,26 +3,26 @@
   "companyName": "Sindhu Bikash Bank Ltd",
   "searchUrl": "https://nepsealpha.com/search?q=SINDU",
   "infoUrl": "https://nepsealpha.com/stocks/SINDU/info",
-  "fetchedAt": "2026-12-14T12:06:03.830Z",
+  "fetchedAt": "2027-01-01T10:05:05.610Z",
   "sourceMode": "jina_reader_html",
   "sector": "Development Banks",
   "listedDate": "2013-09-08",
   "sentimentToday": null,
-  "ltp": 388,
-  "changePct": -1.75,
-  "volume": 15417,
-  "asOfDate": "2026-12-14",
-  "marketCapNpr": 2162929540,
+  "ltp": 328.9,
+  "changePct": 14.52,
+  "volume": 114556,
+  "asOfDate": "2027-01-01",
+  "marketCapNpr": 1833473004,
   "paidUpCapitalNpr": 557456067,
   "week52HighAdj": 919.9,
-  "week52LowAdj": 359.7,
+  "week52LowAdj": 263,
   "epsTtm": -2.97,
   "epsReported": -44.59,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": -130.79,
-  "peAvg3to5Yr": 191.5,
-  "pbRatio": 4.45,
-  "pbAvg3to5Yr": 5.74,
+  "peRatioTtm": -110.87,
+  "peAvg3to5Yr": 190.03,
+  "pbRatio": 3.77,
+  "pbAvg3to5Yr": 5.75,
   "roeTtmPct": 0,
   "bookValueAdj": 87.28,
   "generalInfo": {
@@ -43,18 +43,18 @@
     "topBrokers1Y": [
       {
         "brokerId": "B17",
-        "unitsLabel": "162K",
-        "estimatedUnits": 161973
+        "unitsLabel": "207K",
+        "estimatedUnits": 207137
       },
       {
         "brokerId": "B87",
-        "unitsLabel": "100K",
-        "estimatedUnits": 100118
+        "unitsLabel": "101K",
+        "estimatedUnits": 100628
       },
       {
-        "brokerId": "B58",
-        "unitsLabel": "29K",
-        "estimatedUnits": 28823
+        "brokerId": "B43",
+        "unitsLabel": "27K",
+        "estimatedUnits": 26695
       }
     ],
     "mutualFundHoldingLabel": null,
@@ -239,72 +239,38 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Tenure Extension of BOD",
-      "url": "https://nepsealpha.com/announcement/tenure-extension-of-bod-np-news-alert-sindu2026-05-11",
-      "publishedDate": "2026-05-11",
-      "bodyText": null
-    },
-    {
-      "title": "Notice Regarding Time Extension for the Annual General Meeting (AGM) for Fiscal Year 2078/079",
-      "url": "https://nepsealpha.com/announcement/notice-regarding-time-extension-for-the-annual-general-meeting-agm-for-fiscal-year-2078079-np-news-alert-sindu2026-05-11",
-      "publishedDate": "2026-05-11",
-      "bodyText": null
-    },
-    {
-      "title": "Notice of 13th Annual General Meeting and Book Close",
-      "url": "https://nepsealpha.com/announcement/notice-of-13th-annual-general-meeting-and-book-close-np-news-alert-sindu2026-05-11",
-      "publishedDate": "2026-05-11",
-      "bodyText": null
-    },
-    {
-      "title": "Information regarding the resignation of CEO & Appointment of Act. CEO",
-      "url": "https://nepsealpha.com/announcement/information-regarding-the-resignation-of-ceo-appointment-of-act-ceo-np-news-alert-sindu2026-05-11",
-      "publishedDate": "2026-05-11",
-      "bodyText": null
-    },
-    {
-      "title": "Information regarding the appointment of Company Secretary",
-      "url": "https://nepsealpha.com/announcement/information-regarding-the-appointment-of-company-secretary-np-news-alert-sindu2026-05-11",
-      "publishedDate": "2026-05-11",
-      "bodyText": null
-    }
-  ],
-  "summary": "Sindhu Bikash Bank Ltd (SINDU) · Development Banks · LTP Rs 388 (-1.75%) · EPS TTM Rs -2.97 / Reported Rs -44.59 (FY-083-084/Q1) · P/E TTM -130.79x vs 3-5Y Avg 191.5x · P/B 4.45x vs 3-5Y Avg 5.74x · Promoter/Public 51%/49%",
+  "announcements": [],
+  "summary": "Sindhu Bikash Bank Ltd (SINDU) · Development Banks · LTP Rs 328.9 (+14.52%) · EPS TTM Rs -2.97 / Reported Rs -44.59 (FY-083-084/Q1) · P/E TTM -110.87x vs 3-5Y Avg 190.03x · P/B 3.77x vs 3-5Y Avg 5.75x · Promoter/Public 51%/49%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs -2.97 (+0% YoY), BVPS Rs 87.28.",
     "083-084/Q1 Cumulative: Net Profit Rs -6.21 Cr (+0% YoY), Revenue Rs 8.29 Cr (-18.28% YoY).",
     "TTM Profitability (083-084/Q1): ROE 0%, ROA -0.27%, Net Margin -5.89%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: MFI(14) 49.67 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM -130.79x (3-5Y Avg 191.5x), P/B 4.45x (3-5Y Avg 5.74x).",
-    "52-Week Book-Close Adj Range: Rs 359.7 – Rs 919.9."
+    "Quant Signals: MFI(14) 40.33 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM -110.87x (3-5Y Avg 190.03x), P/B 3.77x (3-5Y Avg 5.75x).",
+    "52-Week Book-Close Adj Range: Rs 263 – Rs 919.9."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 51% / Public Tradable 49% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B17 (162K), B87 (100K), B58 (29K).",
-    "Governance: Management Head Mr. Ram Kumar Giri · Registrar NIBL Ace Capital Limited.",
-    "NepseAlpha Announcement (2026-05-11): Tenure Extension of BOD",
-    "NepseAlpha Announcement (2026-05-11): Notice Regarding Time Extension for the Annual General Meeting (AGM) for Fiscal Year 2078/079",
-    "NepseAlpha Announcement (2026-05-11): Notice of 13th Annual General Meeting and Book Close"
+    "Top 3 1Y Net Holding Brokers: B17 (207K), B87 (101K), B43 (27K).",
+    "Governance: Management Head Mr. Ram Kumar Giri · Registrar NIBL Ace Capital Limited."
   ],
   "extractedMetrics": {
-    "ltp": 388,
-    "changePct": -1.75,
-    "marketCapNpr": 2162929540,
+    "ltp": 328.9,
+    "changePct": 14.52,
+    "marketCapNpr": 1833473004,
     "paidUpCapitalNpr": 557456067,
     "epsTtm": -2.97,
     "epsReported": -44.59,
-    "peRatioTtm": -130.79,
-    "peAvg3to5Yr": 191.5,
-    "pbRatio": 4.45,
-    "pbAvg3to5Yr": 5.74,
+    "peRatioTtm": -110.87,
+    "peAvg3to5Yr": 190.03,
+    "pbRatio": 3.77,
+    "pbAvg3to5Yr": 5.75,
     "roeTtmPct": 0,
     "bookValueAdj": 87.28,
     "week52HighAdj": 919.9,
-    "week52LowAdj": 359.7,
+    "week52LowAdj": 263,
     "promoterPct": 51,
     "publicPct": 49,
     "lockedPct": 0,
@@ -312,7 +278,7 @@
     "managementHead": "Mr. Ram Kumar Giri",
     "shareRegistrar": "NIBL Ace Capital Limited",
     "grahamNumber": null,
-    "mfi14": 49.67,
+    "mfi14": 40.33,
     "dividendYieldPct": 0,
     "roaTtmPct": -0.27
   },
@@ -321,26 +287,6 @@
     {
       "title": "NepseAlpha SINDU",
       "uri": "https://nepsealpha.com/stocks/SINDU/info"
-    },
-    {
-      "title": "Tenure Extension of BOD",
-      "uri": "https://nepsealpha.com/announcement/tenure-extension-of-bod-np-news-alert-sindu2026-05-11"
-    },
-    {
-      "title": "Notice Regarding Time Extension for the Annual General Meeting (AGM) for Fiscal Year 2078/079",
-      "uri": "https://nepsealpha.com/announcement/notice-regarding-time-extension-for-the-annual-general-meeting-agm-for-fiscal-year-2078079-np-news-alert-sindu2026-05-11"
-    },
-    {
-      "title": "Notice of 13th Annual General Meeting and Book Close",
-      "uri": "https://nepsealpha.com/announcement/notice-of-13th-annual-general-meeting-and-book-close-np-news-alert-sindu2026-05-11"
-    },
-    {
-      "title": "Information regarding the resignation of CEO & Appointment of Act. CEO",
-      "uri": "https://nepsealpha.com/announcement/information-regarding-the-resignation-of-ceo-appointment-of-act-ceo-np-news-alert-sindu2026-05-11"
-    },
-    {
-      "title": "Information regarding the appointment of Company Secretary",
-      "uri": "https://nepsealpha.com/announcement/information-regarding-the-appointment-of-company-secretary-np-news-alert-sindu2026-05-11"
     }
   ],
   "warning": null

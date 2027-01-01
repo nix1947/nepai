@@ -3,19 +3,19 @@
   "companyName": "Bishal Bazar Company Limited",
   "searchUrl": "https://nepsealpha.com/search?q=BBC",
   "infoUrl": "https://nepsealpha.com/stocks/BBC/info",
-  "fetchedAt": "2026-12-30T19:47:14.104Z",
+  "fetchedAt": "2027-01-01T10:05:34.666Z",
   "sourceMode": "jina_reader_html",
   "sector": "Tradings",
   "listedDate": "1984-11-08",
   "sentimentToday": null,
-  "ltp": 3430,
-  "changePct": -1.94,
-  "volume": 219,
-  "asOfDate": "2026-12-29",
-  "marketCapNpr": 137543000000,
+  "ltp": 3377,
+  "changePct": -0.73,
+  "volume": 651,
+  "asOfDate": "2027-01-01",
+  "marketCapNpr": 135417700000,
   "paidUpCapitalNpr": 4010000000,
   "week52HighAdj": 5499,
-  "week52LowAdj": 3430,
+  "week52LowAdj": 3377,
   "epsTtm": 0,
   "epsReported": 250.25,
   "epsReportedPeriod": "FY-077-078/Q2",
@@ -40,44 +40,27 @@
     "lockedShares": null,
     "lockInEndDate": null,
     "allSharesPublicUnlocked": false,
-    "topBrokers1Y": [
-      {
-        "brokerId": "B58",
-        "unitsLabel": "5K",
-        "estimatedUnits": 4867
-      },
-      {
-        "brokerId": "B46",
-        "unitsLabel": "2K",
-        "estimatedUnits": 1979
-      },
-      {
-        "brokerId": "B34",
-        "unitsLabel": "1K",
-        "estimatedUnits": 1019
-      }
-    ],
+    "topBrokers1Y": [],
     "mutualFundHoldingLabel": null,
     "mutualFundUnits": null
   },
   "quarterlyPerformance": [],
   "recentPriceHistory": [],
   "announcements": [],
-  "summary": "Bishal Bazar Company Limited (BBC) · Tradings · LTP Rs 3430 (-1.94%) · EPS TTM Rs 0 / Reported Rs 250.25 (FY-077-078/Q2) · Promoter/Public 98.96%/1.04%",
+  "summary": "Bishal Bazar Company Limited (BBC) · Tradings · LTP Rs 3377 (-0.73%) · EPS TTM Rs 0 / Reported Rs 250.25 (FY-077-078/Q2) · Promoter/Public 98.96%/1.04%",
   "quarterlySignals": [],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 0 · MFI(14) 20.99 · Dividend Yield 0%.",
-    "52-Week Book-Close Adj Range: Rs 3430 – Rs 5499."
+    "Quant Signals: Graham Number Rs 0 · MFI(14) 14.14 · Dividend Yield 0%.",
+    "52-Week Book-Close Adj Range: Rs 3377 – Rs 5499."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 98.96% / Public Tradable 1.04% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B58 (5K), B46 (2K), B34 (1K).",
     "Governance: Management Head — · Registrar Prabhu Capital Limited."
   ],
   "extractedMetrics": {
-    "ltp": 3430,
-    "changePct": -1.94,
-    "marketCapNpr": 137543000000,
+    "ltp": 3377,
+    "changePct": -0.73,
+    "marketCapNpr": 135417700000,
     "paidUpCapitalNpr": 4010000000,
     "epsTtm": 0,
     "epsReported": 250.25,
@@ -88,7 +71,7 @@
     "roeTtmPct": 0,
     "bookValueAdj": 0,
     "week52HighAdj": 5499,
-    "week52LowAdj": 3430,
+    "week52LowAdj": 3377,
     "promoterPct": 98.96,
     "publicPct": 1.04,
     "lockedPct": 0,
@@ -96,7 +79,7 @@
     "managementHead": null,
     "shareRegistrar": "Prabhu Capital Limited",
     "grahamNumber": 0,
-    "mfi14": 20.99,
+    "mfi14": 14.14,
     "dividendYieldPct": 0,
     "roaTtmPct": 0
   },

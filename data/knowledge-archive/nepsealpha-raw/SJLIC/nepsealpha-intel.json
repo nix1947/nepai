@@ -3,26 +3,26 @@
   "companyName": "Suryajyoti Life Insurance Company Limited",
   "searchUrl": "https://nepsealpha.com/search?q=SJLIC",
   "infoUrl": "https://nepsealpha.com/stocks/SJLIC/info",
-  "fetchedAt": "2026-12-16T06:02:35.923Z",
+  "fetchedAt": "2027-01-01T10:05:43.475Z",
   "sourceMode": "jina_reader_html",
   "sector": "Life Insurance",
   "listedDate": "2010-09-09",
   "sentimentToday": null,
-  "ltp": 420.6,
-  "changePct": -0.21,
-  "volume": 5901,
-  "asOfDate": "2026-12-15",
-  "marketCapNpr": 21080252436,
+  "ltp": 427,
+  "changePct": 2.03,
+  "volume": 35198,
+  "asOfDate": "2027-01-01",
+  "marketCapNpr": 21401017095,
   "paidUpCapitalNpr": 5011947797,
   "week52HighAdj": 484.9,
   "week52LowAdj": 390.2,
   "epsTtm": 7.09,
   "epsReported": 8.22,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 59.35,
-  "peAvg3to5Yr": 62.08,
-  "pbRatio": 3.05,
-  "pbAvg3to5Yr": 3.31,
+  "peRatioTtm": 60.26,
+  "peAvg3to5Yr": 62.05,
+  "pbRatio": 3.1,
+  "pbAvg3to5Yr": 3.3,
   "roeTtmPct": 5.57,
   "bookValueAdj": 137.73,
   "generalInfo": {
@@ -40,23 +40,7 @@
     "lockedShares": null,
     "lockInEndDate": null,
     "allSharesPublicUnlocked": false,
-    "topBrokers1Y": [
-      {
-        "brokerId": "B20",
-        "unitsLabel": "159K",
-        "estimatedUnits": 158880
-      },
-      {
-        "brokerId": "B66",
-        "unitsLabel": "127K",
-        "estimatedUnits": 126661
-      },
-      {
-        "brokerId": "B16",
-        "unitsLabel": "82K",
-        "estimatedUnits": 82257
-      }
-    ],
+    "topBrokers1Y": [],
     "mutualFundHoldingLabel": "1.43M",
     "mutualFundUnits": 1426721
   },
@@ -240,34 +224,33 @@
   ],
   "recentPriceHistory": [],
   "announcements": [],
-  "summary": "Suryajyoti Life Insurance Company Limited (SJLIC) · Life Insurance · LTP Rs 420.6 (-0.21%) · EPS TTM Rs 7.09 / Reported Rs 8.22 (FY-083-084/Q1) · P/E TTM 59.35x vs 3-5Y Avg 62.08x · P/B 3.05x vs 3-5Y Avg 3.31x · Promoter/Public 51%/49%",
+  "summary": "Suryajyoti Life Insurance Company Limited (SJLIC) · Life Insurance · LTP Rs 427 (+2.03%) · EPS TTM Rs 7.09 / Reported Rs 8.22 (FY-083-084/Q1) · P/E TTM 60.26x vs 3-5Y Avg 62.05x · P/B 3.1x vs 3-5Y Avg 3.3x · Promoter/Public 51%/49%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 7.09 (-2.15% YoY), BVPS Rs 137.73.",
     "083-084/Q1 Cumulative: Net Profit Rs 10.3 Cr (-19.58% YoY), Revenue Rs 357.07 Cr (+406.02% YoY).",
     "TTM Profitability (083-084/Q1): ROE 5.57%, ROA 0.61%, Net Margin 2.39%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 148.19 · MFI(14) 42.92 · Dividend Yield 3.09%.",
-    "NepseAlpha Valuation: P/E TTM 59.35x (3-5Y Avg 62.08x), P/B 3.05x (3-5Y Avg 3.31x).",
+    "Quant Signals: Graham Number Rs 148.19 · MFI(14) 76.38 · Dividend Yield 2.47%.",
+    "NepseAlpha Valuation: P/E TTM 60.26x (3-5Y Avg 62.05x), P/B 3.1x (3-5Y Avg 3.3x).",
     "52-Week Book-Close Adj Range: Rs 390.2 – Rs 484.9."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 51% / Public Tradable 49% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B20 (159K), B66 (127K), B16 (82K).",
     "Mutual Fund Holding: 1.43M.",
     "Governance: Management Head — · Registrar SuryaJyoti Life Insurance Company Limited."
   ],
   "extractedMetrics": {
-    "ltp": 420.6,
-    "changePct": -0.21,
-    "marketCapNpr": 21080252436,
+    "ltp": 427,
+    "changePct": 2.03,
+    "marketCapNpr": 21401017095,
     "paidUpCapitalNpr": 5011947797,
     "epsTtm": 7.09,
     "epsReported": 8.22,
-    "peRatioTtm": 59.35,
-    "peAvg3to5Yr": 62.08,
-    "pbRatio": 3.05,
-    "pbAvg3to5Yr": 3.31,
+    "peRatioTtm": 60.26,
+    "peAvg3to5Yr": 62.05,
+    "pbRatio": 3.1,
+    "pbAvg3to5Yr": 3.3,
     "roeTtmPct": 5.57,
     "bookValueAdj": 137.73,
     "week52HighAdj": 484.9,
@@ -279,11 +262,11 @@
     "managementHead": null,
     "shareRegistrar": "SuryaJyoti Life Insurance Company Limited",
     "grahamNumber": 148.19,
-    "mfi14": 42.92,
-    "dividendYieldPct": 3.09,
+    "mfi14": 76.38,
+    "dividendYieldPct": 2.47,
     "roaTtmPct": 0.61
   },
-  "rawTextExcerpt": "Suryajyoti Life Insurance Company Limited (SJLIC) · Life Insurance · LTP Rs 420.6 (-0.21%) · EPS TTM Rs 7.09 / Reported Rs 8.22 (FY-083-084/Q1) · P/E TTM 59.35x vs 3-5Y Avg 62.08x · P/B 3.05x vs 3-5Y Avg 3.31x · Promoter/Public 51%/49%",
+  "rawTextExcerpt": "Suryajyoti Life Insurance Company Limited (SJLIC) · Life Insurance · LTP Rs 427 (+2.03%) · EPS TTM Rs 7.09 / Reported Rs 8.22 (FY-083-084/Q1) · P/E TTM 60.26x vs 3-5Y Avg 62.05x · P/B 3.1x vs 3-5Y Avg 3.3x · Promoter/Public 51%/49%",
   "citations": [
     {
       "title": "NepseAlpha SJLIC",

@@ -3,26 +3,26 @@
   "companyName": "RSDC Laghubitta Bittiya Sanstha Ltd.",
   "searchUrl": "https://nepsealpha.com/search?q=RSDC",
   "infoUrl": "https://nepsealpha.com/stocks/RSDC/info",
-  "fetchedAt": "2026-12-22T19:31:32.766Z",
+  "fetchedAt": "2027-01-01T10:05:38.889Z",
   "sourceMode": "jina_reader_html",
   "sector": "Microfinance",
   "listedDate": "2016-12-15",
   "sentimentToday": null,
-  "ltp": 570,
-  "changePct": 2.61,
-  "volume": 8633,
-  "asOfDate": "2026-12-22",
-  "marketCapNpr": 5894167177,
+  "ltp": 529,
+  "changePct": -1.49,
+  "volume": 3141,
+  "asOfDate": "2027-01-01",
+  "marketCapNpr": 5470200766,
   "paidUpCapitalNpr": 1034064417,
   "week52HighAdj": 747.5,
-  "week52LowAdj": 555.5,
+  "week52LowAdj": 529,
   "epsTtm": 12.55,
   "epsReported": 4.89,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 45.42,
-  "peAvg3to5Yr": 50.44,
-  "pbRatio": 4.38,
-  "pbAvg3to5Yr": 5.12,
+  "peRatioTtm": 42.15,
+  "peAvg3to5Yr": 50.29,
+  "pbRatio": 4.07,
+  "pbAvg3to5Yr": 5.11,
   "roeTtmPct": 9.83,
   "bookValueAdj": 130.07,
   "generalInfo": {
@@ -40,23 +40,7 @@
     "lockedShares": null,
     "lockInEndDate": null,
     "allSharesPublicUnlocked": false,
-    "topBrokers1Y": [
-      {
-        "brokerId": "B62",
-        "unitsLabel": "147K",
-        "estimatedUnits": 146902
-      },
-      {
-        "brokerId": "B65",
-        "unitsLabel": "76K",
-        "estimatedUnits": 75977
-      },
-      {
-        "brokerId": "B49",
-        "unitsLabel": "38K",
-        "estimatedUnits": 38393
-      }
-    ],
+    "topBrokers1Y": [],
     "mutualFundHoldingLabel": "253K",
     "mutualFundUnits": 253313
   },
@@ -239,73 +223,38 @@
     }
   ],
   "recentPriceHistory": [],
-  "announcements": [
-    {
-      "title": "Tenure Completion of Independent Director",
-      "url": "https://nepsealpha.com/announcement/tenure-completion-of-independent-director-np-news-alert-rsdc2026-03-25",
-      "publishedDate": "2026-03-25",
-      "bodyText": null
-    },
-    {
-      "title": "RSDC AGM Completion",
-      "url": "https://nepsealpha.com/announcement/rsdc-agm-completion-np-news-alert-rsdc2026-12-21",
-      "publishedDate": "2026-12-21",
-      "bodyText": null
-    },
-    {
-      "title": "Information about Book Close and Annual General Meeting",
-      "url": "https://nepsealpha.com/announcement/information-about-book-close-and-annual-general-meeting-np-news-alert-rsdc2026-03-25",
-      "publishedDate": "2026-03-25",
-      "bodyText": null
-    },
-    {
-      "title": "External Auditor Appointment- F.Y.2083/84",
-      "url": "https://nepsealpha.com/announcement/external-auditor-appointment-fy208384-np-news-alert-rsdc2026-12-21",
-      "publishedDate": "2026-12-21",
-      "bodyText": null
-    },
-    {
-      "title": "Dividend of RSDC for FY 2082/83",
-      "url": "https://nepsealpha.com/announcement/dividend-of-rsdc-for-fy-208283-np-news-alert-rsdc2026-11-02",
-      "publishedDate": "2026-11-02",
-      "bodyText": null
-    }
-  ],
-  "summary": "RSDC Laghubitta Bittiya Sanstha Ltd. (RSDC) · Microfinance · LTP Rs 570 (+2.61%) · EPS TTM Rs 12.55 / Reported Rs 4.89 (FY-083-084/Q1) · P/E TTM 45.42x vs 3-5Y Avg 50.44x · P/B 4.38x vs 3-5Y Avg 5.12x · Promoter/Public 51%/49%",
+  "announcements": [],
+  "summary": "RSDC Laghubitta Bittiya Sanstha Ltd. (RSDC) · Microfinance · LTP Rs 529 (-1.49%) · EPS TTM Rs 12.55 / Reported Rs 4.89 (FY-083-084/Q1) · P/E TTM 42.15x vs 3-5Y Avg 50.29x · P/B 4.07x vs 3-5Y Avg 5.11x · Promoter/Public 51%/49%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 12.55 (+32.14% YoY), BVPS Rs 130.07.",
     "083-084/Q1 Cumulative: Net Profit Rs 1.26 Cr (-40.15% YoY), Revenue Rs 6.83 Cr (-41.56% YoY).",
     "TTM Profitability (083-084/Q1): ROE 9.83%, ROA 2.77%, Net Margin 35.52%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 191.64 · MFI(14) 71.54 · Dividend Yield 1.65%.",
-    "NepseAlpha Valuation: P/E TTM 45.42x (3-5Y Avg 50.44x), P/B 4.38x (3-5Y Avg 5.12x).",
-    "52-Week Book-Close Adj Range: Rs 555.5 – Rs 747.5."
+    "Quant Signals: Graham Number Rs 191.64 · MFI(14) 31.05 · Dividend Yield 1.78%.",
+    "NepseAlpha Valuation: P/E TTM 42.15x (3-5Y Avg 50.29x), P/B 4.07x (3-5Y Avg 5.11x).",
+    "52-Week Book-Close Adj Range: Rs 529 – Rs 747.5."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 51% / Public Tradable 49% / Locked 0%.",
-    "Top 3 1Y Net Holding Brokers: B62 (147K), B65 (76K), B49 (38K).",
     "Mutual Fund Holding: 253K.",
-    "Governance: Management Head Mr. Dhurba Kumar Paudel · Registrar BOK Capital Market Limited.",
-    "NepseAlpha Announcement (2026-03-25): Tenure Completion of Independent Director",
-    "NepseAlpha Announcement (2026-12-21): RSDC AGM Completion",
-    "NepseAlpha Announcement (2026-03-25): Information about Book Close and Annual General Meeting"
+    "Governance: Management Head Mr. Dhurba Kumar Paudel · Registrar BOK Capital Market Limited."
   ],
   "extractedMetrics": {
-    "ltp": 570,
-    "changePct": 2.61,
-    "marketCapNpr": 5894167177,
+    "ltp": 529,
+    "changePct": -1.49,
+    "marketCapNpr": 5470200766,
     "paidUpCapitalNpr": 1034064417,
     "epsTtm": 12.55,
     "epsReported": 4.89,
-    "peRatioTtm": 45.42,
-    "peAvg3to5Yr": 50.44,
-    "pbRatio": 4.38,
-    "pbAvg3to5Yr": 5.12,
+    "peRatioTtm": 42.15,
+    "peAvg3to5Yr": 50.29,
+    "pbRatio": 4.07,
+    "pbAvg3to5Yr": 5.11,
     "roeTtmPct": 9.83,
     "bookValueAdj": 130.07,
     "week52HighAdj": 747.5,
-    "week52LowAdj": 555.5,
+    "week52LowAdj": 529,
     "promoterPct": 51,
     "publicPct": 49,
     "lockedPct": 0,
@@ -313,8 +262,8 @@
     "managementHead": "Mr. Dhurba Kumar Paudel",
     "shareRegistrar": "BOK Capital Market Limited",
     "grahamNumber": 191.64,
-    "mfi14": 71.54,
-    "dividendYieldPct": 1.65,
+    "mfi14": 31.05,
+    "dividendYieldPct": 1.78,
     "roaTtmPct": 2.77
   },
   "rawTextExcerpt": "RSDC Laghubitta Bittiya Sanstha Limited is a national level \"D\" class financial institution, registered under Company Act-2063 and then Bank and Financial Institution Act-2063, and licensed by Nepal Rastra Bank. It is the fourth financial institution of its type, and the first and only wholesale-microfinance financial institution, having its registered office outside Kathmandu valley. RSDC Laghubitta inaugurated its operation on 26th Bhadra 2070 (11th September 2013), from Butwal, in western Nepal. The main function of RSDC Laghubitta is wholesale lending to MFIs. Besides, it has been extending institutional capacity building supports to MFIs.",
@@ -322,26 +271,6 @@
     {
       "title": "NepseAlpha RSDC",
       "uri": "https://nepsealpha.com/stocks/RSDC/info"
-    },
-    {
-      "title": "Tenure Completion of Independent Director",
-      "uri": "https://nepsealpha.com/announcement/tenure-completion-of-independent-director-np-news-alert-rsdc2026-03-25"
-    },
-    {
-      "title": "RSDC AGM Completion",
-      "uri": "https://nepsealpha.com/announcement/rsdc-agm-completion-np-news-alert-rsdc2026-12-21"
-    },
-    {
-      "title": "Information about Book Close and Annual General Meeting",
-      "uri": "https://nepsealpha.com/announcement/information-about-book-close-and-annual-general-meeting-np-news-alert-rsdc2026-03-25"
-    },
-    {
-      "title": "External Auditor Appointment- F.Y.2083/84",
-      "uri": "https://nepsealpha.com/announcement/external-auditor-appointment-fy208384-np-news-alert-rsdc2026-12-21"
-    },
-    {
-      "title": "Dividend of RSDC for FY 2082/83",
-      "uri": "https://nepsealpha.com/announcement/dividend-of-rsdc-for-fy-208283-np-news-alert-rsdc2026-11-02"
     }
   ],
   "warning": null

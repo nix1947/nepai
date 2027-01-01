@@ -4,7 +4,7 @@
   "companyName": "Rastriya Beema Company Limited",
   "sector": "Non-Life Insurance",
   "sourceUrl": "https://www.sharesansar.com/company/rbcl",
-  "lastScrapedAt": "2026-12-31T09:35:55.121Z",
+  "lastScrapedAt": "2027-01-01T10:05:27.378Z",
   "counts": {
     "news": 30,
     "events": 30,
@@ -1011,6 +1011,26 @@
   "auctions": [],
   "recentPriceHistory": [
     {
+      "date": "2027-01-01",
+      "open": 14477,
+      "high": 14477.1,
+      "low": 14060,
+      "close": 14060,
+      "changePct": 0.03,
+      "volume": 430,
+      "turnover": 6129670
+    },
+    {
+      "date": "2026-12-31",
+      "open": 14453,
+      "high": 14453,
+      "low": 14055.1,
+      "close": 14056,
+      "changePct": -5.66,
+      "volume": 320,
+      "turnover": 4577426
+    },
+    {
       "date": "2026-12-29",
       "open": 14305.3,
       "high": 14900,
@@ -1239,26 +1259,6 @@
       "changePct": -1.42,
       "volume": 290,
       "turnover": 4063920
-    },
-    {
-      "date": "2026-11-24",
-      "open": 14032.2,
-      "high": 14100.4,
-      "low": 14032,
-      "close": 14100.4,
-      "changePct": 0.72,
-      "volume": 40,
-      "turnover": 562467
-    },
-    {
-      "date": "2026-11-23",
-      "open": 14000,
-      "high": 14000,
-      "low": 14000,
-      "close": 14000,
-      "changePct": 0,
-      "volume": 145,
-      "turnover": 2030000
     }
   ]
 }

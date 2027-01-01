@@ -3,26 +3,26 @@
   "companyName": "Jhapa Energy limited",
   "searchUrl": "https://nepsealpha.com/search?q=JHAPA",
   "infoUrl": "https://nepsealpha.com/stocks/JHAPA/info",
-  "fetchedAt": "2026-12-26T17:49:35.818Z",
+  "fetchedAt": "2027-01-01T10:05:48.318Z",
   "sourceMode": "jina_reader_html",
   "sector": "Others",
   "listedDate": "2025-11-14",
   "sentimentToday": null,
-  "ltp": 780,
+  "ltp": 786,
   "changePct": 0.13,
-  "volume": 1321,
-  "asOfDate": "2026-12-23",
-  "marketCapNpr": 2965482000,
+  "volume": 3772,
+  "asOfDate": "2027-01-01",
+  "marketCapNpr": 2988293400,
   "paidUpCapitalNpr": 380190000,
   "week52HighAdj": 1840,
   "week52LowAdj": 745,
   "epsTtm": 5.86,
   "epsReported": 5.86,
   "epsReportedPeriod": "FY-083-084/Q1",
-  "peRatioTtm": 133.11,
-  "peAvg3to5Yr": 233.31,
-  "pbRatio": 7.54,
-  "pbAvg3to5Yr": 11.7,
+  "peRatioTtm": 134.14,
+  "peAvg3to5Yr": 231.35,
+  "pbRatio": 7.6,
+  "pbAvg3to5Yr": 11.62,
   "roeTtmPct": 5.67,
   "bookValueAdj": 103.41,
   "generalInfo": {
@@ -40,23 +40,7 @@
     "lockedShares": null,
     "lockInEndDate": "2028-09-15",
     "allSharesPublicUnlocked": false,
-    "topBrokers1Y": [
-      {
-        "brokerId": "B39",
-        "unitsLabel": "40K",
-        "estimatedUnits": 39841
-      },
-      {
-        "brokerId": "B74",
-        "unitsLabel": "13K",
-        "estimatedUnits": 13370
-      },
-      {
-        "brokerId": "B3",
-        "unitsLabel": "6K",
-        "estimatedUnits": 5882
-      }
-    ],
+    "topBrokers1Y": [],
     "mutualFundHoldingLabel": "524",
     "mutualFundUnits": 524
   },
@@ -152,34 +136,33 @@
   ],
   "recentPriceHistory": [],
   "announcements": [],
-  "summary": "Jhapa Energy limited (JHAPA) · Others · LTP Rs 780 (+0.13%) · EPS TTM Rs 5.86 / Reported Rs 5.86 (FY-083-084/Q1) · P/E TTM 133.11x vs 3-5Y Avg 233.31x · P/B 7.54x vs 3-5Y Avg 11.7x · Promoter/Public 75%/14.7%",
+  "summary": "Jhapa Energy limited (JHAPA) · Others · LTP Rs 786 (+0.13%) · EPS TTM Rs 5.86 / Reported Rs 5.86 (FY-083-084/Q1) · P/E TTM 134.14x vs 3-5Y Avg 231.35x · P/B 7.6x vs 3-5Y Avg 11.62x · Promoter/Public 75%/14.7%",
   "quarterlySignals": [
     "NepseAlpha 083-084/Q1: EPS TTM Rs 5.86 (+0% YoY), BVPS Rs 103.41.",
     "083-084/Q1 Cumulative: Net Profit Rs 0.56 Cr (+0% YoY), Revenue Rs 2.7 Cr (+0% YoY).",
     "TTM Profitability (083-084/Q1): ROE 5.67%, ROA 5.67%, Net Margin 20.62%."
   ],
   "valuationAndTechnicalNotes": [
-    "Quant Signals: Graham Number Rs 116.76 · MFI(14) 56.31 · Dividend Yield 0%.",
-    "NepseAlpha Valuation: P/E TTM 133.11x (3-5Y Avg 233.31x), P/B 7.54x (3-5Y Avg 11.7x).",
+    "Quant Signals: Graham Number Rs 116.76 · MFI(14) 61.14 · Dividend Yield 0%.",
+    "NepseAlpha Valuation: P/E TTM 134.14x (3-5Y Avg 231.35x), P/B 7.6x (3-5Y Avg 11.62x).",
     "52-Week Book-Close Adj Range: Rs 745 – Rs 1840."
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 75% / Public Tradable 14.7% / Locked 10.3%.",
-    "Top 3 1Y Net Holding Brokers: B39 (40K), B74 (13K), B3 (6K).",
     "Mutual Fund Holding: 524.",
     "Governance: Management Head — · Registrar Himalayan Capital Limited."
   ],
   "extractedMetrics": {
-    "ltp": 780,
+    "ltp": 786,
     "changePct": 0.13,
-    "marketCapNpr": 2965482000,
+    "marketCapNpr": 2988293400,
     "paidUpCapitalNpr": 380190000,
     "epsTtm": 5.86,
     "epsReported": 5.86,
-    "peRatioTtm": 133.11,
-    "peAvg3to5Yr": 233.31,
-    "pbRatio": 7.54,
-    "pbAvg3to5Yr": 11.7,
+    "peRatioTtm": 134.14,
+    "peAvg3to5Yr": 231.35,
+    "pbRatio": 7.6,
+    "pbAvg3to5Yr": 11.62,
     "roeTtmPct": 5.67,
     "bookValueAdj": 103.41,
     "week52HighAdj": 1840,
@@ -191,7 +174,7 @@
     "managementHead": null,
     "shareRegistrar": "Himalayan Capital Limited",
     "grahamNumber": 116.76,
-    "mfi14": 56.31,
+    "mfi14": 61.14,
     "dividendYieldPct": 0,
     "roaTtmPct": 5.67
   },

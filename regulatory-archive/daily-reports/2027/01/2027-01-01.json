@@ -1,0 +1,58 @@
+{
+  "report_date": "2027-01-01",
+  "generated_at": "2027-01-01T12:52:01.382888+05:45",
+  "headline": "NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE",
+  "no_material_change": false,
+  "new_count": 4,
+  "updated_count": 0,
+  "new_doc_ids": [
+    "nrb-c6cce148f16f",
+    "nrb-395e5de305b9",
+    "nrb-ce739323eb40",
+    "nrb-cc8a60b16c3a"
+  ],
+  "updated_doc_ids": [],
+  "source_stats": {
+    "cdsc": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "nrb": {
+      "discovered": 36,
+      "new": 4,
+      "updated": 0,
+      "unchanged": 5,
+      "failed": 1,
+      "errors": [
+        "सूचना नं. १३/०८३ –८४ : राजस्व संकलन सम्बन्धी आवश्यक बैंकिङ सेवा सुचारु गर्ने सम्: Failed fetching https://www.nrb.org.np/bfr/%e0%a4%b8%e0%a5%82%e0%a4%9a%e0%a4%a8%e0%a4%be-%e0%a4%a8%e0%a4%82-%e0%a5%a7%e0%a5%a9-%e0%a5%a6%e0%a5%ae%e0%a5%a9-%e0%a5%ae%e0%a5%aa-%e0%a4%b0%e0%a4%be%e0%a4%9c%e0%a4%b8%e0%a5%8d%e0%a4%b5/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25b8%25e0%25a5%2582%25e0%25a4%259a%25e0%25a4%25a8%25e0%25a4%25be-%25e0%25a4%25a8%25e0%25a4%2582-%25e0%25a5%25a7%25e0%25a5%25a9-%25e0%25a5%25a6%25e0%25a5%25ae%25e0%25a5%25a9-%25e0%25a5%25ae%25e0%25a5%25aa-%25e0%25a4%25b0%25e0%25a4%25be%25e0%25a4%259c%25e0%25a4%25b8%25e0%25a5%258d%25e0%25a4%25b5 after 2 attempts: Remote end closed connection without response"
+      ]
+    },
+    "nia": {
+      "discovered": 40,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 10,
+      "failed": 0,
+      "errors": []
+    },
+    "sebon": {
+      "discovered": 56,
+      "new": 0,
+      "updated": 0,
+      "unchanged": 8,
+      "failed": 2,
+      "errors": [
+        "नेपालको धितोपत्र बजारमा गैरआवासीय नेपालीको लगानीसम्बन्धी नीतिगत तथा नियामकीय रूप: Failed fetching https://www.sebon.gov.np/uploads/2026/12/31/XpzFi3BHsHFg8ZCaMwRKIbevGkCkylBAKsnosHJ6.pdf after 2 attempts: HTTP Error 404: Not Found",
+        "नेपाल धितोपत्र बोर्डको आर्थिक वर्ष २०८२/८३ को वार्षिक प्रतिवेदन।: Failed fetching https://www.sebon.gov.np/uploads/2026/12/21/B1auPTY7NAbYuGHmriCVTNbFBLD6uvSpu6Y2rUnI.pdf after 2 attempts: Download exceeded 20971520 bytes limit for https://www.sebon.gov.np/uploads/2026/12/21/B1auPTY7NAbYuGHmriCVTNbFBLD6uvSpu6Y2rUnI.pdf"
+      ]
+    }
+  },
+  "tls_notes": [
+    "TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+  ],
+  "markdown_summary": "# NEPAL FINANCIAL REGULATORY DAILY INTELLIGENCE\n\n- **Report Date (Nepal Time)**: 2027-01-01\n- **Generated At**: 2027-01-01T12:52:01.382818+05:45\n- **New Documents Archived**: 4\n- **Amended / Updated Documents**: 0\n\n## New & Updated Regulatory Documents\n\n### [NEW] Nepal Rastra Bank (NRB) — पुस १७ गते रु.१०० अर्बको १ महिने निक्षेप संकलन बोलकबोल सम्बन्धी सूचना ।\n- **Category / Section**: Public Notices\n- **Published Date**: 2027-01-01 (BS 2083-09-17) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `7c5da56db52dea24...`\n- **Official Source**: https://www.nrb.org.np/pdm/%e0%a4%aa%e0%a5%81%e0%a4%b8-%e0%a5%a7%e0%a5%ad-%e0%a4%97%e0%a4%a4%e0%a5%87-%e0%a4%b0%e0%a5%81-%e0%a5%a7%e0%a5%a6%e0%a5%a6-%e0%a4%85%e0%a4%b0%e0%a5%8d%e0%a4%ac%e0%a4%95%e0%a5%8b-%e0%a5%a7-%e0%a4%ae/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a5%2581%25e0%25a4%25b8-%25e0%25a5%25a7%25e0%25a5%25ad-%25e0%25a4%2597%25e0%25a4%25a4%25e0%25a5%2587-%25e0%25a4%25b0%25e0%25a5%2581-%25e0%25a5%25a7%25e0%25a5%25a6%25e0%25a5%25a6-%25e0%25a4%2585%25e0%25a4%25b0%25e0%25a5%258d%25e0%25a4%25ac%25e0%25a4%2595%25e0%25a5%258b-%25e0%25a5%25a7-%25e0%25a4%25ae\n- **Excerpt**: g]kfn /fi6« a}+s df}lb|s Joj:yfkg ljefu yfkfynL, sf7df8f}+ ldlt @)*# k'; !& ut] ?=!)) ca{sf] ! dlxg] lgIf]k ;+sng af]nsaf]n x'g] af/]sf] ;\"rgf o; a}+sn] b]xfo adf]lhdsf ljz]iftf Pj+ zt{x¿ sfod u/L @* lbgsf] nflu lgIf]k ;+sng pks/0fsf] af]nsaf]n tyf lgisfzg ug]{ ePsf]n] ;DalGwt ;a}sf] hfgsf/Lsf] nflu of] ;\"rgf k|sflzt ul/Psf] 5 . != -s_ pks/0fsf] gfd M ! dlxg\n\n### [NEW] Nepal Rastra Bank (NRB) — Invitation for Bids for The Procurement of Repair and Maintenance works of shutters at Ground Floor for Block B and related area at NRB, Baluwatar, Kathmandu (NRB/WORKS/NCB/08/083/84)\n- **Category / Section**: Public Notices\n- **Published Date**: 2026-12-31 (BS 2083-09-16) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `4e17bb7a50dde182...`\n- **Official Source**: https://www.nrb.org.np/gsd/invitation-for-bid-for-the-procurement-of-repair-and-maintenance-works-of-shutters-at-ground-floor-of-block-b-and-related-area-at-nrb-baluwatar-kathmandu-nrb-works-ncb-08-083-84/?utm_source=rss&utm_medium=rss&utm_campaign=invitation-for-bid-for-the-procurement-of-repair-and-maintenance-works-of-shutters-at-ground-floor-of-block-b-and-related-area-at-nrb-baluwatar-kathmandu-nrb-works-ncb-08-083-84\n- **Excerpt**: Invitation for Bids Nepal Rastra Bank, Asset and Service Management Department Invitation for Bids No: NRB/WORKS/NCB/08/083/84 Date of publication: 17-09-2083 1. Nepal Rastra Bank, Asset and Service Management Department, Baluwatar, Kathmandu invites electronic bids from Nepalese eligible bidders for the construction/repair of “The Procurement of Repair and \n\n### [NEW] Nepal Rastra Bank (NRB) — सिलबन्दी दरभाउपत्र स्वीकृत गर्ने आशयकाे सुचना\n- **Category / Section**: Public Notices\n- **Published Date**: 2026-12-31 (BS 2083-09-16) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `36352369454d9e91...`\n- **Official Source**: https://www.nrb.org.np/federal-offices/sid/%e0%a4%b8%e0%a4%bf%e0%a4%b2%e0%a4%ac%e0%a4%a8%e0%a5%8d%e0%a4%a6%e0%a5%80-%e0%a4%a6%e0%a4%b0%e0%a4%ad%e0%a4%be%e0%a4%89%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%b8%e0%a5%8d%e0%a4%b5%e0%a5%80-2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25b8%25e0%25a4%25bf%25e0%25a4%25b2%25e0%25a4%25ac%25e0%25a4%25a8%25e0%25a5%258d%25e0%25a4%25a6%25e0%25a5%2580-%25e0%25a4%25a6%25e0%25a4%25b0%25e0%25a4%25ad%25e0%25a4%25be%25e0%25a4%2589%25e0%25a4%25aa%25e0%25a4%25a4%25e0%25a5%258d%25e0%25a4%25b0-%25e0%25a4%25b8%25e0%25a5%258d%25e0%25a4%25b5%25e0%25a5%2580-2\n- **Excerpt**: ttrdT?i-flf(, Fq+fr qfC n. : tiolil q-ql-aq t. : t?olcl E-rnail : nrbsid@nrb.org.np Web site : www.nrb.org.np irm trg fu kdrefflR +-rqi(q fuq5fr {tt1r\\rq={ ft.f, rr{ eil{rrfri Ud{r qT{r q?r'RT;t ffi locl/o(,/lQ qrT ffi t-dT 3{tz{r<T xTq\"HT e{q rt-er kqtrT rri ET?i (NRB/srD/woRKs/se/02tos3ts4) Itrq+c[ rcTrgr?-dit qTuzlTrqrd qftE Tr+ gre;{qr ffi qocl / oc / f \n\n### [NEW] Nepal Rastra Bank (NRB) — पुस १६ गते रु.२५ अर्बको १ वर्षे नेपाल राष्ट्र बैंक ऋणपत्र निष्कासन सम्बन्धी सूचना ।\n- **Category / Section**: Public Notices\n- **Published Date**: 2026-12-31 (BS 2083-09-16) (`explicit_gregorian`)\n- **Version**: v1 | **SHA-256**: `6cfeb2b564b43578...`\n- **Official Source**: https://www.nrb.org.np/pdm/%e0%a4%aa%e0%a5%81%e0%a4%b8-%e0%a5%a7%e0%a5%ac-%e0%a4%97%e0%a4%a4%e0%a5%87-%e0%a4%b0%e0%a5%81-%e0%a5%a8%e0%a5%ab-%e0%a4%85%e0%a4%b0%e0%a5%8d%e0%a4%ac%e0%a4%95%e0%a5%8b-%e0%a5%a7-%e0%a4%ac%e0%a4%b0-2/?utm_source=rss&utm_medium=rss&utm_campaign=%25e0%25a4%25aa%25e0%25a5%2581%25e0%25a4%25b8-%25e0%25a5%25a7%25e0%25a5%25ac-%25e0%25a4%2597%25e0%25a4%25a4%25e0%25a5%2587-%25e0%25a4%25b0%25e0%25a5%2581-%25e0%25a5%25a8%25e0%25a5%25ab-%25e0%25a4%2585%25e0%25a4%25b0%25e0%25a5%258d%25e0%25a4%25ac%25e0%25a4%2595%25e0%25a5%258b-%25e0%25a5%25a7-%25e0%25a4%25ac%25e0%25a4%25b0-2\n- **Excerpt**: g]kfn /fi6« a}+s df}lb|s Joj:yfkg ljefu sf7df8f}+ ldlt @)*# k'; !^ ut] af]nsaf]n dfkm{t ?=@% ca{sf] g]kfn /fi6« a}+s C0fkq hf/L x'g] ;DaGwL ;\"rgf o; a}+sn] b]xfoadf]lhdsf ljz]iftf Pj+ zt{x¿ sfod u/L ! jif{ cjlwsf] nflu g]kfn /fi6« a}+s C0fkqsf] af]nsaf]n tyf lgisf;g ug]{ ePsf]n] ;DalGwt ;a}sf] hfgsf/Lsf] nflu of] ;\"rgf k|sflzt ul/Psf] 5 . != -s_ pks/0fsf] gf\n\n## Per-Regulator Scan Health\n\n- **CDSC**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **NRB**: discovered=36, new=4, updated=0, unchanged=5, errors=1\n- **NIA**: discovered=40, new=0, updated=0, unchanged=10, errors=0\n- **SEBON**: discovered=56, new=0, updated=0, unchanged=8, errors=2\n\n## TLS / Verification Notes\n- TLS chain fallback applied for allowlisted host nia.gov.np: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)"
+}

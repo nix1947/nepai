@@ -3,7 +3,7 @@
   "companyName": "Suryajyoti Life Insurance Company Limited",
   "searchUrl": "https://nepsealpha.com/search?q=SJLIC",
   "infoUrl": "https://nepsealpha.com/stocks/SJLIC/info",
-  "fetchedAt": "2027-01-01T10:05:43.475Z",
+  "fetchedAt": "2027-01-02T09:22:37.335Z",
   "sourceMode": "jina_reader_html",
   "sector": "Life Insurance",
   "listedDate": "2010-09-09",
@@ -40,7 +40,23 @@
     "lockedShares": null,
     "lockInEndDate": null,
     "allSharesPublicUnlocked": false,
-    "topBrokers1Y": [],
+    "topBrokers1Y": [
+      {
+        "brokerId": "B20",
+        "unitsLabel": "194K",
+        "estimatedUnits": 193926
+      },
+      {
+        "brokerId": "B66",
+        "unitsLabel": "129K",
+        "estimatedUnits": 129183
+      },
+      {
+        "brokerId": "B16",
+        "unitsLabel": "82K",
+        "estimatedUnits": 82346
+      }
+    ],
     "mutualFundHoldingLabel": "1.43M",
     "mutualFundUnits": 1426721
   },
@@ -237,6 +253,7 @@
   ],
   "dividendAndCorporateNotes": [
     "Shareholding Structure: Promoter 51% / Public Tradable 49% / Locked 0%.",
+    "Top 3 1Y Net Holding Brokers: B20 (194K), B66 (129K), B16 (82K).",
     "Mutual Fund Holding: 1.43M.",
     "Governance: Management Head — · Registrar SuryaJyoti Life Insurance Company Limited."
   ],
